@@ -1,7 +1,8 @@
 # Building an app by hand in the editor
 
 Status: recorded (a check of what exists, with the small bugs it found fixed; links, data and presses are built by
-[magnetic-editor-links-and-presses.md](magnetic-editor-links-and-presses.md) L0 to L7; Locale is not built)
+[magnetic-editor-links-and-presses.md](magnetic-editor-links-and-presses.md) L0 to L7; Locale by
+[magnetic-editor-locale.md](magnetic-editor-locale.md) LC0 to LC6)
 
 Asked for on 2026-11-26: "it would be good for you to articulate the editor like a human would and see if you can do
 everything you need to make an app. Screens, Theme, Statenet, Logic, and even Locale"
@@ -28,12 +29,15 @@ it). A step the editor cannot do is a `test.fixme` in the spec that names the ga
 | Logic | Make a rule, move it to the browser, delete it | yes; its body is typed as JSON |
 | Logic | Have a press save a record | yes: When pressed > Save a record writes the rules |
 | Logic | Show a count, a sum or an expression on a text | yes: Shows a computed value on the text's Text writes the rule |
-| Locale | Add a language, translate a label, switch | no control at all |
+| Locale | Add a language, translate a label, switch | yes: the Locale view (languages, the texts list, the default language, Show the app in) and the inspector's Translations |
 
 ## Gaps
-- **Locale.** "Appearance and language" sets the editor's language. An app's locales are written only by the agent
-  (`ui_locale_write`) and are not in Statenet (`graph`, `src/server/viewRoutes.ts`). It needs a view beside the other
-  four. The label it translates must be an unlinked one: a linked text is not translated (`SUI-LOCALE-LINKED`).
+- **Locale.** Built by [magnetic-editor-locale.md](magnetic-editor-locale.md) LC0 to LC6: the Locale view and the
+  inspector's Translations. The spec's Locale step was a `test.fixme` until LC5 turned it on (German added, "Add book"
+  translated, the board and the run page shown in German); LC6 extended it to the inspector's German field and a
+  French translation saved from the inspector. Left: locales are not in Statenet (`graph`); a linked text is not
+  translated (`SUI-LOCALE-LINKED`); the view does not list texts left at their component's default, content maps or
+  texts in composed components (the design's Known limits and Not built).
 - **Smaller.** A taken theme name is refused in the agent's words (`changeTheme`, `src/server/viewRoutes.ts`); the
   inspector keeps showing a part of the screen just left; the dataset panel labels records by generated keys; a new
   person's Statenet lists Magnetic's own page models beside theirs; a rule that fails says so only in
