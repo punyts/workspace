@@ -1,7 +1,8 @@
 # Magnetic: how the agent is run, what to improve, and web access
 
 Status: web access W1 to W3 and improvements 1 to 4 built (magnetic, 2026-11-28); the live check per model passed on
-2026-11-28 with the versions as built. `--agent-web` stays `off` until the owner turns it on for the host. Decision 6
+2026-11-28 with the versions as built. The host runs with `MAGNETIC_AGENT_WEB=search` (`infra/aws/host-deploy.sh`;
+owner, 2026-11-28: "turn on web search on the host"); the default stays `off`. Decision 6
 is decided (refuse) and not built yet. W4, W5 and improvements 5 to 10 are not built. "How the agent works now" describes the code as it was on 2026-11-26, before these
 stages; "As built" lists what changed.
 
@@ -564,8 +565,8 @@ fallback model took over at the dearer of the two models" in `src/agent/AgentMod
   `web_fetch_20260209` and `web_search_20260209`. With the newer versions the API ran dynamic filtering: answers held
   `server_tool_use` blocks named `code_execution` with `code_execution_tool_result` (some encrypted), a container id,
   and `usage.iterations`; `usage.server_tool_use.web_search_requests` was 1 per search. The check did not cover error
-  results, `pause_turn` or fallback echo, which no request triggered. `--agent-web` stays `off` until the owner turns
-  it on (Decision 3).
+  results, `pause_turn` or fallback echo, which no request triggered. The owner turned `search` on for the host the
+  same day (Decision 3).
 - The `web_searches` column was added to `migrations/0001_baseline.sql`: both databases are reset (owner,
   2026-11-28: "You can reset both local and hosted dbs"), the hosted one with the next deploy.
 - A stopped request is charged only for what the stream's last usage reported: input and cache tokens from

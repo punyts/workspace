@@ -74,6 +74,9 @@ MAGNETIC_MONTHLY_BUDGET='550'
 MAGNETIC_BETA_BUDGET='500'
 MAGNETIC_INTERNAL_ORG='ai-minion'
 MAGNETIC_INTERNAL_BUDGET='50'
+# The agent's web tools, the Claude API's web_fetch and web_search; an org turns them off with its agentWeb policy
+# (docs/design/magnetic-agent-orchestration.md, owner 2026-11-28: "turn on web search on the host")
+MAGNETIC_AGENT_WEB='search'
 MAGNETIC_OPERATOR='$OPERATOR'
 MAGNETIC_CONTACT_EMAIL='$CONTACT'
 # The people whose verified email is listed see Admin on Your apps: feedback, people, and giving agent use
