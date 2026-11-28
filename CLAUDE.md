@@ -85,8 +85,18 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
 - After deleting `dist` in a `tsc -b` library, run `npm run clean` (removes `*.tsbuildinfo`), or the build emits
   nothing.
 - Each library keeps a `CHANGELOG.md` with an `## Unreleased` section: one bullet per change with a **bold one-line
-  headline**, behaviour, "Breaking."/"Fix:" markers, and the test that covers it. Update the README section with the
-  code.
+  headline**, behaviour, "Breaking."/"Fix:" markers, and the test that covers it. Write the entries and README
+  sections once, when a piece of work is finished, not per step.
+
+### Speed first (owner, 2026-11-28)
+Nothing is released, so finishing fast beats verifying each step; problems get fixed afterwards.
+- Build a piece of work in one pass: no stages verified one at a time, and no review, fix or check agents per step.
+- While building, run only the unit tests near the change, plus at most the e2e spec for the screen touched, desktop
+  only (`npx playwright test e2e/<file>.spec.ts --project desktop`). No full e2e, phone runs or browser suites
+  until the end.
+- At the end: one review, one fix round, then one full verification (typecheck, unit tests, the browser suites,
+  Magnetic's full e2e on both projects) and one fix round for real failures.
+- No migrations, data moves or backwards compatibility.
 
 ### Adding a StateUI component (stateui-components)
 1. `components/<group>/<kebab>/` with `<kebab>.state.json`, `.view.html`, `.view.css`, `.controller.ts` and
@@ -121,8 +131,9 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
   (`npx npm@10 install --package-lock-only`) or keep the last lock that built plus the new entries.
 
 ## Design docs (`docs/design/`)
-- One doc per feature: `Status:`, "Asked for on <date>:" quoting the owner's words, the design, `## Decisions`, and
-  `## As built` listing files and tests once built. Later asks are quoted where they change it; owner decisions are
+- One doc per feature: `Status:`, "Asked for on <date>:" quoting the owner's words, a short design (a page, not a
+  full Risks and Stages treatment), `## Decisions` only for the owner's real choices, and `## As built` listing
+  files and tests, written once when the work is finished. Later asks are quoted where they change it; owner decisions are
   cited inline ("(owner, 2026-11-06)"). Milestones: Magnetic M1–M8 (M8 stages N1–N6), hosting H1–H4, Postgres P1–P7,
   statenet S1–S6.
 - Write docs as the code is now, and update them with the code. Remove what describes removed code instead of marking
