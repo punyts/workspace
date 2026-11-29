@@ -1,0 +1,97 @@
+# Magnetic as boards: a rail, one board that nests, and shared parts
+
+Status: designed (2026-11-28), not built. The direction is chosen; the open questions below are the owner's.
+
+Asked for on 2026-11-28:
+
+> Let's re-imagine the ui. We have this nice and flexible editor diagram. It has a way to navigate between screens and
+> state and themes and localiztion. If I think about that, there is only one thing in there that is specific to the
+> application we're editing; screens. Themes and logic are their own branch. Locale is another. What if we make the
+> user's profile a diagram, we could include their usage. We could make the org a diagram, with apps an settings.
+
+Then "Could you create 3 designs using html". The three were A (one map: the org board), B (a rail and boards: your
+profile) and C (a path and uses: an app's screens), with derivations: a hub layout, the three combined (ABC) and a
+phone list. The owner chose ABC: "I like ABC. Let's see what each screen in this paradigm looks like". The eight screens
+are artboards S1 to S8 on the design canvas (https://claude.ai/artifact/65RuaVyEu2K1ae4dyetAsD, private to the owner).
+
+## The problem
+The editor is organised around one app. Its views (Screens, Statenet, Theme, Logic, Locale) sit side by side as if each
+belonged to that app, but only screens do. A theme or a logic module is an owner's part that several apps use
+(`uses` in the app document), and editing it in one app's Theme view changes the others without the editor showing
+that. The profile and the org are plain pages and tabs (Your apps, [magnetic-home.md](magnetic-home.md); org settings,
+[magnetic-orgs-and-invites.md](magnetic-orgs-and-invites.md)), apart from the boards that
+[magnetic-zoom.md](magnetic-zoom.md) telescopes through.
+
+## The design
+Every page has the same frame:
+
+- **Top bar:** the logo, a breadcrumb that is the address (You › Northwind › Orders desk › Home), Find, and the actions
+  of the level (New app; Preview and Publish in an app).
+- **Rail** (left, 240 px): the person (their profile board), then each org they belong to with its role, and under the
+  current org its admin pages: Board, People, Plan and billing, Sign-in and domains. At the bottom, the agent-use meter.
+- **Board** (centre): a StateUI `viewport` around a diagram, as Statenet and the screens board are now
+  ([magnetic-statenet-diagram.md](magnetic-statenet-diagram.md), [magnetic-screens-board.md](magnetic-screens-board.md)).
+- **Panel** (right, 384 px): the selected card, editable: what it is, what it uses, what uses it, and its actions.
+- **Agent box** (bottom of the board): scoped to the selection, shown as a chip ("Orders desk › Home"), so a request
+  applies where the person is looking.
+
+The board nests rather than switching pages. An app opens in place on the org board and shows its screens; zooming into
+a screen edits it. The zoom chords and URLs of [magnetic-zoom.md](magnetic-zoom.md) keep working: each zoom level is a
+breadcrumb level.
+
+Parts used by more than one app are **shared** and drawn in teal, with dashed lines to the apps that use them. Before a
+shared part is saved, the panel names every app the save changes ("Save to 3 apps"), and offers **Copy for one app**.
+
+### The screens
+1. **You** (S1): the person linked to their orgs, their data (personas and instances) and sign-in; a 14-day chart of
+   agent use. The panel: this month's use by org and by app, when the pace reaches the limit, Buy agent use, Set a
+   limit. Replaces the Usage and Profile tabs of Your apps.
+2. **Org board** (S2): the org, its Apps, Themes and logic, and Locale as branches, each with its children. The panel:
+   the org's defaults for new apps (theme, languages, who can publish), this month's numbers, and warnings such as
+   missing translations. Replaces the Apps and Orgs tabs.
+3. **App** (S3): the app's screens as a flow (which screen goes to which) inside the app's frame, and under it the
+   shared parts it uses (theme, logic, locale, data). The panel: who uses the app, its address, the changes not yet
+   published, Publish.
+4. **Screen** (S4): the screen running in its theme, with a strip of the app's screens on one side and the screens it
+   goes to on the other; Desktop or Phone, Light or Dark, and which persona and language it runs as. Selecting a node
+   opens its fields in the panel (label, value, what a press does, look, texts). This is the editor of today, framed.
+5. **Theme** (S5): the theme's colours, type and shape beside a preview of every app that uses it, in that app's modes.
+   The panel edits the tokens and shows contrast warnings.
+6. **Logic** (S6): a machine drawn as states and transitions, and the rules and lookup tables as a list of sentences.
+   Selecting a transition opens the forms of [magnetic-editor-logic-forms.md](magnetic-editor-logic-forms.md) in the
+   panel, with where it is started from and a try on a record.
+7. **Locale** (S7): every text of every app against every language, filtered by app or by "missing only". The panel
+   edits one text in each language and says where it shows.
+8. **People and plan** (S8): a plain page from the rail, not a board: people with role, apps and agent use; the plan
+   and the org's agent budget. The panel invites a person with a role and apps.
+
+On a phone the board becomes its list form: the branches as cards that fold, the breadcrumb at the top and the agent
+box at the bottom.
+
+## Rules and Constraints
+- The frame, the boards and the panels are StateUI documents, as the editor is now; no iframes, no second pan-and-zoom
+  implementation.
+- Every board level, selection and open panel has a URL, and the browser's Back works through them
+  ([magnetic-zoom.md](magnetic-zoom.md)).
+- A save is the same checked write as today, at the page's revision, and a step of Undo and Redo. Showing what a save
+  changes must not change what it writes.
+- The operator's admin pages ([magnetic-admin.md](magnetic-admin.md)) are unchanged; the rail's admin pages are an
+  org's, for its owners.
+- No migrations or kept old pages: Your apps, its tabs and the org settings page are replaced, not kept beside.
+
+## Open questions
+- **Is Locale shared?** The design puts texts at the org, used by several apps, as themes and logic are. Today each app
+  holds its own languages and texts ([magnetic-editor-locale.md](magnetic-editor-locale.md)). Sharing means a text
+  belongs to the owner and an app links it; keeping it per app means the org's Locale is a view across apps.
+- **Where does Statenet go?** It is not drawn in S1 to S8. The choices: a Data branch of the org board, or a board
+  opened from an app's Data card.
+- **The admin pages in the rail:** that People, Plan and billing, and Sign-in and domains are plain pages, while
+  everything a person builds is on a board.
+
+## Stages
+1. **R1, the frame:** the top bar, the rail and the panel around the existing boards; the breadcrumb as the address.
+2. **R2, You and the org board:** S1 and S2 replace Your apps; S8 replaces the org settings page.
+3. **R3, nesting:** an app opens in place on the org board (S3), and a screen zooms into the editor (S4).
+4. **R4, shared parts:** teal shared cards with lines to their apps; "Save to N apps" and Copy for one app; S5 and S6.
+5. **R5, Locale across apps** (S7), after the open question is answered.
+6. **R6, the phone list form.**
