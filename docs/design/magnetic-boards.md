@@ -182,20 +182,38 @@ endpoints on raised events.
   when N changed), Copy for one app, Share. Tests: `locale/board.test.ts`, `locale/locale.test.ts`,
   `e2e/m2-locale.spec.ts`, stateui-app's `src/core/locale/ownerLocale.test.ts`.
 
+- **The visual match** (asked for on 2026-11-28: "make sure its pixel perfect with your design"): sizes, colours,
+  type and spacing are measured from the source of `docs/design/boards/*.dc.html` (never from a picture of it) and set in
+  the page documents and the magnetic2 theme (`theme.ts`, `board/cards.ts`, `parts/look.ts`, `app/look.ts`,
+  `org/look.ts`), never in a script. What a document could not say went into stateui-components as tokens or options:
+  chip, badge, link `plain`, list `fit`, menuItem tokens, panel `dashed` and `landmark`/`_label` (the breadcrumb is a
+  navigation panel named "Where you are"), field tokens, and the tree diagram's bus edges, own places and level sizes.
+  Panels inside a raised card set `color.surface.base` (to the card's surface, or transparent), so a flat inner panel
+  does not paint a dark box.
+- **Harness:** `e2e/m2-shoot.mjs <port> <out> [screens] [--phone]` starts the e2e server from `dist`, seeds the sample
+  owner of `e2e/m2-sample.ts` (orgs, apps, parts, a locale table, people) and screenshots every artboard's page, desktop
+  at 1440x900 and phone at 390x844, to read side by side with the artboard's source.
+
+Still differs from the artboards:
+- Fonts: Inter and Space Grotesk are not shipped, so text falls back to the system face and runs a little wider.
+- S3 (app board) is the tree diagram's curved flow with dashed stubs, not the artboard's grouped frame of screens.
+- S5 (Theme) shows the apps' previews empty.
+- S6 (Logic) lists five rows in the Rules card where the artboard shows three.
+- S7 (Locale) has more rows than the artboard, shows keys where it shows display names, and a "Share with every app"
+  link under the foot.
+- Cards and lists show slugs where the artboards show display names, where the sample has no title.
+- The org board's phone list rows overlap and the root's subtitle is clipped.
+
 Not done:
 - The current pages (Your apps, the org settings page, the editor) are not replaced; `/m2` runs beside them.
-- Publish is not in the top bar: an app has Preview only.
-- The agent box is not focused from the app and screen boards (`page.focus`), and not offered on the org board.
-- S4's panel does not edit a node's value, press, look, a text per language or the persona it runs as.
 - S10 does not show an instance's language, mode or drafts, personas by org, or instances as leaves on S1.
 - Undo of an agent turn writes the owner's parts directly, not through the `ui_*` tools, and checks edit on the app
   only.
 - The rule that folds the phone list lives in the client; the breadcrumb's words come from the server
   (`frameData.ts`).
 - The org board's phone list is its own list, not `phoneList`.
-- Nesting in place (an app opening on the org board) and the zoom chords are not built: each level is its own URL.
+- Nesting in place (an app opening on the org board) is not built: each level is its own URL.
 - Sign-in and domains' SCIM actions call `OrgScim` beside the org settings page's, not one shared route.
-- The m2 e2e specs fail 13 of 40 (2026-11-29). Desktop: Save to every app leaves "changes not saved" showing; Copy
-  for one app does not move to the copy's URL; picking `add` on the screen board does not fill the panel's Label.
-  Phone: the top bar and the agent card cover the boards' controls (clicks time out), the rail needs the menu opened,
-  the same three parts and screen failures, and dev sign-in of dave answers 403 in the Locale specs.
+- On a phone a page's main area does not scroll inside its half of the screen, so the right panel and the phone list
+  cover what runs past it: Make a SCIM token on Sign-in and domains, and the app board's diagram cards. Two phone e2e
+  tests fail on it (`m2-person` SCIM and `m2-app` open a screen from its card, 2026-11-29).
