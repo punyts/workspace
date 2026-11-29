@@ -264,11 +264,11 @@ it emits changes").
   is marked.
 
 **Editing is in place:** pressing a cell turns it into a field. Enter saves and Escape or leaving the field cancels.
-- **The All modes column** writes a base token. Emptying it removes the token.
+- **A mode's own value wins over the base**, as the runtime layers them.
+- **The All modes column** writes a base token and removes that token from each mode overlay the theme writes, so
+  every mode the theme writes takes the value. A shipped mode the theme does not write stays as shipped. Emptying it
+  removes the token.
 - **A mode column** writes that mode's overlay, adding the overlay when the theme lacks it.
-- **The base wins over a mode's overlay**, as the runtime merges them. So a per-mode value for a token the base sets
-  moves the base value into every other mode's overlay, then removes it from the base. The other modes keep showing
-  what they showed.
 - A write that leaves text and surface below AA names the failing pairs in the status line.
 
 **A theme other apps use** says so in an ask bar at the top: "Other apps use this theme too: Orders. Edit it for all of
