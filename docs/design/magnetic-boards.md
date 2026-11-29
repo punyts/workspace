@@ -1,6 +1,6 @@
 # Magnetic as boards: a rail, one board that nests, and shared parts
 
-Status: designed (2026-11-28), not built. The direction is chosen; the open questions below are the owner's.
+Status: designed (2026-11-28), not built. The direction and shared Locale are chosen; two questions remain.
 
 Asked for on 2026-11-28:
 
@@ -79,10 +79,14 @@ box at the bottom.
   org's, for its owners.
 - No migrations or kept old pages: Your apps, its tabs and the org settings page are replaced, not kept beside.
 
+## Decisions
+- **Locale is shared at the org** (owner, 2026-11-28: "Shared at the org"). Languages and texts are an owner's part,
+  as themes and logic are: a text belongs to the org and an app links it, so one translation serves every app that
+  shows it. Today each app holds its own languages and texts
+  ([magnetic-editor-locale.md](magnetic-editor-locale.md)); that is replaced, with no migration. A text used by more
+  than one app is a shared part: teal, with "Save to N apps" and Copy for one app.
+
 ## Open questions
-- **Is Locale shared?** The design puts texts at the org, used by several apps, as themes and logic are. Today each app
-  holds its own languages and texts ([magnetic-editor-locale.md](magnetic-editor-locale.md)). Sharing means a text
-  belongs to the owner and an app links it; keeping it per app means the org's Locale is a view across apps.
 - **Where does Statenet go?** It is not drawn in S1 to S8. The choices: a Data branch of the org board, or a board
   opened from an app's Data card.
 - **The admin pages in the rail:** that People, Plan and billing, and Sign-in and domains are plain pages, while
@@ -93,5 +97,5 @@ box at the bottom.
 2. **R2, You and the org board:** S1 and S2 replace Your apps; S8 replaces the org settings page.
 3. **R3, nesting:** an app opens in place on the org board (S3), and a screen zooms into the editor (S4).
 4. **R4, shared parts:** teal shared cards with lines to their apps; "Save to N apps" and Copy for one app; S5 and S6.
-5. **R5, Locale across apps** (S7), after the open question is answered.
+5. **R5, Locale at the org** (S7): languages and texts move from the app to an owner's locale part that apps link.
 6. **R6, the phone list form.**
