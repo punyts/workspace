@@ -1,11 +1,7 @@
 # Logic as forms in the editor
 
-Status: being built. The pure core is in: `magnetic/src/http/logicForms.ts` and its test (magnetic 6adb844), with
-`unitForm`/`unitLines`/`unitValue`, `fitsNot`, `logicPlaces`, `unitChosen`/`unitAdded`/`unitMoved`/`unitRemoved` and
-`LOGIC_FORMS_JS`, for all five kinds (12 of the example app's 15 units fit; the other three name why). Also in (magnetic
-670d900): GET `/edit/<id>/scope` without `path` answers the app scope (screens, datasets, every part with its
-properties, unitNames, results), and GET views/logic carries a `functions` array. Not yet built: the SidePage unit part, the `unitEditor` wiring in `views.ts`, the `views.logic.*` texts in
-`text.ts`, and logic saves in the inspector's Undo history. Build on `logicForms.ts`; do not write a second one.
+Status: built, F1 to F5 (2026-11-28). Not run yet: the e2e specs (`e2e/logic-forms.spec.ts`, the by-hand Logic step);
+this stage ran unit and route tests only (owner, 2026-11-28). See As built.
 
 Asked for on 2026-11-26: "it would be good for you to articulate the editor like a human would and see if you can do
 everything you need to make an app. Screens, Theme, Statenet, Logic, and even Locale"
@@ -30,7 +26,9 @@ A person makes and edits every logic unit of their app in the Logic view's side 
 A form holds exactly what it can write back. A unit the form cannot hold (a `query` command, a condition that is a
 list, an object value) opens as JSON, as today, with a line that names the part the form does not hold. **Edit as
 JSON** is always one press away, and **Back to the form** returns when the JSON still fits. Every save is the one
-`POST views/logic` it is today, at the page's revision, checked by `ui_logic_write`. No library changes.
+`POST views/logic` it is today, at the page's revision, checked by `ui_logic_write`, and is a step of the
+inspector's Undo and Redo. One library change: stateui-app exports `LOGIC_COMMAND_SHAPES`, which `readLogic` and the
+forms both read.
 
 ## Where things stand
 Checked in the code on 2026-11-28.
@@ -92,8 +90,8 @@ value the form does not hold. Then:
 
 - **It fits:** the side panel shows the form. Edit as JSON shows the JSON the form would write now, in the code part.
 - **It does not fit:** the side panel shows the JSON as today, with a note "The form does not show {part}; edit it as
-  JSON" ({part} in words: "a query", "a condition with several values", "an object value"). Back to the form is
-  hidden.
+  JSON" ({part} in words: "a query", "a condition with several values", "an object value"). Back to the form shows
+  and, pressed, says the same note again while the JSON does not fit.
 - **From the JSON:** Back to the form parses the text; when it fits, the form is drawn from it, otherwise the note
   says why and the text stays.
 
@@ -103,22 +101,40 @@ compare with it, since `lookup('name', inputs…)` reads a table's inputs by pos
 not show: a unit with a key the form has no line for does not fit.
 
 Nothing is written until Save. Save sends the whole unit (`unitValue`) as one `POST views/logic` with the page's
-revision. A new unit opens as an empty form and is written on its first Save, so the templates leave `views.ts`.
+revision. A new unit opens as an empty form and is written on its first Save, so the templates leave `views.ts`. A
+name a unit of the group already has is refused before the form opens (`views.unitTaken`).
+
+Asked for on 2026-11-28: "Logic saves from the forms go into the inspector's multi-step Undo/Redo history". A save,
+a move between lanes and a delete each record `unitStep(what, unit, value, held)` (`src/http/history.ts`): forward
+sets the unit as saved, back sets it as it was, and a unit that was new is removed. The views page keeps the step
+through `shell.keepLogicStep` before the revision moves on, so the step joins the stacks the inspector's other writes
+use (`recorded`, 20 steps); Undo and Redo send a unit step through `POST views/logic` (`sendUnits` in `inspect.ts`)
+and the Logic view reads its logic again (`shell.logicReplayed`). Undo and Redo show where they always do, in the
+inspector's properties: in the Logic view they are reached with Ctrl+Z and Ctrl+Shift+Z or once a part is selected.
+
+### The command shapes
+Asked for on 2026-11-28: "stateui-app exports a table of command shapes that both readLogic and the forms read".
+`LOGIC_COMMAND_SHAPES` (`stateui-app/src/core/logic/types.ts`) gives each command the keys it `needs` and the keys
+it `takes`. `readLogic` refuses a missing needed key (`"call" needs "as"`) and a command key the command does not
+take (`"toggle" does not take "value"`), both `SUI-LOGIC-SHAPE`; the forms' `sentenceKeys` reads `takes` to know
+which keys a sentence holds (a navigate's `value`, its params, stays JSON). The page script carries the table as JSON
+at the head of `LOGIC_FORMS_JS`.
 
 ### Lines
-The form is a flat, ordered list of **lines** in the side panel's `$.data.part.unitLines`, drawn by one `list` whose
-row template holds one control of each kind, each hidden by its row's flag:
+The form is a flat, ordered list of **lines** in the side panel's `$.data.unit.unitLines`, drawn by one `list`
+(row height `xl`) whose row template holds one control of each kind, each hidden by its row's flag:
 
 | Kind | Control | Holds |
 |---|---|---|
 | `heading` | text, with Add, Move up and Remove buttons where the group allows | a group: "When", "Do", "Transition 2", "Row 3", "Inputs" |
 | `choice` | `selectField` with the row's `options` | a closed choice: a sentence, a part, a dataset, a field, a state, a bucket |
 | `text` | `textField` | a name, a literal text, an expression, a reason |
-| `number` | `textField` of type number | a number literal, a delay in seconds, a cache size |
+| `number` | `textField`, read as a number on Save | a number literal, a delay in seconds, a cache size |
 | `toggle` | `switch` | a boolean literal |
 | `note` | text | what a line needs, a refusal at this place |
 
-A line is `{ id, kind, label, value, options?, path, note? }`; `path` is where in the unit it writes
+A line is `{ id, key, kind, label, value, path, role?, options?, words?, … }` (`FormLine`); the page shows it as a
+row with one control, a choice's options keyed `o1`, `o2`… and a first option "Choose…". `path` is where in the unit it writes
 (`do.1.target`), so `unitValue` builds the unit from the lines in order and a refusal (`statePath` of an error under
 the unit) lands on its line. The ids are generated (`l1`, `l2`…) and never integer-like.
 
@@ -262,7 +278,8 @@ does not hold. The form for them is a later step (Decisions).
 - `GET views/logic` adds `functions`: `{ path, kind, summary, runs, inputs, outputs }` for the compute and effect
   functions of the app's sides, from the same function catalog `viewInfo.ts` reads. Names and schemas only.
 - `POST views/logic` is unchanged: one unit set or removed at the page's revision; 400 shows the first error on its
-  line, 409 says `views.changedElsewhere`, reads again, and keeps the lines as typed.
+  line (the line whose path is the longest prefix of the error's `statePath` under the unit, "{label}: {message}"),
+  409 says `views.changedElsewhere`, reads again, and keeps the lines as typed.
 
 ### Changes by file (when built)
 - magnetic `src/http/logicForms.ts` (new): `unitForm`, `unitValue`, `logicPlaces`, `fitsNot`, the sentences and their
@@ -308,8 +325,9 @@ magnetic unit:
 - A sweep in the same file: every trigger choice, condition and sentence, built by the form over a fixture app with a
   dataset, a model binding, named parts and a compute and an effect function, passes `readLogic` with no error and no
   warning; each table the form's Add a row starts has no gap.
-- A corpus test: the units of the example apps and stateui-app's logic test fixtures each either fit and round-trip,
-  or name what they hold that the form does not.
+- A corpus test: the units of the example app's `logic.json` each either fit and round-trip, or name what they hold
+  that the form does not. stateui-app keeps its logic test units inline in its tests, not as fixtures, so they are not
+  part of the corpus.
 - `src/inspector/editInfo.test.ts`: `appScopeOf` lists parts of every tree with `unique`, the results of rules and
   machines, and nothing under `$.server`.
 - `src/server/inspectRoutes.test.ts`: `/scope` without `path` answers the app scope. `src/server/viewRoutes.test.ts`:
@@ -369,8 +387,10 @@ Not settled by reading; each is settled by the test or spike named, at the start
 9. **Templates.** Recommendation: remove `UNIT_TEMPLATES`; a new unit is an empty form and is written on its first
    Save, which fixes the refused table and compute templates. A new unit chosen as JSON starts from what the empty form
    would write once filled.
-10. **Undo.** Recommendation: none for logic, as in links-and-presses; a unit's removal keeps its confirm, and lines
-    removed in a form are not written until Save.
+10. **Undo.** A logic save, move or delete is a step of the inspector's Undo and Redo (owner, 2026-11-28, replacing
+    "none for logic"); a unit's removal keeps its confirm, and lines removed in a form are not written until Save.
+11. **Command shapes.** stateui-app exports `LOGIC_COMMAND_SHAPES`, read by `readLogic` and the forms (owner,
+    2026-11-28); `readLogic` now also refuses a key a command does not take.
 
 ## Rules and Constraints
 - Every write is `ui_logic_write` through `POST views/logic` with the page's one revision. No route writes a unit's
@@ -378,8 +398,8 @@ Not settled by reading; each is settled by the test or spike named, at the start
 - Everything a form writes validates with no error and no warning; the sweep test enforces it. A refusal shows the
   first error on its line, in the person's words where `text.ts` has them, otherwise the catalog message.
 - A form never drops or rewrites a key it does not show (the round trip); a unit it cannot hold opens as JSON.
-- The logic commands, the trigger keys and the error codes are closed lists; this feature adds to none of them and
-  changes no library.
+- The logic commands, the trigger keys and the error codes are closed lists; this feature adds to none of them. Its
+  one library change is `LOGIC_COMMAND_SHAPES`, which states what each command needs and takes.
 - No events: what a press does on the server is a unit on `#name.pressed`. Names are the inspector's to give.
 - `$.server` never reaches a choice list, an answer or a log. No state value is logged. Error messages name paths
   and names, never values.
@@ -391,6 +411,35 @@ Not settled by reading; each is settled by the test or spike named, at the start
 - No engine identifier is shown raw: commands, triggers, kinds and buckets are words; a path is shown in the
   chooser's words.
 - Every control works in the 320px side panel: one control per line, labelled buttons.
+- Every logic save goes through the inspector's history (`unitStep`), so Undo can take it back.
 - Every text exists in English, German, French and Spanish, typed against `EN`.
 - No backwards compatibility: the JSON-only editor and the templates are replaced, not kept beside the form.
 - Each stage carries CHANGELOG entries with the covering test, and the docs describe the code as it then is.
+
+## As built
+Built 2026-11-28, F1 to F5 in one pass.
+
+- stateui-app: `LOGIC_COMMAND_SHAPES`, `LogicCommandShape` and `LogicCommandKey` in `src/core/logic/types.ts`,
+  exported from `/core`; `readLogic` (`src/core/logic/read.ts`) reads it. Test: `src/core/logic/logic.test.ts`
+  ("should refuse a key a command does not take and one it needs missing, by LOGIC_COMMAND_SHAPES").
+- magnetic `src/http/logicForms.ts`: the forms of all five kinds (`unitForm`, `unitLines`, `unitValue`,
+  `unitChosen`, `unitAdded`, `unitMoved`, `unitRemoved`, `logicPlaces`, `formSteps`), numbered headings
+  (`words`), sentence keys from `LOGIC_COMMAND_SHAPES`; `LOGIC_FORMS_JS` in the views page script. Tests:
+  `src/http/logicForms.test.ts` (the round trips, the does-not-fit cases, filled-in forms, the example app's corpus,
+  and "every choice of the forms": each trigger, condition and sentence and a table Add a row starts, through
+  `readLogic` with no error or warning).
+- magnetic `src/http/history.ts`: `unitStep` and `HistoryWrite.units`; `src/http/inspect.ts`: `sendUnits`, unit
+  steps in `replay`, `shell.keepLogicStep` and `shell.inspectPart`. Tests: `src/http/history.test.ts`.
+- magnetic `src/side/SidePage.ts`: the `unit` namespace and `unitPart` (made-by line with Open in the inspector, the
+  note, the `unitLines` list, Save, Edit as JSON, Back to the form) and its hearing. Test: `src/side/SidePage.test.ts`.
+- magnetic `src/http/views.ts`: `unitEditor` (form or JSON, module units read only), `drawUnit`, `lineRow`,
+  `unitActs`, `saveUnit` with `expressionRefusal` and `refusalAtLine`, `madeByOf`, `scopeForForms`; `writeUnit`
+  records a `unitStep`; `UNIT_TEMPLATES` removed; `doesText` names a table's and compute's inputs and outputs.
+- magnetic `src/http/text.ts`: the `views.logic.*` keys and `views.unitTaken` in English, German, French and
+  Spanish.
+- e2e, written and not run in this stage: `e2e/logic-forms.spec.ts` (F1 to F5; F5 opens a compute naming a function
+  the e2e server does not install, since it installs none), `e2e/build-by-hand.spec.ts` (its Logic rule made with
+  the form), `e2e/views.spec.ts` (its JSON rule typed after Edit as JSON).
+
+Known limits: Undo and Redo buttons show only in the inspector's properties, so in the Logic view they need a part
+selected or the keyboard. The by-hand doc's table and Gaps line about JSON are not updated here.
