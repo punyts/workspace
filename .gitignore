@@ -17,3 +17,5 @@ stateui-3d/
 magnetic/
 example/
 stateui-pg/
+# Build and test output saved locally
+*.log
