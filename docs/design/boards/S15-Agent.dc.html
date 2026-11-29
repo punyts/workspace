@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent turn</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#131418}
+a{color:#b3a8ff}a:hover{color:#d4ceff}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #131418; color: #ececf1; font-family: Inter, system-ui, sans-serif; font-size: 14px">
+<div style="position: absolute; left: 240px; top: 56px; width: 816px; height: 844px; background-color: #17181d; background-image: radial-gradient(#2a2c36 1px, transparent 1px); background-size: 24px 24px"></div>
+
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 56px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; gap: 20px; background: #131418; border-bottom: 1px solid #262833">
+<div style="display: flex; align-items: center; gap: 10px; width: 196px">
+<span style="width: 28px; height: 28px; border-radius: 8px; background: #7c66f2; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"><path d="M6 4v8a6 6 0 0 0 12 0V4"></path><path d="M6 8h4M14 8h4"></path></svg></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">Magnetic</span>
+</div>
+<nav aria-label="Where you are" style="display: flex; align-items: center; gap: 8px; color: #a3a5b4">
+<a href="#" style="text-decoration: none">Northwind</a><span aria-hidden="true">›</span>
+<a href="#" style="text-decoration: none">Orders desk</a><span aria-hidden="true">›</span>
+<span style="color: #ececf1; font-weight: 600">Home</span>
+</nav>
+<div style="flex: 1"></div>
+<label style="display: flex; align-items: center; gap: 8px; width: 260px; height: 36px; box-sizing: border-box; padding: 0 12px; border: 1px solid #30333d; border-radius: 8px; background: #1b1c22; color: #a3a5b4">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Find</span>
+<input type="search" placeholder="Find an app, screen or text" style="flex: 1; min-width: 0; background: transparent; border: 0; color: #ececf1; font: inherit; outline: none">
+</label>
+<button style="height: 36px; padding: 0 14px; border: 1px solid #30333d; border-radius: 8px; background: transparent; color: #ececf1; font: 500 13px Inter, sans-serif">Preview</button>
+<button style="height: 36px; padding: 0 16px; border: 0; border-radius: 8px; background: #7c66f2; color: #ffffff; font: 600 13px Inter, sans-serif">Publish</button>
+</div>
+<nav aria-label="Profile and orgs" style="position: absolute; left: 0; top: 56px; width: 240px; height: 844px; box-sizing: border-box; padding: 20px 12px; display: flex; flex-direction: column; gap: 4px; background: #131418; border-right: 1px solid #262833">
+<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ececf1; "><span style="width: 28px; height: 28px; border-radius: 14px; background: #2e2a4f; color: #d4ceff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">AV</span><span style="line-height: 17px"><b style="font-size: 13px">Avery</b><br><span style="color: #a3a5b4; font-size: 12px">Your profile</span></span></a>
+<span style="margin: 16px 10px 6px; color: #74768a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em">Orgs</span>
+<a href="#" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #ececf1; font-weight: 600">Northwind <span style="color: #a3a5b4; font-weight: 400; font-size: 12px">owner</span></a>
+<a href="#" aria-current="page" style="display: flex; justify-content: space-between; padding: 7px 10px 7px 24px; border-radius: 8px; text-decoration: none; background: #221f3a; color: #ececf1; font-weight: 600; font-size: 13px">Board<span style="color: #a3a5b4; font-weight: 400"></span></a>
+<a href="#" style="display: flex; justify-content: space-between; padding: 7px 10px 7px 24px; border-radius: 8px; text-decoration: none; color: #a3a5b4; font-size: 13px">People<span style="color: #a3a5b4; font-weight: 400">6</span></a>
+<a href="#" style="display: flex; justify-content: space-between; padding: 7px 10px 7px 24px; border-radius: 8px; text-decoration: none; color: #a3a5b4; font-size: 13px">Plan and billing<span style="color: #a3a5b4; font-weight: 400"></span></a>
+<a href="#" style="display: flex; justify-content: space-between; padding: 7px 10px 7px 24px; border-radius: 8px; text-decoration: none; color: #a3a5b4; font-size: 13px">Sign-in and domains<span style="color: #a3a5b4; font-weight: 400"></span></a>
+<a href="#" style="display: flex; justify-content: space-between; padding: 8px 10px; margin-top: 4px; border-radius: 8px; text-decoration: none; color: #ececf1">Beta lab <span style="color: #a3a5b4; font-size: 12px">editor</span></a>
+<a href="#" style="display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #a3a5b4">+ New org</a>
+<div style="flex: 1"></div>
+<div style="padding: 14px; border-radius: 12px; background: #1f2128; border: 1px solid #30333d; display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; justify-content: space-between; font-size: 13px"><b>Agent use</b><span style="color: #a3a5b4">$412 / $500</span></span>
+<span style="height: 6px; border-radius: 3px; background: #2a2c36"><span style="display: block; width: 82%; height: 6px; border-radius: 3px; background: #f2c14e"></span></span>
+<span style="color: #a3a5b4; font-size: 12px">Resets on 1 December</span>
+</div>
+</nav>
+<div style="position: absolute; left: 272px; top: 88px; width: 168px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; flex-direction: column; justify-content: center; background: #1f2128; border: 1px solid #30333d; border-radius: 12px; border-radius: 10px; position: absolute"><span style="line-height: 17px"><b style="font-size: 13px">Home</b><br><span style="color: #a3a5b4; font-size: 12px">chart added</span></span><span style="position: absolute; right: 8px; top: -9px; padding: 1px 7px; border-radius: 999px; background: #7c66f2; color: #fff; font-size: 10.5px; font-weight: 600">changed</span></div>
+<div style="position: absolute; left: 456px; top: 88px; width: 168px; height: 72px; box-sizing: border-box; padding: 6px 14px; display: flex; align-items: center; gap: 10px; background: #1f2128; border: 1px solid #30333d; border-radius: 12px"><span style="line-height: 17px"><b style="font-size: 13px">Orders</b><br><span style="color: #a3a5b4; font-size: 12px">list</span></span></div>
+<div style="position: absolute; left: 640px; top: 88px; width: 168px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; flex-direction: column; justify-content: center; background: #1f2128; border: 1px solid #30333d; border-radius: 12px; border-radius: 10px; position: absolute"><span style="line-height: 17px"><b style="font-size: 13px">Order rules</b><br><span style="color: #a3a5b4; font-size: 12px">weekly count</span></span><span style="position: absolute; right: 8px; top: -9px; padding: 1px 7px; border-radius: 999px; background: #7c66f2; color: #fff; font-size: 10.5px; font-weight: 600">changed</span></div>
+<div style="position: absolute; left: 824px; top: 88px; width: 168px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; flex-direction: column; justify-content: center; background: #1f2128; border: 1px solid #30333d; border-radius: 12px; border-radius: 10px; position: absolute"><span style="line-height: 17px"><b style="font-size: 13px">Locale</b><br><span style="color: #a3a5b4; font-size: 12px">2 texts</span></span><span style="position: absolute; right: 8px; top: -9px; padding: 1px 7px; border-radius: 999px; background: #7c66f2; color: #fff; font-size: 10.5px; font-weight: 600">changed</span></div>
+<div style="position: absolute; left: 272px; top: 184px; width: 752px; height: 684px; box-sizing: border-box; display: flex; flex-direction: column; background: #1f2128; border: 1px solid #30333d; border-radius: 12px; border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); overflow: hidden"><div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #30333d"><b style="flex: 1">Agent · Orders desk</b><span style="color: #a3a5b4; font-size: 12px">this turn $0.12</span><span style="padding: 4px 10px; border-radius: 8px; border: 1px solid #30333d; font-size: 12px">Undo this turn</span><span style="color: #a3a5b4">✕</span></div>
+<div style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+<div style="align-self: flex-end; max-width: 82%; padding: 10px 14px; border-radius: 12px; background: #2e2a4f; line-height: 20px; font-size: 13.5px"><span style="display: block; color: #a3a5b4; font-size: 11px; margin-bottom: 2px">You · 2 min ago</span>Make the Home screen show more about the whole week.</div>
+<div style="align-self: flex-start; max-width: 82%; padding: 10px 14px; border-radius: 12px; background: #1b1c22; line-height: 20px; font-size: 13.5px"><span style="display: block; color: #a3a5b4; font-size: 11px; margin-bottom: 2px">Agent</span>Which would help most: orders by day, money by day, or both?</div>
+<div style="align-self: flex-end; max-width: 82%; padding: 10px 14px; border-radius: 12px; background: #2e2a4f; line-height: 20px; font-size: 13.5px"><span style="display: block; color: #a3a5b4; font-size: 11px; margin-bottom: 2px">You</span>Orders by day, and how many were late.</div>
+<div style="align-self: flex-start; max-width: 82%; padding: 10px 14px; border-radius: 12px; background: #1b1c22; line-height: 20px; font-size: 13.5px"><span style="display: block; color: #a3a5b4; font-size: 11px; margin-bottom: 2px">Agent</span>Done. On Home there is a chart of orders by day for this week, with late orders in amber. The count comes from a new value in Order rules, so Field log can use it too. I added the two new texts in German; French is still missing.</div>
+<div style="align-self: flex-start; display: flex; gap: 6px"><span style="padding: 5px 10px; border-radius: 999px; background: #1f2128; border: 1px solid #30333d; font-size: 12px; white-space: nowrap">Home › Chart</span><span style="padding: 5px 10px; border-radius: 999px; background: #1f2128; border: 1px solid #30333d; font-size: 12px; white-space: nowrap">Order rules › Weekly count</span><span style="padding: 5px 10px; border-radius: 999px; background: #2a2414; border: 1px solid #6b5a2a; color: #f2d58a; font-size: 12px; white-space: nowrap">Locale › 2 texts</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid #30333d"><span style="padding: 4px 10px; border-radius: 999px; background: #2e2a4f; color: #d4ceff; font-size: 12px; font-weight: 600">Orders desk › Home</span><span style="flex: 1; color: #74768a">Ask a follow-up</span><span style="width: 40px; height: 40px; border-radius: 10px; background: #7c66f2; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div></div>
+
+<aside aria-label="What this turn changed" style="position: absolute; left: 1056px; top: 56px; width: 384px; height: 844px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 18px; background: #131418; border-left: 1px solid #262833">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a3a5b4; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">This turn</span><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">3 changes</h2></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600">In Orders desk</span><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #1b1c22"><span>Home</span><span style="color: #a3a5b4; font-size: 12px; text-align: right">added a chart</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600">Shared with other apps</span><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #17302d"><span>Order rules</span><span style="color: #7fd6cc; font-size: 12px; text-align: right">added Weekly count</span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #17302d"><span>Locale</span><span style="color: #f2d58a; font-size: 12px; text-align: right">2 texts, French missing</span></div></div>
+<p style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #221f3a; color: #d4ceff; font-size: 13px; line-height: 19px">Order rules is shared with Field log. The new value is there too, but nothing in Field log uses it yet.</p>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600">Earlier turns</span><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #1b1c22"><span>Pack button on Order detail</span><span style="color: #a3a5b4; font-size: 12px; text-align: right">today</span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #1b1c22"><span>Late orders rule</span><span style="color: #a3a5b4; font-size: 12px; text-align: right">yesterday</span></div></div>
+<div style="flex: 1"></div>
+<div style="display: flex; gap: 8px"><button style="flex: 1; height: 44px; border: 0; border-radius: 10px; background: #7c66f2; color: #ffffff; font: 600 14px Inter, sans-serif">Keep</button><button style="flex: 1; height: 44px; border: 1px solid #30333d; border-radius: 10px; background: transparent; color: #ececf1; font: 500 14px Inter, sans-serif">Undo this turn</button></div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

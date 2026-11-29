@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Board on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#131418}
+a{color:#b3a8ff}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #17181d; color: #ececf1; font-family: Inter, system-ui, sans-serif; font-size: 15px; display: flex; flex-direction: column">
+
+<header style="flex: none; padding: 14px 16px 12px; background: #131418; border-bottom: 1px solid #262833; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 8px; background: #7c66f2; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"><path d="M6 4v8a6 6 0 0 0 12 0V4"></path><path d="M6 8h4M14 8h4"></path></svg></span>
+<b style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; flex: 1">Northwind</b>
+<button aria-label="Search" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: #1f2128; color: #ececf1; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<button aria-label="Your profile" style="width: 40px; height: 40px; border-radius: 20px; border: 0; background: #2e2a4f; color: #d4ceff; font: 600 14px Inter, sans-serif">AV</button>
+</div>
+<nav aria-label="Where you are" style="display: flex; align-items: center; gap: 6px; color: #a3a5b4; font-size: 13px">
+<a href="#" style="text-decoration: none">You</a><span aria-hidden="true">›</span><span style="color: #ececf1; font-weight: 600">Northwind</span>
+</nav>
+</header>
+
+<main style="flex: 1; overflow: hidden; padding: 14px 16px 0; display: flex; flex-direction: column; gap: 12px">
+
+<section style="background: #1f2128; border: 1px solid #30333d; border-radius: 14px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3a5b4" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+<b style="flex: 1">Apps</b><span style="color: #a3a5b4; font-size: 13px">3</span>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a3a5b4" stroke-width="2" stroke-linecap="round"><path d="M6 15l6-6 6 6"></path></svg>
+</div>
+<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 44px; border-top: 1px solid #2a2c36; text-decoration: none; color: #ececf1"><span style="flex: 1; line-height: 19px"><b style="font-size: 14px">Orders desk</b><br><span style="color: #a3a5b4; font-size: 13px">5 screens · 2h ago</span></span><span style="padding: 2px 8px; border-radius: 999px; background: #17302d; color: #7fd6cc; font-size: 11px; font-weight: 600">Harbor</span><span aria-hidden="true" style="color: #a3a5b4">›</span></a>
+<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 44px; border-top: 1px solid #2a2c36; text-decoration: none; color: #ececf1"><span style="flex: 1; line-height: 19px"><b style="font-size: 14px">Field log</b><br><span style="color: #a3a5b4; font-size: 13px">3 screens · yesterday</span></span><span style="padding: 2px 8px; border-radius: 999px; background: #17302d; color: #7fd6cc; font-size: 11px; font-weight: 600">Harbor</span><span aria-hidden="true" style="color: #a3a5b4">›</span></a>
+<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 44px; border-top: 1px solid #2a2c36; text-decoration: none; color: #ececf1"><span style="flex: 1; line-height: 19px"><b style="font-size: 14px">Lumen site</b><br><span style="color: #a3a5b4; font-size: 13px">Draft · 2 screens</span></span><span aria-hidden="true" style="color: #a3a5b4">›</span></a>
+</section>
+
+<section style="background: #1f2128; border: 1px solid #30333d; border-radius: 14px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3a5b4" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 0 0 16"></path></svg>
+<b style="flex: 1">Themes and logic</b><span style="color: #a3a5b4; font-size: 13px">5</span>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a3a5b4" stroke-width="2" stroke-linecap="round"><path d="M6 15l6-6 6 6"></path></svg>
+</div>
+<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 44px; border-top: 1px solid #2a2c36; text-decoration: none; color: #ececf1"><span style="display: inline-flex; gap: 2px"><span style="width: 8px; height: 20px; border-radius: 2px; background: #1d4e89"></span><span style="width: 8px; height: 20px; border-radius: 2px; background: #4cc2b5"></span><span style="width: 8px; height: 20px; border-radius: 2px; background: #f2c14e"></span></span><span style="flex: 1; line-height: 19px"><b style="font-size: 14px">Harbor</b><br><span style="color: #7fd6cc; font-size: 13px">Theme · used by 3 apps</span></span><span aria-hidden="true" style="color: #a3a5b4">›</span></a>
+<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 44px; border-top: 1px solid #2a2c36; text-decoration: none; color: #ececf1"><span style="flex: 1; line-height: 19px"><b style="font-size: 14px">Order rules</b><br><span style="color: #a3a5b4; font-size: 13px">Logic · 4 rules, 1 machine</span></span><span aria-hidden="true" style="color: #a3a5b4">›</span></a>
+<a href="#" style="display: block; padding: 10px 14px 12px 44px; border-top: 1px solid #2a2c36; text-decoration: none; color: #a3a5b4; font-size: 13px">3 more</a>
+</section>
+
+<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #1f2128; border: 1px solid #30333d; border-radius: 14px; text-decoration: none; color: #ececf1">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3a5b4" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M9 4v2M6 6c1 4 4 7 7 8M12 6c-1 4-4 7-7 8"></path><path d="M13 20l4-9 4 9M14.5 17h5"></path></svg>
+<b style="flex: 1">Locale</b><span style="color: #f2d58a; font-size: 13px">French 91%</span>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a3a5b4" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+</a>
+
+<a href="#" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: #1f2128; border: 1px solid #30333d; border-radius: 14px; text-decoration: none; color: #ececf1">
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3a5b4" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 2.8 3 6"></path></svg><b style="flex: 1">People and money</b><span style="color: #a3a5b4; font-size: 13px">$412 / $500</span></span>
+<span style="height: 6px; border-radius: 3px; background: #2a2c36"><span style="display: block; width: 82%; height: 6px; border-radius: 3px; background: #f2c14e"></span></span>
+</a>
+
+</main>
+
+<div style="flex: none; padding: 10px 12px 24px; background: linear-gradient(rgba(23,24,29,0), #17181d 30%)">
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; background: #1f2128; border: 1px solid #30333d; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.4)">
+<span style="padding: 3px 8px; border-radius: 999px; background: #2e2a4f; color: #d4ceff; font-size: 11px; font-weight: 600; white-space: nowrap">Northwind</span>
+<label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Ask the agent</span><input type="text" placeholder="Ask the agent" style="flex: 1; min-width: 0; height: 40px; background: transparent; border: 0; color: #ececf1; font: inherit; font-size: 15px; outline: none"></label>
+<button aria-label="Send" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #7c66f2; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

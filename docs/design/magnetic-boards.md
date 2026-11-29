@@ -1,7 +1,7 @@
 # Magnetic as boards: a rail, one board that nests, and shared parts
 
-Status: designed (2026-11-28), not built. The direction, Locale's layers and Statenet's place are chosen; one
-question remains.
+Status: built as magnetic2 under `/m2` beside the current UI (2026-11-28); the current pages are not replaced yet.
+One question remains, and the gaps are listed under As built.
 
 Asked for on 2026-11-28:
 
@@ -66,12 +66,35 @@ shared part is saved, the panel names every app the save changes ("Save to 3 app
 8. **People and plan** (S8): a plain page from the rail, not a board: people with role, apps and agent use; the plan
    and the org's agent budget. The panel invites a person with a role and apps.
 
-On a phone the board becomes its list form: the branches as cards that fold, the breadcrumb at the top and the agent
-box at the bottom.
+9. **Data** (S9): the org's data state: Models (record shapes) and Datasets (records, with the apps that use each),
+   and Connections. The panel: a dataset's fields, who may change it, changes waiting for approval, Open records.
+10. **Your data** (S10): the person's application state: one instance per app, drawn laid over the app's definition,
+    and their personas per org. The panel: what the instance holds (last screen, filters, drafts, language, mode),
+    Open the app, Start over.
+11. **Plan and billing** (S11): a plain page from the rail: the agent budget this month, limits per editor, use by
+    person, payments. The panel buys agent use through Stripe.
+12. **Sign-in and domains** (S12): a plain page from the rail: verified domains, SAML single sign-on, SCIM. The panel
+    sets up SAML.
+13. **Waiting for you** (S13): shares and org invites on the You board as amber cards with Accept/Reject and
+    Join/Decline. The panel: what accepting gives.
+14. **New app** (S14): a dashed card on the org board's Apps branch; the panel describes the app, picks a starter
+    pattern, shows what it uses from the org (theme, data, languages), and makes it with the agent or by hand.
+15. **Agent turn** (S15): the agent box opened as a thread over the board; cards the turn changed are marked. The
+    panel lists the turn's changes, split into the app's and shared parts', with Keep and Undo this turn.
+16. **App settings** (S16): a plain page under the app: name and address, who can open it, connections, inherited
+    languages, Delete. The panel shares the app with people or a link.
+
+On a phone the board becomes its list form (artboard Phone): the branches as cards that fold, the breadcrumb at the
+top and the agent box at the bottom. A screen on a phone (Phone2) shows the screen's preview with the selected node's
+fields in a bottom sheet above the agent box.
 
 ## Rules and Constraints
 - The frame, the boards and the panels are StateUI documents, as the editor is now; no iframes, no second pan-and-zoom
   implementation.
+- Magnetic is edited with itself (owner, 2026-11-28: "We must be able to edit magnetic with itself, so make sure it
+  stays true to the use of stateui"). Every page is a PageSpec in SitePages that an admin edits and publishes from
+  /admin/pages; look, layout, texts and behaviour are in the document, and page scripts only load data into `$.data`
+  and call endpoints on raised events whose `@id`s the page declares as required.
 - Every board level, selection and open panel has a URL, and the browser's Back works through them
   ([magnetic-zoom.md](magnetic-zoom.md)).
 - A save is the same checked write as today, at the page's revision, and a step of Undo and Redo. Showing what a save
@@ -120,3 +143,59 @@ box at the bottom.
 5. **R5, Locale in layers** (S7): component, owner and app texts, resolved nearest first; languages and shared texts
    move from the app to an owner's locale part that apps link.
 6. **R6, the phone list form.**
+
+## As built
+magnetic2 lives in `magnetic/src/magnetic2/` and is served under `/m2` beside the current UI, which is unchanged.
+Every page, the frame included, is a `PageSpec` listed in SitePages, so an admin edits and publishes it from
+/admin/pages. Each page declares its `@id` contract (`required` equals the ids its hearing table names), keeps its
+words in de/fr/es locales, and chooses words for a code in the document (`choice`, `coded`, `countWord` in
+`board/words.ts`): the server sends codes, counts and data, never English. Page scripts load `$.data` and call
+endpoints on raised events.
+
+- **Registry:** `registry.ts` imports each group's `index.ts` (person, org, app, parts, locale) and nothing else;
+  `urls.ts` names every page, its group and URL (`M2_PAGES`, `m2Url`); `routes.ts` serves the pages and chains
+  each group's `/m2/api/<group>/` endpoints. Tests: `registry.test.ts`, `urls.test.ts`, `routes.test.ts`,
+  `pages.test.ts` (every page validates, declares its contract, and has every text in every language).
+- **Frame** (`frame/`, `client.ts`): the top bar with the breadcrumb, the rail (a drawer on a phone, opened from a
+  menu button), the panel and the agent box; the frame mounts each page in an `embeddedApp` through
+  `stateuiHost.pages`, and a screen preview (`m2-app:<id>:<screen>:<mode>:<lang>`) through the app's preview
+  endpoint. `/m2/assets/m2.js` is the thin client. Test: `e2e/m2-frame.spec.ts`.
+- **Boards** (`board/`): one board page (`boardPage`) with a viewport and diagram, a phone list form
+  (`phoneList`, cards that fold), and one card template (`cardTemplate`) whose titles, leads, fact units and answers
+  (Accept/Reject, Join/Decline) are words of the document chosen by code. Tests: `board/board.test.ts`,
+  `board/fold.test.ts`.
+- **Person** (`person/`): You (S1, with Waiting for you, S13), Your data (S10), People (S8), Plan and billing (S11),
+  Sign-in and domains (S12). Tests: `person/person.test.ts`, `e2e/m2-person.spec.ts`.
+- **Org** (`org/`): the org board (S2) with Apps, Themes and logic, Locale and Data branches, New app (S14, through
+  `src/apps/createApp.ts`, the same creation `/new` and an org's apps use, with a starter pattern and the org's
+  `newAppTheme`), and Data (S9). Tests: `org/org.test.ts`, `e2e/m2-org.spec.ts`.
+- **App** (`app/`): the app board (S3, screens as a flow with their links, and the shared parts it uses), the screen
+  (S4, the preview in a mode and language), the agent turn (S15, `app/turns.ts`: a snapshot of the owner's parts but
+  not datasets, Keep and Undo at the revisions the turn left) and App settings (S16, share links). Tests:
+  `app/app.test.ts`, `e2e/m2-app.spec.ts`.
+- **Parts** (`parts/`): Theme (S5) and Logic (S6) with "Save to N apps" and Copy for one app. Tests:
+  `parts/parts.test.ts`, `e2e/m2-parts.spec.ts`.
+- **Locale in layers** (`locale/`, S7): the owner's locale is the table `owner_locale` (edited into
+  `migrations/0001_baseline.sql`; a local database needs `npm run magnetic:reset`, the hosted one a reset by the owner),
+  read by `locale/ownerLocales.ts` and laid under each app's translations when an instance starts by stateui-app's
+  `applyOwnerLocale` (passed to stateui-mcp's `createServices` as `ownerLocale`). Save here, Save to N apps (refused
+  when N changed), Copy for one app, Share. Tests: `locale/board.test.ts`, `locale/locale.test.ts`,
+  `e2e/m2-locale.spec.ts`, stateui-app's `src/core/locale/ownerLocale.test.ts`.
+
+Not done:
+- The current pages (Your apps, the org settings page, the editor) are not replaced; `/m2` runs beside them.
+- Publish is not in the top bar: an app has Preview only.
+- The agent box is not focused from the app and screen boards (`page.focus`), and not offered on the org board.
+- S4's panel does not edit a node's value, press, look, a text per language or the persona it runs as.
+- S10 does not show an instance's language, mode or drafts, personas by org, or instances as leaves on S1.
+- Undo of an agent turn writes the owner's parts directly, not through the `ui_*` tools, and checks edit on the app
+  only.
+- The rule that folds the phone list lives in the client; the breadcrumb's words come from the server
+  (`frameData.ts`).
+- The org board's phone list is its own list, not `phoneList`.
+- Nesting in place (an app opening on the org board) and the zoom chords are not built: each level is its own URL.
+- Sign-in and domains' SCIM actions call `OrgScim` beside the org settings page's, not one shared route.
+- The m2 e2e specs fail 13 of 40 (2026-11-29). Desktop: Save to every app leaves "changes not saved" showing; Copy
+  for one app does not move to the copy's URL; picking `add` on the screen board does not fill the panel's Label.
+  Phone: the top bar and the agent card cover the boards' controls (clicks time out), the rail needs the menu opened,
+  the same three parts and screen failures, and dev sign-in of dave answers 403 in the Locale specs.
