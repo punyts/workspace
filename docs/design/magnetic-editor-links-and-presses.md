@@ -18,7 +18,7 @@ inspector's Properties tab, with choices instead of typed paths, JSON or command
 - a button has a **When pressed** section, and every other event can be given one: an ordered list of actions as
   sentences ("Go to About", "Save a record into Books"), with Add, Move up and Remove;
 - a part gets a **name** (its `@id`) when a control needs one, made from its label; the name is shown once it exists;
-- the last setting change can be taken back with **Undo**.
+- setting changes can be taken back with **Undo** and made again with **Redo**.
 
 "Save a record" is the one sentence that writes logic instead of an `on` entry: a rule that listens to the button's
 `pressed` state. Everything is written through the person's own `ui_nodes_write` and `ui_logic_write`, checked by the
@@ -347,7 +347,9 @@ Rules of the section:
 - What a command needs comes from the shape's `commandNeeds` (stateui-app, set on eleven stateui-components
   components): a `value` command is offered only when `commandValues` gives keys to choose from (so tabs' and
   carousel's `select`, whose keys are children, are not offered), and a `row` command (table `delete`) only through
-  This row. `commandNeeds` is metadata: the validator does not refuse a command written without what it needs.
+  This row. The validator refuses a command written without what it needs (`SUI-ON-NEED`, stateui-app `validateOn`).
+  A command that needs a payload kind (`lookAt`, a viewport's `box` or a map's `place`) is never offered: a sentence
+  gives neither a value nor the event's payload.
 - When `commandValues` names a map property for a command, Value is a choice of that map's keys, starting at the
   first; there is no "Nothing".
 - An existing action the sentences do not cover (`from`, `request.*`, route params, `$row` values, a target the scope
@@ -410,10 +412,12 @@ The rule names are made free against every unit of the app (`/scope` `unitNames`
 rewrite keeps its own names; a rewrite that had no result rule takes the first free result name. Save a record is
 offered beside a rule of another shape on the press and never replaces it.
 
-A source's value is the part's value path: `"#title.value"`, and for a number `"#pages.value"`. An expression cannot
-name a node (`coalesce(#pages.value, null)` is refused as `SUI-LOGIC-EXPRESSION`), so Risk 4's fallback is built: a
-number source is offered only for a required number field, and an optional number field is left out of the record.
-An empty required text field is saved as `""`: the model treats `""` as a value.
+A source's value is the part's value path: `"#title.value"`, and for a number `"#pages.value"`. Risk 4's fallback is
+built: a number source is offered only for a required number field, and an optional number field is left out of the
+record. The press rule guards the source of each required text or number field (`"if": "!empty(#title.value) && …"`,
+an expression that reads the node by reference), so an empty one is never saved, and a third rule,
+`<name>Required`, runs in the browser on the same press and sets each empty guarded field's `error` to `required`.
+The form says so ("Nothing is saved while title is empty …").
 
 Go to a screen and Save a record on one press: a "Go to" in `on` runs in the browser at once, before the save reaches
 the server. The save still reads the fields, because a part's state stays when its screen is left, but the person
@@ -438,17 +442,19 @@ default (Risk 3 held: the transient press reaches the authority and the server's
 and are moved with the Logic view's own button.
 
 ### Undo
-The inspector keeps the inverse of its last setting write and shows **Undo** (`undoLast`) at the top of the
-Properties tab, with what it takes back ("Undo: unlink Value").
+The inspector keeps a stack of the page's last 20 setting writes, each with its inverse, and shows **Undo**
+(`undoLast`) and **Redo** at the top of the Properties tab, each with what it takes ("Undo: Remove", "Redo: Go to a
+screen"). Ctrl+Z and Ctrl+Shift+Z work while focus is not in a text field.
 
 - Covered: a link made, changed or removed (with the literal it replaced), an action added, changed, moved or
-  removed, a name written or changed, a column switched, a default row written, a list's `selectable` set by a link.
+  removed, a name written or changed, a column switched, a default row written, a list's `selectable` set by a link,
+  a translation, and a logic save from the Logic view (`unitStep`, magnetic-editor-logic-forms.md).
 - The inverse is built before the write from what was read: `settings` of `/node` for the selected node, `/scope`
-  for another part touched in the same write (its `@id`, its `selectable`).
-- Undo is one step. It is one `POST /nodes` with the page's revision; a 409 says the app changed elsewhere and drops
-  the step. Any other write of the page replaces or drops it; it does not survive a reload.
-- Not covered: logic. Removing rules asks first with a confirm that names them. Adding, moving and deleting parts
-  keep today's behaviour.
+  for another part touched in the same write (its `@id`, its `selectable`). Undo of a link writes the node back and
+  then each translation the link dropped, one Locale write per language (`linkBack`).
+- A step is replayed with the page's revision. A 409, a write the stack cannot invert (a property, layout or place),
+  a revision the page did not write and a reload empty the stack.
+- Removing rules asks first with a confirm that names them. Adding, moving and deleting parts are not steps.
 
 ### The six cases and the JSON written
 `P` is the selected node's path. Every node write is one `POST /edit/<id>/nodes` with the page's revision. A `remove`
@@ -926,8 +932,6 @@ L0, L3 and L6 start with the library tests listed above. If one fails, the stage
 
 ## Not built
 - A one-way link or any new link prefix. `{{ }}` in a node's property. A new command or error code.
-- A form for rules and machines in general: conditions (`is`, `was`, `if`, `debounce`), machines, tables, computes
-  and effects stay JSON in the Logic view (`unitEditor`).
 - Typing or editing `from`, route params, `$row` values and `request.*` commands by hand; they show read-only.
 - Building a row or a cell of several parts from the library, column order by dragging, column formats, editing,
   filters and totals. The row template is reachable with Edit the row and its parts are edited once the agent made
@@ -937,7 +941,7 @@ L0, L3 and L6 start with the library tests listed above. If one fails, the stage
 - A link to the selected row of a `multi` list.
 - Renaming a part that a logic unit or the other tree names. It needs a write of a node and a logic unit in one
   checked step, which no tool has.
-- Undo of more than the last setting write, of logic writes, and across a reload.
+- Undo across a reload, and of a property, layout or place write.
 - An average as a computed value (the function library has `sum`, `min`, `max`, `count`, `size`); it is typed as an
   expression.
 - A tree picker, a "link to this" button in the State tab, any use of the side panel or of Statenet's cards as a
@@ -1108,7 +1112,7 @@ It differs from the design above in these ways:
 - The inspector hears `press`, does not draw runtime properties, and shows the name line ("Named x, used in N
   places") with Rename. Rename rewrites the `@id` and the places of the part's own tree that name it in one write; a
   text that only mentions `#name` is left alone; it is disabled while a logic unit names the part.
-- Undo is one step and covered name writes (L2 adds action writes); any other write of the page drops it.
+- Undo covers name writes (L2 adds action writes; "Undo" above describes the stack it is now).
 - `<->` is gone from Magnetic. `screenInfoOf` and `bindingsOf` take the shapes and count a link as a write when the
   property is neither content nor runtime.
 - Texts: the keys of this stage plus `inspect.nameInUse` and `inspect.nameTooMany`, in four languages.
@@ -1141,7 +1145,7 @@ Known limits of L1:
   that need none; a link's Screen offers only screens its params fit (not checked when params is an expression). The
   `link`'s Screen is a choice with "Not set" first; a refused choice is drawn again from what the part holds.
 - Action changes made while a write is in progress wait in a queue and run on the part as read again.
-- One-step Undo covers actions added, changed, moved and removed.
+- Undo covers actions added, changed, moved and removed.
 - Refusals in words: `SUI-ROUTE-SCREEN` and `SUI-ROUTE-PARAMS` caused by the write's own operations are said as the
   screen being gone or needing values; one caused elsewhere names its path ("Another part of the app goes to a screen
   that is not there: {path}").
@@ -1291,29 +1295,69 @@ Tests: `src/http/computedValue.test.ts` (with a sweep: every choice, for every c
 validates with no error or warning), `src/server/inspectRoutes.test.ts`, `e2e/inspector.spec.ts`,
 `e2e/build-by-hand.spec.ts`; stateui-app `src/core/logic/computedText.test.ts`.
 
+**After L7, the Known limits closed** (2026-11-28; magnetic, stateui-app, stateui-components, stateui-mcp, stateui).
+- **Undo is many steps, with Redo** (magnetic `src/http/history.ts`, `src/http/inspect.ts`), as "Undo" describes.
+  Undo of a link puts back the translations the link dropped (`linkBack`). Tests: `src/http/history.test.ts`
+  (with "linkBack"), `e2e/inspector.spec.ts` ("three Undos take three changes back, …", "Undo of a link puts back the
+  text's translations the link dropped"), `e2e/build-by-hand.spec.ts`.
+- **Removing a computed value drops the text its rule wrote into the running app.** `POST views/logic` reads the
+  content properties each removed app rule holds (`heldContent`, `src/inspector/editInfo.ts`) and removes each from
+  the person's test-run instance with `ui_state_set` and `remove: true`, which stateui-mcp now takes at a node
+  property, content included. Tests: `src/inspector/editInfo.test.ts` ("should name the instance paths of the content
+  …"), `src/server/inspectRoutes.test.ts`; stateui-mcp `test/runTools.test.ts` ("should drop a rule's write to a
+  content property at a removal, …").
+- **Expressions are checked on the server.** stateui-app's `readLogic` refuses a call of a name outside
+  `LOGIC_FUNCTION_NAMES` (`SUI-LOGIC-EXPRESSION`), so every logic write refuses it; the inspector's list is that
+  export. `POST views/logic` also refuses an app unit whose `{{ … }}` or `if` reads `$.data.<name>` the app binds no
+  data at, or a field the model of a bound dataset lacks, after a record's key or as the field of `sum`, `min`,
+  `max` or `count` (`logicDataProblems` in `src/inspector/editInfo.ts`, `expressionFieldMiss` in
+  `src/http/computedValue.ts`); the expression field of Shows a computed value says it in words
+  (`inspect.expressionNoField`). An expression reads a node's state by reference (`#title.value`, stateui-app
+  `Scope.resolve`), and `readLogic` refuses a reference that names no node (`SUI-LOGIC-PATH`). Tests:
+  `src/http/computedValue.test.ts`, `src/server/inspectRoutes.test.ts` ("should refuse a logic unit that calls a
+  function expressions lack, …"), `e2e/inspector.spec.ts`; stateui-app `src/core/logic/logic.test.ts`,
+  `src/core/logic/saveRecord.test.ts`.
+- **Save a record refuses an empty required field**, as "Save a record" describes (`guardedField`, `saveGuard`,
+  `requiredMarks` in `src/http/saveRecord.ts`; `ScopeSave.required`; new text `inspect.saveGuard`). Tests:
+  `src/http/saveRecord.test.ts` ("should guard the source of each required text or number field …"),
+  `src/inspector/editInfo.test.ts`, `src/server/inspectRoutes.test.ts`; stateui-app
+  `src/core/logic/saveRecord.test.ts` ("should not save while a required field is empty, …").
+- **Saved or Not saved after a lost write.** A write of the app that fails because the connection dropped is
+  remembered with its revision; on reconnect the page reads the revision from `/screens` and says "Saved" when it
+  moved past that one, else "Not saved" (`src/http/lostWrite.ts`, `src/http/shell.ts`, `inspect.notSaved`). The views
+  say the same through `shell.onLostWrite`. The lost durable result had its cause in stateui-mcp: every read by the
+  test run restarted the other instances over a shared dataset, so their views reconnected; `definitionText` now
+  compares bindings as declared. The save still waits with `await: 'applied'`. Tests: `src/http/lostWrite.test.ts`;
+  stateui-mcp `src/config/datasetHub.test.ts` ("should say Saved when the test run reads the app while the save
+  waits, without restarting the instance").
+- **The editor logs no console error on load or while a Set a value text is typed.** stateui-components gives an
+  option a replaced map no longer holds its key and an empty label (`isEntry`, `src/shared/field/options.ts`); stateui
+  drops a failed write-back of a field whose state is gone with it (`src/binding/bind.ts`). Tests:
+  `e2e/inspector.spec.ts` ("the editor logs no error to the console as it loads and while a Set a value text is typed
+  and left"); stateui-components `test/molecules/select-field.browser.test.ts`; stateui `src/binding/bind.test.ts`.
+- **`commandNeeds` is enforced.** stateui-app's `validateOn` refuses a `value` command with neither `value` nor
+  `from`, a `row` command not aimed at `$row` from inside a row template, and a payload command (`box`, `place`)
+  without a value on an event whose component does not carry that kind (`SUI-ON-NEED`); a shape's `eventPayloads`
+  names the events that carry one. stateui-components marks `viewport.lookAt` and `map.lookAt`. Tests: stateui-app
+  `src/core/on/needs.test.ts`, `src/core/shape/shape.test.ts`; stateui-components `test/catalog.test.ts`.
+- **The inspector keeps text typed in a field across a revision redraw**, by the field's `@id`, and draws it from the
+  part once the field is left (`src/http/typedFields.ts`). Tests: `src/http/typedFields.test.ts`,
+  `e2e/inspector.spec.ts` ("text typed in a property survives a revision from another window, …").
+- **The inspector lets go of a part of a screen the app leaves**; a part of the app's tree stays selected
+  (`src/http/inspect.ts`). Test: `e2e/inspector.spec.ts` ("a part of the screen just left is let go of, …").
+- **A copied screen's named parts get free names**, with the copy's links and `on` targets following
+  (`copiedTree`, `src/inspector/editInfo.ts`); `POST /screens` add and copy refuse a name another node has
+  (`SUI-NODE-ID-TWICE`). Tests: `src/inspector/editInfo.test.ts`, `src/server/inspectRoutes.test.ts` ("should give a
+  copied screen's named parts free names …").
+
 ## Known limits
-- Undoing a link puts the literal back but not the translation `ui_nodes_write` dropped when the text was linked: the
-  translation is lost after link-then-Undo.
 - No control selects a table cell; the "Cell of {column}" crumb is not reached from the editor.
-- After a computed value's Remove, the text the rule last wrote stays in the running app's instance and survives a
-  reload: `diffInstance` keeps content that differs from the definition, and neither `ui_state_set` nor
-  `POST views/state` can reset a content path.
-- Unknown functions in an expression are checked only in the inspector's page script, not in `readLogic` or
-  `POST views/logic`, so a rule typed in the Logic view is not checked for them. A typo inside a bound dataset's path
-  (`$.data.menu.r9`) is not caught; only the binding name is.
-- An empty required text field is saved as `""`. Decided, not built: the save is refused and the field shows
-  "Required", so an empty value never reaches the record (owner, 2026-11-28: "everything else I'll take your
-  recommendation").
-- Why a durable save result is lost after the view reconnects in Magnetic is not diagnosed; the editor avoids it with
-  `await: 'applied'`. Decided, not built: on reconnect the editor asks the server for the latest revision and shows
-  "Saved" or "Not saved" from its answer (owner, 2026-11-28).
-- The editor page logs 84 select-controller errors ("Cannot use 'in' operator to search for '_label' in undefined") on
-  every load, and one "could not write value" error while a Set a value text is typed; the value is written. Neither
-  cause is found.
-- `commandNeeds` is metadata: the validator does not refuse a command written without what it needs.
+- A record key no record has inside a bound dataset's path (`$.data.menu.r9`) is not caught; the binding name and the
+  fields of a dataset's model are. A binding to a model holds the person's records, whose fields are not checked.
 - Two saves can pick a result name another rule already uses as `as`; `unitNames` checks unit names only. A form save's
   stale check does not cover the form's child keys.
 - A click still makes one `/node` request per candidate path, each attaching the instance.
 - Not covered by e2e: a `_text` linked to a `$.data` field checked in the live app and on `/apps/<id>`; Change on a
-  linked property (it is pressed only on a computed value); closed-value Set, a stepper's `complete` and a This row command pressed in the
-  app; a dataset whose fields are unknown; Sum, Smallest and Largest against the route's real model fields.
+  linked property (it is pressed only on a computed value); closed-value Set, a stepper's `complete` and a This row
+  command pressed in the app; a dataset whose fields are unknown; Sum, Smallest and Largest against the route's real
+  model fields; Saved and Not saved after a lost write, which only unit tests cover.

@@ -1,7 +1,7 @@
 # Logic as forms in the editor
 
-Status: built, F1 to F5 (2026-11-28). Not run yet: the e2e specs (`e2e/logic-forms.spec.ts`, the by-hand Logic step);
-this stage ran unit and route tests only (owner, 2026-11-28). See As built.
+Status: built, F1 to F5 (2026-11-28). The e2e run of `e2e/logic-forms.spec.ts` failed F1 to F5; a later commit changes
+those steps and the spec has not been run since. See As built.
 
 Asked for on 2026-11-26: "it would be good for you to articulate the editor like a human would and see if you can do
 everything you need to make an app. Screens, Theme, Statenet, Logic, and even Locale"
@@ -354,8 +354,10 @@ Not settled by reading; each is settled by the test or spike named, at the start
 3. **Round trips that fail on form, not content.** A unit the agent wrote with a literal of another type than its
    place (`"5"` into a number field) reads back as a text line and fits; one with key order the form changes compares
    equal. A false "does not fit" only shows JSON, as today.
-4. **Expressions checked only in the page.** `expressionProblem` is not run by `ui_logic_write`; an expression typed
-   in JSON is checked only by `readLogic`'s parse.
+4. **Expressions checked on the server.** `readLogic` refuses an expression that does not parse, calls a function
+   outside `LOGIC_FUNCTION_NAMES` or names no node; `POST views/logic` also refuses unbound `$.data` and a field a
+   bound dataset's model lacks (magnetic-editor-links-and-presses.md As built). The form also runs
+   `expressionProblem` in the page before Save.
 5. **The panel's width.** A table of many inputs is a long list of cards at 320px; the limits above send a large table
    to JSON.
 6. **Functions the agent answers.** An effect whose `run` no side has installed is answered by the agent (MCP). The
@@ -382,8 +384,8 @@ Not settled by reading; each is settled by the test or spike named, at the start
 7. **Logic module units.** Recommendation: stay JSON now; a form over a module's `needs` and `params` is designed when
    a person builds a module by hand.
 8. **The expression check on the server.** (a) Form only, as computed values do now; (b) `readLogic` learns unknown
-   functions. Recommendation: (a) in this feature; (b) is a stateui-app change designed on its own (it closes the
-   links-and-presses Known limit too).
+   functions. Recommendation: (a) in this feature. (b) was built beside it: `readLogic` refuses a call of a function
+   expressions lack (stateui-app 9d40d4d).
 9. **Templates.** Recommendation: remove `UNIT_TEMPLATES`; a new unit is an empty form and is written on its first
    Save, which fixes the refused table and compute templates. A new unit chosen as JSON starts from what the empty form
    would write once filled.
@@ -437,9 +439,24 @@ Built 2026-11-28, F1 to F5 in one pass.
   records a `unitStep`; `UNIT_TEMPLATES` removed; `doesText` names a table's and compute's inputs and outputs.
 - magnetic `src/http/text.ts`: the `views.logic.*` keys and `views.unitTaken` in English, German, French and
   Spanish.
-- e2e, written and not run in this stage: `e2e/logic-forms.spec.ts` (F1 to F5; F5 opens a compute naming a function
+- e2e: `e2e/logic-forms.spec.ts` (F1 to F5; F5 opens a compute naming a function
   the e2e server does not install, since it installs none), `e2e/build-by-hand.spec.ts` (its Logic rule made with
   the form), `e2e/views.spec.ts` (its JSON rule typed after Edit as JSON).
+- magnetic `src/http/views.ts`: a form whose unit changed elsewhere while it was open (the agent, another window, the
+  inspector's Undo or Redo of a unit) keeps its lines as typed and says "This unit changed somewhere else while it was
+  open. Save writes the form over that change."; Save's Undo step goes back to the unit as last read (`unitReread`,
+  `heldNow`). A view's write whose answer the connection lost says Saved or Not saved after the reconnect
+  (`sendChange`, `shell.onLostWrite`). Covered by the typecheck only.
+- The e2e spec drives a person binding `$.data.form` of the app, whose record `main` the e2e server's control port
+  makes (`POST /person-data`, `e2e/server.mjs`; `seedPersonData` in `e2e/fixtures.ts`), since `POST views/state`
+  writes only a binding of the app.
 
-Known limits: Undo and Redo buttons show only in the inspector's properties, so in the Logic view they need a part
-selected or the keyboard. The by-hand doc's table and Gaps line about JSON are not updated here.
+Known limits:
+- Undo and Redo buttons show only in the inspector's properties, so in the Logic view they need a part selected or the
+  keyboard.
+- The final e2e run (2026-11-28) failed every test of `e2e/logic-forms.spec.ts` (desktop): F1 and F2 got 400 from
+  `setState` on `$.data.picked` and `$.data.count`; F3 did not find the machine's Server card `flow`; F4 timed out
+  choosing the Kind; F5 read the compute's JSON with `run` first where the test expected `inputs`, `run`, `outputs`.
+  Commit aa8b97c then changed those steps (the person binding, the kind named Table, a transition From idle, the JSON
+  compared without key order, scrolling to the list's end before the last line). The spec has not been run since, so
+  whether F1 to F5 pass is not known.

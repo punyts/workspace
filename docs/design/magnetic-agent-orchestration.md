@@ -410,11 +410,11 @@ at a time; it does not crawl.
   out in a URL it composes.
 - What an injected agent can still do is what the agent can do: change the parts of this workspace. Every write is a
   revision the person sees and can undo. It cannot make a connection, send mail or reach another workspace.
-- One path needs a decision: an app page's policy allows any `https:` image
-  (`stateui-mcp/src/infrastructure/http/security.ts:58`), so an injected agent could place an image whose URL carries
-  data, which the person's browser then loads. This path exists today for any untrusted text the agent reads (a
-  shared dataset, an API answer). Web access makes it likelier. Options: accept it for the beta, or have turns that used a web tool refuse node writes whose
-  image URLs are not on a host named in the person's request.
+- An app page's policy allows any `https:` image (`stateui-mcp/src/infrastructure/http/security.ts:58`), so an
+  injected agent could place an image whose URL carries data, which the person's browser then loads. This path exists
+  for any untrusted text the agent reads (a shared dataset, an API answer); web access makes it likelier. After a web
+  call, an image takes only a URL on a host the person named (Decision 6, As built). A link's `href` and a data field
+  load nothing by themselves, so they keep any URL.
 - A search query goes to the search provider. The prompt tells the agent not to put the person's data in a query.
 
 **Copyright.** The prompt tells the agent to use a page for facts, structure and style, to write its own text, and to
@@ -469,8 +469,12 @@ Decisions 1, 3 and 4 are the owner's (2026-11-27); the owner took the recommenda
    to on, as `connections` does (recommendation).
 5. Web calls count against the 40 tool calls of a turn; `max_uses` is 5 fetches and 3 searches per turn, and
    `max_content_tokens` is 20,000.
-6. The image-URL path under "Prompt injection": a turn that used a web tool refuses node writes whose image URLs are
-   not on a host named in the person's request (owner, 2026-11-28).
+6. The image-URL path under "Prompt injection", narrowed to images: after a web call in a turn, an image property, a
+   string of pattern or logic params and a command that sets an image take only a URL on a host the person named in
+   the request, that exact host or its `www.` form and not its subdomains; a bare name with a file's ending
+   (`readme.md`) names no host. An image may not be linked or copied to data that a write of a web turn gave a URL on
+   an unnamed host. Links and data fields keep any URL, so a search can save websites (owner, 2026-11-28, taking the
+   recommendation).
 7. Improvements 1 to 4 are built first, in that order; 5 follows; 6 to 10 as time allows.
 8. The server validates at the end of a turn at most twice, and its validate is not counted as a tool call.
 9. The price corrections of improvement 4 are applied once checked against the pricing page; nobody is credited for
@@ -558,6 +562,38 @@ its dollars count them"; "the charge of each request" and "should check the budg
 tool input was not JSON, before asking again" in `src/agent/AgentTurns.test.ts`; "should price a stopped answer that a
 fallback model took over at the dearer of the two models" in `src/agent/AgentModel.test.ts`.
 
+**Decision 6, images after a web call** (`src/agent/imageHosts.ts`, `src/agent/AgentTurns.ts`,
+`src/agent/instructions.ts`, README, CHANGELOG). Commits 5a5ab08, be40865, e8708ae and 703c5ff, 2026-11-28.
+- `TurnImageHosts` checks the input of `CHECKED_TOOLS` (the node writes `ui_app_create`, `ui_screen_create`,
+  `ui_nodes_write`, `ui_composed_write`, `ui_pattern_write`, and `ui_logic_write`, `ui_data_write`, `ui_state_set`,
+  `ui_app_configure`) before it runs. `namedHosts` takes the hosts of the request's URLs and its bare host names,
+  whole and in punycode, outside URLs; a name ending in a file's ending (`FILE_ENDINGS`) counts only with a scheme or a
+  leading `www.`. `isNamedHost` matches the exact host or its `www.` form.
+- After a web call in the turn, `IMAGE_URL_PROPERTIES` (`src`, `poster`, `tiles`), the strings of `params` and
+  `patternParams`, and a command that sets an image take a written URL on a named host, a path of the app's own
+  files, a `data:` URL or a link to data. A URL on another host is refused as `not-named`. A `{{ }}` template, a
+  `<-` link to a node, and a command that sets an image from a path, a template or `from` (`set`, `copy`,
+  `pull-data`) are refused as `unknown`.
+- In any turn, an image linked or copied to a state path that a write of a web turn gave a URL on an unnamed host is
+  refused as `linked`, in either order; a copy `from` such a path carries the URL to its target. What was written
+  where and the paths images link to are kept per app in `ImageHostMemory` (`AgentTurns.imageMemory`). At a web
+  turn's first checked write the app is read resolved with `ui_get` and its image links noted.
+- A refusal is a tool error (`IMAGE_HOST_NOT_NAMED`) that names the property path and the reason, never the URL.
+  Only `Tool refused` with the tool name is reported. The system prompt's web rule says what an image takes.
+- Tests: `src/agent/imageHosts.test.ts` ("should list every URL property of the component catalog that takes an
+  https: URL", "should save the websites of a web search as data and show them as links", "should refuse an image
+  linked to data or state this turn gave a URL on an unnamed host, in either order", "should name only the exact host
+  and its www. form", "should not take a file name for a host", "should refuse an image whose host cannot be known when
+  written", "should take bare host names only outside URLs and whole", "should refuse a command that sets an image from
+  a path, in a node's on or a logic copy or pull-data, and follow a copy of a URL to another path", "should refuse in a
+  later turn without a web call an image linked or set from data a web turn gave a URL on an unnamed host", "should
+  refuse a data write after a web call where an image the app already has links to it"); `src/agent/AgentTurns.test.ts`
+  ("images after a web call", "should save the websites a web search found as data", "should refuse an image linked to
+  data that a write of this turn gave a URL on an unnamed host", "should run a node write whose image is on a host the
+  person named or its www. form, and refuse a subdomain of it", "should refuse a node write that links an image to
+  another node", "should refuse a node write after a web search in an earlier answer of the turn"). magnetic `npm test`:
+  88 files, 1125 tests pass. No browser spec drives a web turn.
+
 ### Known limits
 
 - The live check per model (2026-11-28, one fetch and one search per model, about $0.19) accepted every version in
@@ -579,4 +615,8 @@ fallback model took over at the dearer of the two models" in `src/agent/AgentMod
   tools run inside the API request. Those calls are bounded by the turn's `max_uses`, charged, and shown as tool
   lines. After a `pause_turn` at the limit, the closing request carries no limit note, so nothing tells the model the
   turn is over; a client tool call it makes is not run.
-- Decision 6 (refuse image URLs on unnamed hosts after a web turn) is decided and not built.
+- Fetched text the agent saves into the app's data in one turn can be read back by `ui_get` in a later turn, where
+  the guard no longer runs: a later turn without a web call may write a URL it read there into an image as a literal.
+  The memory refuses only an image linked or copied to that data.
+- `ImageHostMemory` lives in the server's memory: a restart forgets what earlier turns wrote, and only the image
+  links of the app read at a web turn's first checked write are noted again.
