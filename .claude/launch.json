@@ -17,7 +17,8 @@
       "name": "magnetic",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "magnetic"],
-      "port": 4300
+      "port": 4300,
+      "url": "http://127.0.0.1:4300"
     },
     {
       "name": "magnetic-network",
@@ -29,25 +30,29 @@
       "name": "magnetic-beta",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "magnetic:beta"],
-      "port": 4300
+      "port": 4300,
+      "url": "http://127.0.0.1:4300"
     },
     {
       "name": "magnetic-beta-full",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "magnetic:beta-full"],
-      "port": 4300
+      "port": 4300,
+      "url": "http://127.0.0.1:4300"
     },
     {
       "name": "magnetic-e2e",
       "runtimeExecutable": "node",
       "runtimeArgs": ["magnetic/e2e/server.mjs"],
-      "port": 4390
+      "port": 4390,
+      "url": "http://127.0.0.1:4390"
     },
     {
       "name": "magnetic-live",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "magnetic:live"],
-      "port": 4300
+      "port": 4300,
+      "url": "http://127.0.0.1:4300"
     },
     {
       "name": "example",
