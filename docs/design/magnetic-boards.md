@@ -80,11 +80,19 @@ box at the bottom.
 - No migrations or kept old pages: Your apps, its tabs and the org settings page are replaced, not kept beside.
 
 ## Decisions
-- **Locale is shared at the org** (owner, 2026-11-28: "Shared at the org"). Languages and texts are an owner's part,
-  as themes and logic are: a text belongs to the org and an app links it, so one translation serves every app that
-  shows it. Today each app holds its own languages and texts
-  ([magnetic-editor-locale.md](magnetic-editor-locale.md)); that is replaced, with no migration. A text used by more
-  than one app is a shared part: teal, with "Save to N apps" and Copy for one app.
+- **Locale is shared at the org, in layers** (owner, 2026-11-28: "Shared at the org", then "There is locale that comes
+  with the components. There is locale specific to an application, and depending on the application owner"). A
+  text comes from one of three layers, and the nearer layer wins:
+  1. **Components:** the texts a component ships with (`<component>.locale.{de,es,fr}.json` in stateui-components),
+     such as a date picker's month names. Read-only in Magnetic; an owner or app overrides them.
+  2. **Owner:** the texts of the app's owner (an org, or a person for a personal app), used by several of its apps,
+     such as "Save" or a field name of shared data. Languages are set here, and every app of the owner has them.
+  3. **App:** the texts only that app shows, such as a screen's title.
+
+  Today each app holds its own languages and texts ([magnetic-editor-locale.md](magnetic-editor-locale.md)); that is
+  replaced, with no migration. An owner text used by more than one app is a shared part: teal, with "Save to N apps"
+  and Copy for one app, which makes it an app text. Locale (S7) shows each text's layer and filters by layer, and an
+  app's Locale shows its own texts with the owner and component texts it inherits.
 
 ## Open questions
 - **Where does Statenet go?** It is not drawn in S1 to S8. The choices: a Data branch of the org board, or a board
@@ -97,5 +105,6 @@ box at the bottom.
 2. **R2, You and the org board:** S1 and S2 replace Your apps; S8 replaces the org settings page.
 3. **R3, nesting:** an app opens in place on the org board (S3), and a screen zooms into the editor (S4).
 4. **R4, shared parts:** teal shared cards with lines to their apps; "Save to N apps" and Copy for one app; S5 and S6.
-5. **R5, Locale at the org** (S7): languages and texts move from the app to an owner's locale part that apps link.
+5. **R5, Locale in layers** (S7): component, owner and app texts, resolved nearest first; languages and shared texts
+   move from the app to an owner's locale part that apps link.
 6. **R6, the phone list form.**
