@@ -169,17 +169,24 @@ endpoints on raised events.
 - **Org** (`org/`): the org board (S2) with Apps, Themes and logic, Locale and Data branches, New app (S14, through
   `src/apps/createApp.ts`, the same creation `/new` and an org's apps use, with a starter pattern and the org's
   `newAppTheme`), and Data (S9). Tests: `org/org.test.ts`, `e2e/m2-org.spec.ts`.
-- **App** (`app/`): the app board (S3, screens as a flow with their links, and the shared parts it uses), the screen
+- **App** (`app/`): the app board (S3, `app/canvas.ts`: the app as a frame of screen cards with straight flow lines, and the
+  shared parts it uses as cards under it, drawn by the tree diagram's `straight` edges and own sizes), the screen
   (S4, the preview in a mode and language), the agent turn (S15, `app/turns.ts`: a snapshot of the owner's parts but
   not datasets, Keep and Undo at the revisions the turn left) and App settings (S16, share links). Tests:
   `app/app.test.ts`, `e2e/m2-app.spec.ts`.
-- **Parts** (`parts/`): Theme (S5) and Logic (S6) with "Save to N apps" and Copy for one app. Tests:
+- **Parts** (`parts/`): Theme (S5, each app's preview in the theme's colours for the mode shown) and Logic (S6,
+  rules worded from their trigger, a comparison with a number included) with "Save to N apps" and Copy for one app. Tests:
   `parts/parts.test.ts`, `e2e/m2-parts.spec.ts`.
 - **Locale in layers** (`locale/`, S7): the owner's locale is the table `owner_locale` (edited into
   `migrations/0001_baseline.sql`; a local database needs `npm run magnetic:reset`, the hosted one a reset by the owner),
   read by `locale/ownerLocales.ts` and laid under each app's translations when an instance starts by stateui-app's
   `applyOwnerLocale` (passed to stateui-mcp's `createServices` as `ownerLocale`). Save here, Save to N apps (refused
-  when N changed), Copy for one app, Share. Tests: `locale/board.test.ts`, `locale/locale.test.ts`,
+  when N changed), Copy for one app, and Share in the Layer box when another app shows the same words. The owner's
+  board lists the texts some layer translates (every text while the owner has no language); Missing only adds the
+  ones no layer translates yet, and the percentages count every text; an app's Locale lists every text of the app. An
+  owner's text that changes a component's text is that component's row, "changed by" the owner. On a phone the table
+  is the list form: kind over where it shows, the first language's missing tag and a chevron. Tests:
+  `locale/board.test.ts`, `locale/locale.test.ts`,
   `e2e/m2-locale.spec.ts`, stateui-app's `src/core/locale/ownerLocale.test.ts`.
 
 - **The visual match** (asked for on 2026-11-28: "make sure its pixel perfect with your design"): sizes, colours,
@@ -190,19 +197,47 @@ endpoints on raised events.
   navigation panel named "Where you are"), field tokens, and the tree diagram's bus edges, own places and level sizes.
   Panels inside a raised card set `color.surface.base` (to the card's surface, or transparent), so a flat inner panel
   does not paint a dark box.
+- **Typefaces** (approved on 2026-11-29: "Yes, with fonts"): Inter 400, 500 and 600 and Space Grotesk 500 and 600,
+  latin only, from `@fontsource/inter` and `@fontsource/space-grotesk`, served by Magnetic under `/m2/assets/fonts/`
+  and declared once in `/m2/assets/fonts.css` (`src/magnetic2/fonts.ts`), which every /m2 page shell links; the app
+  page policy allows `font-src data: 'self'`.
+- **Phone:** a board page's main area, list and right panel each scroll in their own part of the screen, and the panel
+  ends above the agent box. The canvas is hidden on a phone by `<data>.onPhone`, which the client writes from the
+  window's width. The phone's top bar has search (40px) and the profile button; its breadcrumb starts with You at an
+  org's levels, 13px. A screen on a phone shows back, the org and app over the screen's name, and Publish. A card
+  pressed in the phone list selects it.
+- **Names:** cards and lists show an app's title (its slug when it has none) and a theme's, logic module's or
+  dataset's name as words (`nameWords`: order-rules is Order rules).
 - **Harness:** `e2e/m2-shoot.mjs <port> <out> [screens] [--phone]` starts the e2e server from `dist`, seeds the sample
   owner of `e2e/m2-sample.ts` (orgs, apps, parts, a locale table, people) and screenshots every artboard's page, desktop
   at 1440x900 and phone at 390x844, to read side by side with the artboard's source.
 
 Still differs from the artboards:
-- Fonts: Inter and Space Grotesk are not shipped, so text falls back to the system face and runs a little wider.
-- S3 (app board) is the tree diagram's curved flow with dashed stubs, not the artboard's grouped frame of screens.
-- S5 (Theme) shows the apps' previews empty.
-- S6 (Logic) lists five rows in the Rules card where the artboard shows three.
-- S7 (Locale) has more rows than the artboard, shows keys where it shows display names, and a "Share with every app"
-  link under the foot.
-- Cards and lists show slugs where the artboards show display names, where the sample has no title.
-- The org board's phone list rows overlap and the root's subtitle is clipped.
+- S3 (app board): the Locale card's percentages are real (app values, library and owner texts), screens other than
+  the start screen have no second line, and the count says "live", the app's state word. On a phone the app board is
+  the branch list; no artboard shows it.
+- S5 (Theme): every app reads "light, dark" and is drawn in the mode the toggle shows; an app has no list of modes or
+  draft flag to read. The warning names the first pair under 4.5, not which app uses it on what. The previews are drawn
+  at fixed board positions, so they do not move if the list of apps scrolls.
+- S6 (Logic): rules are worded from their triggers and commands ("When total is over 500 / Set needsManager"), not
+  the artboard's sentences; a rule has no description and no "after". The head says 3 rules, as the rows do.
+- S7 (Locale) lists the sample's texts, not the artboard's: Orders desk's "Good morning" (French only, written for the
+  sample) is a row, and "Open orders" has no French, as S4 shows it; the owner's texts are not placed in any app, so
+  they read "Text · every app", not Field, Button and Message with their data or logic; and the component rows are the
+  sample apps' panel and nav texts, not a date picker's and a table's. The percentages and the missing count are the
+  sample's.
+- S8, S11, S12: what the data model lacks is not shown: invites carry only an email (no name, apps or plan), bought
+  agent use is personal (not "Added to Northwind's budget"), and the SAML entity ID is the URL. S1 and S10 show one
+  persona, since personas come from instances.
+- S9: field types are the stored ones (string, number), "Who may change it" says apps change it directly, and
+  nameWords lower-cases every word after the first ("Shop orders api"). S16 lists a connection by its name
+  (shop-orders-api).
+- The agent box's chip is the level's name (Northwind on Data and New app), not "Data › Orders". On a phone the chip
+  and the app levels' "The agent" button leave the composer narrow, so its placeholder wraps (Phone2, S3).
+- A screen's header on a phone (Phone2) sits in the frame's 93px phone header, so the board starts 29px lower than the
+  artboard's 64px header.
+- The sample (`e2e/m2-sample.ts`) differs where the artboards disagree or the data has no place: 5 people, Lumen site
+  not a draft, the locale's percentages.
 
 Not done:
 - The current pages (Your apps, the org settings page, the editor) are not replaced; `/m2` runs beside them.
@@ -212,8 +247,9 @@ Not done:
 - The rule that folds the phone list lives in the client; the breadcrumb's words come from the server
   (`frameData.ts`).
 - The org board's phone list is its own list, not `phoneList`.
+- A drawing inside a list row does not get its shapes' `$row` links (stateui-components), so the Theme page draws
+  the apps' previews in one board drawing over the list, which lets presses through (`passThrough`).
+- The magnetic2 theme's light mode is not matched: no artboard draws it, and some pages set dark colours of the
+  artboards directly (Locale's selected chip and layer tags).
 - Nesting in place (an app opening on the org board) is not built: each level is its own URL.
 - Sign-in and domains' SCIM actions call `OrgScim` beside the org settings page's, not one shared route.
-- On a phone a page's main area does not scroll inside its half of the screen, so the right panel and the phone list
-  cover what runs past it: Make a SCIM token on Sign-in and domains, and the app board's diagram cards. Two phone e2e
-  tests fail on it (`m2-person` SCIM and `m2-app` open a screen from its card, 2026-11-29).
