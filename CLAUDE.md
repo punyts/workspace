@@ -91,9 +91,8 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
 ### Speed first (owner, 2026-11-28)
 Nothing is released, so finishing fast beats verifying each step; problems get fixed afterwards.
 - Build a piece of work in one pass: no stages verified one at a time, and no review, fix or check agents per step.
-- While building, run only the unit tests near the change, plus at most the e2e spec for the screen touched, desktop
-  only (`npx playwright test e2e/<file>.spec.ts --project desktop`). No full e2e, phone runs or browser suites
-  until the end.
+- While building, run only unit and API tests (vitest: `npm test`, including Magnetic's route tests over HTTP),
+  near the change. No Playwright at all until the end: no e2e specs, not even one, and no browser suites.
 - At the end: one review, one fix round, then one full verification (typecheck, unit tests, the browser suites,
   Magnetic's full e2e on both projects) and one fix round for real failures.
 - No migrations, data moves or backwards compatibility.
