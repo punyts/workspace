@@ -1,6 +1,7 @@
 # Magnetic as boards: a rail, one board that nests, and shared parts
 
-Status: designed (2026-11-28), not built. The direction and shared Locale are chosen; two questions remain.
+Status: designed (2026-11-28), not built. The direction, Locale's layers and Statenet's place are chosen; one
+question remains.
 
 Asked for on 2026-11-28:
 
@@ -94,9 +95,20 @@ box at the bottom.
   and Copy for one app, which makes it an app text. Locale (S7) shows each text's layer and filters by layer, and an
   app's Locale shows its own texts with the owner and component texts it inherits.
 
+- **State is split by who owns it, and each board shows one owner's state** (owner, 2026-11-28: "Org Data branch",
+  then "the application has it's definition state, the user has their application state, and the org owns the data
+  state"). There is no separate Statenet view; Statenet is the three boards together, each rooted at its owner's `$`:
+  - **Definition state** belongs to the app: its screens, nodes and the parts it uses. The app board (S3) and the
+    screen (S4) show it.
+  - **Application state** belongs to the person: their instance of each app (what they did in it, laid over its
+    definition) and their personas. The You board (S1) shows it, under Your data, one card per app.
+  - **Data state** belongs to the org: its models and datasets. The org board (S2) has a fourth branch, **Data**,
+    beside Apps, Themes and logic, and Locale; a dataset several apps use is a shared part.
+
+  The lines between boards are links between owners: an app's Data card (S3) and a node's linked value (S4) go to the
+  dataset on the org's Data branch, and a person's instance card (S1) goes to the app it overlays.
+
 ## Open questions
-- **Where does Statenet go?** It is not drawn in S1 to S8. The choices: a Data branch of the org board, or a board
-  opened from an app's Data card.
 - **The admin pages in the rail:** that People, Plan and billing, and Sign-in and domains are plain pages, while
   everything a person builds is on a board.
 
