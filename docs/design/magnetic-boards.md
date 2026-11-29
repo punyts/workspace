@@ -206,8 +206,40 @@ endpoints on raised events.
   window's width. The phone's top bar has search (40px) and the profile button; its breadcrumb starts with You at an
   org's levels, 13px. A screen on a phone shows back, the org and app over the screen's name, and Publish. A card
   pressed in the phone list selects it.
-- **Names:** cards and lists show an app's title (its slug when it has none) and a theme's, logic module's or
-  dataset's name as words (`nameWords`: order-rules is Order rules).
+- **Names:** cards and lists show an app's title and a theme's, logic module's or dataset's name as words
+  (`nameWords`: order-rules is Order rules). A new app's title comes from what the person typed (`appTitleOf` in
+  `src/apps/createApp.ts`: the first clause without "make an app to", cut before "for" or "to", at most four words);
+  an app without one shows its name as words. A part of a screen reads as its component and words ("Text: Plan your
+  visits", `partName` in `app/server.ts`).
+- **Collapsible rail and right panel** (asked for on 2026-11-29, after a walkthrough: "the left nav should be
+  collapsable. And the right details panel same"): the top bar's sidebar button hides the rail and shows it again
+  (`railShut`); every desktop board's right panel shuts to a 44px strip with a button that opens it again
+  (`sidePanel` with `data` in `board/pages.ts`: its buttons toggle the panel's and the strip's own `hidden`, and the
+  client writes `<data>.sideShut` to every page). The board, its canvas and the agent box widen into the room. Both
+  are kept in the person's preferences (`railShut`, `panelShut` in `src/prefs/Preferences.ts`, `POST /prefs`). On a
+  phone the panel stays below the list. Tests: `src/prefs/Preferences.test.ts`, `e2e/m2-frame.spec.ts`.
+- **Mid widths:** below 1100px (`MID`, the frame's `RAIL_BELOW`) the rail is a drawer the sidebar button opens, the
+  right panel is 320px (`SIDE_WIDTH`; 384px above), Find is 200px and the agent box's chip at most 120px
+  (stateui-components' `chip.max`). The breadcrumb and the level's actions share the bar right of the brand; the
+  last crumb takes the squeeze with an ellipsis.
+- **Agent box and thread:** they sit in the board area, 32px beside the right panel open or shut (`agentAt`,
+  `threadAt`, which the client writes). Each message is drawn once, the person's on the right on lavender and the
+  agent's on the left, and replies stream: the frame's data does not carry the messages. While the thread is open the
+  board ends above it. The thread button shows only where the rail stands beside the board; narrower, a turn sent
+  opens the thread.
+- **Loading:** a page stays out of sight until its first data, its route's promises settle, or 3 seconds from its mount (shown then even when its ready or route never comes), so no
+  board shows its empty words or placeholder title first. A route answers the tab's title with its place.
+- **Screen editor (S4):** Done and choosing another part save the part's edits first. A press on the preview selects
+  the innermost part of the outline at that point and outlines it in the preview (`previewPick`,
+  `page.markPreview` in `client.ts`). The preview holds Light or Dark whatever the page's mode (`previewDocument`
+  writes the mode's tokens into the theme and both mode overlays).
+- **Empty states:** Data with nothing selected shows the org's counts and says when it has no data; Locale tells "no
+  texts yet" from "nothing matches these filters" and keeps its column headings on one line; You says when there is no
+  agent use and draws the use chart below the card stack however many cards it has; Plan's Use by person says when no
+  one used the agent. The own space's root card reads "Your own apps", "Only you see them". The phone list's rows
+  are full width and plain cards.
+- **New org:** the rail's New org opens a form on You (`/m2?panel=newOrg`) that posts `/orgs` and opens the new org's
+  board.
 - **Harness:** `e2e/m2-shoot.mjs <port> <out> [screens] [--phone]` starts the e2e server from `dist`, seeds the sample
   owner of `e2e/m2-sample.ts` (orgs, apps, parts, a locale table, people) and screenshots every artboard's page, desktop
   at 1440x900 and phone at 390x844, to read side by side with the artboard's source.
@@ -227,13 +259,13 @@ Still differs from the artboards:
   sample apps' panel and nav texts, not a date picker's and a table's. The percentages and the missing count are the
   sample's.
 - S8, S11, S12: what the data model lacks is not shown: invites carry only an email (no name, apps or plan), bought
-  agent use is personal (not "Added to Northwind's budget"), and the SAML entity ID is the URL. S1 and S10 show one
+  agent use is personal (not "Added to Northwind's budget"), so S11's payments are always empty and say so, and the SAML entity ID is the URL. S1 and S10 show one
   persona, since personas come from instances.
 - S9: field types are the stored ones (string, number), "Who may change it" says apps change it directly, and
   nameWords lower-cases every word after the first ("Shop orders api"). S16 lists a connection by its name
   (shop-orders-api).
-- The agent box's chip is the level's name (Northwind on Data and New app), not "Data › Orders". On a phone the chip
-  and the app levels' "The agent" button leave the composer narrow, so its placeholder wraps (Phone2, S3).
+- The agent box's chip is the level's name (Northwind on Data and New app), not "Data › Orders". Below 1100px the
+  thread has no button of its own; a turn sent opens it.
 - A screen's header on a phone (Phone2) sits in the frame's 93px phone header, so the board starts 29px lower than the
   artboard's 64px header.
 - The sample (`e2e/m2-sample.ts`) differs where the artboards disagree or the data has no place: 5 people, Lumen site
