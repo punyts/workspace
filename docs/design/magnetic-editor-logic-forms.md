@@ -1,6 +1,11 @@
 # Logic as forms in the editor
 
-Status: designed
+Status: being built. The pure core is in: `magnetic/src/http/logicForms.ts` and its test (magnetic 6adb844), with
+`unitForm`/`unitLines`/`unitValue`, `fitsNot`, `logicPlaces`, `unitChosen`/`unitAdded`/`unitMoved`/`unitRemoved` and
+`LOGIC_FORMS_JS`, for all five kinds (12 of the example app's 15 units fit; the other three name why). Not yet built:
+`appScopeOf` and `/scope` without a path (`editInfo.ts`, `startMagnetic.ts`), `functions` in GET views/logic
+(`viewRoutes.ts`), the SidePage unit part, the `unitEditor` wiring in `views.ts`, the `views.logic.*` texts in
+`text.ts`, and logic saves in the inspector's Undo history. Build on `logicForms.ts`; do not write a second one.
 
 Asked for on 2026-11-26: "it would be good for you to articulate the editor like a human would and see if you can do
 everything you need to make an app. Screens, Theme, Statenet, Logic, and even Locale"
