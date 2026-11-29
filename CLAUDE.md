@@ -1,10 +1,8 @@
 # punyts workspace
 
 The development workspace for the punyts libraries (a reactive state store, its sync and network, and StateUI: apps as
-declarative JSON documents) and Magnetic, the AI app builder built on them. The owner's main product, ai-minion
-(`ai-minion/`, its own repo `github.com/ai-minion/ai-minion` cloned inside this workspace and gitignored, branch
-`develop`), consumes these libraries; its `knowledge-base/design/stateui-*.md` hold StateUI's design history. Its own
-`CLAUDE.md` governs work inside it.
+declarative JSON documents) and Magnetic, the AI app builder built on them. state-react and ai-minion were taken out of
+this workspace (owner, 2026-11-29); their GitHub repos stay active, and their last clones are in `../punyts-archive/`.
 
 ## Working style
 Be discerning without being argumentative: state facts, name problems, propose fixes directly. No apologies or
@@ -17,13 +15,9 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 - Commit in the repo that owns the file (`git -C <lib> …`). A change often spans several repos (a library, Magnetic,
   a design doc here) and needs a commit in each. `npm run status` shows every repo's branch, changes and unpushed
   commits.
-- Commit straight to `develop` in every punyts repo: no feature branches or pull requests (owner, 2026-11-17). ai-minion
-  is different: branch from its `develop`, commit, and merge the branch into `develop` locally with `--no-ff`, with no
-  pull request (owner, 2026-11-21). Pushing a library's `develop` is its
-  release: ai-minion's CI and Docker clone `develop` of each library fresh, and locally ai-minion links
-  `libraries/<name>` to these checkouts (its scripts default to the workspace that holds it). Nothing is published to
-  npm. Bump a `version` only when a consumer raises its range; if a library's dependencies change, ai-minion's lockfile is
-  regenerated with npm 10 (`npx npm@10 install --package-lock-only`).
+- Commit straight to `develop` in every punyts repo: no feature branches or pull requests (owner, 2026-11-17). Pushing a
+  library's `develop` is its release: Magnetic's CI and the Docker image clone `develop` of each library fresh. Nothing
+  is published to npm. Bump a `version` only when a consumer raises its range.
 
 ## The libraries (build order)
 | Library | What | Notes |
@@ -32,7 +26,6 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 | expression | text expressions → AST → `execute(ctx)` | the only way StateUI evaluates code |
 | state | proxy store: links, aliases, `protect`, `PathIndex` | |
 | state-sync | changes, protocol, sync client; `./authority` subpath (Node) | `test:browser` is separate from `test` |
-| state-react | React 19 hooks over state | jsdom tests, `.test.tsx` |
 | statenet | WebSocket sync service, mesh, relays, certificates; bins `statenet`, `statenet-relay` | binds loopback only |
 | stateui | reactive custom elements over state; `{{ }}`, `repeat`, `if`, `key` | depends only on state, expression, core |
 | stateui-3d | three.js renderer for `scene3d`, a lazy runtime chunk | must not depend on `@punyts/stateui-*` |
@@ -63,7 +56,7 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
 - No backwards compatibility: replace an API, don't keep the old one beside it.
 - Error codes live in one catalog (`stateui-app/src/core/errors/catalog.ts`); messages take paths and names, never
   values.
-- Design docs in `docs/design/` and ai-minion's `knowledge-base/design/` carry "Rules and Constraints" sections; read
+- Design docs in `docs/design/` carry "Rules and Constraints" sections; read
   the one for the area before changing it. `docs/design/statenet-direction.md` is direction new work must not
   contradict.
 
@@ -78,7 +71,7 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
 
 ## Code and tests
 - TypeScript strict, ESM with `.js` import suffixes, `module: NodeNext`, 4-space indent. Older libraries (core,
-  expression, state, state-react) use double quotes and `tsc -b`; newer ones single quotes and `tsc -p`. Doc comments
+  expression, state) use double quotes and `tsc -b`; newer ones single quotes and `tsc -p`. Doc comments
   are `/** … */` plain sentences.
 - Vitest with globals. Tests sit beside the code (`*.test.ts`, `*.browser.test.ts` for Chromium), use `it` (not
   `test`), are named "should …", and follow Arrange/Act/Assert with those comments.

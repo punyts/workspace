@@ -9,8 +9,7 @@
 // Usage:
 //   node bin/workspace.mjs clone [branch]            clone the repos that are not here yet (default branch: develop)
 //   node bin/workspace.mjs run <script> [library...] run an npm script in each library that has it; stops at a failure
-//   node bin/workspace.mjs status                    branch, changed files and unpushed commits of every repo, and
-//                                                    of ai-minion when it is cloned here
+//   node bin/workspace.mjs status                    branch, changed files and unpushed commits of every repo
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -70,9 +69,7 @@ function runScript(script, libs) {
 }
 
 function status() {
-    // ai-minion is not a library, but is cloned here too when it is worked on alongside them
-    const extra = existsSync(join(ROOT, 'ai-minion', '.git')) ? ['ai-minion'] : [];
-    for (const lib of ['.', ...REPOS, ...extra]) {
+    for (const lib of ['.', ...REPOS]) {
         const dir = join(ROOT, lib);
         if (!existsSync(join(dir, '.git'))) {
             console.log(`${lib.padEnd(20)} not cloned`);
