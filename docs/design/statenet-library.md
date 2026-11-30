@@ -1,7 +1,7 @@
 # The pattern library
 
-Status: designed (2026-11-29); the model format, versions, hashes and lenses are being built in stateui-app and
-stateui-mcp; no library parts authored yet.
+Status: designed (2026-11-29); the universal and common bundles are built and released at 1.0.0 as the library seed
+(`statenet/seed/4`, 2026-11-30), not committed; the other bundles are not authored yet.
 
 Asked for on 2026-11-29: "We'll need to have a full library of patterns to do this, so that's an important step" and
 "This should be a complete library. We can include semantic search. Users will be able to ask for a particular screen or
@@ -16,8 +16,12 @@ are defined there; this doc lists what the library holds.
 ### What the library is
 The library is the parts of the `library` seed owner. Every part in it is a pattern: a part others link or copy into
 their own tree. It covers every kind (`component`, `model`, `logic`, `reference`, `lens`, `theme`, `locale`, `icon`) for
-business, science and personal use. Until steps 2 and 5 of the roadmap land, its parts are kept in a data directory of
-their own and are built through the stateui MCP.
+business, science and personal use. The library is the seed `statenet/seed/4`, installed at owner 4 (`…0004`) by
+Magnetic and stateui-mcp; nobody else gets a copy. It is built through the tools by `npm run library:build -w
+@punyts/stateui-mcp` from the bundle definitions in `stateui-mcp/scripts/library/` (`universal.mjs`, `common.mjs`),
+against the committed seed: a part the bundles changed is released again at the next version `planRelease` gives, a
+new part at 1.0.0, and every part is kept released in the seed ([statenet-seed.md](statenet-seed.md), "The library
+seed"). A library change reaches an installed owner 4 at the next start, without a reset.
 
 ### Bundles
 A subject ships as one bundle. Its parts sit at `library.<kind>.<scope>.<subject>.<name>@<version>`:
@@ -966,6 +970,12 @@ Choices the build made where the design is silent; each is what the code does no
   keeps `@version`, but the new namespace starts without history, so the same holds after one. Proposed: keep each
   published version's body durably (beside the part, by version), so a diff and a derived version's merge read the
   released body rather than the log.
+- **The bundle manifest has no home yet.** A bundle's `fits`, `sources` and parts are defined in
+  `stateui-mcp/scripts/library/` and nowhere else: the seed holds part namespaces only, and the build writes no
+  manifest (a part's address, version and hash are in its namespace). Proposed: a bundle part, or `fits` on every part
+  (stateui-mcp-kinks.md). The preview apps and the `library--preview--theme` theme are not built.
+- **Reading the library from another owner is not wired.** An app in a person's workspace cannot yet link or copy a
+  library part by address and range; the parts are installed at owner 4 only.
 
 ## Rules and Constraints
 - Names of subjects, parts, fields and reference codes are camelCase; reference codes are key names, never

@@ -15,9 +15,10 @@ library grows on the model format. The designs are [statenet-seed.md](statenet-s
 ## Steps
 Each step is one piece of work: built in one pass, then one review and one fix round. A step is done when the parts it
 created or changed pass their unit and functional tests (vitest, Magnetic's route tests over HTTP, stateui-mcp's tool
-tests) and typecheck. Browser suites and Magnetic's e2e run once, at the end of the refactor, followed by one round
-that fixes what they find in integration and UI (owner, 2026-11-29: "Do unit and functional tests. Leave the e2e for
-the end."). A step's design is written, or completed, when it starts.
+tests) and typecheck. Browser suites, Magnetic's e2e and the library seed's full rebuild compare
+(`npm run library:check -w @punyts/stateui-mcp`) run once, at the end of the refactor, followed by one round that
+fixes what they find in integration and UI (owner, 2026-11-29: "Do unit and functional tests. Leave the e2e for the
+end."). A step's design is written, or completed, when it starts.
 
 | # | Step | Repos | Needs | Design |
 |---|---|---|---|---|
@@ -45,8 +46,8 @@ and screens using the MCP"). What goes wrong while using it is logged in
 [stateui-mcp-kinks.md](stateui-mcp-kinks.md) and fixed in stateui-mcp. The session's MCP serves the `dist` it started
 with and is restarted only by the owner (Reconnect on the session's MCP servers) or a new session; an agent that needs
 a changed stateui-mcp at once rebuilds it and starts its own MCP over a data directory from a script, as an MCP stdio
-client. Until step 2 and step 5 land, library parts are kept in a data directory of their
-own and become the `library` seed in step 5.
+client. Library parts are the `library` seed (`statenet/seed/4`), built through the tools from
+`stateui-mcp/scripts/library/` by `npm run library:build -w @punyts/stateui-mcp`, not kept in a data directory.
 
 Apps, screens and library parts are laid out with even whitespace: nothing off center, cramped or edge to edge, and
 content aligned to one grid. Each is checked with `ui_screenshot` at full page and at 375 px before it counts as built
@@ -128,7 +129,8 @@ Not in this refactor: datanet claims, owners declaring mounts.
 - 2026-11-29: step 3 stage 3 (vector images: SVG to shapes, `vector` on `image` and `avatar`, `drawImage` on raster
   paths) reviewed, fixed and committed (stateui-app 2,321 tests, stateui-components 1,917). Step 5 (seeds and the demo
   owner) is being built in the Statenet lane; the library lane authors step 8's `universal` and `common` bundles
-  through the MCP into a data directory of their own, exported as the `library` seed once seeds land.
+  through the MCP into a data directory of their own (since 2026-11-30 the `library` seed 4, built by
+  `npm run library:build`).
 - 2026-11-29: step 5 (seeds and the demo owner) built, not committed (statenet 126 tests, statenet-pg 23, stateui-mcp
   1,221 of 1,222, stateui-components 1,918, Magnetic 1,148; typecheck clean). `statenet seed export` and `installSeed`;
   `statenet/seed/2` holds Tide & Timber, Northwind Ops and the Lumen desktop, `seed/3` the showcase, both installed as
@@ -144,3 +146,16 @@ Not in this refactor: datanet claims, owners declaring mounts.
   mock every server registers, and Tide is rebuilt through the tools (`npm run demo:build`). Magnetic's pages are owner
   100, starters are not moved to orgs, and the local database was reset. The image no longer takes `.env`. The
   paintField browser test was rewritten to the raster contract and runs with the browser suites at the end.
+- 2026-11-30: the library seed built, not committed (statenet 134 tests, statenet-pg 24, stateui-mcp 1,237 of 1,238,
+  Magnetic 1,150; typecheck clean). The universal and common bundles are `statenet/seed/4` (311 parts released at
+  1.0.0), built from `stateui-mcp/scripts/library/` by `npm run library:build` and installed at owner 4 only by
+  Magnetic and stateui-mcp. A seed keeps `@version` without its revision; install stamps the revision and checks the
+  hash. The local database was reset (owner 4 in the baseline). stateui-mcp's guide lists the built-in logic
+  functions. The one failing stateui-mcp test is the showcase seed, stale after the component lane's text changes.
+- 2026-11-30: the library seed's fix round, not committed (statenet 136 tests, stateui-mcp 1,239 of 1,240, Magnetic
+  1,150; typecheck clean). `library:build` builds against the committed seed, so a changed part gets its next version
+  and an unchanged one keeps its release; a digest beside the seed (`seed/4.digest.json`) lets the unit test check the
+  seed without building, and `npm run library:check` rebuilds and compares the files. Seed owners follow their seeds
+  at each start: what differs is replaced in one batch (recorded in statenet-seed.md). statenet's install checks
+  releases through a `checkRelease` stateui-mcp passes in. The part index rebuilds as one change. The failing
+  stateui-mcp test is still the stale showcase seed.

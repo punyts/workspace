@@ -1,6 +1,6 @@
 # Apps seeded to the statenet, and its edges
 
-Status: stage 2 built (2026-11-29), not committed. state-react, ai-minion and example are out of the workspace.
+Status: stage 2 built (2026-11-29), not committed; the library seed built (2026-11-30), not committed. state-react, ai-minion and example are out of the workspace.
 
 Asked for on 2026-11-29: "magnetic and the editor, along with any other applications, should be part of the statenet,
 not their own repo." Then: "Whatever is not stateui code for magnetic, scrape and make into stateui code", and
@@ -43,18 +43,20 @@ the catalog and part embeddings (agents' search) stay with stateui-mcp.
 ### Seeds
 - **A seed is one owner's state**, as a snapshot of its namespaces, in `statenet/seed/<owner>/`. Parts being state, a
   seed is the same thing for every owner and every kind.
-- **A node installs a seed when the owner has nothing.** It never overwrites. The installer is statenet's, over any of
-  its storages (files, Postgres).
+- **A node installs a seed when the owner has nothing.** It never overwrites a person's or an org's owner. A seed
+  owner follows its own seed: what changed in the seed replaces what it holds (see "The library seed"). The installer
+  is statenet's, over any of its storages (files, Postgres).
 - **A seed is exported, not hand-written.** `statenet seed export <owner> <dir>` writes an owner's state from a running
   statenet. A change to a seeded app is made in the statenet, by hand or by an agent through the agent edge, and
   exported.
-- **Seed owners** are numbers in the reserved range (below 1,000,000,000): system 1, demo 2, showcase 3.
+- **Seed owners** are numbers in the reserved range (below 1,000,000,000): system 1, demo 2, showcase 3, library 4.
 
 | Seed owner | Holds | Comes from |
 |---|---|---|
 | system | Magnetic's pages: sign-in, Your apps, editor, admin, statenet, inspector | `magnetic/src/pages/PageApps.ts` builds them through the tools today |
 | demo | Tide & Timber (`tide-store`, `tide-admin`); Northwind Ops and the Lumen desktop | built through the tools and exported (`statenet/seed/2`) |
 | showcase | the component showcase | `stateui-mcp/showcase/`, written by `npm run showcase:build` (`statenet/seed/3`) |
+| library | the pattern library's universal and common bundles, released | `stateui-mcp/scripts/library/`, written by `npm run library:build` (`statenet/seed/4`) |
 
 ### Magnetic's code that is not StateUI
 About 9,000 lines of browser JavaScript, held as strings in `magnetic/src/http/`, drive the pages by hearing `@id`
@@ -139,13 +141,13 @@ Built as proposed; the owner decides whether each holds.
 - **What a seed holds.** Only part namespaces: an export skips every other key (`system/`, the part index, derived by
   the node at its first read; `instance/`, what people did; anything else) and reports each it skipped, and leaves out
   emptied namespaces. A root `server` or `runtime` key is refused on export and on install. `@version` (set only by a
-  release) is stripped on export and refused on install, so a seeded part starts unreleased.
+  release) keeps its version, hash and base but not its revision (see "The library seed").
 - **Install is one batch, once.** `installSeed(seed, target)` takes one prefix write token over the seed's addresses,
   answers `present` when any of them was ever written (revision above 0, even when emptied since), and otherwise orders
   a root replace of each and gives the token back: the batch lands whole or not at all (`SeedNotInstalledError`). An
   order that throws discards the token with what it ordered (`HeldToken.discard` in state-sync). stateui-mcp's part
   store answers `present` before it reads the seed when the owner's index lists any part, so a seed costs nothing once
-  installed.
+  installed. A seed owner is the exception (`update`, see "The library seed").
 - **A seed is checked before it is installed.** stateui-mcp's `installSeed` refuses, as `SeedPartError`, a namespace
   that is not a part, a part whose id is not `starterId("<kind>/<name>")`, a body the part rules refuse, or records
   their models refuse. `installStarters` reports the refusal through the reporter as an error and returns: the owner
@@ -161,11 +163,12 @@ Built as proposed; the owner decides whether each holds.
   and stateui-mcp's owner get both as one copy (`installStarters`), which keeps the earlier starters and adds Tide &
   Timber. An org's workspace gets none. Magnetic installs a person's starters under the database lock
   `starters:<workspaceId>`, so two servers opening one new workspace install once.
-- **Owner numbers.** 1 to 99 are kept for seeds (`SEED_OWNERS`: system 1, demo 2, showcase 3); an edge keeps its own
-  owners from 100. Magnetic's `statenet_system_owner` holds demo 2 (`…0002`), showcase 3 (`…0003`) and its pages at 100
-  (`PAGES_WORKSPACE_ID`); the owner sequence starts at 1,000,000,000 (`RESERVED_OWNERS`). Magnetic installs seeds 2
-  and 3 into their workspaces at start (when the starter is `showcase`), under one database lock, through
-  `installStarters`, so owner 3 gets the showcase's files.
+- **Owner numbers.** 1 to 99 are kept for seeds (`SEED_OWNERS`: system 1, demo 2, showcase 3, library 4); an edge keeps
+  its own owners from 100. Magnetic's `statenet_system_owner` holds demo 2 (`…0002`), showcase 3 (`…0003`), library 4
+  (`…0004`) and its pages at 100 (`PAGES_WORKSPACE_ID`); the owner sequence starts at 1,000,000,000
+  (`RESERVED_OWNERS`). Magnetic installs seeds 2, 3 and 4 into their workspaces at start (when the starter is
+  `showcase`), under one database lock, through `installStarters` as seed owners (`seedOwner`, see "The library
+  seed"), so owner 3 gets the showcase's files.
 - **Starter ids are stable.** Every seeded part has the id `starterId("<kind>/<name>")` (stateui-mcp
   `src/domain/starterId.ts`, a UUID in the version 5 layout), so a starter has the same id in every owner. Magnetic
   refuses a share link to one and refuses to move one to an org (409): kept at its id it would clash with the org's
@@ -184,6 +187,52 @@ Built as proposed; the owner decides whether each holds.
   (`scripts/buildDemoSeed.mjs`, from `scripts/demo/tide/`), with starter ids and the showcase's fixed time.
 - **Left out of the demo seed.** Orchard and Workshop are sections of example's single-document Northwind app and do
   not convert to parts.
+
+### The library seed
+Asked for on 2026-11-30 (through the lead agent): export the universal and common bundles as `statenet/seed/4`, keep
+the parts' releases, which consumers depend on by range, and make the export repeatable from the repo. Built as
+proposed; the owner decides whether each holds.
+- **A seed keeps a release, without its revision.** `@version` is `{ version, hash, base?, revision }`; `revision`
+  names the namespace revision the release was cut from, a fact of the statenet it was made in. `seed export` strips
+  only `revision` (`SEED_REVISION_KEY`); `readSeed`, `writeSeed` and `installSeed` refuse a seed that holds one, or a
+  `@version` that is not an object. `installSeed` stamps each released part with the revision its namespace lands at
+  (1 on a first install), so the installed body is the released body: `ui_version` plans an installed library part as
+  unchanged at its version, and a range `^1.0.0` resolves to it. A seed with no releases (2, 3) installs as before.
+- **The release is checked on install, by the edge.** statenet cannot hash a part (`partHash` is stateui-app's), so
+  `installSeed` takes a `checkRelease` and refuses a seed that holds a release without one; a problem it returns
+  throws `SeedReleaseError` before anything is installed. stateui-mcp passes `seedReleaseProblem`: a `@version` that
+  `versionProblems` refuses at revision 1, or whose hash is not `partHash` of the part's content, is refused
+  (`SeedPartError`, reported). This catches a hand edit only when the hash was not recomputed: anyone can write a
+  matching hash, so trust in a seed's releases rests on the commit that changed it, not on the check.
+- **The library lives in its seed owner only.** Seed 4 installs at owner 4: Magnetic's `LIBRARY_WORKSPACE_ID`
+  (`…0004`, "Library" in `statenet_system_owner`), stateui-mcp's `LIBRARY_OWNER_ID` (the same id). A person's
+  workspace and stateui-mcp's own owner get no copy; they are to read it. stateui-mcp installs it through
+  `Services.installSeedOwner`, which runs a second local node of the seed owner over the same storage for the install
+  (only without a remote statenet), called by `installSeedOwners` when the server starts with the starters.
+- **A seed owner follows its seed.** A seed owner (2, 3, 4; never a person's or an org's workspace) is installed with
+  `update` (`installStarters` `seedOwner`, `installSeed` `update`): at each start the seed is read and every namespace
+  whose state differs from the seed's (its stamp's revision aside) is replaced under one write token, as one batch,
+  each release stamped with the revision its replace lands at. So a library change reaches an installed owner 4 without
+  `magnetic:reset`. A namespace the seed no longer holds is left in the owner, and a seed owner's seed is read and
+  checked at every start (311 files for the library), not only on a first install.
+- **The seed is built from the repo, against the committed seed.** `npm run library:build -w @punyts/stateui-mcp`
+  (`scripts/buildLibrarySeed.mjs`) writes every bundle of `scripts/library/` through the tools into a fresh owner. A
+  second owner gets the committed `seed/4` installed; each part whose content the bundles changed is written over it
+  and published again (`ui_version`, so `planRelease` picks the patch, minor or major version from the released
+  body), a new part is released at 1.0.0, and a part the bundles dropped is deleted. That owner is exported with
+  `seedOf`, each part with its starter id and the showcase's fixed time (`BUILT_AT`, imported from
+  `buildShowcase.mjs`), so the same sources write the same bytes. 311 parts: reference sets, models, lenses, sample
+  datasets, logic modules, composed components and screen patterns.
+- **A digest beside the seed.** `statenet/seed/4.digest.json` holds a hash of the build's sources
+  (`buildLibrarySeed.mjs` and `scripts/library/`, LF line ends) and a hash of the seed's files. stateui-mcp's unit test
+  compares both without building; `npm run library:check` builds the seed and compares every file as text
+  (`seedFileText`) and the digest, and runs at the end-of-refactor verification. The digest does not cover the tools
+  the build runs through (stateui-app, stateui-mcp): a change there that alters a part shows only in
+  `library:check`.
+- **Left out.** The preview apps and the `library--preview--theme` theme are not written. The bundles' manifest
+  (`fits`, `sources`, which parts a bundle holds) has no home in a seed, whose keys are part keys only; it stays in
+  the definitions in `scripts/library/`, and the build does not write it anywhere. Reading the library from another
+  owner (by address and range) is not wired yet.
 
 ### Stage 3
 Built as proposed; the owner decides whether each holds.
@@ -322,6 +371,24 @@ Built as proposed; the owner decides whether each holds.
 - The workspace's `.dockerignore` keeps `.env`, `docker/magnetic.env` and `library-data` out of the image.
 - `shop/` is deleted from this repo; example left the workspace (`../punyts-archive/example`).
 
+### The library seed (2026-11-30)
+- statenet: `SEED_OWNERS.library`, `SEED_REVISION_KEY`, the revision stripped on export, refused on read and stamped
+  on install, `checkRelease` and `SeedReleaseError`, `update` and the `updated` result in `src/seed.ts`; `seed/4/`
+  (311 namespaces) and `seed/4.digest.json`. Tests: `src/seed.test.ts` ("should install a released part with the
+  revision its namespace lands at in its release stamp", "should refuse a seed with a release unless a checkRelease
+  passes it", "should update a seed owner's changed namespaces in one batch", export and refusal).
+- stateui-mcp: `scripts/buildLibrarySeed.mjs` (`library:build`, `library:check`), `scripts/library/` (`author.mjs`,
+  `lib.mjs`, `universal.mjs`, `common.mjs`, `digest.mjs`), `installSeedOwners`, `LIBRARY_OWNER_ID`, `SEED_OWNER_IDS`
+  and `seedOwner` in `src/config/seeds.ts`, `SeedInstallOptions` in `src/domain/starterId.ts`,
+  `Services.installSeedOwner` in `createServices.ts`, the `ownership` option of `createStatenetParts`,
+  `seedReleaseProblem` and `update` in `StatenetPartRepository.installSeed`, the part index rebuilt as one change in
+  `PartNamespaces`. Tests: `test/library.test.ts` (the digest against the sources and the files, starter ids and
+  hashes, no hash changed without a version against the last commit, the install at owner 4, unchanged after install,
+  an unchanged seed left alone, a changed seed replaced at the next revision, a mismatched hash refused).
+- magnetic: `LIBRARY_WORKSPACE_ID`, owner 4 in `migrations/0001_baseline.sql`, seeds 2, 3 and 4 installed as seed
+  owners at start in `startMagnetic.ts`. Tests: `startMagnetic.test.ts` (owner 4 holds the library at revision 1, no
+  copies in the person's workspace or the other seed owners), `storage/ownerNumbers.test.ts`.
+
 ## Decisions
 - state-react, ai-minion and example are taken out of the workspace, not archived on GitHub; their last clones are in
   `../punyts-archive/` (owner, 2026-11-29).
@@ -332,5 +399,6 @@ Built as proposed; the owner decides whether each holds.
 ## Rules and Constraints
 - Edges reach state only through the statenet; no edge owns storage or depends on another edge.
 - statenet and its persistence never import stateui-mcp.
-- A seed is exported from a statenet, never edited by hand; a node installs a seed only for an owner with nothing.
+- A seed is exported from a statenet, never edited by hand; a node installs a seed only for an owner with nothing, and
+  updates only a seed owner from its own seed.
 - Seeded apps follow the rules of any app: JSON only, no code, texts in locale parts.
