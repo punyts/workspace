@@ -1,7 +1,7 @@
 # Roadmap: the statenet refactor
 
 Status: in progress (2026-11-29). Steps 4 and 8's model format are done; step 1 (W3) and step 2 are fixed and wait
-to be committed; step 3's stage 1 is done and its stage 3 is being built.
+to be committed; step 3's stages 1 and 2 are built (stage 2 not reviewed) and its stage 3 is being built.
 
 Asked for on 2026-11-29: "What are the steps to get us through all the way to the end of the refactor, including making
 magnetic a pure stateui app and the other things we discussed?", then "Write it into the docs as a roadmap and setup so
@@ -159,3 +159,20 @@ Not in this refactor: datanet claims, owners declaring mounts.
   at each start: what differs is replaced in one batch (recorded in statenet-seed.md). statenet's install checks
   releases through a `checkRelease` stateui-mcp passes in. The part index rebuilds as one change. The failing
   stateui-mcp test is still the stale showcase seed.
+- 2026-11-30: step 3's stage 2 (stored streams) built and not reviewed, not committed (statenet 176 tests,
+  statenet-pg 28, stateui-app 2,420, stateui-components 1,954, stateui-mcp 1,161 of 1,163, Magnetic 1,149; typecheck
+  clean; browser suites not run). Uploads and reads go by record path (`/paths/<owner>/instance/<app>[.test]/<steps>`,
+  `/streams/<steps>` over the relay) into the owner's `StreamStore` (files in stateui-mcp, `PgStreamStore` in
+  Magnetic); the collection keeps `<owner>/system/streams`. The app file stores, routes, tables and `ui_file_read` are
+  removed; text uploads are state. The showcase files are stream records in `seed/3`. The local database was reset.
+  The failing stateui-mcp tests are the library seed (another lane's sources) and `datasetHub`'s "Saved only once",
+  which passes alone. A component change needs `build:runtime-bundle` of stateui-app, or the frame runs the old code.
+- 2026-11-30: step 3's stage 2 reviewed and fixed, not committed (statenet 181 tests, statenet-pg 31, stateui-components
+  1,954, stateui-mcp 1,169 of 1,171, Magnetic 1,151; typecheck clean; browser suites not run). Magnetic's app page and
+  editor carry `/paths`; uploads go through the instance's logic and data gate, append in one step and admit their
+  records for the dataset hub; the stream guard keeps what a namespace held (undo) and guards datasets; `/paths`
+  checks the session or token first and takes the test run for an editor; stream stores remove conditionally, clean up
+  partial puts and sweep under a lock; Postgres puts hold no transaction while bytes arrive; moving an app to an org
+  copies its streams; `statenet seed export --streams-dir` exports them. The failing stateui-mcp tests are the library
+  seed (another lane) and `datasetHub`'s "Saved only once" (passes alone); two Magnetic tests timed out under load and
+  pass alone.

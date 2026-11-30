@@ -77,7 +77,7 @@ changes, or the node goes; a change of `appScreen` only navigates it.
 The child app has its own store, resolver and root; nothing of it is in the parent's state, and the parent reaches it
 only through the component's properties and events. The dispatcher of each app runs a node's `on` only for events
 raised inside its own store (the first library element on the event's path), so a press inside the child never runs
-the parent node around it. The file and 3D requests (`transferFile`, `readFile`, `releaseFile`, `load3d`) are answered
+the parent node around it. The stream and 3D requests (`upload`, `readStream`, `streamUrl`, `load3d`) are answered
 only by the app they are raised in, so an app never lends its hooks to the app inside it; an app without the hook lets
 the request go on to the page.
 `embedded: true` sets `$.runtime.embedded`, and the `app` root then leaves the document title alone.

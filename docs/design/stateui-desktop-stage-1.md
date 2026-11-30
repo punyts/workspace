@@ -27,7 +27,7 @@ copies no product's design.
   the input, as Ridgeline does. Focusing a window gives it the highest `z` and renumbers the others, so `z` stays small.
 - **The file system.** Item records in `$.data.fs.items` (`id`, `name`, `parent`, `kind` folder, note, picture or file,
   `text` for a note, `file` for a stored file's reference, `modified`). File bytes live in the Origin Private File
-  System (OPFS) behind the existing `transferFile` and `readFile` hooks, so `fileField` uploads and `paintField`
+  System (OPFS) behind the host's `upload` and `readStream` hooks, so `fileField` uploads and `paintField`
   drawings land there. The item records are saved to `fs.json` in OPFS on every change (debounced) and read back
   before the app mounts. Without OPFS the store is in memory. `localStorage` is not used for files: about 5 MB,
   strings only, and it blocks the page.

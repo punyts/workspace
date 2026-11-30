@@ -40,7 +40,7 @@ Why this shape:
 - **Caddy, not a load balancer.** It gets the certificates by itself and costs nothing; an ALB is about $18 a month.
   The servers tunnel a view to whichever server runs the instance, so views need no sticky sessions; Caddy is sticky
   by cookie on the pages' origin only because a sign-in with a provider is kept by the server that began it (H1).
-- **RDS, not Postgres in a container.** Everything Magnetic keeps is in the database, uploaded files included, so the
+- **RDS, not Postgres in a container.** Everything Magnetic keeps is in the database, stored media included, so the
   "backup of the volume" of `magnetic-v1.md` becomes RDS's automated backups. RDS has pgvector, and its master user is
   not a true superuser, so row-level security holds; Magnetic still connects as its own role (below).
 - **`us-east-2`.** Close to you, and it has a default VPC to start in. The certificates come from Let's Encrypt, so

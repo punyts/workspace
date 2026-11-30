@@ -336,7 +336,7 @@ same statenet path pattern?" Tiles and files are addressed by statenet path and 
 - Magnetic serves the route through `startHttpServer` unchanged. The example has no host, so it places no export.
 
 ### C2. AI conversation
-- `stateui-components/components/molecules/composer/`: text, attachments through `ui-file-transfer`, suggestion
+- `stateui-components/components/molecules/composer/`: text, attachments uploaded as stream records (`ui-stream-upload`), suggestion
   chips, send and stop. `chatView`'s composer is a `composer`; `chat.send` carries `{ text, attachments }`, and
   `chat.stop` is new. Tests: `test/molecules/composer.browser.test.ts`, `test/composed/chat-view.browser.test.ts`.
 - `spinner` `look: "dots"` and `active`; `messageList`'s default row shows the dots while `$row.streaming`. Test:
@@ -419,6 +419,6 @@ same statenet path pattern?" Tiles and files are addressed by statenet path and 
 - Example: the Deliveries screen's side card has a `map` of four depots over sample graticule tiles
   (`scripts/map-tiles.ts`, `npm run tiles`, written to `public/map-tiles`); the general settings have a home depot
   `treeSelectField` of regions and cities bound to `$.data.prefs.region`.
-- `mediaPlayer`'s `file` and the runtime's `fileUrl` hook, with the `/paths` route's files and read grants
+- `mediaPlayer`'s `file` and the runtime's `streamUrl` hook, with the `/paths` route's stream reads and read grants
   ([statenet-paths-route.md](statenet-paths-route.md), "As built").
 - Not built: the tile cache of `/paths` (on the tower).

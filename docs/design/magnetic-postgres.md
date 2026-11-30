@@ -30,7 +30,7 @@ error logs; everything else here stands.
 |---|---|---|
 | Part storage port | `stateui-mcp` `UiPartRepository` | Create, find by name or id, list, write and delete with `expectedRevision`, rename with rewrites all or nothing |
 | Instance storage port | `stateui-mcp` `UiInstanceRepository` | The diff of an instance over its definition, and person binding records, by app id |
-| File metadata and bytes | `UiFileRepository`, `UiFileStore`, `AppFolderStore` | At most 10 MB a file, 50 files and 100 MB an app; quotas checked under a per-app lock |
+| Stored media | `statenet` `StreamStore` (`PgStreamStore` in statenet-pg), `AppFolderStore` | Streams by owner and hash, at most 100 MiB each and 1 GiB an owner (docs/design/statenet-media.md); an app's folder holds its preview errors |
 | Sync authority storage | `state-sync` `NamespaceStorage` | stateui-mcp keeps instance namespaces through `InstanceNamespaceStorage`, which writes the instance repository, not a sync log |
 | Shared and personal data | `stateui-app` `DataBinding` | A binding is an owner dataset (`{ dataset }`, shared by everyone using the app) or a person binding (`{ model, scope: 'person' }`, each person's own records) |
 | People | `InstanceKey` `{ person, ownerId, appId }` | `use` links give each viewer their own instance under their user id (person-state.md) |
@@ -53,9 +53,10 @@ These pieces are new:
 ### Postgres only
 - Magnetic requires Postgres 16 or later with the `vector` extension (the `pgvector/pgvector:pg16` image, as ai-minion
   uses). `--database-url` / `MAGNETIC_DATABASE_URL` is required, and `--data-dir` goes away.
-- Everything Magnetic keeps is in the database, uploaded file bytes included: at most 10 MB a file and 100 MB an app,
-  in their own table (`app_file_content`, `bytea`) so a file's metadata is read without its bytes. Object storage can
-  replace that table later behind the `UiFileStore` port, if volumes call for it.
+- Everything Magnetic keeps is in the database, stored media included: statenet-pg's `PgStreamStore` keeps each
+  stream (at most 100 MiB, 1 GiB an owner) in 1 MiB `bytea` rows of `stream_chunk`, so a range reads only the rows it
+  needs (docs/design/statenet-media.md). Object storage can replace those tables behind statenet's `StreamStore`, if
+  volumes call for it.
 - The driver is `pg` (node-postgres) with one pool per server. No ORM: each adapter writes its SQL, with parameters
   only.
 - **StateUI's JSON is stored as `json`, never `jsonb`.** Key order is part of a StateUI value: it orders `children`,
@@ -73,7 +74,7 @@ These pieces are new:
 
 ### The adapters live in a new library, `@punyts/stateui-pg`
 - `stateui-pg` implements the stateui-mcp ports on Postgres: `PgPartRepository`, `PgUiInstanceRepository`,
-  `PgUiFileRepository`, `PgUiFileStore`, `PgUiErrorLog`, and an `AppFolderStore` that removes an app's rows.
+  `PgUiErrorLog`, and an `AppFolderStore` that removes an app's rows. Stored media are statenet-pg's `PgStreamStore`.
 - It depends on `stateui-mcp` for the port types and on `pg`. stateui-mcp does not depend on it, so the local server
   stays free of a database driver.
 - Magnetic's own stores (`PgAccounts`, `PgSessions`, `PgGrants`, `PgSpend`, `PgChats`, orgs, audit) live in Magnetic,
@@ -193,7 +194,7 @@ Each app has an **access list** of entries: a member or a group, with one **app 
     personal workspace uses moves. One that another personal app also uses is copied, so that app keeps working;
   - its instances: the owner's own instance becomes their instance under their user id, and the
     instances of people who opened its `use` links move as they are;
-  - person records, shared dataset records, uploaded files and their bytes, the preview error log, the chat, and
+  - person records, shared dataset records, the preview error log, the chat, and
     the embeddings (no re-embedding needed);
   - its links: they keep working if the org's `externalLinks` policy allows them, and are revoked otherwise, with
     the usual scrub of the browsers that opened them.
@@ -278,9 +279,7 @@ Workspace tables (`stateui-pg`), each with row-level security on `workspace_id`:
 | `dataset_record` | `workspace_id`, `part_id` null, `persona` null, `app_id` null, `binding` null, `key`, `position`, `record` json, `updated_at` | One row per record, of a `data` part or of a persona binding (check: exactly one of the two). `position` keeps the records' key order |
 | `instance` | `workspace_id`, `persona`, `app_id`, `diff` json, `updated_at` | PK (`workspace_id`, `persona`, `app_id`); an empty diff deletes the row |
 | `persona_dataset` | `workspace_id`, `persona`, `app_id`, `binding`, `model` | The binding's model; its records are `dataset_record` rows |
-| `app_file` | `workspace_id`, `app_id`, `id`, `name`, `size`, `type`, `sha256`, `created_by`, `created_at` | |
-| `app_file_content` | `workspace_id`, `app_id`, `file_id`, `bytes` bytea | Read only when the file is opened |
-| `app_file_usage` | `workspace_id`, `app_id`, `count`, `bytes` | The row locked to check quotas |
+| `stream`, `stream_chunk` (statenet-pg) | `workspace_id`, `owner`, `hash`, `size`; `n`, `bytes` bytea | Stored media by owner and hash, 1 MiB a row |
 | `preview_error` | `workspace_id`, `app_id`, `at`, `entry` jsonb | Bounded per app as the file log is |
 | `embedding` | `workspace_id`, `source_kind`, `source_id`, `field` null, `persona` null, `model`, `embedding` vector, `source_hash`, `updated_at` | Parts, records and chats; HNSW index per model |
 | `catalog_embedding` | `catalog_version`, `entry_kind`, `name`, `model`, `embedding` vector | Shared, no workspace |
@@ -414,11 +413,10 @@ Built on `feature/postgres` in the workspace, `magnetic` and `stateui-mcp`, and 
   `installStarters` (stateui-mcp `src/config/seeds.ts`) installs the starter seeds, the showcase's files included, into
   such storage.
 - `pgWorkspaceStorage(db, workspaceId)`: parts (`SELECT ... FOR UPDATE` for revisions, a rename in one transaction),
-  instances, persona records, file metadata (quotas under an advisory lock, safe across processes), file bytes
-  (`app_file_content`) and preview errors, all with row-level security. The stateui-mcp part contract runs against it.
+  instances, persona records and preview errors (stored media are statenet-pg's `stream` and `stream_chunk`,
+  docs/design/statenet-media.md), all with row-level security. The stateui-mcp part contract runs against it.
 - Changed from the design: persona records are one `json` value per binding (`persona_dataset.records`), not
-  `dataset_record` rows, since the statenet design moves app data to `state_node` anyway. `app_file_usage` was not
-  needed: the quota is summed under the app's advisory lock.
+  `dataset_record` rows, since the statenet design moves app data to `state_node` anyway.
 
 ### P3: orgs, roles and access
 - The org tables in `migrations/0001_baseline.sql`; `Orgs` (members and roles, groups, invites, the audit log),

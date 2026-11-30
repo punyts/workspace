@@ -1,6 +1,7 @@
 # Media and images
 
-Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29); stages 2 and 4 not built. Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
+Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29), stage 2 (stored streams) built and not
+reviewed (2026-11-30); stage 4 not built. Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
 files, images and media paragraph of [statenet-patterns.md](statenet-patterns.md) ("The first layer").
 
 Asked for on 2026-11-29, when a `file` key was proposed for the first layer: "Do we need file? Isn't a file just data?"
@@ -227,6 +228,57 @@ paragraphs, JSON as it is) and no stream is kept.
     `vectored` switches the view to a drawing surface fed by the SVG renderer. Order: `raster`, then `vector`, then
     `src`. `fit` maps onto the drawing's fit. `avatarGroup` and `mediaPlayer.poster` do not take it yet.
   - The agent edge's SVG import (an upload converted with `convertSvg`) is not wired.
+- **Stage 2 choices made while building it** (statenet `src/streams/`, statenet-pg `PgStreamStore`, stateui-mcp
+  `StreamEdge`, `StreamCollection`, `streamGuard`; stateui-app `src/core/streams/`, `src/runtime/streams.ts`), each
+  open to change:
+  - `/paths` names a view's instance, `/paths/<owner>/instance/<app>[.test]/<steps>`; the steps are the state path's
+    keys and array indexes. Only a person's own instance, or the owner's test run (`.test`) for a session that may
+    edit the app, is reached with the session; a token covers `$.<owner>.instance.<app>[.test]`. `$.runtime` and `$.server` are never a place. Without a
+    session or a token the answer is `401`, before the path is looked at; a token is verified before its owner's
+    workspace is looked up. Magnetic's app page and editor carry `data-paths` and `data-grant` for the instance they
+    sync with.
+  - The edge writes the record as a tool's write to the person's instance (`InstanceViews.write`): through its logic,
+    or the shared datasets' gate when no logic runs, not as a change under the person's `write` entry or a request.
+    A list at the path gets the record appended, read and written in one synchronous step. Bytes an upload stored are
+    removed again when the write is refused, unless a later upload stored them again (`remove(owner, hash,
+    storedAt)`). The upload is piped into its parser and cut off after 30 idle seconds; Postgres holds no transaction
+    while its bytes arrive (each 1 MiB row is its own statement under a pending key).
+  - A client change that brings a stream record the namespace has not held (same source, type and size; in its state
+    when it opened or in any change applied since) is rejected (`guardStreamRecords`), in instances and in datasets,
+    so a record cannot be made up from a hash and an undo can bring one back. A record the edge wrote in the last 5
+    minutes is admitted (`StreamAdmissions`), so the dataset hub can carry it on to a shared dataset; admissions are
+    one server's. A tool or server write
+    (`ui_state_set`) is not guarded; a forged record there reads `404` when the owner's store lacks the bytes, and
+    reads the owner's own bytes otherwise.
+  - A read is `404` unless the path holds a stream record of an allowed type whose bytes the store holds. A node
+    property the instance does not hold is read from the app's definition (`definitionSteps`), so a record the
+    definition carries (the showcase) is readable at its node path.
+  - Quota: an upload that makes the owner's store larger than 1 GiB is refused (`413 quota`) and its bytes removed.
+  - The collection runs on the owner's node after uploads (2 seconds later, one sweep at a time, and one server at a
+    time over a shared store: `exclusive`, an advisory lock in Postgres) and at start; it reads every stored state (the
+    file store: every JSON file of the data folder; Postgres: the values of `state_node` and the pending requests of
+    `namespace_head`). It removes a stream only when it was not stored again since it was listed, and removes the
+    bytes of puts cut short an hour ago (`cleanUp`). Without a list of the states it keeps the references it last
+    collected. The index is written to `<owner>/system/streams` under `streams`, entries `s<hash>`; no authority serves
+    it.
+  - Text is typed by extension among `.txt`, `.md`, `.csv`, `.json`, then checked as UTF-8 without NUL (and JSON
+    parsed; JSON with a stream source, a `__proto__`, `constructor` or `prototype` key, an integer-like key or more than
+    64 levels is refused). A Word, Excel or PowerPoint file is typed by its body, so one over 16 MiB is refused. CSV becomes `{ columns, records: { r1… } }` with every value a string, at most 10,000 rows.
+  - The page reads a stream for a component (`streamRead`) by path and rebuilds the record from the response headers
+    (`Content-Type`, `Content-Length`, the hash from the `ETag`, the name from `Content-Disposition`); `duration`,
+    `width` and `height` are not sent. The host waits for the sync client to settle (at most 5 s) before an upload, so
+    the node the record goes to is there.
+  - The statenet view (statenet relay) has no `/paths`: the page sends `GET`/`POST /streams/<steps>` as relay requests,
+    which the MCP server maps onto the owner's test run of the page's app. A relay message carries a whole file, so a
+    read is at most 32 MiB; every statenet view is the owner's, so none is look-only.
+  - Seeds carry streams in `streams/<hash>`; the showcase seed (`seed/3`) holds `landscape.png` and `box.glb` as
+    records with their bytes, and `installStarters` puts them in the new owner's store. stateui-mcp's
+    `installSeedOwners` (seed owners in a local data folder) reports a seed owner with streams and leaves it out.
+    `statenet seed export --streams-dir` exports the bytes of a seed's records.
+  - Moving a Magnetic app to an org copies the `stream` and `stream_chunk` rows its instances and copied parts hold
+    into the org's store, in the move's transaction.
+  - Not covered: a server write (`ui_state_set`) is not guarded; admissions do not cross servers; relay reads are
+    buffered, not streamed.
 
 ## Rules and Constraints
 - Bytes of encoded media are never state. An image in state is pixel blocks or shapes, never one value.

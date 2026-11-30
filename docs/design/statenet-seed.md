@@ -30,7 +30,7 @@ payments and outside APIs) and persistence. Relays sit between nodes.
 
 ### Parts are state
 Today an owner's parts (apps, components, themes, models, logic, patterns, data definitions, locales, icons, files)
-live in stateui-mcp's part repository (`UiPartRepository`, `UiFileStore`), and stateui-pg's workspace tables implement
+live in stateui-mcp's part repository (`UiPartRepository`), and stateui-pg's workspace tables implement
 it. Instances and dataset records are already state (`<owner>/apps/…`, `<owner>/data/…`). That puts storage under the
 agent edge, and makes stateui-pg depend on stateui-mcp.
 
@@ -90,7 +90,7 @@ Each stage is one piece of work built in one pass, reviewed and verified once at
 Stage 1 comes first; 2 needs 1; 3 is independent of 1 and 2; 4 needs 2 and 3; 5 needs 4.
 
 **1. Parts are state** (stateui-mcp, stateui-pg → statenet-pg, statenet, magnetic)
-- Parts stored as state at owner paths; `UiPartRepository` and `UiFileStore` become sync clients over the statenet.
+- Parts stored as state at owner paths; `UiPartRepository` becomes a sync client over the statenet.
   Where in the owner's tree they go, and how they are versioned, is [statenet-patterns.md](statenet-patterns.md); this
   stage is built on that design. Two builds were scrapped (owner, 2026-11-29): one kept every part at
   `$.parts.<kind>.<id>`; the next wrote part namespaces straight to storage, around the owner's authority. Every part
@@ -304,12 +304,11 @@ Built as proposed; the owner decides whether each holds.
   `MAGNETIC_TOKEN_PORT` are gone.
 - **Instances are `<person>/instance/<appId>`,** so grant patterns that named `$.apps.<app>` name `$.instance.<app>`.
   Instances stay outside the parts' node in stateui-mcp's file mode (stored directly, as before).
-- **Files and preview errors stay in edge stores** (Magnetic's `app_file`, `app_file_content` and `preview_error`
-  tables in its baseline migration, with the workspace row-level security, read by `magnetic/src/storage/workspace/`;
-  stateui-mcp's data folder in stdio mode). They are not state, and statenet-media.md replaces the file tables with
-  streams.
+- **Stored media and preview errors stay in edge stores** (statenet-pg's `stream` and `stream_chunk`, and Magnetic's
+  `preview_error` table in its baseline migration, with the workspace row-level security, read by `magnetic/src/storage/workspace/`;
+  stateui-mcp's data folder in stdio mode). They are not state (docs/design/statenet-media.md).
 - **Moving an app to an org resumes.** Everything is checked first; a pending move is written (`app_move`); the parts
-  are copied as one batch under one write token over `<org>/`; one transaction moves files, chats, links and audit
+  are copied as one batch under one write token over `<org>/`; one transaction copies the app's streams and moves chats, links and audit
   and marks the move done; the aggregate moves each instance's namespace after it; the personal app is deleted last.
   A move cut short is finished from its row when tried again.
 - **Writes fail loudly.** A part write whose save did not land, or a part another server holds past the wait, throws

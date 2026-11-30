@@ -24,8 +24,9 @@ A `scene3d` gains two properties and an event:
 ## The file
 
 - A binary glTF 2.0 file named `<_title>.glb` (`scene.glb` for a blank title; `_title` defaults to "3D scene"), type `model/gltf-binary`, handed to the host
-  with the bubbling, composed `ui-file-transfer` event as a `paintField` hands its PNG. A file over 10 MiB is
-  `too_large` before it is sent; no host hook is `offline`.
+  as an upload (the bubbling, composed `ui-stream-upload` event, the host's `upload` hook) to `exported.file`, which
+  stores it as a stream record (docs/design/statenet-media.md). A file over 100 MiB is `too_large` before it is sent;
+  no host hook is `offline`.
 - It holds what the scene draws at that moment, in scene units (metres, y up, as glTF): every mesh that is shown (its
   geometry's positions, normals and indices, with its world matrix as the node's), each shown instance of a `repeat3d`
   as a node of its own, and the meshes of the imported models.

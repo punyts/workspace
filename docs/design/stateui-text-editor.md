@@ -193,19 +193,19 @@ that pasted images from other sites are dropped ("Drop them") and that an image 
 caption").
 
 - **An image is a block.** `{ order, type: "image", file, alt?, caption?, width? }`, with no runs. `file` is the
-  stored file's reference (`{ id, name, size, type }`, as `fileField` writes it) and must be a PNG, JPEG, GIF or WebP;
+  stream record (`{ type, size, source, name }`, as an upload writes it, docs/design/statenet-media.md) and must be a PNG, JPEG, GIF or WebP;
   a block with any other `file` is dropped when read. `alt` and `caption` are plain one-line text of at most 300
   characters each, and `width` is `small`, `medium` or `full` (the default, left out). An image is drawn at that
   share of the text's width (a third, two thirds, all of it) and never wider than its own pixels. Like a divider, the
   caret does not type into it. A field holds at most 20 images.
 - **Only app files.** Every image is an upload to the app, read from its `/paths` URL with the frame's grant
-  ([statenet-paths-route.md](statenet-paths-route.md), "The frame's side"; the runtime's `fileUrl` hook through
-  `ui-file-url`). The browser never loads an image from another host. Pasted HTML keeps no `img`; its `alt` text
+  ([statenet-paths-route.md](statenet-paths-route.md); the runtime's `streamUrl` hook through `ui-stream-url`, for the
+  state path of the block's `file`). The browser never loads an image from another host. Pasted HTML keeps no `img`; its `alt` text
   stays as text. A paste that brings text or HTML beside files (a copy from a document carries a picture of itself)
   pastes the text. A file the host has no URL for is drawn as a box with its alt text (or its name).
 - **Adding.** The `image` tool (full toolbar), the `/image` command, pasting image files (a screenshot from the
-  clipboard) and dropping image files all hand each file to the host with `ui-file-transfer`, as `fileField` does,
-  at most 5 at a time and each at most 10 MiB. While a file uploads the field shows its name and progress under the
+  clipboard) and dropping image files all upload each file to the block's `file` path with `ui-stream-upload`, as
+  `fileField` does, at most 5 at a time and each at most 100 MiB. While a file uploads the field shows its name and progress under the
   toolbar, a runtime property that never syncs. When the upload ends the image block goes in after the block the caret
   was in when it started (at the end when that block is gone), as one undo step, and the caret moves after it; the
   files of one paste or drop keep their order. A file of another type, too large or past the limits is refused before
@@ -216,12 +216,12 @@ caption").
   caret in a block that is not editable (Chromium moves it into the text beside it), so while an image is selected the
   page holds no range and the field takes the keys: Backspace and Delete remove the image, Enter puts a paragraph after
   it, the arrows leave it and a typed character starts a paragraph after it. A caret the browser puts back on its own
-  is ignored until the editor is pressed or another key is. Removing never releases the file: undo can bring the block back, and the server's sweep
-  removes files nothing references.
+  is ignored until the editor is pressed or another key is. Removing never releases the file: undo can bring the block back, and the owner's stream
+  collection removes streams nothing references.
 - **`blocks`** gains `image`. A field that leaves it out shows no tool or command and refuses image files.
   `readonly`, `disabled` and locked fields draw images and open no panel.
 - **Elsewhere.** `richText` draws an image as a `figure` with its `img` and `figcaption`, from the same hook.
-  `toMarkdown` writes `![alt](file:<id>)` with the caption as an italic line under it, so a reader of the Markdown
+  `toMarkdown` writes `![alt](sha256:<hash>)` with the caption as an italic line under it, so a reader of the Markdown
   sees where an image was; `fromMarkdown` makes no images, since text cannot carry a stored file.
 
 ### Paste and drop
@@ -410,12 +410,12 @@ T7, in stateui-components:
   `MAX_IMAGES` 20, `IMAGE_WIDTHS`, `imageFile`, `imageText`), atomic like a divider. Test: `model.test.ts` ("images").
 - `src/shared/richtext/edit.ts`: `insertImage`, `setImage`, `removeBlock` and `imageCount`; Backspace after an image
   and Delete before one select it. Test: `edit.test.ts` ("images").
-- `src/shared/richtext/render.ts` and `editorView.ts`: `imageFigure` from a `fileUrl` hook, with the `.missing` box;
+- `src/shared/richtext/render.ts` and `editorView.ts`: `imageFigure` from a `streamUrl` hook, with the `.missing` box;
   the view holds no range on a selected image.
-- `src/shared/richtext/markdown.ts` and `paste.ts`: `![alt](file:<id>)` and the caption out; an `img`'s alt text in.
+- `src/shared/richtext/markdown.ts` and `paste.ts`: `![alt](sha256:<hash>)` and the caption out; an `img`'s alt text in.
   Tests: `markdown.test.ts` ("images in Markdown"), `paste.test.ts`.
 - `components/molecules/rich-text-field/`: the `image` tool and `/image`, the hidden file chooser, paste and drop of
-  files, uploads through `ui-file-transfer` (5 at a time), runtime `image`, `imageWidth`, `upload` and
+  files, uploads through `ui-stream-upload` (5 at a time), runtime `image`, `imageWidth`, `upload` and
   `uploadFailed`, the image panel (`#imagePanel`), twelve `_tools` names in every locale, tokens `image.selected` and
   `image.missing`, and the `photo` icon in the core set. Test: `test/molecules/rich-text-field.browser.test.ts`
   ("richTextField images in Chromium": drawing from the host's URL and without one, a chosen upload with progress and
