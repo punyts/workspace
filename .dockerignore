@@ -7,5 +7,9 @@ magnetic/data
 docker/certs
 **/*.tsbuildinfo
 **/.build-stamp
-# ai-minion, cloned into the workspace, is not part of the Magnetic image
-ai-minion
+# Local secrets (ANTHROPIC_API_KEY and the like) and the host's settings never go into the image
+.env
+**/.env
+docker/magnetic.env
+# The local library workspace's data is not part of the image
+library-data

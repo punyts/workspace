@@ -372,7 +372,7 @@ R3a (2026-11-23):
   reconciles bindings); `src/application/IndexedUiPartRepository.ts` (the index from the stored parts);
   `src/infrastructure/sync/AppAuthorities.ts` (`onClosed`); `src/config/createServices.ts`
   (`ServicesStorage.datasets`, dataset addresses in the relay's lookup, `hostInstance` and `releaseInstance`);
-  `src/config/showcase.ts` (records installed as namespaces).
+  `src/config/seeds.ts` (records installed as namespaces of the seed).
 - **stateui-pg**: `src/workspace/PgWorkspaceStorage.ts` (`datasets`, `importPart` splits a dataset,
   `txSeedDataset`); `src/workspace/PgPartRepository.ts` (`put` says whether it inserted);
   `src/embeddings/records.ts` and `RecordSimilarity.ts` (record embeddings from the namespace).

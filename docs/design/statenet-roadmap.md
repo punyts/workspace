@@ -129,3 +129,18 @@ Not in this refactor: datanet claims, owners declaring mounts.
   paths) reviewed, fixed and committed (stateui-app 2,321 tests, stateui-components 1,917). Step 5 (seeds and the demo
   owner) is being built in the Statenet lane; the library lane authors step 8's `universal` and `common` bundles
   through the MCP into a data directory of their own, exported as the `library` seed once seeds land.
+- 2026-11-29: step 5 (seeds and the demo owner) built, not committed (statenet 126 tests, statenet-pg 23, stateui-mcp
+  1,221 of 1,222, stateui-components 1,918, Magnetic 1,148; typecheck clean). `statenet seed export` and `installSeed`;
+  `statenet/seed/2` holds Tide & Timber, Northwind Ops and the Lumen desktop, `seed/3` the showcase, both installed as
+  copies in a new owner (`installStarters`). Magnetic numbers people and orgs from 1,000,000,000 and installs the seed
+  owners at start; the local database was reset. `shop/` is deleted and example left the workspace. Orchard and
+  Workshop are left out (sections of example's single-document app), and Tide's `payment.charge` procedure has no
+  server since `shop/server.mjs` went. stateui-mcp's paintField browser integration test fails; it is left for the
+  final verification. Choices are under "Proposed, not yet decided" in statenet-seed.md.
+- 2026-11-30: step 5 reviewed and fixed, not committed (state-sync 316 tests, statenet 133, statenet-pg 24, stateui-mcp
+  1,231, stateui-components 1,929, Magnetic 1,150; typecheck clean). `statenet seed export` works from the CLI and
+  refuses empty owners, unsafe folders and non-part keys; exports read one snapshot. Seeds are checked before install
+  (starter ids, part rules) and a bad one is reported while the owner opens without it. Tide's `payment.charge` is a
+  mock every server registers, and Tide is rebuilt through the tools (`npm run demo:build`). Magnetic's pages are owner
+  100, starters are not moved to orgs, and the local database was reset. The image no longer takes `.env`. The
+  paintField browser test was rewritten to the raster contract and runs with the browser suites at the end.

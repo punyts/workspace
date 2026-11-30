@@ -12,8 +12,9 @@ And, on Magnetic as an app in everyone's own space:
 > yes, or if we think splitting the editor into it's own app, the editor
 
 ## What every person's own space holds
-- **The component showcase**, as now: `installShowcaseInto` (stateui-mcp `src/config/showcase.ts`) when the workspace
-  is first opened. An org's workspace starts empty.
+- **The component showcase and the demo apps**: copies of the seeds of owners 3 and 2 (docs/design/statenet-seed.md),
+  installed by `installStarters` (stateui-mcp `src/config/seeds.ts`) when the workspace is first opened and holds no
+  part. An org's workspace starts empty.
 - **Magnetic**: the person's own copy of the editor (`EditorApps`, `src/editor/EditorApp.ts`), which already lives in
   their workspace, shown as the first tile on their board (`/orgs/me`) with the note "Your own copy of the editor".
   Zooming in opens it in the editor, where changing the editor shows in the editor around it. Your apps still leaves it
@@ -62,10 +63,10 @@ Viewer, and makes, renames and deletes notes and folders; Notes edits a note's M
 the wallpaper, as Settings does. Left out: Ridgeline, painting in Viewer, folders as rows of the file list.
 
 ### How they ship
-Their part bodies are committed in stateui-mcp `showcase/starters/<app>/<kind>/<name>.json`, every part named with
-the app's prefix (`northwind-`, `lumen-`). `npm run showcase:build` adds them to `showcase/parts` with stable ids,
-so `installShowcase` and `installShowcaseInto` install them with the showcase in every new person's workspace. Each
-workspace gets its own copy of the datasets. Workspaces made before 2026-11-24 do not get them.
+They are part of the demo seed, `statenet/seed/2/` (statenet-seed.md, "Seeds"), beside Tide & Timber. stateui-mcp's
+`installStarters` installs the demo and showcase seeds as copies, one batch through the owner's node, in an owner with
+no part: Magnetic does it for every new person's own workspace and stateui-mcp for its owner. Each owner gets its own
+copy of the datasets. A change to a starter is made in a statenet and exported with `statenet seed export`.
 
 ### What building them found in the platform
 Building them found five gaps, fixed on 2026-11-24 (the starter apps keep their workarounds, which still work):
@@ -104,10 +105,10 @@ instance, not them. Test runs now write copies that a reset throws away (stateui
 - Magnetic `src/server/startMagnetic.ts` (`appsBoardRoute`): the person's editor copy first on `/orgs/me`; text
   `apps.editorNote` in `src/http/text.ts`.
 - Test: `src/apps/AppsPage.test.ts` (Magnetic first on the own space, once).
-- stateui-mcp `showcase/starters/northwind-ops/`, `showcase/starters/lumen-desktop/`; `scripts/buildShowcase.mjs`
-  (`STARTER_APPS`, `starterParts`), the built parts in `showcase/parts`.
-- Tests: stateui-mcp `test/showcase.test.ts` ("the starter apps": built with their app parts, a part without the
-  prefix refused, both installed and valid); Magnetic `src/server/startMagnetic.test.ts` (a new workspace has the
+- The starter apps are namespaces of the demo seed, `statenet/seed/2/` (Northwind Ops, the Lumen desktop, Tide &
+  Timber); the showcase is the seed of owner 3, built by stateui-mcp `scripts/buildShowcase.mjs`.
+- Tests: stateui-mcp `test/showcase.test.ts` ("installing the starter seeds": every demo app installed and valid);
+  Magnetic `src/server/startMagnetic.test.ts` (a new workspace has the
   showcase and both starters).
 
 ## Rules and Constraints

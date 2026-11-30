@@ -411,7 +411,8 @@ Built on `feature/postgres` in the workspace, `magnetic` and `stateui-mcp`, and 
 
 ### P2: workspace state
 - `createServices({ storage })` takes a `ServicesStorage`; the preview error log is a port (`UiErrorLog`).
-  `installShowcaseInto` installs the showcase, its files included, into such storage.
+  `installStarters` (stateui-mcp `src/config/seeds.ts`) installs the starter seeds, the showcase's files included, into
+  such storage.
 - `pgWorkspaceStorage(db, workspaceId)`: parts (`SELECT ... FOR UPDATE` for revisions, a rename in one transaction),
   instances, persona records, file metadata (quotas under an advisory lock, safe across processes), file bytes
   (`app_file_content`) and preview errors, all with row-level security. The stateui-mcp part contract runs against it.

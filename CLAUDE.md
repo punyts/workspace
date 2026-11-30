@@ -1,8 +1,8 @@
 # punyts workspace
 
 The development workspace for the punyts libraries (a reactive state store, its sync and network, and StateUI: apps as
-declarative JSON documents) and Magnetic, the AI app builder built on them. state-react and ai-minion were taken out of
-this workspace (owner, 2026-11-29); their GitHub repos stay active, and their last clones are in `../punyts-archive/`.
+declarative JSON documents) and Magnetic, the AI app builder built on them. state-react, ai-minion and example were taken out
+of this workspace (owner, 2026-11-29); their GitHub repos stay active, and their last clones are in `../punyts-archive/`.
 
 ## Working style
 Be discerning without being argumentative: state facts, name problems, propose fixes directly. No apologies or
@@ -35,7 +35,6 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 | stateui-mcp | MCP server for building apps (stdio), use cases, preview/view host | stdout is the protocol: log to stderr |
 | stateui-pg | Postgres storage for stateui-mcp's part workspace and embeddings, over statenet-pg | tests need Postgres |
 | magnetic | the app builder (see `magnetic/CLAUDE.md`) | |
-| example | Vite demo apps "Northwind Ops" and "Lumen" | `npm test` is the browser suite |
 
 StateUI vocabulary: an **app is its screens** (`$.screens.<name>`, no shell). A **node** is
 `{ component, children, layout, placement, theme, on }`; `_` prefixes content, `<-` links a state path. An owner's
@@ -98,9 +97,9 @@ Nothing is released, so finishing fast beats verifying each step; problems get f
    depends on them). CSS uses theme tokens only. The controller default-exports one factory and imports no siblings.
 3. Add it to `test/catalog.test.ts`, write `test/<group>/<name>.browser.test.ts` with `mountComponent`, add a README
    section and a CHANGELOG entry.
-4. Place it in the example's document (`example/test/app.browser.test.ts` requires every catalog component there),
-   and regenerate stateui-mcp's committed showcase (`npm run showcase:build -w @punyts/stateui-mcp`; its test fails
-   when stale).
+4. Give it an example in `stateui-mcp/showcase/examples` and regenerate the showcase seed
+   (`npm run showcase:build -w @punyts/stateui-mcp` writes `statenet/seed/3`; its test fails when stale).
+   stateui-components' `test/seeds.test.ts` requires every catalog component in the demo or showcase seed.
 
 ### Gotchas
 - stateui-components' browser suite: keep `maxWorkers: 6` (more ran Chromium out of memory on Windows). Its scene3d

@@ -447,7 +447,7 @@ the one node of the app node or a screen with that id and writes below it; `opti
 no node has the id (a copy that dropped the node). Logic names a node by its `@id`, otherwise its key
 (`core/logic/documentIndex.ts`). Tests: `runtime/createRuntime.browser.test.ts`, `core/logic/logic.test.ts`.
 
-**The examples** (example, stateui-mcp `showcase/starters`). Northwind, Lumen and the two starter apps keep sections',
+**The examples** (example, the demo seed `statenet/seed/2`). Northwind, Lumen and the two starter apps keep sections',
 windows' and task buttons' `hidden` and looks on the nodes; logic tables and rules write them, and host code writes a
 section's `hidden` by its id. Both validate with no warnings, and their tests and `npm run validate` fail on one.
 

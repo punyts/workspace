@@ -1,6 +1,6 @@
 # Apps seeded to the statenet, and its edges
 
-Status: designed (2026-11-29). state-react and ai-minion are out of the workspace; nothing below is built.
+Status: stage 2 built (2026-11-29), not committed. state-react, ai-minion and example are out of the workspace.
 
 Asked for on 2026-11-29: "magnetic and the editor, along with any other applications, should be part of the statenet,
 not their own repo." Then: "Whatever is not stateui code for magnetic, scrape and make into stateui code", and
@@ -53,8 +53,8 @@ the catalog and part embeddings (agents' search) stay with stateui-mcp.
 | Seed owner | Holds | Comes from |
 |---|---|---|
 | system | Magnetic's pages: sign-in, Your apps, editor, admin, statenet, inspector | `magnetic/src/pages/PageApps.ts` builds them through the tools today |
-| demo | Tide & Timber (`tide-store`, `tide-admin`); Northwind Ops, Lumen, the desktop, Orchard, Workshop | `shop/build.mjs` builds through the tools; example's `AppDocument`s are imported through the tools |
-| showcase | the component showcase | `stateui-mcp/showcase/` |
+| demo | Tide & Timber (`tide-store`, `tide-admin`); Northwind Ops and the Lumen desktop | built through the tools and exported (`statenet/seed/2`) |
+| showcase | the component showcase | `stateui-mcp/showcase/`, written by `npm run showcase:build` (`statenet/seed/3`) |
 
 ### Magnetic's code that is not StateUI
 About 9,000 lines of browser JavaScript, held as strings in `magnetic/src/http/`, drive the pages by hearing `@id`
@@ -126,6 +126,64 @@ Stage 1 comes first; 2 needs 1; 3 is independent of 1 and 2; 4 needs 2 and 3; 5 
 - The Docker image, `infra/aws/deploy.mjs` and the e2e suite move with it. The magnetic repo leaves the workspace.
 
 ## Proposed, not yet decided
+
+### Stage 2: seeds and the demo owner
+Built as proposed; the owner decides whether each holds.
+- **The seed format.** `statenet/seed/<owner>/<key>/<name>.json`: one file per namespace, at its address relative to
+  the owner (`component/tide-store` is `<owner>/component/tide-store`). Each file is the namespace's state as
+  `JSON.stringify(state, null, 2)` with a closing newline, key order kept, LF line ends (`.gitattributes`). A path step
+  is letters, digits, `_` and `-` (no `.`), and the key is one a part is kept at (`SEED_KEYS`). A seed holds no
+  revisions, epochs or history; installed, each namespace is at revision 1.
+- **A seed is relative to its owner**, so one seed installs into any owner as a copy: the seed owners 2 and 3, or a
+  person's own space.
+- **What a seed holds.** Only part namespaces: an export skips every other key (`system/`, the part index, derived by
+  the node at its first read; `instance/`, what people did; anything else) and reports each it skipped, and leaves out
+  emptied namespaces. A root `server` or `runtime` key is refused on export and on install. `@version` (set only by a
+  release) is stripped on export and refused on install, so a seeded part starts unreleased.
+- **Install is one batch, once.** `installSeed(seed, target)` takes one prefix write token over the seed's addresses,
+  answers `present` when any of them was ever written (revision above 0, even when emptied since), and otherwise orders
+  a root replace of each and gives the token back: the batch lands whole or not at all (`SeedNotInstalledError`). An
+  order that throws discards the token with what it ordered (`HeldToken.discard` in state-sync). stateui-mcp's part
+  store answers `present` before it reads the seed when the owner's index lists any part, so a seed costs nothing once
+  installed.
+- **A seed is checked before it is installed.** stateui-mcp's `installSeed` refuses, as `SeedPartError`, a namespace
+  that is not a part, a part whose id is not `starterId("<kind>/<name>")`, a body the part rules refuse, or records
+  their models refuse. `installStarters` reports the refusal through the reporter as an error and returns: the owner
+  opens without the seed, and the server starts.
+- **Export reads a consistent snapshot.** `statenet seed export <owner> <dir> [--data-dir] [--allow-empty]` reads what a
+  running statenet saved (file storage, read-only and without its lock): it waits up to 2 seconds while a batch journal
+  (`batch.json`) is there, reads again when one appeared during the read, and refuses when the journal stays. Postgres
+  is exported through the library in one `REPEATABLE READ` transaction (`PgEpochStorage.snapshot`). An owner that holds
+  nothing is refused unless `--allow-empty`. The target is written to `<dir>.tmp` and renamed into place; a drive's
+  root, the working folder, the data folder and any folder holding them are refused.
+- **Which seeds a new owner gets.** The showcase seed (3) holds only the component showcase; the demo seed (2) holds
+  Tide & Timber (`tide-store`, `tide-admin`), Northwind Ops and the Lumen desktop. A Magnetic person's own workspace
+  and stateui-mcp's owner get both as one copy (`installStarters`), which keeps the earlier starters and adds Tide &
+  Timber. An org's workspace gets none. Magnetic installs a person's starters under the database lock
+  `starters:<workspaceId>`, so two servers opening one new workspace install once.
+- **Owner numbers.** 1 to 99 are kept for seeds (`SEED_OWNERS`: system 1, demo 2, showcase 3); an edge keeps its own
+  owners from 100. Magnetic's `statenet_system_owner` holds demo 2 (`…0002`), showcase 3 (`…0003`) and its pages at 100
+  (`PAGES_WORKSPACE_ID`); the owner sequence starts at 1,000,000,000 (`RESERVED_OWNERS`). Magnetic installs seeds 2
+  and 3 into their workspaces at start (when the starter is `showcase`), under one database lock, through
+  `installStarters`, so owner 3 gets the showcase's files.
+- **Starter ids are stable.** Every seeded part has the id `starterId("<kind>/<name>")` (stateui-mcp
+  `src/domain/starterId.ts`, a UUID in the version 5 layout), so a starter has the same id in every owner. Magnetic
+  refuses a share link to one and refuses to move one to an org (409): kept at its id it would clash with the org's
+  own copy, and a new id would break the links that name it. An app made in a workspace has a random version 4 id
+  (`isMadeAppId`).
+- **The showcase's files stay edge files.** `box.glb` and `landscape.png` (what `drawImage` draws, since it takes
+  a file reference or a raster, not a URL) are added to the file store by `installStarters` only right after the seed
+  installed, until media are state (statenet-media.md). A start cut short between the install and the files leaves
+  them missing.
+- **Tide & Timber's payment is a mock.** Its checkout calls `payment.charge` with the amount, currency and order number
+  only (no email or name on the card). Every stateui-mcp server, Magnetic's included, registers the procedure
+  (`DEMO_PROCEDURES`, `src/config/demoProcedures.ts`): it answers a made-up reference for any amount above zero and
+  reads, keeps and logs nothing else. The machine's `paying` state goes back to `idle` with an error after 20 seconds
+  without an answer. An unknown call is still queued to the agent with its payload (`logic.call`), as the
+  `ui_events_read` contract says. Tide is built through the tools by `npm run demo:build -w @punyts/stateui-mcp`
+  (`scripts/buildDemoSeed.mjs`, from `scripts/demo/tide/`), with starter ids and the showcase's fixed time.
+- **Left out of the demo seed.** Orchard and Workshop are sections of example's single-document Northwind app and do
+  not convert to parts.
 
 ### Stage 3
 Built as proposed; the owner decides whether each holds.
@@ -216,7 +274,7 @@ Built as proposed; the owner decides whether each holds.
   revision it read; a part that starts using the deleted one between the two (another server's write) is not seen.
   Moving the check into the order needs a usage check the owner node runs on every write; left as it is.
 - **An import makes parts again.** `importPeople` creates each part through the owner's parts, so revisions start at
-  1; showcase parts are installed by slug through the parts after the services start.
+  1; the starters are installed from seeds (stage 2).
 - **A dataset's records are checked against a model read first.** The dataset authority's change handler is
   synchronous, so it checks only against a model already read. The part store reads every model a data write names
   before it orders the write (`ModelReads.prepare`); a model written in the same step (a `createAll`, a rename's
@@ -237,8 +295,35 @@ Built as proposed; the owner decides whether each holds.
   namespaces they cover. The instance's values are read from storage, so a change not yet saved shows at the next
   load. Only the person's own instances are shown.
 
+## As built
+
+### Stage 2: seeds and the demo owner (2026-11-29, checked 2026-11-30)
+- state-sync: `HeldToken.discard`. Tests: `src/Holding.test.ts`.
+- statenet: `src/seed.ts` (format, `SEED_KEYS`, `readSeed`, `writeSeed`, `seedOf`, `exportSeed`, `fileSeedSource` with
+  its batch-journal snapshot, `installSeed`, `seedNamespaceProblem`, `SEED_OWNERS`), `src/seedCli.ts` and `src/cli.ts`
+  (`statenet seed export`, dispatched before the server's options), `seed/2/` (demo, 37 namespaces), `seed/3/`
+  (showcase, 28). Tests: `src/seed.test.ts` (the built CLI spawned, refused folders, empty export, key filtering,
+  `@version`, the batch wait, a discarded token).
+- statenet-pg: `PgEpochStorage.addresses(prefix)` and `snapshot`; `TransactionOptions.isolation`. Tests:
+  `src/state/seed.test.ts`.
+- stateui-mcp: `src/config/seeds.ts` (`installStarters`, replacing `installShowcase`), `src/config/partsSeed.ts`,
+  `src/domain/starterId.ts`, `src/config/demoProcedures.ts`, `StatenetPartRepository.installSeed`;
+  `scripts/buildShowcase.mjs` writes `statenet/seed/3`; `scripts/buildDemoSeed.mjs` and `scripts/demo/tide/` write
+  Tide & Timber into `statenet/seed/2`; `showcase/starters` removed. Tests: `test/showcase.test.ts` (seeds up to
+  date, `landscape.png`, starter ids, refused seeds reported, no read once installed, files only on install, the mock
+  payment); `test/browser.integration.test.ts` (paintField into raster state, run with the browser suites).
+- stateui-components: `test/seeds.test.ts` places every catalog component in the demo or showcase seed (example's check).
+- magnetic: seed owners and pages at 100 in `migrations/0001_baseline.sql`, `DEMO_WORKSPACE_ID`,
+  `SHOWCASE_WORKSPACE_ID` and `isMadeAppId` in `src/inspector/constants.ts`, seed install at start and
+  `installStarters` under `starters:<workspaceId>` in `startMagnetic.ts`, the starter refusal in
+  `orgs/AppAccess.ts`. Tests: `startMagnetic.test.ts` (a new workspace lists the demo apps; the seed owners hold
+  their namespaces), `storage/ownerNumbers.test.ts` (the reserved and fixed numbers), `orgs/orgs.test.ts` (a starter
+  is not moved).
+- The workspace's `.dockerignore` keeps `.env`, `docker/magnetic.env` and `library-data` out of the image.
+- `shop/` is deleted from this repo; example left the workspace (`../punyts-archive/example`).
+
 ## Decisions
-- state-react and ai-minion are taken out of the workspace, not archived on GitHub; their last clones are in
+- state-react, ai-minion and example are taken out of the workspace, not archived on GitHub; their last clones are in
   `../punyts-archive/` (owner, 2026-11-29).
 - Apps are seeded blueprints, not repos: shop, example and Magnetic (owner, 2026-11-29).
 - Magnetic's browser code is rewritten as StateUI (owner, 2026-11-29).

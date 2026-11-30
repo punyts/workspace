@@ -16,8 +16,7 @@
         "stateui-components",
         "stateui-mcp",
         "stateui-pg",
-        "magnetic",
-        "example"
+        "magnetic"
     ],
     "overrides": {
         "playwright": "1.61.1",

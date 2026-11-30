@@ -16,7 +16,8 @@ stateui-components/
 stateui-mcp/
 stateui-3d/
 magnetic/
-example/
 stateui-pg/
 # Build and test output saved locally
 *.log
+# The library seed's parts while they are authored through the MCP (statenet-library.md)
+library-data/
