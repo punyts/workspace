@@ -125,6 +125,47 @@ Stage 1 comes first; 2 needs 1; 3 is independent of 1 and 2; 4 needs 2 and 3; 5 
   services; the agent service calls the agent edge.
 - The Docker image, `infra/aws/deploy.mjs` and the e2e suite move with it. The magnetic repo leaves the workspace.
 
+## Proposed, not yet decided
+
+### Stage 3
+Built as proposed; the owner decides whether each holds.
+- **`appFrame` beside `embeddedApp`.** `appFrame` asks the page's app host by statenet address (`AppAsk.by:
+  "address"`); `embeddedApp` keeps asking by name, because Magnetic and stateui-mcp use it today. Proposed: fold
+  `embeddedApp` into `appFrame` in stage 4, when Magnetic's pages stop naming apps.
+- **Read-only state as a runtime copy.** `appFrame` copies the branches `reads` names (`data`, `route`, `app`,
+  `screens`, `theme`) of the framed app into its exposed runtime property `state`, under `$.runtime`, protected and
+  never synced. A copy, not a store link: the framed app has its own store, and a link across stores would let a write
+  reach it. A host that runs the framed app in a frame gives no state (`EmbeddedApp.state` absent). Reads follow the
+  framed app's links, so `app` and `screens` reads copy its exposed runtime values (a list's `current`) as well as its
+  node state; the default reads stay `data` and `route`.
+- **The frame is a boundary.** Navigation (`sui-navigate`) and app requests (`ui-app-open`) raised inside a framed or
+  embedded app stop at the component's holder, so they never move the page's route or kept views or reach the page's
+  app host. Reports name the frame's node path, never the address (an instance's address names a person); a grant
+  must have the grant token's form and length.
+- **Messages are app events.** The `message` command raises `message.<name>` in the framed app, with a JSON-only
+  payload; its root node's `on` entries take it, as with `notify.<name>`. The runtime's `event` message takes the same
+  names. Grants go through `EmbeddedApp.grant`, which the host implements (`OpenedApp.grant`).
+- **The kept view is the route, in the instance.** `$.route` is already per-person instance state, and node state (a
+  viewport's pan and zoom) is saved in the instance already. A screen opts in with `keep: true`; `$.route.kept` holds
+  its last params, and a `navigate` naming none (no params, `null` or `{}`) returns to them. `{}` means "return": a
+  navigate that wants the defaults names one of them. A view kept per edited app (the screens board of each
+  app) is a param of the screen (`app`), so the board returns to the last app; a view per key beyond that is persona
+  data and logic. Navigation between apps stays with a `link` href.
+- **Request effects run in the browser only.** A request effect calls the browser edge as the person (the page's
+  cookies), so `runs: "server"` is refused, and the logic of a Full-mode app on the server never calls a route. The
+  route is a path of the page's origin only, and a filled `{name}` step of `.` or `..` is refused; the adapter is
+  passed in by the page (`fetchRequests`: no redirects, the answer capped in bytes). An app mounted inside another
+  (`embedded`) gets no adapter unless its host passes one, so it never calls as the viewer. A request effect names no
+  `$.server` path, with or without `runs`. A runtime in a
+  frame has a different origin and gets no adapter: proposed, a `request`/`answer` message pair so its host makes the
+  call. Equal requests share a token, so a request that must repeat carries a changing field (a counter or a time).
+- **The 3D play and edit code behind the lazy load.** The components bundle grew from 323,941 to 342,419 bytes gzipped;
+  `appFrame` adds about 2.65 KB, and most of the rest is the 3D play and edit code (`shared/play`, `shared/model`,
+  `scene3d/repeat`) in the eager bundle. Proposed: move `shared/play` and `shared/model` behind the `scene3d` lazy
+  load (stateui-3d's runtime chunk); not moved in this stage.
+- **stateui-mcp** needs `keep`, request effects and `appFrame` in its guide topics and logic tool; not done here (that
+  library is out of this stage's scope for now).
+
 ## Decisions
 - state-react and ai-minion are taken out of the workspace, not archived on GitHub; their last clones are in
   `../punyts-archive/` (owner, 2026-11-29).
