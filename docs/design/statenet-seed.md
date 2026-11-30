@@ -166,6 +166,58 @@ Built as proposed; the owner decides whether each holds.
 - **stateui-mcp** needs `keep`, request effects and `appFrame` in its guide topics and logic tool; not done here (that
   library is out of this stage's scope for now).
 
+### Stage 1: part writes through the owner's authority
+Built as proposed; the owner decides whether each holds.
+- **A part write is a root replace.** Every create, write and delete of a part replaces its namespace's root (`$`)
+  through the owner node, and the part's revision is the namespace revision. A data write is one root replace of the
+  dataset (definition and `$.data.records`). A rename takes a write token over the owner's prefix (`<owner>/`) and
+  lands the new namespace, the emptied old one, every rewritten part and the index as one batch; the renamed part
+  starts again at revision 1 (a new namespace). A release records the namespace revision it was cut from; when the
+  history no longer holds that revision (after a rename, or pruned), the next release is major.
+- **Saved before it returns.** A part write waits for the authority's save (`flush`) before it returns, so the `part`
+  read model and the embeddings queue see it at once. Writes cost one save round trip each.
+- **The index is keyed by id.** `<owner>/system/parts` keeps one entry per part id (kind, name, revision); a name
+  lookup reads the index, then the part's namespace.
+- **The read model in the save.** The `part` table and the change notices (`stateui_part`) are kept by stateui-pg's
+  `workspaceSaves` hook in the aggregate's save transaction, not by the writer. A server can hear a notice of its own
+  write (the in-process aggregate is quiet; a standalone aggregate announces as its node id). The hosted aggregate
+  role now has `INSERT`, `UPDATE` and `DELETE` on `part`.
+- **Magnetic always runs an owner node.** Without a mesh it runs a local node of its own (`local-<8 hex>`) with its
+  ownership in the database (`PgOwnershipStore`), saving through the in-process aggregate; on stop it frees its leases
+  at once. Several such servers on one database ask each other through it (`pg_notify` on `magnetic_claim`, naming
+  the asking node): the holder saves the namespace, lets it go and writes the lease in the asker's name for 2 seconds
+  under the epoch it held, so only the asker takes it meanwhile; a node may take a record already in its name. A claim
+  waits a lease plus 5 seconds (15 seconds), asking again every 250 ms, and the listener connects again when its
+  connection is lost (`magnetic/src/statenet/LocalClaims.ts`). A part still held after the wait is the tools'
+  `unavailable`. A namespace a device holds a token of is not let go. Part changes are announced and heard between
+  such servers as between mesh servers (`announceAs`, `listenToPartChanges`). With a mesh, a part another server
+  owns is refused as busy until writes are forwarded.
+- **The write-token socket is on the main origin.** `/statenet/tokens` on Magnetic's own HTTP server, through
+  stateui-mcp's `upgrades` hook, which runs before the HTTP server's own origin check; `--token-port` and
+  `MAGNETIC_TOKEN_PORT` are gone.
+- **Instances are `<person>/instance/<appId>`,** so grant patterns that named `$.apps.<app>` name `$.instance.<app>`.
+  Instances stay outside the parts' node in stateui-mcp's file mode (stored directly, as before).
+- **Files and preview errors stay in edge stores** (Magnetic's `app_file`, `app_file_content` and `preview_error`
+  tables in its baseline migration, with the workspace row-level security, read by `magnetic/src/storage/workspace/`;
+  stateui-mcp's data folder in stdio mode). They are not state, and statenet-media.md replaces the file tables with
+  streams.
+- **Moving an app to an org resumes.** Everything is checked first; a pending move is written (`app_move`); the parts
+  are copied as one batch under one write token over `<org>/`; one transaction moves files, chats, links and audit
+  and marks the move done; the aggregate moves each instance's namespace after it; the personal app is deleted last.
+  A move cut short is finished from its row when tried again.
+- **Writes fail loudly.** A part write whose save did not land, or a part another server holds past the wait, throws
+  `PartsUnavailableError`, answered as `unavailable`. A rename and `createAll` check each namespace's revision once
+  the token is held and give it back empty on a difference; a rename lands the target first and keeps `@version`. Only
+  a release sets `@version`. The index refuses every change but its node's derives, is rebuilt from the stored
+  namespaces at a node's first read, and no token covers `<owner>/system/`; no write changes a part's `@part`.
+- **A file data folder has one process.** stateui-mcp's `<dataDir>/state/` takes a lock (`statenet.lock`), and a batch
+  over several namespaces is journaled (`batch.json`) and finished at the next start.
+- **DeletePart's usage check is not in the authority's order.** It reads the usage index, then deletes with the
+  revision it read; a part that starts using the deleted one between the two (another server's write) is not seen.
+  Moving the check into the order needs a usage check the owner node runs on every write; left as it is.
+- **An import makes parts again.** `importPeople` creates each part through the owner's parts, so revisions start at
+  1; showcase parts are installed by slug through the parts after the services start.
+
 ## Decisions
 - state-react and ai-minion are taken out of the workspace, not archived on GitHub; their last clones are in
   `../punyts-archive/` (owner, 2026-11-29).

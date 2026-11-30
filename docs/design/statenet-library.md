@@ -923,9 +923,8 @@ content, not library subjects; they stay in the demo seed.
   authority's `$.server` is not wired yet.
 - **App logic stays out.** Game rules, a desktop's window manager and 3D scenes are app logic and content in their
   seed, not library subjects (owner, 2026-11-29).
-- A release records the revision of the part namespace it was released at, and a bump diffs against that revision in
-  the namespace history; until parts are state (roadmap step 2) the released body is kept in `@version.released`
-  (owner, 2026-11-29).
+- A release records the revision of the part namespace it was released at (`@version.revision`), and a bump diffs
+  against the body at that revision in the namespace history (owner, 2026-11-29).
 - Every part kind takes a version: components (apps, screens, patterns), logic and themes as well as models, reference
   sets and lenses (owner, 2026-11-29).
 - A lens's steps are a keyed map, like every other ordered map (owner, 2026-11-29).
@@ -962,6 +961,11 @@ Choices the build made where the design is silent; each is what the code does no
   `ui_lens_apply`, `ui_version` (plan, or publish with `publish: true`), `ui_parts_search` (BM25 over models,
   reference sets and lenses) and `ui_model_records` are the rest. `ui_model_write` takes the model keys as top-level
   arguments.
+- **A part's history is 50 changes long.** A part namespace keeps `PART_LOG_LENGTH` (50) changes, so a part written
+  more than 50 times since its release cannot diff against the released body, and its next release is major. A rename
+  keeps `@version`, but the new namespace starts without history, so the same holds after one. Proposed: keep each
+  published version's body durably (beside the part, by version), so a diff and a derived version's merge read the
+  released body rather than the log.
 
 ## Rules and Constraints
 - Names of subjects, parts, fields and reference codes are camelCase; reference codes are key names, never

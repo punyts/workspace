@@ -1,6 +1,7 @@
 # Roadmap: the statenet refactor
 
-Status: in progress (2026-11-29). Step 1 is being built.
+Status: in progress (2026-11-29). Steps 4 and 8's model format are done; step 1 (W3) and step 2 are fixed and wait
+to be committed; step 3's stage 1 is done and its stage 3 is being built.
 
 Asked for on 2026-11-29: "What are the steps to get us through all the way to the end of the refactor, including making
 magnetic a pure stateui app and the other things we discussed?", then "Write it into the docs as a roadmap and setup so
@@ -93,3 +94,28 @@ Not in this refactor: datanet claims, owners declaring mounts.
   reset when this ships (owner's call). The token socket listens on its own port (`--token-port`) because stateui-mcp
   owns Magnetic's HTTP server; W3 moves it onto that server's upgrade path and removes the port, so no Caddy route is
   added. Org policy fields `deviceTokens` and `tokenOfflineHours` have no settings field yet (step 6).
+- 2026-11-29: step 8's model format reviewed, fixed and committed (stateui-app 2,187 tests, stateui-mcp 1,234):
+  versions on every kind, keyed lens steps, composed bindings, sensitive fields kept out of the browser (not yet in
+  `$.server`). W3 and step 2 started together in the Statenet lane, since both change how stateui-mcp keeps parts;
+  step 4 started in the other lane (stateui-app runtime and logic, stateui-components). The library's own parts are
+  authored once step 2 has settled how parts are stored.
+- 2026-11-29: step 4 built, reviewed, fixed and committed (stateui-app, stateui-components 1,893 tests, example):
+  `appFrame`, frame grants and messages, `keep: true` screens, the `request` effect. The review's fixes: no `..`
+  out of a route, `$.server` refused in request effects, embedded apps call nothing without an adapter, navigation
+  stays inside a frame. Its stateui-mcp follow-ups (showcase example, guide entries) went to the W3 and step 2 agent.
+  Step 3's design (statenet-media.md) is being written while the library lane waits for step 2.
+- 2026-11-29: step 3's design committed. Its stage 1 (raster images as blocks in stateui-app core and the `image` and
+  `paintField` components) started in the library lane, since it needs no part storage; stages 2–4 wait for step 2.
+- 2026-11-29: step 3 stage 1 (raster images) reviewed, fixed and committed (stateui-app 2,247 tests, stateui-components
+  1,907); its browser suites run at the end. W3 and step 2 reviewed; their fix round is running in the Statenet lane.
+  The library lane builds step 3 stage 3 (SVG to shapes, `drawing` as an image source) and `drawImage` on raster
+  paths, which need no part storage.
+- 2026-11-29: W3 and step 2's fix round done, not committed (state-sync 315 tests, statenet 113, statenet-pg 22,
+  stateui-pg 21, stateui-mcp 1,218 of 1,220, Magnetic 1,144; typecheck clean). A failed save throws
+  `PartsUnavailableError` (`unavailable`) rather than reporting success; rename and `createAll` land under one write token,
+  the target first; the part index is derived, retried, rebuilt and guarded; Magnetic's servers hand namespaces to each
+  other without a mesh (`localClaims`); moving an app to an org resumes from `app_move`. stateui-mcp's two showcase tests
+  fail on the library lane's unfinished image work (`image` `src` shape, `paintField` text) and pass once the
+  showcase is rebuilt after it. Deferred, under "Proposed, not yet decided": the DeletePart race and failing writes
+  loudly (statenet-seed.md), the acting person or agent of a token (statenet-write-token.md), `PART_LOG_LENGTH` and
+  durable version bodies (statenet-library.md). No test covers a resumed org move or a rename racing a write yet.

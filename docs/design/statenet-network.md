@@ -503,20 +503,18 @@ browser ──▶ magnetic-2 ─┴══▶ relay-1 ══▶ aggregate-1 ─�
   - `WritePersonData` stops the running instance and writes while it is stopped, as a reset does: a running
     instance would otherwise save its own records over the new ones.
   - Tests: `config/instanceStates.test.ts`, "kept as one stored namespace" (3).
-- **stateui-pg**:
-  - `pgWorkspaceStorage` gives `NamespaceUiInstanceRepository` over `namespaces` (a server's way to its aggregate)
-    or, by default, its own `pgInstanceNamespaces`: `PgEpochStorage`, which now has `remove` and an `onSave` hook
-    run in the save's transaction. `queueNamespaceRecordChanges` is that hook: it queues the embeddings of the
-    records a save changes. `txInstances` is the repository inside an open transaction (the import, tests).
+- **statenet-pg, stateui-pg and Magnetic** (the storage first built in stateui-pg, now split between them):
+  - Magnetic's `pgWorkspaceStorage` (`src/storage/workspace/workspaceStorage.ts`) gives
+    `NamespaceUiInstanceRepository` over `namespaces`, the server's way to its aggregate. statenet-pg's
+    `PgEpochStorage` has `remove` and an `onSave` hook run in the save's transaction; stateui-pg's
+    `queueNamespaceRecordChanges` runs in it and queues the embeddings of the records a save changes. Magnetic's
+    `txInstances` (`src/testing/`) is the repository inside an open transaction (the import, tests).
   - The embedding queries read a binding's model from the namespace's `models` row.
-  - `migrations/0006_instance_models.sql` adds `models` to every namespace whose binding rows hold a model. The
-    binding rows keep theirs until the instance is next saved; running it again changes nothing.
   - `PgUiInstanceRepository` and `queuePersonaRecordChanges` are removed.
-  - Tests: `state/state.test.ts` (the repository's two, and the migration: a migrated instance reads back with its
-    records and model, and its next save drops the model from the binding's row).
-- **Magnetic** (`src/server/startMagnetic.ts`): one `createAggregate` over `pgInstanceNamespaces` per server, and
-  every workspace's instances saved through it (`createAggregateStorage`), under the epoch the placement holds.
-  The support view reads models from `models`; the import and the tests write with `txInstances`.
+  - Tests: statenet-pg's `src/state/state.test.ts`.
+- **Magnetic** (`src/server/startMagnetic.ts`): one `createAggregate` over `aggregateStorage` per server, and every
+  workspace's instances saved through it, under the epoch the placement holds. The support view reads models from
+  `models`; the import and the tests write with `txInstances`.
 - **Removing a namespace** (a reset, a deleted app) goes through the aggregate too: statenet's `remove` / `removed`
   messages and `Aggregate.remove`, which runs after the namespace's saves and refuses an older epoch;
   `InstanceNamespaceStore.remove(address, epoch)`, `PgEpochStorage.remove` with its fence. Tests: statenet
@@ -584,11 +582,10 @@ person's own workspace and an org's workspace go by the person's and the org's n
     owner's included, is an instance at `$.apps.<app>`, so the owner's state and the default no longer share a path.
 
 ### S11: Magnetic's servers save through a separate aggregate (19 November 2026)
-- **stateui-pg**:
-  - `migrations/0008_node_group.sql`: `statenet_node.group_name` (`''` for none); `PgDirectory` registers and lists
-    a node's `group`. Test: `state/directory.test.ts` ("should keep a node's group…").
-  - `PgEpochStorage`'s and `pgInstanceNamespaces`'s `workspaceOf` may answer a promise, so the aggregate reads the
-    workspace at each call.
+- **statenet-pg** (first built in stateui-pg):
+  - `statenet_node.group_name` (`''` for none, in `migrations/0001_state.sql`); `PgDirectory` registers and lists
+    a node's `group`. Test: `src/state/directory.test.ts` ("should keep a node's group…").
+  - `PgEpochStorage`'s `workspaceOf` may answer a promise, so the aggregate reads the workspace at each call.
   - `grantAppRole(db, role, { readOnlyState })` takes back `INSERT`, `UPDATE`, `DELETE` and `TRUNCATE` on
     `STATE_TABLES` (`state_node`, `state_change`, `namespace_head`); `grantAggregateRole(db, role, reads)` grants
     those three, `SELECT` and `INSERT` on `embedding_job` (and its sequence), and `SELECT` on `part`,

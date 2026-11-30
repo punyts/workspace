@@ -22,9 +22,9 @@ building the library parts (`statenet-library.md`) on 2026-11-29.
   `subtype` and `removeSubtype` plus `subtype` on `set` and `remove`.
 - `ui_version`: a first release reported `bump: "major"` with no changes, which read as a breaking change. Fixed: a
   first release plans `first: true` and no bump.
-- `ui_version`: `@version.released` keeps a full copy of the released body inside the part, doubling its size, and
-  `ui_get` shows it. Kept on purpose: it is the seam for roadmap step 2, where a release records the namespace
-  revision it was released at and a bump diffs against the namespace history (owner, 2026-11-29).
+- `ui_version`: a release kept a full copy of the released body inside the part, doubling its size. Fixed: parts are
+  state, so a release records the namespace revision it was released at (`@version.revision`) and a bump diffs
+  against the body at that revision in the namespace history (owner, 2026-11-29).
 - `ui_lens_apply`, `ui_model_records`: number expressions gave binary float results (`10.799999999999999`). Fixed:
   computed results are rounded to 15 significant digits, and a non-finite number anywhere in a result is refused.
 - `ui_rename`, `ui_delete`: they need `expectedRevision` even for a part just written. A rule, not a kink: every write
