@@ -1,6 +1,6 @@
 # Media and images
 
-Status: designed (2026-11-29); nothing built. Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
+Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29); stages 2 and 4 not built. Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
 files, images and media paragraph of [statenet-patterns.md](statenet-patterns.md) ("The first layer").
 
 Asked for on 2026-11-29, when a `file` key was proposed for the first layer: "Do we need file? Isn't a file just data?"
@@ -172,14 +172,61 @@ paragraphs, JSON as it is) and no stream is kept.
     left clear while the rest load, and an image the field could not read is never written over whole. A failed encode
     is the error `internal`.
   - `width` and `height` of `paintField` are capped at 2048, the raster limit.
-  - SVG `data:` URLs stay allowed in `image.src`, `avatar.src`, `avatarGroup` and `mediaPlayer.poster` until stage 3
-    (Magnetic's pages use SVG data logos); raster `data:` URLs are refused, by the shapes' patterns and again at
+  - SVG `data:` URLs stay allowed in `image.src`, `avatar.src`, `avatarGroup` and `mediaPlayer.poster` until step 6
+    (Magnetic's pages use SVG data logos), also after stage 3 gave `image` and `avatar` a `vector` property; raster `data:` URLs are refused, by the shapes' patterns and again at
     runtime for a linked value.
   - `decodePicture` takes PNG, JPEG, GIF and WebP by magic number, reads the size from the header before decoding, and
     refuses files over 64 MiB.
-  - `drawImage` is not moved yet: it still takes `data:` pictures and draws no raster path.
+  - `drawImage` takes a raster image in a new property `raster` (usually linked), beside `src`, which is only the
+    reference of a png, jpeg, gif or webp file; a `data:` URL in `src` is refused. The SVG renderer shows a raster as a
+    PNG `data:` URL it builds, the canvas renderer as an `ImageBitmap`; both decode through a `BlockCompressor` the
+    feeder passes (`compressor`, `streamCompressor` in the `drawing` component).
   - No Node compressor: Node has `CompressionStream`, so `streamCompressor` serves both. The agent edge's PNG and JPEG
     decoding is not built.
+- **Stage 3 choices made while building it** (stateui-app `src/core/vector/`, `src/core/geometry/`; stateui-components
+  `image`, `avatar`, `src/shared/drawing/vectorView.ts`), each open to change:
+  - `convertSvg(text, { path })` gives `{ image, errors }`: a vector image `{ viewBox, children }` of the existing shape
+    nodes with their prop names, or refusals. It has its own strict XML reader: no DOCTYPE, entities other than the five
+    and character references, or processing instructions. Caps: 1 MiB of text, 5,000 elements and output shapes, 32
+    levels, 64 attributes on an element, 64 KiB of path data on a path, 10,000 points on a polyline or polygon.
+  - Refused (`SUI-IMAGE-SVG-ELEMENT`, `-ATTRIBUTE`): `script`, `foreignObject`, `image`, `a`, `iframe`, `video`,
+    `audio`, `tspan`, `textPath`, `switch`, a nested `svg`, any unknown element, any `on*` attribute, and any `href`
+    or `url()` that is not a local `#id`. Malformed markup is `SUI-IMAGE-SVG-PARSE`, a cap `SUI-IMAGE-SVG-LIMIT`.
+    Messages carry paths and names, never values.
+  - `use` of a local id is expanded as a `drawGroup` at the use's `x`/`y`, with cycles refused; a `use` of a
+    `symbol` is refused. Recommended over refusing because icon sets use it widely.
+  - Gradients, patterns, filters, masks, clip paths, markers, `style` sheets and symbols are dropped with a warning
+    (`SUI-IMAGE-SVG-DROPPED`), as are `url(#…)` paints (the fallback colour is used), `fill-rule: evenodd` (shapes
+    have no fill rule) and text under a skew. Recommended over refusing so a typical exported SVG converts with flat
+    colours; the warnings say what is lost.
+  - `currentColor` becomes `{color.text.base}`; `none` becomes `transparent`; every leaf gets an explicit `fill`,
+    so a shape never takes the text colour the renderers give a shape without one. `fill-opacity` and
+    `stroke-opacity` fold into `#rrggbbaa`; `opacity` goes on the node (a group's on the `drawGroup`).
+  - A transform becomes `x`, `y`, `rotate`, `scale` and `origin` where it decomposes; a skew is baked into path
+    data, with arcs turned into cubics and the stroke width scaled. A rect with unequal radii is always path data,
+    since `rect` has one `radius`. Text keeps its place under a translate and a non-uniform scale (shifted by the
+    inverse of the linear part); only text under a skew or a scale of 0 is dropped. A transform that gives
+    non-finite numbers is refused (`SUI-IMAGE-SVG-ATTRIBUTE` on `transform`); no NaN path data is written.
+  - Work caps against nested `use`: 20,000 visits (an element costs 1 plus 1 per 256 attribute characters, and
+    each use counts again) and 2 MiB of path data in all, a point counting as 8; past either the conversion stops
+    with `SUI-IMAGE-SVG-LIMIT`. Geometry is read once per element, and a hidden shape is skipped before it is
+    read. Element and attribute names are capped at 64 characters.
+  - Colours: hex, `rgb()`/`rgba()`, `hsl()`/`hsla()`, the 148 CSS colour names, `none` and `currentColor`, keywords
+    in any case. Any other colour is dropped with a warning and the inherited paint is kept; a length in a unit
+    other than px (or none) is dropped and its default used. Numbers in `points`, `transform` and `viewBox` are
+    read as path data numbers are (`0-1`, `.5.5`). Each drop is reported once per element and attribute.
+  - Keys are an element's `id` when it is a valid, unique key, else the element name and a count (`path1`), never
+    integer-like.
+  - The `vectorImage` shape validator and the `vector` document validator check `image.vector` and
+    `avatar.vector`: only the nine vector shape kinds (`path`, `rect`, `circle`, `ellipse`, `line`, `polyline`,
+    `polygon`, `drawText`, `drawGroup`), each against its catalog shape, with no `interactive`, `draggable` or
+    `animate` (`SUI-IMAGE-VECTOR`). The view (`vectorShapes` of `vectorView.ts`) leaves out other kinds and strips
+    those three properties again for a linked value.
+  - `drawImage.src` takes only a file reference (an object); a URL of any scheme is refused by its shape.
+  - `image` and `avatar` take the vector image in a new property `vector` (usually linked), beside `src`; the runtime
+    `vectored` switches the view to a drawing surface fed by the SVG renderer. Order: `raster`, then `vector`, then
+    `src`. `fit` maps onto the drawing's fit. `avatarGroup` and `mediaPlayer.poster` do not take it yet.
+  - The agent edge's SVG import (an upload converted with `convertSvg`) is not wired.
 
 ## Rules and Constraints
 - Bytes of encoded media are never state. An image in state is pixel blocks or shapes, never one value.
