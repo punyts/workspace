@@ -176,3 +176,10 @@ Not in this refactor: datanet claims, owners declaring mounts.
   copies its streams; `statenet seed export --streams-dir` exports them. The failing stateui-mcp tests are the library
   seed (another lane) and `datasetHub`'s "Saved only once" (passes alone); two Magnetic tests timed out under load and
   pass alone.
+- 2026-11-30: step 3's stage 2 committed locally in each repo. The library's business, science and personal bundles
+  built, reviewed, fixed and committed (48 subjects; seed 4 at 1,025 namespaces, `library:check` current, stateui-mcp
+  `test/library.test.ts` 9 tests, including every bundle lens run over its source's samples and checked against its
+  target model). Units are coded with a dimension and checked per property; personal logic uses `today()`; tables show
+  labels and names instead of codes and keys. Not built: the observation-to-vital lens, `incompatibleStorage`,
+  `criticalPath`, composed models and components per subject; three universal and common lenses still fail over their
+  samples (statenet-library.md, Proposed).

@@ -976,6 +976,45 @@ Choices the build made where the design is silent; each is what the code does no
   (stateui-mcp-kinks.md). The preview apps and the `library--preview--theme` theme are not built.
 - **Reading the library from another owner is not wired.** An app in a person's workspace cannot yet link or copy a
   library part by address and range; the parts are installed at owner 4 only.
+- **The business, science and personal bundles (2026-11-30).** All 48 subjects are written in
+  `stateui-mcp/scripts/library/` (`business.mjs` 20, `science.mjs` 13, `personal.mjs` 15, over the shared helpers of
+  `kit.mjs`) and released in seed 4, all at 1.0.0 but `science--measurement--logic` at 1.1.0: 714 parts (business 340, science 174, personal 200), 1,025 namespaces
+  in all; of the universal and common parts only `common.party`'s sample parties changed (1.1.0, Raj Patel and Dee
+  Walsh added for the lenses' sample records). Choices the catalog leaves open:
+  - Each subject's own screens are 3 to 5 patterns from its **Screens** line; list, detail and form screens stay
+    `universal.collection`'s, except where a subject's list is a screen of its own (a table with labelled codes and
+    names instead of keys); detail and form screens stay `universal.collection`'s.
+  - Form variants are extension models with their own `fits` (`enterprise-product`, `enterprise-order`,
+    `enterprise-inventory-item`; accounting's cash book, general ledger and fund ledger as separate models with the
+    lenses between them). A bundle's `fits` is the union of its variants' forms; payroll leaves out household and
+    names the US and Germany, fundraising is nonProfit only, the rest fit every form. A model's `fits` is not stored
+    yet (stateui-mcp-kinks.md).
+  - A journal entry holds its lines as an ordered map, so `balanced` is `sum` over one record; order and invoice
+    totals are sample values until a filtered sum exists.
+  - Cross-scope lenses are written by the later scope: `personal.budget.transaction` → `business.accounting.cashEntry`
+    and `personal.health.vital` → `science.observation.observation` in personal, `common.asset` → `science.instrument`
+    and material lot → `business.inventory.inventoryItem` in science.
+  - A subject's table screens are `lib.mjs` `tableScreen` with `phone: 2`: the first two columns show on a phone and
+    the rest hide below `sm`.
+  - Code fields show labels: `kit.mjs` `labelCodes` adds the reference set's labels as `options` to every table column
+    and description-list term over a code field (a `-unit` set shows its symbol). A reference field is shown through a
+    stored name beside it (`planName`, `workName`, `campaignName`, `instrumentName`, `protocolName`, `listName`,
+    `petName`) until a column can show a referenced record's field.
+  - Units are codes: `science.observation` holds the `measurement-unit` set (symbol, dimension) and a property set
+    whose parents are the dimensions, with rules that refuse a unit of another dimension; `personal.health` holds
+    `vital-unit` and refuses a unit that does not fit the vital's type.
+  - Dates relative to today are computed (`kit.mjs` `daysOf`, a days-from-civil expression) with notice windows as
+    number params (`billNoticeDays`, `warrantyNoticeDays`, `noticeDays`); none is a fixed date.
+  - Measurement series take their calibration's factor and offset by reference; the uncertainty budget keeps mean,
+    standard deviation and the combined uncertainty (root sum of squares) by rule. These and a trip's cost sum the
+    whole binding or keep a running difference, as there is no filtered sum (stateui-mcp-kinks.md).
+  - Every business, science and personal lens is checked over its source's sample records against its target model
+    (`stateui-mcp/test/library.test.ts`, "the library lenses").
+  - Not built: the reverse `observation` → `vital` lens (a lens compute cannot slice a date-time), the catalog rules
+    `incompatibleStorage` (science.material) and `criticalPath` (business.project), and composed models and components
+    for the subjects. `custodyUnbroken` is built.
+  - Identity, account, card, travel-document and record numbers are absent or `sensitive: true`; a payment method
+    holds only a processor token, `sensitive: true`.
 
 ## Rules and Constraints
 - Names of subjects, parts, fields and reference codes are camelCase; reference codes are key names, never

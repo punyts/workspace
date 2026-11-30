@@ -112,3 +112,78 @@ Fix round on the component and logic fixes (2026-11-30, stateui-app, stateui-com
 - `where` compares a field by its type (a number field matches `'2'`, not `'02'`), and reads only string values.
 - Expressions: `[] + [1]` parses, literals are read without `Function`, and `__proto__`, `constructor` and
   `prototype` steps read nothing. Module literals escape `}}` and quotes, and refuse integer keys and deep nesting.
+
+## Authoring the business, science and personal bundles (2026-11-30)
+
+Found while writing the library's other 48 subjects (`business.mjs`, `science.mjs`, `personal.mjs` over `kit.mjs`) and
+checking every pattern in a preview app at 1280 and 375 px. None is fixed in this pass; each names the fix.
+
+- Expressions: no filtered sum (`sumWhere(map, field, { where })`), so an order's subtotal over its line records and a
+  journal entry's balance over separate journal lines cannot be computed. Journal entries hold their lines as an
+  ordered map (`sum($.lines, 'debit')`); order totals are sample values.
+- `ui_logic_write`: a module that needs a model refuses a binding of a model that `extends` it (SUI-USES-MODEL), so a
+  base-form rule cannot run over an enterprise variant. Fix: accept an extension of the needed model.
+- `ui_logic_write`: `call` runs only in a machine; in a rule it is refused (SUI-LOGIC-SHAPE "call runs only in a
+  machine"), so `payment.charge` is not in the payment logic. Fix: say so in the logic guide, or give a machine
+  template for a call.
+- Logic: rules fire on the initial load, so derived values (counters, calibrated values, a stock count's difference)
+  overwrite sample records. Fix: document it, or an on-change-only flag on a rule.
+- `ui_model_write`: a model's `fits` (a form variant: accounting's cash book, general ledger and fund ledger;
+  enterprise product, order and inventory item) has no header key, so the author script drops it and the variant's
+  forms are recorded only in `scripts/library/`. Same as the open bundle-manifest kink.
+- `ui_pattern_write` and `ui_model_write`: a pattern's `purposes` must be 3 to 8 phrases, a model's accepts 2; a table
+  column's `edit` takes `check`, not `checkbox`. Each cost a failed write. Fix: one rule for purposes, and both named
+  in the pattern guide.
+- `ui_pattern_write`: a submit button whose target is `$parent` outside a form passes the pattern write and is refused
+  only at `ui_app_create` (SUI-ON-TARGET). Fix: check `on` targets when the pattern is written.
+- `ui_validate`: a form field linked to a field the sample record does not hold (`$.data.requisitions.rq3.neededBy`)
+  passes validation but raises SUI-LINK-MISSING at run time and leaves every screen at "Loading…". Fix: validate it,
+  or read a missing field of an existing record as empty.
+- `ui_screenshot`: while another agent rebuilt stateui-app's `dist`, every shot was the "Loading…" page with no error
+  (and the view server failed with Vite "Failed to resolve"). Fix: report `not-rendered` when the runtime never mounts.
+- `ui_screenshot`: a `treeDiagram` (the HR reporting chart) is blank in the first shot at 1280 and drawn at 375;
+  the capture runs before its measured layout. Fix: wait for the diagram's layout before capturing.
+- `table`, `descriptionList`, `chart`: no `date` or `dateTime` format, so date-times show as ISO text
+  (`2026-11-29T18:15:00Z`) in cells and on chart axes. Fix: `date` and `dateTime` formats.
+- `table` columns and `chart` series: a code shows raw (`usNy`, `inAnalysis`, `coInvestigator`) unless a column
+  carries `options`; a reference field shows the record key (`winter`, `team`). Fix: labels from the field's reference
+  set, and a display field for a reference.
+- `table`: a column keyed `on` renders blank (it clashes with a node's `on` map). Fix: refuse or escape the key.
+- `table`: rows hidden by `where` keep their height, leaving a blank band; `where` cannot match a boolean.
+- `table`: a column `total` shows only as a group subtotal under `groupBy`, never as a footer, so invoice, timesheet and
+  pay-run totals are missing. Fix: a footer total row without `groupBy`.
+- `table` `groupBy`: the group heading sits in the grouped column and truncates. Fix: a heading row across the table.
+- `table`: still ends about 16 px short of the right content edge at 375 (its stable gutter), so a list screen's table
+  is narrower than the toolbar above it.
+- `chart`: `_title` defaults to "Chart" and is always drawn, so a chart in a titled section shows a second heading;
+  records are drawn in key order, not sorted by `x`; scatter axes fit the data, so points sit on the plot's edge.
+  Fix: an empty default title, `sortBy`, and axis `min`/`max`.
+- `stepper`: horizontal labels overlap at 375 with four or five steps. Worked around with `orientation: vertical`.
+  Fix: vertical or label-less below `sm`.
+- `calendar`: month view cuts titles to one letter at 375; and it shows times in the viewer's zone, so a 09:00 lab
+  booking or a Lisbon flight written with its own offset shows shifted. Fix: agenda below `sm`; a `timeZone` property
+  or keeping the written offset.
+- `recordGrid`: no column count (a 24-well plate wraps at 9, not 6), and rows are a fixed height, so short cards leave
+  space and one card with a subtitle makes its row taller than the next.
+- `numberField`: no way to turn off thousands grouping (a seed shows as `4,211`).
+- `progress`: `_label` and `showValue` are not drawn. `stat`: `trend` without `delta` shows a lone chevron.
+- `list`: the row slot does not center its content vertically.
+- `board`: on a phone a board wider than the screen scrolls sideways; five columns are cut at 1280, so the library's
+  boards show four.
+- Logic expressions: no filtered sum (`sum` over the records where a field matches), so a trip's cost is kept by a
+  running difference per booking, and the measurement statistics and combined uncertainty sum the whole binding.
+  Fix: `sumWhere(binding, field, match)` beside `countWhere`.
+- Logic expressions: no date arithmetic. Days until a date are a days-from-civil expression written out
+  (`kit.mjs` `daysOf`). Fix: `daysBetween(a, b)` and `addDays(date, n)`.
+- Logic expressions: no member access on a call result (`at(x, k).cost` fails); lookups nest `at()` calls. And `??`
+  is not supported; `coalesce` is the only fallback.
+- Lens `compute`: expressions run without functions (no `abs`, `coalesce`, `slice`), so lenses use ternaries and
+  `0 - $.x`, and a lens cannot turn a date-time into a date (the reverse `observation` → `vital` lens is not built).
+  Fix: the logic's pure functions in lens computes.
+- Universal and common lenses fail their target over the sample records (the business, science and personal lenses
+  are checked in `test/library.test.ts`; these are not): `postal-address-to-place` applies to phone and web contact
+  mechanisms; `person-to-account` applies to organisations and needs an email the party lacks; `household-to-membership`
+  has no sample records to check. Fix: a `where` on a lens (which source records it applies to), then add them to the
+  lens check.
+- Lenses: a check that a lens's output passes its target model is only in the library test, not at `ui_lens_write`
+  or release. Fix: run it over the source's sample data when a lens is written.
