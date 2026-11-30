@@ -1,6 +1,6 @@
 // Signs a test person in for the compose stack, whose servers have no development sign-in, and prints the cookie.
 // docker compose -f docker/statenet.compose.yml exec magnetic-2 node docker/session.mjs <name>
-import { createDatabase } from '@punyts/stateui-pg';
+import { createDatabase } from '@punyts/statenet-pg';
 import { Accounts } from '../magnetic/dist/accounts/Accounts.js';
 import { Sessions } from '../magnetic/dist/accounts/Sessions.js';
 

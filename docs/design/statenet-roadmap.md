@@ -1,0 +1,95 @@
+# Roadmap: the statenet refactor
+
+Status: in progress (2026-11-29). Step 1 is being built.
+
+Asked for on 2026-11-29: "What are the steps to get us through all the way to the end of the refactor, including making
+magnetic a pure stateui app and the other things we discussed?", then "Write it into the docs as a roadmap and setup so
+you work through the night to complete it."
+
+The end state: parts, instances, data and media are state at owner paths, written only through the owner's authority;
+Magnetic is apps in the system seed with no browser code of its own; its server is statenet's browser edge; the pattern
+library grows on the model format. The designs are [statenet-seed.md](statenet-seed.md),
+[statenet-patterns.md](statenet-patterns.md) and [statenet-write-token.md](statenet-write-token.md).
+
+## Steps
+Each step is one piece of work: built in one pass, then one review and one fix round. A step is done when the parts it
+created or changed pass their unit and functional tests (vitest, Magnetic's route tests over HTTP, stateui-mcp's tool
+tests) and typecheck. Browser suites and Magnetic's e2e run once, at the end of the refactor, followed by one round
+that fixes what they find in integration and UI (owner, 2026-11-29: "Do unit and functional tests. Leave the e2e for
+the end."). A step's design is written, or completed, when it starts.
+
+| # | Step | Repos | Needs | Design |
+|---|---|---|---|---|
+| 1 | The write token: W1 an authority handed to a device and back; W2 tokens, leases, recall, fencing, one batch over several addresses; W3 every part write through the owner's authority | state-sync, statenet, stateui-mcp, magnetic | | statenet-write-token.md |
+| 2 | Parts are state: part namespaces at `<owner>/<key>/<name>`, an app as its component tree, datasets as one namespace, instances at `<person>/instance/<appId>`, the derived part index, `part` as a read model; stateui-pg's state storage moved into statenet-pg; the Statenet view redrawn as the overlay tree | stateui-mcp, stateui-pg, statenet-pg, magnetic | 1 | statenet-seed.md stage 1, statenet-patterns.md |
+| 3 | Media and images: images as pixel blocks by row and column, vector images as shapes, stored media as streams by content hash with range requests, live streams; replaces the app file stores | stateui-app, stateui-components, stateui-mcp, statenet, magnetic | 2 | statenet-patterns.md (the first layer); a doc of its own |
+| 4 | The four StateUI gaps: `appFrame`, grants and messages to a frame, `navigate` and a kept view, the `request` effect | stateui-app, stateui-components, stateui-mcp | | statenet-seed.md stage 3 |
+| 5 | Seeds and the demo owner: install and `seed export`, the showcase as a seed, shop and example as the demo seed; `shop/` deleted, example out of the workspace | statenet, stateui-mcp, stateui-components | 2 | statenet-seed.md stage 2 |
+| 6 | Magnetic's pages as the system seed, page by page, each script deleted as its logic lands; texts as locale parts; `PageApps.ts` and `PageSpec.ts` gone | magnetic, stateui-* | 3, 4, 5 | statenet-seed.md stage 4 |
+| 7 | The browser edge in statenet: Magnetic's server as `@punyts/statenet/edge` and node services; Docker, deploy script and e2e move; magnetic leaves the workspace | statenet, magnetic, workspace | 6 | statenet-seed.md stage 5 |
+| 8 | The pattern library: the model format (spike: party with roles across two owners), versions, hashes, derived versions and lenses; `universal` and `common` with search; `business`, `science`, `personal` bundles with forms and profiles; the verticals pipeline | stateui-app, stateui-mcp, the library seed | 2 | statenet-patterns.md stages 2–5 |
+
+Order (owner, 2026-11-29: "We'll need to have a full library of patterns to do this, so that's an important step"):
+step 8 starts now, beside step 1, since Magnetic's pages and the example apps are built from the library. Two lanes run
+at once, never two writers in one repo:
+
+| Lane | Now | Then |
+|---|---|---|
+| Statenet | 1 (state-sync, statenet) | 2, 5, 7 |
+| Library and StateUI | 8: the library's design and catalog, then the model format, versions and lenses (stateui-app, stateui-mcp), then the library's parts | 4 (stateui-app, stateui-components), 3, 6 |
+
+Apps, components, screens and library parts are built through the stateui MCP (`.mcp.json`, `stateui-mcp/dist/cli.js`
+over `stateui-mcp/data`), not written as files (owner, 2026-11-29: "Set up everything so you can build apps, components
+and screens using the MCP"). What goes wrong while using it is logged in
+[stateui-mcp-kinks.md](stateui-mcp-kinks.md) and fixed in stateui-mcp. The session's MCP serves the `dist` it started
+with and is restarted only by the owner (Reconnect on the session's MCP servers) or a new session; an agent that needs
+a changed stateui-mcp at once rebuilds it and starts its own MCP over a data directory from a script, as an MCP stdio
+client. Until step 2 and step 5 land, library parts are kept in a data directory of their
+own and become the `library` seed in step 5.
+
+Apps, screens and library parts are laid out with even whitespace: nothing off center, cramped or edge to edge, and
+content aligned to one grid. Each is checked with `ui_screenshot` at full page and at 375 px before it counts as built
+(owner, 2026-11-29: "Make sure when you are creating the applications, that you use proper whitespace, not off center
+and things like that"). The base components carry this by default, so a plain placement is already well spaced: a
+spacing pass over stateui-components runs as its own lane now, since no other lane writes that repo (owner,
+2026-11-29: "check the base components to see if there is a way we can make them fit better so padding and placement
+is naturally well spaced"). Its visual references are refreshed with the browser suites at the end.
+
+Not in this refactor: datanet claims, owners declaring mounts.
+
+## Working unattended
+- **Commits**: at the end of each verified step, one commit in each repo it changed, on `develop`, not pushed. Pushing,
+  deploys, SSO, SSM, Stripe, IAM, LinkedIn redirect URIs and GitHub settings wait for the owner.
+- **Decisions**: where a step's design needs a choice the owner has not made, the recommendation is built and recorded
+  in the step's doc under "Proposed, not yet decided", never as the owner's decision.
+- **Failures**: a step whose verification still fails after its fix round is left uncommitted, with the failures
+  written under its row here, and the next step that does not need it goes on.
+- **Databases**: the local databases are reset when a step changes a schema (`npm run magnetic:reset`); the hosted one
+  is the owner's.
+
+## Progress
+- 2026-11-29: step 1 started (W1 and W2). Step 8 started in the second lane.
+- 2026-11-29: the session restarted and both lanes stopped. W1 and W2 left partial work in state-sync and statenet,
+  which the restarted lane continues; step 8 had written nothing and starts again.
+- 2026-11-29: W1 and W2 built (state-sync 302 tests, statenet 95, typecheck clean); in review. Postgres has no batch
+  save over several namespaces yet, so the fix round adds it. W3 waits for the library lane to finish in stateui-mcp.
+- 2026-11-29: W1 and W2 reviewed, fixed and committed (state-sync 312 tests, statenet 106, stateui-pg 71 with
+  `saveBatch` in Postgres, Magnetic 1,125). Token scopes are path patterns with `*` and `**`; a scope inside a
+  namespace is a part hold, folded into the node's order. Left for W3: a part hold over several namespaces is not one
+  storage batch (whole-namespace and prefix scopes are), so a step over several parts takes a prefix scope; a device's
+  local clients don't see its unfolded part changes; a device can't pre-check a part change's parent. stateui-pg's
+  typecheck fails in `PgPartRepository.ts` against the library lane's unfinished `UiPartBodies`, and is fixed with
+  that lane.
+- 2026-11-29: the spacing pass committed in stateui-components (1,892 tests; design in
+  [stateui-spacing.md](stateui-spacing.md)). Its browser suites and the `tabs` visual reference run at the end.
+  stateui-mcp's showcase is stale until regenerated, and the proposed spacing text for `ui_guide` is not in yet; both
+  go into the model format's fix round.
+- 2026-11-29: step 8's model format, versions, lenses and reference sets built (stateui-app 2,161 tests, stateui-mcp
+  1,226 of 1,227); in review. Owner decisions on releases, versioning every kind, keyed lens steps and missing
+  targets are recorded in statenet-library.md. Step 2's storage move into statenet-pg and Magnetic's token host are
+  being built.
+- 2026-11-29: statenet-pg split out of stateui-pg and Magnetic's node serves write tokens; committed (statenet-pg 22
+  tests, stateui-pg 49, statenet 108, Magnetic 1,129). The local database was reset; the hosted one needs the same
+  reset when this ships (owner's call). The token socket listens on its own port (`--token-port`) because stateui-mcp
+  owns Magnetic's HTTP server; W3 moves it onto that server's upgrade path and removes the port, so no Caddy route is
+  added. Org policy fields `deviceTokens` and `tokenOfflineHours` have no settings field yet (step 6).

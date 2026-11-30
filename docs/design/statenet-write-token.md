@@ -1,0 +1,103 @@
+# The write token
+
+Status: designed (2026-11-29); nothing built. Stage 1 of [statenet-seed.md](statenet-seed.md) is rebuilt on it.
+
+Asked for on 2026-11-29, after a stage-1 build wrote part namespaces straight to storage: "We could say that the device
+with the write token is the authority for that state path until the token is returned." Then: "In a way this is a
+distributed state machine. Yes, the data is persisted in a database, but it lives on the net."
+
+## The design
+
+### State lives on the net
+Every namespace is a state machine. Its changes are ordered by one authority, which applies them in turn; the order is
+the machine's history. The database is where that history is kept durable (through an aggregate,
+[statenet-network.md](statenet-network.md)), not where the state lives: the state lives with whoever holds its
+authority, and that place moves.
+
+| Holder of the authority | When | How it moves |
+|---|---|---|
+| The owner's node | By default | Between nodes by epoch: `claim`, `handoff` (built, statenet-network.md) |
+| A device | While it holds the write token for the path | Taken from the owner's node and returned to it (this design) |
+
+Nothing writes a namespace's storage but the aggregate, on a batch from the authority. Everyone else sends changes to
+the authority: with a token signed from a permission entry with `write`, or as a request that waits for the owner
+([statenet-requests.md](statenet-requests.md)).
+
+### The token
+A write token names a path (an address, and a path under its `$`, or a prefix of addresses such as
+`<owner>/component/`), the device that holds it (its key, so the token is useless to anyone else), an epoch, a lease,
+and the permission entry it was granted from. The owner's node signs it.
+
+- **Take.** A device asks its node for the token for a path. The node checks the device's person holds `write` on the
+  path, that no token overlaps it, and that the owner's policy allows a device to take it. It stops ordering the path,
+  moves its epoch on, and hands the device the path's state at its revision with the token.
+- **Hold.** The device orders and applies every change to the path, offline too. Others' changes to the path go to the
+  device while it is reachable and wait at the node while it is not. The device streams what it applied back to the
+  node whenever it is connected; the node sends it on to the aggregate and to readers, so readers see the path as of
+  the last change the device sent.
+- **Return.** The device sends what it has not sent yet and gives the token back. The node writes it as one aggregate
+  batch, so a step that changed several namespaces under the path (a rename, an app moved between owners) lands whole,
+  then orders the path again at the next epoch.
+- **Lease.** A token taken online lasts 5 minutes, renewed by the device's heartbeat. A device that expects to go
+  offline asks for an offline lease, 24 hours by default, which the permission entry and the owner's policy may
+  shorten.
+- **Recall.** The owner, or revoking the entry it was granted from, recalls a token. A connected device returns it at
+  once. A lease that ends or a recall that finds the device away fences the token: the node moves the epoch on and
+  orders the path again from the last change the device sent. Changes the device applied after that come back, when it
+  reconnects, as requests the owner decides.
+- **Whole return only.** A token is returned whole. A device that wants a narrower path takes a narrower token.
+- **No overlap.** A token covers what its scope matches and everything under it. A take whose scope overlaps a held
+  token's waits for it, or is refused when the holder is away.
+
+### Scopes
+A token's scope is a list of entries, each an address (or an address prefix) and a path pattern under its `$`. A
+pattern's segments are literal keys, `*` (any one key) or `**` (any depth, last segment only): `$.screens.*.children`,
+`$.data.records.**`, or `$` for the whole namespace (owner, 2026-11-29: "It would be easy to authorize parts of path,
+with wildcards").
+
+- **Access.** The take is allowed when the person's `write` entries cover every path the pattern can match: an entry's
+  pattern covers the token's when it matches the token's pattern segment by segment, `*` covering `*` or a key, `**`
+  covering the rest.
+- **Overlap.** Two scopes overlap when some path matches both, or a path one matches is an ancestor of a path the
+  other matches. Checked segment by segment: a literal meets `*` or the same literal, `**` meets anything.
+- **Ordering part of a namespace.** The node keeps ordering the namespace. A change under a held pattern is ordered by
+  the device and folded into the namespace's history when it reaches the node, under the next revision; since the
+  held paths are disjoint from everything else the node orders, the two orders commute. The node does not order a
+  change that touches a held path or replaces or removes one of its ancestors: it goes to the device while it is
+  reachable and waits at the node while it is not. A device reads the rest of the namespace as any reader does.
+- **Fencing.** A token is fenced by its own epoch, not the namespace's: the node stops folding its changes in and
+  orders its paths again; the device's later changes under it come back as requests.
+- **Whole namespaces.** A scope of `$` over an address, or an address prefix, hands over whole namespaces; the node
+  then stops ordering them, as for any held scope.
+
+### Steps that touch several namespaces
+A device that holds a token over the namespaces a step touches makes the step locally and returns it whole. Without a
+token, the owner's node makes it: it holds the authority for its owner's paths, so it applies the step and sends it as
+one batch. The owner's index of parts (`<owner>/system/parts`, [statenet-patterns.md](statenet-patterns.md)) is derived
+by the owner's node from each part's `@part`, so no step writes it.
+
+## Stages
+1. state-sync: an authority handed to a client and back (state at a revision, the epoch, changes streamed and returned),
+   and a client that orders changes it holds the authority for.
+2. statenet: tokens (take, renew, return, recall, fence), held changes at the node, the aggregate's batch over several
+   addresses of one owner, the derived part index.
+3. stateui-mcp and Magnetic: parts written as changes to the owner's authority; the agent edge takes a token for a step
+   that touches several parts. Then stage 1 of statenet-seed.md is rebuilt on it.
+
+## Decisions
+- A device holding the write token for a path is the authority for it until the token is returned (owner, 2026-11-29).
+- State lives on the net; the database keeps it durable (owner, 2026-11-29).
+- The part index is derived by the owner's node; steps over several namespaces land whole through the token or the
+  owner's node, not through locks on storage (owner, 2026-11-29, accepting the recommendations).
+- Changes a device applied after its token was fenced come back as requests (owner, 2026-11-29).
+- A token's scope is path patterns with wildcards, so a device can hold part of a namespace while the node orders the
+  rest (owner, 2026-11-29).
+- Leases: 5 minutes online with heartbeat, 24 hours offline by default; tokens are returned whole (owner, 2026-11-29,
+  accepting the recommendations).
+
+## Rules and Constraints
+- One authority per path at a time; tokens never overlap.
+- Only the aggregate writes state storage, and only from the authority's batches under the current epoch.
+- A token is bound to its device's key and to the entry it came from; revoking the entry recalls it.
+- A fenced device's later changes are requests, never writes.
+- Readers never see a change the authority has not sent.

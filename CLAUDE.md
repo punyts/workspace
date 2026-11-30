@@ -26,13 +26,14 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 | expression | text expressions → AST → `execute(ctx)` | the only way StateUI evaluates code |
 | state | proxy store: links, aliases, `protect`, `PathIndex` | |
 | state-sync | changes, protocol, sync client; `./authority` subpath (Node) | `test:browser` is separate from `test` |
-| statenet | WebSocket sync service, mesh, relays, certificates; bins `statenet`, `statenet-relay` | binds loopback only |
+| statenet | WebSocket sync service, mesh, relays, certificates, write tokens; bins `statenet`, `statenet-relay` | binds loopback only |
+| statenet-pg | statenet's Postgres persistence: database, migrator, roles, state, directory, epoch and request storage | tests need Postgres; no StateUI imports |
 | stateui | reactive custom elements over state; `{{ }}`, `repeat`, `if`, `key` | depends only on state, expression, core |
 | stateui-3d | three.js renderer for `scene3d`, a lazy runtime chunk | must not depend on `@punyts/stateui-*` |
 | stateui-app | documents, validation, logic engine, mount/runtime, build CLI, runtime bundle | `/core` is DOM-free |
 | stateui-components | the component library, screen patterns, presets, icons | builds against stateui-app's `dist` and vice versa |
 | stateui-mcp | MCP server for building apps (stdio), use cases, preview/view host | stdout is the protocol: log to stderr |
-| stateui-pg | Postgres storage for stateui-mcp; migrations, row-level security | tests need Postgres |
+| stateui-pg | Postgres storage for stateui-mcp's part workspace and embeddings, over statenet-pg | tests need Postgres |
 | magnetic | the app builder (see `magnetic/CLAUDE.md`) | |
 | example | Vite demo apps "Northwind Ops" and "Lumen" | `npm test` is the browser suite |
 
