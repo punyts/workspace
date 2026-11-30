@@ -150,6 +150,36 @@ paragraphs, JSON as it is) and no stream is kept.
   scripts, styles, `foreignObject` or external references); anything else refused. Not kept as an encoded stream.
 - **Live transport.** WebRTC through a media server beside the node, signalled through the node as messages, not
   state. Built after step 7, when the node is the browser edge; stages 1 to 3 do not wait for it.
+- **Stage 1 choices made while building it** (stateui-app `src/core/images/`, `src/dom/images/`; stateui-components
+  `image`, `paintField`), each open to change:
+  - `deflate` is the zlib format (`CompressionStream('deflate')`), not raw deflate. Inflate is fed 1 KiB at a time and
+    stops past the block's byte count; compressed text longer than the block's bytes plus 1/1024 and 64 is refused
+    before it is inflated, both when the image is read and when a block is decoded. Blocks are compressed and inflated
+    eight at a time.
+  - `block` is an integer 16..256. Every block of the grid must be present; a missing row or column is
+    `SUI-IMAGE-SHAPE`. Colour blocks are lower case. Codes: `SUI-IMAGE-SHAPE`, `-SIZE`, `-BLOCK`, `-DECODE`.
+  - `encodeImage` without a `pixel` picks the smallest lossless encoding (`gray8`, `rgb8`, else `rgba8`); a named
+    `pixel` that would lose a pixel is `SUI-IMAGE-BLOCK`. `paintField` writes a new image as `rgba8`, writes changed
+    blocks in the held image's encoding, and writes the whole image again as `rgba8` when a stroke needs more than that
+    encoding keeps.
+  - `image` takes the raster in a new property `raster` (a state path through a link), beside `src`; the runtime
+    `rastered` switches the view to a canvas. The image namespace's address is left open: every API takes a path.
+  - `paintField`'s value is the image itself, reached through a link (`<-value`), so the field writes
+    `<value>.pixels.r<row>.c<col>`. `changed` carries `{ blocks }`. Its `background` is presentation only and is not
+    in the blocks. Blocks written from outside under the same header are decoded and patched in under the field's
+    strokes, keeping undo and the writes under way; a new header or a reset is decoded as the new start of the painting
+    and resets undo. Undo within the field writes the blocks it restores. A block that does not decode is reported and
+    left clear while the rest load, and an image the field could not read is never written over whole. A failed encode
+    is the error `internal`.
+  - `width` and `height` of `paintField` are capped at 2048, the raster limit.
+  - SVG `data:` URLs stay allowed in `image.src`, `avatar.src`, `avatarGroup` and `mediaPlayer.poster` until stage 3
+    (Magnetic's pages use SVG data logos); raster `data:` URLs are refused, by the shapes' patterns and again at
+    runtime for a linked value.
+  - `decodePicture` takes PNG, JPEG, GIF and WebP by magic number, reads the size from the header before decoding, and
+    refuses files over 64 MiB.
+  - `drawImage` is not moved yet: it still takes `data:` pictures and draws no raster path.
+  - No Node compressor: Node has `CompressionStream`, so `streamCompressor` serves both. The agent edge's PNG and JPEG
+    decoding is not built.
 
 ## Rules and Constraints
 - Bytes of encoded media are never state. An image in state is pixel blocks or shapes, never one value.
