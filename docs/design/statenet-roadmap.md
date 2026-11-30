@@ -119,3 +119,9 @@ Not in this refactor: datanet claims, owners declaring mounts.
   showcase is rebuilt after it. Deferred, under "Proposed, not yet decided": the DeletePart race and failing writes
   loudly (statenet-seed.md), the acting person or agent of a token (statenet-write-token.md), `PART_LOG_LENGTH` and
   durable version bodies (statenet-library.md). No test covers a resumed org move or a rename racing a write yet.
+- 2026-11-29: step 2 finished, not committed. The Statenet view is drawn over the owner's namespaces: addresses,
+  `@part`, revisions, the ordering node and epoch, held write tokens, the derived index and the person's instance laid
+  over its app. A dataset's records are checked against the model it names (with its bases), read before the write is
+  ordered; the cause of the unchecked rename in `libraryTools.test.ts` was an unread model and a model cache keyed by
+  the old name. Tests added for a resumed org move and a rename overtaken by a write. Choices are under "Proposed, not
+  yet decided" in statenet-seed.md. stateui-mcp's two showcase tests still fail on the library lane's image work.

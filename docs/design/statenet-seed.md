@@ -217,6 +217,25 @@ Built as proposed; the owner decides whether each holds.
   Moving the check into the order needs a usage check the owner node runs on every write; left as it is.
 - **An import makes parts again.** `importPeople` creates each part through the owner's parts, so revisions start at
   1; showcase parts are installed by slug through the parts after the services start.
+- **A dataset's records are checked against a model read first.** The dataset authority's change handler is
+  synchronous, so it checks only against a model already read. The part store reads every model a data write names
+  before it orders the write (`ModelReads.prepare`); a model written in the same step (a `createAll`, a rename's
+  rewrites) is taken from that step's body. A step's records are checked before it is ordered, so a bad record is
+  answered `invalid`, not as a fenced token's `unavailable`. A write the handler still meets with an unread model (a
+  client's change through sync, a dataset whose authority started before its model was read) is refused with "the
+  dataset's model is being read; try again" while the model is read. Any model change empties the cache of models read,
+  since a rename names only the new model.
+- **The Statenet view is the tree drawn over the namespaces.** The tree keeps its view ids (`$.components.<name>`,
+  `$.data.<name>`, …), so the editors that open from it are unchanged, and is drawn over the owner's namespaces as they
+  are: `$` is labelled with the owner, each branch with the key its parts are stored at (`<owner>/component`, …), and
+  each part carries its address, `@part`, namespace revision, the node that orders it (with the epoch, from
+  `namespace_owner` while its lease runs) and whether a held write token covers it. Patterns hang under
+  `$.components`: one name is one component. `<owner>/system/parts` is a node of its own with the count of parts it
+  lists. The person's instances carry `<person>/instance/<appId>`; the instance of the app being edited marks the nodes
+  of its tree that it sets values of and lists its other top-level keys (`$.route`, `$.data`). The write tokens held
+  over the owner's namespaces hang from `tokens` (scope, who holds them, until when, fenced, device away), linked to the
+  namespaces they cover. The instance's values are read from storage, so a change not yet saved shows at the next
+  load. Only the person's own instances are shown.
 
 ## Decisions
 - state-react and ai-minion are taken out of the workspace, not archived on GitHub; their last clones are in
