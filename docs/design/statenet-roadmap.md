@@ -125,3 +125,7 @@ Not in this refactor: datanet claims, owners declaring mounts.
   ordered; the cause of the unchecked rename in `libraryTools.test.ts` was an unread model and a model cache keyed by
   the old name. Tests added for a resumed org move and a rename overtaken by a write. Choices are under "Proposed, not
   yet decided" in statenet-seed.md. stateui-mcp's two showcase tests still fail on the library lane's image work.
+- 2026-11-29: step 3 stage 3 (vector images: SVG to shapes, `vector` on `image` and `avatar`, `drawImage` on raster
+  paths) reviewed, fixed and committed (stateui-app 2,321 tests, stateui-components 1,917). Step 5 (seeds and the demo
+  owner) is being built in the Statenet lane; the library lane authors step 8's `universal` and `common` bundles
+  through the MCP into a data directory of their own, exported as the `library` seed once seeds land.
