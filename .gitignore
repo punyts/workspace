@@ -9,6 +9,7 @@ expression/
 state/
 state-sync/
 statenet/
+statenet-pg/
 stateui/
 stateui-app/
 stateui-components/
