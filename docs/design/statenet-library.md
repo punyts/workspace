@@ -80,7 +80,8 @@ The catalog describes models in the model format being built in stateui-app.
 - A **reference** part is a value set keyed by camelCase codes with labels, optional `parent` (a hierarchy) and, for
   unit sets, a `dimension` and per-unit `factor` and `offset`.
 - A **lens** part maps one model to another with the closed operations rename, move, add (with default), remove, wrap,
-  unwrap, convert (units) and compute (an expression).
+  unwrap, convert (units) and compute (an expression). Its `operations` are a keyed map of named steps, applied in the
+  order written.
 
 Notation in the catalog: `→x` is a reference field to model `x`; `#x` a code from reference set `x`; `~x` a quantity in
 unit set `x`; `[a | b]` the subtypes; `roleOf`, `relates` and `classifies` as above. Fields named are the defining ones,
@@ -917,7 +918,9 @@ content, not library subjects; they stay in the demo seed.
 - **Fits for every form.** A bundle with one variant declares every form in `fits.form`, so a profile check needs no
   special case (owner, 2026-11-29).
 - **Sensitive fields.** A model marks a field `sensitive: true`, and the authority keeps its value in `$.server`
-  (owner, 2026-11-29). The model format has the flag; keeping the values in `$.server` is not wired yet.
+  (owner, 2026-11-29). A dataset's records refuse a value of a sensitive field (`SUI-MODEL-SENSITIVE`), and an assembled
+  app never carries one: `assembleApp` strips them from dataset and composed bindings. Writing the values into the
+  authority's `$.server` is not wired yet.
 - **App logic stays out.** Game rules, a desktop's window manager and 3D scenes are app logic and content in their
   seed, not library subjects (owner, 2026-11-29).
 - A release records the revision of the part namespace it was released at, and a bump diffs against that revision in
@@ -931,7 +934,8 @@ content, not library subjects; they stay in the demo seed.
 
 ## Proposed, not yet decided
 Choices the build made where the design is silent; each is what the code does now.
-- **First version.** A first release is `1.0.0`; a derived part's first is `<base version>+<owner>.1`.
+- **First version.** A first release is `1.0.0`, planned with `first: true` and no bump; a derived part's first is
+  `<base version>+<owner>.1`.
 - **Hash input.** `sha256:` over the canonical JSON of `{ kind, base?, content }`, the kind singular as in addresses
   (`model`, `reference`, `lens`), the content the body without `@version`, key order kept.
 - **Bump details.** Any change to a validator other than taking one out is major; moving a reference value under
@@ -939,16 +943,21 @@ Choices the build made where the design is silent; each is what the code does no
   composed field's `from` or `expression` is major.
 - **New field types take no validators.** `date`, `dateTime`, `reference`, `code` and `quantity` take only `default`
   and `required` besides their target; their form, set and unit checks stand in for validators.
-- **Extensions.** An extension may not declare a form (it takes its base's). A subtype it names that the base has is
-  merged, the extension's fields over the base's; a field there that the base subtype has is an override.
+- **Extensions.** An extension may not declare a form (it takes its base's), and may not extend a composed model. The
+  base's released version must be in the `extends` range; an unreleased base takes only `*`. A subtype it names that
+  the base has is merged, the extension's fields over the base's. Overrides are counted against the resolved base: a
+  field that shadows a base field, a form field, the subtype key, or a field of any base subtype.
   `baseView` gives a substitute's record as base readers see it: the base's fields, without a subtype the base lacks.
   An extension that overrides without a lens from it to its base is written with `SUI-MODEL-SUBSTITUTE`.
 - **Composed models.** Sources are `{ model, dataset, join? }` in order: the first is the root (one record per root
   record), each other joins an earlier source along one reference field. Each field has `from` (a source path) or
   `expression` (over `$` = the source records by name). A composed model has no form, base or subtypes, and no
-  dataset may follow it. Source records get their model's defaults before composing. An app binding to a composed
-  model is not built yet: the MCP reads one with `ui_model_records`; apps and the authority need a binding form and
-  the read-on-every-source check.
+  dataset may follow it. A write checks each source: its model and dataset exist, the dataset holds that model, a join
+  is a reference field to the joined model, and every `from` names a field of its source. Source records get their
+  model's defaults before composing; results are deep-checked for finite numbers and rounded to 15 significant digits.
+  An app binds one with `uses.data.<name>: { model, scope: 'composed' }`: `assembleApp` computes the records from the
+  owner's own datasets (what the app may read), lists `$.data.<name>` as ephemeral so it is never stored, and the
+  instance start skips it. The MCP reads one with `ui_model_records`.
 - **MCP tools.** `ui_reference_write` and `ui_lens_write` write whole bodies (a set or a lens is small);
   `ui_lens_apply`, `ui_version` (plan, or publish with `publish: true`), `ui_parts_search` (BM25 over models,
   reference sets and lenses) and `ui_model_records` are the rest. `ui_model_write` takes the model keys as top-level
@@ -966,6 +975,6 @@ Choices the build made where the design is silent; each is what the code does no
   structure are our own. Open sources are adapted under their licenses and credited where the license asks.
 - No integer-like keys in ordered maps (steps, sections, ingredients, wells, endpoints).
 - Lenses are JSON; computes go through `@punyts/expression`.
-- Secrets, payment instruments and identity numbers are never in a model's synced fields; they stay on the authority in
-  `$.server`. Bytes of media are never state; a model holds the stream record.
+- Secrets, payment instruments and identity numbers are never in a model's synced fields; they are `sensitive` fields
+  whose values stay on the authority in `$.server`, never in a dataset's records or an assembled document. Bytes of media are never state; a model holds the stream record.
 - Statuses and reference values are closed sets per version; adding one is a minor version.

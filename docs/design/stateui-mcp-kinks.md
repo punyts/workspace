@@ -20,12 +20,12 @@ building the library parts (`statenet-library.md`) on 2026-11-29.
 - `ui_model_write`: before this work it took field operations only, so a model's summary, purposes, form or subtypes
   could not be written at all. Fixed: header keys are top-level arguments set whole (null removes one), and the ops
   `subtype` and `removeSubtype` plus `subtype` on `set` and `remove`.
-- `ui_version`: a first release reports `bump: "major"` with no changes, which reads as a breaking change. Not fixed:
-  the plan's `previous` being absent is what marks a first release; a `first: true` flag would be clearer.
+- `ui_version`: a first release reported `bump: "major"` with no changes, which read as a breaking change. Fixed: a
+  first release plans `first: true` and no bump.
 - `ui_version`: `@version.released` keeps a full copy of the released body inside the part, doubling its size, and
-  `ui_get` shows it. Not fixed: the repository has no history to diff against (see "Proposed, not yet decided" in
-  `statenet-library.md`).
-- `ui_lens_apply`, `ui_model_records`: number expressions give binary float results (`10.799999999999999`). Not fixed:
-  `@punyts/expression` arithmetic is plain JavaScript numbers.
-- `ui_rename`, `ui_delete`: they need `expectedRevision` even for a part just written, so an agent reads it first with
-  `ui_get`. Not changed: it is the revision rule every write follows.
+  `ui_get` shows it. Kept on purpose: it is the seam for roadmap step 2, where a release records the namespace
+  revision it was released at and a bump diffs against the namespace history (owner, 2026-11-29).
+- `ui_lens_apply`, `ui_model_records`: number expressions gave binary float results (`10.799999999999999`). Fixed:
+  computed results are rounded to 15 significant digits, and a non-finite number anywhere in a result is refused.
+- `ui_rename`, `ui_delete`: they need `expectedRevision` even for a part just written. A rule, not a kink: every write
+  follows the revision rule, and every write returns the new revision, so an agent need not read the part first.
