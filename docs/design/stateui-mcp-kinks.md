@@ -187,3 +187,28 @@ checking every pattern in a preview app at 1280 and 375 px. None is fixed in thi
   lens check.
 - Lenses: a check that a lens's output passes its target model is only in the library test, not at `ui_lens_write`
   or release. Fix: run it over the source's sample data when a lens is written.
+
+## Building Magnetic's sign-in and link pages as the system seed (2026-11-30)
+
+### Fixed
+- `navigate`: an app had no way to leave for another page of its origin (a provider's sign-in, the page a request
+  answered with). Fixed: a target starting with `/` leaves through the host's `leave` adapter (stateui-app), and the
+  `requests` guide topic says so.
+- A host's `write` to an app in the page never ran its logic (host writes carry the sync origin, which the logic
+  skips), so rules over server-written data did not fire. Fixed: `write` takes `logic: true`, honoured only in the page.
+
+### Open
+- `ui_validate` warns `SUI-LINK-OWN` for `hidden` linked to `$.data` the server writes (`noError`). The fix is a rule
+  per part that sets the node's `hidden` from the data (`scripts/system/pages.mjs`, `shownWhile`): six rules on
+  sign-in. Fix: a `shownWhile`-like property (`showWhen: <path>`) or the warning naming that rule as the way.
+- `list`: rows have one fixed height, so a short list of buttons with `rowHeight: lg` leaves a wide gap between rows and
+  below the last; `md` and `fit: true` fit a button. There is no plain "one node per record" container for a short,
+  unvirtualized list. Fix: a `repeat` panel layout, or `rowHeight: 'auto'` for a `fit` list.
+- `ui_validate` warns `SUI-LOCALE-MISSING` for a brand name that is the same in every language ("Magnetic"); the build
+  writes it into each locale. Fix: a content flag that marks a text as not translated (`_text` with `translate: false`).
+- `ui_theme_create` with the `clean` preset already has a `dark` overlay, so `add-overlay` of `dark` is refused; the
+  result does not list the overlays it made. Fix: list them in the create result.
+- Screenshots from a build script need `startHttpServer` wired by hand (`scripts/buildSystemSeed.mjs`), as the tests'
+  `httpHarness` does. Fix: a `createServices` option or a helper that starts the view server for a script.
+- The light theme's solid button shows a brighter blue than the theme's `color.accent.base` (#3047d8); dark follows
+  its token. Not looked into: the button may read another token.

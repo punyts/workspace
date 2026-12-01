@@ -53,7 +53,7 @@ the catalog and part embeddings (agents' search) stay with stateui-mcp.
 
 | Seed owner | Holds | Comes from |
 |---|---|---|
-| system | Magnetic's pages: sign-in, Your apps, editor, admin, statenet, inspector | `magnetic/src/pages/PageApps.ts` builds them through the tools today |
+| system | Magnetic's pages: sign-in, the link page, Your apps, editor, admin, statenet, inspector | sign-in and the link page: `stateui-mcp/scripts/buildSystemSeed.mjs`, written by `npm run system:build` (`statenet/seed/1`); the rest: `magnetic/src/pages/PageApps.ts` builds them through the tools at start |
 | demo | Tide & Timber (`tide-store`, `tide-admin`); Northwind Ops and the Lumen desktop | built through the tools and exported (`statenet/seed/2`) |
 | showcase | the component showcase | `stateui-mcp/showcase/`, written by `npm run showcase:build` (`statenet/seed/3`) |
 | library | the pattern library's universal and common bundles, released | `stateui-mcp/scripts/library/`, written by `npm run library:build` (`statenet/seed/4`) |
@@ -128,6 +128,35 @@ Stage 1 comes first; 2 needs 1; 3 is independent of 1 and 2; 4 needs 2 and 3; 5 
 - The Docker image, `infra/aws/deploy.mjs` and the e2e suite move with it. The magnetic repo leaves the workspace.
 
 ## Proposed, not yet decided
+
+### Stage 4: sign-in and the link page
+Built as proposed; the owner decides whether each holds.
+- **`navigate` leaves for a page of the origin.** A `navigate` whose target starts with `/` (a literal route such as
+  `/auth/{id}`, or a state path holding a page path) leaves the app for that page: `{name}` steps are filled from the
+  value and its other fields are the query, as a `GET` request effect sends them; `//`, a scheme, a backslash or a
+  control character is refused. Only a host that passes a `leave` adapter allows it (stateui-mcp's host for a panel
+  mounted with `leave: true`, which Magnetic's seeded pages are); anywhere else the transition fails with a reason.
+  This is how a seeded page goes to a provider's sign-in, an org's sign-in or the page a request answered with.
+- **A seeded page runs in place, unsynced, with the server's data.** The page mounts the seed's app in the page
+  (`inPage`), with no instance: nothing a person does on sign-in is kept. The server writes its data (providers, test
+  people, the error, the notice, `next`) once the app is ready, as a write the app's logic runs on (`logic: true` on the
+  runtime's `write` message, honoured only in the page, where the host is the app's only writer). The rest is the app's
+  own logic: rules show each part while its data is there (whether a node shows is its own state, so the data holds the
+  value and a rule sets `hidden`), request effects post to `/signin/dev`, `/signin/link` and `/s/{token}/remix`.
+- **The server answers a request effect with JSON.** A request that asks for JSON (`Accept: application/json`, not
+  `text/html`) gets `200 { next }` with the session cookie where a form post gets a `303`, and `{ message }` with the
+  status where it got a page. Forms keep working (the e2e fixtures and other pages post them); `readForm` takes a JSON
+  object too.
+- **No admin drafts or person copies of seeded pages.** Sign-in and the link page left `SitePages`' list, so admins no
+  longer edit and publish them, and `?page=default` is gone for them. A change is made in the seed's sources and the seed
+  rebuilt. Proposed: once instances over seed blueprints land, an admin's edit is an instance of the system owner's
+  page.
+- **`PageApps.ts` and `PageSpec.ts` stay** for the pages not moved yet (Your apps, editor and its views); both go when
+  the last of them moves.
+- **The theme is built twice for now.** The seed's `magnetic` theme is made by the build from
+  `scripts/system/pages.mjs`; `magnetic/src/stateui/theme.ts` still makes the same tokens for the pages `PageApps`
+  builds, in the same owner. The logo is copied to `scripts/system/logo.svg`. Both go to the seed alone when the last
+  page moves.
 
 ### Stage 2: seeds and the demo owner
 Built as proposed; the owner decides whether each holds.
@@ -387,6 +416,26 @@ Built as proposed; the owner decides whether each holds.
 - magnetic: `LIBRARY_WORKSPACE_ID`, owner 4 in `migrations/0001_baseline.sql`, seeds 2, 3 and 4 installed as seed
   owners at start in `startMagnetic.ts`. Tests: `startMagnetic.test.ts` (owner 4 holds the library at revision 1, no
   copies in the person's workspace or the other seed owners), `storage/ownerNumbers.test.ts`.
+
+### Stage 4, first pages: sign-in and the link page (2026-11-30)
+- stateui-app: `src/core/route/page.ts` (`isPageTarget`, `pageHref`, `pagePathProblem`, `MAX_PAGE_PATH`,
+  `LeaveAdapter`); `navigate` to a page in `checkNavigate`, the logic's `navigate` command (`LogicHost.leave`) and
+  `mountApp`'s on commands; `pageLeave`; `leave` on `MountOptions`, `BrowserLogicOptions` and `RuntimeOptions`;
+  `WriteMessage.logic`, honoured for an app in the page. Tests: `src/core/route/navigate.test.ts` ("navigate to a page
+  of the origin"), `src/runtime/validate.test.ts`.
+- stateui-mcp: `PanelApp.leave` and `Panel.write(writes, { logic })` in `src/browser/host.ts`; the `requests` guide
+  topic names leaving for a page; `scripts/buildSystemSeed.mjs` (`system:build`, `--shots <dir>` for a screenshot of
+  each page at full page, 375 px and dark) and `scripts/system/` (`pages.mjs`, `signin.mjs`, `link.mjs`, `texts.mjs`,
+  `logo.svg`). Tests: `test/systemSeed.test.ts` (the seed against its sources, starter ids, every text translated).
+- statenet: `seed/1/` (the `magnetic` theme, the `magnetic-signin` and `magnetic-link` apps and their models).
+- magnetic: the system seed installed at every start (`SYSTEM_SEED` in `startMagnetic.ts`), `src/pages/SeedPages.ts`,
+  `src/http/appPage.ts` as the seeded page's host (the hearing, actions, own-state writes and fallback gone),
+  `wantsJson`, JSON answers from `redirect`, `/signin/link` and the remix route, `readForm` over JSON; `SIGN_IN`,
+  `LINK`, their hearings and texts removed from `PageApps.ts` and `text.ts`. Tests: `src/server/sitePages.test.ts`
+  (the pages listed without the seeded ones, sign-in served from the seed with its languages and data, a request
+  effect answered with the next page and the session, a used link refused with a message), `src/pages/ownState.test.ts`;
+  `e2e/pages.spec.ts` lost the admin's sign-in edit.
+- Remaining in this stage: Your apps and home, admin, the editor shell and views, the screens board, the inspector.
 
 ## Decisions
 - state-react, ai-minion and example are taken out of the workspace, not archived on GitHub; their last clones are in

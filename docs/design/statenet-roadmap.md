@@ -183,3 +183,12 @@ Not in this refactor: datanet claims, owners declaring mounts.
   labels and names instead of codes and keys. Not built: the observation-to-vital lens, `incompatibleStorage`,
   `criticalPath`, composed models and components per subject; three universal and common lenses still fail over their
   samples (statenet-library.md, Proposed).
+- 2026-11-30: step 6 (stage 4) started, not committed: sign-in and the link page are apps of the system seed
+  (`statenet/seed/1`, built by stateui-mcp's `npm run system:build` with the MCP tools, checked in screenshots at full
+  page, 375 px and dark). Magnetic serves them in the page (`SeedPages`, `appPage`) with the server's data written
+  through logic; their own request effects post JSON and get `{ next }` or `{ message }`, and `navigate` to a `/` path
+  leaves the page. SIGN_IN, LINK and their page-script hearings are removed. Tests: stateui-app 2,427, stateui-mcp 1,174
+  (`datasetHub`'s "Saved only once" flaked under load, passes alone), statenet 181, Magnetic 1,143 and 4 skipped;
+  typecheck clean; browser suites and e2e not run. Two seed-installing Magnetic tests got longer timeouts (a start
+  installs the library's 1,025 namespaces, 42 s alone). Remaining pages: Your apps and home, admin, the editor shell and
+  views, the screens board, the inspector; `PageApps.ts` and `PageSpec.ts` stay until they go.
