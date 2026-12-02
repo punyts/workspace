@@ -192,3 +192,15 @@ Not in this refactor: datanet claims, owners declaring mounts.
   typecheck clean; browser suites and e2e not run. Two seed-installing Magnetic tests got longer timeouts (a start
   installs the library's 1,025 namespaces, 42 s alone). Remaining pages: Your apps and home, admin, the editor shell and
   views, the screens board, the inspector; `PageApps.ts` and `PageSpec.ts` stay until they go.
+- 2026-12-01: the MCP kinks in the way of step 6 fixed, not committed (stateui-app 2,436 tests, expression 221,
+  stateui-components 1,962, stateui-mcp 1,175 of 1,176, Magnetic 1,105 of 1,107 run, with 34 skipped; typecheck clean;
+  browser suites not run). Rules run on change and `onLoad: true` marks a deriving rule that also runs at start (the
+  demo and system seeds are marked); rules may `call`; `sumWhere`, date functions, a step into a call's result and
+  functions in lens computes; `extends` bindings, model `fits`, `allowMissing` links to a field a record lacks, `hidden`
+  not own state, lens sample checks, theme overlays named, `startViewServer`. `core` was shrunk for the sign-in and link
+  pages: a `standard` package, modules held by the first package that reaches them under short ids, needs loaded first;
+  frame `core` is 283,608 bytes gzipped (361,461 before; stateui-runtime-packages.md). Open kinks and the choices made
+  without the owner are in stateui-mcp-kinks.md. The failing stateui-mcp test is the system seed's `magnetic-admin`
+  translations, which came with the seed commit. Magnetic's Shows a computed value writes its rule with `onLoad`. Its
+  reporting test expects the editor copy from `/`, which since the seed commit lists orgs; two seed-installing tests
+  time out in the full run and pass alone; the editor browser suite was not run.

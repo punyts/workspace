@@ -81,8 +81,9 @@ Found while writing the library's first 28 subjects through the tools (then in a
 
 - Part names: only `^[a-z][a-z0-9-]{0,62}$`, so a library part's address (`library.model.common.party.party`) has to be
   carried in a kebab name (`common--party--party`) and mapped back by hand. Fix: dotted names, or a scope on a part.
-- Bundles: no part declares a bundle or its `fits` (form, field, jurisdiction); they are kept beside the parts in a
-  manifest file. Fix: a bundle part, or `fits` on every part.
+  Left: it changes every part's name and the rename and reference code; an owner's choice.
+- Bundles: no part declares a bundle; they are kept beside the parts in a manifest file. A model's `fits` is now a
+  header key (below); a bundle part is open.
 - `ui_logic_write`: a module's need names cannot be aliased (SUI-USES-NEEDS), so a module reusable across apps has to
   name the app's binding.
 - `ui_model_write`: money cannot be a quantity, since a unit set needs factors and currencies have none; it is
@@ -95,8 +96,9 @@ Found while writing the library's first 28 subjects through the tools (then in a
 - `ui_app_create`: an expression is not a link target, and `{{ $row.x }}` content inside a row node is not
   interpolated, so derived text in a list row is impossible; cards with `<-` links stand in.
 - `button`: brand icons (`brand-google`) are not in the icon set, so a "Continue with Google" button has a globe.
-- `list`, `recordGrid`: rows are a fixed or minimum height, so multi-line rows clip and a default `recordGrid` item
-  (`itemmin` 6 controls) is too narrow for a card with a description list. Left: `list` rows are fixed by the slot pool (`rowHeight` up to `xl`); widen `recordGrid` items with `theme: { recordgrid: { itemmin } }`.
+- `list`, `recordGrid`: rows are a fixed or minimum height, so multi-line rows clip. Left: `list` rows are fixed by the
+  slot pool (`rowHeight` up to `xl`); `recordGrid` rows are as tall as the tallest card of the row.
+- Unit conversion in logic expressions needs the reference sets at evaluation time.
 
 Fix round on the component and logic fixes (2026-11-30, stateui-app, stateui-components, expression):
 - `matches` and the `pattern` and `regex` validators share one check, `isSafePattern`: a repeated group with
@@ -116,77 +118,77 @@ Fix round on the component and logic fixes (2026-11-30, stateui-app, stateui-com
 ## Authoring the business, science and personal bundles (2026-11-30)
 
 Found while writing the library's other 48 subjects (`business.mjs`, `science.mjs`, `personal.mjs` over `kit.mjs`) and
-checking every pattern in a preview app at 1280 and 375 px. None is fixed in this pass; each names the fix.
+checking every pattern in a preview app at 1280 and 375 px.
 
-- Expressions: no filtered sum (`sumWhere(map, field, { where })`), so an order's subtotal over its line records and a
-  journal entry's balance over separate journal lines cannot be computed. Journal entries hold their lines as an
-  ordered map (`sum($.lines, 'debit')`); order totals are sample values.
-- `ui_logic_write`: a module that needs a model refuses a binding of a model that `extends` it (SUI-USES-MODEL), so a
-  base-form rule cannot run over an enterprise variant. Fix: accept an extension of the needed model.
-- `ui_logic_write`: `call` runs only in a machine; in a rule it is refused (SUI-LOGIC-SHAPE "call runs only in a
-  machine"), so `payment.charge` is not in the payment logic. Fix: say so in the logic guide, or give a machine
-  template for a call.
-- Logic: rules fire on the initial load, so derived values (counters, calibrated values, a stock count's difference)
-  overwrite sample records. Fix: document it, or an on-change-only flag on a rule.
-- `ui_model_write`: a model's `fits` (a form variant: accounting's cash book, general ledger and fund ledger;
-  enterprise product, order and inventory item) has no header key, so the author script drops it and the variant's
-  forms are recorded only in `scripts/library/`. Same as the open bundle-manifest kink.
+### Fixed (2026-12-01)
+
+- Expressions: no filtered sum. Fixed in stateui-app: `sumWhere(map, field, { field: value, … })` beside `countWhere`.
+- Expressions: no date arithmetic. Fixed in stateui-app: `dateOf(value)`, `addDays(date, n)` and `daysBetween(a, b)`,
+  on the calendar date as written (the offset is ignored).
+- Expressions: no member access on a call result. Fixed in expression: `at($.data.prices, 'mug').cost` reads the
+  field (a `member` node; `__proto__`, `constructor` and `prototype` steps read nothing).
+- Lens `compute`: expressions ran without functions. Fixed in stateui-app: lens computes and composed fields call the
+  pure logic functions (not `now` or `today`); a record field hides a function of the same name, so `$.at` still
+  reads a field named `at`.
+- `ui_logic_write`: a module refused a binding of a model that `extends` the model it needs (SUI-USES-MODEL). Fixed
+  in stateui-app: `bindModules` accepts an extension, through its `extends` chain.
+- `ui_logic_write`: `call` was refused in a rule. Fixed in stateui-app: a rule may `call`; its answer reaches the
+  rules whose `when.result` names the call's `as`.
+- Logic: rules fired on the initial load, so derived values overwrote sample records. Fixed in stateui-app: rules
+  fire on a change only; `"onLoad": true` marks a deriving rule that also runs at start (tables and computes still
+  do). The demo, showcase and system seeds mark the rules that relied on it; the library's logic stays unmarked.
+- `ui_model_write`: a model's `fits` had no header key. Fixed in stateui-app and stateui-mcp: `fits` is
+  `{ form?, field?, jurisdiction? }`, lists of code names, kept by the library author script and copied by an
+  extension.
+- `ui_pattern_write`: an `on` target outside its scope (`$parent` outside a form) passed the pattern write. Fixed in
+  stateui-app: `checkPattern` runs `validateOn` and reports it as SUI-PATTERN-SHAPE.
+- `ui_validate` and the runtime: a link to a field a `$.data` record does not hold left every screen at "Loading…".
+  Fixed in stateui-app: a link to a field of an existing data record links with `allowMissing`, so the field reads
+  empty and a write creates it; a missing record is still SUI-LINK-MISSING.
+- `ui_screenshot`: the "Loading…" page came back with no error when the runtime never mounted. Fixed in
+  stateui-mcp: the shot fails with `not-rendered`.
+- Lenses: a lens's output was checked against its target only in the library test. Fixed in stateui-mcp:
+  `ui_lens_write` applies the lens to the source model's datasets and warns (SUI-LENS-SAMPLE, at most 20) for each
+  record the target refuses. Release does not check.
+- `table`, `descriptionList`, `chart`: no `date` or `dateTime` format. Fixed in stateui-components: both formats, and
+  chart `xFormat`; a date-time shows its clock time as written.
+- `table`: a column keyed `on` rendered blank. Fixed in stateui-app: link extraction reads `on` as the event map only
+  on a node, not on a column.
+- `table`: rows hidden by `where` left a blank band, and `where` could not match a boolean. Fixed in
+  stateui-components: the three-row minimum applies only with three or more rows or none, and `where` takes
+  booleans and numbers (shape `map` items `scalar`, stateui-app).
+- `table`: ended 16 px short at 375. Fixed in stateui-components: the gutter is kept only while the body scrolls.
+- `chart`: the "Chart" heading, key order and edge points. Fixed in stateui-components: `_title` defaults to empty,
+  `sortBy`/`sortDir`, and axis `min`/`max` and `xMin`/`xMax`.
+- `stepper`: labels overlapped at 375. Fixed in stateui-components: below `sm` only the current step's text shows.
+- `calendar`: month view cut titles at 375 and times shifted to the viewer's zone. Fixed in stateui-components: an
+  agenda below `sm`, and a time keeps the clock time it was written with.
+- `recordGrid`: no column count. Fixed in stateui-components: `columns` (1 to 24).
+- `numberField`: no way to turn off grouping. Fixed in stateui-components: `grouping: false`.
+- `progress`: `_label` and `showValue` were not drawn; `stat`: a lone chevron. Fixed in stateui-components.
+- `list`: the row slot did not centre its content. Fixed in stateui-components.
+- `board`: scrolled sideways on a phone and cut five columns at 1280. Fixed in stateui-components: columns flex, and
+  snap-scroll below `sm`.
+- `form`: half width inside a wide panel. Fixed in stateui-components: `width` defaults to `full` (breaking).
+
+### Open
+
 - `ui_pattern_write` and `ui_model_write`: a pattern's `purposes` must be 3 to 8 phrases, a model's accepts 2; a table
-  column's `edit` takes `check`, not `checkbox`. Each cost a failed write. Fix: one rule for purposes, and both named
-  in the pattern guide.
-- `ui_pattern_write`: a submit button whose target is `$parent` outside a form passes the pattern write and is refused
-  only at `ui_app_create` (SUI-ON-TARGET). Fix: check `on` targets when the pattern is written.
-- `ui_validate`: a form field linked to a field the sample record does not hold (`$.data.requisitions.rq3.neededBy`)
-  passes validation but raises SUI-LINK-MISSING at run time and leaves every screen at "Loading…". Fix: validate it,
-  or read a missing field of an existing record as empty.
-- `ui_screenshot`: while another agent rebuilt stateui-app's `dist`, every shot was the "Loading…" page with no error
-  (and the view server failed with Vite "Failed to resolve"). Fix: report `not-rendered` when the runtime never mounts.
-- `ui_screenshot`: a `treeDiagram` (the HR reporting chart) is blank in the first shot at 1280 and drawn at 375;
-  the capture runs before its measured layout. Fix: wait for the diagram's layout before capturing.
-- `table`, `descriptionList`, `chart`: no `date` or `dateTime` format, so date-times show as ISO text
-  (`2026-11-29T18:15:00Z`) in cells and on chart axes. Fix: `date` and `dateTime` formats.
-- `table` columns and `chart` series: a code shows raw (`usNy`, `inAnalysis`, `coInvestigator`) unless a column
-  carries `options`; a reference field shows the record key (`winter`, `team`). Fix: labels from the field's reference
-  set, and a display field for a reference.
-- `table`: a column keyed `on` renders blank (it clashes with a node's `on` map). Fix: refuse or escape the key.
-- `table`: rows hidden by `where` keep their height, leaving a blank band; `where` cannot match a boolean.
-- `table`: a column `total` shows only as a group subtotal under `groupBy`, never as a footer, so invoice, timesheet and
-  pay-run totals are missing. Fix: a footer total row without `groupBy`.
+  column's `edit` takes `check`, not `checkbox`. See "Proposed, not yet decided".
+- `ui_screenshot`: a `treeDiagram` is blank in the first shot at 1280 and drawn at 375; the capture runs before its
+  measured layout. Fix: wait for the diagram's layout before capturing.
+- `table` columns and `chart` series: a code shows raw unless a column carries `options`; a reference field shows the
+  record key. Fix: labels from the field's reference set, and a display field for a reference. It needs the reference
+  sets in the document.
+- `table`: a column `total` shows only as a group subtotal under `groupBy`, never as a footer. Fix: a footer total row
+  without `groupBy`.
 - `table` `groupBy`: the group heading sits in the grouped column and truncates. Fix: a heading row across the table.
-- `table`: still ends about 16 px short of the right content edge at 375 (its stable gutter), so a list screen's table
-  is narrower than the toolbar above it.
-- `chart`: `_title` defaults to "Chart" and is always drawn, so a chart in a titled section shows a second heading;
-  records are drawn in key order, not sorted by `x`; scatter axes fit the data, so points sit on the plot's edge.
-  Fix: an empty default title, `sortBy`, and axis `min`/`max`.
-- `stepper`: horizontal labels overlap at 375 with four or five steps. Worked around with `orientation: vertical`.
-  Fix: vertical or label-less below `sm`.
-- `calendar`: month view cuts titles to one letter at 375; and it shows times in the viewer's zone, so a 09:00 lab
-  booking or a Lisbon flight written with its own offset shows shifted. Fix: agenda below `sm`; a `timeZone` property
-  or keeping the written offset.
-- `recordGrid`: no column count (a 24-well plate wraps at 9, not 6), and rows are a fixed height, so short cards leave
-  space and one card with a subtitle makes its row taller than the next.
-- `numberField`: no way to turn off thousands grouping (a seed shows as `4,211`).
-- `progress`: `_label` and `showValue` are not drawn. `stat`: `trend` without `delta` shows a lone chevron.
-- `list`: the row slot does not center its content vertically.
-- `board`: on a phone a board wider than the screen scrolls sideways; five columns are cut at 1280, so the library's
-  boards show four.
-- Logic expressions: no filtered sum (`sum` over the records where a field matches), so a trip's cost is kept by a
-  running difference per booking, and the measurement statistics and combined uncertainty sum the whole binding.
-  Fix: `sumWhere(binding, field, match)` beside `countWhere`.
-- Logic expressions: no date arithmetic. Days until a date are a days-from-civil expression written out
-  (`kit.mjs` `daysOf`). Fix: `daysBetween(a, b)` and `addDays(date, n)`.
-- Logic expressions: no member access on a call result (`at(x, k).cost` fails); lookups nest `at()` calls. And `??`
-  is not supported; `coalesce` is the only fallback.
-- Lens `compute`: expressions run without functions (no `abs`, `coalesce`, `slice`), so lenses use ternaries and
-  `0 - $.x`, and a lens cannot turn a date-time into a date (the reverse `observation` → `vital` lens is not built).
-  Fix: the logic's pure functions in lens computes.
-- Universal and common lenses fail their target over the sample records (the business, science and personal lenses
-  are checked in `test/library.test.ts`; these are not): `postal-address-to-place` applies to phone and web contact
-  mechanisms; `person-to-account` applies to organisations and needs an email the party lacks; `household-to-membership`
-  has no sample records to check. Fix: a `where` on a lens (which source records it applies to), then add them to the
-  lens check.
-- Lenses: a check that a lens's output passes its target model is only in the library test, not at `ui_lens_write`
-  or release. Fix: run it over the source's sample data when a lens is written.
+- `recordGrid`: rows are as tall as their tallest card, so one card with a subtitle makes its row taller than the next.
+- Universal and common lenses fail their target over the sample records (`postal-address-to-place` applies to phone
+  and web contact mechanisms; `person-to-account` applies to organisations and needs an email the party lacks;
+  `household-to-membership` has no sample records). Fix: a `where` on a lens (which source records it applies to),
+  then add them to the lens check. `ui_lens_write` now warns about them (SUI-LENS-SAMPLE).
+- `??` is not supported; `coalesce` is the fallback.
 
 ## Building Magnetic's sign-in and link pages as the system seed (2026-11-30)
 
@@ -196,19 +198,35 @@ checking every pattern in a preview app at 1280 and 375 px. None is fixed in thi
   `requests` guide topic says so.
 - A host's `write` to an app in the page never ran its logic (host writes carry the sync origin, which the logic
   skips), so rules over server-written data did not fire. Fixed: `write` takes `logic: true`, honoured only in the page.
+- `ui_validate` warned `SUI-LINK-OWN` for `hidden` linked to `$.data` the server writes. Fixed in stateui-app
+  (2026-12-01): `hidden` is not own state; `open` and the shared looks still warn.
+- `ui_theme_create` did not say which overlays a preset made. Fixed in stateui-mcp (2026-12-01): the result lists
+  `overlays` by name and kind.
+- Screenshots from a build script needed `startHttpServer` wired by hand. Fixed in stateui-mcp (2026-12-01):
+  `startViewServer(services, report)`, used by `scripts/buildSystemSeed.mjs`.
 
 ### Open
-- `ui_validate` warns `SUI-LINK-OWN` for `hidden` linked to `$.data` the server writes (`noError`). The fix is a rule
-  per part that sets the node's `hidden` from the data (`scripts/system/pages.mjs`, `shownWhile`): six rules on
-  sign-in. Fix: a `shownWhile`-like property (`showWhen: <path>`) or the warning naming that rule as the way.
 - `list`: rows have one fixed height, so a short list of buttons with `rowHeight: lg` leaves a wide gap between rows and
-  below the last; `md` and `fit: true` fit a button. There is no plain "one node per record" container for a short,
-  unvirtualized list. Fix: a `repeat` panel layout, or `rowHeight: 'auto'` for a `fit` list.
-- `ui_validate` warns `SUI-LOCALE-MISSING` for a brand name that is the same in every language ("Magnetic"); the build
-  writes it into each locale. Fix: a content flag that marks a text as not translated (`_text` with `translate: false`).
-- `ui_theme_create` with the `clean` preset already has a `dark` overlay, so `add-overlay` of `dark` is refused; the
-  result does not list the overlays it made. Fix: list them in the create result.
-- Screenshots from a build script need `startHttpServer` wired by hand (`scripts/buildSystemSeed.mjs`), as the tests'
-  `httpHarness` does. Fix: a `createServices` option or a helper that starts the view server for a script.
+  below the last; `md` and `fit: true` fit a button. Fix: a `repeat` panel layout, or `rowHeight: 'auto'` for a `fit`
+  list (not done: the list's slot pool assumes one row height).
+- `ui_validate` warns `SUI-LOCALE-MISSING` for a brand name that is the same in every language ("Magnetic"). Fix: a
+  content flag that marks a text as not translated.
 - The light theme's solid button shows a brighter blue than the theme's `color.accent.base` (#3047d8); dark follows
-  its token. Not looked into: the button may read another token.
+  its token. Not looked into.
+- The system seed's `magnetic-admin` page has content texts without German, French and Spanish entries
+  (`test/systemSeed.test.ts` fails on it); the page came with the seed commit, not with this work.
+
+## Proposed, not yet decided
+
+- Rules fire on change; `"onLoad": true` marks a deriving rule that also runs at start. Built as the brief directed.
+  Tables and computes still derive at start, unmarked.
+- `hidden` is exempt from SUI-LINK-OWN rather than adding a `showWhen` property: a node shown while data holds a value
+  is a link, and the system pages' `shownWhile` rules could become links where no negation is needed.
+- A field of an existing `$.data` record that the record lacks links with `allowMissing` at runtime, so a form over a
+  sample record writes the field; `validateApp` already accepts a declared field.
+- A rule's `call` answers through `when.result`, as a machine's does, so no machine is needed for one call.
+- Purposes: patterns take 3 to 8, models 2 or more. Proposed: keep both, since a model is found by name more than by
+  purpose, and name both in the tool descriptions. `edit: check` stays the column's word for a checkbox.
+- `??` is not added; `coalesce(a, b)` is the fallback, as the expression grammar has no nullish operator.
+- In a compute, a record field hides a logic function of the same name (`$.at` reads the field), since paths and
+  function names share one namespace in the expression context.
