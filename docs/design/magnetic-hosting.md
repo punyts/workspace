@@ -14,7 +14,7 @@ servers became nodes of the statenet (`statenet-relays.md`).
 | Image | `docker/Dockerfile` builds Magnetic and the relay, with Chromium's headless shell for the agent (`magnetic-agent-browser.md`) |
 | Topology | `docker/statenet.compose.yml`: Postgres, migrate, two servers, a relay certificate, a relay. Local ports only |
 | Origins | The runtime origin is built as `http://<Host>:<runtime port>` (`startMagnetic.ts` `runtimeOriginOf`, `HttpServer.ts` `runtimeRoute`), so it cannot be `https://run.ai-minion.com` yet |
-| Budgets | `MAGNETIC_DAILY_BUDGET` per user per day, `MAGNETIC_MONTHLY_BUDGET` for the server per month |
+| Budgets | `EDGE_DAILY_BUDGET` per user per day, `EDGE_MONTHLY_BUDGET` for the server per month |
 | Invites | Org invites exist (`/invites/<token>`, once, 7 days, verified email). There is no gate on who may sign up |
 
 ## The shape
@@ -50,7 +50,7 @@ Why this shape:
   servers, relay and Caddy running, and was moved to a t3.small (owner, 2026-11-22: "Switch the host to t3.small").
 
 ## Code changes (H1)
-1. **Public origins.** `MAGNETIC_RUNTIME_ORIGIN` (`--runtime-origin`) beside `MAGNETIC_PUBLIC_ORIGIN`. When both are
+1. **Public origins.** `EDGE_RUNTIME_ORIGIN` (`--runtime-origin`) beside `EDGE_PUBLIC_ORIGIN`. When both are
    set, the pages put the runtime origin in the frame URL and the host page's policy, and the runtime page's policy
    names the public origin, instead of building `http://<Host>:<port>`. Unset, it behaves as today.
 2. **Allowed hosts.** With public origins set, a request whose `Host` is neither origin's host (nor loopback, for a
@@ -62,7 +62,7 @@ Why this shape:
    tables; the servers connect as it, migrate and `reindex` as the owner.
 5. **`docker/magnetic.compose.yml`**, the hosted stack: the compose file above with `migrate` (run as the owner) and
    without `db` except under `--profile local`, with Caddy,
-   `MAGNETIC_EMBEDDING=local` and a volume for the model cache, environment from a file the instance writes from
+   `EDGE_EMBEDDING=local` and a volume for the model cache, environment from a file the instance writes from
    Parameter Store, and `restart: unless-stopped`.
 
 Chromium was not in M7; it came back with the agent's browser (`magnetic-agent-browser.md`).
@@ -86,8 +86,8 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
 - `infra/aws/deploy.mjs`: build the image, push it to ECR, and on the instance (through SSM) pull, migrate, and
   `docker compose up -d`. Plain Node, like the workspace scripts.
 - LinkedIn: add `https://magnetic.ai-minion.com/auth/linkedin/callback` to the app's redirect URLs (you).
-- AI spend: the beta's budgets (`magnetic-beta.md`): `MAGNETIC_MONTHLY_BUDGET=500`, no daily limit
-  (`MAGNETIC_DAILY_BUDGET=off`), and $5 once for each of the first 100 people; a monthly limit on the Anthropic key is
+- AI spend: the beta's budgets (`magnetic-beta.md`): `EDGE_MONTHLY_BUDGET=500`, no daily limit
+  (`EDGE_DAILY_BUDGET=off`), and $5 once for each of the first 100 people; a monthly limit on the Anthropic key is
   the backstop (you, in the Anthropic console).
 - Who may sign in: see the decisions.
 - Before the post: a restore drill (restore the latest backup to a new instance and sign in to it), then the post.
@@ -103,7 +103,7 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
 
 ## As built
 ### H1: the server behind a proxy (15 November 2026)
-- **`--runtime-origin`** (`MAGNETIC_RUNTIME_ORIGIN`) beside `--public-origin`. stateui-mcp's `startHttpServer` takes
+- **`--runtime-origin`** (`EDGE_RUNTIME_ORIGIN`) beside `--public-origin`. stateui-mcp's `startHttpServer` takes
   `publicOrigins: { main, runtime }`: the app and sign-in pages frame `<runtime>/runtime/<hash>.html` and name it in
   `frame-src`, and the runtime page names `<main>` in `frame-ancestors`. Magnetic refuses a runtime origin without a
   public origin, or on the same host as it, where an app could reach the session cookie.
@@ -127,7 +127,7 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
     workspaces, and cannot change the schema.
   - **The search index of a model was made on first use**, by the server: DDL only the table's owner may run, so as
     `magnetic_app` every embedding failed ("must be owner of table embedding"). `magnetic migrate` now makes the index
-    of the configured model (`MAGNETIC_EMBEDDING`), and `EmbeddingIndex.ensureIndex` looks for it before making it.
+    of the configured model (`EDGE_EMBEDDING`), and `EmbeddingIndex.ensureIndex` looks for it before making it.
   - **Checked through Caddy** on `magnetic.localhost` and `run.localhost`: the sign-in page frames
     `https://run.localhost:8443`, the runtime page lets only `https://magnetic.localhost:8443` frame it, Caddy sets
     the `magnetic_server` cookie, and `docker/check.mjs` over HTTPS and `wss:` passes all four checks (an app made,
@@ -176,7 +176,7 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
     privacy contact), Stripe when both its parameters are there, who runs the service, and `NODE_EXTRA_CA_CERTS`, so the database connections verify RDS
     (`sslmode=verify-full`).
   - `docker/magnetic.aws.compose.yml` mounts the authority and sends every container's log to CloudWatch `/magnetic`.
-- **`/privacy`**: with `MAGNETIC_OPERATOR` and `MAGNETIC_CONTACT_EMAIL` set, Magnetic says what it keeps, why, who
+- **`/privacy`**: with `EDGE_OPERATOR` and `EDGE_CONTACT_EMAIL` set, Magnetic says what it keeps, why, who
   else sees it, how long, and how to have it deleted, without a sign-in. LinkedIn's app links to it.
 - **Where the secrets are.** The secret key, `magnetic_app`'s password and RDS's master password are in Secrets
   Manager in `us-east-2`, made by the stack. The keys put in by hand are in Parameter Store in `us-east-1` under
@@ -207,7 +207,7 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
      using OpenID Connect" product.
   2. **No PKCE.** With a code challenge, LinkedIn's code exchange failed with `invalid_client: Client authentication
      failed`, though the secret was right: LinkedIn takes PKCE only from apps it enabled as native. Off by default
-     for LinkedIn now (`MAGNETIC_LINKEDIN_PKCE=true` turns it on).
+     for LinkedIn now (`EDGE_LINKEDIN_PKCE=true` turns it on).
   3. **No nonce.** LinkedIn's ID token has no `nonce` claim, so checking one failed (`JWT "nonce" claim missing`).
      Providers take `nonce: false`, and `linkedInProvider` sets it. State and the client secret hold the flow, as
      OpenID Connect allows for the code flow of a confidential client.

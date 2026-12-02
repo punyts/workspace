@@ -38,7 +38,7 @@ Settings, Shared by me, privacy and the admin pages are server HTML and stay cod
 - Sign-in and link pages have no person's copy: a visitor has no workspace yet.
 
 ### Who edits what
-- The admins (`MAGNETIC_ADMIN_EMAILS`, with a verified email) edit the drafts (owner, 2026-11-18).
+- The admins (`EDGE_ADMIN_EMAILS`, with a verified email) edit the drafts (owner, 2026-11-18).
   `reach(userId, appId)` in `startMagnetic.ts`, the one gate of the editor's routes, finds an admin's drafts in the
   pages workspace with `manage`. In the company org its owners and admins also manage them, as they do every app of
   the org. Nobody else reaches them: anyone else gets what any app they cannot reach gives.

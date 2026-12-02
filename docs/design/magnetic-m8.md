@@ -11,7 +11,7 @@ M7 put Magnetic on the internet. M8 lets a person build an app without the agent
 A Playwright suite covers the whole UI, and it grows with each stage.
 
 The beta's agent budget was changed first and is already in: each person gets $5 of agent use once, with no daily
-pace. The server stops at $100 a month in all (`MAGNETIC_USER_ALLOWANCE`, `MAGNETIC_DAILY_BUDGET=off`).
+pace. The server stops at $100 a month in all (`EDGE_USER_ALLOWANCE`, `EDGE_DAILY_BUDGET=off`).
 
 ## Where things stand
 Found by reading the code on 2026-11-15.
@@ -50,7 +50,7 @@ of data, and the third is this milestone's biggest piece.
 - The existing vitest browser tests stay as they are. They test the overlay's internals; the suite tests what a
   person does.
 - Chromium is not in the server image, and doesn't need to be: the suite runs on a developer machine and in CI. It
-  always runs against its own server (`e2e/server.mjs`), on `MAGNETIC_E2E_PORT` (default 4390); there is no smoke
+  always runs against its own server (`e2e/server.mjs`), on `E2E_PORT` (default 4390); there is no smoke
   test of the live site.
 
 ### The library becomes a panel of its own
@@ -102,7 +102,7 @@ of data, and the third is this milestone's biggest piece.
   - its endpoints: a name, a method, a path with `{params}`, query and body templates, and optionally the model the
     answer maps onto.
 - **Secrets never reach a browser or an app document:**
-  - keys, client secrets and tokens are sealed with `SecretBox` (the `MAGNETIC_SECRET_KEY` the server already has);
+  - keys, client secrets and tokens are sealed with `SecretBox` (the `EDGE_SECRET_KEY` the server already has);
   - the page shows only "set" and lets a value be replaced, never read back.
 - **OAuth's authorization code flow:**
   - a Connect button opens the provider's consent page;
@@ -184,8 +184,8 @@ N6 is the largest: about as much work as N2 to N5 together.
 
 ## As built
 ### The beta's budget (before N1)
-- Each person gets $5 of agent use once: `--user-allowance` / `MAGNETIC_USER_ALLOWANCE`, summed over the whole ledger.
-- `MAGNETIC_DAILY_BUDGET=off` drops the daily pace, and the server stops at $100 a month.
+- Each person gets $5 of agent use once: `--user-allowance` / `EDGE_USER_ALLOWANCE`, summed over the whole ledger.
+- `EDGE_DAILY_BUDGET=off` drops the daily pace, and the server stops at $100 a month.
 - When the $5 is spent, the chat says so, and everything else still works.
 - Deployed on 2026-11-15; the live server's log shows "budget $5 per user in all, $100 per month".
 
@@ -372,7 +372,7 @@ N6 is the largest: about as much work as N2 to N5 together.
   - A declined invite's link stops working.
 - **Email:** a `Mailer` port (`statenet/src/edge/mail/Mailer.ts`).
   - `sesMailer` sends through SES v2 with the machine's credentials; `memoryMailer` is for tests.
-  - `MAGNETIC_MAIL_FROM` turns it on.
+  - `EDGE_MAIL_FROM` turns it on.
   - A failed send is reported and the link shown, so the sandbox, or a missing permission, breaks nothing.
   - The SDK came in through the image's own npm 10, run in a container with `--package-lock-only` (362 lines added,
     3 changed: `tslib` is no longer dev-only), then `npm ci` locally. That avoids the pruning of the local npm 11.
@@ -382,7 +382,7 @@ N6 is the largest: about as much work as N2 to N5 together.
   - The host role may `ses:SendEmail` from that identity only.
   - The workload boundary allows `ses:SendEmail` and `ses:SendRawEmail`, and the deployer gets `ses:*` in its two
     regions. Both are guardrails the deployer cannot change, so they are applied by hand in the account (below).
-  - `host-deploy.sh` sets `MAGNETIC_MAIL_FROM=magnetic@ai-minion.com`.
+  - `host-deploy.sh` sets `EDGE_MAIL_FROM=magnetic@ai-minion.com`.
 - **Applied on 2026-11-16:**
   - The boundary and the deployer policy were updated by hand. The deployer's `iam:CreateServiceLinkedRole` is now
     limited to the roles of RDS, ECS, load balancing, auto scaling and Backup (the IAM editor flagged it on `*`).

@@ -21,3 +21,9 @@ stateui-pg/
 *.log
 # The library seed's parts while they are authored through the MCP (statenet-library.md)
 library-data/
+# The Playwright suite's output (e2e/shards.mjs works in e2e/)
+e2e/e2e-logs/
+e2e/e2e-results/
+e2e/e2e-report/
+e2e/e2e-blobs/
+e2e/e2e-timings.json

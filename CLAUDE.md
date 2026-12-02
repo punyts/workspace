@@ -9,14 +9,14 @@ Be discerning without being argumentative: state facts, name problems, propose f
 validation-seeking. Write docs and messages in plain declarative sentences, no hype or emoji.
 
 ## Every library is its own git repo
-- This repo (`punyts/workspace`) holds only `bin/`, `docker/`, `docs/`, `infra/`, the root `package.json` and lock, and
-  `.claude/`. Each library folder is a separate repo (`github.com/punyts/<name>`), cloned by `bin/workspace.mjs` and
+- This repo (`punyts/workspace`) holds only `bin/`, `docker/`, `docs/`, `e2e/`, `infra/`, `.github/`, the root
+  `package.json` and lock, and `.claude/`. Each library folder is a separate repo (`github.com/punyts/<name>`), cloned by `bin/workspace.mjs` and
   listed in `.gitignore`.
-- Commit in the repo that owns the file (`git -C <lib> …`). A change often spans several repos (a library, Magnetic,
-  a design doc here) and needs a commit in each. `npm run status` shows every repo's branch, changes and unpushed
+- Commit in the repo that owns the file (`git -C <lib> …`). A change often spans several repos (a library, the
+  edge, a design doc here) and needs a commit in each. `npm run status` shows every repo's branch, changes and unpushed
   commits.
 - Commit straight to `develop` in every punyts repo: no feature branches or pull requests (owner, 2026-11-17). Pushing a
-  library's `develop` is its release: Magnetic's CI and the Docker image clone `develop` of each library fresh. Nothing
+  library's `develop` is its release: the workspace's CI and the Docker image clone `develop` of each library fresh. Nothing
   is published to npm. Bump a `version` only when a consumer raises its range.
 
 ## The libraries (build order)
@@ -30,11 +30,11 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 | stateui-3d | three.js renderer for `scene3d`, a lazy runtime chunk | must not depend on `@punyts/stateui-*` |
 | stateui-app | documents, validation, logic engine, mount/runtime, build CLI, runtime bundle | `/core` is DOM-free |
 | stateui-components | the component library, screen patterns, presets, icons | builds against stateui-app's `dist` and vice versa |
-| statenet | WebSocket sync service, mesh, relays, certificates, write tokens; the browser edge (`./edge`: sign-in, SCIM, mail, Stripe; Node only); the node services (`./node`: the server's node, the aggregate, `StateWriter`, owner numbers) and the per-workspace StateUI services (`./stateui`, from stateui-mcp); bins `statenet`, `statenet-relay` | binds loopback only; depends on stateui-app (the logic engine), never on statenet-pg, stateui-mcp or stateui-pg |
+| statenet | WebSocket sync service, mesh, relays, certificates, write tokens; the browser edge (`./edge`: routes, pages, sign-in, SCIM, mail, Stripe, the agent service, behind `EdgeBackend`; Node only); the node services (`./node`: the server's node, the aggregate, `StateWriter`, owner numbers) and the per-workspace StateUI services (`./stateui`, from stateui-mcp); bins `statenet`, `statenet-relay` | binds loopback only; depends on stateui-app (the logic engine), never on statenet-pg, stateui-mcp or stateui-pg |
 | statenet-pg | statenet's Postgres persistence: database, migrator, roles, state, directory, epoch and request storage, the node's stores (authority keys, owner numbers, namespace workspaces); the edge's stores (`./edge`, `STATENET_EDGE_MIGRATIONS`) | tests need Postgres; no StateUI imports |
 | stateui-mcp | MCP server for building apps (stdio), use cases, preview/view host | stdout is the protocol: log to stderr |
-| stateui-pg | Postgres storage for the StateUI workspace services (parts, embeddings), over statenet-pg | tests need Postgres |
-| magnetic | the app builder (see `magnetic/CLAUDE.md`) | moving into statenet (statenet-seed.md, stage 5); leaves after it |
+| stateui-pg | Postgres storage for the StateUI workspace services (parts, embeddings, search), over statenet-pg; `./serve`: the browser edge over Postgres, bin `stateui-pg` (see `stateui-pg/CLAUDE.md`) | tests need Postgres; `test:browser` is separate |
+| magnetic | the app builder's name, changelog and `brand/`; no code (statenet-seed.md, stage 5c) | leaves the workspace after stage 5's final verification |
 
 StateUI vocabulary: an **app is its screens** (`$.screens.<name>`, no shell). A **node** is
 `{ component, children, layout, placement, theme, on }`; `_` prefixes content, `<-` links a state path. An owner's
@@ -64,8 +64,10 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
 - `npm run setup`: clone, install, build, install Playwright's Chromium.
 - `npm run build` / `test` / `typecheck`: every library in order; `node bin/workspace.mjs run <script> <lib…>` for
   some. `npm test` runs each library's unit tests only; browser suites need
-  `node bin/workspace.mjs run test:browser <lib…>` (stateui, state-sync, stateui-app, stateui-components, stateui-3d).
-- `npm run magnetic:build` (Magnetic and every library it uses), `ui:build`, `mcp:build`. Everything runs from `dist/`, so rebuild after a change; tests of a consumer otherwise run
+  `node bin/workspace.mjs run test:browser <lib…>` (stateui, state-sync, stateui-app, stateui-components, stateui-3d,
+  stateui-pg).
+- `npm run edge:build` (the edge and every library it uses), then `npm run edge` (also `edge:beta`, `edge:live`);
+  `npm run e2e` (the Playwright suite in `e2e/`) and `npm run e2e:typecheck`; `ui:build`, `mcp:build`. Everything runs from `dist/`, so rebuild after a change; tests of a consumer otherwise run
   against the old code.
 - Never pipe test or build output through `tail`/`head`: the exit code becomes the pipe's.
 
@@ -84,10 +86,10 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
 ### Speed first (owner, 2026-11-28)
 Nothing is released, so finishing fast beats verifying each step; problems get fixed afterwards.
 - Build a piece of work in one pass: no stages verified one at a time, and no review, fix or check agents per step.
-- While building, run only unit and API tests (vitest: `npm test`, including Magnetic's route tests over HTTP),
+- While building, run only unit and API tests (vitest: `npm test`, including stateui-pg's route tests over HTTP),
   near the change. No Playwright at all until the end: no e2e specs, not even one, and no browser suites.
 - At the end: one review, one fix round, then one full verification (typecheck, unit tests, the browser suites,
-  Magnetic's full e2e on both projects) and one fix round for real failures.
+  the full e2e in `e2e/` on both projects) and one fix round for real failures.
 - No migrations, data moves or backwards compatibility.
 
 ### Adding a StateUI component (stateui-components)
@@ -133,7 +135,7 @@ Nothing is released, so finishing fast beats verifying each step; problems get f
 - Workspace commits for them read "Design and record <feature>; <what else changed>".
 
 ## Hosting and deploys
-- Magnetic runs on AWS (`infra/aws/magnetic.yml`, stack in us-east-2): one EC2 host with Docker Compose and Caddy
+- Magnetic (the edge, `stateui-pg serve`) runs on AWS (`infra/aws/magnetic.yml`, stack in us-east-2): one EC2 host with Docker Compose and Caddy
   (`docker/`), RDS Postgres. The secret key and database passwords are in Secrets Manager (us-east-2); LinkedIn,
   Anthropic, Stripe and admin-email parameters are in SSM Parameter Store in **us-east-1** (`/magnetic/*`). Design:
   `docs/design/magnetic-hosting.md`.

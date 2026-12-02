@@ -244,11 +244,11 @@ the transaction of the write.
   addresses do not move, so it can be run again and an older server reads what it wrote.
 
 ### Locally (owner, 2026-11-19: a local authority key)
-- With no `MAGNETIC_SECRET_KEY` holding the statenet's authority, a local stack makes a secret key in its data
+- With no `EDGE_SECRET_KEY` holding the statenet's authority, a local stack makes a secret key in its data
   directory on first run (`<data dir>/secret-key`), which seals the authority key the first server makes, and signs
   its own nodes', relay's and aggregate's certificates. Nothing to set up. Processes that share a database share the
-  key: one data directory, or one `MAGNETIC_SECRET_KEY`.
-- A local Magnetic (`npm run magnetic`) can run the three roles in one process, linked in memory.
+  key: one data directory, or one `EDGE_SECRET_KEY`.
+- A local Magnetic (`npm run edge`) can run the three roles in one process, linked in memory.
 
 ### On the local network (S10; owner, 2026-11-20)
 - **Magnetic serves TLS itself** (owner, 2026-11-20: "Magnetic serves TLS"). `--network-host <address>` adds a
@@ -291,7 +291,7 @@ browser ──▶ magnetic-2 ─┴══▶ relay-1 ══▶ aggregate-1 ─�
   (`statenet_namespace`, `statenet_node`, `owner_key`). It signs its own certificate with the statenet's authority,
   as a server does, renews the certificates of the relays linked to it, and gives them the directory (the nodes and
   the grant keys) read from the database.
-- **The servers link up to a relay** (`--relays`, `MAGNETIC_RELAYS`) under a group (`--group`, `MAGNETIC_GROUP`,
+- **The servers link up to a relay** (`--relays`, `EDGE_RELAYS`) under a group (`--group`, `EDGE_GROUP`,
   default the host's name; the stack sets one name for both servers). The group is in each server's certificate and
   its `statenet_node` row (`group_name`). Every load, save and removal of a person's state goes up the server's link, through the
   relay, to the aggregate. A server with no relays keeps the aggregate in its own process, as in S11a: one server
@@ -607,8 +607,8 @@ person's own workspace and an org's workspace go by the person's and the org's n
     `startMagnetic` saves through that uplink when the server has relays, otherwise through `createAggregate` in
     its process; one `StateWriter` serves the workspaces, retention (`OrgPolicies`), `deleteOrg` and
     `moveAppToOrg` (through the org routes' `state`).
-  - Options: `--group` / `MAGNETIC_GROUP`, `--relays` / `MAGNETIC_RELAYS`, `--aggregate-role` /
-    `MAGNETIC_AGGREGATE_ROLE` (with `--app-role`: the app role keeps only `SELECT` on the state tables, and the
+  - Options: `--group` / `EDGE_GROUP`, `--relays` / `EDGE_RELAYS`, `--aggregate-role` /
+    `EDGE_AGGREGATE_ROLE` (with `--app-role`: the app role keeps only `SELECT` on the state tables, and the
     aggregate role reads `statenet_namespace` and `owner_key` besides), the `aggregate` command. Test:
     `server/options.test.ts`.
   - `roleDatabases` (`src/testing/testDb.ts`) connects to a test schema as the two roles (`-c role=…`).
@@ -617,7 +617,7 @@ person's own workspace and an org's workspace go by the person's and the org's n
     the aggregate, and refuse a server that writes it itself". `e2e/server.mjs` runs the same way.
 - **Workspace**: `docker/magnetic.compose.yml` and `docker/statenet.compose.yml` gain `aggregate-1` (`command:
   aggregate`, as `magnetic_aggregate`); `relay-1` dials it, and the servers dial `relay-1` with
-  `MAGNETIC_GROUP=magnetic`; `migrate` grants both roles. `docker/initdb-local/roles.sql` makes
+  `EDGE_GROUP=magnetic`; `migrate` grants both roles. `docker/initdb-local/roles.sql` makes
   `magnetic_aggregate`. `infra/aws/magnetic.yml` adds the secret `magnetic/aggregate-db-password` (output
   `AggregateDbPasswordArn`, readable by the host); `host-deploy.sh` takes it as its fifth argument, makes or updates
   the role and writes `MAGNETIC_AGGREGATE_DATABASE_URL`; `deploy.mjs` passes it.
@@ -641,10 +641,10 @@ person's own workspace and an org's workspace go by the person's and the org's n
   - `statenet/src/edge/http/localTls.ts`: `makeCertificateAuthority`, `issueServerCertificate` (X.509 v3 written as DER, ECDSA
     P-256 with SHA-256; the authority 10 years, a server certificate 397 days with its names as subject alternative
     names and `serverAuth`), `localTls(dir, machine, names)` and `localSecretKey(dataDir)`.
-  - Options `--network-host`, `--tls-cert`, `--tls-key` (`MAGNETIC_NETWORK_HOST`, `MAGNETIC_TLS_CERT`,
-    `MAGNETIC_TLS_KEY`). A wildcard or loopback address is refused, and so is `--public-origin` with it. `cli.ts`
+  - Options `--network-host`, `--tls-cert`, `--tls-key` (`EDGE_NETWORK_HOST`, `EDGE_TLS_CERT`,
+    `EDGE_TLS_KEY`). A wildcard or loopback address is refused, and so is `--public-origin` with it. `cli.ts`
     makes the certificate for the address, the machine's name and `<name>.local`, and uses `localSecretKey` in every
-    command when `MAGNETIC_SECRET_KEY` is not set; the options no longer refuse `--mesh-port`, `aggregate` and
+    command when `EDGE_SECRET_KEY` is not set; the options no longer refuse `--mesh-port`, `aggregate` and
     `--beta-org` without it.
   - `startMagnetic` takes `network`; `fromNetwork(request)` drives the sign-in page (no providers, development users or
     work email, the notice how to sign in), the 403 at `/signin/dev`, Secure cookies and the runtime origin's scheme.

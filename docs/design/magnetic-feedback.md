@@ -15,7 +15,7 @@ feature requests."
 - **Kept in the database, `feedback`**: the person, the kind, the text (up to 4000 characters), the
   workspace, the app and its name, what the editor showed (the frame size and the language), the browser, and when.
   It goes with the person's account (`ON DELETE CASCADE`).
-- **Emailed to whoever runs the server**: the privacy contact (`MAGNETIC_CONTACT_EMAIL`), through the mailer that
+- **Emailed to whoever runs the server**: the privacy contact (`EDGE_CONTACT_EMAIL`), through the mailer that
   sends invites (SES), with the sender's address as Reply-To. Without a mailer or a contact, it is only kept. A failed
   email is logged; the feedback is still kept.
 - **Read with `magnetic feedback`**, which prints the latest hundred, oldest first, or on the admin pages

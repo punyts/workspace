@@ -9,7 +9,7 @@ import WebSocket from 'ws';
 const cookie = process.argv[2];
 const one = process.env.MAGNETIC_ONE ?? 'http://127.0.0.1:4401';
 const two = process.env.MAGNETIC_TWO ?? 'http://127.0.0.1:4402';
-if (cookie === undefined) throw new Error('Give the session cookie: node docker/check.mjs magnetic_session=...');
+if (cookie === undefined) throw new Error('Give the session cookie: node docker/check.mjs statenet_session=...');
 
 const made = await fetch(`${one}/new`, { method: 'POST', headers: { Cookie: cookie, Origin: one, Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ name: `compose-${Date.now()}` }).toString() });
 if (made.status !== 201) throw new Error(`POST /new at magnetic-1: ${made.status} ${await made.text()}`);

@@ -690,7 +690,7 @@ magnetic 0908490 raised the editor's share-corner width cap in `src/server/edito
 
 ### Final verification
 Run once after LC6:
-- `npm run magnetic:build` and the stateui-app and magnetic typechecks passed.
+- `npm run edge:build` and the stateui-app and magnetic typechecks passed.
 - Every library suite passed: stateui-app 86 files and 2072 tests, and its browser suite 35 files and 391 tests;
   stateui-components 121 files and 1888 tests; stateui-mcp 110 files and 1212 tests; example 6 files and 140 tests.
 - Magnetic's unit suite passed 1006 of 1007 tests (80 of 81 files), and its e2e suite passed 376 of 416 with 38

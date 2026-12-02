@@ -21,17 +21,17 @@ x-magnetic: &magnetic
   environment: &magnetic-env
     # The servers connect as magnetic_app, a role row-level security holds that only reads people's state; migrations
     # run as the owner
-    MAGNETIC_DATABASE_URL: ${MAGNETIC_APP_DATABASE_URL}
-    MAGNETIC_PUBLIC_ORIGIN: https://${MAGNETIC_HOST_NAME}${MAGNETIC_PUBLIC_PORT_SUFFIX:-}
-    MAGNETIC_RUNTIME_ORIGIN: https://${MAGNETIC_RUNTIME_HOST_NAME}${MAGNETIC_PUBLIC_PORT_SUFFIX:-}
-    MAGNETIC_STARTER: ${MAGNETIC_STARTER:-showcase}
-    MAGNETIC_EMBEDDING: ${MAGNETIC_EMBEDDING:-local}
-    MAGNETIC_MODEL_CACHE: /models
-    MAGNETIC_HOST: 0.0.0.0
-    MAGNETIC_MESH_PORT: '4310'
-    MAGNETIC_MESH_HOST: 0.0.0.0
-    MAGNETIC_GROUP: magnetic
-    MAGNETIC_RELAYS: ws://relay-1:4310
+    EDGE_DATABASE_URL: ${MAGNETIC_APP_DATABASE_URL}
+    EDGE_PUBLIC_ORIGIN: https://${MAGNETIC_HOST_NAME}${MAGNETIC_PUBLIC_PORT_SUFFIX:-}
+    EDGE_RUNTIME_ORIGIN: https://${MAGNETIC_RUNTIME_HOST_NAME}${MAGNETIC_PUBLIC_PORT_SUFFIX:-}
+    EDGE_STARTER: ${EDGE_STARTER:-showcase}
+    EDGE_EMBEDDING: ${EDGE_EMBEDDING:-local}
+    EDGE_MODEL_CACHE: /models
+    EDGE_HOST: 0.0.0.0
+    EDGE_MESH_PORT: '4310'
+    EDGE_MESH_HOST: 0.0.0.0
+    EDGE_GROUP: magnetic
+    EDGE_RELAYS: ws://relay-1:4310
   volumes:
     - models:/models
   depends_on:
@@ -63,10 +63,10 @@ services:
     command: ['migrate', '--app-role', 'magnetic_app', '--aggregate-role', 'magnetic_aggregate']
     env_file: ${MAGNETIC_ENV_FILE:-magnetic.env}
     environment:
-      MAGNETIC_DATABASE_URL: ${MAGNETIC_OWNER_DATABASE_URL}
+      EDGE_DATABASE_URL: ${MAGNETIC_OWNER_DATABASE_URL}
       # The search index of this model is made here, by the owner
-      MAGNETIC_EMBEDDING: ${MAGNETIC_EMBEDDING:-local}
-      MAGNETIC_MODEL_CACHE: /models
+      EDGE_EMBEDDING: ${EDGE_EMBEDDING:-local}
+      EDGE_MODEL_CACHE: /models
     depends_on:
       db:
         condition: service_healthy
@@ -76,15 +76,15 @@ services:
     <<: *magnetic
     environment:
       <<: *magnetic-env
-      MAGNETIC_NODE_ID: magnetic-1
-      MAGNETIC_MESH_URL: ws://magnetic-1:4310
+      EDGE_NODE_ID: magnetic-1
+      EDGE_MESH_URL: ws://magnetic-1:4310
 
   magnetic-2:
     <<: *magnetic
     environment:
       <<: *magnetic-env
-      MAGNETIC_NODE_ID: magnetic-2
-      MAGNETIC_MESH_URL: ws://magnetic-2:4310
+      EDGE_NODE_ID: magnetic-2
+      EDGE_MESH_URL: ws://magnetic-2:4310
 
   # Signs the relay's certificate with the statenet's authority, which the servers keep in the database
   relay-certificate:
@@ -92,7 +92,7 @@ services:
     command: ['relay-certificate', '--node-id', 'relay-1', '--group', 'magnetic', '--mesh-url', 'ws://relay-1:4310', '--out', '/certs']
     env_file: ${MAGNETIC_ENV_FILE:-magnetic.env}
     environment:
-      MAGNETIC_DATABASE_URL: ${MAGNETIC_APP_DATABASE_URL}
+      EDGE_DATABASE_URL: ${MAGNETIC_APP_DATABASE_URL}
     volumes:
       - relay-certs:/certs
     depends_on:
@@ -107,11 +107,11 @@ services:
     command: ['aggregate']
     env_file: ${MAGNETIC_ENV_FILE:-magnetic.env}
     environment:
-      MAGNETIC_DATABASE_URL: ${MAGNETIC_AGGREGATE_DATABASE_URL}
-      MAGNETIC_EMBEDDING: ${MAGNETIC_EMBEDDING:-local}
-      MAGNETIC_NODE_ID: aggregate-1
-      MAGNETIC_MESH_PORT: '4310'
-      MAGNETIC_MESH_HOST: 0.0.0.0
+      EDGE_DATABASE_URL: ${MAGNETIC_AGGREGATE_DATABASE_URL}
+      EDGE_EMBEDDING: ${EDGE_EMBEDDING:-local}
+      EDGE_NODE_ID: aggregate-1
+      EDGE_MESH_PORT: '4310'
+      EDGE_MESH_HOST: 0.0.0.0
     depends_on:
       relay-certificate:
         condition: service_completed_successfully

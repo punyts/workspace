@@ -88,7 +88,7 @@ image is about 3 GB on the host's 29 GB disk; `host-deploy.sh` already prunes ol
 - Magnetic: `src/agent/AgentSessions.ts` (`AgentSessions`, `AGENT_COOKIE`, `fromThisMachine`); `AgentTurns.ts`
   (`BROWSER_TOOLS`, `withheldTools`, the `browser` option); `instructions.ts` (`magneticInstructions(browser)`);
   `startMagnetic.ts` (`agentBrowser`, the shared browser, the context that sets the agent cookie, `agentTenant` before
-  the signed-in tenant, closing on stop); `options.ts` (`--agent-browser`, `MAGNETIC_AGENT_BROWSER`, default on).
+  the signed-in tenant, closing on stop); `options.ts` (`--agent-browser`, `EDGE_AGENT_BROWSER`, default on).
   `startMagnetic` defaults `agentBrowser` to off, so tests that do not ask for it keep the tools withheld. Tests:
   `src/server/agentBrowser.browser.test.ts` (behind public origins, the agent previews and screenshots its own app; a
   made-up agent cookie is refused), `src/agent/AgentSessions.test.ts`, `src/server/options.test.ts`, and

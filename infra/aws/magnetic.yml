@@ -56,7 +56,7 @@ Resources:
     Type: AWS::SecretsManager::Secret
     Properties:
       Name: magnetic/secret-key
-      Description: MAGNETIC_SECRET_KEY, which seals owner keys and the statenet's authority
+      Description: EDGE_SECRET_KEY, which seals owner keys and the statenet's authority
       GenerateSecretString:
         PasswordLength: 48
         ExcludePunctuation: true

@@ -297,3 +297,14 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   `statenet_namespace` is an edge table: reset the databases. Left for 5c: routes, the agent service, the entry
   point, `copyAppParts`, the seeds and `installStarters`. Proposals under "Proposed, not yet decided" in
   statenet-seed.md.
+- 2026-12-02: step 7's 5c built, reviewed once and fixed: Magnetic's server is out of the magnetic repo. The routes,
+  pages, texts, the editor's server and the agent service are `@punyts/statenet/edge` (`startEdge` over an
+  `EdgeBackend`); statenet-pg implements its stores; the tools without a browser, the guide, the seeds and the HTTP
+  server moved from stateui-mcp to `@punyts/statenet/stateui`; the composer, CLI and route tests are
+  `stateui-pg serve` (`@punyts/stateui-pg/serve`), and search is stateui-pg's. The e2e suite and CI are the
+  workspace's (`e2e/`, `.github/workflows/ci.yml`); the image runs `stateui-pg` (one process) and builds without
+  magnetic. The server's environment is `EDGE_*` (was `MAGNETIC_*`), `EDGE_MAIL_SERVICE` is new, the cookies are
+  `statenet_session` and `statenet_signin`, the categories `statenet.edge.*`. Tests: statenet 1,302, statenet-pg 76,
+  stateui-mcp 764, stateui-pg 386 (the timeouts under load pass alone); typecheck clean; the image builds. Not built:
+  the agent edge over MCP HTTP and Magnetic's settings as data (statenet-seed.md, "Proposed, not yet decided").
+  Next: the final verification (browser suites, the e2e in `e2e/`), then magnetic leaves the workspace.

@@ -38,7 +38,7 @@ it). A step the editor cannot do is a `test.fixme` in the spec that names the ga
   locales are not in Statenet (`graph`); a linked text is not translated (`SUI-LOCALE-LINKED`); texts inside composed
   components and in arrays are not listed.
 - **Statenet.** A dataset made from the + of `$.data` is bound under a name the person cannot choose.
-- **The final verification (2026-11-28).** `npm run magnetic:build`, the unit tests of every library, the browser
+- **The final verification (2026-11-28).** `npm run edge:build`, the unit tests of every library, the browser
   suites of stateui-app and stateui-components, and magnetic's typecheck and `npm test` (88 files, 1125 tests) pass.
   magnetic's `npm run e2e` was still running after 10 minutes when it was reported, with 30 failures so far and no
   summary:

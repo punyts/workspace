@@ -4,6 +4,7 @@
 **/coverage
 **/*.log
 magnetic/data
+stateui-pg/data
 docker/certs
 **/*.tsbuildinfo
 **/.build-stamp

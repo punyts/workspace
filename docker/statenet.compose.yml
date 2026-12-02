@@ -7,26 +7,26 @@
 #
 # magnetic-1 is at http://127.0.0.1:4401 and magnetic-2 at http://127.0.0.1:4402. Each server owns the instances it was
 # first asked for and reaches the others over the mesh; it connects as magnetic_app, which only reads people's state.
-# The servers bind 0.0.0.0, so the development sign-in buttons are off: sign in with a provider (MAGNETIC_LINKEDIN_*).
+# The servers bind 0.0.0.0, so the development sign-in buttons are off: sign in with a provider (EDGE_LINKEDIN_*).
 #
 # To check it end to end, make a session and run docker/check.mjs from the workspace with its cookie:
 #   docker compose -f docker/statenet.compose.yml exec magnetic-2 node docker/session.mjs tester
-#   node docker/check.mjs 'magnetic_session=...'
+#   node docker/check.mjs 'statenet_session=...'
 x-magnetic: &magnetic
   build:
     context: ..
     dockerfile: docker/Dockerfile
   image: punyts/magnetic:dev
   environment: &magnetic-env
-    MAGNETIC_DATABASE_URL: postgres://magnetic_app:magnetic_app@db:5432/magnetic
-    MAGNETIC_SECRET_KEY: ${MAGNETIC_SECRET_KEY:-statenet-compose-secret-change-me}
-    MAGNETIC_EMBEDDING: hash
-    MAGNETIC_STARTER: none
-    MAGNETIC_HOST: 0.0.0.0
-    MAGNETIC_MESH_PORT: '4310'
-    MAGNETIC_MESH_HOST: 0.0.0.0
-    MAGNETIC_GROUP: magnetic
-    MAGNETIC_RELAYS: ws://relay-1:4310
+    EDGE_DATABASE_URL: postgres://magnetic_app:magnetic_app@db:5432/magnetic
+    EDGE_SECRET_KEY: ${EDGE_SECRET_KEY:-statenet-compose-secret-change-me}
+    EDGE_EMBEDDING: hash
+    EDGE_STARTER: none
+    EDGE_HOST: 0.0.0.0
+    EDGE_MESH_PORT: '4310'
+    EDGE_MESH_HOST: 0.0.0.0
+    EDGE_GROUP: magnetic
+    EDGE_RELAYS: ws://relay-1:4310
   depends_on:
     migrate:
       condition: service_completed_successfully
@@ -53,7 +53,7 @@ services:
       dockerfile: docker/Dockerfile
     command: ['migrate', '--app-role', 'magnetic_app', '--aggregate-role', 'magnetic_aggregate']
     environment:
-      MAGNETIC_DATABASE_URL: postgres://magnetic:magnetic@db:5432/magnetic
+      EDGE_DATABASE_URL: postgres://magnetic:magnetic@db:5432/magnetic
     depends_on:
       db:
         condition: service_healthy
@@ -62,9 +62,9 @@ services:
     <<: *magnetic
     environment:
       <<: *magnetic-env
-      MAGNETIC_NODE_ID: magnetic-1
-      MAGNETIC_MESH_URL: ws://magnetic-1:4310
-      MAGNETIC_PUBLIC_ORIGIN: http://127.0.0.1:4401
+      EDGE_NODE_ID: magnetic-1
+      EDGE_MESH_URL: ws://magnetic-1:4310
+      EDGE_PUBLIC_ORIGIN: http://127.0.0.1:4401
     ports:
       - '127.0.0.1:4401:4300'
 
@@ -72,9 +72,9 @@ services:
     <<: *magnetic
     environment:
       <<: *magnetic-env
-      MAGNETIC_NODE_ID: magnetic-2
-      MAGNETIC_MESH_URL: ws://magnetic-2:4310
-      MAGNETIC_PUBLIC_ORIGIN: http://127.0.0.1:4402
+      EDGE_NODE_ID: magnetic-2
+      EDGE_MESH_URL: ws://magnetic-2:4310
+      EDGE_PUBLIC_ORIGIN: http://127.0.0.1:4402
     ports:
       - '127.0.0.1:4402:4300'
 
@@ -83,8 +83,8 @@ services:
     image: punyts/magnetic:dev
     command: ['relay-certificate', '--node-id', 'relay-1', '--group', 'magnetic', '--mesh-url', 'ws://relay-1:4310', '--out', '/certs']
     environment:
-      MAGNETIC_DATABASE_URL: postgres://magnetic:magnetic@db:5432/magnetic
-      MAGNETIC_SECRET_KEY: ${MAGNETIC_SECRET_KEY:-statenet-compose-secret-change-me}
+      EDGE_DATABASE_URL: postgres://magnetic:magnetic@db:5432/magnetic
+      EDGE_SECRET_KEY: ${EDGE_SECRET_KEY:-statenet-compose-secret-change-me}
     volumes:
       - relay-certs:/certs
     depends_on:
@@ -97,12 +97,12 @@ services:
     restart: unless-stopped
     command: ['aggregate']
     environment:
-      MAGNETIC_DATABASE_URL: postgres://magnetic_aggregate:magnetic_aggregate@db:5432/magnetic
-      MAGNETIC_SECRET_KEY: ${MAGNETIC_SECRET_KEY:-statenet-compose-secret-change-me}
-      MAGNETIC_EMBEDDING: hash
-      MAGNETIC_NODE_ID: aggregate-1
-      MAGNETIC_MESH_PORT: '4310'
-      MAGNETIC_MESH_HOST: 0.0.0.0
+      EDGE_DATABASE_URL: postgres://magnetic_aggregate:magnetic_aggregate@db:5432/magnetic
+      EDGE_SECRET_KEY: ${EDGE_SECRET_KEY:-statenet-compose-secret-change-me}
+      EDGE_EMBEDDING: hash
+      EDGE_NODE_ID: aggregate-1
+      EDGE_MESH_PORT: '4310'
+      EDGE_MESH_HOST: 0.0.0.0
     depends_on:
       relay-certificate:
         condition: service_completed_successfully

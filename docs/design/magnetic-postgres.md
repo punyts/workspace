@@ -52,7 +52,7 @@ These pieces are new:
 
 ### Postgres only
 - Magnetic requires Postgres 16 or later with the `vector` extension (the `pgvector/pgvector:pg16` image, as ai-minion
-  uses). `--database-url` / `MAGNETIC_DATABASE_URL` is required, and `--data-dir` goes away.
+  uses). `--database-url` / `EDGE_DATABASE_URL` is required, and `--data-dir` goes away.
 - Everything Magnetic keeps is in the database, stored media included: statenet-pg's `PgStreamStore` keeps each
   stream (at most 100 MiB, 1 GiB an owner) in 1 MiB `bytea` rows of `stream_chunk`, so a range reads only the rows it
   needs (docs/design/statenet-media.md). Object storage can replace those tables behind statenet's `StreamStore`, if
@@ -69,7 +69,7 @@ These pieces are new:
 - The local stateui-mcp server (`npm run mcp`, Claude Code's MCP server) keeps its file adapters. It has one owner on
   one machine and no reason to need a database. Only Magnetic moves.
 - Development: `npm run db` starts the database in Docker (`docker/db.compose.yml`), and
-  `npm run magnetic` points at it. The tests need a database too: they read `PUNYTS_TEST_DATABASE_URL` and give each
+  `npm run edge` points at it. The tests need a database too: they read `PUNYTS_TEST_DATABASE_URL` and give each
   test file its own schema, dropped afterwards, so files run in parallel.
 
 ### The adapters live in a new library, `@punyts/stateui-pg`
@@ -444,7 +444,7 @@ Built on `feature/postgres` in the workspace, `magnetic` and `stateui-mcp`, and 
 - `migrations/0001_baseline.sql`: `org_domain`, `org_sso`, `org_policy`, `identity.org_id`, and triggers that make
   `audit_event` append only for every role (the database raises on update, delete and truncate).
 - `OrgDomains` (claim, verify by a TXT record at `_magnetic-challenge.<domain>`, a domain belongs to one org), `OrgSso`
-  (an org's OIDC provider, its secret sealed with AES-256-GCM under `MAGNETIC_SECRET_KEY`), `OrgPolicies` (the seven
+  (an org's OIDC provider, its secret sealed with AES-256-GCM under `EDGE_SECRET_KEY`), `OrgPolicies` (the seven
   policies, checked values, `requireSso` for owners only, the hourly retention sweep), `SignInRules` (the `requireSso`
   gate, `autoJoin`, and a `user.signed_in` event in each org of the person, with their address), org spend in `Budgets`,
   `exportOrg` and `deleteOrg`.
@@ -506,6 +506,6 @@ Built on `feature/postgres` in the workspace, `magnetic` and `stateui-mcp`, and 
   people in and pushes its people and groups.
 - The statenet stages S1 to S6 are built, and Magnetic's instances run on owner nodes behind the mesh, any number of
   servers on one database (`statenet-relays.md`, "Magnetic behind the mesh").
-- Hosting (`magnetic-hosting.md`): the host sets `MAGNETIC_SECRET_KEY`, so orgs can use their own sign-in. A superuser
+- Hosting (`magnetic-hosting.md`): the host sets `EDGE_SECRET_KEY`, so orgs can use their own sign-in. A superuser
   bypasses row-level security, so the servers connect as `magnetic_app`, which is not one; `magnetic reindex` and
   `import` read every workspace, so they need the owner or a `BYPASSRLS` role.

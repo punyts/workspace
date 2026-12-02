@@ -1,7 +1,7 @@
 # Apps seeded to the statenet, and its edges
 
-Status: stages 1 to 4 built; stages 5a and 5b built (2026-12-02), 5c designed. state-react, ai-minion and example are
-out of the workspace; magnetic leaves after stage 5's final verification.
+Status: stages 1 to 5 built (5a, 5b and 5c on 2026-12-02); stage 5's final verification (browser suites, e2e) is
+next. state-react, ai-minion and example are out of the workspace; magnetic leaves after that verification.
 
 Asked for on 2026-11-29: "magnetic and the editor, along with any other applications, should be part of the statenet,
 not their own repo." Then: "Whatever is not stateui code for magnetic, scrape and make into stateui code", and
@@ -125,7 +125,7 @@ Stage 1 comes first; 2 needs 1; 3 is independent of 1 and 2; 4 needs 2 and 3; 5 
 
 **5. The browser edge in statenet** (statenet, statenet-pg, stateui-mcp, magnetic, workspace)
 - Magnetic's server, without pages, moves into statenet as `@punyts/statenet/edge` (Node only) and the node's
-  services; the agent service calls the agent edge. Built in three parts, 5a to 5c (below).
+  services; the agent service runs the StateUI tools in process. Built in three parts, 5a to 5c (below).
 - The Docker image, `infra/aws/deploy.mjs` and the e2e suite move with it. The magnetic repo leaves the workspace
   after the final verification of 5c passes, not before.
 
@@ -143,27 +143,46 @@ declares lives in statenet, what it stores in statenet-pg, and only the composit
 | local claims (servers on one database without a mesh) | `@punyts/statenet-pg` | 5a |
 | the node: `StatenetNode`, `OwnerNumbers`, `StateNamespaces` (`StateWriter`), the aggregate, write tokens | statenet (node services) with their storage in statenet-pg | 5b |
 | the StateUI services per workspace (parts, live and instance views, the hub, stream edge, dataset sessions) | statenet node services, from stateui-mcp; statenet then depends on stateui-app (the logic engine) | 5b |
-| routes (sign-in, orgs, SCIM, grants, requests, connections, search, files, billing, budgets, data, views), the token socket, seed pages and person pages, the editor's server | `@punyts/statenet/edge`, behind store interfaces it declares and statenet-pg implements | 5c |
-| the agent service (model, turns, budgets) | the edge's agent service, calling stateui-mcp's tools as an MCP client on loopback | 5c |
-| search and its embeddings | the agent edge (stateui-mcp, stateui-pg) | 5c |
-| beta places, brand, prices, org names, privacy contact | system owner data (`1/data/settings`), read by the edge | 5c |
+| routes (sign-in, orgs, SCIM, grants, requests, connections, search, files, billing, budgets, data, views), the token socket, seed pages and person pages, the editor's server | `@punyts/statenet/edge`, behind the `EdgeBackend` it declares, which statenet-pg and stateui-pg implement | 5c |
+| the agent service (model, turns, budgets) | the edge's agent service, calling the StateUI tools of `@punyts/statenet/stateui` in process; its browser passed in (`AgentBrowsers`) | 5c |
+| search and its embeddings | stateui-pg (`src/search`, the embeddings), passed in by the backend | 5c |
+| beta places, brand, prices, org names, privacy contact | still options and constants; system owner data (`1/data/settings`) is proposed | later |
 
 Dependencies: statenet never imports statenet-pg, stateui-mcp or stateui-pg. The direction doc keeps the logic
 engine in stateui-app "for now" and has the node run logic, so statenet may depend on stateui-app (5b). Postgres code
 stays in statenet-pg; StateUI's tables stay in stateui-pg.
 
-Where the rest lands (5c):
-- **Entry point**: a `serve` command in statenet-pg (`statenet-pg serve`), which composes the edge, the node services
-  and the Postgres stores; the agent edge runs beside it as its own process.
-- **Docker** (`docker/Dockerfile`): the same image, two processes (the edge and stateui-mcp over HTTP on loopback);
-  `infra/aws/deploy.mjs` and `host-deploy.sh` name the new entry and drop magnetic from the repos they build.
-- **e2e**: `magnetic/e2e` and its Playwright config move to the workspace repo (`e2e/`), since they test the edges
-  together.
-- **Route tests** move with their routes to `statenet-pg/src/edge` (they need Postgres), over HTTP as now.
-- **What remains of Magnetic**: nothing; the repo leaves the workspace. Until 5c is built it is the composition host:
-  `startMagnetic`, its routes, pages and texts, the agent service, search, `SeedPages` and `PersonPages`, the CLI,
-  e2e, route tests and its own tables (`magnetic_page`, `editor_view`, `preview_error`, `app_move`,
-  `dataset_setting`, the system owners' rows). It composes the node services with the Postgres stores itself.
+Where the rest landed (5c):
+- **The use cases and tools without a browser** moved from stateui-mcp to `@punyts/statenet/stateui` (the editor's
+  server runs about thirty part and state tools in process, the agent service the rest), with the guide and
+  instructions, the HTTP server stack, the seeds, `installStarters` and `copyAppParts`. stateui-mcp keeps the agents'
+  transport (its MCP server), the Playwright preview browser, the node client and its own CLI.
+- **Routes, pages, texts, the editor's server and the agent service** are `@punyts/statenet/edge` (`startEdge`), over
+  one `EdgeBackend` it declares (`src/edge/server/backend.ts`): the stores (`src/edge/stores/`), the node's storage
+  pieces, the component library, search and the agent's browsers. statenet-pg implements the stores in
+  `@punyts/statenet-pg/edge`; stateui-pg's workspace tables implement the rest.
+- **Entry point**: `stateui-pg serve` (`@punyts/stateui-pg/serve`: `pgEdgeBackend`, `startPgEdge`, the CLI), not
+  statenet-pg: the composer needs StateUI's tables, and stateui-pg already depends on statenet-pg.
+- **The agent service** calls the StateUI tools in process; its headless browser is an `AgentBrowsers` the composer
+  passes (`chromiumAgentBrowsers()` in stateui-pg over stateui-mcp's `SharedChromium` and `BrowserPreview`), so the
+  edge does not import stateui-mcp. **Search** is stateui-pg's (`src/search`), handed to the edge by the backend.
+- **Docker** (`docker/Dockerfile`): the same image, one process, entry `node stateui-pg/dist/serve/cli.js`;
+  `infra/aws/deploy.mjs` no longer builds magnetic.
+- **e2e**: the suite and its Playwright config are the workspace's `e2e/` (`npm run e2e`); Magnetic's CI is the
+  workspace's `.github/workflows/ci.yml`.
+- **Route tests** are stateui-pg's `src/serve/**` (they need Postgres and the StateUI tables), over HTTP as before.
+- **Neutral names**: the cookies are `statenet_session` and `statenet_signin`, the outside calls' `User-Agent` is
+  `statenet`, the mail texts take the service's name (`EDGE_MAIL_SERVICE`), the server's environment is `EDGE_*`
+  (was `MAGNETIC_*`), and the report categories are `statenet.edge.*` (was `magnetic.*`), `statenet-pg.budget`,
+  `statenet-pg.storage`, `stateui-pg.lock` and `statenet.preview`, `.index`, `.releases`, `.storage` (was
+  `stateui-mcp.*`).
+- **What remains of Magnetic**: its README, CHANGELOG, CLAUDE.md, LICENSE and `brand/` (the logo's art; the edge
+  holds a copy in `src/edge/http/logo.ts`). The running server needs none of it; the repo leaves the workspace after
+  the final verification.
+- **Not yet data**: Magnetic's settings (beta places, brand, prices, org names, privacy contact) are still options and
+  constants: the inviter's name `Magnetic` (`MAGNETIC_NAME` in statenet's `src/edge/stores/orgs.ts` and statenet-pg's
+  orgs), the brand texts in `src/edge/http/text.ts`, prices and places from `EDGE_*` options. A seed owner's data is
+  replaced at every start, so `1/data/settings` needs a home that survives it (Proposed, below).
 
 ## Accepted as built
 These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still
@@ -447,9 +466,19 @@ Built or designed as recommended for stage 5 (2026-12-02); the owner has not cho
   through the aggregate.
 - **stateui-pg depends on statenet, not stateui-mcp**: everything it used moved to `@punyts/statenet/stateui`.
 - **The build order**: stateui, stateui-3d, stateui-app and stateui-components now build before statenet and
-  statenet-pg (root `workspaces`, `mcp:build`, `magnetic:build`, the Dockerfile and Magnetic's CI).
-- **5c**: the entry point in statenet-pg; the agent edge called over MCP HTTP on loopback; e2e in the workspace repo;
-  Magnetic's settings as the system owner's dataset `1/data/settings`.
+  statenet-pg (root `workspaces`, `mcp:build`, `edge:build`, the Dockerfile and the CI).
+- **5c as built**: the entry point is `stateui-pg serve`, not statenet-pg (the composer needs StateUI's tables); the
+  StateUI tools without a browser, the guide and the instructions moved into `@punyts/statenet/stateui` and the
+  agent service runs them in process, its browser passed in as `AgentBrowsers`; Docker runs one process; e2e and CI
+  are the workspace repo's; the server's environment prefix is `EDGE_`; the cookies `statenet_session` and
+  `statenet_signin`; the report categories `statenet.edge.*`, `statenet-pg.*`, `stateui-pg.lock`.
+- **The agent edge over MCP HTTP** (designed for 5c, not built): stateui-mcp serving its tools over HTTP on loopback,
+  the agent service its MCP client, and Docker running two processes. Not built because the agent's preview
+  (`BrowserPreview`) works over the workspace's in-process hub (`PreviewHub`); it needs the preview to reach the hub
+  over the network (a view URL and the sync socket) first.
+- **Magnetic's settings as the system owner's dataset `1/data/settings`** (beta places, brand, prices, org names,
+  privacy contact, the inviter's name): not built. Seed owners' data is replaced at every start, so the settings need
+  either a seed rule that keeps a dataset or a home outside the seed; the owner chooses.
 
 ## As built
 
@@ -571,10 +600,8 @@ Built or designed as recommended for stage 5 (2026-12-02); the owner has not cho
   `src/edge/http/localTls.test.ts`; statenet-pg `src/edge/accounts/*.test.ts`, `src/edge/agent/Budgets.test.ts`,
   `src/edge/permissions/Permissions.test.ts`, `src/edge/prefs/Preferences.test.ts`, `src/edge/sharing/Grants.test.ts`,
   `src/state/LocalClaims.test.ts`; Magnetic's whole suite against the split schema.
-- Left for 5b and 5c: everything in the "What remains of Magnetic" list above. Magnetic stays in the workspace.
-- The moved code still carries Magnetic's names (the `magnetic_session` and `magnetic_signin` cookies, the sign-in
-  mail's subject, the outside calls' `User-Agent`, `MAGNETIC_SECRET_KEY`); they become the system owner's settings
-  in 5c. The hosted database needs a reset before the next deploy.
+- The moved code carried Magnetic's names (cookies, the sign-in mail's subject, the outside calls' `User-Agent`,
+  `MAGNETIC_SECRET_KEY`) until 5c made them neutral. The hosted database needs a reset before the next deploy.
 
 ### Stage 5b, the node services (2026-12-02)
 - statenet: `src/node/` (`stores.ts` with the store interfaces, `StatenetAuthority.ts`, `StatenetNode.ts` with
@@ -595,9 +622,53 @@ Built or designed as recommended for stage 5 (2026-12-02); the owner has not cho
   `src/state/nodeStores.test.ts` (the authority key made once under concurrent asks, moved from Magnetic; the
   directory's view and release; namespace workspaces; owner numbers); Magnetic's `statenet.test.ts`,
   `orgs.test.ts`, `workspaceStorage.test.ts` and `reporting.test.ts` over the new pieces.
-- Left for 5c: the routes, the agent service and the entry point; `copyAppParts`, the seeds and `installStarters` are
-  still stateui-mcp's; the composer loads the component library and catalog for `createWorkspaceServices`. The
-  moved services still report under `stateui-mcp.preview`, `.index`, `.releases` and `.storage`.
+- 5c took what 5b left: the routes, the agent service and the entry point; `copyAppParts`, the seeds and
+  `installStarters`; the component library for `createWorkspaceServices`; the `stateui-mcp.*` categories.
+
+### Stage 5c, the routes, the agent service and the entry point (2026-12-02)
+- statenet: `src/edge/server/` (`startEdge.ts`, `backend.ts` with `EdgeBackend` and `AgentBrowsers`, the route
+  files), `src/edge/stores/` (the store interfaces), `src/edge/agent/` (the agent service: model, sessions, turns,
+  routes, web tools), `src/edge/http/` (pages, shell, texts, the token socket's pieces), `src/edge/pages/`
+  (`SeedPages`, `PersonPages`, contracts), the editor, inspector, locale, logic, screens, side, theme, apps, admin,
+  home, orgs (`AppAccess`, `Instances`, `Lifecycle`), requests, sharing, grants, workspaces and `statenet` pages,
+  `src/edge/testing/` (`MockAgentModel`, `homeOf`); `src/stateui/` gains the use cases and tools without a browser
+  (`createWorkspaceTools`, `createAgentTools`, `createBrowserTools`, the guide and instructions), the HTTP server, the
+  seeds, `installStarters`, `copyAppParts` and `testing/library.ts`; `scripts/build-host.mjs` builds the host page's
+  script; the categories `statenet.edge.*`, `statenet.preview`, `.index`, `.releases`, `.storage`.
+- statenet-pg: `src/edge/` implements the store interfaces and takes Magnetic's queries and tables (`AppMoves`,
+  `EdgeDirectory`, `Lifecycle`, `PublishedPages`, `StateHeads`, `Orgs`, `Permissions`, ...); the categories
+  `statenet-pg.budget` and `statenet-pg.storage`.
+- stateui-mcp: keeps its MCP server, the preview browser (`BrowserPreview`, `SharedChromium`), the node client, its
+  servers and CLI; `createServices` takes the component library from `componentLibrary.ts`; the scripts import the
+  seeds from `@punyts/statenet/stateui`.
+- stateui-pg: `src/serve/` (`backend.ts` with `pgEdgeBackend`, `chromiumAgentBrowsers`, `componentLibrary`,
+  `startPgEdge`; `edgeStores.ts`, the workspace tables' stores; `cli.ts`, `options.ts`; `storage/`, `testing/`),
+  `src/search/` (`Search`, `similar`); exports `./serve` and `./testing`; the bin `stateui-pg`; `test:browser` with
+  `vitest.browser.config.ts`; the category `stateui-pg.lock`.
+- magnetic: everything under `src/`, the e2e suite, its Playwright, Vitest and TypeScript configs, `beta.dev.env` and
+  its CI deleted; the package keeps README, CHANGELOG, CLAUDE.md, LICENSE and `brand/`.
+- workspace: `e2e/` (the suite, `fixtures.ts`, `server.mjs`, `shards.mjs`, `playwright.config.ts`, its own
+  `tsconfig.json` and `package.json`); `.github/workflows/ci.yml`; `docker/Dockerfile` (entry
+  `stateui-pg/dist/serve/cli.js`, magnetic not built), the compose files, `magnetic.local.env`, `beta.dev.env`,
+  `check.mjs` and `session.mjs`; `infra/aws/host-deploy.sh` and `deploy.mjs`; root scripts `edge`, `edge:migrate`,
+  `edge:build`, `edge:dev`, `edge:live`, `edge:beta`, `edge:beta-full`, `e2e`, `e2e:typecheck` (the `magnetic:*`
+  scripts gone); `.claude/launch.json`.
+- Environment names changed (the owner sets the hosted values): every server option `MAGNETIC_<X>` is `EDGE_<X>`
+  (`EDGE_DATABASE_URL`, `EDGE_SECRET_KEY`, `EDGE_PUBLIC_ORIGIN`, `EDGE_MAIL_FROM`, `EDGE_EMBEDDING`, and the rest:
+  `stateui-pg --help` lists them); `EDGE_MAIL_SERVICE` is new (the service's name in the emails, needed with
+  `EDGE_MAIL_FROM`; `host-deploy.sh` sets `Magnetic`). The compose and deploy names (`MAGNETIC_IMAGE`,
+  `MAGNETIC_ENV_FILE`, `MAGNETIC_HOST_NAME`, `MAGNETIC_RUNTIME_HOST_NAME`, the compose file's
+  `MAGNETIC_*_DATABASE_URL`, `MAGNETIC_HTTP_PORT`, `MAGNETIC_HTTPS_PORT`, `MAGNETIC_PUBLIC_PORT_SUFFIX`) are
+  unchanged; the e2e suite's `MAGNETIC_E2E_*` are `E2E_*`. SSM parameters and Secrets Manager names did not change:
+  `host-deploy.sh` reads them and writes the new names into the env file. The cookies changed, so everyone signs in
+  again after the deploy.
+- Tests: statenet `src/edge/**/*.test.ts` (the agent, pages, http helpers, inspector, locale, workspaces, the mock
+  model; moved from Magnetic), `src/stateui/**` (moved from stateui-mcp: `copyAppParts`, the use cases, the guide,
+  `dragTarget`); stateui-pg `src/serve/**/*.test.ts` (Magnetic's route tests over HTTP, the CLI's options with the
+  mail service, `storage/workspace/reporting.test.ts` with the new categories), `src/search/search.test.ts`, and
+  `src/serve/server/*.browser.test.ts` under `test:browser`; the workspace's `npm run e2e:typecheck`.
+- Left: the settings as data (above); the agent edge over MCP HTTP (Proposed, above); `editor.browser.test.ts`
+  failed before the move and still does.
 
 ## Decisions
 - state-react, ai-minion and example are taken out of the workspace, not archived on GitHub; their last clones are in

@@ -47,47 +47,49 @@ MAGNETIC_IMAGE='$IMAGE'
 MAGNETIC_ENV_FILE='magnetic.env'
 MAGNETIC_HOST_NAME='magnetic.ai-minion.com'
 MAGNETIC_RUNTIME_HOST_NAME='run.ai-minion.com'
-MAGNETIC_EMBEDDING='local'
+EDGE_EMBEDDING='local'
 MAGNETIC_OWNER_DATABASE_URL='postgres://$(uri "$MASTER_USER"):$(uri "$MASTER_PASS")@$DB_HOST:5432/magnetic?sslmode=verify-full'
 MAGNETIC_APP_DATABASE_URL='postgres://magnetic_app:$(uri "$APP_PASS")@$DB_HOST:5432/magnetic?sslmode=verify-full'
 MAGNETIC_AGGREGATE_DATABASE_URL='postgres://magnetic_aggregate:$(uri "$AGGREGATE_PASS")@$DB_HOST:5432/magnetic?sslmode=verify-full'
 EOF
 # For the containers
 cat > magnetic.env <<EOF
-MAGNETIC_SECRET_KEY='$SECRET_KEY'
-MAGNETIC_LINKEDIN_CLIENT_ID='$LINKEDIN_ID'
-MAGNETIC_LINKEDIN_CLIENT_SECRET='$LINKEDIN_SECRET'
+EDGE_SECRET_KEY='$SECRET_KEY'
+EDGE_LINKEDIN_CLIENT_ID='$LINKEDIN_ID'
+EDGE_LINKEDIN_CLIENT_SECRET='$LINKEDIN_SECRET'
 # LinkedIn takes PKCE only from apps it has enabled as native; a web app's code exchange with a verifier fails with
 # invalid_client. The client secret, state and nonce still hold the flow
-MAGNETIC_LINKEDIN_PKCE='false'
+EDGE_LINKEDIN_PKCE='false'
 ANTHROPIC_API_KEY='$ANTHROPIC_KEY'
 # The beta (docs/design/magnetic-beta.md): one org, beta, joined through the link on Admin; its first 100 members get
 # $5 of agent use once, with no daily pace, and those after are told it is full. The beta org has $500 a month and the
 # company org, ai-minion, which holds Magnetic's own pages, $50; the server stops at $550 a month in all
 # (docs/design/magnetic-orgs-and-invites.md). The admins below are invited to both as owners when the server starts.
 # Anyone else starts with none and may buy agent use when Stripe is on
-MAGNETIC_USER_ALLOWANCE='5'
-MAGNETIC_ALLOWANCE_USERS='100'
-MAGNETIC_BETA_ORG='beta'
-MAGNETIC_DAILY_BUDGET='off'
-MAGNETIC_MONTHLY_BUDGET='550'
-MAGNETIC_BETA_BUDGET='500'
-MAGNETIC_INTERNAL_ORG='ai-minion'
-MAGNETIC_INTERNAL_BUDGET='50'
+EDGE_USER_ALLOWANCE='5'
+EDGE_ALLOWANCE_USERS='100'
+EDGE_BETA_ORG='beta'
+EDGE_DAILY_BUDGET='off'
+EDGE_MONTHLY_BUDGET='550'
+EDGE_BETA_BUDGET='500'
+EDGE_INTERNAL_ORG='ai-minion'
+EDGE_INTERNAL_BUDGET='50'
 # The agent's web tools, the Claude API's web_fetch and web_search; an org turns them off with its agentWeb policy
 # (docs/design/magnetic-agent-orchestration.md, owner 2026-11-28: "turn on web search on the host")
-MAGNETIC_AGENT_WEB='search'
-MAGNETIC_OPERATOR='$OPERATOR'
-MAGNETIC_CONTACT_EMAIL='$CONTACT'
+EDGE_AGENT_WEB='search'
+EDGE_OPERATOR='$OPERATOR'
+EDGE_CONTACT_EMAIL='$CONTACT'
 # The people whose verified email is listed see Admin on Your apps: feedback, people, and giving agent use
-MAGNETIC_ADMIN_EMAILS='$ADMIN_EMAILS'
+EDGE_ADMIN_EMAILS='$ADMIN_EMAILS'
 NODE_EXTRA_CA_CERTS='/etc/magnetic/rds-ca.pem'
 # Invites are emailed through SES from the stack's mail domain; one SES refuses (the sandbox) still shows its link
-MAGNETIC_MAIL_FROM='magnetic@ai-minion.com'
-MAGNETIC_MAIL_REGION='$STACK_REGION'
+EDGE_MAIL_FROM='magnetic@ai-minion.com'
+EDGE_MAIL_REGION='$STACK_REGION'
+# The name the emails give the service: "Sign in to Magnetic"
+EDGE_MAIL_SERVICE='Magnetic'
 EOF
 if [ -n "$STRIPE_KEY" ] && [ -n "$STRIPE_WEBHOOK" ]; then
-  printf "MAGNETIC_STRIPE_SECRET_KEY='%s'\nMAGNETIC_STRIPE_WEBHOOK_SECRET='%s'\n" "$STRIPE_KEY" "$STRIPE_WEBHOOK" >> magnetic.env
+  printf "EDGE_STRIPE_SECRET_KEY='%s'\nEDGE_STRIPE_WEBHOOK_SECRET='%s'\n" "$STRIPE_KEY" "$STRIPE_WEBHOOK" >> magnetic.env
   echo "   agent use can be bought (Stripe)"
 fi
 

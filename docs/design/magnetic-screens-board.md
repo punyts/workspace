@@ -156,7 +156,7 @@ plain element outside the board.
 
 What the frames carry today, and so what B3 moves into the page:
 - The editor page loads no component library: `/assets/host.js` (`stateui-mcp/src/browser/host.ts`) puts each app in an
-  iframe served from the runtime origin (`MAGNETIC_RUNTIME_PORT`), which runs the runtime bundle (`startRuntime`).
+  iframe served from the runtime origin (`EDGE_RUNTIME_PORT`), which runs the runtime bundle (`startRuntime`).
 - The live app (`LiveView`) syncs through `createSyncClient` over `/apps/<id>/sync` and passes loads and writes into its
   frame by `postMessage`; the view messages (app, command, locale, theme, deleted, rejected) go the same way. A preview
   (`PageView`, `stateuiHost.mount`) is standalone and fed `$.data` from `stateui:change`.

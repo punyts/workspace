@@ -288,7 +288,7 @@ data volume.
 ### M1: the multi-user server
 - **Where it lives.**
   - A new package, `magnetic/`, is in the npm `workspaces`.
-  - It runs with `npm run magnetic`: development users alice and bob, on port 4300. Its repo is
+  - It runs with `npm run edge`: development users alice and bob, on port 4300. Its repo is
     `github.com/punyts/magnetic`.
 - **stateui-mcp changes.**
   - `startHttpServer` takes a `tenant`: one owner, or a function that finds the owner of each request and can
@@ -326,7 +326,7 @@ data volume.
   (S256). Each provider is configured with its issuer, client id, secret and scopes, and found by discovery.
   `linkedInProvider(id, secret)` is LinkedIn's preset.
 - **Binding to the browser.**
-  - A sign-in in flight has a random key, held in the cookie `magnetic_signin` (`HttpOnly`, `SameSite=Lax`,
+  - A sign-in in flight has a random key, held in the cookie `statenet_signin` (`HttpOnly`, `SameSite=Lax`,
     `Path=/auth`, 10 minutes).
   - The state, nonce and verifier stay on the server under that key.
   - The callback is accepted once, only from the browser that started it. This stops login CSRF.
@@ -341,16 +341,16 @@ data volume.
 - **Back to where they were.** A page request without a session goes to `/signin?next=<path>`, and every way of
   signing in returns there. `safeNext` allows only plain paths of this server.
 - **Configuration.**
-  - LinkedIn comes from `MAGNETIC_LINKEDIN_CLIENT_ID` and `MAGNETIC_LINKEDIN_CLIENT_SECRET`. These are environment
+  - LinkedIn comes from `EDGE_LINKEDIN_CLIENT_ID` and `EDGE_LINKEDIN_CLIENT_SECRET`. These are environment
     variables only, so the secret stays out of the process list.
   - `--public-origin` sets the redirect URIs, `<origin>/auth/<provider>/callback`. Cookies are `Secure` when the
     public origin is HTTPS.
 - **A mock provider.** `--mock-provider`, on loopback only, runs an OIDC provider beside the server that signs anyone
-  in as a test person. `npm run magnetic` turns it on, so the whole redirect flow can be tried without LinkedIn. The
+  in as a test person. `npm run edge` turns it on, so the whole redirect flow can be tried without LinkedIn. The
   tests use the same provider.
 - **What building it found.**
   - **LinkedIn does not advertise PKCE.** Its discovery document has no `code_challenge_methods_supported`. Magnetic
-    sends PKCE anyway, as designed. If LinkedIn refuses the verifier, `MAGNETIC_LINKEDIN_PKCE=false` turns PKCE
+    sends PKCE anyway, as designed. If LinkedIn refuses the verifier, `EDGE_LINKEDIN_PKCE=false` turns PKCE
     off; the nonce still binds the code to the sign-in.
   - **LinkedIn's subjects are pairwise.** A person's `sub` is different for each LinkedIn app. A new client id would
     make every person a new user, so the client id must stay the same for the life of the server.
@@ -384,7 +384,7 @@ data volume.
   - Defaults: $1 per user per UTC day, and $100 for the server per UTC month.
   - The turn that crosses a limit finishes; the next is refused. Decision 3 sets the real numbers.
 - **A mock agent.** `--mock-agent`, on loopback only, plays a scripted agent that reads the app and adds the request
-  as a text on its first screen. `npm run magnetic` turns it on, so the editor can be tried without an API key.
+  as a text on its first screen. `npm run edge` turns it on, so the editor can be tried without an API key.
 - **The checks.** The tests run turns against recorded answers through the HTTP routes:
   - a turn writes nodes and streams its events;
   - Stop, the tool-call limit, a refusal, and a spent budget.

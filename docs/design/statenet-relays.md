@@ -407,7 +407,7 @@ Every stage, S1 to S6, is built, and Magnetic runs behind the mesh on any number
   passes `revoked` down to the relays below; an authority with `access` checks every client change, so a revoked
   write grant stops at once.
 - Magnetic: `owner_key` (one key per owner as addresses name it, a user or a workspace, the private part sealed with
-  `MAGNETIC_SECRET_KEY`), rotation, `state_grant` (the standing right; tokens are signed for it, four hours at a time),
+  `EDGE_SECRET_KEY`), rotation, `state_grant` (the standing right; tokens are signed for it, four hours at a time),
   revocation down every grant passed on, Shared by me (`/settings/shared`, `GET /grants`), the org's standing read
   (`org-read`, made when the org first reads, revoked when the member leaves; the support view reads through it and
   audits its id), and the policy `grantsInOrg` at issue.

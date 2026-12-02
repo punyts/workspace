@@ -36,7 +36,7 @@ notice and the agent use ring stay as they are.
   link does.
 - **Both are made when the server starts**, if they are not there, with no members yet. Each gets the policies below.
   After that the policies are the org's own: an owner changes them on the org's settings page.
-- **The admins are invited as owners of both.** Each address in `MAGNETIC_ADMIN_EMAILS` (`rodger@ai-minion.com` on the
+- **The admins are invited as owners of both.** Each address in `EDGE_ADMIN_EMAILS` (`rodger@ai-minion.com` on the
   host) gets an invite to each org while it is not a member there and has no invite waiting; the invite is from
   Magnetic itself. Accepting the first one makes the account and makes them owner of that org; the other waits on Your
   apps and in their email.
@@ -54,7 +54,7 @@ notice and the agent use ring stay as they are.
   - the org's owners and admins see and manage every app (`admins`): the admin, as owner of both, sees all.
 - **Budgets follow the workspace.** A turn in an org's app counts against that org's budget, and with personal
   workspaces off that is where its members build, so the org's budget is what its members spend. The server's own
-  monthly cap is the sum, $550 (`MAGNETIC_MONTHLY_BUDGET`). A beta tester's $5 still holds within the beta's $500.
+  monthly cap is the sum, $550 (`EDGE_MONTHLY_BUDGET`). A beta tester's $5 still holds within the beta's $500.
 
 ## Adding someone by email
 1. An owner or admin of the org enters an email and a role on the org's settings page (as built in P3), and Magnetic
@@ -92,10 +92,10 @@ notice and the agent use ring stay as they are.
 - Without `--internal-org` there is no company org; without `--beta-org` everything is as before the beta.
 
 ## Settings
-- `MAGNETIC_INTERNAL_ORG` / `--internal-org` (`ai-minion`), `MAGNETIC_INTERNAL_BUDGET` / `--internal-budget` (`50`),
-  `MAGNETIC_BETA_BUDGET` / `--beta-budget` (`500`), `MAGNETIC_MONTHLY_BUDGET` (`550`), in `infra/aws/host-deploy.sh`.
-- `MAGNETIC_ADMIN_EMAILS` (SSM, us-east-1) must hold `rodger@ai-minion.com`.
-- Sending needs `MAGNETIC_MAIL_FROM` (SES, out of the sandbox to reach any address).
+- `EDGE_INTERNAL_ORG` / `--internal-org` (`ai-minion`), `EDGE_INTERNAL_BUDGET` / `--internal-budget` (`50`),
+  `EDGE_BETA_BUDGET` / `--beta-budget` (`500`), `EDGE_MONTHLY_BUDGET` (`550`), in `infra/aws/host-deploy.sh`.
+- `EDGE_ADMIN_EMAILS` (SSM, us-east-1) must hold `rodger@ai-minion.com`.
+- Sending needs `EDGE_MAIL_FROM` (SES, out of the sandbox to reach any address).
 
 ## As built
 - `magnetic/migrations/0001_baseline.sql`: `org.created_by` and `org_invite.created_by` may be null (made or

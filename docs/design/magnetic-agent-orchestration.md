@@ -1,7 +1,7 @@
 # Magnetic: how the agent is run, what to improve, and web access
 
 Status: web access W1 to W3 and improvements 1 to 4 built (magnetic, 2026-11-28); the live check per model passed on
-2026-11-28 with the versions as built. The host runs with `MAGNETIC_AGENT_WEB=search` (`infra/aws/host-deploy.sh`;
+2026-11-28 with the versions as built. The host runs with `EDGE_AGENT_WEB=search` (`infra/aws/host-deploy.sh`;
 owner, 2026-11-28: "turn on web search on the host"); the default stays `off`. Decision 6
 is decided (refuse) and not built yet. W4, W5 and improvements 5 to 10 are not built. "How the agent works now" describes the code as it was on 2026-11-26, before these
 stages; "As built" lists what changed.
@@ -369,7 +369,7 @@ calls and records web calls only from that filtered content.
 
 **The switches.**
 
-- Server: `--agent-web <off|fetch|search>` (env `MAGNETIC_AGENT_WEB`), in `server/options.ts` with `HELP_TEXT`,
+- Server: `--agent-web <off|fetch|search>` (env `EDGE_AGENT_WEB`), in `server/options.ts` with `HELP_TEXT`,
   `options.test.ts` and the README table. `fetch` offers `web_fetch` only; `search` offers both. A closed list.
 - Org: a policy `agentWeb`, one more entry of `SWITCHES` (`orgs/Policies.ts:32`), default on, shown on the org
   settings page beside `connections` (`http/orgSettings.ts:247`, `server/orgSettingsRoutes.ts:167`) with its text in
@@ -517,7 +517,7 @@ passed when that file was run again. No browser spec drives a web turn: the e2e 
 CHANGELOG).
 - `webTools.ts`: `AGENT_WEB_MODES`, `TurnWeb`, `WEB_TOOL_VERSIONS`, `webTools()`, and `hostOf`, `webErrorOf`,
   `describeWebResult`. `WEB_INSTRUCTIONS` join the system prompt only when web is on.
-- `--agent-web <off|fetch|search>` (`MAGNETIC_AGENT_WEB`, default `off`) reaches `startMagnetic` as `agent.web`.
+- `--agent-web <off|fetch|search>` (`EDGE_AGENT_WEB`, default `off`) reaches `startMagnetic` as `agent.web`.
 - `costOf` adds `usage.server_tool_use.web_search_requests` at `WEB_SEARCH_PRICE` ($0.01); `charge` writes the new
   `agent_request.web_searches` column.
 - The policies `agentWeb` (in `SWITCHES`, default on) and `agentWebDomains`, on the org settings page in four

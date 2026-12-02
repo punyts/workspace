@@ -17,7 +17,7 @@ function, called only when the report goes out; `%s` in the message is filled fr
 
 ## Rules and Constraints
 - **Categories are `<library>.<area>`**, lower case, with dots for depth: `stateui.render`, `state-sync.client`,
-  `stateui-app.logic.machine`, `magnetic.http`. The library part is the folder name, so `<library>.*` turns on one
+  `stateui-app.logic.machine`, `statenet.edge.http`. The library part is the folder name, so `<library>.*` turns on one
   library. The built-in categories (`info`, `warning`, `error`, `metric`) stay for what an operator always wants:
   `report.error` and `report.warning` for failures and refusals, as today; `report.info` for rare lifecycle events of a
   server (started, listening, stopped). Everything else, and everything per item, request, render or change, goes under
@@ -78,10 +78,13 @@ Each library's README has a "Reporting" section with its categories; its CHANGEL
   `src/dom/mount/reporting.browser.test.ts`.
 - **stateui-components**: `stateui-components.records`, `.overlay`, `.gestures`, `.viewport`, `.board`, `.embed`, `.form`,
   `.conversation`, `.scene3d`. Tests: `src/shared/records/slotPool.report.test.ts`, `test/reporting.browser.test.ts`.
-- **stateui-mcp**: `stateui-mcp.tool`, `.usecase`, `.preview`, `.storage`; `listenToLibraries()` in
-  `src/config/reporter.ts`. Test: `test/reporting.test.ts`.
+- **stateui-mcp**: `stateui-mcp.tool`, `.usecase`; `listenToLibraries()` in `src/config/reporter.ts`. Test:
+  `test/reporting.test.ts`. The services it builds on report as statenet's: `statenet.preview`, `.index`, `.releases`,
+  `.storage`.
 - **stateui-pg**: `stateui-pg.query`, `.transaction`, `.migrate`, `.lock`, `.changes`. Test: `src/db/reporting.test.ts`.
-- **magnetic**: `magnetic.http`, `.signin`, `.agent`, `.budget`, `.pages`, `.statenet`, `.storage`, `.billing`, `.scim`;
-  `--report` / `PUNYTS_REPORT` and `listenToLibraries()` in `statenet/src/edge/http/reporting.ts`. Tests:
-  `src/server/reporting.test.ts`, `src/server/options.test.ts`. The e2e server logs every category to
-  `e2e-logs/server.log` and the pages' console to `e2e-logs/browser.log` (`MAGNETIC_E2E_REPORT` narrows them).
+- **statenet-pg**: `statenet-pg.budget`, `.storage` (the edge's stores).
+- **the browser edge** (statenet): `statenet.edge.http`, `.signin`, `.agent`, `.pages`, `.statenet`, `.billing`, `.scim`;
+  `--report` / `PUNYTS_REPORT` and `listenToLibraries()` in `statenet/src/edge/http/reporting.ts`; `stateui-pg serve`
+  listens with the prefix `[stateui-pg]`. Tests: stateui-pg `src/serve/storage/workspace/reporting.test.ts`,
+  `src/serve/options.test.ts`. The e2e server (`e2e/server.mjs`) logs every category to `e2e-logs/server.log` and the
+  pages' console to `e2e-logs/browser.log` (`E2E_REPORT` narrows them).

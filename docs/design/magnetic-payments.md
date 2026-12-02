@@ -34,8 +34,8 @@ Status: built (see "As built"). Follows M8's "Not in M8": "Paying for more agent
   limit what the operator gives away. An org's own monthly budget still applies to its workspace.
 - **Refunds** (`charge.refunded`) take the refunded dollars off. A person whose refunds leave them below what they
   spent is simply refused until they buy more.
-- **Configuration, environment only:** `MAGNETIC_STRIPE_SECRET_KEY` and `MAGNETIC_STRIPE_WEBHOOK_SECRET`. Without
-  both, the page shows the balance and says buying is not available here. `MAGNETIC_TOP_UPS` (`--top-ups`) lists the
+- **Configuration, environment only:** `EDGE_STRIPE_SECRET_KEY` and `EDGE_STRIPE_WEBHOOK_SECRET`. Without
+  both, the page shows the balance and says buying is not available here. `EDGE_TOP_UPS` (`--top-ups`) lists the
   amounts. The webhook's URL is `<origin>/billing/stripe`, with the events `checkout.session.completed`,
   `checkout.session.async_payment_succeeded` and `charge.refunded`.
 - **Credit stays at cost** (decided 2026-11-16): each dollar paid buys a dollar of agent use at the model prices.
@@ -63,7 +63,7 @@ Status: built (see "As built"). Follows M8's "Not in M8": "Paying for more agent
   the daily and monthly limits.
 - `magnetic/src/server/billingRoutes.ts`, `src/http/billingPage.ts`, `src/http/billingText.ts`: the page and the
   webhook. The page's `form-action` also allows Stripe's checkout origin, so its form can go on to Stripe.
-- Options: `MAGNETIC_STRIPE_SECRET_KEY`, `MAGNETIC_STRIPE_WEBHOOK_SECRET`, `--top-ups` / `MAGNETIC_TOP_UPS`.
+- Options: `EDGE_STRIPE_SECRET_KEY`, `EDGE_STRIPE_WEBHOOK_SECRET`, `--top-ups` / `EDGE_TOP_UPS`.
 - Not done: receipts and invoices beyond Stripe's own emails; taxes; a margin over the model prices; an org paying
   for its members. Turning it on in production needs the operator's Stripe account, its keys in the environment,
   and the webhook endpoint registered at Stripe.

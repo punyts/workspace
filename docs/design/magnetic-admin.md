@@ -3,13 +3,13 @@
 Status: built. Asked for on 2026-11-16: "We'll need ui for us to admin".
 
 ## Who sees them
-- The people whose **verified** email is in `MAGNETIC_ADMIN_EMAILS` (comma-separated, any case). An unverified
+- The people whose **verified** email is in `EDGE_ADMIN_EMAILS` (comma-separated, any case). An unverified
   email that matches is not enough, so signing up with someone's address gives nothing.
 - Anyone else, signed in, gets a 404 at `/admin` and below: the pages do not say they exist. Signed out, the sign-in
   page, then back.
 - **Admin** shows on Your apps, by Agent use and Sign out, only for an admin.
 - The host deploy reads the list from SSM `/magnetic/admin-emails`, or else uses the privacy contact
-  (`MAGNETIC_CONTACT_EMAIL`), so whoever gets the feedback email can act on it.
+  (`EDGE_CONTACT_EMAIL`), so whoever gets the feedback email can act on it.
 
 ## The pages
 Plain HTML, as the settings pages are, with the same styles; English only, as only the operator reads them. A bar at
@@ -44,5 +44,5 @@ the top: Overview, Feedback, People, Your apps.
 - `statenet-pg/src/edge/admin/Admin.ts`: `AdminList` (who is an admin) and `Admin` (the numbers, people, feedback, gifts).
 - `magnetic/src/server/adminRoutes.ts`: the routes; `magnetic/src/http/adminPage.ts`: the pages.
 - `magnetic/migrations/0001_baseline.sql`: feedback's status, the `gift` kind, the note and who gave it.
-- `MAGNETIC_ADMIN_EMAILS` in `magnetic/src/server/options.ts`; `infra/aws/host-deploy.sh` sets it.
+- `EDGE_ADMIN_EMAILS` in `magnetic/src/server/options.ts`; `infra/aws/host-deploy.sh` sets it.
 - Tests: `src/server/admin.test.ts`, `e2e/admin.spec.ts`.

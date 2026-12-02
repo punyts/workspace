@@ -4,60 +4,100 @@
     {
       "name": "stateui-view",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "mcp"],
+      "runtimeArgs": [
+        "run",
+        "mcp"
+      ],
       "port": 5180
     },
     {
       "name": "stateui-mcp-lan",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "start", "-w", "@punyts/stateui-mcp", "--", "--host", "0.0.0.0"],
+      "runtimeArgs": [
+        "run",
+        "start",
+        "-w",
+        "@punyts/stateui-mcp",
+        "--",
+        "--host",
+        "0.0.0.0"
+      ],
       "port": 4100
     },
     {
-      "name": "magnetic",
+      "name": "edge",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "magnetic"],
+      "runtimeArgs": [
+        "run",
+        "edge"
+      ],
       "port": 4300,
       "url": "http://127.0.0.1:4300"
     },
     {
-      "name": "magnetic-network",
+      "name": "edge-network",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "magnetic", "--", "--network-host", "192.168.254.136"],
+      "runtimeArgs": [
+        "run",
+        "edge",
+        "--",
+        "--network-host",
+        "192.168.254.136"
+      ],
       "port": 4300
     },
     {
-      "name": "magnetic-beta",
+      "name": "edge-beta",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "magnetic:beta"],
+      "runtimeArgs": [
+        "run",
+        "edge:beta"
+      ],
       "port": 4300,
       "url": "http://127.0.0.1:4300"
     },
     {
-      "name": "magnetic-beta-full",
+      "name": "edge-beta-full",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "magnetic:beta-full"],
+      "runtimeArgs": [
+        "run",
+        "edge:beta-full"
+      ],
       "port": 4300,
       "url": "http://127.0.0.1:4300"
     },
     {
-      "name": "magnetic-e2e",
+      "name": "e2e",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["magnetic/e2e/server.mjs"],
+      "runtimeArgs": [
+        "e2e/server.mjs"
+      ],
       "port": 4390,
       "url": "http://127.0.0.1:4390"
     },
     {
-      "name": "magnetic-live",
+      "name": "edge-live",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "magnetic:live"],
+      "runtimeArgs": [
+        "run",
+        "edge:live"
+      ],
       "port": 4300,
       "url": "http://127.0.0.1:4300"
     },
     {
       "name": "example",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "-w", "@punyts/example", "--", "--port", "5173", "--strictPort"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "@punyts/example",
+        "--",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
       "port": 5173
     }
   ]

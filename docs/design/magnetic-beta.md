@@ -16,7 +16,7 @@ contact them when we do the next beta test." That is **Signing up** below; it ch
 - **People sign in with the server's providers** (LinkedIn on the host), with an emailed sign-in link, or with their
   work email through an org's own provider ([magnetic-orgs-and-invites.md](magnetic-orgs-and-invites.md)).
 - **The server makes the beta org at start** ("Magnetic beta", with personal workspaces off and its $500 a month) and
-  invites the admins (`MAGNETIC_ADMIN_EMAILS`) as its owners (owner, 2026-11-23).
+  invites the admins (`EDGE_ADMIN_EMAILS`) as its owners (owner, 2026-11-23).
 - **Opening the beta link signed in joins it**, as a builder with a place, while places are left. Signing in anywhere
   else joins nobody. An invite from the org's owners also adds someone, and takes a place the same way.
 - **Once the places are taken**, the sign-in page says so: "The beta is full. It has reached its 100 people. You can
@@ -46,7 +46,7 @@ contact them when we do the next beta test." That is **Signing up** below; it ch
   (`org_member.joined_at`). The org's owners and admins run it and hold none, so the admins' own use does not take a
   place: they can give themselves agent use on People.
 - **Leaving frees a place.** Someone removed from the org loses the allowance, and the next to join gets it.
-- **The code in the link** is an HMAC of the org's slug with the server's key (`MAGNETIC_SECRET_KEY`): it stays the same
+- **The code in the link** is an HMAC of the org's slug with the server's key (`EDGE_SECRET_KEY`): it stays the same
   across restarts and servers, needs no table, and cannot be guessed. A wrong code, or no beta org yet, is a 404.
 - **The last place is taken once.** Joins lock the org's row, so two people pressing at the same time cannot both get
   the hundredth place.
@@ -56,10 +56,10 @@ contact them when we do the next beta test." That is **Signing up** below; it ch
 - Without `--beta-org` everything is as before: the first `--allowance-users` people to sign in get the allowance.
 
 ## Settings
-- `MAGNETIC_BETA_ORG` / `--beta-org` (the slug, `beta` on the host), with `MAGNETIC_ALLOWANCE_USERS='100'`,
-  `MAGNETIC_USER_ALLOWANCE='5'`, `MAGNETIC_BETA_BUDGET='500'` and `MAGNETIC_MONTHLY_BUDGET='550'` in
+- `EDGE_BETA_ORG` / `--beta-org` (the slug, `beta` on the host), with `EDGE_ALLOWANCE_USERS='100'`,
+  `EDGE_USER_ALLOWANCE='5'`, `EDGE_BETA_BUDGET='500'` and `EDGE_MONTHLY_BUDGET='550'` in
   `infra/aws/host-deploy.sh`. It needs
-  `MAGNETIC_SECRET_KEY`.
+  `EDGE_SECRET_KEY`.
 
 ## As built
 - `statenet-pg/src/edge/beta/Beta.ts`: the code, the status, joining, and a person's place. The org is made by
@@ -71,10 +71,10 @@ contact them when we do the next beta test." That is **Signing up** below; it ch
 - Tests: `src/server/beta.test.ts`, options.
 
 ### Trying it locally (the development seed)
-- `--seed beta|beta-full` (`MAGNETIC_SEED`; needs `--beta-org`, loopback hosts only),
+- `--seed beta|beta-full` (`EDGE_SEED`; needs `--beta-org`, loopback hosts only),
   `magnetic/src/testing/betaPersonas.ts`: the beta org with the admin as its owner, and people to sign in as with
   their spend, gifts, payments and feedback. It runs on every start and adds only what is missing.
-- From the workspace: `npm run magnetic:beta` (`--seed beta`) and `npm run magnetic:beta-full` (`--seed beta-full`),
+- From the workspace: `npm run edge:beta` (`--seed beta`) and `npm run edge:beta-full` (`--seed beta-full`),
   with `--migrate`, `--mock-provider` and `--mock-agent`; their settings are in `magnetic/beta.dev.env`, the host's
   beta (org `beta`, $5 each for 100 places, no daily limit, $500 a month) with a development secret key and `hash`
   embedding. `npm run db:reset` deletes the local database volume and starts it empty.
