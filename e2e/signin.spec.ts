@@ -12,7 +12,8 @@ test.describe('Signing in and out', () => {
         await signInPage.goto();
         await signInPage.button('Sign in as bob').click();
         await page.waitForURL((url) => url.pathname === '/');
-        await expect(new HomePage(page).makeButton).toBeVisible();
+        // Your apps, on whichever tab the person showed last
+        await expect(new HomePage(page).tab('Apps')).toBeVisible();
     });
 
     test('a provider sign-in lands on Your apps', async ({ signInPage, page }) => {
@@ -20,7 +21,8 @@ test.describe('Signing in and out', () => {
         await signInPage.goto();
         await signInPage.button('Sign in with the mock provider').click();
         await page.waitForURL((url) => url.pathname === '/');
-        await expect(new HomePage(page).makeButton).toBeVisible();
+        // Your apps, on whichever tab the person showed last
+        await expect(new HomePage(page).tab('Apps')).toBeVisible();
     });
 
     test('a page that needs a person sends a stranger to sign in, and back after', async ({ page, signInPage }) => {

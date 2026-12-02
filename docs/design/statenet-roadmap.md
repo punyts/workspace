@@ -364,3 +364,21 @@ From the owner's answers to the open proposals (each recorded in its design doc'
     zooms under reduced motion (Playwright's Chromium never shows a page reached by a view transition); `inspector.spec`
     expects the computed rule's `onLoad`, waits for the fields drawn anew before typing, and "a property nothing …
     fits" removes the texts whose Values would fit.
+- 2026-12-02: the owner's four decisions of 2026-12-02 built, reviewed once and fixed (statenet-seed.md, "Settings as
+  data" and its As built; stateui-page-gaps.md).
+  - Your apps opens on the tab the person showed last, kept in their instance of Your apps under the seed's app id, so
+    it stays when they copy or reset the page (`POST /home/tab`).
+  - Magnetic's settings are the system owner's dataset `1/data/settings`: the service's name (the brand texts and the
+    inviter's name; `MAGNETIC_NAME` is gone from statenet-pg's SQL), the beta's places, the top-up amounts, the server
+    orgs' names and the operator and privacy contact. A seed folder's `kept.json` names the datasets an update fills
+    only while they are empty. Admins edit them on Admin, Settings; the options `EDGE_OPERATOR`, `EDGE_CONTACT_EMAIL`,
+    `EDGE_TOP_UPS` and `EDGE_ALLOWANCE_USERS` are gone, and the deploy no longer writes them.
+  - Space-held panning is the screens board's `key.space` and `keyup.space` bindings to the viewport's new `hand`.
+  - stateui-mcp's guide topics `texts` and `shortcuts` cover plural forms and key release; the inspector shows a plural
+    text read only, with a note.
+  - Full e2e (both projects, 4 lanes): 388 passed, 43 skipped, 3 failed: `signin.spec` "a development user lands on
+    Your apps" (desktop) and `pages.spec` "a person edits Your apps…" (both projects) expected the Apps tab where the
+    person had last shown Profile. Both now allow for the kept tab; `signin`, `pages`, `home` and `orgs` then passed on
+    both projects (44 passed). The viewport's browser test needed `hand` in its data and passes.
+  - Open: after the next deploy an admin sets the operator and privacy contact on Admin, Settings; until then
+    `/privacy` answers not found and feedback is not mailed.

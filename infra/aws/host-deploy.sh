@@ -2,10 +2,10 @@
 # Runs on the Magnetic host as root, through Session Manager (infra/aws/deploy.mjs puts it in /opt/magnetic/docker with
 # the compose files). Fetches the secrets, writes the two env files, makes sure the database has its extensions and the
 # magnetic_app and magnetic_aggregate roles, then pulls the image and starts the stack.
-#   host-deploy.sh <image> <database host> <master secret> <app password secret> <aggregate password secret> <secret key secret> <operator> <contact>
+#   host-deploy.sh <image> <database host> <master secret> <app password secret> <aggregate password secret> <secret key secret> <contact>
 # No secret is printed: the env files are 0600 and the values never reach the command line of another process.
 set -euo pipefail
-IMAGE="$1" DB_HOST="$2" MASTER_SECRET="$3" APP_SECRET="$4" AGGREGATE_SECRET="$5" KEY_SECRET="$6" OPERATOR="$7" CONTACT="$8"
+IMAGE="$1" DB_HOST="$2" MASTER_SECRET="$3" APP_SECRET="$4" AGGREGATE_SECRET="$5" KEY_SECRET="$6" CONTACT="$7"
 STACK_REGION=us-east-2
 PARAM_REGION=us-east-1
 export HOME=/root
@@ -61,13 +61,13 @@ EDGE_LINKEDIN_CLIENT_SECRET='$LINKEDIN_SECRET'
 # invalid_client. The client secret, state and nonce still hold the flow
 EDGE_LINKEDIN_PKCE='false'
 ANTHROPIC_API_KEY='$ANTHROPIC_KEY'
-# The beta (docs/design/magnetic-beta.md): one org, beta, joined through the link on Admin; its first 100 members get
-# $5 of agent use once, with no daily pace, and those after are told it is full. The beta org has $500 a month and the
-# company org, ai-minion, which holds Magnetic's own pages, $50; the server stops at $550 a month in all
-# (docs/design/magnetic-orgs-and-invites.md). The admins below are invited to both as owners when the server starts.
+# The beta (docs/design/magnetic-beta.md): one org, beta, joined through the link on Admin; its first members get
+# $5 of agent use once (as many as the places on Admin, Settings), with no daily pace, and those after are told it is
+# full. The beta org has $500 a month and the company org, ai-minion, which holds Magnetic's own pages, $50; the server
+# stops at $550 a month in all (docs/design/magnetic-orgs-and-invites.md). The admins below are invited to both as
+# owners when the server starts. Who runs the service, for /privacy, is a setting too (Admin, Settings).
 # Anyone else starts with none and may buy agent use when Stripe is on
 EDGE_USER_ALLOWANCE='5'
-EDGE_ALLOWANCE_USERS='100'
 EDGE_BETA_ORG='beta'
 EDGE_DAILY_BUDGET='off'
 EDGE_MONTHLY_BUDGET='550'
@@ -77,8 +77,6 @@ EDGE_INTERNAL_BUDGET='50'
 # The agent's web tools, the Claude API's web_fetch and web_search; an org turns them off with its agentWeb policy
 # (docs/design/magnetic-agent-orchestration.md, owner 2026-11-28: "turn on web search on the host")
 EDGE_AGENT_WEB='search'
-EDGE_OPERATOR='$OPERATOR'
-EDGE_CONTACT_EMAIL='$CONTACT'
 # The people whose verified email is listed see Admin on Your apps: feedback, people, and giving agent use
 EDGE_ADMIN_EMAILS='$ADMIN_EMAILS'
 NODE_EXTRA_CA_CERTS='/etc/magnetic/rds-ca.pem'

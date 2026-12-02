@@ -53,10 +53,11 @@ contact them when we do the next beta test." That is **Signing up** below; it ch
 - **Members build in the beta org's workspace**: it has personal workspaces off, so `/new` makes their apps there.
   The allowance is the person's, within the org's $500 a month.
 - **The server's monthly budget is $550**: the beta org's $500 and the company org's $50.
-- Without `--beta-org` everything is as before: the first `--allowance-users` people to sign in get the allowance.
+- Without `--beta-org` everything is as before: the first people to sign in, as many as the places setting, get the
+  allowance.
 
 ## Settings
-- `EDGE_BETA_ORG` / `--beta-org` (the slug, `beta` on the host), with `EDGE_ALLOWANCE_USERS='100'`,
+- `EDGE_BETA_ORG` / `--beta-org` (the slug, `beta` on the host), with the places a setting (Admin, Settings; 100 to start),
   `EDGE_USER_ALLOWANCE='5'`, `EDGE_BETA_BUDGET='500'` and `EDGE_MONTHLY_BUDGET='550'` in
   `infra/aws/host-deploy.sh`. It needs
   `EDGE_SECRET_KEY`.

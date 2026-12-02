@@ -40,7 +40,9 @@ test.describe("Magnetic's own pages", () => {
         await home.app.getByRole('button', { name: 'Reset Your apps' }).click();
         await page.getByRole('dialog').getByRole('button', { name: 'Reset Your apps' }).click();
 
-        // Assert: Magnetic's Your apps again
+        // Assert: Magnetic's Your apps again, still on the tab last shown, which the reset keeps
+        await expect(home.tab('Profile')).toHaveAttribute('aria-selected', 'true');
+        await home.openTab('Apps');
         await expect(home.makeButton).toBeVisible();
         await expect(home.app.getByText('My corner of Magnetic')).toBeHidden();
     });

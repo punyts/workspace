@@ -176,7 +176,7 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
     privacy contact), Stripe when both its parameters are there, who runs the service, and `NODE_EXTRA_CA_CERTS`, so the database connections verify RDS
     (`sslmode=verify-full`).
   - `docker/magnetic.aws.compose.yml` mounts the authority and sends every container's log to CloudWatch `/magnetic`.
-- **`/privacy`**: with `EDGE_OPERATOR` and `EDGE_CONTACT_EMAIL` set, Magnetic says what it keeps, why, who
+- **`/privacy`**: with the operator and the privacy contact set (Admin, Settings), Magnetic says what it keeps, why, who
   else sees it, how long, and how to have it deleted, without a sign-in. LinkedIn's app links to it.
 - **Where the secrets are.** The secret key, `magnetic_app`'s password and RDS's master password are in Secrets
   Manager in `us-east-2`, made by the stack. The keys put in by hand are in Parameter Store in `us-east-1` under

@@ -31,7 +31,7 @@ notice and the agent use ring stay as they are.
   ([magnetic-editable.md](magnetic-editable.md)). What is published is public: everyone gets a copy of Your apps and the
   editor in their own workspace and may change it there; nothing they change reaches the org's version.
 - **The beta org** (`--beta-org`, `beta`, "Magnetic beta"): the beta test. People join it through the beta link, as
-  builders, while fewer than 100 hold a place (`--allowance-users`); each place comes with $5 of agent use
+  builders, while fewer than the places setting (100 to start) hold a place; each place comes with $5 of agent use
   (`--user-allowance`) and editing by hand has no limit. An invite also adds someone to it, and takes a place like the
   link does.
 - **Both are made when the server starts**, if they are not there, with no members yet. Each gets the policies below.

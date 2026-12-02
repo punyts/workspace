@@ -1,7 +1,7 @@
 # StateUI features for Magnetic's remaining pages
 
 Status: built 2026-12-01 (key bindings, logic node commands, templated texts), and 2026-12-02 (key release
-bindings, plural forms); the larger gaps are recorded below, not built.
+bindings, plural forms, Space-held panning on the screens board); the larger gaps are recorded below, not built.
 
 Asked for on 2026-12-01: "Continue through as much as you can without me." The remaining step-6 pages (the Your apps
 boards at `/orgs`, the editor shell and views, the screens board, the inspector) were blocked by three kinks in
@@ -49,7 +49,7 @@ What Magnetic's page scripts do with keys today, and how each maps:
 | Undo and redo | `key.mod+z`, `key.mod+shift+z` (outside fields) running `undo`/`redo` |
 | Alt+arrows nudge the selection | `key.alt+left` … (outside fields: `alt` with arrows is a field chord) |
 | Delete removes the selection | `key.delete`, `key.backspace` |
-| Space held to pan | `key.space` and `keyup.space` on the board; the editor shell's panning is a follow-up (recorded below) |
+| Space held to pan | `key.space` and `keyup.space` on the screens board's canvas, each a `set` of the viewport's `hand` |
 
 ### Logic running component commands
 A machine or rule runs a node's command with the logic command `node-command`:
@@ -101,8 +101,6 @@ Built here: key bindings and key release bindings, node commands, templated text
 plural forms).
 
 Recorded, not built (large):
-- Space held to pan in the editor shell (`statenet/edge`'s shell script): `keyup.space` makes it possible; the shell
-  does not use it yet.
 - Fit into the free area beside open panels: the viewport has `inset`, but no logic keeps it in step with panel sizes.
 - "Most in view" tile and layers that follow cards each frame: both read layout, which stateui never does.
 - Inspector hit-testing, overlays and drag-move over the edited app.
@@ -123,13 +121,18 @@ Recorded, not built (large):
   (320 by 120), while a card renders about 71px tall, so the centred card sits about 25px low.
 - The view transition between levels (a card grows into the editor, `view-transition-name` on the selected card):
   a document cannot name a view transition, so the apps boards lost it; `e2e/apps.spec.ts` lost its test.
+- Space pans the screens board only while the focus is in it (after a press on the canvas or a card): the board is
+  an embedded app, which hears only presses made in it, so with nothing focused or the focus in the editor's panels
+  Space does nothing. The Move tool (h) still pans through the inspector's shield, not the viewport's `hand`.
+- Plural texts in the inspector: an editor for plural forms is not built. The Text field of a text that holds forms is
+  read only, shows the forms on one line, and says to edit them in the Locale view.
 - Deselect on a press on the empty canvas: the board no longer clears the selection, since no event reaches logic
   for a press on the viewport's background.
 
 What stayed as scripts after step 6 (2026-12-01), each for gaps above; the pages themselves are apps of the system
 seed:
 - `magnetic/src/http/shell.ts` (the editor shell): chat streaming over EventSource, the write queue, layers that
-  follow cards, fit beside open panels, space-held panning, the context menu and `pushState`.
+  follow cards, fit beside open panels, the context menu and `pushState`.
 - `magnetic/src/http/views.ts` (the views on the canvas: statenet, theme, logic, locale, side): the write queue with
   lost-write checks, clipboard copy and opening a link in a new tab.
 - `magnetic/src/http/screens.ts` (the screens board): board sizes from the frame size and zoom, and layers that
@@ -147,7 +150,7 @@ Already covered by StateUI: `localStorage` preferences (instance and persona dat
   with per-language rules from `Intl.PluralRules`; built now (owner, 2026-12-02). Built 2026-12-02: the count is the
   value named `count`, so the owner's `{n}` is written `{count}`.
 - Key release: `keyup.<chord>` events in the same closed lists, and Space-held panning in the editor shell; built now
-  (owner, 2026-12-02). `keyup.<chord>` built 2026-12-02; the shell's panning is a separate follow-up.
+  (owner, 2026-12-02). Both built 2026-12-02: the panning is bindings of the screens board's canvas.
 - The `core` gate was raised by 5,000 bytes for these features; logic has since left `core`
   (stateui-runtime-packages.md), and the gate is 242,000.
 
@@ -187,4 +190,23 @@ Already covered by StateUI: `localStorage` preferences (instance and persona dat
   - Tests: `keys.test.ts`, `on.test.ts`, `raised.test.ts`, `fill.test.ts`, `validators.test.ts`,
     `placeholders.test.ts`, `dispatcher.browser.test.ts` ("key bindings in Chromium", the first key cases run in a
     browser), stateui-components `test/atoms/text.test.ts`.
-  - Not done: the stateui-mcp guide topics `texts` and `shortcuts` do not name plural forms or `keyup.` yet.
+- Space-held panning, the guide topics and the inspector's plural texts (2026-12-02):
+  - stateui-components: the viewport's `hand` property (`viewport.state.json`, `viewport.controller.ts`): while it is
+    true every press pans, taken in the capture phase before the content (marked or not) sees it, the mouse press kept
+    from moving the focus, and the click after it swallowed. Test: `test/composites/viewport.browser.test.ts` ("should
+    pan from a press on marked content while hand is on").
+  - stateui-mcp `scripts/system/editor/screens.mjs`: the canvas links `<-hand` to `$.data.screens.hand` and binds
+    `key.space` and `keyup.space` to a `set` of it; `SCREENS_HEARING` hears both as `hand`. `common.mjs`'s `hearingIds`
+    takes the id up to the first dot, since an event may hold one. Test: `test/systemSeed.test.ts` ("should pan the
+    screens board while Space is held").
+  - statenet: `src/edge/screens/ScreensPage.ts` (the same hearing), `src/edge/http/raised.ts` (`hearingIds`),
+    `src/edge/http/screens.ts` (`data-hand` on the board's element while Space is held, the hand let go on window blur),
+    `src/edge/http/shell.ts` (its own Space handling removed; `LAYERS_CSS` lets presses through the inspector's shield
+    under `data-hand`).
+  - statenet `src/stateui/infrastructure/mcp/guide.ts`: the `shortcuts` topic names `keyup.<chord>`,
+    `$.raised.app.keyup.<chord>` and `release: true`; the `texts` topic names plural forms. Test: stateui-mcp
+    `src/infrastructure/mcp/instructions.test.ts` ("should describe key release bindings in shortcuts and plural forms
+    in texts").
+  - statenet `src/edge/http/pluralField.ts` (`pluralFormsShown`, part of `/assets/inspect.js`) and `inspect.ts`: a
+    plural text is drawn as a disabled field with the note `inspect.pluralForms` (`text.ts`, EN, DE, FR, ES). Test:
+    `src/edge/http/pluralField.test.ts`.

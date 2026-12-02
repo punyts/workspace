@@ -8,8 +8,11 @@ Status: built. Asked for on 2026-11-16: "We'll need ui for us to admin".
 - Anyone else, signed in, gets a 404 at `/admin` and below: the pages do not say they exist. Signed out, the sign-in
   page, then back.
 - **Admin** shows on Your apps, by Agent use and Sign out, only for an admin.
-- The host deploy reads the list from SSM `/magnetic/admin-emails`, or else uses the privacy contact
-  (`EDGE_CONTACT_EMAIL`), so whoever gets the feedback email can act on it.
+- The host deploy reads the list from SSM `/magnetic/admin-emails`, or else uses the contact `infra/aws/deploy.mjs`
+  names.
+- **Settings** (`/admin/settings`): Magnetic's settings, the system owner's dataset `settings` (statenet-seed.md,
+  "Settings as data"): the name, the beta's places, the amounts to buy, the server orgs' names, the operator and the
+  privacy contact. Save writes the whole record; a wrong field is refused with why.
 
 ## The pages
 Plain HTML, as the settings pages are, with the same styles; English only, as only the operator reads them. A bar at

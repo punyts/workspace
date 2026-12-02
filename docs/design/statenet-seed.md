@@ -1,7 +1,7 @@
 # Apps seeded to the statenet, and its edges
 
-Status: stages 1 to 5 built (5a, 5b and 5c on 2026-12-02); stage 5's final verification (browser suites, e2e) is
-next. state-react, ai-minion and example are out of the workspace; magnetic leaves after that verification.
+Status: stages 1 to 5 built and verified (2026-12-02); Magnetic's settings are data and Your apps keeps its tab
+(2026-12-02). state-react, ai-minion, example and magnetic are out of the workspace.
 
 Asked for on 2026-11-29: "magnetic and the editor, along with any other applications, should be part of the statenet,
 not their own repo." Then: "Whatever is not stateui code for magnetic, scrape and make into stateui code", and
@@ -51,6 +51,9 @@ the catalog and part embeddings (agents' search) stay with stateui-mcp.
   statenet. A change to a seeded app is made in the statenet, by hand or by an agent through the agent edge, and
   exported.
 - **Seed owners** are numbers in the reserved range (below 1,000,000,000): system 1, demo 2, showcase 3, library 4.
+- **A seed may keep a dataset.** A seed folder's `kept.json` lists datasets (`data/<name>`) the seed only fills: under
+  `update` a kept dataset is written while it holds no records, and left as it is once it holds any. Only a dataset can
+  be kept; an export keeps the folder's list. The system seed keeps `data/settings`.
 
 | Seed owner | Holds | Comes from |
 |---|---|---|
@@ -146,7 +149,7 @@ declares lives in statenet, what it stores in statenet-pg, and only the composit
 | routes (sign-in, orgs, SCIM, grants, requests, connections, search, files, billing, budgets, data, views), the token socket, seed pages and person pages, the editor's server | `@punyts/statenet/edge`, behind the `EdgeBackend` it declares, which statenet-pg and stateui-pg implement | 5c |
 | the agent service (model, turns, budgets) | the edge's agent service, calling the StateUI tools of `@punyts/statenet/stateui` in process; its browser passed in (`AgentBrowsers`) | 5c |
 | search and its embeddings | stateui-pg (`src/search`, the embeddings), passed in by the backend | 5c |
-| beta places, brand, prices, org names, privacy contact | still options and constants; system owner data (`1/data/settings`) is proposed | later |
+| beta places, brand, prices, org names, privacy contact | the system owner's dataset `1/data/settings`, kept across reseeds ("Settings as data") | after 5 |
 
 Dependencies: statenet never imports statenet-pg, stateui-mcp or stateui-pg. The direction doc keeps the logic
 engine in stateui-app "for now" and has the node run logic, so statenet may depend on stateui-app (5b). Postgres code
@@ -179,10 +182,17 @@ Where the rest landed (5c):
 - **What remains of Magnetic**: its README, CHANGELOG, CLAUDE.md, LICENSE and `brand/` (the logo's art; the edge
   holds a copy in `src/edge/http/logo.ts`). The running server needs none of it; the repo leaves the workspace after
   the final verification.
-- **Not yet data**: Magnetic's settings (beta places, brand, prices, org names, privacy contact) are still options and
-  constants: the inviter's name `Magnetic` (`MAGNETIC_NAME` in statenet's `src/edge/stores/orgs.ts` and statenet-pg's
-  orgs), the brand texts in `src/edge/http/text.ts`, prices and places from `EDGE_*` options. A seed owner's data is
-  replaced at every start, so `1/data/settings` needs a home that survives it (Proposed, below).
+
+### Settings as data
+Magnetic's settings are the system owner's dataset `settings` (`1/data/settings`), model `magnetic-settings`, one
+record `site`: the name (the brand texts' `{brand}`, the titles, the privacy page, who a server invite comes from),
+the beta's places (0 for everyone), the amounts of agent use to buy, the names the beta and company orgs are made with,
+and the operator and privacy contact (both set: `/privacy` shows and feedback is mailed there). The system seed fills
+it with defaults (`stateui-mcp/scripts/system/settings.mjs`) and keeps it (`kept.json`), so an admin's changes stay
+across new versions. The edge reads it through statenet's `Settings`: the seed's record until the seed owners are
+installed, then the dataset's, read again after half a minute since another node may have saved. Admins edit it on
+Admin, Settings (`/admin/settings`), which saves the whole record through the data tools. No secret goes there; keys,
+passwords and budgets stay in the environment.
 
 ## Accepted as built
 These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still
@@ -479,9 +489,6 @@ which the owner decided (Decisions).
   the agent service its MCP client, and Docker running two processes. Not built because the agent's preview
   (`BrowserPreview`) works over the workspace's in-process hub (`PreviewHub`); it needs the preview to reach the hub
   over the network (a view URL and the sync socket) first.
-- **Magnetic's settings as the system owner's dataset `1/data/settings`** (beta places, brand, prices, org names,
-  privacy contact, the inviter's name): not built. Seed owners' data is replaced at every start, so the settings need
-  either a seed rule that keeps a dataset or a home outside the seed; the owner chooses.
 
 ## As built
 
@@ -670,8 +677,36 @@ which the owner decided (Decisions).
   `dragTarget`); stateui-pg `src/serve/**/*.test.ts` (Magnetic's route tests over HTTP, the CLI's options with the
   mail service, `storage/workspace/reporting.test.ts` with the new categories), `src/search/search.test.ts`, and
   `src/serve/server/*.browser.test.ts` under `test:browser`; the workspace's `npm run e2e:typecheck`.
-- Left: the settings as data (above); the agent edge over MCP HTTP (Proposed, above); `editor.browser.test.ts`
-  failed before the move and still does.
+- Left: the agent edge over MCP HTTP (Proposed, above); `editor.browser.test.ts` failed before the move and still
+  does. The settings became data afterwards (below).
+
+### Settings as data, the kept dataset and Your apps' tab (2026-12-02)
+- statenet: `src/seed.ts` (`kept.json`, `SEED_KEPT_FILE`, `SeedNamespace.kept`, `ExportSeedOptions.kept`; `installSeed`
+  under `update` leaves a kept dataset that holds records); `src/edge/settings/Settings.ts` (`Settings`,
+  `SettingsRecord`, `SiteSettings`, `seedSettings`, `settingsProblems`, `SettingsError`); `startEdge.ts` attaches
+  it after the seed owners are installed and exposes it (`RunningEdge.settings`); the options `privacy`,
+  `payments.topUps` and `agent.budgets.allowanceUsers` and the constants `MAGNETIC_NAME`, `BETA_ORG_NAME` and
+  `DEFAULT_TOP_UPS` are gone; `ServerOrg` names its `kind` and `ensureServerOrgs` takes the names; an invite the
+  server sent has no `invitedBy` and pages show the setting's name; the texts' `{brand}` (`signin.title`,
+  `home.pageTitle`, `feedback.note`, `editor.fallback`) is filled by `textBlock` and the titles; `privacyPage` and
+  the shell's title take the name; `adminRoutes.ts` and `AdminApp.ts` serve the Settings tab and `POST
+  /admin/settings`. Your apps' tab: `HomeApp.ts` (`keptTab`, `keepTab`, `isTabKey`), `POST /home/tab`
+  (kept under the seed's Your apps id, `HOME_APP_ID`).
+- statenet-pg: `Orgs` answers `invitedBy` only for a person; `Beta` reads its places each time.
+- stateui-mcp: `scripts/system/settings.mjs`, `buildSystemSeed.mjs` (the model, the dataset, kept), `admin.mjs` (the
+  Settings tab), `home.mjs` (`tabNow`, `tabKept`, the rule `tab` and the request effect to `/home/tab`).
+- stateui-pg: the options `EDGE_OPERATOR`, `EDGE_CONTACT_EMAIL`, `EDGE_TOP_UPS`/`--top-ups` and
+  `EDGE_ALLOWANCE_USERS`/`--allowance-users` removed; the seeded beta takes its places and org name from the seed's
+  settings. Workspace: `host-deploy.sh`, `deploy.mjs` and `beta.dev.env` drop them; `e2e/server.mjs` saves the
+  operator, the contact and the amounts as settings.
+- Tests: statenet `src/seed.test.ts` (a kept dataset filled only while empty; `kept.json` read, written and refused
+  for a part that is not a dataset), `src/edge/settings/Settings.test.ts`, `src/edge/home/HomeApp.test.ts`; stateui-pg
+  `server/admin.test.ts` (the Settings tab saves, refuses, and the privacy page and sign-in title follow),
+  `server/sitePages.test.ts` (the kept tab), `beta.test.ts`, `billing.test.ts`, `feedback.test.ts`,
+  `publicOrigins.test.ts` and `mail.test.ts` set the settings; e2e `home.spec.ts` ("keeps the tab last shown") and
+  `orgs.spec.ts`.
+- After a deploy an admin sets the operator and privacy contact on Admin, Settings: until then `/privacy` is not
+  there and feedback is not mailed. The seeded pages' own texts and the logo still say Magnetic.
 
 ## Decisions
 - state-react, ai-minion and example are taken out of the workspace, not archived on GitHub; their last clones are in
@@ -691,9 +726,9 @@ which the owner decided (Decisions).
   over HTTP (owner, 2026-12-02, accepting the recommendation).
 - Magnetic's settings (beta places, brand, prices, org names, privacy contact, the inviter's name) are the system
   owner's dataset `1/data/settings`, which a seed rule keeps across reseeds: the seed fills it only when it is empty
-  (owner, 2026-12-02, accepting the recommendation). Not built yet.
+  (owner, 2026-12-02, accepting the recommendation).
 - Your apps remembers the last tab shown per person, in the person's instance, as the old page did (owner, 2026-12-02,
-  accepting the recommendation). Not built yet.
+  accepting the recommendation).
 
 ## Rules and Constraints
 - Edges reach state only through the statenet; no edge owns storage or depends on another edge.

@@ -70,11 +70,12 @@ const magnetic = await startPgEdge({
     mailer,
     // Connections may call the stand-in API on loopback, over http
     connectionGuard: { allowHttp: true, allowPrivate: true },
-    privacy: { operator: 'The test operator', email: 'operator@example.com' },
     agent: { model: new MockAgentModel(), budgets: { perUserTotal: 5, monthly: 100 } },
     // Agent use is bought through the stand-in Stripe on the API port, with test keys made up for it
-    payments: { stripe: { secretKey: 'sk_test_e2e', webhookSecret: 'whsec_e2e', api: `http://127.0.0.1:${port + 3}` }, topUps: [10, 25] }
+    payments: { stripe: { secretKey: 'sk_test_e2e', webhookSecret: 'whsec_e2e', api: `http://127.0.0.1:${port + 3}` } }
 });
+// Magnetic's settings (the system owner's dataset): who runs it, for /privacy, which tells that the server is up, and the amounts to buy
+await magnetic.settings.save({ ...magnetic.settings.record, operator: 'The test operator', contactEmail: 'operator@example.com', topUps: '10, 25' });
 
 /** The id of a dev user who signed in */
 const devUserId = async (name) => (await test.db.query("SELECT user_id::text AS id FROM identity WHERE provider = 'dev' AND subject = $1", [name])).rows[0]?.id;
