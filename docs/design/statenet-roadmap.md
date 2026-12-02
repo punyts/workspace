@@ -64,7 +64,7 @@ From the owner's answers to the open proposals (each recorded in its design doc'
 - **9. Library reading across owners**, before step 7: an app in a person's or org's workspace links and copies
   library parts by address and version range (statenet-library.md).
 - **10. Released bodies kept**: a part keeps the body of every released version durably beside its 50-change log
-  (statenet-library.md).
+  (statenet-library.md). Items 9 and 10 built 2026-12-02.
 - **11. Actor on changes**: each change carries the acting person or agent id (statenet-write-token.md).
 - **12. Logic out of core**: the logic engine, model and version code move to a package loaded when a document has
   logic; a failed package load shows a translated text (stateui-runtime-packages.md).
@@ -270,3 +270,11 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   es and fr. Frame `core` went from 288,500 to 239,406 bytes gzipped (gate 242,000), `logic` is 29,275. Tests:
   stateui-app 2,471, stateui-components 1,964; typecheck clean. Not run: browser suites and e2e
   (stateui-runtime-packages.md).
+- 2026-12-02: items 9 and 10 built, reviewed once, committed and pushed in stateui-mcp, stateui-pg and Magnetic. Every
+  released version's body is kept by part id and version (files, memory, stateui-pg's `part_release`), so a release
+  diffs against it after a rename and any number of edits. `ui_version` with `take` links (read-only, follows a range)
+  or copies (a derived release, merged over a newer one when taken again) a library part with what it names;
+  `ui_parts_search` with `library: true` finds them. No new tool. Choices under "Proposed, not yet decided" in
+  statenet-library.md. The stateui-pg baseline changed: reset the databases. Tests: stateui-mcp 1,188, stateui-pg 23,
+  Magnetic's storage tests and the seed-owner start test; typecheck clean. Not run: the full Magnetic suite, browser
+  suites and e2e.

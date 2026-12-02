@@ -1,7 +1,8 @@
 # The pattern library
 
 Status: designed (2026-11-29); the universal and common bundles are built and released at 1.0.0 as the library seed
-(`statenet/seed/4`, 2026-11-30), not committed; the other bundles are not authored yet.
+(`statenet/seed/4`, 2026-11-30); released bodies and library reading across owners (roadmap items 9 and 10) built
+2026-12-02; the other bundles are not authored yet.
 
 Asked for on 2026-11-29: "We'll need to have a full library of patterns to do this, so that's an important step" and
 "This should be a complete library. We can include semantic search. Users will be able to ask for a particular screen or
@@ -58,6 +59,47 @@ Fowler, Hay) give ideas only: never transcribed, never their entity lists or dia
 is our own. Open sources are adapted under their licenses and credited where the license asks (QUDT, OBO ontologies and
 Darwin Core under CC BY; FHIR under CC0). Code lists that are facts (country, currency and language codes) are used as
 values. Sources marked `*` are not in the patterns doc's table yet; they are proposed below.
+
+### Released bodies
+A part's namespace keeps its last 50 changes (`PART_LOG_LENGTH`); that log serves sync, not releases. The body of every
+released version is kept apart and durably, by the part's id and version, so a rename keeps it and no number of edits
+pushes it out. A kept body is the part's content (its body without `@version`) with its kind, id, name, version, hash and
+base; once kept, a version's body is never replaced.
+
+The owner node keeps them, as it derives the part index: when a part's namespace changes and its state carries a
+`@version` whose hash is that of its content, the body is kept under that version. A release made by any path (`ui_version`
+with publish, a seed install, a write from a device) is kept the same way; a seed install also keeps every release of
+the seed in one batch. Stateui-mcp's `ReleasedBodies` port holds them: in memory for tests, as files under the data
+folder (`releases/<owner>/<kind>/<id>/<version>.json`) for a standalone server, and in stateui-pg's `part_release`
+table (json, under the workspace's row-level security) for Magnetic.
+
+A release reads the released body by id and version to diff against (`planRelease`'s `released`), and a derived
+version's merge reads the base and upstream bodies the same way. A release whose body was never kept (a part released
+before the store existed) diffs against the current body when its hash still matches, and is planned major otherwise.
+
+### Library reading across owners
+Any owner's app may use the library's released parts (owner 4); nobody but owner 4 writes them. A workspace takes a
+library part with `ui_version` and `take`, naming it by address and range in `from`: the dotted form
+`library.model.common.party.person@^1.0.0` (owner `library` or `4`), or the statenet form
+`4/model/common--party--person@^1.0.0`. A name without a range takes the newest release. The library is read only
+through its released bodies: what is not released is not there for anyone else.
+
+- **A link** (`take: 'link'`) is a part of the workspace, under the library part's name, whose body is
+  `{ "@link": { owner, id, name, range } }` (the library owner's id, the library part's id and name). Reading it gives the newest release of that library part in the range, with the
+  release's `@version` and the link's own revision, so every reader (assembly, validation, the usage index, search)
+  sees an ordinary part. A link is read-only: a write to it is refused ("copy it to edit it"); renaming or deleting it
+  works as for any part. A library release in the range reaches the link at its next read.
+- **A copy** (`take: 'copy'`) is the workspace's own part with the release's content, released at once as a derived
+  version: `@version.base` is the release's dotted address and version, and the version is `<v>+<owner>.1`. Taking a
+  copy again from a newer release three-way merges (`mergeDerived`: the base release, the newer release, the copy),
+  keeps the copy's edits where both changed a value (each a `SUI-VERSION-MERGE` warning) and releases
+  `<newer>+<owner>.1`. A copy over a link of the same part replaces the link.
+- **What a part needs** comes with it: each part the taken part names (`partReferences`) that the library has is linked
+  under its library name with the range `^<newest>`, recursively; a dataset is copied, never linked. A name the
+  workspace already uses for anything but the same library part refuses the whole take, and nothing is written.
+
+`ui_parts_search` with `library: true` searches the library's newest releases (models, reference sets, lenses, logic,
+patterns and components) and answers each hit's address and version, ready for `from`.
 
 ## The model vocabulary
 The catalog describes models in the model format being built in stateui-app.
@@ -873,9 +915,10 @@ content, not library subjects; they stay in the demo seed.
   complete library. We can include semantic search.").
 - A part keeps its last 50 changes (`PART_LOG_LENGTH`) and the body of every released version durably, beside the
   part by version, so a diff and a derived version's merge read the released body rather than the log, after a rename
-  too (owner, 2026-12-01, accepting the recommendation). Not built yet.
+  too (owner, 2026-12-01, accepting the recommendation). Built ("Released bodies").
 - An app in a person's or an org's workspace links and copies library parts (owner 4) by address and version range;
-  built before step 7 of the roadmap (owner, 2026-12-01, accepting the recommendation).
+  built before step 7 of the roadmap (owner, 2026-12-01, accepting the recommendation). Built ("Library reading
+  across owners").
 - The library draws on several sources and follows none exactly, and covers science as well as business; all three
   Silverston volumes are used (owner, 2026-11-29: "We don't have to follow Silverston's model exactly").
 - A pattern is a role any kind has, kept in the library's seed owner (owner, 2026-11-29).
@@ -932,8 +975,8 @@ content, not library subjects; they stay in the demo seed.
   authority's `$.server` is not wired yet.
 - **App logic stays out.** Game rules, a desktop's window manager and 3D scenes are app logic and content in their
   seed, not library subjects (owner, 2026-11-29).
-- A release records the revision of the part namespace it was released at (`@version.revision`), and a bump diffs
-  against the body at that revision in the namespace history (owner, 2026-11-29).
+- A release records the revision of the part namespace it was released at (`@version.revision`) (owner, 2026-11-29); a
+  bump diffs against the released body kept by version, no longer the namespace history (owner, 2026-12-01).
 - Every part kind takes a version: components (apps, screens, patterns), logic and themes as well as models, reference
   sets and lenses (owner, 2026-11-29).
 - A lens's steps are a keyed map, like every other ordered map (owner, 2026-11-29).
@@ -1014,6 +1057,48 @@ Choices the build made where the design is silent; each is what the code does no
     for the subjects. `custodyUnbroken` is built.
   - Identity, account, card, travel-document and record numbers are absent or `sensitive: true`; a payment method
     holds only a processor token, `sensitive: true`.
+
+## As built
+Built 2026-12-02 (roadmap items 9 and 10).
+
+- stateui-mcp:
+  - `src/domain/releasedBody.ts` (`releasedBodyOf`: a body whose `@version` hash matches its content, as kept),
+    `src/application/ports/ReleasedBodies.ts` (`ReleasedBodies`, `LinkedReleases`),
+    `src/infrastructure/storage/releasedBodyStores.ts` (`MemoryReleasedBodies`, `FileReleasedBodies`).
+  - `PartNamespaces` keeps a release as a change at `$` or `$.@version` lands (`keepReleases`, chained on `settled`);
+    `StatenetPartRepository.installSeed` keeps a seed's releases; `released(kind, id, version)` replaces `bodyAt`, and
+    a rename keeps `@version` whole. `ReleasePart` diffs against `released`.
+  - `src/domain/partLink.ts` (`@link`, `LINKED_PART_PROBLEM`), `src/application/LibraryReleases.ts` (the library's
+    releases, addresses, `parseLibraryTarget`), `src/application/use-cases/TakeLibraryPart.ts`. `StatenetPartRepository`
+    resolves a link on every read (`withLink`, `UiPart.link`); `WritePart` and a rename's rewrites refuse a linked part.
+  - Tools: `ui_version` takes `take` and `from` (kind and name optional with them); `ui_parts_search` takes `library` and
+    answers `from` and `version`; `ui_get` answers `link`. Guide: build step 3, the `parts` and `revisions` topics. The
+    tool list is unchanged.
+  - `ServicesStorage.releases` (files under `data/releases/`); every owner but the library gets `LibraryReleases`.
+- stateui-pg: `part_release` in `migrations/0001_workspace.sql` (json bodies, row-level security),
+  `src/parts/PgReleasedBodies.ts`.
+- Magnetic: `pgWorkspaceStorage` gives `PgReleasedBodies`.
+- Tests: stateui-mcp `test/libraryTake.test.ts` (a diff after a rename and 55 edits; link with dependencies, follow a
+  release, refuse a write; copy, merge a newer release; a taken name refuses all; a foreign owner and an empty range),
+  `src/infrastructure/storage/releasedBodyStores.test.ts`; stateui-pg `src/parts/PgReleasedBodies.test.ts`; Magnetic
+  `src/server/startMagnetic.test.ts` (the library's bodies in `part_release`, a workspace links a library model).
+
+## Proposed, not yet decided
+Choices the build made where the owner has not decided; each is what the code does now.
+- **Dependencies are linked, also for a copy.** Copying a part links what it names; only datasets are copied, never
+  linked. A dataset a part needs that the workspace already has by that name is kept.
+- **A dataset copy carries no base**: datasets are not released, so a copied dataset is the workspace's plain part.
+- **Links store the library part's id** beside its name, so a link follows a library rename.
+- **Dependencies take `^<newest>`** as their range.
+- **Links resolve on read.** A library release reaches a link at its next read; the usage index and the apps that use a
+  link are not told when the library publishes.
+- **A crash between a release's save and its keep** loses that kept body; the next release then diffs against the
+  current body when it is unchanged, and is planned major otherwise.
+- **A copy of a library part whose name is not dotted-addressable** is released without a base.
+- **The linked-write refusal reuses `SUI-PART-SHAPE`**; a code of its own belongs in stateui-app's error catalog,
+  which this work did not change.
+- **A take that fails after it created what the part needs** (a conflict or an invalid merge on the part itself) leaves
+  those created links in place.
 
 ## Rules and Constraints
 - Names of subjects, parts, fields and reference codes are camelCase; reference codes are key names, never
