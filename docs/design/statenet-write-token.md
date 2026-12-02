@@ -127,21 +127,26 @@ or device sends decides it.
 - **Tests.** state-sync `src/authority/Actor.test.ts` (8) and `src/Wire.test.ts`; statenet
   `src/mesh/writeTokens.test.ts` ("actor", 3); statenet-pg `src/state/directory.test.ts` ("PgEpochStorage actors")
   and `src/state/state.test.ts`.
-- **Left for the consumers** (not changed here; until they are, an agent's writes name the person it acts for, or the
-  owner):
+- **Wired in the consumers** (2026-12-01):
+  - Magnetic: each agent signed in as a person has an id (`agent_token.agent_id`, a UUID kept across refreshes;
+    `AgentTokens.find` answers `agentId`). The token socket (`src/statenet/WriteTokenHost.ts`, `agentOf`) takes an
+    agent's bearer access token as its person, with the agent's id as the actor; a person's device's changes name the
+    person's owner number. `WriteTokenHost.device(subject, agent?)` and `src/statenet/workspaceNode.ts` pass the agent
+    to `inProcessDevices`, and `workspaceNode`'s `write` keeps the access it is given. `StateWriter` writes no changes
+    of its own (it loads and saves stored namespaces through the aggregate, whose logs keep their actors), and
+    `src/orgs/Instances.ts` and `src/orgs/Lifecycle.ts` only read through `PgStateStore`, so neither has an actor to
+    pass. Tests: `src/server/writeTokens.test.ts` ("should log a person's device's changes as the person's, and an
+    agent's as the agent's"), `src/accounts/agentTokens.test.ts`.
+  - stateui-pg `src/parts/partReadModel.ts`: `part.updated_by` is the actor of the newest change of the save that
+    wrote the row; a save without changes keeps it. Test: `src/parts/partChanges.test.ts`.
+  - The client protocol's subjects are owner numbers in Magnetic (`OwnerNumbers.nameOf`), so actors are ids; an
+    agent's is its UUID, never a display name.
+- **Still open:**
   - stateui-mcp `src/infrastructure/statenet/partNode.ts`: part writes go as `{ subject: owner }`; an agent's tool
     call should pass `{ subject: owner, agent: <agent id> }`, and its step devices `device(owner, agent)`
-    (`src/config/createServices.ts` `ServicesNode.device`, `src/config/statenetParts.ts`).
-  - Magnetic `src/statenet/WriteTokenHost.ts`: pass `agentOf` to `createTokenSockets` (the agent session's id), and
-    `device(subject, agent?)` through to `inProcessDevices`; `src/statenet/workspaceNode.ts` the same.
-  - Magnetic server writes (`StateWriter`, `src/statenet/StateNamespaces.ts`, and `node.write` callers): pass the
-    signed-in person's access, with `agent` when the agent edge writes; client sessions' `accessOf` should add
-    `agent` for an agent's session (`src/accounts/AgentTokens.ts`).
-  - Magnetic `src/orgs/Instances.ts` and `src/orgs/Lifecycle.ts`: `PgStateStore.write` takes `actor`.
-  - stateui-pg `src/parts/partReadModel.ts`: the `part` read model can keep who last changed a part from
-    `save.changes`.
-  - The client protocol's subjects are owner numbers in Magnetic (`OwnerNumbers.nameOf`), so actors are ids; an agent
-    id must likewise be an id, not a display name.
+    (`src/config/createServices.ts` `ServicesNode.device`, `src/config/statenetParts.ts`). Until then the tools an
+    agent runs through Magnetic's `/agent/call`, and Magnetic's own agent's turns, name the owner. Magnetic then has to
+    hand the agent's id (`AgentTokens.find`) to the workspace's tools.
 
 ## Rules and Constraints
 - One authority per path at a time; tokens never overlap.

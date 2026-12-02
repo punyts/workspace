@@ -246,3 +246,9 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   that pass alone); typecheck clean; key dispatch not tested in a browser. The pages still use their scripts: moving
   the Your apps boards, the editor shell, the screens board and the inspector is next; the gaps that are left are in
   stateui-page-gaps.md.
+- 2026-12-01: item 11's consumers in Magnetic and stateui-pg wired, not reviewed, committed and pushed (Magnetic 1,132
+  of 1,145: the 10 editor inspector browser tests, skipped in the last run, fail on the overlay, and appRole and startMagnetic's seed test time out
+  in the full run and pass alone; stateui-pg 22; typecheck clean). An agent signed in as a person has an id kept across
+  refreshes and opens the token socket with its bearer token, so its changes name it as their actor; the part read
+  model keeps `part.updated_by`. Both baselines changed: reset the databases. stateui-mcp's part writes and step
+  devices are still open (statenet-write-token.md, "As built: the actor").
