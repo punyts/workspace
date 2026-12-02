@@ -1,7 +1,7 @@
 # StateUI features for Magnetic's remaining pages
 
-Status: built 2026-12-01 (key bindings, logic node commands, templated texts); the larger gaps are recorded below,
-not built.
+Status: built 2026-12-01 (key bindings, logic node commands, templated texts), and 2026-12-02 (key release
+bindings, plural forms); the larger gaps are recorded below, not built.
 
 Asked for on 2026-12-01: "Continue through as much as you can without me." The remaining step-6 pages (the Your apps
 boards at `/orgs`, the editor shell and views, the screens board, the inspector) were blocked by three kinks in
@@ -32,9 +32,12 @@ validation, commands, targets and `$.raised` recording apply.
 - A binding that ran stops the browser's default for that press, and no other app on the page runs one for it.
 - Logic hears a key that no node binds when a trigger names `$.raised.app.key.<chord>`: the runtime records those
   chords at the app node.
+- Key release: an `on` entry `keyup.<chord>` runs when the chord's key is released, with the same chords, scope,
+  typing rules and `SUI-ON-KEY` check; the chord is read from the modifiers still held then. Logic hears an unbound
+  release at `$.raised.app.keyup.<chord>`.
 - Accessibility: `$.runtime.keys` lists every binding of the app and its screens (`{ key, label, aria, path }`, the label
-  in the platform's form: `⌘+` or `Ctrl++`), for a help screen or a command palette; the element of a node that holds
-  bindings (not the app node or a screen root) carries `aria-keyshortcuts`.
+  in the platform's form: `⌘+` or `Ctrl++`, and `release: true` for a `keyup.` binding), for a help screen or a command
+  palette; the element of a node that holds bindings (not the app node or a screen root) carries `aria-keyshortcuts`.
 
 What Magnetic's page scripts do with keys today, and how each maps:
 
@@ -46,7 +49,7 @@ What Magnetic's page scripts do with keys today, and how each maps:
 | Undo and redo | `key.mod+z`, `key.mod+shift+z` (outside fields) running `undo`/`redo` |
 | Alt+arrows nudge the selection | `key.alt+left` … (outside fields: `alt` with arrows is a field chord) |
 | Delete removes the selection | `key.delete`, `key.backspace` |
-| Space held to pan | not covered: no key-up bindings (recorded below) |
+| Space held to pan | `key.space` and `keyup.space` on the board; the editor shell's panning is a follow-up (recorded below) |
 
 ### Logic running component commands
 A machine or rule runs a node's command with the logic command `node-command`:
@@ -72,6 +75,15 @@ expression, and a value is written as text, never markup. A missing value is emp
 - Logic and expressions fill a text with `fill(text, values, locale)`, so a rule can compose a text for any component.
 - A language overlay must keep the base text's placeholder names, in any order (`SUI-LOCALE-FIELDS`), and may name
   only formats in the list. The texts in `magnetic/src/http/text.ts` can then become locale parts filled from data.
+- Plural forms: a text may be one text per form, `"_text": { "one": "{count} part", "other": "{count} parts" }`, forms
+  from the closed list zero, one, two, few, many, other, `other` required (`SUI-STATE-FORMS` otherwise). The value
+  named `count` among the `values` chooses the form by `Intl.PluralRules` in the language of `$.locale`; a form the
+  text lacks, or no numeric count, gives `other`. A count is a value like any other, so `{count}` shows it. A
+  property takes forms when its shape says `pluralForms: true` (the `text` component's `_text`).
+- A translation of forms gives exactly the forms its language uses (de: one, other; es and fr: one, many, other), and
+  the translated base text those of the document's language, with the same placeholders across the forms
+  (`SUI-LOCALE-FIELDS`). A switch of language merges overlays into the content, so a form one language has and the
+  next lacks would otherwise stay behind.
 
 ## Rules and Constraints
 - Key names, modifiers, text formats and the logic commands are closed lists; a document names nothing outside them.
@@ -80,14 +92,17 @@ expression, and a value is written as text, never markup. A missing value is emp
 - `stateui-app/src/core` stays DOM-free: chords, labels, bindings, `fillText` and validation are there; listening for
   presses is in `dom/on/keys.ts`.
 - A node command runs only commands a component declares, only in the browser, and only after its transition commits.
-- The frame `core` runtime package stays under its gzip gate (`CORE_GZIP_LIMIT`, raised from 286,000 to 291,000 for
-  these features: core measured 288,500).
+- The frame `core` runtime package stays under its gzip gate (`CORE_GZIP_LIMIT`, 242,000 since logic left `core`;
+  240,519 bytes after key release and plural forms).
+- Plural forms are chosen only by `Intl.PluralRules`: no exact-number forms (`=0`), and the form list is closed.
 
 ## Other gaps in the page scripts
-Built here: key bindings, node commands, templated texts (with the `language` format).
+Built here: key bindings and key release bindings, node commands, templated texts (with the `language` format and
+plural forms).
 
 Recorded, not built (large):
-- Space held to pan, and any binding on key release: the bindings are key-down only.
+- Space held to pan in the editor shell (`statenet/edge`'s shell script): `keyup.space` makes it possible; the shell
+  does not use it yet.
 - Fit into the free area beside open panels: the viewport has `inset`, but no logic keeps it in step with panel sizes.
 - "Most in view" tile and layers that follow cards each frame: both read layout, which stateui never does.
 - Inspector hit-testing, overlays and drag-move over the edited app.
@@ -97,7 +112,9 @@ Recorded, not built (large):
 - A context menu at the pointer position.
 - Board theme sizes computed from the frame size and zoom.
 - History `pushState` and the hash for in-page state.
-- Plural forms in templated texts, and a `currency` format (it needs a currency code beside the value).
+- A `currency` format (it needs a currency code beside the value).
+- Owner locale texts (`ownerLocale.ts`) match texts by their words, one string each; plural forms are matched form by
+  form, so an owner translation cannot add the forms its language has beyond the base text's.
 - A server-run (Full-mode) rule that writes a node's theme does not reach the page: the apps board's height rule
   runs in the browser instead (`runs: 'browser'`).
 - A theme value cannot be templated (`{{ }}` in a theme is `SUI-THEME-VALUE`), so a size from data goes in by a
@@ -127,9 +144,10 @@ Already covered by StateUI: `localStorage` preferences (instance and persona dat
 
 ## Decisions
 - Plural forms: a content map per form (`_text: { one: "{n} part", other: "{n} parts" }`) chosen by a `count` value,
-  with per-language rules from `Intl.PluralRules`; built now (owner, 2026-12-02). Not built yet.
+  with per-language rules from `Intl.PluralRules`; built now (owner, 2026-12-02). Built 2026-12-02: the count is the
+  value named `count`, so the owner's `{n}` is written `{count}`.
 - Key release: `keyup.<chord>` events in the same closed lists, and Space-held panning in the editor shell; built now
-  (owner, 2026-12-02). Not built yet.
+  (owner, 2026-12-02). `keyup.<chord>` built 2026-12-02; the shell's panning is a separate follow-up.
 - The `core` gate was raised by 5,000 bytes for these features; logic has since left `core`
   (stateui-runtime-packages.md), and the gate is 242,000.
 
@@ -157,4 +175,16 @@ Already covered by StateUI: `localStorage` preferences (instance and persona dat
 - Step 6 (2026-12-01): the `underscore` key (`keys.test.ts`); an `onLoad` rule with a `node-command` runs at
   start (`nodeCommand.test.ts`); the viewport's `center` command and a bare board inside a viewport
   (stateui-components `test/composites/viewport.browser.test.ts`).
-- Not run: the key dispatch in a browser (`dispatcher.browser.test.ts` has no key cases yet).
+- Key release and plural forms (2026-12-02):
+  - stateui-app: `src/core/keys/keys.ts` (`KEY_UP_EVENT_PREFIX`, `keyEventPrefix`, `release` in `keyBindings`),
+    `src/core/on/validateOn.ts`, `src/dom/on/keys.ts` (`keyup` listening, one `aria-keyshortcuts` entry per chord),
+    `src/dom/on/dispatcher.ts`, `src/dom/on/raised.ts`, `src/dom/mount/mountApp.ts` (`release` in `$.runtime.keys`);
+    `src/core/text/fill.ts` (`PLURAL_FORMS`, `PLURAL_COUNT`, `isPluralForms`, `pluralForm`, `pluralCategories`,
+    `pluralFormsProblem`, `pluralLanguageProblem`; `fillText` and `textPlaceholders` take forms),
+    `src/core/logic/hostFunctions.ts` (`fill`), `src/core/shape/{types,validators,validate}.ts` (`pluralForms`,
+    `SUI-STATE-FORMS`), `src/core/locale/{validateLocaleOverlay,documentValidator,validateAppLocale,types}.ts`.
+  - stateui-components: `text`'s `_text` takes forms; its controller.
+  - Tests: `keys.test.ts`, `on.test.ts`, `raised.test.ts`, `fill.test.ts`, `validators.test.ts`,
+    `placeholders.test.ts`, `dispatcher.browser.test.ts` ("key bindings in Chromium", the first key cases run in a
+    browser), stateui-components `test/atoms/text.test.ts`.
+  - Not done: the stateui-mcp guide topics `texts` and `shortcuts` do not name plural forms or `keyup.` yet.
