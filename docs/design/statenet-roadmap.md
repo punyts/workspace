@@ -236,3 +236,13 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   edited: reset the databases). The consumer spots (stateui-mcp's part writes and step devices, Magnetic's token host,
   server writes and agent sessions, stateui-pg's part read model) are listed in statenet-write-token.md, "As built: the
   actor".
+- 2026-12-01: the StateUI features step 6 waited for are built, committed and pushed (stateui-page-gaps.md): key
+  bindings (`on` entries named `key.<chord>`, closed lists, scoped from the focused node to the app node, kept out of
+  text fields, listed in `$.runtime.keys`), the logic command `node-command` (a viewport's `fit` from a rule) and
+  templated texts (`{name:format}` placeholders filled by the `text` component's `values` or the logic function
+  `fill`, kept by translations). Frame `core` is 288,500 bytes gzipped under a gate raised to 291,000. Tests:
+  stateui-app 2,469, stateui-components 1,962 plus 2, stateui-mcp 1,181, Magnetic 1,117 of 1,143 with 15 skipped (the
+  editor browser suite's 10 inspector tests, the seed-installing start test that times out in the full run, and two
+  that pass alone); typecheck clean; key dispatch not tested in a browser. The pages still use their scripts: moving
+  the Your apps boards, the editor shell, the screens board and the inspector is next; the gaps that are left are in
+  stateui-page-gaps.md.

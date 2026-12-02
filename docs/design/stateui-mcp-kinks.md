@@ -217,14 +217,16 @@ checking every pattern in a preview app at 1280 and 375 px.
 
 ## Moving Your apps, admin and editable seeded pages (2026-12-01)
 
-### Open
-- StateUI has no key bindings, so the zoom boards of Your apps (`/orgs`, `/orgs/me`, `/orgs/<id>`: `+`, `-` and `0`
-  zoom the board) cannot move into the seed as they are. Fix: an `on.key` event on `app` with a closed list of keys.
-- Logic cannot run a component's commands (a `viewport`'s `fit` at start or after the cards change); only `on`
-  handlers can. Fix: a `command` step in rules and machines that names a node and one of its declared commands.
-- A seeded page with its texts composed by the server (Your apps' request and usage lines, admin's "$x of $y") keeps
-  those texts in `magnetic/src/http/text.ts`: a locale part holds a text, not a template filled from data. Fix: a
-  `format` function over a locale text with `{name}` fields, so the page composes them.
+### Fixed (2026-12-01, [stateui-page-gaps.md](stateui-page-gaps.md))
+- StateUI had no key bindings, so the zoom boards of Your apps (`/orgs`, `/orgs/me`, `/orgs/<id>`) could not move
+  into the seed. Fixed: `on` entries named `key.<chord>` on any node, from closed lists of keys and modifiers,
+  scoped to the focused node up to the app node, kept out of text fields, listed in `$.runtime.keys`.
+- Logic could not run a component's commands (a `viewport`'s `fit`). Fixed: the logic command `node-command`
+  (`target`, `name`, `value`), checked against the component's declared commands, in a unit that runs in the
+  browser.
+- Texts composed by the server stayed in `magnetic/src/http/text.ts`. Fixed: placeholders `{name}` and
+  `{name:format}` in content texts, filled by the `text` component's `values` or the logic function `fill`;
+  translations must keep the placeholder names (`SUI-LOCALE-FIELDS`). The pages still use their scripts.
 
 ## Decisions
 - Rules fire on change; `"onLoad": true` marks a deriving rule that also runs at start. Tables and computes still
