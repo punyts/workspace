@@ -87,11 +87,9 @@ Two limits of the logic engine followed on 2026-11-24 (owner: "Fix the limits"):
 A test run wrote the owner's datasets (`ui_interact`, a press in the preview), and `ui_state_reset` reset the
 instance, not them. Test runs now write copies that a reset throws away (stateui-test-runs.md).
 
-## Open questions
-- Whether the editor becomes its own app (a blueprint people install, rather than a copy of Magnetic's page). The tile
-  works either way: it opens the person's copy.
-
 ## Decisions
+- The editor stays each person's copy of the seeded page, not an app people install (owner, 2026-12-02, accepting the
+  recommendation).
 - Every person's own space has the showcase, Northwind, the desktop and Magnetic (owner, 2026-11-23).
 - Magnetic's tile is the person's existing copy of the editor; no new app is made for it. Made while building it.
 - "OS" is read as the Lumen desktop, the example's operating-system-like app (the owner left the open questions to this

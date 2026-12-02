@@ -293,6 +293,7 @@ of the editor (`$.data.chat`, `$.data.inspector`, `$.data.canvas`, …), so the 
 - Peers are the people on the same data, never every user of an app; a person may narrow what they share, never
   widen it.
 - Data is never shadowed: a write to another owner's data goes through to that owner; added fields go to an
+- Metadata on a leaf is a list on the parent; key names stay plain (owner, 2026-12-02, accepting the recommendation).
   extension record, which is deleted with the record it extends.
 - Mounts are layered in their order in `$.mounts`; a later mount overrides an earlier one, and a write goes to the
   layer that wins at its path. `$.mounts` is an ordered map, so its keys are never integer-like.
@@ -473,7 +474,7 @@ section's `hidden` by its id. Both validate with no warnings, and their tests an
   what a browser kept in `localStorage` before is not read.
 
 ## Open questions
-- The form of metadata on a leaf: a list on the parent (as above) or a mark on the key's name, as `_` is.
+To be designed (owner, 2026-12-02):
 - Whether an org may lay team defaults between an app's definition and its members' instances.
 - How much history an instance keeps by default, and when the aggregate compacts it.
 - Whether `@transient` values reach the people a branch is shared with live.

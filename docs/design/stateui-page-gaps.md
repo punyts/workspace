@@ -125,13 +125,13 @@ seed:
 Already covered by StateUI: `localStorage` preferences (instance and persona data), debounced saves (logic
 `debounce`), `confirm()` (`actionConfirm`, `confirmDialog`), `matchMedia` (breakpoints).
 
-## Proposed for your choices
-- Plural forms: a `plural` format would need per-language rules (`Intl.PluralRules`) and a text per form. Proposed: a
-  content map per form (`_text: { one: "{n} part", other: "{n} parts" }`) chosen by a `count` value, built when a page
-  needs it.
-- Key release: proposed as `keyup.<chord>` events in the same closed lists, for space-held panning, built with the
-  editor shell.
-- The `core` gate was raised by 5,000 bytes for these features rather than moving runtime code out of `core`.
+## Decisions
+- Plural forms: a content map per form (`_text: { one: "{n} part", other: "{n} parts" }`) chosen by a `count` value,
+  with per-language rules from `Intl.PluralRules`; built now (owner, 2026-12-02). Not built yet.
+- Key release: `keyup.<chord>` events in the same closed lists, and Space-held panning in the editor shell; built now
+  (owner, 2026-12-02). Not built yet.
+- The `core` gate was raised by 5,000 bytes for these features; logic has since left `core`
+  (stateui-runtime-packages.md), and the gate is 242,000.
 
 ## As built
 - stateui-app:

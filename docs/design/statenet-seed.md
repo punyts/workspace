@@ -431,8 +431,9 @@ the parts' releases, which consumers depend on by range, and make the export rep
   namespaces they cover. The instance's values are read from storage, so a change not yet saved shows at the next
   load. Only the person's own instances are shown.
 
-## Proposed, not yet decided
-Built or designed as recommended for stage 5 (2026-12-02); the owner has not chosen these.
+## Accepted as built: stage 5
+Built as recommended for stage 5, accepted as built (owner, 2026-12-02: "Accept all as built"), except the last two,
+which the owner decided (Decisions).
 - **Stage 5 in three parts**: 5a the edge's protocols and stores, 5b the node services, 5c the routes, agent service
   and entry point; Magnetic stays the composition host until 5c.
 - **The stores moved whole into `@punyts/statenet-pg/edge`**, as classes over the database, not behind interfaces in
@@ -686,6 +687,13 @@ Built or designed as recommended for stage 5 (2026-12-02); the owner has not cho
   never a person's or an org's workspace) is installed with `update`: at each start every namespace whose state
   differs from the seed's is replaced under one write token, as one batch.
 - Rules keep `onLoad` (owner, 2026-12-01).
+- The agent edge stays in process: the agent's tools run in the edge's process and Docker runs one process; no MCP
+  over HTTP (owner, 2026-12-02, accepting the recommendation).
+- Magnetic's settings (beta places, brand, prices, org names, privacy contact, the inviter's name) are the system
+  owner's dataset `1/data/settings`, which a seed rule keeps across reseeds: the seed fills it only when it is empty
+  (owner, 2026-12-02, accepting the recommendation). Not built yet.
+- Your apps remembers the last tab shown per person, in the person's instance, as the old page did (owner, 2026-12-02,
+  accepting the recommendation). Not built yet.
 
 ## Rules and Constraints
 - Edges reach state only through the statenet; no edge owns storage or depends on another edge.

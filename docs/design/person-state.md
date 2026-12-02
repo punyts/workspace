@@ -43,10 +43,8 @@ Then, answering where a person's state for an app lives:
    their path; the share and grant code that names personas follows.
 
 ## Open questions
-- How someone opens the same app twice (two projects in one notes app). Taken as not needed for now: one person has
-  an app once (decided on the owner's "Do it all", 2026-11-23); the owner may revisit it.
-- Whether a person's settings (theme, language) are themselves state at `<person>/settings`, and personas a name over
-  sets of them. Left for its own design.
+- A person's settings (theme, language) as state at `<person>/settings`, with personas as named sets of them: to be
+  designed (owner, 2026-12-02).
 
 ## Decisions
 - The person's state uses the app's path under their own owner id, and replaces personas as they are (owner,
@@ -55,7 +53,7 @@ Then, answering where a person's state for an app lives:
 - The path is the app's, `<person>/apps/<app>`, with no segment for the app's owner: the owner said "the same path",
   and app ids are unique. Where apps go by a name per business (statenet-direction.md, `[user].apps.[business].[app]`),
   the business segment comes back. Made while building it.
-- One person has an app once. Made while building it.
+- One person has an app once; opening the same app twice is not needed now (owner, 2026-12-02).
 
 ## As built
 ### Stage 2: stateui-app

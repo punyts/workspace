@@ -81,7 +81,7 @@ Found while writing the library's first 28 subjects through the tools (then in a
 
 - Part names: only `^[a-z][a-z0-9-]{0,62}$`, so a library part's address (`library.model.common.party.party`) has to be
   carried in a kebab name (`common--party--party`) and mapped back by hand. Fix: dotted names, or a scope on a part.
-  Left: it changes every part's name and the rename and reference code; an owner's choice.
+  Decided: dotted names now, while nothing is released (owner, 2026-12-02). Not built yet.
 - Bundles: no part declares a bundle; they are kept beside the parts in a manifest file. A model's `fits` is now a
   header key (below); a bundle part is open.
 - `ui_logic_write`: a module's need names cannot be aliased (SUI-USES-NEEDS), so a module reusable across apps has to

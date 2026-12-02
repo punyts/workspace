@@ -1083,8 +1083,8 @@ Built 2026-12-02 (roadmap items 9 and 10).
   `src/infrastructure/storage/releasedBodyStores.test.ts`; stateui-pg `src/parts/PgReleasedBodies.test.ts`; Magnetic
   `src/server/startMagnetic.test.ts` (the library's bodies in `part_release`, a workspace links a library model).
 
-## Proposed, not yet decided
-Choices the build made where the owner has not decided; each is what the code does now.
+## Accepted as built: taking library parts
+Choices the build made, accepted as built (owner, 2026-12-02: "Accept all as built").
 - **Dependencies are linked, also for a copy.** Copying a part links what it names; only datasets are copied, never
   linked. A dataset a part needs that the workspace already has by that name is kept.
 - **A dataset copy carries no base**: datasets are not released, so a copied dataset is the workspace's plain part.
@@ -1095,8 +1095,7 @@ Choices the build made where the owner has not decided; each is what the code do
 - **A crash between a release's save and its keep** loses that kept body; the next release then diffs against the
   current body when it is unchanged, and is planned major otherwise.
 - **A copy of a library part whose name is not dotted-addressable** is released without a base.
-- **The linked-write refusal reuses `SUI-PART-SHAPE`**; a code of its own belongs in stateui-app's error catalog,
-  which this work did not change.
+- **A write to a linked part is refused with `SUI-VERSION-LINKED`** (stateui-app's error catalog).
 - **A take that fails after it created what the part needs** (a conflict or an invalid merge on the part itself) leaves
   those created links in place.
 
