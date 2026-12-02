@@ -451,6 +451,32 @@ the parts' releases, which consumers depend on by range, and make the export rep
 - Remaining in this stage: the Your apps boards (`/orgs`), the editor shell and views, the screens board, the
   inspector. `PageApps.ts` and `PageSpec.ts` stay for them.
 
+### Stage 4, the apps boards and the editor's pages (2026-12-01)
+- stateui-app: the `underscore` key (`src/core/keys/keys.ts`); `node-command` may run at start
+  (`DERIVE_COMMANDS` in `src/core/logic/engine.ts`). Tests: `keys.test.ts`, `nodeCommand.test.ts` ("should run a
+  node command of an onLoad rule at start").
+- stateui-components: the viewport's `center` command; a board is a size container only where its parent does not
+  size to its content, and a bare board's columns keep the column token's width. Tests:
+  `test/composites/viewport.browser.test.ts` (not run in this step).
+- stateui-mcp: `scripts/system/apps.mjs` (`magnetic-apps`: a level bar over a viewport holding a bare board; card
+  presses, `mod+plus` and `mod+underscore` navigate; onLoad browser rules set the board's height and centre the
+  selected card or fit them all) and `scripts/system/editor/` (the editor, screens, statenet, theme, logic, locale and
+  side pages, moved from Magnetic's `PageSpec`s with their `own:` state, `@id`s and texts); `buildSystemSeed.mjs`
+  writes a text with no key as it is and a page's own `locales`. Part writes name the acting agent
+  (`createServices({ agent })`). Tests: `test/systemSeed.test.ts`, `src/config/statenetParts.test.ts`.
+- statenet: `seed/1/` with `magnetic-apps` and the seven editor pages, their models and locales.
+- magnetic: `src/apps/AppsBoard.ts` (the board's data); `/orgs…` served by `appPage` from the seed;
+  `src/pages/SeedPages.ts` now also serves the editor and its views, keeps a publish's parts, refuses an edit that
+  lacks its page's contract, and is the `PageSource` each person's editor is copied from (`PersonPages.ts`);
+  `src/pages/contracts.ts` and `ownMaps.ts` hold what the scripts need of each page. Removed: `PageApps.ts`,
+  `PageSpec.ts`, `SitePages.ts`, `apps/AppsPage.ts`, `http/apps.ts` (`/assets/apps.js`, `apps.css`),
+  `stateui/localize.ts`, `stateui/theme.ts` and the page definitions in `*Page.ts` and `EditorApp.ts` (each keeps
+  its contract, hearing table and lists). The page scripts `shell.ts`, `views.ts`, `screens.ts` and `inspect.ts`
+  stay for the gaps in [stateui-page-gaps.md](stateui-page-gaps.md). Tests: `src/server/sitePages.test.ts` (each
+  editor page served from the seed with its contract, a person's editor copied from the seed and first on their
+  board, the Orgs board), `src/pages/own.test.ts`, `src/server/agent.test.ts` (the agent as actor).
+- Stage 4 is built: every Magnetic page is an app of the system seed.
+
 ## Decisions
 - state-react, ai-minion and example are taken out of the workspace, not archived on GitHub; their last clones are in
   `../punyts-archive/` (owner, 2026-11-29).

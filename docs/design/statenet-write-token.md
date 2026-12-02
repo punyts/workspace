@@ -141,12 +141,14 @@ or device sends decides it.
     wrote the row; a save without changes keeps it. Test: `src/parts/partChanges.test.ts`.
   - The client protocol's subjects are owner numbers in Magnetic (`OwnerNumbers.nameOf`), so actors are ids; an
     agent's is its UUID, never a display name.
-- **Still open:**
-  - stateui-mcp `src/infrastructure/statenet/partNode.ts`: part writes go as `{ subject: owner }`; an agent's tool
-    call should pass `{ subject: owner, agent: <agent id> }`, and its step devices `device(owner, agent)`
-    (`src/config/createServices.ts` `ServicesNode.device`, `src/config/statenetParts.ts`). Until then the tools an
-    agent runs through Magnetic's `/agent/call`, and Magnetic's own agent's turns, name the owner. Magnetic then has to
-    hand the agent's id (`AgentTokens.find`) to the workspace's tools.
+  - stateui-mcp (2026-12-01): `createServices({ agent })` and `statenetParts({ agent })` take a function answering the
+    agent acting at the moment; `src/infrastructure/statenet/partNode.ts` sends part writes as `{ subject: owner,
+    agent }` and takes step devices as `device(owner, agent)`, and the owner acts while it answers undefined. Test:
+    `src/config/statenetParts.test.ts`.
+  - Magnetic (2026-12-01): `src/agent/acting.ts` keeps the acting agent in an `AsyncLocalStorage`; `/agent/call` runs
+    each tool as the bearer token's agent (`asAgent`), a turn of Magnetic's own agent runs as `MAGNETIC_AGENT_ID`,
+    and every workspace's services read `actingAgent`. Test: `src/server/agent.test.ts` ("should name the agent as
+    the actor of the parts its tool calls write, and the person of the parts they write").
 
 ## Rules and Constraints
 - One authority per path at a time; tokens never overlap.

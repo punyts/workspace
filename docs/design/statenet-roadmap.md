@@ -252,3 +252,15 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   refreshes and opens the token socket with its bearer token, so its changes name it as their actor; the part read
   model keeps `part.updated_by`. Both baselines changed: reset the databases. stateui-mcp's part writes and step
   devices are still open (statenet-write-token.md, "As built: the actor").
+- 2026-12-01: step 6 built, reviewed once and committed: every Magnetic page is an app of the system seed. The apps
+  boards (`/orgs…`) are `magnetic-apps` with no script (key bindings, `node-command`, the server's data); the editor
+  and its six views are seed apps served by `SeedPages`, each with a contract an admin's edit must keep, and each
+  person's editor is copied from the published edit or the seed. `PageApps.ts`, `PageSpec.ts`, `SitePages.ts`,
+  `AppsPage.ts`, `http/apps.ts` and the page definitions are gone; `shell.ts`, `views.ts`, `screens.ts` and
+  `inspect.ts` stay for the gaps in stateui-page-gaps.md (streaming, the write queue, layers that follow cards,
+  hit-testing). The boards lost the view transition between levels and the "most in view" card. stateui-mcp's part
+  writes and Magnetic's `/agent/call` and in-app turns name the acting agent (item 11 done). Tests: stateui-app 2,471,
+  stateui-components 1,964 (the two new viewport browser tests not run), stateui-mcp 1,182 (datasetHub's durable-save
+  test flaky, passes alone), Magnetic 1,057 of 1,118 with 61 skipped (appRole and the seed-install start test time out
+  in the full run; the editor browser suite fails as before); typecheck clean. Not run: browser suites and e2e
+  (`e2e/apps.spec.ts` changed for the seed page).

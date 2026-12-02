@@ -98,6 +98,29 @@ Recorded, not built (large):
 - Board theme sizes computed from the frame size and zoom.
 - History `pushState` and the hash for in-page state.
 - Plural forms in templated texts, and a `currency` format (it needs a currency code beside the value).
+- A server-run (Full-mode) rule that writes a node's theme does not reach the page: the apps board's height rule
+  runs in the browser instead (`runs: 'browser'`).
+- A theme value cannot be templated (`{{ }}` in a theme is `SUI-THEME-VALUE`), so a size from data goes in by a
+  `set` rule.
+- Layout reads in logic: the apps board centres the selected card on the box the server computes from the grid
+  (320 by 120), while a card renders about 71px tall, so the centred card sits about 25px low.
+- The view transition between levels (a card grows into the editor, `view-transition-name` on the selected card):
+  a document cannot name a view transition, so the apps boards lost it; `e2e/apps.spec.ts` lost its test.
+- Deselect on a press on the empty canvas: the board no longer clears the selection, since no event reaches logic
+  for a press on the viewport's background.
+
+What stayed as scripts after step 6 (2026-12-01), each for gaps above; the pages themselves are apps of the system
+seed:
+- `magnetic/src/http/shell.ts` (the editor shell): chat streaming over EventSource, the write queue, layers that
+  follow cards, fit beside open panels, space-held panning, the context menu and `pushState`.
+- `magnetic/src/http/views.ts` (the views on the canvas: statenet, theme, logic, locale, side): the write queue with
+  lost-write checks, clipboard copy and opening a link in a new tab.
+- `magnetic/src/http/screens.ts` (the screens board): board sizes from the frame size and zoom, and layers that
+  follow cards.
+- `magnetic/src/http/inspect.ts` (the inspector): hit-testing, overlays and drag-move over the edited app.
+- The apps boards (`/orgs…`) have no script: key bindings, `node-command` and the server's data cover them.
+  Zooming in goes to the selected card, else the first (the "most in view" card read layout); `mod+underscore`
+  zooms out, since a held Shift makes `-` an `_`.
 
 Already covered by StateUI: `localStorage` preferences (instance and persona data), debounced saves (logic
 `debounce`), `confirm()` (`actionConfirm`, `confirmDialog`), `matchMedia` (breakpoints).
@@ -131,5 +154,7 @@ Already covered by StateUI: `localStorage` preferences (instance and persona dat
   `test/atoms/text.test.ts`.
 - stateui-mcp: the `shortcuts` and `texts` guide topics and `node-command` in the logic topic;
   `instructions.test.ts`.
-- Not run: the key dispatch in a browser (`dispatcher.browser.test.ts` has no key cases yet) and Magnetic's pages,
-  which still use their scripts.
+- Step 6 (2026-12-01): the `underscore` key (`keys.test.ts`); an `onLoad` rule with a `node-command` runs at
+  start (`nodeCommand.test.ts`); the viewport's `center` command and a bare board inside a viewport
+  (stateui-components `test/composites/viewport.browser.test.ts`).
+- Not run: the key dispatch in a browser (`dispatcher.browser.test.ts` has no key cases yet).
