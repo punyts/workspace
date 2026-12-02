@@ -1,6 +1,7 @@
 # Runtime packages
 
-Status: built (2026-11-30); `core` shrunk and `standard` split out (2026-12-01). The browser suites have not run on it.
+Status: built (2026-11-30); `core` shrunk and `standard` split out, then the logic engine moved to a `logic` package with a
+translated placeholder (2026-12-01). The browser suites have not run on it.
 
 Asked for on 2026-11-30: "Let's compile this into a series of packages, core, extended, 3d, etc. core loads first",
 then, asked whether those are separate libraries or chunks of one build: "Runtime chunks". On 2026-12-01 the
@@ -26,6 +27,7 @@ is. The list is closed:
 | `standard` | tables and record views (`table`, `recordGrid`, `descriptionList`, `stat`, `meter`, `pagination`, `searchBox`), common fields (number, radio, date, time, date-time, date range, combobox, multi-select), chips, avatars, simple overlays (`tooltip`, `popover`, `drawer`, `infoTip`, `actionConfirm`), `disclosure`, `accordion`, `breadcrumb`, `toggleButton`, `actionBar`, `stepper`, `steps`, `editableText`, and the composed `confirmDialog`, `formDialog`, `crudTable` | when a document uses one of its components |
 | `extended` | calendar, board, map, timeline, tree; color, file, pin, rating, slider and tree-select fields; rich text, markdown and code; command palette, lightbox, tour, carousel; windows, split panes and app frames; conversation; the other composed components | the same, after `standard` |
 | `graphics` | `drawing` and its shapes, `chart`, `sparkline`, `treeDiagram`, `paintField`, `mediaPlayer`, `qrCode`, `scene3d` and its 3D shapes | the same, after `extended` |
+| `logic` | the logic engine and the browser logic; no components | when a document has `logic`, before it is validated and mounted |
 | `3d` | the three.js renderer (today's `stateui-3d` chunk, unchanged) | when a `scene3d` mounts |
 
 A component names its package in its `state.json` (`package`, one of `core`, `standard`, `extended`, `graphics`); the
@@ -53,7 +55,10 @@ and mounted, the runtime collects the components it names (composed trees includ
 in parallel, each after the packages it needs, adds their entries to the library, registers their elements and functions, then validates and mounts as
 today. A document replaced later (the editor's preview, a navigate) goes through the same step first. A package that
 fails to load is a validation error at the node that needed it (`SUI-PACKAGE-LOAD`), and the rest of the document
-mounts. Loads are kept by hash for the life of the runtime, as `load3d`'s are. A node that sets or links a vector
+mounts. A document with `logic` loads the `logic` package the same way, so its logic, `onLoad` rules and node commands
+included, starts with the mount; when that package fails the document mounts without its logic and `SUI-PACKAGE-LOAD`
+is at `$.logic`. The placeholder is a composed muted `text` whose component overlays translate it (en, de, es, fr).
+Loads are kept by hash for the life of the runtime, as `load3d`'s are. A node that sets or links a vector
 image property (`image`, `avatar`) also loads the package of `drawing`, which holds the drawing code they draw with.
 
 The frame runtime (`entry.ts`) and the page bundle (`page-entry.ts`) both become `core` with a loader; the page bundle
@@ -149,13 +154,47 @@ placeholder and `SUI-PACKAGE-LOAD`, and `load3d` after the rename. Those need th
 stateui-components) and Magnetic's e2e. A happy-dom run of the page `core` with `extended` and `graphics` registered
 all three without errors.
 
+Logic out of core (2026-12-01, roadmap item 12):
+- stateui-app: `src/core/runtimeIndex.ts` and `src/runtimeIndex.ts` are the barrels without the logic engine, models,
+  versions, blueprints, patterns, assembly and conversion; `core/index.ts` and `index.ts` re-export them with the rest,
+  and the build resolves `@punyts/stateui-app` and `/core` to them (`ALIASES` in `runtime-bundle/build.ts`).
+  `core/logic/validator.ts` registers the `logic` validator in the place `validate/registry.ts` keeps with an empty
+  one; the logic barrel imports it. `dom/mount/browserLogic.ts` (`installBrowserLogic`, `browserLogic`): `mountApp`
+  runs the installed browser logic, which `dom/mount/logic.ts` installs when it loads; the package barrel imports it,
+  and `vitest.setup.ts` loads both for the suites. `routeProblem`, `edgeCall`, `EdgeFailure` and `routeFields` moved to
+  `core/route/edge.ts`, `LOGIC_ORIGIN` to `core/types.ts`, so routes and the runtime do not reach the logic code.
+- `src/runtime/packages.ts`: `LOGIC_PACKAGE`; `prepare` loads it for a value with `logic`; `substitute` drops a
+  document's `logic` with `SUI-PACKAGE-LOAD` at `$.logic` when it failed. `runtime-bundle/build.ts`: `logic` is the last
+  package (its entry imports `dist/dom/mount/logic.js`, no components) and the build refuses a frame or page `core`
+  holding a module of `core/logic`, `core/models` or `core/versions`, or the browser logic. `CORE_GZIP_LIMIT` 242,000.
+- `runtime-bundle/placeholder.ts`: `packagePlaceholder`, a composed muted `text` added to `core`'s components
+  (`withPlaceholder`), with `de`, `es` and `fr` overlays; it is not in the catalog.
+- Models, blueprints, patterns and assembly are in no package: the browser does not use them. `logic` holds the
+  engine and the bits of `versions` and `blueprint` it reaches (module instantiation); it needs no other package.
+- No tests of their own (as asked); the existing suites pass (stateui-app 2,471, stateui-components 1,964). A
+  happy-dom run of the page `core` mounted a document with a rule after loading `logic`, and the rule ran.
+
+| Script (logic out of core) | Raw | Gzip |
+|---|---|---|
+| `core`, frame | 1,081,764 | 239,406 |
+| `core`, page | 1,082,018 | 237,988 |
+| `standard` | 592,502 | 87,322 |
+| `extended` (needs `standard`) | 708,810 | 141,905 |
+| `graphics` (needs `extended`) | 363,622 | 89,594 |
+| `logic` | 85,686 | 29,275 |
+
+Frame `core` went from 288,500 to 239,406 bytes gzipped (17% less); a page without logic loads 49 KB less.
+
+Not proved: the `logic` package and the placeholder's translation in a browser (the browser suites and Magnetic's
+e2e).
+
 ## Decisions
 - Runtime chunks of one build, not separate libraries (owner, 2026-11-30: "Runtime chunks").
 - Core is shrunk so the sign-in and link pages load it alone (owner, 2026-11-30: "Yes, shrink core").
 - The logic engine, model and version code leave `core` for a package loaded when a document has logic, so a page
-  with little logic loads less (owner, 2026-12-01, accepting the recommendation). Not built yet.
+  with little logic loads less (owner, 2026-12-01, accepting the recommendation). Built 2026-12-01.
 - A package that fails to load shows a translated locale text, not a fixed English line (owner, 2026-12-01, accepting
-  the recommendation). Not built yet.
+  the recommendation). Built 2026-12-01.
 
 ## Accepted as built
 These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still change.

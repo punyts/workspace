@@ -264,3 +264,9 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   test flaky, passes alone), Magnetic 1,057 of 1,118 with 61 skipped (appRole and the seed-install start test time out
   in the full run; the editor browser suite fails as before); typecheck clean. Not run: browser suites and e2e
   (`e2e/apps.spec.ts` changed for the seed page).
+- 2026-12-01: item 12 (logic out of core) built, reviewed once, committed and pushed in stateui-app
+  (stateui-components needed no change): a `logic` runtime package holds the logic engine and the browser logic and
+  loads before a document with `logic` mounts; the failed-package placeholder is a composed `text` translated in de,
+  es and fr. Frame `core` went from 288,500 to 239,406 bytes gzipped (gate 242,000), `logic` is 29,275. Tests:
+  stateui-app 2,471, stateui-components 1,964; typecheck clean. Not run: browser suites and e2e
+  (stateui-runtime-packages.md).
