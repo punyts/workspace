@@ -149,12 +149,18 @@ placeholder and `SUI-PACKAGE-LOAD`, and `load3d` after the rename. Those need th
 stateui-components) and Magnetic's e2e. A happy-dom run of the page `core` with `extended` and `graphics` registered
 all three without errors.
 
-## Proposed, not yet decided
-- The placeholder is a muted `text` with a fixed English line; it could be a locale text or a component of its own.
+## Decisions
+- Runtime chunks of one build, not separate libraries (owner, 2026-11-30: "Runtime chunks").
+- Core is shrunk so the sign-in and link pages load it alone (owner, 2026-11-30: "Yes, shrink core").
+- The logic engine, model and version code leave `core` for a package loaded when a document has logic, so a page
+  with little logic loads less (owner, 2026-12-01, accepting the recommendation). Not built yet.
+- A package that fails to load shows a translated locale text, not a fixed English line (owner, 2026-12-01, accepting
+  the recommendation). Not built yet.
+
+## Accepted as built
+These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still change.
 - The manifest of the other packages is embedded in `core`, so the host sends nothing; a host-sent manifest would let
   one `core` serve several builds of the others.
-- `core` is 283,608 bytes gzipped. Smaller needs the runtime split too: the logic engine, model and version code that the
-  sign-in page does not run, or publishing the leaf modules of `@punyts/stateui-app/core` instead of its barrel.
 - `graphics` needs `extended` for the modules both reach (so a chart loads `standard` and `extended` too). Moving those
   modules to `core`, or a package order with `graphics` before `extended`, would cut that.
 - A view's `<ui-…>` tags are not checked against package order; only state defaults and composed trees are.

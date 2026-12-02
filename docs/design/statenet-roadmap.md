@@ -59,6 +59,22 @@ is naturally well spaced"). Its visual references are refreshed with the browser
 
 Not in this refactor: datanet claims, owners declaring mounts.
 
+### Added and held on 2026-12-01
+From the owner's answers to the open proposals (each recorded in its design doc's Decisions):
+- **9. Library reading across owners**, before step 7: an app in a person's or org's workspace links and copies
+  library parts by address and version range (statenet-library.md).
+- **10. Released bodies kept**: a part keeps the body of every released version durably beside its 50-change log
+  (statenet-library.md).
+- **11. Actor on changes**: each change carries the acting person or agent id (statenet-write-token.md).
+- **12. Logic out of core**: the logic engine, model and version code move to a package loaded when a document has
+  logic; a failed package load shows a translated text (stateui-runtime-packages.md).
+- **13. `??` in expressions**: a nullish operator in @punyts/expression beside `coalesce` (stateui-mcp-kinks.md).
+- The remaining proposals in every design doc are accepted as built (owner, 2026-12-01).
+- **On hold**: step 3's stage 4 (live media) and where stream bytes live, for the owner's testing and research after
+  everything else (statenet-media.md).
+- Seeded pages stay editable by admins; seed owners follow their seeds, and edits there may be lost at a seed change
+  or reset during the refactor (statenet-seed.md).
+
 ## Working unattended
 - **Commits**: at the end of each verified step, one commit in each repo it changed, on `develop`, not pushed. Pushing,
   deploys, SSO, SSM, Stripe, IAM, LinkedIn redirect URIs and GitHub settings wait for the owner.

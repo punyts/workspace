@@ -174,7 +174,7 @@ checking every pattern in a preview app at 1280 and 375 px.
 ### Open
 
 - `ui_pattern_write` and `ui_model_write`: a pattern's `purposes` must be 3 to 8 phrases, a model's accepts 2; a table
-  column's `edit` takes `check`, not `checkbox`. See "Proposed, not yet decided".
+  column's `edit` takes `check`, not `checkbox`. See "Accepted as built".
 - `ui_screenshot`: a `treeDiagram` is blank in the first shot at 1280 and drawn at 375; the capture runs before its
   measured layout. Fix: wait for the diagram's layout before capturing.
 - `table` columns and `chart` series: a code shows raw unless a column carries `options`; a reference field shows the
@@ -188,7 +188,6 @@ checking every pattern in a preview app at 1280 and 375 px.
   and web contact mechanisms; `person-to-account` applies to organisations and needs an email the party lacks;
   `household-to-membership` has no sample records). Fix: a `where` on a lens (which source records it applies to),
   then add them to the lens check. `ui_lens_write` now warns about them (SUI-LENS-SAMPLE).
-- `??` is not supported; `coalesce` is the fallback.
 
 ## Building Magnetic's sign-in and link pages as the system seed (2026-11-30)
 
@@ -202,6 +201,8 @@ checking every pattern in a preview app at 1280 and 375 px.
   (2026-12-01): `hidden` is not own state; `open` and the shared looks still warn.
 - `ui_theme_create` did not say which overlays a preset made. Fixed in stateui-mcp (2026-12-01): the result lists
   `overlays` by name and kind.
+- `test/systemSeed.test.ts` failed on `magnetic-admin`'s texts, which have no German, French or Spanish entries. Fixed
+  (2026-12-01): admin pages are English only (`languages: []`), and the test skips a page that names its languages.
 - Screenshots from a build script needed `startHttpServer` wired by hand. Fixed in stateui-mcp (2026-12-01):
   `startViewServer(services, report)`, used by `scripts/buildSystemSeed.mjs`.
 
@@ -213,20 +214,31 @@ checking every pattern in a preview app at 1280 and 375 px.
   content flag that marks a text as not translated.
 - The light theme's solid button shows a brighter blue than the theme's `color.accent.base` (#3047d8); dark follows
   its token. Not looked into.
-- The system seed's `magnetic-admin` page has content texts without German, French and Spanish entries
-  (`test/systemSeed.test.ts` fails on it); the page came with the seed commit, not with this work.
 
-## Proposed, not yet decided
+## Moving Your apps, admin and editable seeded pages (2026-12-01)
 
-- Rules fire on change; `"onLoad": true` marks a deriving rule that also runs at start. Built as the brief directed.
-  Tables and computes still derive at start, unmarked.
-- `hidden` is exempt from SUI-LINK-OWN rather than adding a `showWhen` property: a node shown while data holds a value
-  is a link, and the system pages' `shownWhile` rules could become links where no negation is needed.
+### Open
+- StateUI has no key bindings, so the zoom boards of Your apps (`/orgs`, `/orgs/me`, `/orgs/<id>`: `+`, `-` and `0`
+  zoom the board) cannot move into the seed as they are. Fix: an `on.key` event on `app` with a closed list of keys.
+- Logic cannot run a component's commands (a `viewport`'s `fit` at start or after the cards change); only `on`
+  handlers can. Fix: a `command` step in rules and machines that names a node and one of its declared commands.
+- A seeded page with its texts composed by the server (Your apps' request and usage lines, admin's "$x of $y") keeps
+  those texts in `magnetic/src/http/text.ts`: a locale part holds a text, not a template filled from data. Fix: a
+  `format` function over a locale text with `{name}` fields, so the page composes them.
+
+## Decisions
+- Rules fire on change; `"onLoad": true` marks a deriving rule that also runs at start. Tables and computes still
+  derive at start, unmarked (owner, 2026-12-01, accepting the recommendation).
+- `hidden` is exempt from SUI-LINK-OWN; no `showWhen` property (owner, 2026-12-01, accepting the recommendation).
+- Expressions get a `??` nullish operator in @punyts/expression, beside `coalesce` (owner, 2026-12-01). Not built yet.
+
+## Accepted as built
+These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still change.
+
 - A field of an existing `$.data` record that the record lacks links with `allowMissing` at runtime, so a form over a
   sample record writes the field; `validateApp` already accepts a declared field.
 - A rule's `call` answers through `when.result`, as a machine's does, so no machine is needed for one call.
 - Purposes: patterns take 3 to 8, models 2 or more. Proposed: keep both, since a model is found by name more than by
   purpose, and name both in the tool descriptions. `edit: check` stays the column's word for a checkbox.
-- `??` is not added; `coalesce(a, b)` is the fallback, as the expression grammar has no nullish operator.
 - In a compute, a record field hides a logic function of the same name (`$.at` reads the field), since paths and
   function names share one namespace in the expression context.

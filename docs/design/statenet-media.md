@@ -1,7 +1,7 @@
 # Media and images
 
-Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29), stage 2 (stored streams) built and not
-reviewed (2026-11-30); stage 4 not built. Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
+Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29), stage 2 (stored streams) built and reviewed
+(2026-11-30); stage 4 (live media) and the stream store's split are on hold for the owner's testing and research (2026-12-01). Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
 files, images and media paragraph of [statenet-patterns.md](statenet-patterns.md) ("The first layer").
 
 Asked for on 2026-11-29, when a `file` key was proposed for the first layer: "Do we need file? Isn't a file just data?"
@@ -133,8 +133,15 @@ paragraphs, JSON as it is) and no stream is kept.
 - An image is a stream of bytes broken into rows addressed by row and column, rendered as it comes, so an edit is a
   diff (owner, 2026-11-29).
 - Small images are not kept as data URLs, which cannot diff (owner, 2026-11-29).
+- Limits: 100 MiB per stream and 1 GiB per owner (owner, 2026-12-01, accepting the recommendation).
+- Live media is on hold, including whether live bytes stream from the record's statenet path: "Put this on hold. I want
+  to do some testing to see what we can get away with." (owner, 2026-12-01).
+- Where stream bytes live (the edge's stream store by owner and hash, beside raster images as state) is on hold: "let's put
+  this on hold, finish up everything else, and then do some research" (owner, 2026-12-01). Stored streams stay as built
+  until then.
 
-## Proposed, not yet decided
+## Accepted as built
+These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still change.
 - **Block size and value.** 64 × 64 pixels; a one-colour block as `#rrggbbaa`, otherwise `deflate:<base64url>` of
   `rgba8` (or `rgb8`, `gray8`) pixels. Recommended: per-block compression keeps diffs local and costs one
   `DecompressionStream` per block, which browsers and Node both have.
@@ -143,14 +150,8 @@ paragraphs, JSON as it is) and no stream is kept.
 - **Where an image's namespace sits.** Below its collection, `<owner>/data/<collection>/image/<id>`, with the record's
   field holding the path. Recommended so the collection's grant covers its images and the collection's namespace
   stays small.
-- **Stream store.** Postgres in statenet-pg (bytes in 1 MiB rows, so a range reads only the rows it needs) for the
-  hosted stack, files locally; object storage when the bytes outgrow RDS. Keyed by owner and hash, never shared across
-  owners, so one owner's quota and collection never touch another's.
-- **Limits.** 100 MiB per stream and 1 GiB per owner, in place of 10 MiB per file and 100 MiB per app.
 - **SVG.** Converted to shapes by a closed converter (shape elements, groups with transforms, fill and stroke; no
   scripts, styles, `foreignObject` or external references); anything else refused. Not kept as an encoded stream.
-- **Live transport.** WebRTC through a media server beside the node, signalled through the node as messages, not
-  state. Built after step 7, when the node is the browser edge; stages 1 to 3 do not wait for it.
 - **Stage 1 choices made while building it** (stateui-app `src/core/images/`, `src/dom/images/`; stateui-components
   `image`, `paintField`), each open to change:
   - `deflate` is the zlib format (`CompressionStream('deflate')`), not raw deflate. Inflate is fed 1 KiB at a time and

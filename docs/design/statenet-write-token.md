@@ -84,14 +84,11 @@ by the owner's node from each part's `@part`, so no step writes it.
 3. stateui-mcp and Magnetic: parts written as changes to the owner's authority; the agent edge takes a token for a step
    that touches several parts. Then stage 1 of statenet-seed.md is rebuilt on it.
 
-## Proposed, not yet decided
-- **Who acted is not on changes or tokens.** A token names its subject (the device's person), but a change ordered
-  under it, or by the node for a server's step, carries no acting person or agent; audit and history name the owner.
-  Proposed: an `actor` on each change (person or agent id, never a name), set by the node from the session or token,
-  kept in the log and the read model. Until then, a server's write through the node gives no access at all: the
-  node's `write` takes the access it is given and never assumes the address's owner.
-
 ## Decisions
+- Each change carries an `actor` (a person or agent id, never a name), set by the node from the session or token and
+  kept in the log and the read model, so audit and history name who acted, not only the owner (owner, 2026-12-01,
+  accepting the recommendation). Not built yet. Until it is, a server's write through the node gives no access at
+  all: the node's `write` takes the access it is given and never assumes the address's owner.
 - A device holding the write token for a path is the authority for it until the token is returned (owner, 2026-11-29).
 - State lives on the net; the database keeps it durable (owner, 2026-11-29).
 - The part index is derived by the owner's node; steps over several namespaces land whole through the token or the

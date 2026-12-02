@@ -871,6 +871,11 @@ content, not library subjects; they stay in the demo seed.
 ## Decisions
 - The library is complete and found by semantic search across every kind (owner, 2026-11-29: "This should be a
   complete library. We can include semantic search.").
+- A part keeps its last 50 changes (`PART_LOG_LENGTH`) and the body of every released version durably, beside the
+  part by version, so a diff and a derived version's merge read the released body rather than the log, after a rename
+  too (owner, 2026-12-01, accepting the recommendation). Not built yet.
+- An app in a person's or an org's workspace links and copies library parts (owner 4) by address and version range;
+  built before step 7 of the roadmap (owner, 2026-12-01, accepting the recommendation).
 - The library draws on several sources and follows none exactly, and covers science as well as business; all three
   Silverston volumes are used (owner, 2026-11-29: "We don't have to follow Silverston's model exactly").
 - A pattern is a role any kind has, kept in the library's seed owner (owner, 2026-11-29).
@@ -935,7 +940,8 @@ content, not library subjects; they stay in the demo seed.
 - A part that names a missing model, reference set or dataset is saved with a warning; releasing a version refuses
   while any target is missing (owner, 2026-11-29).
 
-## Proposed, not yet decided
+## Accepted as built
+These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still change.
 Choices the build made where the design is silent; each is what the code does now.
 - **First version.** A first release is `1.0.0`, planned with `first: true` and no bump; a derived part's first is
   `<base version>+<owner>.1`.
@@ -965,17 +971,10 @@ Choices the build made where the design is silent; each is what the code does no
   `ui_lens_apply`, `ui_version` (plan, or publish with `publish: true`), `ui_parts_search` (BM25 over models,
   reference sets and lenses) and `ui_model_records` are the rest. `ui_model_write` takes the model keys as top-level
   arguments.
-- **A part's history is 50 changes long.** A part namespace keeps `PART_LOG_LENGTH` (50) changes, so a part written
-  more than 50 times since its release cannot diff against the released body, and its next release is major. A rename
-  keeps `@version`, but the new namespace starts without history, so the same holds after one. Proposed: keep each
-  published version's body durably (beside the part, by version), so a diff and a derived version's merge read the
-  released body rather than the log.
 - **The bundle manifest has no home yet.** A bundle's `fits`, `sources` and parts are defined in
   `stateui-mcp/scripts/library/` and nowhere else: the seed holds part namespaces only, and the build writes no
   manifest (a part's address, version and hash are in its namespace). Proposed: a bundle part, or `fits` on every part
   (stateui-mcp-kinks.md). The preview apps and the `library--preview--theme` theme are not built.
-- **Reading the library from another owner is not wired.** An app in a person's workspace cannot yet link or copy a
-  library part by address and range; the parts are installed at owner 4 only.
 - **The business, science and personal bundles (2026-11-30).** All 48 subjects are written in
   `stateui-mcp/scripts/library/` (`business.mjs` 20, `science.mjs` 13, `personal.mjs` 15, over the shared helpers of
   `kit.mjs`) and released in seed 4, all at 1.0.0 but `science--measurement--logic` at 1.1.0: 714 parts (business 340, science 174, personal 200), 1,025 namespaces
