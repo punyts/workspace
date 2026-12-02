@@ -13,7 +13,7 @@ Today's system is in `knowledge-base/design/stateui-state-sync.md` in AI Minion 
 - **`$` is an owner.** The root of a state tree is an owner id: an unsigned 64-bit integer, registered globally. Only owners are registered; everything below an owner is that owner's business, like a domain name.
 - **Owner kinds.** An owner is a person, a group or a business. Ids are collated so ranges carry meaning; the first 999,999,999 are reserved.
 - **Ids are integers, not strings.** 64 bits to store, index and route on. In code they are `BigInt`; in JSON, the transport and persistence format, they are text that is hydrated to `BigInt`, by the model of the field where there is one.
-- **A person's state is under their own owner id, at the app's path.** There is no persona segment: a person's state for an app is at `[user].apps.[business].[app]`, the same shape as the app's own path with the person as the root (owner, 2026-11-23; [person-state.md](person-state.md)). Personas as named scopes are gone; they may come back as named sets of a person's themes and settings.
+- **A person's state is under their own owner id, at the app's path.** There is no persona segment: a person's state for an app is at `[user].apps.[business].[app]`, the same shape as the app's own path with the person as the root (owner, 2026-11-23; [person-state.md](person-state.md)). Personas as named scopes are gone; they come back as named sets of a person's settings at `[user].settings` ([person-settings.md](person-settings.md)).
 - **Path shape.**
 
 ```

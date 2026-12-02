@@ -28,8 +28,8 @@ Then, answering where a person's state for an app lives:
   app's owner and the app, `{person}.{ownerId}.{appId}`, and the owner's own preview is the key whose person is the
   owner. A binding that gives each person their own records of a model is `scope: "person"`. The run-time tools lose
   their `persona` argument. One person has an app once.
-- **Personas may come back for themes and settings**: a named set of a person's preferences (a theme, a language, a
-  layout) that they switch between. That is a later design, not part of the path.
+- **Personas come back for themes and settings**: a named set of a person's settings that they switch between,
+  designed in [person-settings.md](person-settings.md). It is not part of the path.
 
 ## Stages
 1. statenet-direction.md: the path shape and the rule on persona segments follow the owner's decision. Done with this
@@ -43,8 +43,8 @@ Then, answering where a person's state for an app lives:
    their path; the share and grant code that names personas follows.
 
 ## Open questions
-- A person's settings (theme, language) as state at `<person>/settings`, with personas as named sets of them: to be
-  designed (owner, 2026-12-02).
+- A person's settings (theme, language) as state at `<person>/settings`, with personas as named sets of them:
+  designed on 2026-12-02 in [person-settings.md](person-settings.md).
 
 ## Decisions
 - The person's state uses the app's path under their own owner id, and replaces personas as they are (owner,

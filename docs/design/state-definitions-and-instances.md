@@ -43,6 +43,8 @@ definition itself (person-state.md), using your own app changes it.
 | `$.data` | data, shaped by models; never shadowed |
 | `$.theme`, `$.logic` | themes and shared logic |
 | `$.mounts` | what the owner's state is laid over: definitions, shared data, shared branches |
+| `$.settings` | a person's settings and personas ([person-settings.md](person-settings.md)) |
+| `$.defaults` | an org's defaults for its apps, laid under its members' instances ([instance-layers-and-history.md](instance-layers-and-history.md)) |
 
 ### An app is a composite component
 > If you think about it, an app is like a composite component, it has a state that includes the state of it's
@@ -293,8 +295,8 @@ of the editor (`$.data.chat`, `$.data.inspector`, `$.data.canvas`, …), so the 
 - Peers are the people on the same data, never every user of an app; a person may narrow what they share, never
   widen it.
 - Data is never shadowed: a write to another owner's data goes through to that owner; added fields go to an
-- Metadata on a leaf is a list on the parent; key names stay plain (owner, 2026-12-02, accepting the recommendation).
   extension record, which is deleted with the record it extends.
+- Metadata on a leaf is a list on the parent; key names stay plain (owner, 2026-12-02, accepting the recommendation).
 - Mounts are layered in their order in `$.mounts`; a later mount overrides an earlier one, and a write goes to the
   layer that wins at its path. `$.mounts` is an ordered map, so its keys are never integer-like.
 - No events: components write their own state, and logic reacts to state changes.
@@ -474,7 +476,7 @@ section's `hidden` by its id. Both validate with no warnings, and their tests an
   what a browser kept in `localStorage` before is not read.
 
 ## Open questions
-To be designed (owner, 2026-12-02):
-- Whether an org may lay team defaults between an app's definition and its members' instances.
-- How much history an instance keeps by default, and when the aggregate compacts it.
-- Whether `@transient` values reach the people a branch is shared with live.
+Designed on 2026-12-02 in [instance-layers-and-history.md](instance-layers-and-history.md):
+- Team defaults an org lays between an app's definition and its members' instances: "Team defaults".
+- How much history an instance keeps by default, and when the aggregate compacts it: "History".
+- `@transient` values reaching the people a branch is shared with, live: "`@transient` values reach readers live".
