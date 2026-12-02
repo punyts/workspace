@@ -77,10 +77,10 @@ with 4242.settings
   not show them, and an app reads only their outcome (`$.locale`, `$.theme.active`).
 - Settings follow the layer order: definition, org defaults, settings, the person's instance of the app.
 
-## Proposed, not yet decided
-- **Whether a choice made inside one app wins over the settings there.** Proposed: yes. A theme switch inside an app
+## Decisions
+- **Whether a choice made inside one app wins over the settings there.** Yes (owner, 2026-12-02: "Accept all five recommendations"). A theme switch inside an app
   writes that app's instance, as it does now, and wins in that app only; resetting it returns the app to the
   settings. The alternative, every in-app switch writing `$.settings`, makes one app's dark mode every app's.
-- **Whether the persona in use is per device or follows the person.** Proposed: per device. The `personSettings`
+- **Whether the persona in use is per device or follows the person.** Per device (owner, 2026-12-02: "Accept all five recommendations"). The `personSettings`
   model marks `persona` `@local`, so the work laptop stays on "work" and the phone on "home", and a new device starts
   on the base set. The alternative, one persona for every device at once, makes switching on the phone switch the laptop.

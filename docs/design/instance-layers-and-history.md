@@ -102,12 +102,12 @@ the placement is not seen; the device's IndexedDB store keeps whatever it receiv
   and is never written to disk by any node or device.
 - Loading, replaying or undoing changes still fires no logic.
 
-## Proposed, not yet decided
-- **Whether an org's groups get defaults of their own.** Proposed: not now. One layer per org covers a team of the
+## Decisions
+- **Whether an org's groups get defaults of their own.** Not now (owner, 2026-12-02: "Accept all five recommendations"). One layer per org covers a team of the
   size Magnetic's orgs are; group layers (`<org>/groups/<group>/defaults/<app>`, laid in group order) can follow
   when an org asks for them.
-- **Whether an org may lock a default so members cannot override it.** Proposed: no. A value everyone must have
+- **Whether an org may lock a default so members cannot override it.** No (owner, 2026-12-02: "Accept all five recommendations"). A value everyone must have
   belongs in the definition; defaults stay defaults, as every value of an instance may be overridden (owner,
   2026-11-25).
-- **Whether history is bounded by age as well as count.** Proposed: count only (100). An age limit needs a clock on
+- **Whether history is bounded by age as well as count.** Count only (100) (owner, 2026-12-02: "Accept all five recommendations"). An age limit needs a clock on
   every load and adds a second rule to explain; a person clears history by resetting the app.
