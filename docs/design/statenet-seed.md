@@ -329,7 +329,7 @@ the parts' releases, which consumers depend on by range, and make the export rep
   (`seedFileText`) and the digest, and runs at the end-of-refactor verification. The digest does not cover the tools
   the build runs through (stateui-app, stateui-mcp): a change there that alters a part shows only in
   `library:check`.
-- **Left out.** The preview apps and the `library--preview--theme` theme are not written. The bundles' manifest
+- **Left out.** The preview apps and the `library.preview.theme` theme are not written. The bundles' manifest
   (`fits`, `sources`, which parts a bundle holds) has no home in a seed, whose keys are part keys only; it stays in
   the definitions in `scripts/library/`, and the build does not write it anywhere. Reading the library from another
   owner (by address and range) is not wired yet.

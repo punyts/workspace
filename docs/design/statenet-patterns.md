@@ -201,7 +201,8 @@ remove, wrap and unwrap, convert a unit (from the `reference` units), and comput
 between forms (a sole proprietor's `cashBook` into a small business's `generalLedger`).
 
 ### Where parts are kept
-- Each part is a namespace at `<owner>/<key>/<name>`: `component` for apps, composed components and patterns (one name
+- Each part is a namespace at `<owner>/<key>/<name>`, the name one to four dotted segments whose dots are path steps
+  (`4/model/common.party.person`, [statenet-library.md](statenet-library.md), "Part names"): `component` for apps, composed components and patterns (one name
   across the three), `theme`, `logic`, `model`, `data`. Its state is the part's body as written, so an app's namespace
   is its component tree, with one reserved key, `@part`: `{ id, kind, createdAt }`. The part's revision is the
   namespace's.

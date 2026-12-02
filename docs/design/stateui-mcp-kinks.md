@@ -76,12 +76,14 @@ Found while writing the library's first 28 subjects through the tools (then in a
 - `ui_guide` topic `functions`: agents found the built-in logic functions (`countWhere`, `matches`, `ancestors`,
   `checkDigits` and the rest) only by trying them. Fixed in stateui-mcp: the topic lists every built-in by name
   (`LOGIC_FUNCTION_NAMES`), before the operator's functions.
+- Part names: only `^[a-z][a-z0-9-]{0,62}$`, so a library part's address (`library.model.common.party.party`) had to be
+  carried in a kebab name (`common--party--party`) and mapped back by hand. Decided: dotted names now, while nothing is
+  released (owner, 2026-12-02). Fixed (2026-12-02, stateui-app, statenet, state-sync, stateui-mcp): a part name is one to
+  four dotted segments, a library part's name is its address without `library.<kind>.` (`common.party.party`), and the
+  library seed is rebuilt under those names ([statenet-library.md](statenet-library.md), "Part names").
 
 ### Open
 
-- Part names: only `^[a-z][a-z0-9-]{0,62}$`, so a library part's address (`library.model.common.party.party`) has to be
-  carried in a kebab name (`common--party--party`) and mapped back by hand. Fix: dotted names, or a scope on a part.
-  Decided: dotted names now, while nothing is released (owner, 2026-12-02). Not built yet.
 - Bundles: no part declares a bundle; they are kept beside the parts in a manifest file. A model's `fits` is now a
   header key (below); a bundle part is open.
 - `ui_logic_write`: a module's need names cannot be aliased (SUI-USES-NEEDS), so a module reusable across apps has to

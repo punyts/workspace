@@ -382,3 +382,20 @@ From the owner's answers to the open proposals (each recorded in its design doc'
     both projects (44 passed). The viewport's browser test needed `hand` in its data and passes.
   - Open: after the next deploy an admin sets the operator and privacy contact on Admin, Settings; until then
     `/privacy` answers not found and feedback is not mailed.
+- 2026-12-02: dotted part names built, reviewed once and fixed (statenet-library.md, "Part names" and its As built;
+  stateui-mcp-kinks.md).
+  - A part name is one to four dot-joined segments (`[a-z][A-Za-z0-9-]*`, at most 127 characters); a screen name stays
+    one slug. A library part's name is its address without `library.<kind>.` (`common.party.person`), and the `--`
+    mapping is gone. `ui_version` `from` takes the dotted address, `4/model/<name>` or the library name.
+  - The name's dots are path steps: `addressOfNamespace`, the file storages (`addressOfFolder`) and `fileSeedSource`
+    read every step after the key as the name; a dataset grant's steps after `data` are its name; state-sync's
+    `plainHost` keeps dots. The part repositories refuse a name that nests with another of its key or differs from one
+    only in case.
+  - `seed/4` rebuilt from scratch: 1025 namespaces at `<key>/<scope>.<subject>.<name>.json`, each part at 1.0.0 with
+    the starter id of its new name; `library:check` passes. The system, demo and showcase seeds are unchanged.
+  - The review found that the file storages turned every dot of a folder name into a slash, so the first rebuild
+    wrote nested folders the installer refused; fixed with `addressOfFolder` and a seed test.
+  - Full e2e (both projects, 4 lanes): 391 passed, 43 skipped, none failed.
+  - Open: the inspector graph splits node ids by dots (`viewInfo.ts`); a dotted dataset is labelled whole but its
+    record ids nest one level deeper, display only. The nesting check reads the index, so two concurrent creates of
+    nesting names can both pass.

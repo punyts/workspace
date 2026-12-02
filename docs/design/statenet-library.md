@@ -2,7 +2,7 @@
 
 Status: designed (2026-11-29); the universal and common bundles are built and released at 1.0.0 as the library seed
 (`statenet/seed/4`, 2026-11-30); released bodies and library reading across owners (roadmap items 9 and 10) built
-2026-12-02; the other bundles are not authored yet.
+2026-12-02; dotted part names built 2026-12-02 ("Part names").
 
 Asked for on 2026-11-29: "We'll need to have a full library of patterns to do this, so that's an important step" and
 "This should be a complete library. We can include semantic search. Users will be able to ask for a particular screen or
@@ -80,8 +80,8 @@ before the store existed) diffs against the current body when its hash still mat
 ### Library reading across owners
 Any owner's app may use the library's released parts (owner 4); nobody but owner 4 writes them. A workspace takes a
 library part with `ui_version` and `take`, naming it by address and range in `from`: the dotted form
-`library.model.common.party.person@^1.0.0` (owner `library` or `4`), or the statenet form
-`4/model/common--party--person@^1.0.0`. A name without a range takes the newest release. The library is read only
+`library.model.common.party.person@^1.0.0` (owner `library` or `4`), the statenet form
+`4/model/common.party.person@^1.0.0`, or the library name `common.party.person@^1.0.0` ("Part names"). A name without a range takes the newest release. The library is read only
 through its released bodies: what is not released is not there for anyone else.
 
 - **A link** (`take: 'link'`) is a part of the workspace, under the library part's name, whose body is
@@ -100,6 +100,40 @@ through its released bodies: what is not released is not there for anyone else.
 
 `ui_parts_search` with `library: true` searches the library's newest releases (models, reference sets, lenses, logic,
 patterns and components) and answers each hit's address and version, ready for `from`.
+
+### Part names
+Asked for on 2026-12-02, deciding the kink in [stateui-mcp-kinks.md](stateui-mcp-kinks.md): "dotted names now, while
+nothing is released" (owner, 2026-12-02). Before, a part name was one slug (`^[a-z][a-z0-9-]{0,62}$`), so a library
+part's address was carried as `common--party--person` and mapped back by hand.
+
+- **The rule.** A part name is one to four segments joined by dots. A segment starts with a lower-case letter, followed by
+  letters, digits and dashes; a name is at most 127 characters. `order-form` is a name as before; `common.party.person`
+  and `industry.software.catalog.app` are names. A name never has five or six segments, so it is never read as an
+  address. A screen name stays one segment of lower-case letters, digits and dashes, since it is a key of `$.screens`.
+- **A library part's name is its address** without `library.<kind>.`: `<scope>.<subject>.<name>`, camelCase segments
+  as the address has them. The model `common.party.person` of owner 4 is `library.model.common.party.person`. A
+  workspace's own parts keep plain names, and may be dotted too.
+- **In the statenet** the name is the key of `<owner>/<key>/<name>` (`4/model/common.party.person`). Statenet's paths
+  have only dots between steps, so the name's dots are path steps: the sync namespace is `4.model.common.party.person`
+  and the part's state lies under `$.4.model.common.party.person`. `addressOfNamespace` reads the first two steps as
+  owner and key and the rest as the key name. One part must never lie inside another, so no name may be the dot-prefix
+  of another name of the same key, nor equal another ignoring case (a file store on a case-insensitive disk would join
+  them): `common.party` beside `common.party.person` is refused at create, take and rename. A dataset grant covers
+  the whole dataset, so the steps of its pattern after `data` are the dataset's name. A seed file is
+  `<key>/<name>.json` with the dots kept (`model/common.party.person.json`), and a file storage's folder
+  `<owner>.<key>.<name>` is read back with the name's dots kept.
+- **The `--` mapping is deleted.** `libraryAddressOf` is `library.<kind>.<name>` when that is an address, and
+  `parseLibraryTarget` takes the name out of an address as it stands.
+- **References** name a part by its name, dotted or not, or another owner's by address and range, as before. A taken
+  library part keeps its library name, so what library parts name of each other (`model`, `reference`, `roleOf`,
+  `extends`, `component`, a lens's `from` and `to`) resolves in the workspace as written.
+- **Renames** take any name of the rule that does not nest with another of its key; references are rewritten as before.
+- **`ui_version` `from`** is `library.model.common.party.person@^1.0.0`, `4/model/common.party.person@^1.0.0` or the
+  library name `common.party.person@^1.0.0`; the range is optional.
+- **Search hits** with `library: true` answer the dotted address and version as `from`, and the library name as `name`.
+- **The library seed** is rebuilt under the new names. Every part gets the starter id of its new name and is released at
+  1.0.0 again: nothing was released, so no version history is kept (no migration). The system, demo and showcase seeds
+  name no library part and are unchanged.
 
 ## The model vocabulary
 The catalog describes models in the model format being built in stateui-app.
@@ -1017,12 +1051,11 @@ Choices the build made where the design is silent; each is what the code does no
 - **The bundle manifest has no home yet.** A bundle's `fits`, `sources` and parts are defined in
   `stateui-mcp/scripts/library/` and nowhere else: the seed holds part namespaces only, and the build writes no
   manifest (a part's address, version and hash are in its namespace). Proposed: a bundle part, or `fits` on every part
-  (stateui-mcp-kinks.md). The preview apps and the `library--preview--theme` theme are not built.
+  (stateui-mcp-kinks.md). The preview apps and the `library.preview.theme` theme are not built.
 - **The business, science and personal bundles (2026-11-30).** All 48 subjects are written in
   `stateui-mcp/scripts/library/` (`business.mjs` 20, `science.mjs` 13, `personal.mjs` 15, over the shared helpers of
-  `kit.mjs`) and released in seed 4, all at 1.0.0 but `science--measurement--logic` at 1.1.0: 714 parts (business 340, science 174, personal 200), 1,025 namespaces
-  in all; of the universal and common parts only `common.party`'s sample parties changed (1.1.0, Raj Patel and Dee
-  Walsh added for the lenses' sample records). Choices the catalog leaves open:
+  `kit.mjs`) and released in seed 4, all at 1.0.0 (`science.measurement.logic` was at 1.1.0 until the rename to dotted names released every part at 1.0.0 again): 714 parts (business 340, science 174, personal 200), 1,025 namespaces
+  in all; `common.party`'s sample parties gained Raj Patel and Dee Walsh for the lenses' sample records. Choices the catalog leaves open:
   - Each subject's own screens are 3 to 5 patterns from its **Screens** line; list, detail and form screens stay
     `universal.collection`'s, except where a subject's list is a screen of its own (a table with labelled codes and
     names instead of keys); detail and form screens stay `universal.collection`'s.
@@ -1083,6 +1116,31 @@ Built 2026-12-02 (roadmap items 9 and 10).
   `src/infrastructure/storage/releasedBodyStores.test.ts`; stateui-pg `src/parts/PgReleasedBodies.test.ts`; Magnetic
   `src/server/startMagnetic.test.ts` (the library's bodies in `part_release`, a workspace links a library model).
 
+## As built: part names
+Built 2026-12-02 ("Part names").
+
+- stateui-app: `src/core/blueprint/names.ts` (`isPartName`: one to four dotted segments, at most 127 characters;
+  `isScreenName`: one slug), used by `blueprint/read.ts` and `validate/document.ts` for screens.
+- statenet:
+  - `src/stateui/domain/UiPart.ts` (`partNameProblem`, `screenNameProblem`, `nestedNameProblem`);
+    `use-cases/CreateScreen.ts` and `RenamePart.ts`; `StatenetPartRepository` refuses a nested or case-equal name on
+    create, create-all and rename, as does `testing/InMemoryUiPartRepository.ts`.
+  - `src/mesh/ClientServer.ts` (`addressOfNamespace` joins every step after the key into the name);
+    `src/seed.ts` (a seed path step may hold single dots) and `src/FileNamespaceStorage.ts` (`addressOfFolder`, used by
+    `FileEpochStorage` and `fileSeedSource`); `src/edge/grants/StateGrants.ts` and
+    `src/edge/http/orgSettings.ts` (a dataset grant's steps after `data` are its name).
+  - `src/stateui/application/LibraryReleases.ts` (`libraryAddressOf`; `parseLibraryTarget` answers the library name;
+    the `--` and camel mappings are gone). Tool descriptions in `partTools`, `appTools`, `themeTools` and
+    `libraryTools`, and the `parts` guide topic.
+  - `seed/4` rebuilt from scratch with dotted names, every part at 1.0.0.
+- state-sync: `src/authority/Ownership.ts` keeps dots in a namespace's host label.
+- stateui-mcp: `scripts/library/lib.mjs` (`partName`, `addressOf`), `kit.mjs`, and the dotted names in `personal.mjs`,
+  `science.mjs` and `universal.mjs`.
+- Tests: stateui-app `blueprint.test.ts` and `assemble.test.ts` ("should pass and run the store app with dotted part
+  names"); statenet `UiPart.test.ts`, `StatenetPartRepository.test.ts` (nested names), `mesh/clientServer.test.ts`,
+  `edge/grants/StateGrants.test.ts`, `seed.test.ts` (a dotted name read from a data folder); state-sync `Ownership.test.ts`; stateui-mcp `test/library.test.ts`
+  and `test/libraryTake.test.ts`; stateui-pg `src/serve/server/startEdge.test.ts`.
+
 ## Accepted as built: taking library parts
 Choices the build made, accepted as built (owner, 2026-12-02: "Accept all as built").
 - **Dependencies are linked, also for a copy.** Copying a part links what it names; only datasets are copied, never
@@ -1094,7 +1152,7 @@ Choices the build made, accepted as built (owner, 2026-12-02: "Accept all as bui
   link are not told when the library publishes.
 - **A crash between a release's save and its keep** loses that kept body; the next release then diffs against the
   current body when it is unchanged, and is planned major otherwise.
-- **A copy of a library part whose name is not dotted-addressable** is released without a base.
+- **A copy of a library part whose name is not three segments** (`<scope>.<subject>.<name>`), and so no address, is released without a base.
 - **A write to a linked part is refused with `SUI-VERSION-LINKED`** (stateui-app's error catalog).
 - **A take that fails after it created what the part needs** (a conflict or an invalid merge on the part itself) leaves
   those created links in place.
