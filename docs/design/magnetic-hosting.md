@@ -197,7 +197,7 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
     first use into the `models` volume. Checked in the local stack: `migrate` makes the index of
     `Xenova/all-MiniLM-L6-v2`, the servers embed with it, and each uses about 300 MB. The image is 2.05 GB.
   - **Two servers starting at once raced** to make Magnetic's own apps on the first request: one `/signin` failed
-    with a revision conflict. They are now made under a Postgres advisory lock (`magnetic/src/storage/exclusive.ts`):
+    with a revision conflict. They are now made under a Postgres advisory lock (`statenet-pg/src/edge/storage/exclusive.ts`):
     one key for the system workspace (the page apps and the default editor, which share the theme) and one per person
     (their editor and home app). A server checks without the lock, and only when the app looks missing or old takes
     it, reads the parts again past its own index, and makes the app if it is still needed. `startupRace.test.ts`

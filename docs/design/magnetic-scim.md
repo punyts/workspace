@@ -119,7 +119,7 @@ SCIM id as the target); `member.provisioned` (a link that made a membership) and
 SCIM). Details name what changed (`active`, `members` added and removed by count), never names or emails.
 
 ## Code
-- `src/orgs/Scim.ts`: `OrgScim` (`status`, `isOn`, `enable`, `replaceToken`, `disable`, `accepts`) for the owner's
+- `statenet-pg/src/edge/orgs/Scim.ts`: `OrgScim` (`status`, `isOn`, `enable`, `replaceToken`, `disable`, `accepts`) for the owner's
   settings and the bearer check, and `ScimDirectory` for the user and group operations over the tables, one
   transaction each, and the link at sign-in (`signedIn`).
 - `src/scim/` for the protocol: `schemas.ts` (the resource shapes and the three discovery documents), `filter.ts` (the
@@ -150,12 +150,12 @@ SCIM). Details name what changed (`active`, `members` added and removed by count
 ## As built
 - `magnetic/migrations/0001_baseline.sql`: `org_scim`, `scim_user`, `scim_group_member`; `org_group` gains `scim`,
   `external_id`, `updated_at`.
-- `magnetic/src/scim/filter.ts`, `schemas.ts`, `patch.ts`; `magnetic/src/orgs/Scim.ts`; `magnetic/src/orgs/Orgs.ts`
-  (`SCIM_MEMBER`, `SCIM_GROUP`, `scimHolds`, `dropMember`); `magnetic/src/orgs/SignInRules.ts`.
+- `statenet/src/edge/scim/filter.ts`, `schemas.ts`, `patch.ts`; `statenet-pg/src/edge/orgs/Scim.ts`; `statenet-pg/src/edge/orgs/Orgs.ts`
+  (`SCIM_MEMBER`, `SCIM_GROUP`, `scimHolds`, `dropMember`); `statenet-pg/src/edge/orgs/SignInRules.ts`.
 - `magnetic/src/server/scimRoutes.ts`, wired before the org routes in `startMagnetic.ts`; the owner's actions
   `scimOn`, `scimToken`, `scimOff` in `orgSettingsRoutes.ts`; the section and labels in `http/orgSettings.ts`, texts
   in `http/orgText.ts` (en, de, fr, es).
-- Tests: `src/scim/filter.test.ts`, `src/scim/patch.test.ts`; `src/server/scim.test.ts` (owner-only, the token once and
+- Tests: `statenet/src/edge/scim/filter.test.ts`, `statenet/src/edge/scim/patch.test.ts`; `src/server/scim.test.ts` (owner-only, the token once and
   for one org, discovery, 401s; held until sign-in then a member with pushed groups; linked at once, not removable by an
   admin, cannot leave; refusals of an outside email, a duplicate, a missing email, a filter and a body type; PATCH in
   Entra's and Okta's forms, PUT and DELETE remove and rejoin; the last owner; groups pushed, renamed, members by both

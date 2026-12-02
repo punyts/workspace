@@ -1,0 +1,20 @@
+# The database for development and tests: Postgres 16 with pgvector, on port 5433 so it never meets another Postgres.
+# Start it with `npm run db` from the workspace (`npm run db:reset` deletes the volume and starts it empty); the data
+# stays in the `magnetic-db` volume of the `magnetic` project. The statenet, its browser edge's stores, stateui-pg and
+# Magnetic use it.
+name: magnetic
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: magnetic
+      POSTGRES_PASSWORD: magnetic
+      POSTGRES_DB: magnetic
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - magnetic-db:/var/lib/postgresql/data
+      # The extensions the migrations need, made when the volume is new
+      - ./initdb/extensions.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
+volumes:
+  magnetic-db:

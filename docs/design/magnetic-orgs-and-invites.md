@@ -100,7 +100,7 @@ notice and the agent use ring stay as they are.
 ## As built
 - `magnetic/migrations/0001_baseline.sql`: `org.created_by` and `org_invite.created_by` may be null (made or
   invited by the server).
-- `magnetic/src/orgs/ServerOrgs.ts`: `ensureServerOrgs` (before the pages are made) and `inviteServerAdmins` (once
+- `statenet-pg/src/edge/orgs/ServerOrgs.ts`: `ensureServerOrgs` (before the pages are made) and `inviteServerAdmins` (once
   the server's address is known), both under the advisory lock `server-orgs`. `MAGNETIC` in `Orgs.ts` and
   `Policies.ts` is the server as actor; `Orgs.bySlug`, `Orgs.unasked`, `Orgs.invitation`.
 - `magnetic/src/server/options.ts` and `src/cli.ts`: `--internal-org`, `--internal-budget`, `--beta-budget`.
@@ -111,7 +111,7 @@ notice and the agent use ring stay as they are.
   in ten minutes per server); `/new` in the org; org apps the person edits or manages on Your apps, with the org's
   name in the note; `GET /edit/<id>/share` answers `org`, `POST /edit/<id>/share/org` sets org public; the pages
   workspace is the company org's.
-- `magnetic/src/mail/Mailer.ts`: `signInLink`. The editor's Share sheet has the org public switch (`orgOpen`,
+- `statenet/src/edge/mail/Mailer.ts`: `signInLink`. The editor's Share sheet has the org public switch (`orgOpen`,
   `src/editor/EditorApp.ts`, `src/http/shell.ts`).
 - Removed: Start the beta (`POST /admin/beta`, `Beta.start`), the beta page's Join button, and joining the beta at
   sign-in.
@@ -126,5 +126,5 @@ notice and the agent use ring stay as they are.
 - `src/server/beta.test.ts`: the beta org made at start, the admin invited as owner, joining by opening the link,
   nobody joined at sign-in.
 - `src/server/enterprise.test.ts`: `/new` in the org, refused to a member.
-- `src/accounts/accounts.test.ts`: one account per verified address.
+- `statenet-pg/src/edge/accounts/accounts.test.ts`: one account per verified address.
 - `src/server/options.test.ts`; `e2e/signin.spec.ts`, `e2e/errors.spec.ts`.

@@ -56,10 +56,10 @@ Status: built (see "As built"). Follows M8's "Not in M8": "Paying for more agent
   and its signed webhook, the balance after it, and a refund.
 
 ## As built
-- `magnetic/src/billing/Stripe.ts`: the checkout session and the webhook's events, with the signature check
+- `statenet/src/edge/billing/Stripe.ts`: the checkout session and the webhook's events, with the signature check
   (`signatureOf` makes one, for tests and the stand-in).
-- `magnetic/src/billing/Credits.ts` and `agent_credit` in `magnetic/migrations/0001_baseline.sql`: the ledger.
-- `magnetic/src/agent/Budgets.ts`: `spent()` has `bought`; `check()` adds it to the allowance and lets paid use past
+- `statenet-pg/src/edge/billing/Credits.ts` and `agent_credit` in `magnetic/migrations/0001_baseline.sql`: the ledger.
+- `statenet-pg/src/edge/agent/Budgets.ts`: `spent()` has `bought`; `check()` adds it to the allowance and lets paid use past
   the daily and monthly limits.
 - `magnetic/src/server/billingRoutes.ts`, `src/http/billingPage.ts`, `src/http/billingText.ts`: the page and the
   webhook. The page's `form-action` also allows Stripe's checkout origin, so its form can go on to Stripe.

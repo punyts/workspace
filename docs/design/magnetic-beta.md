@@ -62,9 +62,9 @@ contact them when we do the next beta test." That is **Signing up** below; it ch
   `MAGNETIC_SECRET_KEY`.
 
 ## As built
-- `magnetic/src/beta/Beta.ts`: the code, the status, joining, and a person's place. The org is made by
-  `magnetic/src/orgs/ServerOrgs.ts` at start.
-- `magnetic/src/agent/Budgets.ts`: the allowance by beta place, and the refusals.
+- `statenet-pg/src/edge/beta/Beta.ts`: the code, the status, joining, and a person's place. The org is made by
+  `statenet-pg/src/edge/orgs/ServerOrgs.ts` at start.
+- `statenet-pg/src/edge/agent/Budgets.ts`: the allowance by beta place, and the refusals.
 - `magnetic/src/server/betaRoutes.ts` and `magnetic/src/http/betaPage.ts`: `/beta/<code>`, in four languages.
 - Admin: the link on the overview; "Beta place n" and the free use by place on People.
 - The Agent use page says the beta is full, or that free use comes with the invite link.
@@ -77,7 +77,7 @@ contact them when we do the next beta test." That is **Signing up** below; it ch
 - From the workspace: `npm run magnetic:beta` (`--seed beta`) and `npm run magnetic:beta-full` (`--seed beta-full`),
   with `--migrate`, `--mock-provider` and `--mock-agent`; their settings are in `magnetic/beta.dev.env`, the host's
   beta (org `beta`, $5 each for 100 places, no daily limit, $500 a month) with a development secret key and `hash`
-  embedding. `npm run magnetic:reset` deletes the local database volume and starts it empty.
+  embedding. `npm run db:reset` deletes the local database volume and starts it empty.
 - The sign-in page has a button for each persona:
   - Avery, the admin who runs the beta (owns the org, opens `/admin`);
   - Nell, who has never signed in and takes a place on first sign-in (fresh only after a reset);

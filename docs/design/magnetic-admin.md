@@ -41,7 +41,7 @@ the top: Overview, Feedback, People, Your apps.
 - Deleting people, or making someone an admin from the page: that is the environment's job.
 
 ## As built
-- `magnetic/src/admin/Admin.ts`: `AdminList` (who is an admin) and `Admin` (the numbers, people, feedback, gifts).
+- `statenet-pg/src/edge/admin/Admin.ts`: `AdminList` (who is an admin) and `Admin` (the numbers, people, feedback, gifts).
 - `magnetic/src/server/adminRoutes.ts`: the routes; `magnetic/src/http/adminPage.ts`: the pages.
 - `magnetic/migrations/0001_baseline.sql`: feedback's status, the `gift` kind, the note and who gave it.
 - `MAGNETIC_ADMIN_EMAILS` in `magnetic/src/server/options.ts`; `infra/aws/host-deploy.sh` sets it.

@@ -221,13 +221,13 @@ S14a (2026-11-22):
 
 S14b (2026-11-22):
 - Magnetic `migrations/0001_baseline.sql`: the `permission` table.
-- `src/permissions/Permissions.ts`: `make` (parent live, same owner, `patternContains`, rights a subset, `until` cut,
+- `statenet-pg/src/edge/permissions/Permissions.ts`: `make` (parent live, same owner, `patternContains`, rights a subset, `until` cut,
   `MAX_DEPTH` 8), `revoke` (with everything passed on), `holder` (a person's subjects: number, org members and roles,
-  groups, `everyone`), `allows`. Test: `src/permissions/Permissions.test.ts`.
+  groups, `everyone`), `allows`. Test: `statenet-pg/src/edge/permissions/Permissions.test.ts`.
 - Over it: `src/orgs/AppAccess.ts`, `Orgs.ts` (admins entry, a leaving member's entries revoked), `Scim.ts`,
-  `Lifecycle.ts` (export `magnetic-org-export/3`), `src/sharing/Grants.ts` (links, `opened` entries),
+  `Lifecycle.ts` (export `magnetic-org-export/3`), `statenet-pg/src/edge/sharing/Grants.ts` (links, `opened` entries),
   `ShareAnswers.ts`, `src/grants/StateGrants.ts` (shares, passed-on, dataset shares, org-read, tokens),
-  `src/storage/importFiles.ts`. Tests: `src/sharing/Grants.test.ts`, `src/server/grants.test.ts`,
+  `src/storage/importFiles.ts`. Tests: `statenet-pg/src/edge/sharing/Grants.test.ts`, `src/server/grants.test.ts`,
   `src/server/scim.test.ts`, `src/sharing/sharedData.test.ts`.
 - Shared by me: `src/http/orgSettings.ts` (`sharedPage` over entries), `src/http/orgText.ts`,
   `src/server/grantRoutes.ts` (`namesOf`).

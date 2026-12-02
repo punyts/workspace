@@ -572,8 +572,8 @@ person's own workspace and an org's workspace go by the person's and the org's n
   is addressed half by id and half by number; an id looked up that is no owner's goes by itself. `nameOf`,
   `idOfName`, `address` and `addressById` convert grants' names and addresses either way.
 - **Magnetic** `StateGrants` issues, checks, lists and revokes by numbers and gives its callers ids back; key
-  rotation, the grant routes, the support list (`src/orgs/Instances.ts`), retention (`src/orgs/Policies.ts`), an
-  org's read revoked when a member leaves (`src/orgs/Orgs.ts`), the person's apps list and the statenet node use the
+  rotation, the grant routes, the support list (`src/orgs/Instances.ts`), retention (`statenet-pg/src/edge/orgs/Policies.ts`), an
+  org's read revoked when a member leaves (`statenet-pg/src/edge/orgs/Orgs.ts`), the person's apps list and the statenet node use the
   numbers. `startMagnetic` hands one `OwnerNumbers` to all of them, to stateui-mcp's `createServices` and to
   stateui-pg's storage, and `RunningMagnetic.owners` exposes it.
 - Checked: stateui-mcp 1086, stateui-pg 57, statenet 65, Magnetic 284 unit tests.
@@ -637,7 +637,7 @@ person's own workspace and an org's workspace go by the person's and the org's n
   `node:https`, the pages and sockets on the main port and the runtime frame on the runtime port, both origins named
   `https://<Host>:<port>` for its requests. `isNetworkRequest` (the socket is TLS) and `networkOrigin` are exported.
 - **Magnetic**:
-  - `src/server/localTls.ts`: `makeCertificateAuthority`, `issueServerCertificate` (X.509 v3 written as DER, ECDSA
+  - `statenet/src/edge/http/localTls.ts`: `makeCertificateAuthority`, `issueServerCertificate` (X.509 v3 written as DER, ECDSA
     P-256 with SHA-256; the authority 10 years, a server certificate 397 days with its names as subject alternative
     names and `serverAuth`), `localTls(dir, machine, names)` and `localSecretKey(dataDir)`.
   - Options `--network-host`, `--tls-cert`, `--tls-key` (`MAGNETIC_NETWORK_HOST`, `MAGNETIC_TLS_CERT`,
@@ -648,7 +648,7 @@ person's own workspace and an org's workspace go by the person's and the org's n
   - `startMagnetic` takes `network`; `fromNetwork(request)` drives the sign-in page (no providers, development users or
     work email, the notice how to sign in), the 403 at `/signin/dev`, Secure cookies and the runtime origin's scheme.
     `RunningMagnetic.networkOrigin`.
-  - `src/accounts/DeviceLinks.ts` and `device_link` in `migrations/0001_baseline.sql`; routes `GET /settings/device`
+  - `statenet-pg/src/edge/accounts/DeviceLinks.ts` and `device_link` in `migrations/0001_baseline.sql`; routes `GET /settings/device`
     (the link page), `GET /signin/link/<token>` (the sign-in page with one "Continue as" button) and `POST
     /signin/link`. Your apps has the `device` link beside Data. Texts in English, German, French and Spanish.
   - The beta's gate on `/signin/sso` and the work-email field is gone; `docs/design/magnetic-beta.md` says so.
@@ -672,7 +672,7 @@ person's own workspace and an org's workspace go by the person's and the org's n
 - **Magnetic**:
   - `migrations/0001_baseline.sql`: `agent_code` (an ask, then its code, ten minutes) and `agent_token` (access and
     refresh hashes), both referencing the person and the approving `session` row, deleted with it.
-  - `src/accounts/AgentTokens.ts`: `ask`, `allow` (once, from the same session), `exchange` (the code taken once, the
+  - `statenet-pg/src/edge/accounts/AgentTokens.ts`: `ask`, `allow` (once, from the same session), `exchange` (the code taken once, the
     redirect and the challenge checked), `refresh` (taken once, a new pair), `find`; `isLoopbackRedirect`, `isAgentAsk`.
   - `src/agent/agentRoutes.ts`: `GET /agent/authorize`, `GET /agent/allow/<id>`, `POST /agent/token`,
     `GET /agent/tools` and `POST /agent/call` (Bearer; 401 with `WWW-Authenticate` when refused). The calls run in the
@@ -713,18 +713,18 @@ person's own workspace and an org's workspace go by the person's and the org's n
     certificates, the email attribute, `enabled`, `fetched_at`, `fetch_error`), `saml_request` (one sign-in: the
     browser's key hash, `next`, ten minutes, then the subject and profile once answered) and `saml_assertion` (hashes
     of assertions taken, until they expire).
-  - `src/auth/samlMetadata.ts`: `parseIdpMetadata` (an `EntityDescriptor` or the first identity provider of an
+  - `statenet/src/edge/auth/samlMetadata.ts`: `parseIdpMetadata` (an `EntityDescriptor` or the first identity provider of an
     `EntitiesDescriptor`; the HTTP-Redirect sign-in URL; signing certificates; a document type declaration refused),
     `fetchIdpMetadata` (https, or http on loopback; ten seconds; 1 MB, counted as it streams).
-  - `src/auth/SamlSignIn.ts`: `start`, `answer`, `finish`, and the cache node-saml keeps requests and assertions in,
+  - `statenet-pg/src/edge/auth/SamlSignIn.ts`: `start`, `answer`, `finish`, and the cache node-saml keeps requests and assertions in,
     over those tables. `samlProfileOf` reads the email from the named attribute, the usual ones, or an email NameID.
-  - `src/orgs/Saml.ts`: `OrgSaml` (`get` for admins, `set` for owners, `provider`, `refreshDue`);
-    `samlIdentityProvider`. `src/orgs/Sso.ts` switches SAML off when OpenID Connect is switched on.
+  - `statenet-pg/src/edge/orgs/Saml.ts`: `OrgSaml` (`get` for admins, `set` for owners, `provider`, `refreshDue`);
+    `samlIdentityProvider`. `statenet-pg/src/edge/orgs/Sso.ts` switches SAML off when OpenID Connect is switched on.
   - Routes: `GET|POST /orgs/<id>/saml`, the settings page's SAML section (action `saml`), `POST /auth/saml/<orgId>`
     and `GET /auth/saml/<orgId>/finish`; `/signin/sso` tries the org's SAML provider first. `completeSignIn` is the
     rules, the account, the beta, the audit and the session, shared with OpenID Connect. Metadata a day old is read
     again by an hourly sweep. Texts `orgs.saml*`, `metadata*`, `emailAttribute` in four languages.
-  - `src/testing/mockSamlProvider.ts`: a provider on loopback with metadata, a sign-in URL that reads the request,
+  - `statenet/src/edge/testing/mockSamlProvider.ts`: a provider on loopback with metadata, a sign-in URL that reads the request,
     and answers signed with an RSA key whose certificate `issueSigningCertificate` (`localTls.ts`) makes; it can
     answer unsigned, expired, for another audience, signed with another key or from another issuer.
 - **stateui-mcp**: `startHttpServer`'s `crossOriginPost(path)`, so the provider's post from its own site reaches the

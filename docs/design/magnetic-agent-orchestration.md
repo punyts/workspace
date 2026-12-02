@@ -511,7 +511,7 @@ passed when that file was run again. No browser spec drives a web turn: the e2e 
 `--agent-web`.
 
 **W1 to W3, web fetch, web search, domains per org** (`src/agent/webTools.ts`, `src/agent/AgentTurns.ts`,
-`src/agent/instructions.ts`, `src/agent/Budgets.ts`, `migrations/0001_baseline.sql`, `src/orgs/Policies.ts`,
+`src/agent/instructions.ts`, `statenet-pg/src/edge/agent/Budgets.ts`, `migrations/0001_baseline.sql`, `statenet-pg/src/edge/orgs/Policies.ts`,
 `src/http/orgSettings.ts`, `src/http/orgText.ts`, `src/http/pages.ts`, `src/server/orgSettingsRoutes.ts`,
 `src/server/options.ts`, `src/server/startMagnetic.ts`, `src/cli.ts`, `src/testing/mockAgentModel.ts`, README,
 CHANGELOG).
@@ -527,7 +527,7 @@ CHANGELOG).
   access" (web calls as tool lines, a failed error result, `pause_turn`, a result in the next answer, searches charged,
   reports with the host only; Haiku's basic versions; an org with `agentWeb` off and with sites; web calls reaching
   the tool-call limit; the container sent back with the same tools; `echoable` after a fallback block; a call with no
-  result closed as failed); `src/agent/Budgets.test.ts` (the search price); `src/server/orgSettings.test.ts` (the
+  result closed as failed); `statenet-pg/src/edge/agent/Budgets.test.ts` (the search price); `src/server/orgSettings.test.ts` (the
   switch, the sites, `xn--` names, failing closed); `src/http/pages.test.ts` (the text box);
   `src/testing/mockAgentModel.test.ts` (the canned fetch, `url_not_allowed`).
 
@@ -552,9 +552,9 @@ hidden until a turn reaches a limit and named in every language" in `src/editor/
 its last answer at the length limit when the request says keep going" in `src/testing/mockAgentModel.test.ts`; "a turn
 that reaches a limit offers Continue, which carries on with a fixed request" in `e2e/editor.spec.ts`.
 
-**Improvement 4, prices** (`src/agent/Budgets.ts`: `MODEL_PRICES`, `ModelPrice.longPrompt`, `UNLISTED_PRICE`,
+**Improvement 4, prices** (`statenet-pg/src/edge/agent/Budgets.ts`: `MODEL_PRICES`, `ModelPrice.longPrompt`, `UNLISTED_PRICE`,
 `ledgerTokens`; `src/agent/AgentModel.ts`: `withPartialAnswer`, `partialAnswerOf`, `partialModel`;
-`src/agent/AgentTurns.ts`: the partial charge, `spentOut`). Tests: in `src/agent/Budgets.test.ts`, "should keep each
+`src/agent/AgentTurns.ts`: the partial charge, `spentOut`). Tests: in `statenet-pg/src/edge/agent/Budgets.test.ts`, "should keep each
 model's prices as the pricing page lists them", "should price a Haiku request whose prompt passes 100,000 tokens …",
 "should price a request with iterations as the sum of them …", "should price a model without a row at or above every
 listed model and tier, in each column" and "should keep in the ledger the tokens of every iteration of a request, as

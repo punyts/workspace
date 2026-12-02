@@ -7,7 +7,7 @@ some things behind", and then "Do it all".
 
 ## Why
 
-Sharing an app (`use`, `view` and `remix` links, `src/sharing/Grants.ts`) left three things behind:
+Sharing an app (`use`, `view` and `remix` links, `statenet-pg/src/edge/sharing/Grants.ts`) left three things behind:
 
 - **Deleting an app kept other people's state of it and its links.** `DeletePart` stops every running instance of the
   app, but removes only the owner's own (`instances.reset`, the key whose person is the owner). Each person who used it through a
@@ -69,11 +69,11 @@ Sharing an app (`use`, `view` and `remix` links, `src/sharing/Grants.ts`) left t
 - **stateui-pg**: `removeApp` in `pgWorkspaceStorage` (`src/workspace/PgWorkspaceStorage.ts`). Test:
   `src/workspace/workspaceStorage.test.ts` ("should remove every persona's instance of an app with removeApp, and keep
   the other apps'").
-- **Magnetic**: `Grants.revokeApp` and `SharedAccess.usedBefore` (`src/sharing/Grants.ts`); in
+- **Magnetic**: `Grants.revokeApp` and `SharedAccess.usedBefore` (`statenet-pg/src/edge/sharing/Grants.ts`); in
   `src/server/startMagnetic.ts` the wrapped storage and `appDeleted`, `REVOKED_TITLE`, the revoked link page, and
   `sharedTenant`'s `forget`; `link.revokedTitle` in `src/http/text.ts`. Tests: `src/server/sharing.test.ts` ("should
   name a revoked app neither on its link page nor on its own page", "should have the browser delete a person's own
   instance when their use link is revoked and a view link is left", "should revoke the links of a deleted app and
-  remove each person's instance of it"), `src/sharing/Grants.test.ts` ("should prefer a live use link to a view link,
+  remove each person's instance of it"), `statenet-pg/src/edge/sharing/Grants.test.ts` ("should prefer a live use link to a view link,
   mark a view left after a revoked use, and fall back to a revoked one", "should revoke every live link of an app with
   revokeApp, and answer only those").

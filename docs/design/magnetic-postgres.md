@@ -68,7 +68,7 @@ These pieces are new:
   (policies, audit details, tool lines) are `jsonb`, as their order means nothing.
 - The local stateui-mcp server (`npm run mcp`, Claude Code's MCP server) keeps its file adapters. It has one owner on
   one machine and no reason to need a database. Only Magnetic moves.
-- Development: `npm run magnetic:db` starts the database in Docker (`magnetic/docker-compose.yml`), and
+- Development: `npm run db` starts the database in Docker (`docker/db.compose.yml`), and
   `npm run magnetic` points at it. The tests need a database too: they read `PUNYTS_TEST_DATABASE_URL` and give each
   test file its own schema, dropped afterwards, so files run in parallel.
 
@@ -403,7 +403,7 @@ Built on `feature/postgres` in the workspace, `magnetic` and `stateui-mcp`, and 
 - `stateui-pg`: `createDatabase` (one pool; `transaction(work, { workspaceIds })` sets `app.workspace_ids` for
   row-level security), the migrator (numbered SQL files per owner, each in its own transaction, under an advisory lock;
   `assertMigrated` refuses a database that is behind) and `createTestDatabase` (a schema per test file). The tests use
-  `PUNYTS_TEST_DATABASE_URL`, or the database `npm run magnetic:db` starts (port 5433).
+  `PUNYTS_TEST_DATABASE_URL`, or the database `npm run db` starts (port 5433).
 - Magnetic: users, identities, sessions, links, the spend ledger (`agent_request`), chats, preferences and the stamps
   of Magnetic's own apps in `migrations/0001_baseline.sql`; the JSON stores are gone. Commands `serve`, `migrate`,
   `import` (from an earlier file data folder, idempotent) and `--migrate` for development.

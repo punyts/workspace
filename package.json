@@ -36,7 +36,7 @@
         "mcp:stdio": "npm run start -w @punyts/stateui-mcp",
         "mcp:build": "node bin/workspace.mjs run build core expression state state-sync statenet stateui stateui-3d stateui-app stateui-components stateui-mcp && npm run build:runtime-bundle -w @punyts/stateui-app",
         "magnetic": "npm run start -w @punyts/magnetic -- --database-url postgres://magnetic:magnetic@127.0.0.1:5433/magnetic --migrate --dev-user alice --dev-user bob --mock-provider --mock-agent",
-        "magnetic:db": "docker compose -f magnetic/docker-compose.yml up -d",
+        "db": "docker compose -f docker/db.compose.yml up -d",
         "magnetic:migrate": "npm run start -w @punyts/magnetic -- migrate --database-url postgres://magnetic:magnetic@127.0.0.1:5433/magnetic",
         "magnetic:build": "node bin/workspace.mjs run build core expression state state-sync statenet statenet-pg stateui stateui-3d stateui-app stateui-components stateui-mcp stateui-pg magnetic && npm run build:runtime-bundle -w @punyts/stateui-app",
         "ui:build": "node bin/workspace.mjs run build stateui stateui-app stateui-components stateui-mcp stateui-pg magnetic && npm run build:runtime-bundle -w @punyts/stateui-app",
@@ -44,6 +44,6 @@
         "magnetic:live": "npm run start:live -w @punyts/magnetic -- --database-url postgres://magnetic:magnetic@127.0.0.1:5433/magnetic --migrate --dev-user alice --dev-user bob --mock-provider",
         "magnetic:beta": "npm run start:beta -w @punyts/magnetic -- --database-url postgres://magnetic:magnetic@127.0.0.1:5433/magnetic --migrate --seed beta --mock-provider --mock-agent",
         "magnetic:beta-full": "npm run start:beta -w @punyts/magnetic -- --database-url postgres://magnetic:magnetic@127.0.0.1:5433/magnetic --migrate --seed beta-full --mock-provider --mock-agent",
-        "magnetic:reset": "docker compose -f magnetic/docker-compose.yml down -v && docker compose -f magnetic/docker-compose.yml up -d"
+        "db:reset": "docker compose -f docker/db.compose.yml down -v && docker compose -f docker/db.compose.yml up -d"
     }
 }

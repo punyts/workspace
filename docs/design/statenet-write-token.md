@@ -136,7 +136,7 @@ or device sends decides it.
     of its own (it loads and saves stored namespaces through the aggregate, whose logs keep their actors), and
     `src/orgs/Instances.ts` and `src/orgs/Lifecycle.ts` only read through `PgStateStore`, so neither has an actor to
     pass. Tests: `src/server/writeTokens.test.ts` ("should log a person's device's changes as the person's, and an
-    agent's as the agent's"), `src/accounts/agentTokens.test.ts`.
+    agent's as the agent's"), `statenet-pg/src/edge/accounts/agentTokens.test.ts`.
   - stateui-pg `src/parts/partReadModel.ts`: `part.updated_by` is the actor of the newest change of the save that
     wrote the row; a save without changes keeps it. Test: `src/parts/partChanges.test.ts`.
   - The client protocol's subjects are owner numbers in Magnetic (`OwnerNumbers.nameOf`), so actors are ids; an

@@ -82,6 +82,6 @@ Each library's README has a "Reporting" section with its categories; its CHANGEL
   `src/config/reporter.ts`. Test: `test/reporting.test.ts`.
 - **stateui-pg**: `stateui-pg.query`, `.transaction`, `.migrate`, `.lock`, `.changes`. Test: `src/db/reporting.test.ts`.
 - **magnetic**: `magnetic.http`, `.signin`, `.agent`, `.budget`, `.pages`, `.statenet`, `.storage`, `.billing`, `.scim`;
-  `--report` / `PUNYTS_REPORT` and `listenToLibraries()` in `src/server/reporting.ts`. Tests:
+  `--report` / `PUNYTS_REPORT` and `listenToLibraries()` in `statenet/src/edge/http/reporting.ts`. Tests:
   `src/server/reporting.test.ts`, `src/server/options.test.ts`. The e2e server logs every category to
   `e2e-logs/server.log` and the pages' console to `e2e-logs/browser.log` (`MAGNETIC_E2E_REPORT` narrows them).

@@ -296,7 +296,7 @@ B4e (2026-11-20):
   `boardOrigin`, the document passed to `mounted`), `src/http/screens.ts` (`boardMounted`, `boardDisposed`),
   `src/http/inspect.ts` and `src/http/views.ts` (the layers in the board page, `VIEWS_LAYERS_CSS`, the pages
   taken from the shell, `says` writing Statenet's or the shown page's status), `src/statenet/StatenetPage.ts`
-  (`status`, `refusal`), `src/server/startMagnetic.ts` (`/assets/layers.css`), `src/storage/exclusive.ts`
+  (`status`, `refusal`), `src/server/startMagnetic.ts` (`/assets/layers.css`), `statenet-pg/src/edge/storage/exclusive.ts`
   (callers of one key queue on their server before taking a connection: the editor asks for its pages at once).
 - The sizes in one document: the editor's stage is the window less its border, and the board's and Statenet's
   canvases the window less the stage's, frame's and page's borders, so neither page scrolls; the editor's mount

@@ -26,15 +26,15 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 | expression | text expressions → AST → `execute(ctx)` | the only way StateUI evaluates code |
 | state | proxy store: links, aliases, `protect`, `PathIndex` | |
 | state-sync | changes, protocol, sync client; `./authority` subpath (Node) | `test:browser` is separate from `test` |
-| statenet | WebSocket sync service, mesh, relays, certificates, write tokens; bins `statenet`, `statenet-relay` | binds loopback only |
-| statenet-pg | statenet's Postgres persistence: database, migrator, roles, state, directory, epoch and request storage | tests need Postgres; no StateUI imports |
+| statenet | WebSocket sync service, mesh, relays, certificates, write tokens; the browser edge (`./edge`: sign-in, SCIM, mail, Stripe; Node only); bins `statenet`, `statenet-relay` | binds loopback only; imports no statenet-pg or StateUI |
+| statenet-pg | statenet's Postgres persistence: database, migrator, roles, state, directory, epoch and request storage; the edge's stores (`./edge`, `STATENET_EDGE_MIGRATIONS`) | tests need Postgres; no StateUI imports |
 | stateui | reactive custom elements over state; `{{ }}`, `repeat`, `if`, `key` | depends only on state, expression, core |
 | stateui-3d | three.js renderer for `scene3d`, a lazy runtime chunk | must not depend on `@punyts/stateui-*` |
 | stateui-app | documents, validation, logic engine, mount/runtime, build CLI, runtime bundle | `/core` is DOM-free |
 | stateui-components | the component library, screen patterns, presets, icons | builds against stateui-app's `dist` and vice versa |
 | stateui-mcp | MCP server for building apps (stdio), use cases, preview/view host | stdout is the protocol: log to stderr |
 | stateui-pg | Postgres storage for stateui-mcp's part workspace and embeddings, over statenet-pg | tests need Postgres |
-| magnetic | the app builder (see `magnetic/CLAUDE.md`) | |
+| magnetic | the app builder (see `magnetic/CLAUDE.md`) | moving into statenet (statenet-seed.md, stage 5); leaves after it |
 
 StateUI vocabulary: an **app is its screens** (`$.screens.<name>`, no shell). A **node** is
 `{ component, children, layout, placement, theme, on }`; `_` prefixes content, `<-` links a state path. An owner's
@@ -112,9 +112,9 @@ Nothing is released, so finishing fast beats verifying each step; problems get f
 
 ## Environment
 - Windows; Git Bash and PowerShell. No Python. Scripts are plain Node so they run in either shell.
-- Docker Desktop may not be running: start it before `npm run magnetic:db`, and wait for Postgres ("the database
+- Docker Desktop may not be running: start it before `npm run db`, and wait for Postgres ("the database
   system is starting up" means retry).
-- Postgres for development and tests: `npm run magnetic:db` (pgvector, `127.0.0.1:5433`, user/password/db
+- Postgres for development and tests: `npm run db` (pgvector, `127.0.0.1:5433`, user/password/db
   `magnetic`). DB tests use `PUNYTS_TEST_DATABASE_URL`, defaulting to that database; each test file gets its own
   schema, and without a database they fail rather than skip.
 - Local secrets, such as `ANTHROPIC_API_KEY`, go in `.env` at the root (ignored).

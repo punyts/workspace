@@ -408,7 +408,7 @@ R3c (2026-11-23):
   `access` refusal, `ACCESS_RETRY_MS`); `DatasetSessions.ts` (`list`, `decide`, `ANSWER_MS`);
   `src/config/createServices.ts` (`Services.datasetSessions`); `src/index.ts`.
 - **Magnetic**: `migrations/0001_baseline.sql` (`dataset_setting` with row-level security, `permission.request_days`);
-  `src/permissions/Permissions.ts` (`requestDays`); `src/grants/StateGrants.ts` (`DatasetSetting`,
+  `statenet-pg/src/edge/permissions/Permissions.ts` (`requestDays`); `src/grants/StateGrants.ts` (`DatasetSetting`,
   `DEFAULT_DATASET_SETTING`, `datasetSetting(s)`, `setDatasetSetting`, `boundAccess` from the setting, `tokenFor`
   with `lasts` and `requestMs`); `src/requests/PendingRequests.ts` (`of`, `count`); `src/http/dataPage.ts`,
   `dataText.ts` and `src/server/dataRoutes.ts` (the setting, the waiting count, `managedWorkspaces`);
@@ -451,7 +451,7 @@ Follow-ups (2026-11-23):
 - Files: state-sync `src/Messages.ts`, `src/Validate.ts`, `src/authority/Authority.ts` (`requestsOnly`),
   `src/authority/Ownership.ts`; statenet `src/mesh/ClientServer.ts`, `RelayNode.ts`; stateui-mcp
   `src/infrastructure/sync/DatasetSessions.ts` (`follow`), `src/infrastructure/statenet/StatenetViews.ts`;
-  Magnetic `src/sharing/SharedData.ts`, `src/permissions/Permissions.ts` (`endBound`), `src/orgs/Orgs.ts`,
+  Magnetic `src/sharing/SharedData.ts`, `statenet-pg/src/edge/permissions/Permissions.ts` (`endBound`), `statenet-pg/src/edge/orgs/Orgs.ts`,
   `src/server/requestsRoutes.ts`.
 - Tests: state-sync `src/authority/Requests.test.ts` ("should welcome a session that asked for requests only with
   its requests, and send it no changes or watermark"); statenet `src/mesh/clientServer.test.ts` (a browser that may
@@ -460,7 +460,7 @@ Follow-ups (2026-11-23):
   `src/infrastructure/sync/DatasetSession.test.ts` ("should follow a dataset's records from the authority, and stop
   when closed") and `test/statenetBridge.test.ts` (a page's `sync.requests` is answered through the statenet);
   Magnetic `src/sharing/sharedData.test.ts` (a write to the namespace itself reaches the reading app) and
-  `src/permissions/Permissions.test.ts` (the last link revoked ends the `bound` entry, another person's stays; a
+  `statenet-pg/src/edge/permissions/Permissions.test.ts` (the last link revoked ends the `bound` entry, another person's stays; a
   member leaving an org ends theirs).
 
 ## Stages

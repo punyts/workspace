@@ -55,8 +55,8 @@ marked. A share the person has not answered waits at the front of the grid with 
   cards must change order (a new share goes to the front).
 
 ## As built
-- `share_answer` in `magnetic/migrations/0001_baseline.sql`, `magnetic/src/sharing/ShareAnswers.ts`,
-  `magnetic/src/sharing/Grants.ts` (`join` clears a rejection).
+- `share_answer` in `magnetic/migrations/0001_baseline.sql`, `statenet-pg/src/edge/sharing/ShareAnswers.ts`,
+  `statenet-pg/src/edge/sharing/Grants.ts` (`join` clears a rejection).
 - `magnetic/src/home/HomeApp.ts` (`homeScreen`, `appGrid`, the models, `show`), `magnetic/src/http/home.ts`
   (`shareAccept`, `shareReject`), `magnetic/src/http/text.ts` (the `home.tab*`, `home.shared`, `home.accept`,
   `home.reject`, `home.usage*` and `home.profileText` texts in four languages), `magnetic/src/server/startMagnetic.ts`

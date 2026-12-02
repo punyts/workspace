@@ -82,7 +82,7 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   in the step's doc under "Proposed, not yet decided", never as the owner's decision.
 - **Failures**: a step whose verification still fails after its fix round is left uncommitted, with the failures
   written under its row here, and the next step that does not need it goes on.
-- **Databases**: the local databases are reset when a step changes a schema (`npm run magnetic:reset`); the hosted one
+- **Databases**: the local databases are reset when a step changes a schema (`npm run db:reset`); the hosted one
   is the owner's.
 
 ## Progress
@@ -278,3 +278,12 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   statenet-library.md. The stateui-pg baseline changed: reset the databases. Tests: stateui-mcp 1,188, stateui-pg 23,
   Magnetic's storage tests and the seed-owner start test; typecheck clean. Not run: the full Magnetic suite, browser
   suites and e2e.
+- 2026-12-02: step 7 designed (statenet-seed.md, "The browser edge (stage 5)") and its first part, 5a, built: the
+  edge's protocols (OIDC and SAML sign-in, secrets, cookies, SCIM, mail, Stripe, the outside-call guard, local TLS)
+  are `@punyts/statenet/edge`; Magnetic's Postgres stores and their tables are `@punyts/statenet-pg/edge` and
+  `STATENET_EDGE_MIGRATIONS`; `localClaims` is statenet-pg's. The development database moved to the workspace
+  (`docker/db.compose.yml`, `npm run db`, `npm run db:reset`). The schema split: reset the databases; the hosted one must be reset before the next deploy (owner's call), or `migrate` fails on the edge set's first table. Left: 5b (the
+  node services into statenet, which then depends on stateui-app) and 5c (routes, pages serving, the agent service
+  over the agent edge, the entry point in statenet-pg, Docker, deploy and e2e to the workspace). Magnetic stays in the
+  workspace as the composition host and leaves after 5c's final verification passes. Proposals under "Proposed, not
+  yet decided" in statenet-seed.md.

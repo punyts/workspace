@@ -1,6 +1,7 @@
 # Apps seeded to the statenet, and its edges
 
-Status: stage 2 built (2026-11-29), not committed; the library seed built (2026-11-30), not committed. state-react, ai-minion and example are out of the workspace.
+Status: stages 1 to 4 built; stage 5a built (2026-12-02), 5b and 5c designed. state-react, ai-minion and example are
+out of the workspace; magnetic leaves after stage 5's final verification.
 
 Asked for on 2026-11-29: "magnetic and the editor, along with any other applications, should be part of the statenet,
 not their own repo." Then: "Whatever is not stateui code for magnetic, scrape and make into stateui code", and
@@ -122,10 +123,47 @@ Stage 1 comes first; 2 needs 1; 3 is independent of 1 and 2; 4 needs 2 and 3; 5 
   drafts and publish it whole (owner, 2026-12-01).
 - Done: no browser script left but the host page that mounts the runtime; Magnetic's full e2e passes.
 
-**5. The browser edge in statenet**
+**5. The browser edge in statenet** (statenet, statenet-pg, stateui-mcp, magnetic, workspace)
 - Magnetic's server, without pages, moves into statenet as `@punyts/statenet/edge` (Node only) and the node's
-  services; the agent service calls the agent edge.
-- The Docker image, `infra/aws/deploy.mjs` and the e2e suite move with it. The magnetic repo leaves the workspace.
+  services; the agent service calls the agent edge. Built in three parts, 5a to 5c (below).
+- The Docker image, `infra/aws/deploy.mjs` and the e2e suite move with it. The magnetic repo leaves the workspace
+  after the final verification of 5c passes, not before.
+
+### The browser edge (stage 5)
+Magnetic's server is a tenant of stateui-mcp's HTTP server (`startHttpServer` with `tenant` and `upgrades`) and holds
+one set of stateui-mcp services per workspace (parts, live views, the hub, datasets, use cases). Its storage is
+Postgres. statenet-pg and stateui-mcp both depend on statenet, so statenet cannot import either: what the edge
+declares lives in statenet, what it stores in statenet-pg, and only the composition (the entry point) sees both.
+
+| Magnetic today | Goes to | Part |
+|---|---|---|
+| OIDC and LinkedIn sign-in, SAML metadata, secrets (`SecretBox`), cookies, SCIM protocol (filter, PATCH, resources), mail (SES), Stripe, the outside-call guard, local TLS, route reporting, identity types | `@punyts/statenet/edge` | 5a |
+| stand-in OIDC and SAML providers | `@punyts/statenet/edge/testing` | 5a |
+| accounts, sessions, agent tokens, device links, orgs (domains, policies, SSO, SAML, SCIM, sign-in rules, server orgs), permissions, grants, share answers, owner keys, budgets, credits, chats, connections, preferences, feedback, beta, admin queries | `@punyts/statenet-pg/edge`, tables in `STATENET_EDGE_MIGRATIONS` | 5a |
+| local claims (servers on one database without a mesh) | `@punyts/statenet-pg` | 5a |
+| the node: `StatenetNode`, `OwnerNumbers`, `StateNamespaces` (`StateWriter`), the aggregate, write tokens | statenet (node services) with their storage in statenet-pg | 5b |
+| the StateUI services per workspace (parts, live and instance views, the hub, stream edge, dataset sessions) | statenet node services, from stateui-mcp; statenet then depends on stateui-app (the logic engine) | 5b |
+| routes (sign-in, orgs, SCIM, grants, requests, connections, search, files, billing, budgets, data, views), the token socket, seed pages and person pages, the editor's server | `@punyts/statenet/edge`, behind store interfaces it declares and statenet-pg implements | 5c |
+| the agent service (model, turns, budgets) | the edge's agent service, calling stateui-mcp's tools as an MCP client on loopback | 5c |
+| search and its embeddings | the agent edge (stateui-mcp, stateui-pg) | 5c |
+| beta places, brand, prices, org names, privacy contact | system owner data (`1/data/settings`), read by the edge | 5c |
+
+Dependencies: statenet never imports statenet-pg, stateui-mcp or stateui-pg. The direction doc keeps the logic
+engine in stateui-app "for now" and has the node run logic, so statenet may depend on stateui-app (5b). Postgres code
+stays in statenet-pg; StateUI's tables stay in stateui-pg.
+
+Where the rest lands (5c):
+- **Entry point**: a `serve` command in statenet-pg (`statenet-pg serve`), which composes the edge, the node services
+  and the Postgres stores; the agent edge runs beside it as its own process.
+- **Docker** (`docker/Dockerfile`): the same image, two processes (the edge and stateui-mcp over HTTP on loopback);
+  `infra/aws/deploy.mjs` and `host-deploy.sh` name the new entry and drop magnetic from the repos they build.
+- **e2e**: `magnetic/e2e` and its Playwright config move to the workspace repo (`e2e/`), since they test the edges
+  together.
+- **Route tests** move with their routes to `statenet-pg/src/edge` (they need Postgres), over HTTP as now.
+- **What remains of Magnetic**: nothing; the repo leaves the workspace. Until 5c is built it is the composition host:
+  `startMagnetic`, its routes, pages and texts, the agent service, search, the node pieces, `SeedPages` and
+  `PersonPages`, the CLI, e2e, route tests and its own tables (`magnetic_page`, `editor_view`, `preview_error`,
+  `app_move`, `dataset_setting`, `statenet_namespace`, the system owners' rows).
 
 ## Accepted as built
 These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still
@@ -320,11 +358,11 @@ the parts' releases, which consumers depend on by range, and make the export rep
   role now has `INSERT`, `UPDATE` and `DELETE` on `part`.
 - **Magnetic always runs an owner node.** Without a mesh it runs a local node of its own (`local-<8 hex>`) with its
   ownership in the database (`PgOwnershipStore`), saving through the in-process aggregate; on stop it frees its leases
-  at once. Several such servers on one database ask each other through it (`pg_notify` on `magnetic_claim`, naming
+  at once. Several such servers on one database ask each other through it (`pg_notify` on `statenet_claim`, naming
   the asking node): the holder saves the namespace, lets it go and writes the lease in the asker's name for 2 seconds
   under the epoch it held, so only the asker takes it meanwhile; a node may take a record already in its name. A claim
   waits a lease plus 5 seconds (15 seconds), asking again every 250 ms, and the listener connects again when its
-  connection is lost (`magnetic/src/statenet/LocalClaims.ts`). A part still held after the wait is the tools'
+  connection is lost (`statenet-pg/src/state/LocalClaims.ts`). A part still held after the wait is the tools'
   `unavailable`. A namespace a device holds a token of is not let go. Part changes are announced and heard between
   such servers as between mesh servers (`announceAs`, `listenToPartChanges`). With a mesh, a part another server
   owns is refused as busy until writes are forwarded.
@@ -371,6 +409,24 @@ the parts' releases, which consumers depend on by range, and make the export rep
   over the owner's namespaces hang from `tokens` (scope, who holds them, until when, fenced, device away), linked to the
   namespaces they cover. The instance's values are read from storage, so a change not yet saved shows at the next
   load. Only the person's own instances are shown.
+
+## Proposed, not yet decided
+Built or designed as recommended for stage 5 (2026-12-02); the owner has not chosen these.
+- **Stage 5 in three parts**: 5a the edge's protocols and stores, 5b the node services, 5c the routes, agent service
+  and entry point; Magnetic stays the composition host until 5c.
+- **The stores moved whole into `@punyts/statenet-pg/edge`**, as classes over the database, not behind interfaces in
+  statenet yet; 5c adds the interfaces the routes need.
+- **The identity types** (`User`, `Identity`, `Profile`, `EMAIL_PROVIDER`) are statenet's, so sign-in needs no store.
+- **statenet's new dependencies**: openid-client, jose, @xmldom/xmldom, xml-crypto and @aws-sdk/client-sesv2, under
+  the Node-only `./edge` subpath.
+- **`@punyts/statenet/edge/testing`** for the stand-in OIDC and SAML providers.
+- **The claim channel renamed** `statenet_claim` (report category `statenet.claims`).
+- **The schema split**: `STATENET_EDGE_MIGRATIONS` (owner `statenet-edge`) holds the edge's tables, the owner numbers
+  and the audit log; Magnetic's baseline keeps its own tables.
+- **The development database in the workspace**: `docker/db.compose.yml`, scripts `npm run db` and `npm run db:reset`.
+- **5b**: statenet depends on stateui-app for the logic engine.
+- **5c**: the entry point in statenet-pg; the agent edge called over MCP HTTP on loopback; e2e in the workspace repo;
+  Magnetic's settings as the system owner's dataset `1/data/settings`.
 
 ## As built
 
@@ -477,6 +533,26 @@ the parts' releases, which consumers depend on by range, and make the export rep
   board, the Orgs board), `src/pages/own.test.ts`, `src/server/agent.test.ts` (the agent as actor).
 - Stage 4 is built: every Magnetic page is an app of the system seed.
 
+### Stage 5a, the edge's protocols and stores (2026-12-02)
+- statenet: `src/edge/` (`accounts/identity.ts`, `auth/OidcSignIn.ts`, `auth/samlMetadata.ts`, `auth/secrets.ts`,
+  `billing/Stripe.ts`, `connections/guard.ts`, `http/cookies.ts`, `http/localTls.ts`, `http/reporting.ts`,
+  `mail/Mailer.ts`, `scim/filter.ts`, `scim/patch.ts`, `scim/schemas.ts`, `index.ts`), `src/edge/testing/`
+  (`mockOidcProvider.ts`, `mockSamlProvider.ts`); `package.json` exports `./edge` and `./edge/testing`.
+- statenet-pg: `src/edge/` (accounts, admin, agent, auth/SamlSignIn, beta, billing/Credits, connections, feedback,
+  grants/OwnerKeys, orgs, permissions, prefs, sharing, storage, `testing.ts` with `edgeTestDatabase`, `index.ts`),
+  `edge-migrations/0001_edge.sql`, `STATENET_EDGE_MIGRATIONS` in `src/migrations.ts`, `src/state/LocalClaims.ts`.
+- magnetic: the moved files deleted, imports from the packages, `migrations/0001_baseline.sql` down to its own tables,
+  `ALL_MIGRATIONS` with the edge set; `docker-compose.yml` gone.
+- workspace: `docker/db.compose.yml`, scripts `db` and `db:reset`.
+- Tests: statenet `src/edge/auth/samlMetadata.test.ts`, `src/edge/scim/filter.test.ts`, `src/edge/scim/patch.test.ts`,
+  `src/edge/http/localTls.test.ts`; statenet-pg `src/edge/accounts/*.test.ts`, `src/edge/agent/Budgets.test.ts`,
+  `src/edge/permissions/Permissions.test.ts`, `src/edge/prefs/Preferences.test.ts`, `src/edge/sharing/Grants.test.ts`,
+  `src/state/LocalClaims.test.ts`; Magnetic's whole suite against the split schema.
+- Left for 5b and 5c: everything in the "What remains of Magnetic" list above. Magnetic stays in the workspace.
+- The moved code still carries Magnetic's names (the `magnetic_session` and `magnetic_signin` cookies, the sign-in
+  mail's subject, the outside calls' `User-Agent`, `MAGNETIC_SECRET_KEY`); they become the system owner's settings
+  in 5c. The hosted database needs a reset before the next deploy.
+
 ## Decisions
 - state-react, ai-minion and example are taken out of the workspace, not archived on GitHub; their last clones are in
   `../punyts-archive/` (owner, 2026-11-29).
@@ -495,6 +571,8 @@ the parts' releases, which consumers depend on by range, and make the export rep
 ## Rules and Constraints
 - Edges reach state only through the statenet; no edge owns storage or depends on another edge.
 - statenet and its persistence never import stateui-mcp.
+- statenet never imports statenet-pg or stateui-pg; the edge's Postgres stores live in `@punyts/statenet-pg/edge`.
+- `@punyts/statenet/edge` is Node only.
 - A seed is exported from a statenet, never edited by hand; a node installs a seed only for an owner with nothing, and
   updates only a seed owner from its own seed.
 - Seeded apps follow the rules of any app: JSON only, no code, texts in locale parts.
