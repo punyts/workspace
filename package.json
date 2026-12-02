@@ -15,8 +15,7 @@
         "statenet",
         "statenet-pg",
         "stateui-mcp",
-        "stateui-pg",
-        "magnetic"
+        "stateui-pg"
     ],
     "overrides": {
         "playwright": "1.61.1",

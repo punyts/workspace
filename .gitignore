@@ -1,5 +1,5 @@
 node_modules/
-# Local secrets, such as the ANTHROPIC_API_KEY that npm run magnetic:live reads
+# Local secrets, such as the ANTHROPIC_API_KEY that npm run edge:live reads
 .env
 dist/
 coverage/
@@ -15,7 +15,6 @@ stateui-app/
 stateui-components/
 stateui-mcp/
 stateui-3d/
-magnetic/
 stateui-pg/
 # Build and test output saved locally
 *.log

@@ -25,7 +25,7 @@ test.describe('Your apps', () => {
     test('an app needs a name', async ({ home }) => {
         await home.nameField.fill('');
         await home.makeButton.click();
-        await expect(home.notice).toHaveText('Give the app a name first.');
+        await expect(home.notice('Give the app a name first.')).toBeVisible();
     });
 
     test('making an app opens its editor on a blank app, and its card is on Your apps', async ({ home, page }, info) => {
@@ -53,15 +53,21 @@ test.describe('Your apps', () => {
         await home.goto();
         await home.openTab('Profile');
         const [mode, language] = [home.app.getByRole('combobox').nth(0), home.app.getByRole('combobox').nth(1)];
+        // A choice is saved and the page loads again, on its first tab
         await mode.selectOption({ label: 'Dark' });
         await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
+        await home.openTab('Profile');
         await language.selectOption({ label: 'Deutsch' });
+        await home.openTab('Profil');
         await expect(home.app.getByRole('button', { name: 'Abmelden' })).toBeVisible();
         await page.reload();
+        await home.openTab('Profil');
         await expect(home.app.getByRole('button', { name: 'Abmelden' })).toBeVisible();
         await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
         await home.app.getByRole('combobox').nth(1).selectOption({ label: 'English' });
+        await home.openTab('Profile');
         await home.app.getByRole('combobox').nth(0).selectOption({ index: 0 });
+        await home.openTab('Profile');
         await expect(home.app.getByRole('button', { name: 'Sign out' })).toBeVisible();
         await home.openTab('Apps');
     });

@@ -51,7 +51,7 @@ test.describe('Your apps, the profile and the apps', () => {
         await home.goto();
         await home.nameField.fill('42 things');
         await home.makeButton.click();
-        await expect(home.notice).toHaveText('Give the app a name that starts with a letter.');
+        await expect(home.notice('Give the app a name that starts with a letter.')).toBeVisible();
         await expect(page).toHaveURL((url) => url.pathname === '/');
     });
 
@@ -115,19 +115,22 @@ test.describe('Your apps, the profile and the apps', () => {
         await home.openTab('Profile');
         const reset = home.app.getByRole('button', { name: 'Reset the editor' });
 
-        // Act: dismissed, nothing happens
-        const asked: string[] = [];
-        page.once('dialog', (dialog) => { asked.push(dialog.message()); void dialog.dismiss(); });
+        const done = home.notice("The editor is Magnetic's again.");
+        const dialog = page.getByRole('dialog');
+
+        // Act: kept, nothing happens
         await reset.click();
-        await expect.poll(() => asked).toEqual(["Reset the editor? Your changes to it are lost, and it starts again from Magnetic's."]);
-        await expect(home.notice).toBeHidden();
+        await expect(dialog).toContainText("Reset the editor? Your changes to it are lost, and it starts again from Magnetic's.");
+        await dialog.getByRole('button', { name: 'Keep my changes' }).click();
+        await expect(dialog).toBeHidden();
+        await expect(done).toBeHidden();
 
         // Act: confirmed
-        page.once('dialog', (dialog) => void dialog.accept());
         await reset.click();
+        await dialog.getByRole('button', { name: 'Reset the editor' }).click();
 
         // Assert
-        await expect(home.notice).toHaveText("The editor is Magnetic's again.");
+        await expect(done).toBeVisible();
     });
 
     test('Edit the editor opens Magnetic’s editor as an app of the person’s, in the editor', async ({ page }, info) => {

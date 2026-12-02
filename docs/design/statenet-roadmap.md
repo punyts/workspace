@@ -308,3 +308,42 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   stateui-mcp 764, stateui-pg 386 (the timeouts under load pass alone); typecheck clean; the image builds. Not built:
   the agent edge over MCP HTTP and Magnetic's settings as data (statenet-seed.md, "Proposed, not yet decided").
   Next: the final verification (browser suites, the e2e in `e2e/`), then magnetic leaves the workspace.
+- 2026-12-02: Final verification of the statenet refactor, with one fix round. Typecheck and `e2e:typecheck` were clean
+  before the fix round and after it.
+  - `npm test`: core 23, expression 236, state 253, state-sync 324, stateui 319, stateui-3d 304, stateui-app 2,472,
+    stateui-components 1,964, statenet 1,302, statenet-pg 76 and stateui-mcp 764 passed. stateui-pg had 381 passed,
+    3 failed and 2 skipped; the failures were appRole, startEdge and the statenet test, which time out under load and
+    pass alone. After the fix round, stateui-components, stateui-app and stateui-mcp passed again; datasetHub's "Saved
+    only once" flaked under the e2e load and passes alone.
+  - `library:check`: current (1,025 namespaces).
+  - Browser suites: stateui 125, state-sync 7, stateui-app 367, stateui-3d 133 and stateui-pg 22 passed, including
+    `editor.browser.test.ts`. stateui-components failed 29 of 2,507 before the fix round and passed all 2,507 after.
+    No visual reference changed.
+  - E2E (both projects, 4 lanes): 254 failed, 136 passed, 35 skipped and 9 did not run before the fix round; 24 failed,
+    367 passed and 43 skipped after it.
+  - Fixed in the round:
+    - stateui-components: stale browser tests after the media and kinks changes, and four component bugs (`text` lost
+      `filled`, chart label writes, table gutter, paintField's unloaded invalid image).
+    - The system seed (stateui-mcp `scripts/system`, `statenet/seed/1`): request rules wrote below an effect holder
+      the server's data does not carry, so no seeded page sent a request. The Your apps confirmations listened outside
+      the modal's `footer` slot.
+    - The e2e fixtures and specs follow the seeded Your apps (`#page-app`, its messages, the reset confirmation, a
+      choice that loads the page again).
+    - The open items: `SUI-VERSION-LINKED` for a write to a linked part; the README note on `??` and `coalesce`;
+      statenet's `@punyts/stateui-components` import, checked to be test-only.
+  - Still failing (12 tests, each in both projects):
+    - Your apps does not keep the last tab across loads (`home.spec` "keeps the tab last shown", `orgs.spec` "Your
+      apps lists the person's orgs"). The seeded page keeps no state; the old page kept the tab in the person's
+      instance.
+    - `share.spec` "a share rejected on Your apps goes": the card stays after Reject.
+    - `admin.spec` "an admin reads feedback": the spec looks for an Admin navigation link "Feedback" the seeded admin
+      page does not have.
+    - `pages.spec` "a person edits Your apps": there is no "Edit Your apps" button on the seeded page.
+    - `screens.spec` "the last screen deleted": Your apps' Apps tab is not found where the spec expects it.
+    - `apps.spec`, zooming out to the board and the Orgs level: the board URL is `/orgs/me?app=…` where the spec
+      expects `/edit/…` and `/orgs?org=me`.
+    - `inspector.spec`: "Tell a part to…", "a property nothing … fits", "a text shows a computed value" and (desktop
+      only) "three Undos".
+    - `views.spec` "a model's fields are added one after another": the Statenet view shows "revision".
+  - magnetic left the workspace: it moved to `../punyts-archive/magnetic`, and the lock was regenerated with npm 10
+    (only magnetic's entries were removed).

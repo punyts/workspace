@@ -232,7 +232,8 @@ checking every pattern in a preview app at 1280 and 375 px.
 - Rules fire on change; `"onLoad": true` marks a deriving rule that also runs at start. Tables and computes still
   derive at start, unmarked (owner, 2026-12-01, accepting the recommendation).
 - `hidden` is exempt from SUI-LINK-OWN; no `showWhen` property (owner, 2026-12-01, accepting the recommendation).
-- Expressions get a `??` nullish operator in @punyts/expression, beside `coalesce` (owner, 2026-12-01). Not built yet.
+- Expressions get a `??` nullish operator in @punyts/expression, beside `coalesce` (owner, 2026-12-01). Built: `a ?? b` passes over null and undefined only, `coalesce` also over
+  `''` (expression README, stateui-app README's "Values").
 
 ## Accepted as built
 These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still change.

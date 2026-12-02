@@ -43,12 +43,15 @@ test.describe('Languages', () => {
         // Act
         await home.app.getByRole('combobox').nth(1).selectOption({ label: 'Français' });
 
-        // Assert
+        // Assert: the choice is saved and the page loads again, on its first tab
+        await home.openTab('Profil');
         await expect(home.app.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
         await page.reload();
         await expect(home.tab('Applications')).toBeVisible();
         await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+        await home.openTab('Profil');
         await home.app.getByRole('combobox').nth(1).selectOption({ label: 'English' });
+        await home.openTab('Profile');
         await expect(home.app.getByRole('button', { name: 'Sign out' })).toBeVisible();
     });
 

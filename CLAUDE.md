@@ -1,8 +1,10 @@
 # punyts workspace
 
 The development workspace for the punyts libraries (a reactive state store, its sync and network, and StateUI: apps as
-declarative JSON documents) and Magnetic, the AI app builder built on them. state-react, ai-minion and example were taken out
-of this workspace (owner, 2026-11-29); their GitHub repos stay active, and their last clones are in `../punyts-archive/`.
+declarative JSON documents) and Magnetic, the AI app builder built on them: the browser edge in statenet, served over
+Postgres by `stateui-pg serve`. state-react, ai-minion and example were taken out of this workspace (owner, 2026-11-29),
+and magnetic (its name, changelog and `brand/`, no code) after stage 5's final verification (2026-12-02); their GitHub
+repos stay active, and their last clones are in `../punyts-archive/`.
 
 ## Working style
 Be discerning without being argumentative: state facts, name problems, propose fixes directly. No apologies or
@@ -34,7 +36,6 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 | statenet-pg | statenet's Postgres persistence: database, migrator, roles, state, directory, epoch and request storage, the node's stores (authority keys, owner numbers, namespace workspaces); the edge's stores (`./edge`, `STATENET_EDGE_MIGRATIONS`) | tests need Postgres; no StateUI imports |
 | stateui-mcp | MCP server for building apps (stdio), use cases, preview/view host | stdout is the protocol: log to stderr |
 | stateui-pg | Postgres storage for the StateUI workspace services (parts, embeddings, search), over statenet-pg; `./serve`: the browser edge over Postgres, bin `stateui-pg` (see `stateui-pg/CLAUDE.md`) | tests need Postgres; `test:browser` is separate |
-| magnetic | the app builder's name, changelog and `brand/`; no code (statenet-seed.md, stage 5c) | leaves the workspace after stage 5's final verification |
 
 StateUI vocabulary: an **app is its screens** (`$.screens.<name>`, no shell). A **node** is
 `{ component, children, layout, placement, theme, on }`; `_` prefixes content, `<-` links a state path. An owner's

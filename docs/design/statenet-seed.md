@@ -200,7 +200,9 @@ change. New choices made from now on go under a fresh "Proposed, not yet decided
   people, the error, the notice, `next`) once the app is ready, as a write the app's logic runs on (`logic: true` on the
   runtime's `write` message, honoured only in the page, where the host is the app's only writer). The rest is the app's
   own logic: rules show each part while its data is there (whether a node shows is its own state, so the data holds the
-  value and a rule sets `hidden`), request effects post to `/signin/dev`, `/signin/link` and `/s/{token}/remix`.
+  value and a rule sets `hidden`), request effects post to `/signin/dev`, `/signin/link` and `/s/{token}/remix`. A
+  rule sets an effect's whole holder (`$.data.signin.dev` to `{ request }`): the server's data carries no holder, and
+  logic refuses a write below a missing parent. Since nothing is kept, a page loads again on its first tab.
 - **The server answers a request effect with JSON.** A request that asks for JSON (`Accept: application/json`, not
   `text/html`) gets `200 { next }` with the session cookie where a form post gets a `303`, and `{ message }` with the
   status where it got a page. Forms keep working (the e2e fixtures and other pages post them); `readForm` takes a JSON
