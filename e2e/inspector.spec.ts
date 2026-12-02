@@ -616,6 +616,8 @@ test.describe('The inspector', () => {
         await panel().getByRole('textbox', { name: 'Set to, action 1 of When pressed', exact: true }).fill('Bob');
         await actField('Where').selectOption({ label: 'Done › Checked' });
         await expect.poll(() => (onOf(page, go) as Promise<{ press: unknown[] }>).then((on) => on.press[0])).toEqual({ command: 'set', target: '#done.checked', value: true });
+        // The fields are drawn anew for the new place (its value a switch) before the number is typed
+        await expect(panel().getByRole('switch', { name: 'Set to, action 1 of When pressed', exact: true })).toBeVisible();
         await panel().getByRole('spinbutton', { name: 'Set to, action 3 of When pressed', exact: true }).fill('7');
 
         // Assert: the text typed is written to no place, not the new one nor the number's
@@ -905,8 +907,12 @@ test.describe('The inspector', () => {
 
     test('a property nothing in an app without data fits is told so, and Open Statenet shows the Statenet view', async ({ page }) => {
         // Arrange: a link in an app with no dataset: no record its Params could link to, and no list to link to the row
-        // chosen in
-        await withAbout(page, { more: { component: 'link', _text: 'More' } });
+        // chosen in. One and Two go: a text's Values would fit Params
+        const parent = await withAbout(page, { more: { component: 'link', _text: 'More' } });
+        const texts = (await Promise.all(['One', 'Two'].map((text) => pathOf(page, text)))).map((path) => ({ op: 'remove', path }));
+        await writeElsewhere(page, texts);
+        await expect(editor.app.getByText('One', { exact: true })).toBeHidden();
+        expect(parent).toContain('$.screens.home');
         await selectIn(page, editor.app.getByText('More', { exact: true }));
         await expect(panel().getByText('Params: not linked', { exact: true })).toBeVisible();
 
@@ -1347,11 +1353,11 @@ test.describe("The inspector's Data section", () => {
         await expect(choice('Field').locator('option')).toHaveText(['…', `Count of ${dataset}`, 'An expression…']);
         await choice('Field').selectOption({ label: `Count of ${dataset}` });
 
-        // Assert: the line says what the text shows; the part is named and a rule sets its text, which the app shows
+        // Assert: the line says what the text shows; the part is named and a rule sets its text, at start and on each change of the menu, which the app shows
         await expect(panel().getByText(`Text: Count of ${dataset}`, { exact: true })).toBeVisible();
         expect(await settingsOf(page, '$.screens.home.children.tally')).toEqual({ component: 'text', _text: 'Tally', '@id': 'tally' });
         const logic = (await (await page.request.get(`/edit/${editor.appId}/views/logic`)).json()) as { units: { group: string; name: string; value: unknown }[] };
-        expect(logic.units.find((unit) => unit.name === 'tallyText')?.value).toEqual({ when: { path: '$.data.menu' }, do: [{ command: 'set', target: '#tally._text', value: '{{ string(size($.data.menu)) }}' }] });
+        expect(logic.units.find((unit) => unit.name === 'tallyText')?.value).toEqual({ when: { path: '$.data.menu' }, onLoad: true, do: [{ command: 'set', target: '#tally._text', value: '{{ string(size($.data.menu)) }}' }] });
         await expect(editor.app.getByText('2', { exact: true })).toBeVisible();
 
         // Act: Change, An expression…, typed and shown
@@ -1381,7 +1387,7 @@ test.describe("The inspector's Data section", () => {
             await panel().getByRole('button', { name: 'Show this', exact: true }).click();
             await expect(panel().getByText(said, { exact: true })).toBeVisible();
         }
-        expect(((await (await page.request.get(`/edit/${editor.appId}/views/logic`)).json()) as { units: { name: string; value: unknown }[] }).units.find((unit) => unit.name === 'tallyText')?.value).toEqual({ when: { path: '$.data.menu' }, do: [{ command: 'set', target: '#tally._text', value: '{{ string(size($.data.menu)) }}' }] });
+        expect(((await (await page.request.get(`/edit/${editor.appId}/views/logic`)).json()) as { units: { name: string; value: unknown }[] }).units.find((unit) => unit.name === 'tallyText')?.value).toEqual({ when: { path: '$.data.menu' }, onLoad: true, do: [{ command: 'set', target: '#tally._text', value: '{{ string(size($.data.menu)) }}' }] });
 
         // Act
         await expression.fill('size($.data.menu) * 10');

@@ -17,7 +17,9 @@ test.describe("A workspace's apps", () => {
     });
 
     test('should zoom out of the editor to the board of apps, on the app, and back in with the chord', async ({ page }) => {
-        // Arrange
+        // Arrange: each zoom is a page load, and Playwright's Chromium never shows a page reached by a cross-document view
+        // transition, so this test asks for reduced motion, which loads the pages without one
+        await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.locator(BOARD).click({ position: { x: 5, y: 5 } });
 
         // Act

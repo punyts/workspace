@@ -319,7 +319,8 @@ test.describe("The editor's views", () => {
         // Assert: one write for each field, each saved, and nothing refused
         await expect.poll(() => writes).toEqual([{ fields: 'weight', ok: true }, { fields: 'fragile', ok: true }]);
         await expect(graph(page).getByRole('alert')).toHaveCount(0);
-        await expect(graph(page)).not.toContainText('revision');
+        // The graph notes each part's revision; a refused write would say it is not at the revision expected
+        await expect(graph(page)).not.toContainText('not the revision');
 
         // Act: the type of a field changed in its row
         await side.getByRole('combobox', { name: 'weight', exact: true }).selectOption('string');

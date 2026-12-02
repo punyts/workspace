@@ -76,8 +76,9 @@ test.describe('Sharing an app', () => {
         await expect(new AppPage(dan).app.getByText('Shared words')).toBeVisible();
         const danHome = new HomePage(dan);
         await danHome.goto();
-        dan.once('dialog', (dialog) => void dialog.accept());
+        // Reject asks first, in a dialog of the page
         await danHome.tile(name).getByRole('button', { name: 'Reject' }).click();
+        await dan.getByRole('dialog').getByRole('button', { name: 'Reject' }).click();
         await expect(danHome.tile(name)).toBeHidden();
         await dan.goto(url);
         await expect(new AppPage(dan).app.getByText('Shared words')).toBeVisible();

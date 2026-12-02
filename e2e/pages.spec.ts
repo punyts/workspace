@@ -22,24 +22,26 @@ test.describe("Magnetic's own pages", () => {
         await home.app.getByRole('button', { name: 'Edit Your apps' }).click();
         await page.waitForURL(/\/edit\/[0-9a-f-]+$/);
         const homeId = new URL(page.url()).pathname.split('/').pop() as string;
-        await writeNodes(page, homeId, [{ op: 'add', path: '$.screens.home.children.page', key: 'mine', before: 'title', value: { component: 'text', _text: 'My corner of Magnetic' } }]);
+        await writeNodes(page, homeId, [{ op: 'add', path: '$.screens.home.children.page', key: 'mine', before: 'brand', value: { component: 'text', _text: 'My corner of Magnetic' } }]);
         await home.goto();
 
         // Assert: the change shows, and stays in German
         await expect(home.app.getByText('My corner of Magnetic')).toBeVisible();
         await home.openTab('Profile');
         await home.app.getByRole('combobox').nth(1).selectOption({ label: 'Deutsch' });
+        await home.openTab('Profil');
         await expect(home.app.getByRole('button', { name: 'Abmelden' })).toBeVisible();
         await expect(home.app.getByText('My corner of Magnetic')).toBeVisible();
         await home.app.getByRole('combobox').nth(1).selectOption({ label: 'English' });
+        await home.openTab('Profile');
         await expect(home.app.getByRole('button', { name: 'Sign out' })).toBeVisible();
 
-        // Act: Reset, confirmed
-        page.once('dialog', (dialog) => void dialog.accept());
+        // Act: Reset, confirmed in the page's dialog
         await home.app.getByRole('button', { name: 'Reset Your apps' }).click();
+        await page.getByRole('dialog').getByRole('button', { name: 'Reset Your apps' }).click();
 
-        // Assert
-        await expect(home.app.getByRole('button', { name: 'Sign out' })).toBeVisible();
+        // Assert: Magnetic's Your apps again
+        await expect(home.makeButton).toBeVisible();
         await expect(home.app.getByText('My corner of Magnetic')).toBeHidden();
     });
 });

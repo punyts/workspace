@@ -347,3 +347,20 @@ From the owner's answers to the open proposals (each recorded in its design doc'
     - `views.spec` "a model's fields are added one after another": the Statenet view shows "revision".
   - magnetic left the workspace: it moved to `../punyts-archive/magnetic`, and the lock was regenerated with npm 10
     (only magnetic's entries were removed).
+- 2026-12-02: the final verification's e2e failures fixed, except the two that wait for the owner's choice of where
+  Your apps keeps its tab. Full e2e (both projects, 4 lanes): 387 passed, 43 skipped, 4 failed: `home.spec` "keeps the
+  tab last shown" and `orgs.spec` "Your apps lists the person's orgs", each in both projects.
+  - Restored in code or the seed:
+    - Your apps is each person's own page again (statenet `PersonPages`, `POST /home` and `/home/reset`; the seed's
+      Profile has Edit and Reset Your apps), as decided on 2026-11-18 (`pages.spec`).
+    - Zoom: an in-page app its host lets leave hears key bindings on the document (stateui-app `pageKeys`), and boards
+      link `/assets/zoom.css` (`apps.spec`).
+    - The inspector: an action's choice drawn again is not written again (it looped in "Tell a part to…"); a text of
+      type `["string", "map"]` (plural forms) keeps its Text field and computed values; a revision read while the
+      page's own write is sent no longer empties Undo and Redo ("three Undos").
+    - Admin's feedback and pages rows fit their fixed height, so a phone's Done is not under the next row.
+  - Specs updated to the seeded pages: `share.spec` and `pages.spec` confirm in the page's dialog; `admin.spec` uses
+    the admin page's tabs and fields; `views.spec` checks for a refused write, not the word "revision"; `apps.spec`
+    zooms under reduced motion (Playwright's Chromium never shows a page reached by a view transition); `inspector.spec`
+    expects the computed rule's `onLoad`, waits for the fields drawn anew before typing, and "a property nothing …
+    fits" removes the texts whose Values would fit.

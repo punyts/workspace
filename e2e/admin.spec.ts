@@ -31,23 +31,25 @@ test.describe('The admin pages', () => {
         await home.openTab('Profile');
         await home.app.getByRole('button', { name: 'Admin', exact: true }).click();
 
-        // Assert: the overview, then the feedback
-        await expect(page.getByRole('heading', { name: 'Admin' })).toBeVisible();
-        await expect(page.getByText('Open feedback')).toBeVisible();
-        await page.getByRole('navigation', { name: 'Admin' }).getByRole('link', { name: 'Feedback' }).click();
-        const item = page.getByRole('listitem').filter({ hasText: text });
+        // Assert: the overview, then the feedback on its tab
+        const admin = page.locator('#page-app');
+        await expect(admin.getByRole('heading', { name: 'Magnetic admin' })).toBeVisible();
+        await expect(admin.getByText('Open feedback')).toBeVisible();
+        await admin.getByRole('tab', { name: 'Feedback' }).click();
+        const item = admin.getByRole('listitem').filter({ hasText: text });
         await expect(item).toContainText('Bug');
         await item.getByRole('button', { name: 'Done' }).click();
-        await expect(page.getByRole('status')).toHaveText('Marked done.');
-        await expect(page.getByText(text)).toBeHidden();
-        await page.getByRole('link', { name: 'All', exact: true }).click();
-        await expect(page.getByRole('listitem').filter({ hasText: text }).getByRole('button', { name: 'Reopen' })).toBeVisible();
+        await expect(admin.getByText('Marked done.')).toBeVisible();
+        await expect(admin.getByText(text)).toBeHidden();
+        await admin.getByRole('radio', { name: 'All', exact: true }).click();
+        await expect(admin.getByRole('listitem').filter({ hasText: text }).getByRole('button', { name: 'Reopen' })).toBeVisible();
 
         // Act + Assert: People, and a gift to bob
-        await page.getByRole('navigation', { name: 'Admin' }).getByRole('link', { name: 'People' }).click();
-        await page.getByLabel('Dollars to give bob').fill('3');
-        await page.getByLabel('Why give bob agent use').fill('Beta tester');
-        await page.getByRole('row').filter({ hasText: 'bob' }).getByRole('button', { name: 'Give' }).click();
-        await expect(page.getByRole('status')).toHaveText('Gave bob $3.00 of agent use.');
+        await admin.getByRole('tab', { name: 'People' }).click();
+        await admin.getByRole('combobox', { name: 'Person' }).selectOption({ label: 'bob' });
+        await admin.getByRole('textbox', { name: 'Dollars' }).fill('3');
+        await admin.getByRole('textbox', { name: 'Why' }).fill('Beta tester');
+        await admin.getByRole('button', { name: 'Give', exact: true }).click();
+        await expect(admin.getByText('Gave bob $3.00 of agent use.')).toBeVisible();
     });
 });
