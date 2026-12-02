@@ -220,3 +220,12 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   translations, which came with the seed commit. Magnetic's Shows a computed value writes its rule with `onLoad`. Its
   reporting test expects the editor copy from `/`, which since the seed commit lists orgs; two seed-installing tests
   time out in the full run and pass alone; the editor browser suite was not run.
+- 2026-12-01: step 6 continued, not committed: admin is the system seed's `magnetic-admin` page (English only) with
+  the server's data, its actions request effects answered with `{ next }` or `{ message }`; `adminPage.ts` removed.
+  Every seeded page (sign-in, the link page, Your apps, admin) is editable by admins again: drafts, publish (the whole
+  page in `magnetic_page`), reset and `?page=default` (owner, 2026-12-01); seed owners follow their seed and edits may
+  be lost at a reset. Sign-in and the link page use only `core`'s components (tested). Tests: Magnetic 1,097 passed in
+  the full run, the five suites that timed out there under the seed installs pass alone (39 tests); stateui-mcp
+  `systemSeed.test.ts` 4; typecheck clean; browser suites and e2e not run. Remaining pages: the Your apps boards
+  (`/orgs`, which need key bindings and a logic `fit`), the editor shell and views, the screens board, the inspector;
+  `PageApps.ts` and `PageSpec.ts` stay for them.

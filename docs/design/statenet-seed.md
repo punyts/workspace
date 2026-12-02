@@ -53,7 +53,7 @@ the catalog and part embeddings (agents' search) stay with stateui-mcp.
 
 | Seed owner | Holds | Comes from |
 |---|---|---|
-| system | Magnetic's pages: sign-in, the link page, Your apps, editor, admin, statenet, inspector | sign-in and the link page: `stateui-mcp/scripts/buildSystemSeed.mjs`, written by `npm run system:build` (`statenet/seed/1`); the rest: `magnetic/src/pages/PageApps.ts` builds them through the tools at start |
+| system | Magnetic's pages: sign-in, the link page, Your apps, editor, admin, statenet, inspector | sign-in, the link page, home and admin: `stateui-mcp/scripts/buildSystemSeed.mjs`, written by `npm run system:build` (`statenet/seed/1`); the rest: `magnetic/src/pages/PageApps.ts` builds them through the tools at start |
 | demo | Tide & Timber (`tide-store`, `tide-admin`); Northwind Ops and the Lumen desktop | built through the tools and exported (`statenet/seed/2`) |
 | showcase | the component showcase | `stateui-mcp/showcase/`, written by `npm run showcase:build` (`statenet/seed/3`) |
 | library | the pattern library's universal and common bundles, released | `stateui-mcp/scripts/library/`, written by `npm run library:build` (`statenet/seed/4`) |
@@ -118,8 +118,8 @@ Stage 1 comes first; 2 needs 1; 3 is independent of 1 and 2; 4 needs 2 and 3; 5 
 **4. Magnetic's pages as the system seed** (the largest stage)
 - Page by page, each script deleted as its logic lands: Your apps and home, sign-in, admin, editor shell and views,
   screens board, inspector.
-- The texts become locale parts. `PageApps.ts` and `PageSpec.ts` go; person copies and site drafts are instances over
-  the seed's blueprints.
+- The texts become locale parts. `PageApps.ts` and `PageSpec.ts` go; admins keep editing every seeded page in
+  drafts and publish it whole (owner, 2026-12-01).
 - Done: no browser script left but the host page that mounts the runtime; Magnetic's full e2e passes.
 
 **5. The browser edge in statenet**
@@ -127,10 +127,11 @@ Stage 1 comes first; 2 needs 1; 3 is independent of 1 and 2; 4 needs 2 and 3; 5 
   services; the agent service calls the agent edge.
 - The Docker image, `infra/aws/deploy.mjs` and the e2e suite move with it. The magnetic repo leaves the workspace.
 
-## Proposed, not yet decided
+## Accepted as built
+These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still
+change. New choices made from now on go under a fresh "Proposed, not yet decided" section.
 
 ### Stage 4: sign-in and the link page
-Built as proposed; the owner decides whether each holds.
 - **`navigate` leaves for a page of the origin.** A `navigate` whose target starts with `/` (a literal route such as
   `/auth/{id}`, or a state path holding a page path) leaves the app for that page: `{name}` steps are filled from the
   value and its other fields are the query, as a `GET` request effect sends them; `//`, a scheme, a backslash or a
@@ -147,10 +148,6 @@ Built as proposed; the owner decides whether each holds.
   `text/html`) gets `200 { next }` with the session cookie where a form post gets a `303`, and `{ message }` with the
   status where it got a page. Forms keep working (the e2e fixtures and other pages post them); `readForm` takes a JSON
   object too.
-- **No admin drafts or person copies of seeded pages.** Sign-in and the link page left `SitePages`' list, so admins no
-  longer edit and publish them, and `?page=default` is gone for them. A change is made in the seed's sources and the seed
-  rebuilt. Proposed: once instances over seed blueprints land, an admin's edit is an instance of the system owner's
-  page.
 - **`PageApps.ts` and `PageSpec.ts` stay** for the pages not moved yet (Your apps, editor and its views); both go when
   the last of them moves.
 - **The theme is built twice for now.** The seed's `magnetic` theme is made by the build from
@@ -158,8 +155,20 @@ Built as proposed; the owner decides whether each holds.
   builds, in the same owner. The logo is copied to `scripts/system/logo.svg`. Both go to the seed alone when the last
   page moves.
 
+### Stage 4: home, admin and editable seeded pages
+- **A published edit is the whole page, kept in `magnetic_page`.** Edit copies the seed's page into a draft in the
+  pages workspace; Publish stores the draft's page (`parts` `[]`), which the page serves from then on, and drops the
+  translations of texts whose English changed. A seed update leaves a published edit as it is and the Pages list says
+  the seed is newer; Reset puts the seed's page back. `?page=default` serves the seed's page.
+- **`shownWhile` rules stay.** A link cannot negate or test for empty, so a rule derives `hidden` with `onLoad`; a
+  node links `<-hidden` where the data already holds the hiding sense (a card's `own`, a share's `answered`).
+- **The zoom boards wait for the editor shell.** Your apps' `/orgs`, `/orgs/me` and `/orgs/<id>` boards zoom with
+  keys and fit their viewport from the page script; StateUI has no key bindings and logic cannot run a component's
+  `fit` (stateui-mcp-kinks.md). They stay a `PageSpec` (APPS) with the editor's.
+- **Texts the server composes stay in `text.ts`.** The usage and request lines of Your apps and admin's "$x of $y" are
+  written into the page's data in the person's language; a locale part holds texts, not templates.
+
 ### Stage 2: seeds and the demo owner
-Built as proposed; the owner decides whether each holds.
 - **The seed format.** `statenet/seed/<owner>/<key>/<name>.json`: one file per namespace, at its address relative to
   the owner (`component/tide-store` is `<owner>/component/tide-store`). Each file is the namespace's state as
   `JSON.stringify(state, null, 2)` with a closing newline, key order kept, LF line ends (`.gitattributes`). A path step
@@ -219,8 +228,7 @@ Built as proposed; the owner decides whether each holds.
 
 ### The library seed
 Asked for on 2026-11-30 (through the lead agent): export the universal and common bundles as `statenet/seed/4`, keep
-the parts' releases, which consumers depend on by range, and make the export repeatable from the repo. Built as
-proposed; the owner decides whether each holds.
+the parts' releases, which consumers depend on by range, and make the export repeatable from the repo.
 - **A seed keeps a release, without its revision.** `@version` is `{ version, hash, base?, revision }`; `revision`
   names the namespace revision the release was cut from, a fact of the statenet it was made in. `seed export` strips
   only `revision` (`SEED_REVISION_KEY`); `readSeed`, `writeSeed` and `installSeed` refuse a seed that holds one, or a
@@ -238,12 +246,6 @@ proposed; the owner decides whether each holds.
   workspace and stateui-mcp's own owner get no copy; they are to read it. stateui-mcp installs it through
   `Services.installSeedOwner`, which runs a second local node of the seed owner over the same storage for the install
   (only without a remote statenet), called by `installSeedOwners` when the server starts with the starters.
-- **A seed owner follows its seed.** A seed owner (2, 3, 4; never a person's or an org's workspace) is installed with
-  `update` (`installStarters` `seedOwner`, `installSeed` `update`): at each start the seed is read and every namespace
-  whose state differs from the seed's (its stamp's revision aside) is replaced under one write token, as one batch,
-  each release stamped with the revision its replace lands at. So a library change reaches an installed owner 4 without
-  `magnetic:reset`. A namespace the seed no longer holds is left in the owner, and a seed owner's seed is read and
-  checked at every start (311 files for the library), not only on a first install.
 - **The seed is built from the repo, against the committed seed.** `npm run library:build -w @punyts/stateui-mcp`
   (`scripts/buildLibrarySeed.mjs`) writes every bundle of `scripts/library/` through the tools into a fresh owner. A
   second owner gets the committed `seed/4` installed; each part whose content the bundles changed is written over it
@@ -264,9 +266,8 @@ proposed; the owner decides whether each holds.
   owner (by address and range) is not wired yet.
 
 ### Stage 3
-Built as proposed; the owner decides whether each holds.
 - **`appFrame` beside `embeddedApp`.** `appFrame` asks the page's app host by statenet address (`AppAsk.by:
-  "address"`); `embeddedApp` keeps asking by name, because Magnetic and stateui-mcp use it today. Proposed: fold
+  "address"`); `embeddedApp` keeps asking by name, because Magnetic and stateui-mcp use it today. Accepted: fold
   `embeddedApp` into `appFrame` in stage 4, when Magnetic's pages stop naming apps.
 - **Read-only state as a runtime copy.** `appFrame` copies the branches `reads` names (`data`, `route`, `app`,
   `screens`, `theme`) of the framed app into its exposed runtime property `state`, under `$.runtime`, protected and
@@ -293,17 +294,16 @@ Built as proposed; the owner decides whether each holds.
   passed in by the page (`fetchRequests`: no redirects, the answer capped in bytes). An app mounted inside another
   (`embedded`) gets no adapter unless its host passes one, so it never calls as the viewer. A request effect names no
   `$.server` path, with or without `runs`. A runtime in a
-  frame has a different origin and gets no adapter: proposed, a `request`/`answer` message pair so its host makes the
+  frame has a different origin and gets no adapter: accepted, a `request`/`answer` message pair so its host makes the
   call. Equal requests share a token, so a request that must repeat carries a changing field (a counter or a time).
 - **The 3D play and edit code behind the lazy load.** The components bundle grew from 323,941 to 342,419 bytes gzipped;
   `appFrame` adds about 2.65 KB, and most of the rest is the 3D play and edit code (`shared/play`, `shared/model`,
-  `scene3d/repeat`) in the eager bundle. Proposed: move `shared/play` and `shared/model` behind the `scene3d` lazy
+  `scene3d/repeat`) in the eager bundle. Accepted: move `shared/play` and `shared/model` behind the `scene3d` lazy
   load (stateui-3d's runtime chunk); not moved in this stage.
 - **stateui-mcp** needs `keep`, request effects and `appFrame` in its guide topics and logic tool; not done here (that
   library is out of this stage's scope for now).
 
 ### Stage 1: part writes through the owner's authority
-Built as proposed; the owner decides whether each holds.
 - **A part write is a root replace.** Every create, write and delete of a part replaces its namespace's root (`$`)
   through the owner node, and the part's revision is the namespace revision. A data write is one root replace of the
   dataset (definition and `$.data.records`). A rename takes a write token over the owner's prefix (`<owner>/`) and
@@ -437,12 +437,34 @@ Built as proposed; the owner decides whether each holds.
   `e2e/pages.spec.ts` lost the admin's sign-in edit.
 - Remaining in this stage: Your apps and home, admin, the editor shell and views, the screens board, the inspector.
 
+### Stage 4, home, admin and editable seeded pages (2026-12-01)
+- stateui-mcp: `scripts/system/home.mjs` and `admin.mjs` (English only, `languages: []`) in `SYSTEM_PAGES`; the
+  `shownWhile` rule in `pages.mjs`. Tests: `test/systemSeed.test.ts` (every text translated but admin's; sign-in and
+  the link page use only `core`'s components).
+- magnetic: `src/home/HomeApp.ts` and `src/admin/AdminApp.ts` (each page's data, by state path);
+  `src/server/adminRoutes.ts` serves the four admin tabs from the seed, answers request effects with `{ next }` or
+  `{ message }`, and lists the seeded pages beside the spec pages; `src/http/adminPage.ts` removed.
+  `src/pages/SeedPages.ts` serves each seeded page, or an admin's published edit of it, `?page=default` the seed's,
+  and makes drafts, publishes and resets. Tests: `src/server/sitePages.test.ts` (an admin edits sign-in in a draft, publishes it, sees the seed at
+  `?page=default`, resets it; a page never opened is refused with a reason), `src/server/admin.test.ts`,
+  `src/server/beta.test.ts`, `src/server/reporting.test.ts`.
+- Remaining in this stage: the Your apps boards (`/orgs`), the editor shell and views, the screens board, the
+  inspector. `PageApps.ts` and `PageSpec.ts` stay for them.
+
 ## Decisions
 - state-react, ai-minion and example are taken out of the workspace, not archived on GitHub; their last clones are in
   `../punyts-archive/` (owner, 2026-11-29).
 - Apps are seeded blueprints, not repos: shop, example and Magnetic (owner, 2026-11-29).
 - Magnetic's browser code is rewritten as StateUI (owner, 2026-11-29).
 - The edge does not depend on stateui-mcp; stateui-mcp is the agents' edge (owner, 2026-11-29).
+- Every seeded page stays editable by admins: drafts, publish and `?page=default` for the seed's page (owner,
+  2026-12-01: "Why are we restricting this? It should all be editable").
+- Seed owners follow their seed; edits made in them may be lost at a seed change or reset during the refactor (owner,
+  2026-12-01: "When the db is reset it gets seeded. When that database is used to test, adding and changing state, it's
+  ok to trash that when we do another reset. We are doing rapid refactors and testing."). A seed owner (1 to 4,
+  never a person's or an org's workspace) is installed with `update`: at each start every namespace whose state
+  differs from the seed's is replaced under one write token, as one batch.
+- Rules keep `onLoad` (owner, 2026-12-01).
 
 ## Rules and Constraints
 - Edges reach state only through the statenet; no edge owns storage or depends on another edge.
