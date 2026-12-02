@@ -287,3 +287,13 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   over the agent edge, the entry point in statenet-pg, Docker, deploy and e2e to the workspace). Magnetic stays in the
   workspace as the composition host and leaves after 5c's final verification passes. Proposals under "Proposed, not
   yet decided" in statenet-seed.md.
+- 2026-12-02: step 7's 5b built, reviewed once and fixed: the node services are statenet's. `@punyts/statenet/node`
+  holds the server's node, the aggregate, the certificate authority, owner numbers, `StateWriter` and the write
+  tokens' socket (from Magnetic), over store interfaces that statenet-pg implements (`PgDirectory`,
+  `PgAuthorityKeys`, `PgOwnerStore`, `PgNamespaceWorkspaces`, `aggregateStorage`); `@punyts/statenet/stateui` holds
+  the per-workspace StateUI services (72 modules and `createWorkspaceServices`, from stateui-mcp). statenet depends
+  on stateui-app, so the build order is now stateui, stateui-3d, stateui-app, stateui-components, statenet,
+  statenet-pg, stateui-mcp, stateui-pg, magnetic. stateui-pg depends on statenet instead of stateui-mcp.
+  `statenet_namespace` is an edge table: reset the databases. Left for 5c: routes, the agent service, the entry
+  point, `copyAppParts`, the seeds and `installStarters`. Proposals under "Proposed, not yet decided" in
+  statenet-seed.md.

@@ -1,6 +1,6 @@
 # Apps seeded to the statenet, and its edges
 
-Status: stages 1 to 4 built; stage 5a built (2026-12-02), 5b and 5c designed. state-react, ai-minion and example are
+Status: stages 1 to 4 built; stages 5a and 5b built (2026-12-02), 5c designed. state-react, ai-minion and example are
 out of the workspace; magnetic leaves after stage 5's final verification.
 
 Asked for on 2026-11-29: "magnetic and the editor, along with any other applications, should be part of the statenet,
@@ -161,9 +161,9 @@ Where the rest lands (5c):
   together.
 - **Route tests** move with their routes to `statenet-pg/src/edge` (they need Postgres), over HTTP as now.
 - **What remains of Magnetic**: nothing; the repo leaves the workspace. Until 5c is built it is the composition host:
-  `startMagnetic`, its routes, pages and texts, the agent service, search, the node pieces, `SeedPages` and
-  `PersonPages`, the CLI, e2e, route tests and its own tables (`magnetic_page`, `editor_view`, `preview_error`,
-  `app_move`, `dataset_setting`, `statenet_namespace`, the system owners' rows).
+  `startMagnetic`, its routes, pages and texts, the agent service, search, `SeedPages` and `PersonPages`, the CLI,
+  e2e, route tests and its own tables (`magnetic_page`, `editor_view`, `preview_error`, `app_move`,
+  `dataset_setting`, the system owners' rows). It composes the node services with the Postgres stores itself.
 
 ## Accepted as built
 These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still
@@ -425,6 +425,29 @@ Built or designed as recommended for stage 5 (2026-12-02); the owner has not cho
   and the audit log; Magnetic's baseline keeps its own tables.
 - **The development database in the workspace**: `docker/db.compose.yml`, scripts `npm run db` and `npm run db:reset`.
 - **5b**: statenet depends on stateui-app for the logic engine.
+- **Two subpaths for 5b**: `@punyts/statenet/node` (the server's node, the aggregate, the authority, owner numbers,
+  `StateWriter`, write tokens; no StateUI but one type) and `@punyts/statenet/stateui` (the per-workspace StateUI
+  services, `createWorkspaceServices`, and what they are built from). The main entry stays browser-safe.
+- **Store interfaces in `statenet/node`, implemented in statenet-pg**: `NodeDirectory`, `AuthorityKeys`,
+  `OwnerStore`, `NamespaceWorkspaces` and the `PartChangeFeed` function type; statenet-pg's `PgDirectory`,
+  `PgAuthorityKeys`, `PgOwnerStore`, `PgNamespaceWorkspaces` and `aggregateStorage`. What stateui-pg adds
+  (the part read model and embeddings at each save, the part-change channel) is passed in by the composer
+  (`workspaceSaves` as `aggregateStorage`'s `onSave`, `listenToPartChanges` as the feed).
+- **The component library injected**: `createWorkspaceServices` takes the `ComponentLibrary`, the icon catalog, the
+  core icon names and the component functions, so statenet does not depend on stateui-components; stateui-mcp's
+  `createServices` passes them, and `AppAuthorities` hands the logic's library to the instances.
+- **What split from stateui-mcp**: the per-workspace half of `createServices` became `createWorkspaceServices`
+  (parts, the part index, instances and their views, the hub, datasets, stream edge, library releases, storage);
+  stateui-mcp's `Services` extends it with the use cases, live views, the browser and the catalog. `RunPartApp` and
+  `RunCommand` moved too, because the instance views run them. `LOCAL_OWNER_ID` and `LIBRARY_OWNER_ID` are
+  statenet's now.
+- **`statenet_namespace` in the edge migrations** (`STATENET_EDGE_MIGRATIONS`), beside the owner numbers it is read
+  with; Magnetic's baseline no longer has it.
+- **The report category `statenet.namespaces`** (was `magnetic.statenet`) for the loads, saves, removals and moves
+  through the aggregate.
+- **stateui-pg depends on statenet, not stateui-mcp**: everything it used moved to `@punyts/statenet/stateui`.
+- **The build order**: stateui, stateui-3d, stateui-app and stateui-components now build before statenet and
+  statenet-pg (root `workspaces`, `mcp:build`, `magnetic:build`, the Dockerfile and Magnetic's CI).
 - **5c**: the entry point in statenet-pg; the agent edge called over MCP HTTP on loopback; e2e in the workspace repo;
   Magnetic's settings as the system owner's dataset `1/data/settings`.
 
@@ -552,6 +575,29 @@ Built or designed as recommended for stage 5 (2026-12-02); the owner has not cho
 - The moved code still carries Magnetic's names (the `magnetic_session` and `magnetic_signin` cookies, the sign-in
   mail's subject, the outside calls' `User-Agent`, `MAGNETIC_SECRET_KEY`); they become the system owner's settings
   in 5c. The hosted database needs a reset before the next deploy.
+
+### Stage 5b, the node services (2026-12-02)
+- statenet: `src/node/` (`stores.ts` with the store interfaces, `StatenetAuthority.ts`, `StatenetNode.ts` with
+  `startStatenetNode` and `namespaceHost`, `aggregate.ts` with `startStatenetAggregate`, `StateWriter.ts`,
+  `OwnerNumbers.ts`, `WriteTokenHost.ts`, `index.ts`); `src/stateui/` (the 72 modules moved from stateui-mcp under
+  their old layout, `config/workspaceServices.ts` with `createWorkspaceServices`, `config/workspaceNode.ts`,
+  `index.ts`); `package.json` exports `./node` and `./stateui` and depends on stateui-app.
+- statenet-pg: `src/state/nodeStores.ts` (`PgAuthorityKeys`, `PgOwnerStore`, `PgNamespaceWorkspaces`,
+  `aggregateStorage`); `PgDirectory` implements `NodeDirectory` (`view`, `release`); `STATENET_AUTHORITY`; the
+  `statenet_namespace` table in `edge-migrations/0001_edge.sql`.
+- stateui-mcp: `createServices` over `createWorkspaceServices`; the moved modules and their tests deleted; scripts and
+  tests import the moved names from `@punyts/statenet/stateui`.
+- stateui-pg: imports from `@punyts/statenet/stateui`; depends on statenet instead of stateui-mcp.
+- magnetic: `src/statenet/` down to `StatenetPage.ts`; `startMagnetic` and the CLI compose the node, the aggregate
+  and the write tokens from `@punyts/statenet/node` with statenet-pg's stores.
+- workspace: the build order in `package.json` and `docker/Dockerfile`.
+- Tests: statenet `src/stateui/**/*.test.ts` (22 files moved from stateui-mcp); statenet-pg
+  `src/state/nodeStores.test.ts` (the authority key made once under concurrent asks, moved from Magnetic; the
+  directory's view and release; namespace workspaces; owner numbers); Magnetic's `statenet.test.ts`,
+  `orgs.test.ts`, `workspaceStorage.test.ts` and `reporting.test.ts` over the new pieces.
+- Left for 5c: the routes, the agent service and the entry point; `copyAppParts`, the seeds and `installStarters` are
+  still stateui-mcp's; the composer loads the component library and catalog for `createWorkspaceServices`. The
+  moved services still report under `stateui-mcp.preview`, `.index`, `.releases` and `.storage`.
 
 ## Decisions
 - state-react, ai-minion and example are taken out of the workspace, not archived on GitHub; their last clones are in

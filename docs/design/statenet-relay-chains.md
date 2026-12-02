@@ -82,7 +82,7 @@ relay passed on is still delivered below or not at all.
     routing links say `routing`.
   - `src/mesh/Aggregate.ts`: `startAggregateNode` checks a passed-up certificate, lists it under `via`, unlists
     branches; `relays()` lists the tree.
-- **Magnetic**: no change; `MagneticAggregate` heartbeats `relays()`, now every relay of the tree.
+- **Magnetic**: no change; the aggregate (`startStatenetAggregate` in statenet since stage 5b) heartbeats `relays()`, now every relay of the tree.
 - Tests: `src/mesh/groups.test.ts`, "relays under relays": the nested relay listed with its parent, a write, a
   subscription and a claim between a node under each relay; both relays unlisted when the aggregate stops and listed
   again under the same parents when a new one starts on its address; a passed-up certificate the authority did not

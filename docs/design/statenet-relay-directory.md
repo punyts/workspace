@@ -67,7 +67,7 @@ to write `statenet_node`, and only its relay rows (Decisions).
   role, the owner of the schema) keep writing every row. The database, not only the code, keeps the aggregate from
   listing an owner node.
 - **Built in this workspace** (owner, 2026-11-22), in statenet (`certificates.ts`, `MeshUpstream`, `Aggregate`),
-  stateui-pg (`PgDirectory`, the role grant and the policy) and Magnetic (`MagneticAggregate`, `StatenetNode`,
+  stateui-pg (`PgDirectory`, the role grant and the policy) and Magnetic (the aggregate and `StatenetNode`, in statenet's `src/node/` since stage 5b of statenet-seed.md,
   `cli.ts`).
 
 ## Checks
@@ -91,8 +91,8 @@ to write `statenet_node`, and only its relay rows (Decisions).
   `<role>_relays_insert`, `_update` and `_delete`; `PgDirectory.remove`. Tests: `src/db/roles.test.ts` ("should let
   the aggregate list, heartbeat and remove relays in the directory and no other node, while the server still writes
   every row"), `src/state/directory.test.ts` ("should take a node out at once with remove, and leave the others").
-- **Magnetic**: `src/statenet/MagneticAggregate.ts` lists, heartbeats and removes relays through `PgDirectory`;
-  `src/statenet/StatenetNode.ts` registers its relay as `parent` and passes `endpoint` to `issue`;
+- **Magnetic**, since stage 5b in statenet: `src/node/aggregate.ts` lists, heartbeats and removes relays through the
+  `NodeDirectory` (`PgDirectory`); `src/node/StatenetNode.ts` registers its relay as `parent` and passes `endpoint` to `issue`;
   `src/server/options.ts` (`Options.relay` from `--region`, `--group` and `--mesh-url`) and `src/cli.ts`. Tests:
   `src/server/statenet.test.ts` ("Magnetic servers in two groups": the rows, and a view at a server of one group of an
   instance a server of the other runs, through the relays), `src/server/options.test.ts` ("should put a relay's region,

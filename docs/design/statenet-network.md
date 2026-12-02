@@ -371,7 +371,7 @@ browser ──▶ magnetic-2 ─┴══▶ relay-1 ══▶ aggregate-1 ─�
     next certificate over its file.
   - `certificate` may be a function on the server, the upstream and the owner mesh, for a node that signs its own.
   - Tests: `src/mesh/network.test.ts` (16), over real sockets but for the seal's own.
-- **Magnetic** `src/statenet/StatenetNode.ts`: a server links another only while the directory lists it with the key
+- **statenet** `src/node/StatenetNode.ts` (Magnetic's until stage 5b of statenet-seed.md): a server links another only while the directory lists it with the key
   it shows (`requireListed: ['owner']`, with `reread`); certificates last seven days; a server signs its own again at
   half of that; `StatenetAuthority.renew` answers `certify`, for a server only while it is listed. Checked by
   `src/server/statenet.test.ts`, unchanged.
@@ -565,7 +565,8 @@ person's state of the app), `<owner>/data/<dataset>` is `$.data.<dataset>`. The 
 The owner in an address, a grant's issuer and subject, and the owner beside a signing key are owner numbers. A
 person's own workspace and an org's workspace go by the person's and the org's number; an org as a subject is
 `org:<number>`. Magnetic's own tables and pages keep ids; the server turns one into the other where they meet.
-- **Magnetic** `src/statenet/OwnerNumbers.ts`: the stateui-mcp `OwnerNames` over `statenet_owner`. `load` reads
+- **statenet** `src/node/OwnerNumbers.ts` (Magnetic's until stage 5b): the `OwnerNames` of `@punyts/statenet/stateui` over an
+  `OwnerStore` (`PgOwnerStore` over `statenet_owner` in statenet-pg). `load` reads
   every owner at start; `ensure` (ids) and `learn` (a number) read what is missing, and the server calls them where
   an owner first comes up: a session's person, a workspace opened, a namespace taken over by its address. `of` and
   `idOf` answer from what is known: an id never looked up is an error, never passed off as its own name, so nothing
@@ -590,17 +591,17 @@ person's own workspace and an org's workspace go by the person's and the org's n
     `STATE_TABLES` (`state_node`, `state_change`, `namespace_head`); `grantAggregateRole(db, role, reads)` grants
     those three, `SELECT` and `INSERT` on `embedding_job` (and its sequence), and `SELECT` on `part`,
     `statenet_node` and `reads`. Test: `db/roles.test.ts`.
-- **Magnetic**:
-  - `src/statenet/StateNamespaces.ts`: `NamespaceWorkspaces` records an address's workspace in
+- **statenet and statenet-pg** (Magnetic's until stage 5b of statenet-seed.md):
+  - statenet-pg `src/state/nodeStores.ts`: `PgNamespaceWorkspaces` records an address's workspace in
     `statenet_namespace` when it has none (`record`) and moves it (`place`); `aggregateStorage` is the aggregate's
     storage, reading the workspace there at each load, save and removal and refusing an address with none;
-    `StateWriter` is how a server changes state: `forWorkspace` (an instance's loads, saves and removals, recorded
+    statenet's `StateWriter` (`src/node/StateWriter.ts`) is how a server changes state: `forWorkspace` (an instance's loads, saves and removals, recorded
     first), `remove` (at the head's epoch) and `move` (load, remove, place in the new workspace, save at the same
     epoch).
-  - `src/statenet/MagneticAggregate.ts`: `startMagneticAggregate` signs its own `aggregate` certificate with
-    `StatenetAuthority` (again after three and a half days), runs `startAggregateNode` over `aggregateStorage`,
-    renews relays' certificates, and gives the relays the directory (`readDirectoryView`,
-    `src/statenet/directoryView.ts`), read again every 2 seconds. `magnetic aggregate` runs it (`src/cli.ts`).
+  - statenet `src/node/aggregate.ts`: `startStatenetAggregate` signs its own `aggregate` certificate with
+    `StatenetAuthority` (again after three and a half days), runs `startAggregateNode` over the storage it is given
+    (`aggregateStorage`), renews relays' certificates, and gives the relays the directory (`NodeDirectory.view`,
+    `PgDirectory` in statenet-pg), read again every 2 seconds. `magnetic aggregate` runs it (`src/cli.ts`).
   - `startStatenetNode` takes the `NamespaceWorkspaces`, a `group` (default the host's name) and `relays`, puts the
     group in its certificate and its directory row, and links up through `startOwnerMesh`'s `uplink`.
     `startMagnetic` saves through that uplink when the server has relays, otherwise through `createAggregate` in

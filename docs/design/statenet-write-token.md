@@ -129,9 +129,9 @@ or device sends decides it.
   and `src/state/state.test.ts`.
 - **Wired in the consumers** (2026-12-01):
   - Magnetic: each agent signed in as a person has an id (`agent_token.agent_id`, a UUID kept across refreshes;
-    `AgentTokens.find` answers `agentId`). The token socket (`src/statenet/WriteTokenHost.ts`, `agentOf`) takes an
+    `AgentTokens.find` answers `agentId`). The token socket (statenet `src/node/WriteTokenHost.ts` since stage 5b, `agentOf`) takes an
     agent's bearer access token as its person, with the agent's id as the actor; a person's device's changes name the
-    person's owner number. `WriteTokenHost.device(subject, agent?)` and `src/statenet/workspaceNode.ts` pass the agent
+    person's owner number. `WriteTokenHost.device(subject, agent?)` and `workspaceNode` (`@punyts/statenet/stateui`) pass the agent
     to `inProcessDevices`, and `workspaceNode`'s `write` keeps the access it is given. `StateWriter` writes no changes
     of its own (it loads and saves stored namespaces through the aggregate, whose logs keep their actors), and
     `src/orgs/Instances.ts` and `src/orgs/Lifecycle.ts` only read through `PgStateStore`, so neither has an actor to
