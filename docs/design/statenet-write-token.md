@@ -87,8 +87,9 @@ by the owner's node from each part's `@part`, so no step writes it.
 ## Decisions
 - Each change carries an `actor` (a person or agent id, never a name), set by the node from the session or token and
   kept in the log and the read model, so audit and history name who acted, not only the owner (owner, 2026-12-01,
-  accepting the recommendation). Not built yet. Until it is, a server's write through the node gives no access at
-  all: the node's `write` takes the access it is given and never assumes the address's owner.
+  accepting the recommendation). Built (2026-12-01, "As built: the actor"). A server's write through the node gives
+  no access of its own: the node's `write` takes the access it is given, and its actor with it, and never assumes the
+  address's owner.
 - A device holding the write token for a path is the authority for it until the token is returned (owner, 2026-11-29).
 - State lives on the net; the database keeps it durable (owner, 2026-11-29).
 - The part index is derived by the owner's node; steps over several namespaces land whole through the token or the
@@ -99,9 +100,54 @@ by the owner's node from each part's `@part`, so no step writes it.
 - Leases: 5 minutes online with heartbeat, 24 hours offline by default; tokens are returned whole (owner, 2026-11-29,
   accepting the recommendations).
 
+## As built: the actor
+Asked for on 2026-12-01 (the decision above). The authority sets `actor` on every change it accepts; nothing a client
+or device sends decides it.
+
+- **Where it comes from.** A session's or caller's `Access`: `actorOf(access)` is `access.agent` when an agent acts
+  for the subject (access is still checked as the subject's), else `access.subject`. A server write's `actor`
+  (`ServerWrite.actor`), absent for the node's own logic. An approved request: its requester (`StoredRequest.actor`),
+  not the approver, who stays `decidedBy`. Undo and redo: the session that sent them. A write token's changes: the
+  writer of a change the node forwarded to the device, else the token's holder (`WriteTokenClaims.agent`, else
+  `subject`); the node replaces whatever actor the device put on them.
+- **A client cannot set it.** A client change's wire form has no place for it; `submit` and `order` refuse a change
+  carrying one as `invalid`; a device's batches are re-acted by the node before `accept` and `fold`.
+- **Where it is kept.** `RevisedChange.actor` in the authority's log, history and pushed `changes` (wire: op plus 8,
+  the actor after `base`; still protocol 4, since every end is built from `develop`), the aggregate's saves, and in
+  Postgres `state_change.actor` per logged change and `state_node.actor` per row (the newest change of the save that
+  wrote it). `NamespaceSave.changes` hands a save's changes with their actors to `onSave` for a read model.
+  Reports never name actors.
+- **Files.** state-sync: `src/Change.ts` (`ActedChange`, `RevisedChange.actor`), `src/authority/Grants.ts`
+  (`Access.agent`, `actorOf`), `src/authority/Authority.ts`, `src/authority/NamespaceStorage.ts`, `src/Wire.ts`,
+  `src/Validate.ts`, `src/Messages.ts`, `src/authority/Relay.ts`, `src/authority/Cut.ts`. statenet:
+  `src/mesh/WriteTokens.ts` (`session(send, subject, agent?)`), `src/mesh/TokenServer.ts` (`agentOf`),
+  `src/mesh/LocalNode.ts` (`device(subject, agent?)`). statenet-pg: `migrations/0001_state.sql` (baseline: `actor`
+  on both tables, `merge` admitted in `state_change`), `src/state/PgDirectory.ts`, `src/state/PgStateStore.ts`
+  (`actor` option).
+- **Tests.** state-sync `src/authority/Actor.test.ts` (8) and `src/Wire.test.ts`; statenet
+  `src/mesh/writeTokens.test.ts` ("actor", 3); statenet-pg `src/state/directory.test.ts` ("PgEpochStorage actors")
+  and `src/state/state.test.ts`.
+- **Left for the consumers** (not changed here; until they are, an agent's writes name the person it acts for, or the
+  owner):
+  - stateui-mcp `src/infrastructure/statenet/partNode.ts`: part writes go as `{ subject: owner }`; an agent's tool
+    call should pass `{ subject: owner, agent: <agent id> }`, and its step devices `device(owner, agent)`
+    (`src/config/createServices.ts` `ServicesNode.device`, `src/config/statenetParts.ts`).
+  - Magnetic `src/statenet/WriteTokenHost.ts`: pass `agentOf` to `createTokenSockets` (the agent session's id), and
+    `device(subject, agent?)` through to `inProcessDevices`; `src/statenet/workspaceNode.ts` the same.
+  - Magnetic server writes (`StateWriter`, `src/statenet/StateNamespaces.ts`, and `node.write` callers): pass the
+    signed-in person's access, with `agent` when the agent edge writes; client sessions' `accessOf` should add
+    `agent` for an agent's session (`src/accounts/AgentTokens.ts`).
+  - Magnetic `src/orgs/Instances.ts` and `src/orgs/Lifecycle.ts`: `PgStateStore.write` takes `actor`.
+  - stateui-pg `src/parts/partReadModel.ts`: the `part` read model can keep who last changed a part from
+    `save.changes`.
+  - The client protocol's subjects are owner numbers in Magnetic (`OwnerNumbers.nameOf`), so actors are ids; an agent
+    id must likewise be an id, not a display name.
+
 ## Rules and Constraints
 - One authority per path at a time; tokens never overlap.
 - Only the aggregate writes state storage, and only from the authority's batches under the current epoch.
 - A token is bound to its device's key and to the entry it came from; revoking the entry recalls it.
 - A fenced device's later changes are requests, never writes.
 - Readers never see a change the authority has not sent.
+- A change's actor is set by the node that orders it, from the session, the token or the server write, never by a client
+  or device; it is an id, never a name, and never reported.

@@ -229,3 +229,10 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   `systemSeed.test.ts` 4; typecheck clean; browser suites and e2e not run. Remaining pages: the Your apps boards
   (`/orgs`, which need key bindings and a logic `fit`), the editor shell and views, the screens board, the inspector;
   `PageApps.ts` and `PageSpec.ts` stay for them.
+- 2026-12-01: item 11 (actor on changes) built, not reviewed, committed and pushed (state-sync 324 tests, statenet 184,
+  statenet-pg 33; typecheck clean in the three, and stateui-pg, stateui-mcp and Magnetic still typecheck). Every
+  accepted change carries `actor` (a person or agent id) set by the node from the access, the server write or the
+  token; it is in the log, the wire, the aggregate and Postgres (`state_change.actor`, `state_node.actor`, baseline
+  edited: reset the databases). The consumer spots (stateui-mcp's part writes and step devices, Magnetic's token host,
+  server writes and agent sessions, stateui-pg's part read model) are listed in statenet-write-token.md, "As built: the
+  actor".
