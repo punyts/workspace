@@ -53,7 +53,7 @@ test.describe('Your apps', () => {
         await home.goto();
         await home.openTab('Profile');
         const [mode, language] = [home.app.getByRole('combobox').nth(0), home.app.getByRole('combobox').nth(1)];
-        // A choice is saved and the page loads again, on its first tab
+        // A mode is saved and shows at once; a language is saved and the page loads again in it
         await mode.selectOption({ label: 'Dark' });
         await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
         await home.openTab('Profile');

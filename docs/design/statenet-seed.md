@@ -142,7 +142,7 @@ declares lives in statenet, what it stores in statenet-pg, and only the composit
 |---|---|---|
 | OIDC and LinkedIn sign-in, SAML metadata, secrets (`SecretBox`), cookies, SCIM protocol (filter, PATCH, resources), mail (SES), Stripe, the outside-call guard, local TLS, route reporting, identity types | `@punyts/statenet/edge` | 5a |
 | stand-in OIDC and SAML providers | `@punyts/statenet/edge/testing` | 5a |
-| accounts, sessions, agent tokens, device links, orgs (domains, policies, SSO, SAML, SCIM, sign-in rules, server orgs), permissions, grants, share answers, owner keys, budgets, credits, chats, connections, preferences, feedback, beta, admin queries | `@punyts/statenet-pg/edge`, tables in `STATENET_EDGE_MIGRATIONS` | 5a |
+| accounts, sessions, agent tokens, device links, orgs (domains, policies, SSO, SAML, SCIM, sign-in rules, server orgs), permissions, grants, share answers, owner keys, budgets, credits, chats, connections, feedback, beta, admin queries | `@punyts/statenet-pg/edge`, tables in `STATENET_EDGE_MIGRATIONS` | 5a |
 | local claims (servers on one database without a mesh) | `@punyts/statenet-pg` | 5a |
 | the node: `StatenetNode`, `OwnerNumbers`, `StateNamespaces` (`StateWriter`), the aggregate, write tokens | statenet (node services) with their storage in statenet-pg | 5b |
 | the StateUI services per workspace (parts, live and instance views, the hub, stream edge, dataset sessions) | statenet node services, from stateui-mcp; statenet then depends on stateui-app (the logic engine) | 5b |
@@ -608,7 +608,7 @@ which the owner decided (Decisions).
 - workspace: `docker/db.compose.yml`, scripts `db` and `db:reset`.
 - Tests: statenet `src/edge/auth/samlMetadata.test.ts`, `src/edge/scim/filter.test.ts`, `src/edge/scim/patch.test.ts`,
   `src/edge/http/localTls.test.ts`; statenet-pg `src/edge/accounts/*.test.ts`, `src/edge/agent/Budgets.test.ts`,
-  `src/edge/permissions/Permissions.test.ts`, `src/edge/prefs/Preferences.test.ts`, `src/edge/sharing/Grants.test.ts`,
+  `src/edge/permissions/Permissions.test.ts`, `src/edge/sharing/Grants.test.ts`,
   `src/state/LocalClaims.test.ts`; Magnetic's whole suite against the split schema.
 - The moved code carried Magnetic's names (cookies, the sign-in mail's subject, the outside calls' `User-Agent`,
   `MAGNETIC_SECRET_KEY`) until 5c made them neutral. The hosted database needs a reset before the next deploy.

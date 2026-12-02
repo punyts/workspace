@@ -1,6 +1,6 @@
 # A person's settings are state, and personas are named sets of them
 
-Status: designed 2026-12-02. Nothing is built.
+Status: built 2026-12-02.
 
 Asked for on 2026-11-23, when personas as path segments went (person-state.md):
 
@@ -10,18 +10,11 @@ Then, on 2026-12-02, about a person's settings as state at `<person>/settings` w
 
 > Yes, design it
 
-## Today
-- A person's look and language are a row of the edge's `user_preference` table (statenet-pg
-  `src/edge/prefs/Preferences.ts`, `PreferenceStore` in statenet `src/edge/stores/preferences.ts`): `mode` (`system`,
-  `light`, `dark`) and `language` (`en`, `de`, `fr`, `es`), defaulting to the system's mode and the browser's
-  `Accept-Language`. The edge reads it for every page (`lookOf` in `src/edge/server/startEdge.ts`) and passes it to a
-  running app as the runtime's `load` message's `active` and `locale` (stateui-app `src/runtime/messages.ts`).
-- An app's own choice of a theme overlay is in the person's instance (`AppInstance.theme.active`, stateui-app
-  `src/core/snapshot/instance.ts`). The theme's overlay kinds are `mode`, `brand` and `motion`; `mode` and `motion`
-  may be `system` (`SYSTEM_KINDS`).
-- The edge's own pages copy the preferences into a record of their own (the editor's `$.data.preferences`).
-- Settings are not state: nothing syncs them, a device does not hear a change made on another one, and no persona
-  exists.
+## Before
+A person's look and language were a row of the edge's `user_preference` table (`PreferenceStore`), copied into
+the edge pages' own records (the editor's `$.data.preferences`). Nothing synced them, a device did not hear a change
+made on another one, and no persona existed. An app's own choice of a theme overlay is in the person's instance
+(`AppInstance.theme.active`); the overlay kinds are `mode`, `brand` and `motion`.
 
 ## The design
 
@@ -30,41 +23,52 @@ Then, on 2026-12-02, about a person's settings as state at `<person>/settings` w
 with 4242.settings
 .mode     = "dark"            # system | light | dark
 .motion   = "system"          # system | reduced | full
-.language = "de"              # a language code
-.persona  = "work"            # the persona in use; none for the base set
+.language = "de"              # en | de | fr | es
 .personas.work = { mode: "light", language: "en" }
 .personas.home = { mode: "dark" }
 ```
+The persona in use (`persona` in the model) is `@local`: each device keeps its own, and it is never in the namespace.
 - **`$.settings` is a new branch of an owner's tree**, beside `$.components`, `$.apps`, `$.data`, `$.theme`, `$.logic`
   and `$.mounts` (state-definitions-and-instances.md, "An owner's tree"). It is one namespace,
-  `<person>/settings`, held by the person's edge and saved by the aggregate like an instance.
+  `<person>/settings`, the person by owner number. The edge's own node hosts it (`PersonSettingsNamespaces`, given to
+  `namespaceHost` as `own`) and saves it through the aggregate in the person's own workspace, like an instance.
+  Every change replaces the whole state and is checked at the authority (`settingsProblem`).
 - **The settings are a closed list**: `mode`, `motion` and `language`. They follow one model in the system seed,
-  `personSettings`, so a value outside its list is refused at the authority. A setting the person never set is
-  absent, and the edge falls back as it does today: the system's mode and motion, the browser's language.
+  `personSettings`, so a value outside its list is refused at the authority, as is any key outside the list and the
+  model's `@local` field. A setting the person never set is absent, and the edge falls back to the system's mode and
+  motion and the browser's language.
 - **A persona is a named set of settings**, a sparse map at `$.settings.personas.<name>` with the same keys. The set in
   use is the persona laid over the base settings: what the persona sets wins, what it leaves out comes from the base.
-  This is the same overlay as an instance over a definition, so one function does both. Persona names follow the
-  ordered-map rule (never integer-like) and are the person's own words; `default` is not reserved.
-- **Switching persona is one change** (`$.settings.persona`). Every open page and app of the person hears it and
-  applies the new set at once, as it applies a change of `mode` today.
+  This is the same overlay as an instance's data over a definition's (stateui-app `layValues`). Persona names start
+  with a letter (never integer-like) and are the person's own words; `default` is not reserved. At most 12.
+- **Switching persona is one change on the device**: `POST /settings/person` with `persona` sets the
+  `magnetic_persona` cookie, which the edge reads for every page. The device's other open pages hear it on a
+  `BroadcastChannel` and read the set in use again.
 
 ### How an app gets them
-- The edge reads `<person>/settings` when it serves a page and passes the set in use as `load`'s `active.mode`,
-  `active.motion` and `locale`, as it passes the preferences now. While the page is open it listens to the namespace
-  and sends `theme` and `locale` messages on a change.
+- The edge reads `<person>/settings` when it serves a page and writes the set in use on it (`lang`, `data-mode`,
+  `data-motion`); the host passes them as `load`'s `active.mode`, `active.motion` and `locale`. While the page is
+  open, `/assets/settings.js` hears `GET /settings/person/events` (the set in use on opening and after each change,
+  from any page or device of the person). A new mode or motion goes to the page's apps as `theme` messages, view-only
+  overlays that are never synced as the person's choice; a new language loads the page again, since the edge writes
+  its texts.
 - Layer order for these three values, lowest first: the app's definition (its default overlays and base language),
   the person's settings, then the person's instance of the app (a choice made inside that app). The org's defaults
-  for an app (instance-layers-and-history.md) sit between the definition and the settings. A language or overlay the
-  app does not have is skipped, as `switchLocale` and `startTheme` skip it now (`SUI-LOCALE` is not raised for a
-  setting).
+  for an app (instance-layers-and-history.md) sit between the definition and the settings; nothing fills that layer
+  yet, and it goes where the live view chooses the load's `active` (`sendLoad`). The live view sends a kind of the
+  settings only where the synced instance holds no `$.theme.active` of that kind, so a choice made inside an app wins
+  there and a reset of the instance returns the app to the settings; `?mode=` still wins over both. The edge runs
+  an app in a language it holds, falling back to the browser's, so a language setting the app lacks raises nothing.
 - **An app never reads `$.settings`.** It sees the outcome where it sees it now, `$.locale` and `$.theme.active`. No
   binding, link or logic names another branch of the person's tree.
 
-### What goes
-- The `user_preference` table, `PgPreferences` and `PreferenceStore`: the edge reads and writes the settings
-  namespace through the node instead (databases are reset, not migrated). The language menu and the mode switch on
-  the edge's pages write `$.settings` and gain a persona menu when the person has a persona.
-- The editor's `$.data.preferences` record: the editor's pages read the settings like any app.
+### What went
+- The `user_preference` table, `PgPreferences`, `PreferenceStore` and `POST /prefs`: the edge reads and writes the
+  settings namespace through the node (databases are reset, not migrated).
+- Your apps' `mode`, `modeNow`, `language` and `languageNow` fields and its `prefs` request, and the editor's
+  `$.data.preferences` record: the pages' menus show `$.theme.active.mode` and `$.locale` like any app and raise
+  their change (`settingsMode`, `settingsLanguage`, `settingsPersona` on Your apps; `mode`, `language` in the
+  editor), which the page script writes to the settings.
 
 ## Rules and Constraints
 - A person's settings are at `<person>/settings` and nowhere else; no settings value is copied into an app's
@@ -76,6 +80,7 @@ with 4242.settings
 - Only the person and their edge read the settings. No permission entry passes them on, an org's support view does
   not show them, and an app reads only their outcome (`$.locale`, `$.theme.active`).
 - Settings follow the layer order: definition, org defaults, settings, the person's instance of the app.
+- A model's `@local` fields (the persona in use) stay on the device and are never written to the namespace.
 
 ## Decisions
 - **Whether a choice made inside one app wins over the settings there.** Yes (owner, 2026-12-02: "Accept all five recommendations"). A theme switch inside an app
@@ -84,3 +89,48 @@ with 4242.settings
 - **Whether the persona in use is per device or follows the person.** Per device (owner, 2026-12-02: "Accept all five recommendations"). The `personSettings`
   model marks `persona` `@local`, so the work laptop stays on "work" and the phone on "home", and a new device starts
   on the base set. The alternative, one persona for every device at once, makes switching on the phone switch the laptop.
+
+## Proposed, not yet decided
+- **The persona in use is a cookie.** `@local` is built as the `magnetic_persona` cookie (HttpOnly, 400 days), so the
+  edge serves each page in the persona's set, language included, with no client state. The device's other open pages
+  hear a switch on a `BroadcastChannel`. A browser that clears its cookies starts on the base set again.
+- **Where personas are made.** No page makes or renames a persona yet: `POST /settings/person` takes `personas` (a
+  sparse set by name, or null to remove one), and Your apps' Profile tab shows a persona menu only while the person
+  has one. The editor's Appearance sheet has no persona menu, and no page offers `motion` (the route and the
+  stream carry it, and pages carry `data-motion`).
+- **The language list is Magnetic's.** The model's `language` is one of `en`, `de`, `fr` and `es`, the languages the
+  edge's pages speak; an app in another language follows the browser's as before.
+- **One listener per stream.** A page's stream is heard where the settings namespace is ordered; when that server
+  lets the namespace go, the stream ends and the page opens it again (`EventSource` reconnects), where it is
+  ordered then. A server that cannot claim the namespace (another server orders it) serves the page with the
+  fallbacks, as it serves an instance it cannot claim.
+- **`@local` is read only for settings.** stateui-app reads a model's `@local` and the settings authority refuses
+  those fields; datasets and person bindings of other models do not honour it yet.
+- **The editor's screen panels** (the Screens view's tiles) take a new mode on their next mount, not at once; the
+  editor itself and the running app take it at once.
+
+## As built
+- stateui-app: `src/core/snapshot/instance.ts` (`layValues`, exported from `core` and the runtime index),
+  `src/core/models/model.ts` (`@local`, `MODEL_LOCAL_KEY`, `localFields`), `src/core/blueprint/types.ts`.
+  Tests: `instance.test.ts` ("should lay what a sparse overlay sets over a copy of the base and keep the rest"),
+  `model.test.ts` ("should read @local as a list of the fields that stay on the device, and refuse one the model
+  does not have").
+- statenet: `src/edge/person/settings.ts` (the closed lists, `personSettingsModel`, `settingsInUse`, `lookOf`,
+  `settingsProblem`, `changedSettings`), `src/edge/person/PersonSettingsNamespaces.ts` (`PersonSettingsNamespaces`,
+  `PersonSettingsStore`, `SettingsRefused`), `src/node/StatenetNode.ts` (`ServerNamespaces`, `own`),
+  `src/edge/server/startEdge.ts` (`lookOf`, `POST /settings/person`, `GET /settings/person/events`,
+  `/assets/settings.js`, settings left out of the statenet heads), `src/edge/http/settingsScript.ts`,
+  `src/edge/http/cookies.ts` (`PERSONA_COOKIE`), `src/edge/http/appPage.ts` and `shell.ts` (the settings script,
+  `data-motion`, the menus' changes), `src/stateui/browser/host.ts` (the live view's layering, `view` with `mode` and
+  `motion`), `src/edge/home/HomeApp.ts` (`persona`, `personas`, `noPersonas`), `src/edge/editor/EditorApp.ts` (the
+  `appearance` record). `src/edge/stores/preferences.ts` is deleted. Tests: `settings.test.ts`,
+  `PersonSettingsNamespaces.test.ts`, `HomeApp.test.ts`.
+- statenet-pg: `src/edge/prefs/` and the `user_preference` table of `edge-migrations/0001_edge.sql` are deleted.
+- stateui-pg: `src/serve/backend.ts`; `src/serve/server/agentRoutes.test.ts` ("should keep a person's mode and
+  language in their settings…", "should lay the persona this device uses over the person's settings…", "should send
+  a page the person's settings in use on opening and after a change").
+- stateui-mcp: `scripts/system/personSettings.mjs`, `scripts/buildSystemSeed.mjs` (the model, `@local` on export),
+  `scripts/system/home.mjs` (the Profile menus), `scripts/system/editor/editor.mjs` (the Appearance sheet, the
+  `appearance` record), `scripts/system/texts.mjs`; the system seed (`statenet/seed/1`) rebuilt.
+- e2e: `home.spec.ts` (a mode shows at once, a language loads the page again), `locale.spec.ts` and `profile.spec.ts`
+  unchanged.

@@ -82,7 +82,7 @@ moved, restyled, added or removed, and the page keeps working.
   maps each field to its path. `noInvites`, `noRequests`, `notAdmin` and `noMakeOrg` are the nodes' own `hidden`, which
   the server writes into the person's copy at the node it finds by id in the assembled document (`pathOfId`).
 - **Link:** `$.data.link` holds the title and the message; `noRemix` is the Remix part's own `hidden`.
-- **The editor:** eleven records (`$.data.app`, `chat`, `inspector`, `sharing`, `preferences`, `feedback`, `canvas`,
+- **The editor:** eleven records (`$.data.app`, `chat`, `inspector`, `sharing`, `appearance`, `feedback`, `canvas`,
   `rail`, `screensPanel`, `connectionsPanel`, `sharedPanel`; `RECORDS` in `src/editor/EditorApp.ts`) and its lists.
   The page script names a field alone and `EDITOR_FIELDS` gives its path; whether a pane is open is the pane's own
   `hidden` (`EDITOR_PANES`).

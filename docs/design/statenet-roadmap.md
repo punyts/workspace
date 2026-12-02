@@ -399,3 +399,16 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   - Open: the inspector graph splits node ids by dots (`viewInfo.ts`); a dotted dataset is labelled whole but its
     record ids nest one level deeper, display only. The nesting check reads the index, so two concurrent creates of
     nesting names can both pass.
+- 2026-12-02: a person's settings built (person-settings.md). `mode`, `motion` and `language` moved from the
+  `user_preference` table into `<person>/settings`, hosted by the edge's node and checked at the authority against the
+  system seed's `personSettings` model; personas are sparse named sets laid over the base with stateui-app's
+  `layValues`, and the persona in use is the device's (`@local`, the `magnetic_persona` cookie). Pages write the
+  settings with `POST /settings/person` and hear them on `GET /settings/person/events` (`/assets/settings.js`); a
+  running app gets them under the person's own in-app choice. `PreferenceStore`, `PgPreferences`, the table, `/prefs`
+  and the editor's `$.data.preferences` are gone. The org-defaults layer has its place in the live view's `sendLoad`
+  and is not built.
+  - Typecheck clean; unit tests: stateui-app 2,492, statenet 1,329, statenet-pg 74, stateui-mcp 766, stateui-pg 363
+    (two timeouts under load passed alone). Browser suites: stateui-app 372, stateui-pg 22.
+  - Full e2e (both projects, 4 lanes): 391 passed, 43 skipped, none failed.
+  - Open: no page makes a persona or offers `motion` yet; the editor's screen tiles take a new mode on their next
+    mount; a server that cannot claim a person's settings serves the fallbacks.

@@ -417,7 +417,7 @@ model (`magnetic-editor-<namespace>`, `magnetic-editor-screens-panel`) and a bin
 | `chat` | the status and data lines, the focus and context chips, the model and models, the agent's note, agent use |
 | `inspector` | its status, the heading, the breadcrumb, the open tab, the detail of the state path chosen |
 | `sharing` | what a new link allows, whether the org may open the app, what the last change said |
-| `preferences` | light or dark, the language |
+| `appearance` | what the last choice of appearance or language said (the choices are the person's settings, person-settings.md) |
 | `feedback` | the text being written, its kind, what sending it said |
 | `canvas` | the view, the frame's device and size, the zoom |
 | `rail` | the tool, the layers, the looks and tones of its buttons |
