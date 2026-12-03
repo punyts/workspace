@@ -412,3 +412,18 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   - Full e2e (both projects, 4 lanes): 391 passed, 43 skipped, none failed.
   - Open: no page makes a persona or offers `motion` yet; the editor's screen tiles take a new mode on their next
     mount; a server that cannot claim a person's settings serves the fallbacks.
+- 2026-12-02: team defaults, instance history and live transient values built
+  ([instance-layers-and-history.md](instance-layers-and-history.md)).
+  - An org's defaults run at `<org>/defaults/<app>`, values only, and every member's instance follows them at
+    `$.defaults` through the relay; the editor's Share sheet switches the preview to them. `layInstances` lays the
+    layers.
+  - History: 100 changes per instance, saved with the namespace (Postgres `namespace_head.history`), the catch-up log
+    as long. `@history = "none"` keeps a node out of undo.
+  - Transient values are never saved by the sync client. Relays keep only the newest value of an ephemeral path.
+    Servers of a placement meet at `<owner>/peers/<appId>` to see peers on other servers.
+  - Typecheck clean. Unit tests: state-sync 333, stateui-app 2,494, statenet 1,335, statenet-pg 75, stateui-mcp 766,
+    stateui-pg 388 (four timed out under load and passed alone). Browser suites: state-sync 7, stateui-app 372,
+    stateui-pg 22.
+  - Full e2e (both projects, 4 shards): 391 passed, 43 skipped, none failed.
+  - Open: mounts (layer 1) are not built. See the doc's "Proposed, not yet decided" for the choices made while
+    building.

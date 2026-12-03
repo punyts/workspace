@@ -476,7 +476,7 @@ section's `hidden` by its id. Both validate with no warnings, and their tests an
   what a browser kept in `localStorage` before is not read.
 
 ## Open questions
-Designed on 2026-12-02 in [instance-layers-and-history.md](instance-layers-and-history.md):
+Designed and built on 2026-12-02 in [instance-layers-and-history.md](instance-layers-and-history.md):
 - Team defaults an org lays between an app's definition and its members' instances: "Team defaults".
 - How much history an instance keeps by default, and when the aggregate compacts it: "History".
 - `@transient` values reaching the people a branch is shared with, live: "`@transient` values reach readers live".
