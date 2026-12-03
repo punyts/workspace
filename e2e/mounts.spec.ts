@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { AppPage, EditorPage, expect, HomePage, signIn, signInNew, test, uniqueName } from './fixtures.js';
+import { EditorPage, expect, HomePage, signIn, signInNew, test, uniqueName } from './fixtures.js';
 
 /** Makes an org from /settings/orgs and waits for its page; answers its id */
 async function makeOrg(page: Page, name: string, slug: string): Promise<string> {
@@ -28,8 +28,9 @@ async function makeOrgApp(page: Page, orgId: string, name: string): Promise<stri
 test.describe('Mounts in the editor', () => {
     test.skip(({ viewport }) => (viewport?.width ?? 1440) < 760, 'Driven at desktop size: on a phone the panels are sheets over the app');
 
-    test("a member shares a branch of their state of an org app; alice mounts it on the Mounts sheet and sees it live", async ({ browser, context, page }, info) => {
-        // Arrange: a member of their own, alice's org with them in it, and an org app with a field everyone may use
+    test("an admin shares a branch of their state of an org app on the Share sheet; alice mounts it on the Mounts sheet and sees it live", async ({ browser, context, page }, info) => {
+        // Arrange: a person of their own, alice's org with them in it as an admin (who has the editor), and an org app
+        // with a field everyone may use
         const memberContext = await browser.newContext({ baseURL: info.project.use.baseURL });
         const member = await memberContext.newPage();
         const person = await signInNew(member, info, 'mounter');
@@ -37,7 +38,7 @@ test.describe('Mounts in the editor', () => {
         const slug = uniqueName(info, 'mounts').toLowerCase();
         const orgId = await makeOrg(page, `Mounts ${slug}`, slug);
         await page.getByLabel('Email', { exact: true }).fill(person.email);
-        await page.getByLabel('Role').selectOption({ label: 'Member' });
+        await page.getByLabel('Role').selectOption({ label: 'Admin' });
         await page.getByRole('button', { name: 'Make the invite link' }).click();
         await expect(page.getByText(`The invite was emailed to ${person.email}.`, { exact: false })).toBeVisible();
         const memberHome = new HomePage(member);
@@ -49,18 +50,25 @@ test.describe('Mounts in the editor', () => {
         const origin = new URL(page.url()).origin;
         expect((await page.request.post(`/orgs/${orgId}/apps/${appId}/open`, { headers: { Origin: origin }, data: { open: true } })).status()).toBeLessThan(300);
 
-        // The member uses the app and changes the field in their own state of it
+        // The admin uses the app and changes the field in their own state of it, which runs on the page itself (#alone)
         await member.goto(`/apps/${appId}`);
-        const memberField = new AppPage(member).app.getByRole('textbox', { name: 'Greeting', exact: true });
+        const memberField = member.locator('#alone').getByRole('textbox', { name: 'Greeting', exact: true });
         await memberField.fill('From the member');
         await memberField.press('Tab');
 
-        // Act: the member shares their home screen with alice, read only
-        const members = (await (await member.request.get(`/orgs/${orgId}/members`)).json()) as { members: Array<{ userId: string; role: string }> };
-        const memberId = members.members.find((entry) => entry.role !== 'owner' && entry.role !== 'admin')?.userId as string;
-        const aliceId = members.members.find((entry) => entry.role === 'owner')?.userId as string;
-        const shared = await member.request.post('/grants', { headers: { Origin: origin }, data: { subject: aliceId, address: `${memberId}/instance/${appId}`, prefix: '$.screens.home', rights: ['read'] } });
-        expect(shared.status(), await shared.text()).toBe(201);
+        // Act: the admin shares their home screen with alice, read only, on their editor's Share sheet
+        const memberEditing = await memberContext.newPage();
+        const memberEditor = new EditorPage(memberEditing);
+        await memberEditor.goto(appId);
+        await memberEditor.button('Share').click();
+        await memberEditor.editor.getByRole('tab', { name: 'People', exact: true }).click();
+        await expect(memberEditor.editor.getByText('Share part of your state with a person')).toBeVisible();
+        await memberEditor.editor.getByRole('textbox', { name: 'Path', exact: true }).fill('$.screens.home');
+        await memberEditor.button('Share the branch').click();
+
+        // Assert: the share is listed with its path and right
+        await expect(memberEditor.editor.getByText('Shared. They can mount it on their Mounts sheet.')).toBeVisible();
+        await expect(memberEditor.editor.getByText('$.screens.home · Read only')).toBeVisible();
 
         // Assert: alice's Mounts sheet lists the layers, lowest first, and the share
         const editor = new EditorPage(page);

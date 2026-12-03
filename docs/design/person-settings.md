@@ -85,9 +85,10 @@ Your apps' Profile tab (`GET /`, the system seed's `magnetic-home`):
 - The `user_preference` table, `PgPreferences`, `PreferenceStore` and `POST /prefs`: the edge reads and writes the
   settings namespace through the node (databases are reset, not migrated).
 - Your apps' `mode`, `modeNow`, `language` and `languageNow` fields and its `prefs` request, and the editor's
-  `$.data.preferences` record: the pages' menus show `$.theme.active.mode` and `$.locale` like any app and raise
-  their change (`settingsMode`, `settingsLanguage`, `settingsPersona` on Your apps; `mode`, `language` in the
-  editor), which the page script writes to the settings.
+  `$.data.preferences` record: Your apps' menus show `$.theme.active.mode` and `$.locale` like any app, the editor's
+  show the look the shell writes into its `appearance` record, and both raise their change (`settingsMode`,
+  `settingsLanguage`, `settingsPersona` on Your apps; `mode`, `motion`, `language` in the editor), which the page
+  script writes to the settings.
 
 ## Rules and Constraints
 - A person's settings are at `<person>/settings` and nowhere else; no settings value is copied into an app's
@@ -113,10 +114,10 @@ Your apps' Profile tab (`GET /`, the system seed's `magnetic-home`):
 - **The persona in use is a cookie.** `@local` is built as the `magnetic_persona` cookie (HttpOnly, 400 days), so the
   edge serves each page in the persona's set, language included, with no client state. The device's other open pages
   hear a switch on a `BroadcastChannel`. A browser that clears its cookies starts on the base set again.
-- **The editor's Appearance sheet shows its menus empty when a setting is the system's.** Appearance, Motion and
-  Language there read `$.theme.active` and `$.locale` of the editor, which are not set while the person keeps the
-  system's look; the choice still works. This was so for Appearance and Language before the Motion menu joined them.
-  Recommended: have the shell write the look in use into the `appearance` record and bind the menus to it.
+- **The editor's Appearance sheet shows the look in use.** Built as recommended (2026-12-02): the shell writes the
+  page's mode, motion and language into the `appearance` record (`lookMode`, `lookMotion`, `lookLanguage`) when the
+  editor is ready and after each change of the settings, and the menus are bound to them, so they show "System" while
+  a setting is the system's; a choice that is not saved is written back.
 - **The base settings' menus show the look in use.** While this device uses a persona, the Profile tab's Appearance,
   Motion and Language menus show the persona's values where it sets them, and a choice there writes the base, so it
   shows only where the persona leaves that setting to the base. The note under the menus says so.
@@ -171,5 +172,10 @@ Your apps' Profile tab (`GET /`, the system seed's `magnetic-home`):
   `scripts/system/editor/editor.mjs` (`prefsSheet`) and `texts.mjs` (the Profile tab's texts); statenet
   `src/edge/editor/EditorApp.ts` (the `appearance` record's `persona`, `personas`, `noPersonas`, `noPersonaNote`;
   `motion` and `persona` heard), `src/edge/pages/ownMaps.ts`, `src/edge/http/shell.ts`. Test: e2e
-  `personas.spec.ts` ("The editor's Appearance sheet sets motion and the persona this device uses, with the note while
-  one is in use").
+  `personas.spec.ts` ("The editor's Appearance sheet shows the look in use, sets motion and the persona this device
+  uses, with the note while one is in use").
+- The Appearance sheet's menus show the look in use (2026-12-02): statenet `src/edge/editor/EditorApp.ts` (`lookMode`,
+  `lookMotion`, `lookLanguage` in the `appearance` record), `src/edge/http/shell.ts` (`lookNow`, written when the editor
+  is ready, after a change of the settings and after a choice that was not saved); stateui-mcp
+  `scripts/system/editor/editor.mjs` (the menus bound to them). Test: e2e `personas.spec.ts` (the menus show System,
+  System and English at first, and Dark once the persona sets it).

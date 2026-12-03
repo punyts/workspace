@@ -58,7 +58,7 @@ test.describe('Personas on the Profile tab', () => {
 test.describe("The editor's Appearance sheet", () => {
     test.skip(({ viewport }) => (viewport?.width ?? 1440) < 760, 'Driven at desktop size: on a phone the sheet covers the app');
 
-    test('sets motion and the persona this device uses, with the note while one is in use', async ({ home, page }, info) => {
+    test('shows the look in use, sets motion and the persona this device uses, with the note while one is in use', async ({ home, page }, info) => {
         // Arrange: a person of their own with one persona, and an app of theirs
         await signInNew(page, info, 'editorpersona');
         const origin = new URL(page.url()).origin;
@@ -71,6 +71,10 @@ test.describe("The editor's Appearance sheet", () => {
         const note = editor.editor.getByText('This device uses a persona: what it sets wins over these settings.');
         await expect(persona).toHaveValue('-');
         await expect(note).toBeHidden();
+        // the menus show the system's look while the settings keep it
+        await expect(editor.editor.getByRole('combobox', { name: 'Appearance' })).toHaveValue('system');
+        await expect(editor.editor.getByRole('combobox', { name: 'Motion' })).toHaveValue('system');
+        await expect(editor.editor.getByRole('combobox', { name: 'Language' })).toHaveValue('en');
 
         // Act: reduced motion, then the persona
         await editor.editor.getByRole('combobox', { name: 'Motion' }).selectOption({ label: 'Reduced' });
@@ -79,6 +83,7 @@ test.describe("The editor's Appearance sheet", () => {
 
         // Assert: the persona's mode applies, the note shows, and both stay after a reload
         await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
+        await expect(editor.editor.getByRole('combobox', { name: 'Appearance' })).toHaveValue('dark');
         await expect(note).toBeVisible();
         await page.reload();
         // the sheet open is in the address, so it opens again with the page

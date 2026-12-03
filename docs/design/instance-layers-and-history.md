@@ -51,9 +51,15 @@ Asked for on 2026-12-02:
 > Build mounts' page in the editor too
 
 - **Sharing and mounting are two steps.** A person shares a branch of their instance of an app with someone through a
-  grant (`POST /grants`: the address `<sharer>/instance/<app>`, a prefix under `$.app` or `$.screens`, `read` or
-  `read` and `write`). Nothing changes for the other person until they mount it, from the editor's Mounts sheet,
-  which lists the shares held for this app that are not mounted yet.
+  grant (the address `<sharer>/instance/<app>`, a prefix under `$.app` or `$.screens`, `read` or `read` and
+  `write`), on the editor's Share sheet or over `POST /grants`. Nothing changes for the other person until they
+  mount it, from the editor's Mounts sheet, which lists the shares held for this app that are not mounted yet.
+- **The Share sheet shares a branch with a person of the app's org**, on its People tab beside Links ("Share part of
+  your state with a person"): the person (the org's other people), the path (`$.screens.home` at first) and Read or
+  Read and write, then Share the branch; under them the branches shared now, each with its person, path and right,
+  and Revoke. An app outside an org has no one to choose, and the tab says so. Routes, for someone who may edit the app: `GET /edit/<id>/branches`
+  (the people and the shares), `POST /edit/<id>/branches` `{ person, path, right }` and
+  `POST /edit/<id>/branches/<grant>/revoke`, each answering as `GET` does. A share lasts 30 days, as any grant.
 - **`$.mounts` is kept in the person's instance of the app**, an ordered map of `m<8 hex>` keys:
   `{ grant, owner, path, write }`, `path` being the grant's prefix and `owner` the sharer. `$.mounts.own = true`
   says where the person's own instance goes among them; without it the instance is first, under every mount. Only
@@ -80,7 +86,8 @@ Asked for on 2026-12-02:
   `GET /edit/<id>/mounts` (the layers in order and the shares not mounted), `POST /edit/<id>/mounts` `{ grant }`
   (mounts it on top), `POST /edit/<id>/mounts/order` `{ keys }` (`own` among them) and
   `POST /edit/<id>/mounts/<key>/remove`. Adding checks that the grant is held by the person and live, names this
-  app's instance of another person, and has a prefix a mount may take.
+  app's instance of another person, and has a prefix a mount may take. A route reads `$.mounts`, changes it and
+  writes it whole, so the changes of one person's mounts of one app run one at a time on the server (`KeyedQueue`).
 - **The Mounts sheet** (the editor's layers button) lists, lowest first: the definition, the org's defaults (org
   apps), the person's settings, their instance and each mount with its sharer, path and Read or Read and write, with
   Up, Down and Remove on the instance and the mounts; under them, the shares that can be mounted, each with Mount.
@@ -172,14 +179,17 @@ gets the value with its snapshot while the authority holds it. Relays carry the 
   (`$.mounts` out of history, `$.mounted` ephemeral), `AuthorityInstanceStates.ts` (`mountsOf`, `setMounts`,
   `receive`), `FileNamespaceStorage.ts`, `src/stateui/config/workspaceServices.ts` (`mountAccess`),
   `src/stateui/browser/host.ts` (`composed`, the mounts in `load`, writes routed by `mountOf`),
-  `src/edge/grants/StateGrants.ts` (`branchesSharedWith`, `mountRights`), `src/edge/server/mountRoutes.ts`,
-  `startEdge.ts`, `src/edge/http/shell.ts` and `text.ts` (the Mounts sheet), `src/edge/editor/EditorApp.ts`,
-  `src/edge/pages/ownMaps.ts`; stateui-mcp `scripts/system/editor/editor.mjs` and `texts.mjs` (`mountsSheet`, the
-  layers button). Tests: `mounts.test.ts` and `validate.test.ts` (stateui-app), `MountLayer.test.ts` (a mount
+  `src/edge/grants/StateGrants.ts` (`branchesSharedWith`, `branchesSharedBy`, `mountRights`),
+  `src/edge/server/mountRoutes.ts` (the mount and branch routes, `KeyedQueue`), `startEdge.ts`,
+  `src/edge/http/shell.ts` and `text.ts` (the Mounts sheet, the Share sheet's branch shares),
+  `src/edge/editor/EditorApp.ts`, `src/edge/pages/ownMaps.ts`; stateui-mcp `scripts/system/editor/editor.mjs` and
+  `texts.mjs` (`mountsSheet`, the layers button, the branch shares in `shareSheet`). Tests: `mounts.test.ts` and `validate.test.ts` (stateui-app), `MountLayer.test.ts` (a mount
   follows the sharer's branch, `$.mounts` and a read mount refuse client writes, a write mount passes a write to the
   sharer, removal and an ended grant clear it), stateui-pg `src/serve/server/mounts.test.ts` (the layers in order,
-  mount, order, remove, a revoked share shown as ended) and e2e `mounts.spec.ts` (a member shares their home screen;
-  alice mounts it on the Mounts sheet, sees the member's value and their next change live, reorders and removes it).
+  mount, order, remove, a revoked share shown as ended, two mounts at the same moment both kept, a branch shared with
+  a person of the org listed and revoked, a stranger, a path that is no branch and a missing right refused) and e2e
+  `mounts.spec.ts` (an admin of the org shares their home screen on the Share sheet; alice mounts it on the Mounts
+  sheet, sees the admin's value and their next change live, reorders and removes it).
 - statenet-pg: `migrations/0001_state.sql` (`namespace_head.history`), `src/state/PgDirectory.ts` (`HISTORY_WINDOW`),
   `edge-migrations/0001_edge.sql` and `src/edge/orgs/Orgs.ts` (the `defaults` permission entry). Test:
   `src/state/directory.test.ts`.
@@ -217,8 +227,9 @@ gets the value with its snapshot while the authority holds it. Relays carry the 
   Recommended: keep it until an app asks for it.
 - **A mount is write whenever its grant gives write.** There is no choice to mount a writable share read only.
   Recommended: add one only when someone asks.
-- **No page shares a branch with a person yet.** Grants are made over `POST /grants` with a person's id; the Mounts
-  sheet only mounts them. Recommended: a "Share a screen with a person" control on the Share sheet.
+- **Branches are shared on the Share sheet, with the people of the app's org.** Built as recommended (2026-12-02): a
+  person, a path and a right, and the branches shared now with Revoke. A personal app has no one to choose; sharing
+  one with a person outside an org is still only `POST /grants`.
 - **The preview and the test run lay no mounts.** The Mounts sheet manages the person's own instance, the one
   `/apps/<id>` runs; the editor's preview stays the test run.
 - **A mount reads the sharer's own instance**, not what is laid over it on the sharer's side (their defaults or their
@@ -231,7 +242,9 @@ gets the value with its snapshot while the authority holds it. Relays carry the 
   subscription or a reload); only a refused write reads it again at once.
 - **Only someone who may edit an app has the Mounts sheet**, since it is in the editor; a member who may only use an
   org app can be shared a branch but cannot mount it. Recommended: a Mounts entry on the running app's page.
-- **The mount routes read and write `$.mounts` without a lock**; two changes sent at the same moment can lose one.
+- **The mount routes' changes are serialized per person and app on one server** (built 2026-12-02): a queue in the
+  edge's process, where the person's instance is claimed. Two servers changing one person's mounts at once could
+  still lose one; with a placement the instance is written where it is claimed.
 - **A grant is checked again every 10 seconds**, so a revoked share stays visible for up to 10 seconds.
 
 ## Decisions

@@ -457,3 +457,28 @@ From the owner's answers to the open proposals (each recorded in its design doc'
     stays shown, only editors have the Mounts sheet, no page shares a branch with a person yet, the mount routes take
     no lock, and the editor's Appearance menus show empty while a setting is the system's (as Appearance and Language
     did before).
+- 2026-12-02: Pre-deploy verification, with three small fixes first and one fix round.
+  - Fixed first (each was "Proposed, not yet decided" in its doc, now built): the editor's Appearance sheet binds its
+    Appearance, Motion and Language menus to the look the page uses (person-settings.md); the Share sheet has a People
+    tab that shares a branch of the person's own state with a person of the app's org, lists the branch shares and
+    revokes them (`/edit/<id>/branches*`, instance-layers-and-history.md, "Mounts"); the mount and branch changes run
+    one at a time per person and app (`KeyedQueue`).
+  - `db:reset` and `edge:build` (with the runtime bundle and stateui-3d's runtime chunk): done. Typecheck and
+    `e2e:typecheck`: clean.
+  - `npm test`: core 23, expression 236, state 253, state-sync 333, stateui 319, stateui-3d 304, stateui-app 2,501,
+    stateui-components 1,965, statenet 1,342, statenet-pg 75 and stateui-mcp 767 passed (systemSeed was stale until
+    the seed was rebuilt; datasetHub "Saved only once" flaked and passed alone). stateui-pg: 354 passed, 43 skipped;
+    agentRoutes, appRole, startEdge and the statenet test timed out under load and passed alone (31, 4, 15, 10).
+  - `library:check`: current (1,025 namespaces).
+  - Browser suites: stateui 125, state-sync 7, stateui-app 372, stateui-components 2,508, stateui-3d 133 and
+    stateui-pg 22 passed. No visual reference changed.
+  - E2E (both projects, 4 shards): 395 passed, 46 skipped, 1 failed: the new mounts spec sent an empty path, because
+    the Share sheet's Path field raises `change` with `{ value }` and the page took only a string. Fixed by hearing
+    `value.value` (EditorApp `EDITOR_HEARING`, stateui-mcp `editor.mjs`); mounts.spec and personas.spec then passed.
+  - Fresh database: `stateui-pg migrate` with the app and aggregate roles on a new database with `vector` and `ltree`
+    applied statenet-pg 0001, the edge's 0001 and stateui-pg 0001 to 0003 and granted the roles.
+  - Deploy scripts: every env name `host-deploy.sh` and the compose files write is one the server reads; the SSM
+    parameters and secrets are unchanged; `--reset-database` drops and recreates the database, and the server's
+    migrate recreates the schema.
+  - Docker image (`docker/Dockerfile`, built locally, not pushed): built, 3.81 GB. Its `migrate` applied the same
+    migrations to a fresh database. Nothing new to set in SSM or Secrets Manager.
