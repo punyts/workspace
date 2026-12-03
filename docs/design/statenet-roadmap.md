@@ -439,3 +439,21 @@ From the owner's answers to the open proposals (each recorded in its design doc'
     defaults.spec on the hidden switch, both fixed and passing on a rerun.
   - Open: the base settings' menus show the look in use, which a persona may override; the editor's Appearance sheet
     has no persona or motion menu.
+- 2026-12-02: mounts and the editor's Mounts sheet ([instance-layers-and-history.md](instance-layers-and-history.md),
+  "Mounts"), and Motion and persona menus on the editor's Appearance sheet ([person-settings.md](person-settings.md)).
+  - A person mounts a branch of another person's instance of the same app shared with them by a grant: `$.mounts` in
+    their instance, `MountLayer` following each into `$.mounted.<key>` while the grant holds, the host laying them in
+    order and routing writes (a write mount passes them to the sharer). Routes `/edit/<id>/mounts*`; the sheet lists
+    the layers lowest first with Up, Down and Remove, and the shares with Mount.
+  - One review, one fix round: a write through a mount is passed on only once committed; errors after a grant check
+    are caught; a reorder loads the app again; a mount with no value is read only; mount paths take no integer-like or
+    `__proto__` steps.
+  - Typecheck clean. Unit tests: stateui-app 2,501, statenet 1,342, stateui-mcp 767 (datasetHub "Saved only once"
+    flaked and passed alone). Browser suites: stateui-app passed; stateui-pg's editor corner test was given the new
+    layers button.
+  - Full e2e (both projects, 4 shards): 395 passed, 1 failed: locale-view's run page stayed on Loading under load and
+    passed alone. The new mounts spec and the editor Appearance test in personas.spec passed.
+  - Open: writing through a mount across servers (the claim fails with a placement), a write the sharer's logic drops
+    stays shown, only editors have the Mounts sheet, no page shares a branch with a person yet, the mount routes take
+    no lock, and the editor's Appearance menus show empty while a setting is the system's (as Appearance and Language
+    did before).

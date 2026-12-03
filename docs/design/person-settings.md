@@ -113,8 +113,10 @@ Your apps' Profile tab (`GET /`, the system seed's `magnetic-home`):
 - **The persona in use is a cookie.** `@local` is built as the `magnetic_persona` cookie (HttpOnly, 400 days), so the
   edge serves each page in the persona's set, language included, with no client state. The device's other open pages
   hear a switch on a `BroadcastChannel`. A browser that clears its cookies starts on the base set again.
-- **The editor's Appearance sheet has no persona or motion menu.** Both are chosen on Your apps' Profile tab; the
-  editor shows the outcome.
+- **The editor's Appearance sheet shows its menus empty when a setting is the system's.** Appearance, Motion and
+  Language there read `$.theme.active` and `$.locale` of the editor, which are not set while the person keeps the
+  system's look; the choice still works. This was so for Appearance and Language before the Motion menu joined them.
+  Recommended: have the shell write the look in use into the `appearance` record and bind the menus to it.
 - **The base settings' menus show the look in use.** While this device uses a persona, the Profile tab's Appearance,
   Motion and Language menus show the persona's values where it sets them, and a choice there writes the base, so it
   shows only where the persona leaves that setting to the base. The note under the menus says so.
@@ -161,3 +163,13 @@ Your apps' Profile tab (`GET /`, the system seed's `magnetic-home`):
   ("should read an edit of one persona by value…"), `HomeApp.test.ts`; stateui-pg `agentRoutes.test.ts` ("should
   make, rename and delete a persona edited by value…"); e2e `personas.spec.ts`, with `home.spec.ts` and
   `locale.spec.ts` taking the language menu third.
+- The editor's Appearance sheet (2026-12-02; asked for: "Add persona and motion menus to the editor's Appearance
+  sheet"): the Motion menu (system, reduced, full) after Appearance, and "This device uses" (the base settings or a
+  persona), hidden while the person has no persona, with the note "This device uses a persona…" while one is in use.
+  Both write through `POST /settings/person` as the Profile tab does (`motion`, `persona`), and the menu follows a
+  switch made on another page (`magnetic:settings` carries `persona` and `personas`). Files: stateui-mcp
+  `scripts/system/editor/editor.mjs` (`prefsSheet`) and `texts.mjs` (the Profile tab's texts); statenet
+  `src/edge/editor/EditorApp.ts` (the `appearance` record's `persona`, `personas`, `noPersonas`, `noPersonaNote`;
+  `motion` and `persona` heard), `src/edge/pages/ownMaps.ts`, `src/edge/http/shell.ts`. Test: e2e
+  `personas.spec.ts` ("The editor's Appearance sheet sets motion and the persona this device uses, with the note while
+  one is in use").

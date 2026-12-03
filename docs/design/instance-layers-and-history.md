@@ -1,7 +1,7 @@
 # An instance's layers, its history and its live reach
 
 Status: built 2026-12-02: team defaults, the history window, `@history`, transient values kept off devices and peers
-across servers. Mounts (layer 1) are not built.
+across servers, and mounts with the editor's Mounts sheet.
 
 Asked for on 2026-12-02: the owner had each of the open questions of
 [state-definitions-and-instances.md](state-definitions-and-instances.md) designed. They read:
@@ -15,7 +15,8 @@ The three are one feature: what an instance is laid over, what of it is kept, an
 ## The layers, in order
 Every value a person sees in an app comes from the first of these layers, highest first, that sets it:
 
-1. Branches mounted for the person (`$.mounts`, state-definitions-and-instances.md), in mount order.
+1. Branches mounted for the person (`$.mounts`, state-definitions-and-instances.md), in mount order, the person's
+   own instance among them where `$.mounts.own` places it ("Mounts" below).
 2. The person's instance, `<person>/apps/<app>`.
 3. The person's settings, for the language and the `mode` and `motion` overlays only
    ([person-settings.md](person-settings.md)).
@@ -41,6 +42,49 @@ Every value a person sees in an app comes from the first of these layers, highes
 - **Who reads it**: one permission entry made with the org, `read` on `$.defaults` for `members:<org>`.
 - `layInstances(base, layers)` lays a list of layers, lowest first; the runtime's `load` message carries the defaults
   beside the instance (`defaults`), and `mountApp` takes `layers`.
+
+## Mounts
+Asked for on 2026-12-02:
+
+> Build mounts too
+
+> Build mounts' page in the editor too
+
+- **Sharing and mounting are two steps.** A person shares a branch of their instance of an app with someone through a
+  grant (`POST /grants`: the address `<sharer>/instance/<app>`, a prefix under `$.app` or `$.screens`, `read` or
+  `read` and `write`). Nothing changes for the other person until they mount it, from the editor's Mounts sheet,
+  which lists the shares held for this app that are not mounted yet.
+- **`$.mounts` is kept in the person's instance of the app**, an ordered map of `m<8 hex>` keys:
+  `{ grant, owner, path, write }`, `path` being the grant's prefix and `owner` the sharer. `$.mounts.own = true`
+  says where the person's own instance goes among them; without it the instance is first, under every mount. Only
+  the edge's mount routes write it; a client's write there is refused. It is stored with the instance, survives a
+  reload and goes with a reset. At most 16 mounts.
+- **Read or write is the grant's.** A mount whose grant gives `write` is a write mount; any other is read only. The
+  sheet says which, and says when a share has ended.
+- **The instance's authority follows each mount** (`MountLayer`, beside `DefaultsLayer`): it subscribes through the
+  relay to the sharer's instance at the mount's path and holds what it hears at `$.mounted.<key>`, ephemeral and read
+  only, never stored. It checks the grant (`MountAccess`, from the edge's `StateGrants`) when it attaches and every
+  10 seconds; when the grant ends it closes the subscription and clears the value. A write at `$.mounted.<key>` is
+  taken only for a write mount whose grant still gives `write`; once it is committed the authority passes it to the
+  sharer's instance, whose logic hears it as an outside write, and the sharer's change comes back through the
+  subscription. When the sharer's instance refuses it, the mount is read again.
+- **The device lays them.** The host sends `load` the instance, the defaults and `mounts`, a list of
+  `{ path, value }` with `{ own: true }` among them; the runtime lays the defaults, then the instance and the
+  branches in mount order (`mountedLayers`). A change the app makes goes to the layer that wins at its path
+  (`mountOf`): the person's instance, a write mount (sent as a write at `$.mounted.<key>`), or a read mount, where it
+  is refused and the shown value put back; a mount that holds nothing (not read yet, or its share ended) is read
+  only. A change heard at `$.mounted` is shown at once; a change of `$.mounts`, its order included, loads the app
+  again.
+- **Server logic sees a mount at `$.mounted.<key>`**, as it sees `$.defaults`; it does not see the branches laid.
+- **Routes**, for someone who may edit the app, on their own instance of it (`/apps/<id>`):
+  `GET /edit/<id>/mounts` (the layers in order and the shares not mounted), `POST /edit/<id>/mounts` `{ grant }`
+  (mounts it on top), `POST /edit/<id>/mounts/order` `{ keys }` (`own` among them) and
+  `POST /edit/<id>/mounts/<key>/remove`. Adding checks that the grant is held by the person and live, names this
+  app's instance of another person, and has a prefix a mount may take.
+- **The Mounts sheet** (the editor's layers button) lists, lowest first: the definition, the org's defaults (org
+  apps), the person's settings, their instance and each mount with its sharer, path and Read or Read and write, with
+  Up, Down and Remove on the instance and the mounts; under them, the shares that can be mounted, each with Mount.
+  Up moves a layer one place lower in the stack, as the list reads top down.
 
 ## History
 An instance's stored namespace is its current changes over the definition (`state`), the changes for catching clients
@@ -122,6 +166,20 @@ gets the value with its snapshot while the authority holds it. Relays carry the 
   `src/edge/http/shell.ts` (`?defaults=1`), `src/edge/editor/EditorApp.ts`, `src/edge/grants/StateGrants.ts`,
   `src/mesh/LocalNode.ts` (`instanceHistory`). Tests: `DefaultsLayer.test.ts`, `AppAuthorities.test.ts`,
   `PeerShares.test.ts`, `StateAddress.test.ts`.
+- Mounts: stateui-app `src/core/snapshot/mounts.ts` (`MountLayer`, `OWN_MOUNT`, `MAX_MOUNTS`, `isMountPath`,
+  `mountedLayers`, `mountOf`), `src/runtime/createRuntime.ts`, `messages.ts` and `validate.ts` (`mounts` in `load`);
+  statenet `src/stateui/infrastructure/sync/MountLayer.ts` (`MountAccess`, `mountEntries`), `AppAuthorities.ts`
+  (`$.mounts` out of history, `$.mounted` ephemeral), `AuthorityInstanceStates.ts` (`mountsOf`, `setMounts`,
+  `receive`), `FileNamespaceStorage.ts`, `src/stateui/config/workspaceServices.ts` (`mountAccess`),
+  `src/stateui/browser/host.ts` (`composed`, the mounts in `load`, writes routed by `mountOf`),
+  `src/edge/grants/StateGrants.ts` (`branchesSharedWith`, `mountRights`), `src/edge/server/mountRoutes.ts`,
+  `startEdge.ts`, `src/edge/http/shell.ts` and `text.ts` (the Mounts sheet), `src/edge/editor/EditorApp.ts`,
+  `src/edge/pages/ownMaps.ts`; stateui-mcp `scripts/system/editor/editor.mjs` and `texts.mjs` (`mountsSheet`, the
+  layers button). Tests: `mounts.test.ts` and `validate.test.ts` (stateui-app), `MountLayer.test.ts` (a mount
+  follows the sharer's branch, `$.mounts` and a read mount refuse client writes, a write mount passes a write to the
+  sharer, removal and an ended grant clear it), stateui-pg `src/serve/server/mounts.test.ts` (the layers in order,
+  mount, order, remove, a revoked share shown as ended) and e2e `mounts.spec.ts` (a member shares their home screen;
+  alice mounts it on the Mounts sheet, sees the member's value and their next change live, reorders and removes it).
 - statenet-pg: `migrations/0001_state.sql` (`namespace_head.history`), `src/state/PgDirectory.ts` (`HISTORY_WINDOW`),
   `edge-migrations/0001_edge.sql` and `src/edge/orgs/Orgs.ts` (the `defaults` permission entry). Test:
   `src/state/directory.test.ts`.
@@ -151,7 +209,30 @@ gets the value with its snapshot while the authority holds it. Relays carry the 
   the entry records who may read `$.defaults`. Members cannot remove it (`StateGrants` refuses to revoke it).
 - **A data write in Team defaults mode is refused**, including one the app's logic makes in the preview; the builder
   sees the refusal.
-- **Mounts (layer 1) are not built.**
+- **`$.mounts` is per instance, not one branch of the owner's tree.** state-definitions-and-instances.md writes
+  `4242.mounts.apps.orders.screens.orders = …`; built, each instance keeps its own `$.mounts`, so it loads, resets
+  and is claimed with the instance and needs no second namespace. Recommended: keep it.
+- **A mount takes the grant's prefix whole, at the same path, from an instance of the same app.** No mounting a
+  branch at another path or from another app; both need a path map the device and the authority would share.
+  Recommended: keep it until an app asks for it.
+- **A mount is write whenever its grant gives write.** There is no choice to mount a writable share read only.
+  Recommended: add one only when someone asks.
+- **No page shares a branch with a person yet.** Grants are made over `POST /grants` with a person's id; the Mounts
+  sheet only mounts them. Recommended: a "Share a screen with a person" control on the Share sheet.
+- **The preview and the test run lay no mounts.** The Mounts sheet manages the person's own instance, the one
+  `/apps/<id>` runs; the editor's preview stays the test run.
+- **A mount reads the sharer's own instance**, not what is laid over it on the sharer's side (their defaults or their
+  own mounts).
+- **Writing through needs the sharer's instance on this server.** The write is given to the sharer's instance here,
+  started when it is not running; with a placement, when the sharer's instance runs on another server the claim
+  fails, the write is refused and the mount read again. Recommended: route the write through the owner node, as the
+  relay routes reads, before mounts are used across servers.
+- **A write through a mount that the sharer's logic drops stays shown** until the mount is read again (a new
+  subscription or a reload); only a refused write reads it again at once.
+- **Only someone who may edit an app has the Mounts sheet**, since it is in the editor; a member who may only use an
+  org app can be shared a branch but cannot mount it. Recommended: a Mounts entry on the running app's page.
+- **The mount routes read and write `$.mounts` without a lock**; two changes sent at the same moment can lose one.
+- **A grant is checked again every 10 seconds**, so a revoked share stays visible for up to 10 seconds.
 
 ## Decisions
 - **Whether an org's groups get defaults of their own.** Not now (owner, 2026-12-02: "Accept all five recommendations"). One layer per org covers a team of the
