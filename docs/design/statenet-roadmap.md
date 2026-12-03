@@ -427,3 +427,15 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   - Full e2e (both projects, 4 shards): 391 passed, 43 skipped, none failed.
   - Open: mounts (layer 1) are not built. See the doc's "Proposed, not yet decided" for the choices made while
     building.
+- 2026-12-02: personas and motion on Your apps' Profile tab ([person-settings.md](person-settings.md)).
+  - A Motion menu beside Appearance and Language; a Personas section with "This device uses", New persona, a card per
+    persona and a form for its name, mode, motion and language. `POST /settings/person` takes one persona's `edit`
+    by value, checks the names as before, and moves this device's cookie on a rename or delete.
+  - Team defaults: route tests for `?defaults=1` (stateui-pg `teamDefaults.test.ts`) and an e2e spec. Two fixes on
+    the way: the editor's own map never showed the Team defaults switch, and the switch reloaded on its own write.
+  - Typecheck clean. Unit tests: statenet 1,336, stateui-mcp 767 (datasetHub "Saved only once" flaked once),
+    stateui-pg 389 (mail, startEdge and statenet route tests timed out under load and passed alone).
+  - Full e2e (both projects, 4 shards): the new personas spec passed; pages.spec failed on the moved language menu and
+    defaults.spec on the hidden switch, both fixed and passing on a rerun.
+  - Open: the base settings' menus show the look in use, which a persona may override; the editor's Appearance sheet
+    has no persona or motion menu.

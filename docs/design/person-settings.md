@@ -10,6 +10,10 @@ Then, on 2026-12-02, about a person's settings as state at `<person>/settings` w
 
 > Yes, design it
 
+And on 2026-12-02, once the settings were built:
+
+> Add a page to create personas and choose motion
+
 ## Before
 A person's look and language were a row of the edge's `user_preference` table (`PreferenceStore`), copied into
 the edge pages' own records (the editor's `$.data.preferences`). Nothing synced them, a device did not hear a change
@@ -62,6 +66,21 @@ The persona in use (`persona` in the model) is `@local`: each device keeps its o
 - **An app never reads `$.settings`.** It sees the outcome where it sees it now, `$.locale` and `$.theme.active`. No
   binding, link or logic names another branch of the person's tree.
 
+### Where a person chooses them
+Your apps' Profile tab (`GET /`, the system seed's `magnetic-home`):
+- **Appearance, Motion and Language menus** (`settingsMode`, `settingsMotion`, `settingsLanguage`) write the base
+  settings. A note under them shows while this device uses a persona.
+- **A Personas section**: the menu "This device uses" (`settingsPersona`: the base settings or a persona, shown once
+  one exists), New persona, and a card per persona saying what it sets. A card or New persona opens the persona form:
+  the name, and the persona's own mode, motion and language, each of which may be "As in the base settings"; Save,
+  Delete and Cancel. The form posts `edit` to `POST /settings/person`, and the page loads again with the personas as
+  they are now; a refusal is said in the form.
+- **`edit` names a persona by value**, since a page's logic cannot write a key it does not know: `{ was, name, mode,
+  motion, language }`, `was` '' for a new persona and `name` '' to delete `was`; a setting '' or null is left to the
+  base. The route checks the names (`isPersonaName`: a letter, then letters, digits, `-` or `_`, at most 40), that
+  `was` exists and that a new name is free, and refuses `edit` beside `personas`; the model checks the values. A
+  rename or delete of the persona this device uses moves the device's cookie with it.
+
 ### What went
 - The `user_preference` table, `PgPreferences`, `PreferenceStore` and `POST /prefs`: the edge reads and writes the
   settings namespace through the node (databases are reset, not migrated).
@@ -94,10 +113,11 @@ The persona in use (`persona` in the model) is `@local`: each device keeps its o
 - **The persona in use is a cookie.** `@local` is built as the `magnetic_persona` cookie (HttpOnly, 400 days), so the
   edge serves each page in the persona's set, language included, with no client state. The device's other open pages
   hear a switch on a `BroadcastChannel`. A browser that clears its cookies starts on the base set again.
-- **Where personas are made.** No page makes or renames a persona yet: `POST /settings/person` takes `personas` (a
-  sparse set by name, or null to remove one), and Your apps' Profile tab shows a persona menu only while the person
-  has one. The editor's Appearance sheet has no persona menu, and no page offers `motion` (the route and the
-  stream carry it, and pages carry `data-motion`).
+- **The editor's Appearance sheet has no persona or motion menu.** Both are chosen on Your apps' Profile tab; the
+  editor shows the outcome.
+- **The base settings' menus show the look in use.** While this device uses a persona, the Profile tab's Appearance,
+  Motion and Language menus show the persona's values where it sets them, and a choice there writes the base, so it
+  shows only where the persona leaves that setting to the base. The note under the menus says so.
 - **The language list is Magnetic's.** The model's `language` is one of `en`, `de`, `fr` and `es`, the languages the
   edge's pages speak; an app in another language follows the browser's as before.
 - **One listener per stream.** A page's stream is heard where the settings namespace is ordered; when that server
@@ -134,3 +154,10 @@ The persona in use (`persona` in the model) is `@local`: each device keeps its o
   `appearance` record), `scripts/system/texts.mjs`; the system seed (`statenet/seed/1`) rebuilt.
 - e2e: `home.spec.ts` (a mode shows at once, a language loads the page again), `locale.spec.ts` and `profile.spec.ts`
   unchanged.
+- The motion menu and the personas (2026-12-02): statenet `src/edge/person/settings.ts` (`personaEditOf`,
+  `personaEditChange`), `src/edge/server/startEdge.ts` (`edit` on `POST /settings/person`), `src/edge/home/HomeApp.ts`
+  (`personaSets`, `personaNote`), `src/edge/http/text.ts`; stateui-mcp `scripts/system/home.mjs` (the menus, the
+  Personas section, the persona form) and `texts.mjs`; the system seed rebuilt. Tests: statenet `settings.test.ts`
+  ("should read an edit of one persona by value…"), `HomeApp.test.ts`; stateui-pg `agentRoutes.test.ts` ("should
+  make, rename and delete a persona edited by value…"); e2e `personas.spec.ts`, with `home.spec.ts` and
+  `locale.spec.ts` taking the language menu third.
