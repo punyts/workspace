@@ -7,6 +7,16 @@
         "--data-dir",
         "stateui-mcp/data"
       ]
+    },
+    "magnetic": {
+      "command": "node",
+      "args": [
+        "stateui-mcp/dist/cli.js",
+        "--statenet",
+        "https://magnetic.ai-minion.com",
+        "--data-dir",
+        "stateui-mcp/data-hosted"
+      ]
     }
   }
 }
