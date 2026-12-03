@@ -29,7 +29,8 @@ marked. A share the person has not answered waits at the front of the grid with 
 ## The grid
 - One record grid of every app, each tile the same size (the grid's item height; a short card stretches to it). The
   order: shares waiting for an answer, the person's own apps (latest change first), then the shares they accepted.
-- A shared tile has a **Shared** badge in its top corner, apart from its buttons. Its note says who shares it and the
+- A tile shows a square avatar with the app's initials, the name (up to two lines) and its note under it.
+- A shared tile has a **Shared** badge at the end of that row, apart from its buttons. Its note says who shares it and the
   right ("alice · use").
 - A waiting share has two icon buttons at its foot, Accept (check, success) and Reject (x, danger), and does not open
   until accepted. An accepted share opens like the person's own app and keeps its Shared badge.
@@ -48,6 +49,7 @@ marked. A share the person has not answered waits at the front of the grid with 
   again.
 
 ## Decisions
+- Each app tile shows an initials avatar beside its name (owner, 2026-12-03, chosen from proposed changes to the grid).
 - New shares wait for an answer rather than joining the grid at once (owner, 2026-11-18).
 - The card model of the grids has no field defaults. A person binding starts as its model's defaults, which on a map
   of cards would be keys beside the cards; the server writes `own` and `answered` on every app card.
