@@ -271,7 +271,15 @@ the transaction of the write.
 ### stateui-mcp signed in to a node (S10b; owner, 2026-11-20)
 - **The tools run at the node** (owner, 2026-11-20: "At the node"). A standalone stateui-mcp with `--statenet` naming a
   node keeps no apps: it lists the node's tools and instructions and forwards each call, and the node runs stateui-mcp's
-  tools in the person's own workspace, as its own agent does. The preview tools stay with Magnetic's own agent.
+  tools in one of the person's workspaces, as its own agent does. The preview tools stay with Magnetic's own agent.
+- **The agent chooses the workspace** (owner, 2026-12-03: "The MCP server should just be a hook into the statenet, so
+  once a user has authenticated, the MCP should be able to check the user's state to see what org's exist and choose
+  one"). The node's `ui_workspace` tool lists the person's places, their own (when no org of theirs keeps apps in the
+  org) and each org where they are a builder or above, and chooses one by id, slug or `own`. stateui-mcp keeps the
+  chosen id beside its tokens and sends it with each call; the node checks it against the person's places at every
+  call, so a role taken away ends it. Without one the node uses the person's own workspace, else their only org, else
+  asks the agent to choose. Builder is the bar because builders make apps in the org, and a person with edit on one org
+  app already has the in-app agent with the workspace's tools.
 - **An hour and a 30-day refresh** (owner, 2026-11-20: "1 h + 30-day refresh"). The code is traded, with the PKCE
   verifier, for an access token of an hour and a refresh token of 30 days that is replaced at each use. Both belong to
   the browser session that allowed the agent and end with it, so signing out ends the agent. Only their hashes are kept.
@@ -677,8 +685,9 @@ person's own workspace and an org's workspace go by the person's and the org's n
     redirect and the challenge checked), `refresh` (taken once, a new pair), `find`; `isLoopbackRedirect`, `isAgentAsk`.
   - `src/agent/agentRoutes.ts`: `GET /agent/authorize`, `GET /agent/allow/<id>`, `POST /agent/token`,
     `GET /agent/tools` and `POST /agent/call` (Bearer; 401 with `WWW-Authenticate` when refused). The calls run in the
-    person's workspace (`workspaces.get(userId)`, refused where the personal workspace is), with `toolsOf(services)`
-    less `WITHHELD_TOOLS` and `buildServerInstructions`. Each call is reported with the person, the tool and whether it
+    workspace the agent sends (`workspace`, checked against `places`: the person's own unless an org of theirs keeps
+    apps in the org, and each org where they are a builder or above), else the default, with `toolsOf(services)`
+    less `WITHHELD_TOOLS` and `buildServerInstructions`; `ui_workspace` lists and chooses (2026-12-03). Each call is reported with the person, the tool and whether it
     succeeded, nothing of its arguments.
   - `startMagnetic`: the sign-in page takes one button (`SignInButton`, a post or a navigation), used by the device link
     and the agent's ask. Texts `signin.agentAs`, `signin.agentText`, `signin.agentUsed` in four languages.
@@ -688,12 +697,16 @@ person's own workspace and an org's workspace go by the person's and the org's n
     `<data dir>/node-sign-in.json` by origin (mode 0600, written whole and renamed), renewal 30 seconds before the end
     or on a 401, and `signed-out` with a new sign-in when the node refuses.
   - `src/config/startNodeServer.ts` and `createNodeMcpServer`: MCP on stdio with the node's tools and instructions.
+  - `NodeClient` keeps the workspace a `ui_workspace` call chose beside the tokens and sends it with `/agent/tools` and
+    each `/agent/call` (2026-12-03).
   - `--statenet` takes `https://` (and `http://` on loopback only), `--statenet-ca`; the `sign-in` command.
 - Checked: `agentTokens.test.ts` (allow then exchange with the verifier; another session cannot allow; rotation and the
   hour; the session's end ends the agent; the redirect rules), `agent.test.ts` (an unsigned person is sent to sign in,
   a non-loopback redirect and a plain challenge are refused; allow works once and from the same session; the tools run
   in the person's workspace without the preview tools; another person's apps are out of reach; after sign-out the call
-  is refused and the refresh too; a real `NodeClient` signs in through a simulated browser and writes a screen),
+  is refused and the refresh too; a real `NodeClient` signs in through a simulated browser, chooses its own workspace,
+  keeps the choice across starts and writes a screen; a builder works in an org that keeps apps in the org, a member is
+  refused, and a role taken away ends it at the next call),
   `NodeClient.test.ts` (one browser sign-in kept across starts, renewal, `signed-out` then a new sign-in) and
   `options.test.ts`; stateui-mcp 1090 and Magnetic 310 unit tests, and Magnetic's e2e suite.
 - Not yet checked: S10b's check from the laptop (sign in once, change an app of the person's here and see its open view
