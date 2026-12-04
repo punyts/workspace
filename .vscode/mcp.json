@@ -1,0 +1,24 @@
+{
+  "servers": {
+    "stateui": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/stateui-mcp/dist/cli.js",
+        "--data-dir",
+        "${workspaceFolder}/stateui-mcp/data-copilot"
+      ]
+    },
+    "magnetic": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/stateui-mcp/dist/cli.js",
+        "--statenet",
+        "https://magnetic.ai-minion.com",
+        "--data-dir",
+        "${workspaceFolder}/stateui-mcp/data-copilot-hosted"
+      ]
+    }
+  }
+}

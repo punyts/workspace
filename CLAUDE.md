@@ -12,7 +12,8 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 
 ## Every library is its own git repo
 - This repo (`punyts/workspace`) holds only `bin/`, `docker/`, `docs/`, `e2e/`, `infra/`, `.github/`, the root
-  `package.json` and lock, and `.claude/`. Each library folder is a separate repo (`github.com/punyts/<name>`), cloned by `bin/workspace.mjs` and
+  `package.json` and lock, `.claude/` and `.vscode/mcp.json` (the same MCP servers for GitHub Copilot, with their own data
+  directories). Each library folder is a separate repo (`github.com/punyts/<name>`), cloned by `bin/workspace.mjs` and
   listed in `.gitignore`.
 - Commit in the repo that owns the file (`git -C <lib> …`). A change often spans several repos (a library, the
   edge, a design doc here) and needs a commit in each. `npm run status` shows every repo's branch, changes and unpushed
