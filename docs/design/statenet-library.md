@@ -1079,10 +1079,9 @@ Choices the build made where the design is silent; each is what the code does no
   `ui_lens_apply`, `ui_version` (plan, or publish with `publish: true`), `ui_parts_search` (BM25 over models,
   reference sets and lenses) and `ui_model_records` are the rest. `ui_model_write` takes the model keys as top-level
   arguments.
-- **The bundle manifest has no home yet.** A bundle's `fits`, `sources` and parts are defined in
-  `stateui-mcp/scripts/library/` and nowhere else: the seed holds part namespaces only, and the build writes no
-  manifest (a part's address, version and hash are in its namespace). Proposed: a bundle part, or `fits` on every part
-  (stateui-mcp-kinks.md). The preview apps and the `library.preview.theme` theme are not built.
+- **Bundles are parts.** Each bundle's `<scope>.<subject>.bundle` part (kind `bundles`) holds its title, summary,
+  sources, `fits` and the names of its parts, and its `<scope>.<subject>.preview` app shows one screen per screen
+  pattern in the `universal.preview.theme` theme ([library-bundles.md](library-bundles.md)).
 - **The business, science and personal bundles (2026-11-30).** All 48 subjects are written in
   `stateui-mcp/scripts/library/` (`business.mjs` 20, `science.mjs` 13, `personal.mjs` 15, over the shared helpers of
   `kit.mjs`) and released in seed 4, all at 1.0.0 (`science.measurement.logic` was at 1.1.0 until the rename to dotted names released every part at 1.0.0 again): 714 parts (business 340, science 174, personal 200), 1,025 namespaces
@@ -1096,7 +1095,7 @@ Choices the build made where the design is silent; each is what the code does no
     names the US and Germany, fundraising is nonProfit only, the rest fit every form. A model's `fits` is not stored
     yet (stateui-mcp-kinks.md).
   - A journal entry holds its lines as an ordered map, so `balanced` is `sum` over one record; order and invoice
-    totals are sample values until a filtered sum exists.
+    totals are kept by `sumWhere` rules (`kit.mjs` `sumInto`).
   - Cross-scope lenses are written by the later scope: `personal.budget.transaction` → `business.accounting.cashEntry`
     and `personal.health.vital` → `science.observation.observation` in personal, `common.asset` → `science.instrument`
     and material lot → `business.inventory.inventoryItem` in science.
@@ -1112,13 +1111,12 @@ Choices the build made where the design is silent; each is what the code does no
   - Dates relative to today are computed (`kit.mjs` `daysOf`, a days-from-civil expression) with notice windows as
     number params (`billNoticeDays`, `warrantyNoticeDays`, `noticeDays`); none is a fixed date.
   - Measurement series take their calibration's factor and offset by reference; the uncertainty budget keeps mean,
-    standard deviation and the combined uncertainty (root sum of squares) by rule. These and a trip's cost sum the
-    whole binding or keep a running difference, as there is no filtered sum (stateui-mcp-kinks.md).
+    standard deviation and the combined uncertainty (root sum of squares) by rule. A trip's cost and a series' statistics are
+    `sumWhere` and `countWhere` over the records that reference them.
   - Every business, science and personal lens is checked over its source's sample records against its target model
     (`stateui-mcp/test/library.test.ts`, "the library lenses").
-  - Not built: the reverse `observation` → `vital` lens (a lens compute cannot slice a date-time), the catalog rules
-    `incompatibleStorage` (science.material) and `criticalPath` (business.project), and composed models and components
-    for the subjects. `custodyUnbroken` is built.
+  - The reverse `observation` → `vital` lens, the rules `incompatibleStorage` and `criticalPath`, and the composed
+    models and components are built ([library-bundles.md](library-bundles.md)).
   - Identity, account, card, travel-document and record numbers are absent or `sensitive: true`; a payment method
     holds only a processor token, `sensitive: true`.
 

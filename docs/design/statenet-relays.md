@@ -68,7 +68,9 @@ These pieces are new:
 - Every namespace has exactly one **owner node** at a time. Only it applies changes, gives revisions and runs the
   app's logic. A change sent anywhere else is passed toward the owner node.
 - Ownership is a row in the database: `namespace_owner(address, node, epoch, lease_until)`. The owner node renews its
-  lease well before it runs out.
+  leases well before they run out: one timer and one call (one UPDATE) for every namespace it hosts, every third of
+  the lease. A renewal per namespace put about 750 writes a second on Postgres for the 2,523 namespaces of the library
+  seed and starved Magnetic's start; a tick that finds the last renewal still running is skipped.
 - **Epochs fence old owners.** Each change of ownership increases the epoch, and every change carries the epoch it was
   ordered under. Relays and aggregates refuse a change from an older epoch, and the database refuses its writes. An
   owner node that was paused or cut off cannot write after it has lost ownership.
