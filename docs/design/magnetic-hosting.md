@@ -78,7 +78,7 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
   `/magnetic/*` parameters, Session Manager, logs.
 - Parameters you put in by hand (I never see them), in Parameter Store in `us-east-1`:
   `/magnetic/linkedin-client-id`, `/magnetic/linkedin-client-secret`, `/magnetic/anthropic-api-key`, and optionally
-  `/magnetic/stripe-secret-key`, `/magnetic/stripe-webhook-secret` and `/magnetic/admin-emails`. The stack makes the
+  `/magnetic/stripe-secret-key` and `/magnetic/stripe-webhook-secret`. The stack makes the
   secret key and the database passwords itself, in Secrets Manager in `us-east-2`.
 - DNS: `A` records for `magnetic` and `run` to the Elastic IP. The apex and `www` are left alone.
 

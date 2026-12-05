@@ -30,7 +30,5 @@ put /magnetic/anthropic-api-key "Anthropic API key"
 # Optional: buying agent use turns on once both Stripe values are there (docs/design/magnetic-payments.md)
 put /magnetic/stripe-secret-key "Stripe secret key"
 put /magnetic/stripe-webhook-secret "Stripe webhook signing secret"
-# Optional: the verified emails that may open /admin, comma separated
-put /magnetic/admin-emails "Admin emails"
 echo "Done. Parameter Store now has:"
 aws ssm describe-parameters --parameter-filters Key=Name,Option=BeginsWith,Values=/magnetic/ --query "Parameters[].Name" --output text | tr '\t' '\n' | sed 's/^/  /'

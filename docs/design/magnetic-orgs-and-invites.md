@@ -21,11 +21,15 @@ deploy. Later the same day:
 > It's set to public which allows external users to edit it for their local state, edits aren't pushed to the org's
 > version.
 
+On 2026-12-05: "change the initial deploy to change the org from ai-minion to geekshake and use rodger@geekshake.com,
+margarita@geekshake.com, and joseph@geekshake.com for the initial invites." The company org is `geekshake` on the host,
+and the three are its admins, listed in `infra/aws/deploy.mjs` rather than in Parameter Store.
+
 This changes how people join in [magnetic-beta.md](magnetic-beta.md) ("Signing up"); the places, the $5, the full
 notice and the agent use ring stay as they are.
 
 ## The two orgs
-- **The company org** (`--internal-org`, `ai-minion` on the host, named after its slug): the company's own work.
+- **The company org** (`--internal-org`, `geekshake` on the host, named after its slug): the company's own work.
   People join it only by invite. It holds Magnetic's own pages: the drafts of sign-in, the link page, Your apps and the
   editor are apps in its workspace, which its owners and admins manage and publish
   ([magnetic-editable.md](magnetic-editable.md)). What is published is public: everyone gets a copy of Your apps and the
@@ -36,8 +40,8 @@ notice and the agent use ring stay as they are.
   link does.
 - **Both are made when the server starts**, if they are not there, with no members yet. Each gets the policies below.
   After that the policies are the org's own: an owner changes them on the org's settings page.
-- **The admins are invited as owners of both.** Each address in `EDGE_ADMIN_EMAILS` (`rodger@ai-minion.com` on the
-  host) gets an invite to each org while it is not a member there and has no invite waiting; the invite is from
+- **The admins are invited as owners of both.** Each address in `EDGE_ADMIN_EMAILS` (`rodger@geekshake.com`,
+  `margarita@geekshake.com` and `joseph@geekshake.com` on the host, set in `infra/aws/deploy.mjs`) gets an invite to each org while it is not a member there and has no invite waiting; the invite is from
   Magnetic itself. Accepting the first one makes the account and makes them owner of that org; the other waits on Your
   apps and in their email.
 
@@ -92,9 +96,10 @@ notice and the agent use ring stay as they are.
 - Without `--internal-org` there is no company org; without `--beta-org` everything is as before the beta.
 
 ## Settings
-- `EDGE_INTERNAL_ORG` / `--internal-org` (`ai-minion`), `EDGE_INTERNAL_BUDGET` / `--internal-budget` (`50`),
+- `EDGE_INTERNAL_ORG` / `--internal-org` (`geekshake`), `EDGE_INTERNAL_BUDGET` / `--internal-budget` (`50`),
   `EDGE_BETA_BUDGET` / `--beta-budget` (`500`), `EDGE_MONTHLY_BUDGET` (`550`), in `infra/aws/host-deploy.sh`.
-- `EDGE_ADMIN_EMAILS` (SSM, us-east-1) must hold `rodger@ai-minion.com`.
+- `EDGE_ADMIN_EMAILS` comes from `ADMIN_EMAILS` in `infra/aws/deploy.mjs`: `rodger@geekshake.com`,
+  `margarita@geekshake.com` and `joseph@geekshake.com` (owner, 2026-12-05).
 - Sending needs `EDGE_MAIL_FROM` (SES, out of the sandbox to reach any address).
 
 ## As built

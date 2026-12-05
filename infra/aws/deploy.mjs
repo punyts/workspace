@@ -12,8 +12,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const REGION = 'us-east-2';
 const STACK = 'magnetic';
-/** The admin when the parameter /magnetic/admin-emails names none; who runs the service is a setting (Admin, Settings) */
-const CONTACT = 'rodger@ai-minion.com';
+/** The admins, invited as owners of the company and beta orgs when the server starts; who runs the service is a setting (Admin, Settings) */
+const ADMIN_EMAILS = 'rodger@geekshake.com,margarita@geekshake.com,joseph@geekshake.com';
 const env = { ...process.env, AWS_PROFILE: process.env.AWS_PROFILE ?? 'magnetic', AWS_REGION: REGION, MSYS_NO_PATHCONV: '1' };
 
 /** Runs a command and answers its output; its errors go to the console */
@@ -63,7 +63,7 @@ const commands = [
     'set -eu',
     'mkdir -p /opt/magnetic/docker',
     ...Object.entries(files).map(([name, path]) => `echo ${readFileSync(new URL(`../../${path}`, import.meta.url)).toString('base64')} | base64 -d > /opt/magnetic/docker/${name}`),
-    `${RESET ? 'RESET_DATABASE=1 ' : ''}bash /opt/magnetic/docker/host-deploy.sh ${[image, outputs.DatabaseEndpoint, outputs.DatabaseMasterSecretArn, outputs.AppDbPasswordArn, outputs.AggregateDbPasswordArn, outputs.SecretKeyArn, CONTACT].map(quote).join(' ')}`
+    `${RESET ? 'RESET_DATABASE=1 ' : ''}bash /opt/magnetic/docker/host-deploy.sh ${[image, outputs.DatabaseEndpoint, outputs.DatabaseMasterSecretArn, outputs.AppDbPasswordArn, outputs.AggregateDbPasswordArn, outputs.SecretKeyArn, ADMIN_EMAILS].map(quote).join(' ')}`
 ];
 const sent = aws('ssm', 'send-command', '--instance-ids', outputs.InstanceId, '--document-name', 'AWS-RunShellScript', '--comment', `deploy ${tag}`, '--timeout-seconds', '600', '--parameters', JSON.stringify({ commands, executionTimeout: ['1800'] }));
 const commandId = sent.Command.CommandId;
