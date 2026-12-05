@@ -1,10 +1,10 @@
 # One behaviour vocabulary for components and layouts
 
-Status: designed (2026-12-04); not built.
+Status: built (2026-12-04).
 
 Asked for on 2026-12-04, after a Copilot session told the owner a horizontal tab bar could not stop its labels
 wrapping: "There is a gap. Where else do we have gaps? Also, how do you not have a scrolling option for horizontal tab
-bars? Do we need to look at the component taxonomy?" Then: "Write the doc".
+bars? Do we need to look at the component taxonomy?" Then: "Write the doc", and on the same day "Build it".
 
 ## What we found
 
@@ -41,53 +41,49 @@ themselves, and agents choose by name.
 ## The design
 
 ### Property descriptions
-Every property in a `state.json` that is not `kind: "content"` gets a `description`: one plain sentence on what it
-changes, in the same voice as `summary`. `ui_component_get` returns it. Its tool text says that properties set
-behaviour (wrapping, scrolling, truncation, named widths) and tokens set the look (sizes, colours, spacing).
-`test/catalog.test.ts` fails on a property without one.
+Every property in a `state.json` that is not `kind: "content"` has a `description`: one plain sentence of at most 200
+characters on what it changes, in the same voice as `summary`. The shared settings take theirs from the parser
+(`ARTICULATION_DESCRIPTIONS`), so a component never repeats them. `ui_component_get` returns it, and its tool text says
+that properties set behaviour (wrapping, scrolling, truncation, named widths) and tokens set the look (sizes, colours,
+spacing). `test/catalog.test.ts` fails on a property without one.
 
 ### `overflow` on strips
-Every component that lays its items out on one line takes `overflow` with the same values:
+A component that lays its items out on one line takes `overflow` with the same value names:
 - `wrap`: items move to further lines.
 - `scroll`: items keep their width and the line scrolls sideways, with no visible scrollbar.
-- `collapse`: items past the room move into a "more" menu (`buttonGroup`, `nav`, `tabs`, `toolbar`) or behind an
-  ellipsis item (`breadcrumb`).
+- `shrink` (`toolbar` only): items shrink first and wrap below the narrow width, as the toolbar always did.
 
-Components: `nav`, `tabs`, `toolbar`, `segmented`, `buttonGroup`, `breadcrumb`, `chipList`, `pagination`, `actionBar`.
-Each keeps today's behaviour as its default, and declares only the values it supports. `toolbar.wrap` is replaced.
-`breadcrumb`'s collapse options move from `overflow` to `collapse`. Vertical orientations ignore `overflow`.
+Components and defaults: `nav` (`wrap`, unchanged), `tabs` (`scroll`), `toolbar` (`shrink`; replaces `wrap`),
+`segmented`, `breadcrumb`, `chipList`, `pagination` and `actionBar` (`wrap`). Each default is the look it had.
+`buttonGroup` keeps its "more" menu and `breadcrumb` its `maxVisible` collapse; a collapse value for `overflow` was
+left out, since it needs measuring in each controller and no app asked for it. `breadcrumb`'s runtime holder of the
+collapsed crumbs, which was called `overflow`, is `hiddenCrumbs`.
 
-### `overflow` on containers
-`panel` takes `overflow: "visible" | "scroll"` in place of `scroll`. The same name means "what happens to more than
-fits" everywhere; the values differ by whether the component is a strip or a box, and `ui_component_get` lists them.
+### `overflow` on boxes
+`panel` takes `overflow: "visible" | "scroll"` in place of `scroll`, and `list` `overflow: "scroll" | "visible"` in
+place of `fit` (a visible list keeps no scrollbar gutter). The same name means "what happens to more than fits"
+everywhere; the values differ by whether the component is a strip or a box, and `ui_component_get` lists them.
 
 ### `truncate` on labels
-Every component with a short label takes `truncate`, an integer as on `text`: `0` lets the label wrap, `1` to `20`
-keeps it to that many lines and ends it in an ellipsis. Components: `button`, `toggleButton`, `badge`, `chip`,
-`segmented`, `menuItem`, `tabs` (all its tabs), `card` (its title), `list` (its item titles), `stat` (its label). Each
-keeps today's behaviour as its default (`1` where the label never wraps today, `0` where it wraps). The CSS reads one
-custom property per component, so the label rule is written once.
+A component with a short label takes `truncate`, an integer as on `text`: `0` lets the label wrap, `1` to `20` keeps
+it to that many lines and ends it in an ellipsis. `button`, `toggleButton`, `badge`, `chip`, `tabs` (all its tabs)
+and `segmented` default to `1` (their labels never wrapped); `menuItem`, `card` (its title) and `stat` (its label)
+default to `0`. The view writes `data-truncate` (`wrap`, `line` or `lines`) on the label, and one shared sheet,
+`src/shared/css/truncate.css`, holds the rules.
 
-### `width` on components that size themselves
-One property, `width`, with the values `auto` (as wide as the content), `fill` (as wide as the place), `sm`, `md`, `lg`
-(new theme tokens `size.width.sm|md|lg`) or a size. It replaces `button.fill`, `list.fit`, `modal.width`,
-`popover.width` and `form.width`, and the fields' `width`. `form`'s `readable` becomes `md`. Modal's `full` becomes
-`fill`.
+### `width`
+`width` is the one name for a component's own width; each component declares the values it supports. `button` and
+`toggleButton` take `auto | fill` (replacing `fill`), `modal` `sm | md | lg | fill` (`full` becomes `fill`),
+`form` `md | fill` (`readable` becomes `md`, its token `width.md`), and fields `auto`, `fill` or a length with a
+unit (`20ch`, `12rem`, `240px`, `50%`) in place of a bare number of characters. The global `size.width` tokens were
+left out: each component's sizes stay its own tokens.
 
 ### Layout placement and settings
-`row` and `column` children gain `shrink` (0 to 12; 0 keeps the child at its width), `basis`, `minWidth` and
-`maxWidth` (sizes, as `height` is). `row` gains `justify`: `start`, `center`, `end`, `between`. `row` and `column` gain
-`overflow: "visible" | "scroll"`; `row.wrap` stays, since in a layout wrapping and scrolling are not exclusive the way
-they are in a strip of items.
-
-## Where it lands
-- stateui-components: the `state.json`, CSS and controllers above; `test/catalog.test.ts`; the browser tests of each
-  changed component; README and CHANGELOG.
-- stateui-app: `core/layout/lists.ts`, `core/layout/validate.ts`, `dom/layout/layoutSheet.ts`; the `size.width`
-  tokens in the theme; the property spec type gains `description`.
-- stateui-mcp: `ui_component_get`'s description and output; the guide topic on layout; showcase examples
-  (`statenet/seed/3`).
-- The patterns and the library (`statenet/seed/4`) that use the replaced properties, rebuilt by their scripts.
+`row` and `column` children take `shrink` (0 to 12; 0 keeps the child at its width), `basis`, `minWidth` and
+`maxWidth` (sizes, as `height` is; `maxWidth` never exceeds the container). `row` takes `justify`: `start`,
+`center`, `end`, `between`. `row` and `column` take `overflow: "visible" | "scroll"`: a scrolling row stays on one
+line and scrolls sideways, a scrolling column scrolls down, and the children without `shrink` keep their size.
+`row.wrap` stays, since in a layout wrapping and scrolling are not exclusive the way they are in a strip of items.
 
 ## Rules and Constraints
 - Properties set behaviour and tokens set the look. A token never decides whether something wraps, scrolls or shrinks.
@@ -95,8 +91,24 @@ they are in a strip of items.
   declares only the values it supports.
 - Every non-content property has a `description`; the catalog test enforces it.
 - Defaults keep each component's current look: changing a name must not change an existing app's rendering.
-- Value lists are closed. Sizes follow the layout `size` rule: a dimension or a math function of dimensions, never a
-  token reference.
+- Value lists are closed. Layout sizes follow the layout `size` rule: a dimension or a math function of dimensions, never a
+  token reference. A field width is a length with a unit (`ch`, `rem`, `px`, `%`).
 - No backwards compatibility: replaced properties are removed, and patterns and seeds are rewritten, not migrated.
-- stateui still writes the DOM synchronously and never reads layout. `collapse` measures in the component's
-  controller with a `ResizeObserver`, as `nav` does for `compact`, never in a stateui binding.
+- stateui still writes the DOM synchronously and never reads layout; wrapping, scrolling and truncation are CSS only.
+
+## As built
+- stateui-app: `src/core/shape/table.ts` (the `description` rule, `MAX_DESCRIPTION_LENGTH`), `src/core/shape/types.ts`,
+  `src/core/articulation/lists.ts` (`ARTICULATION_DESCRIPTIONS`), `src/core/layout/lists.ts` (`JUSTIFIES`,
+  `OVERFLOWS`, the new settings and placement), `src/dom/layout/layoutSheet.ts` (justify, shrink, sizing and overflow
+  rules). Tests: `src/core/layout/layout.test.ts`, `src/dom/layout/layoutSheet.test.ts`, the catalog fixture in
+  `src/build/build.test.ts`.
+- stateui-components: the `state.json`, views and CSS of the components above, `src/shared/css/truncate.css`,
+  `src/shared/field/field.ts` (`fieldWidth`), the breadcrumb controller. Tests: `test/catalog.test.ts` (descriptions),
+  `src/shared/field/field.test.ts`, `test/composites/tabs.browser.test.ts` (wrap), `test/atoms/button.browser.test.ts`
+  (truncate), the renamed cases in the list, form, text field and select field suites; `test/bundleSize.test.ts`'s
+  baseline.
+- statenet: `src/stateui/application/componentView.ts` keeps `description`; `src/stateui/infrastructure/mcp/catalogTools.ts`
+  (`ui_component_get`'s text) and `guide.ts` (the spacing topic: sizing children, `justify`, `overflow`); the seeds
+  in `seed/1` to `seed/4`. Test: `src/stateui/application/componentView.test.ts`.
+- stateui-mcp: the seed sources (`scripts/system`, `scripts/demo`, `scripts/library`, `showcase/examples`) with the
+  new names. Tests: the seed staleness checks.
