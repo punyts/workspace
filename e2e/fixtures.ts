@@ -196,12 +196,20 @@ export class HomePage {
         const tab = this.tab(name);
         // the strip places its tabs in the frame after a resize
         await this.page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-        if (await tab.isVisible()) await tab.click();
+        // a page loading again (a language chosen) shows neither yet: wait for the tab or the more button
+        const shown = this.app.getByRole('tab', { name, exact: true });
+        const more = this.app.locator('button.more[aria-haspopup=menu]:visible').first();
+        await expect(shown.or(more).first()).toBeVisible();
+        if (await shown.isVisible()) await shown.click();
         else {
-            await this.app.locator('button.more[aria-haspopup=menu]:visible').first().click();
+            await more.click();
             await this.app.getByRole('menuitem', { name, exact: true }).click();
         }
         await expect(tab).toHaveAttribute('aria-selected', 'true');
+    }
+    /** Chooses a language on the Profile tab (the third select) and waits for the page to load again in it */
+    async chooseLanguage(label: string): Promise<void> {
+        await Promise.all([this.page.waitForEvent('load'), this.app.getByRole('combobox').nth(2).selectOption({ label })]);
     }
     get nameField(): Locator {
         return this.app.getByPlaceholder('Such as Reading list');

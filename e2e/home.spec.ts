@@ -52,19 +52,19 @@ test.describe('Your apps', () => {
         await signIn(context, 'dan');
         await home.goto();
         await home.openTab('Profile');
-        const [mode, language] = [home.app.getByRole('combobox').nth(0), home.app.getByRole('combobox').nth(2)];
+        const mode = home.app.getByRole('combobox').nth(0);
         // A mode is saved and shows at once; a language is saved and the page loads again in it
         await mode.selectOption({ label: 'Dark' });
         await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
         await home.openTab('Profile');
-        await language.selectOption({ label: 'Deutsch' });
+        await home.chooseLanguage('Deutsch');
         await home.openTab('Profil');
         await expect(home.app.getByRole('button', { name: 'Abmelden' })).toBeVisible();
         await page.reload();
         await home.openTab('Profil');
         await expect(home.app.getByRole('button', { name: 'Abmelden' })).toBeVisible();
         await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
-        await home.app.getByRole('combobox').nth(2).selectOption({ label: 'English' });
+        await home.chooseLanguage('English');
         await home.openTab('Profile');
         await home.app.getByRole('combobox').nth(0).selectOption({ index: 0 });
         await home.openTab('Profile');
