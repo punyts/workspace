@@ -475,7 +475,7 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   - E2E (both projects, 4 shards): 395 passed, 46 skipped, 1 failed: the new mounts spec sent an empty path, because
     the Share sheet's Path field raises `change` with `{ value }` and the page took only a string. Fixed by hearing
     `value.value` (EditorApp `EDITOR_HEARING`, stateui-mcp `editor.mjs`); mounts.spec and personas.spec then passed.
-  - Fresh database: `stateui-pg migrate` with the app and aggregate roles on a new database with `vector` and `ltree`
+  - Fresh database: `magnetic migrate` with the app and aggregate roles on a new database with `vector` and `ltree`
     applied statenet-pg 0001, the edge's 0001 and stateui-pg 0001 to 0003 and granted the roles.
   - Deploy scripts: every env name `host-deploy.sh` and the compose files write is one the server reads; the SSM
     parameters and secrets are unchanged; `--reset-database` drops and recreates the database, and the server's

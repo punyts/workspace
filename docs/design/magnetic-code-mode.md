@@ -66,6 +66,6 @@ of, not only screens.
   the part to open. Test: `src/edge/server/codeDiff.test.ts`.
 - stateui-mcp: the switch and `codePanel` in `scripts/system/editor/editor.mjs`, texts in `texts.mjs`; the system
   seed rebuilt.
-- stateui-pg: `src/serve/server/viewRoutes.test.ts` ("should list the parts of the app for the Code pane…", "should
+- magnetic: `src/server/viewRoutes.test.ts` ("should list the parts of the app for the Code pane…", "should
   write a screen as edited through the node tool…", "should answer the problems of a refused write…", "should write
   the app's logic by unit, a theme by token and a model by field").

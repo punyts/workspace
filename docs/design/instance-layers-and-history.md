@@ -185,7 +185,7 @@ gets the value with its snapshot while the authority holds it. Relays carry the 
   `src/edge/editor/EditorApp.ts`, `src/edge/pages/ownMaps.ts`; stateui-mcp `scripts/system/editor/editor.mjs` and
   `texts.mjs` (`mountsSheet`, the layers button, the branch shares in `shareSheet`). Tests: `mounts.test.ts` and `validate.test.ts` (stateui-app), `MountLayer.test.ts` (a mount
   follows the sharer's branch, `$.mounts` and a read mount refuse client writes, a write mount passes a write to the
-  sharer, removal and an ended grant clear it), stateui-pg `src/serve/server/mounts.test.ts` (the layers in order,
+  sharer, removal and an ended grant clear it), magnetic `src/server/mounts.test.ts` (the layers in order,
   mount, order, remove, a revoked share shown as ended, two mounts at the same moment both kept, a branch shared with
   a person of the org listed and revoked, a stranger, a path that is no branch and a missing right refused) and e2e
   `mounts.spec.ts` (an admin of the org shares their home screen on the Share sheet; alice mounts it on the Mounts
@@ -195,7 +195,7 @@ gets the value with its snapshot while the authority holds it. Relays carry the 
   `src/state/directory.test.ts`.
 - stateui-mcp: `scripts/system/editor/editor.mjs` and `texts.mjs` (the Team defaults switch); the system seed in
   statenet `seed/1`.
-- Tests of team defaults over the edge: stateui-pg `src/serve/server/teamDefaults.test.ts` (`?defaults=1` runs an org
+- Tests of team defaults over the edge: magnetic `src/server/teamDefaults.test.ts` (`?defaults=1` runs an org
   app over the org's defaults only for someone who may edit it; a personal app ignores it; a default the builder
   writes reaches a member's `$.defaults` live, read only) and e2e `defaults.spec.ts` (a builder's change in Team
   defaults mode is a member's starting value, and reaches them live).

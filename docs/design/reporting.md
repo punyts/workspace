@@ -84,7 +84,7 @@ Each library's README has a "Reporting" section with its categories; its CHANGEL
 - **stateui-pg**: `stateui-pg.query`, `.transaction`, `.migrate`, `.lock`, `.changes`. Test: `src/db/reporting.test.ts`.
 - **statenet-pg**: `statenet-pg.budget`, `.storage` (the edge's stores).
 - **the browser edge** (statenet): `statenet.edge.http`, `.signin`, `.agent`, `.pages`, `.statenet`, `.billing`, `.scim`;
-  `--report` / `PUNYTS_REPORT` and `listenToLibraries()` in `statenet/src/edge/http/reporting.ts`; `stateui-pg serve`
-  listens with the prefix `[stateui-pg]`. Tests: stateui-pg `src/serve/storage/workspace/reporting.test.ts`,
-  `src/serve/options.test.ts`. The e2e server (`e2e/server.mjs`) logs every category to `e2e-logs/server.log` and the
+  `--report` / `PUNYTS_REPORT` and `listenToLibraries()` in `statenet/src/edge/http/reporting.ts`; `magnetic serve`
+  listens with the prefix `[magnetic]`. Tests: magnetic `src/storage/workspace/reporting.test.ts`,
+  `src/options.test.ts`. The e2e server (`e2e/server.mjs`) logs every category to `e2e-logs/server.log` and the
   pages' console to `e2e-logs/browser.log` (`E2E_REPORT` narrows them).
