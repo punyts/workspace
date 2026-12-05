@@ -8,7 +8,7 @@ test.describe('Your apps', () => {
 
     test('shows making an app and the apps, with tabs for orgs, usage and the profile', async ({ home }) => {
         await expect(home.nameField).toBeVisible();
-        for (const name of ['Apps', 'Orgs', 'Usage', 'Profile']) await expect(home.tab(name)).toBeVisible();
+        for (const name of ['Apps', 'Orgs', 'Usage', 'Profile']) await expect(home.tab(name)).toHaveCount(1);
         await home.openTab('Profile');
         for (const name of ['Sign out', 'Edit the editor', 'Reset the editor']) await expect(home.app.getByRole('button', { name })).toBeVisible();
         await home.openTab('Usage');

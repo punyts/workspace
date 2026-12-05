@@ -187,13 +187,21 @@ export class HomePage {
         await this.openTab('Apps');
         await expect(this.makeButton).toBeVisible();
     }
-    /** One of the tabs: Apps, Orgs, Usage or Profile */
+    /** One of the tabs: Apps, Orgs, Usage or Profile; one the strip moved into its more menu is hidden */
     tab(name: string): Locator {
-        return this.app.getByRole('tab', { name, exact: true });
+        return this.app.getByRole('tab', { name, exact: true, includeHidden: true });
     }
+    /** Opens a tab from the strip, or from its more menu when the strip has no room for it (a phone) */
     async openTab(name: string): Promise<void> {
-        await this.tab(name).click();
-        await expect(this.tab(name)).toHaveAttribute('aria-selected', 'true');
+        const tab = this.tab(name);
+        // the strip places its tabs in the frame after a resize
+        await this.page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        if (await tab.isVisible()) await tab.click();
+        else {
+            await this.app.locator('button.more[aria-haspopup=menu]:visible').first().click();
+            await this.app.getByRole('menuitem', { name, exact: true }).click();
+        }
+        await expect(tab).toHaveAttribute('aria-selected', 'true');
     }
     get nameField(): Locator {
         return this.app.getByPlaceholder('Such as Reading list');

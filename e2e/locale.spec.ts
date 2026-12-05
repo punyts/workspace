@@ -27,8 +27,8 @@ test.describe('Languages', () => {
 
         // Assert
         const home = new HomePage(page);
-        for (const name of ['Aplicaciones', 'Uso', 'Perfil']) await expect(home.tab(name), name).toBeVisible();
-        await home.tab('Uso').click();
+        for (const name of ['Aplicaciones', 'Uso', 'Perfil']) await expect(home.tab(name), name).toHaveCount(1);
+        await home.openTab('Uso');
         await expect(home.app.getByText(/^Has usado /)).toBeVisible();
         await context.close();
     });
