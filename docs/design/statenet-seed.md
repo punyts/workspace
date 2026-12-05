@@ -383,13 +383,13 @@ the parts' releases, which consumers depend on by range, and make the export rep
   read model and the embeddings queue see it at once. Writes cost one save round trip each.
 - **The index is keyed by id.** `<owner>/system/parts` keeps one entry per part id (kind, name, revision); a name
   lookup reads the index, then the part's namespace.
-- **The read model in the save.** The `part` table and the change notices (`stateui_part`) are kept by stateui-pg's
+- **The read model in the save.** The `part` table and the change notices (`stateui_part_<schema>`) are kept by stateui-pg's
   `workspaceSaves` hook in the aggregate's save transaction, not by the writer. A server can hear a notice of its own
   write (the in-process aggregate is quiet; a standalone aggregate announces as its node id). The hosted aggregate
   role now has `INSERT`, `UPDATE` and `DELETE` on `part`.
 - **Magnetic always runs an owner node.** Without a mesh it runs a local node of its own (`local-<8 hex>`) with its
   ownership in the database (`PgOwnershipStore`), saving through the in-process aggregate; on stop it frees its leases
-  at once. Several such servers on one database ask each other through it (`pg_notify` on `statenet_claim`, naming
+  at once. Several such servers on one database ask each other through it (`pg_notify` on `statenet_claim_<schema>`, naming
   the asking node): the holder saves the namespace, lets it go and writes the lease in the asker's name for 2 seconds
   under the epoch it held, so only the asker takes it meanwhile; a node may take a record already in its name. A claim
   waits a lease plus 5 seconds (15 seconds), asking again every 250 ms, and the listener connects again when its

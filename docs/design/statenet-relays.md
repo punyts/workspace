@@ -475,8 +475,9 @@ Topology steps 2 and 3: any number of Magnetic servers on one database, each an 
   running instances that show it even with no view on that server.
 - **Fencing (stateui-pg).** `PgStateStore` refuses a write under an epoch older than the namespace's newest
   (`FencedError`) and raises the head's epoch with a newer one.
-- **Part changes across servers (stateui-pg, stateui-mcp).** Every part change is announced on `stateui_part` in its
-  transaction; each server listens on a connection of its own, skips its own notices, and feeds the others through
+- **Part changes across servers (stateui-pg, stateui-mcp).** Every part change is announced on `stateui_part_<schema>` in its
+  transaction (channels and advisory locks are the database's, so each is scoped to the schema: `schemaChannel`,
+  `schemaLock`); each server listens on a connection of its own, skips its own notices, and feeds the others through
   `partChangedElsewhere`, which updates the usage index and tells the same listeners a local change does.
 - **Magnetic.** `--mesh-port` makes a server a node: it registers and heartbeats in the directory, signs its own node
   certificate with the statenet's authority (an `owner_key` of the owner `statenet`), runs the owner mesh with the

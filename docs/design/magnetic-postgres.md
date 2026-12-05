@@ -401,7 +401,7 @@ Built on `feature/postgres` in the workspace, `magnetic` and `stateui-mcp`, and 
 
 ### P1: Postgres foundation
 - `stateui-pg`: `createDatabase` (one pool; `transaction(work, { workspaceIds })` sets `app.workspace_ids` for
-  row-level security), the migrator (numbered SQL files per owner, each in its own transaction, under an advisory lock;
+  row-level security), the migrator (numbered SQL files per owner, each in its own transaction, under an advisory lock of the schema;
   `assertMigrated` refuses a database that is behind) and `createTestDatabase` (a schema per test file). The tests use
   `PUNYTS_TEST_DATABASE_URL`, or the database `npm run db` starts (port 5433).
 - Magnetic: users, identities, sessions, links, the spend ledger (`agent_request`), chats, preferences and the stamps
