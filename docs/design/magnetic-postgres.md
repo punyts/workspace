@@ -247,6 +247,14 @@ Each app has an **access list** of entries: a member or a group, with one **app 
 - **Embedding never holds up a write.** A write that changes embeddable text adds a row to `embedding_job` in the same
   transaction. A worker in the server takes jobs with `FOR UPDATE SKIP LOCKED`, embeds them in batches, and writes the
   vectors. A job whose source has changed since is dropped, and the newer one does the work.
+- **The seeds ship their vectors.** Asked for on 2026-12-05: "Should we ship the seed files with the embeddings
+  already created?" After a database reset the hosted servers embedded the library seed's 2,523 parts with the local
+  model, which took a server past 700 MB on the 2 GB host. `magnetic seed-embeddings` embeds the installed seeds with
+  the configured model and writes `statenet/seed/<owner>.embeddings.json` (`{ model, dimensions, vectors }`, each
+  vector a base64 float32 array keyed by the sha256 of its text). `magnetic migrate` loads the files of its model into
+  `known_embedding (model, source_hash, embedding)`, which has no row-level security: it holds public seed text only.
+  The worker copies a known vector of the same model and text hash before it calls the model, and embeds only the
+  rest. A changed seed part misses and is embedded as before; regenerate the files after rebuilding a seed.
 - Vectors never go to the browser. State sync carries text; similarity is answered on the server.
 - Every search filters by the workspaces the person can open and, within an org, by the apps they have at least `view`
   on, before ranking. Row-level security applies to `embedding` as to every workspace table.
