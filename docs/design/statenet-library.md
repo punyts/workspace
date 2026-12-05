@@ -2,7 +2,8 @@
 
 Status: designed (2026-11-29); the universal and common bundles are built and released at 1.0.0 as the library seed
 (`statenet/seed/4`, 2026-11-30); released bodies and library reading across owners (roadmap items 9 and 10) built
-2026-12-02; dotted part names built 2026-12-02 ("Part names"); the 15 industry verticals built 2026-12-04.
+2026-12-02; dotted part names built 2026-12-02 ("Part names"); the 15 industry verticals and the 8 science verticals built
+2026-12-04.
 
 Asked for on 2026-11-29: "We'll need to have a full library of patterns to do this, so that's an important step" and
 "This should be a complete library. We can include semantic search. Users will be able to ask for a particular screen or
@@ -913,19 +914,32 @@ systems.
 - `editor`: `boardScreen`, `treeNode`, `stateEntry`, `localeText`. Screens: the screens board under a `viewport`, the
   owner tree as a tree diagram, the state inspector with its entry form, a rule form, the locale table and parts by kind.
 
-### Science verticals to come
-Each adds models and screens over the `science` scope; it never redefines a common model.
+### Science verticals (8 verticals, 32 subjects)
+Asked for on 2026-12-04: "Build the science verticals next". A science vertical is the scope `science.<name>`: its part
+names are `science.<name>.<subject>.<part>` and its addresses `library.<kind>.science.<name>.<subject>.<part>`. Each adds
+models and screens over the `science` scope and never redefines one of its models or a common one; its models link
+science samples, instruments, protocols, investigations and taxon names, and code fields use science's reference sets
+(observable properties, measurement units, materials, storage conditions, hazard classes, taxa). A monitoring station
+extends `common.place`. Every subject has its reference sets, sample datasets, a logic module (a status machine per model
+with a lifecycle, plus kept totals and limit rules) and three or four screens; every vertical has at least one lens.
+Participant and respondent identities, health details and free-text answers are `sensitive`, so the sample datasets
+leave them empty. Sources follow each standard's ideas without its licensed code lists (no MedDRA terms).
 
-| Vertical | Adds |
-|---|---|
-| `science.ecology` | surveys, transects, plots, species abundance |
-| `science.chemistry` | compounds, reactions, spectra, inventories by hazard |
-| `science.biology` | strains, plasmids, cell lines, sequences |
-| `science.clinical` | trials, arms, enrolment, adverse events |
-| `science.earth` | stations, boreholes, cores, geological units |
-| `science.astronomy` | targets, observations by band, instruments on telescopes |
-| `science.physics` | runs, detectors, beam conditions |
-| `science.social` | surveys, questionnaires, respondents, coding schemes |
+| Vertical | Subjects (models) | Lens |
+|---|---|---|
+| `science.ecology` | survey (campaign, visit); transect (transect, segment); plot (plot, plotVisit); abundance (speciesCount, abundanceIndex) | species count → occurrence |
+| `science.chemistry` | compound (compound, synonym); reaction (reaction, component); spectrum (spectrum, peak); chemicalInventory (container, storageCabinet by hazard class) | container → material lot |
+| `science.biology` | strain (strain, stockVial); plasmid (plasmid, plasmidFeature); cellLine (cellLine, passage); sequence (sequenceRecord, annotation) | stock vial → sample |
+| `science.clinical` | trial (trial, trialSite); arm (arm, intervention); enrolment (participant, enrolment, studyVisit); adverseEvent (adverseEvent, eventReport); no medical advice screens | trial site → common place; study visit → common event |
+| `science.earth` | station (station, reading); borehole (borehole, logInterval); core (core, coreSection); geologicalUnit (geologicalUnit, unitContact) | reading → observation |
+| `science.astronomy` | target (targetList, target); telescope (telescope, instrumentConfig); observation (observingNight, exposure by band); proposal (proposal, timeAllocation) | telescope → instrument |
+| `science.physics` | run (run, runPeriod); detector (detector, calibration by run range); beam (beamCondition, logEntry); dataQuality (flagEntry, goodRunList) | detector → instrument |
+| `science.social` | socialSurvey (survey, wave); questionnaire (questionnaire, question, responseOption); respondent (respondent, response); coding (codingScheme, code, codedSegment) | respondent → common party |
+
+- The science taxon set is a reference set, not a model, so species counts and indices code it (`F.code`); organisms
+  outside it (bacteria, cell line species) link `science.taxon.taxonName` and keep a plain name.
+- The universal energy units stop at kilowatt hours, so beam energy and luminosity are numbers labelled in GeV and pb⁻¹.
+- Detail screens show every record of the linked dataset, as the industry ones do; an app filters them to the record.
 
 ## What Magnetic and the demo apps need
 Magnetic's pages become the system seed (roadmap step 6) and the demo apps the demo seed (step 5); both are built from
@@ -1170,6 +1184,18 @@ Built 2026-12-04 ("`industry`").
   modules and 200 screen patterns); 1724 namespaces in all. No earlier part changed.
 - Tests: stateui-mcp `test/library.test.ts` (the seed is the build of the sources; every lens, industry ones included,
   turns each sample record of its source into a valid record of its target).
+
+## As built: science verticals
+Built 2026-12-04 ("Science verticals").
+
+- stateui-mcp: `scripts/library/science/`: `shared.mjs` (`vertical(name)` for the scope `science.<name>`, `s` for
+  science part names, and the industry helpers), one file per vertical (`ecology.mjs`, `chemistry.mjs`, `biology.mjs`,
+  `clinical.mjs`, `earth.mjs`, `astronomy.mjs`, `physics.mjs`, `social.mjs`) and `index.mjs`; `author.mjs` writes
+  them after the industry verticals and labels their code columns.
+- statenet: `seed/4` gains 368 parts at 1.0.0 (67 models, 84 reference sets, 9 lenses, 67 sample datasets, 32 logic
+  modules and 109 screen patterns); 2092 namespaces in all. No earlier part changed.
+- Tests: stateui-mcp `test/library.test.ts` (the seed is the build of the sources; every lens, science vertical ones
+  included, turns each sample record of its source into a valid record of its target).
 
 ## Accepted as built: taking library parts
 Choices the build made, accepted as built (owner, 2026-12-02: "Accept all as built").
