@@ -36,10 +36,21 @@ are gone.
 ### The themes
 23 themes, each with a light and a dark mode overlay; the contrast mode is the shipped one.
 - Platforms: Material (Android, Material Design 3 baseline), Fluent (Windows 11, WinUI 3 / Fluent 2), Cupertino (iOS
-  system colours and sizes). Each also sets the control size, focus ring, motion and component radii of its platform.
+  system colours and sizes). Each also sets the control size, focus ring, motion and component radii of its platform,
+  and its spacing: `space.inset`, `space.gap` and `space.stack` in the platform's px, each still multiplied by
+  `density.factor`.
 - shadcn/ui: zinc, slate, stone, rose, blue, green, orange, violet.
 - Editors: Catppuccin, Nord, Rosé Pine, Gruvbox, Solarized, Tokyo Night, Dracula, Everforest, Kanagawa, Ayu, One,
   Night Owl.
+
+Every theme names a sans and a mono font family. The platforms name their system fonts (Roboto and Roboto Mono, Segoe
+UI Variable and Cascadia Code, SF Pro and SF Mono), shadcn/ui Inter and Geist Mono, and each editor theme the pair its
+project uses or suits it (Gruvbox Fira Sans and Fira Code, Kanagawa IBM Plex, Night Owl Operator Mono). No font is
+loaded: a family shows where it is installed, and each stack ends in system fonts. shadcn/ui's themes also set its
+spacing (Tailwind's 4px steps, a card's 24px padding).
+
+Asked for on 2026-12-04: "Yes, add platform spacing and fonts to the themes" (after the themes were found to leave
+spacing at the default and most editor themes without a font).
 
 The colours are each project's published palette (MIT, Apache-2.0 for Material's; Apple's colours as values only, no
 font or asset). A source gives surfaces, text, borders, six tones and eight chart colours per mode; the build derives
