@@ -1,6 +1,10 @@
 # What the hosted stack adds to docker/magnetic.compose.yml on AWS (infra/aws/deploy.mjs):
 # - the RDS certificate authority, so the database connections verify the server (sslmode=verify-full);
-# - logs to CloudWatch, in the log group /magnetic, one stream per container.
+# - logs to CloudWatch, in the log group /magnetic, one stream per container;
+# - a memory limit per container, with no swap beyond it, sized for the t3.medium's 3.8 GB (2.9 GB in all): a
+#   container that runs away is killed and restarted alone, instead of the host's OOM killer choosing among them.
+#   Node sizes its heap from the limit. Measured on 2026-12-05: a server 120-410 MB (the local model adds about
+#   300 MB once a search loads it), the aggregate up to 175 MB, the relay 55 MB, Caddy 50 MB.
 x-logging: &logging
   driver: awslogs
   options:
@@ -14,26 +18,40 @@ x-database-ca: &database-ca
 services:
   migrate:
     logging: *logging
+    mem_limit: 512m
+    memswap_limit: 512m
     volumes: *database-ca
   magnetic-1:
     logging: *logging
+    mem_limit: 1g
+    memswap_limit: 1g
     volumes:
       - models:/models
       - ./rds-ca.pem:/etc/magnetic/rds-ca.pem:ro
   magnetic-2:
     logging: *logging
+    mem_limit: 1g
+    memswap_limit: 1g
     volumes:
       - models:/models
       - ./rds-ca.pem:/etc/magnetic/rds-ca.pem:ro
   relay-certificate:
     logging: *logging
+    mem_limit: 256m
+    memswap_limit: 256m
     volumes:
       - relay-certs:/certs
       - ./rds-ca.pem:/etc/magnetic/rds-ca.pem:ro
   aggregate-1:
     logging: *logging
+    mem_limit: 512m
+    memswap_limit: 512m
     volumes: *database-ca
   relay-1:
     logging: *logging
+    mem_limit: 256m
+    memswap_limit: 256m
   caddy:
     logging: *logging
+    mem_limit: 128m
+    memswap_limit: 128m
