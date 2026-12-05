@@ -50,7 +50,7 @@ the catalog and part embeddings (agents' search) stay with stateui-mcp.
 - **A seed is exported, not hand-written.** `statenet seed export <owner> <dir>` writes an owner's state from a running
   statenet. A change to a seeded app is made in the statenet, by hand or by an agent through the agent edge, and
   exported.
-- **Seed owners** are numbers in the reserved range (below 1,000,000,000): system 1, demo 2, showcase 3, library 4.
+- **Seed owners** are numbers in the reserved range (below 1,000,000,000): system 1, demo 2, showcase 3, library 4, the theme org 5 (docs/design/shared-themes.md).
 - **A seed may keep a dataset.** A seed folder's `kept.json` lists datasets (`data/<name>`) the seed only fills: under
   `update` a kept dataset is written while it holds no records, and left as it is once it holds any. Only a dataset can
   be kept; an export keeps the folder's list. The system seed keeps `data/settings`.
@@ -270,10 +270,10 @@ change. New choices made from now on go under a fresh "Proposed, not yet decided
   and stateui-mcp's owner get both as one copy (`installStarters`), which keeps the earlier starters and adds Tide &
   Timber. An org's workspace gets none. Magnetic installs a person's starters under the database lock
   `starters:<workspaceId>`, so two servers opening one new workspace install once.
-- **Owner numbers.** 1 to 99 are kept for seeds (`SEED_OWNERS`: system 1, demo 2, showcase 3, library 4); an edge keeps
+- **Owner numbers.** 1 to 99 are kept for seeds (`SEED_OWNERS`: system 1, demo 2, showcase 3, library 4, themes 5); an edge keeps
   its own owners from 100. Magnetic's `statenet_system_owner` holds demo 2 (`…0002`), showcase 3 (`…0003`), library 4
-  (`…0004`) and its pages at 100 (`PAGES_WORKSPACE_ID`); the owner sequence starts at 1,000,000,000
-  (`RESERVED_OWNERS`). Magnetic installs seeds 2, 3 and 4 into their workspaces at start (when the starter is
+  (`…0004`), the theme org 5 (`…0005`) and its pages at 100 (`PAGES_WORKSPACE_ID`); the owner sequence starts at 1,000,000,000
+  (`RESERVED_OWNERS`). Magnetic installs seeds 2, 3, 4 and 5 into their workspaces at start (when the starter is
   `showcase`), under one database lock, through `installStarters` as seed owners (`seedOwner`, see "The library
   seed"), so owner 3 gets the showcase's files.
 - **Starter ids are stable.** Every seeded part has the id `starterId("<kind>/<name>")` (stateui-mcp

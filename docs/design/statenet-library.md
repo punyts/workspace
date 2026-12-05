@@ -2,7 +2,7 @@
 
 Status: designed (2026-11-29); the universal and common bundles are built and released at 1.0.0 as the library seed
 (`statenet/seed/4`, 2026-11-30); released bodies and library reading across owners (roadmap items 9 and 10) built
-2026-12-02; dotted part names built 2026-12-02 ("Part names").
+2026-12-02; dotted part names built 2026-12-02 ("Part names"); the 15 industry verticals built 2026-12-04.
 
 Asked for on 2026-11-29: "We'll need to have a full library of patterns to do this, so that's an important step" and
 "This should be a complete library. We can include semantic search. Users will be able to ask for a particular screen or
@@ -78,7 +78,8 @@ version's merge reads the base and upstream bodies the same way. A release whose
 before the store existed) diffs against the current body when its hash still matches, and is planned major otherwise.
 
 ### Library reading across owners
-Any owner's app may use the library's released parts (owner 4); nobody but owner 4 writes them. A workspace takes a
+Any owner's app may use the released parts of a public owner: the library (owner 4) and the theme org (owner 5,
+docs/design/shared-themes.md, `themes.theme.universal.platform.material`); nobody but that owner writes them. A workspace takes a
 library part with `ui_version` and `take`, naming it by address and range in `from`: the dotted form
 `library.model.common.party.person@^1.0.0` (owner `library` or `4`), the statenet form
 `4/model/common.party.person@^1.0.0`, or the library name `common.party.person@^1.0.0` ("Part names"). A name without a range takes the newest release. The library is read only
@@ -869,26 +870,54 @@ A person's own life; most bundles fit `household` and an individual.
 - Screens: vault list by kind, expiry calendar.
 - Forms: household.
 
-### Verticals to come
-Each vertical adds models and screens over the scopes above; it never redefines a common model.
+### `industry` (15 verticals, 56 subjects)
+Asked for on 2026-12-04: "Let's build out the models and the rest", the library kept in owner 4 (owner, 2026-12-04:
+"Keep it in 4"). A vertical is the scope `industry.<name>`: its part names are `industry.<name>.<subject>.<part>` and its
+addresses `library.<kind>.industry.<name>.<subject>.<part>`. Each vertical adds models and screens over the universal,
+common and business scopes and never redefines one of their models; its models link `common.party`, `common.place` and
+business models, and some extend a common one (a store and a hotel room are places; a policy and an engagement are
+agreements). Every subject has its reference sets, sample datasets, a logic module (a status machine per model with a
+lifecycle, plus uniqueness, totals, date and limit rules) and three to five screens. Every vertical but software has at
+least one lens to a business or common model. Personal and secret fields (patient, student, passenger and resident
+details, account and license numbers, vital signs) are `sensitive`, so the sample datasets leave them empty: a dataset
+refuses a sensitive value (`SUI-MODEL-SENSITIVE`). Sources follow each standard's ideas without its licensed code
+systems.
+
+| Vertical | Subjects (models) | Lens |
+|---|---|---|
+| `industry.software` | partCatalog (listing, listingVersion, installation, rating); connection (connection, testCall); betaProgram (betaPlace, waitlistEntry); editor (boardScreen, treeNode, stateEntry, localeText) | none |
+| `industry.retail` | storefront (store, openingHours, storeChannel); cart (cart, cartLine); pointOfSale (register, tillSession, saleReceipt); loyalty (program, tier, member, pointsEntry) | cart → business order |
+| `industry.manufacturing` | workCenter (workCenter, capacity, downtimeEvent); routing (routing, operationStep); productionRun (productionRun, materialConsumption, productionOutput); qualityInspection (inspectionPlan, inspectionResult, nonconformance) | output and consumption → inventory movement |
+| `industry.healthcare` | patient (patient, relatedPerson); encounter (practitionerRole, encounter, vitalSignEntry); carePlan (carePlan, goal, activity); claim (claim, claimLine) | claim → business invoice |
+| `industry.travel` | carrier (carrier, vehicle); route (route, scheduledDeparture); fare (fareClass, fare); reservation (booking, passenger, segment) | booking → business order |
+| `industry.hospitality` | room (roomType, room, housekeepingTask); stay (guestStay, folioCharge); dining (restaurantTable, menu, menuItem); reservation (reservation: room and table subtypes) | folio charge → invoice item |
+| `industry.education` | student (student, guardian); course (course, classSection, classMeeting); enrolment (enrolment, attendance); grade (assignment, grade, transcriptLine) | student → common person |
+| `industry.construction` | site (jobSite, dailyLog); bid (bidPackage, bidLine by CSI division); changeOrder (changeOrder, approval); inspection (siteInspection, punchItem) | punch item → work effort |
+| `industry.realEstate` | property (property, building, unit); lease (tenant, lease, rentCharge); maintenance (maintenanceRequest, workOrder, vendorVisit); listing (unitListing, showing) | rent charge → invoice item |
+| `industry.agriculture` | field (field, soilSample); crop (crop, planting, harvest); livestock (herd, animal, healthEvent) | harvest → inventory movement |
+| `industry.legal` | matter (matter, matterParty); filing (filing, courtDeadline); timeBilling (legalTimeEntry with UTBMS codes, legalInvoice); conflictCheck (conflictSearch, conflictHit) | legal time entry → time entry |
+| `industry.finance` | account (account, accountHolder); position (instrument, position, valuation); transaction (transaction, statement); records only, no advice or trading screens | transaction → cash entry |
+| `industry.insurance` | policy (policy, coverage, premiumInstallment); claim (claim, adjusterAssignment, claimTransaction); underwriting (submission, riskAssessment) | installment → business invoice |
+| `industry.professionalServices` | engagement (engagement, statementOfWork, deliverable); rateCard (rateCard, roleRate); utilization (staffingAssignment, utilization) | engagement → business project |
+| `industry.publicSector` | permit (permitApplication, reviewStep, permitFee); license (license, licenseRenewal); inspection (inspection, violation); caseManagement (serviceRequest, case, caseActivity, channelTotal) | permit fee → invoice item |
+
+**industry.software**, which Magnetic's pages draw on:
+- `partCatalog`: `listing` (`address`, `version`, `summary`, preview media, `owner →party`, `visibility`, `status`,
+  installs, rating); `listingVersion`; `installation` (relates `party`→`listing`; `mode`: link, copy; a range);
+  `rating`. Screens: Your apps tiles, gallery, part detail with versions and ratings, installations.
+- `connection`: `connection` (`service`, `baseUrl`, `auth #connectionAuth`, `endpoints` as an ordered map of
+  `{ method #httpMethod, path }`, `status`; the secret is sensitive, on the authority only); `testCall`. Logic: rule
+  `endpointAllowed` (https base URLs only). Screens: connections list, endpoint editor, test call.
+- `betaProgram`: `betaPlace` (`capacity`, `taken`, closed when full); `waitlistEntry` (`party →`, `joinedAt`, `status`).
+  Screens: waitlist board, places admin, waitlist list.
+- `editor`: `boardScreen`, `treeNode`, `stateEntry`, `localeText`. Screens: the screens board under a `viewport`, the
+  owner tree as a tree diagram, the state inspector with its entry form, a rule form, the locale table and parts by kind.
+
+### Science verticals to come
+Each adds models and screens over the `science` scope; it never redefines a common model.
 
 | Vertical | Adds |
 |---|---|
-| `industry.software` | the part catalog, connections to outside services, beta programs and the editor's tooling (below); built ahead of the other verticals because Magnetic needs it |
-| `industry.retail` | storefronts, carts, point of sale, loyalty |
-| `industry.manufacturing` | routings, work centers, production runs, quality inspections |
-| `industry.healthcare` | patients, encounters, care plans, claims, shaped after FHIR |
-| `industry.travel` | carriers, routes, fares, reservations, passengers |
-| `industry.hospitality` | rooms, stays, tables, menus, reservations |
-| `industry.education` | students, enrolments, classes, grades, transcripts |
-| `industry.construction` | sites, bids, change orders, inspections |
-| `industry.realEstate` | properties, units, leases, tenants, maintenance requests |
-| `industry.agriculture` | fields, crops, plantings, harvests, livestock |
-| `industry.legal` | matters, filings, time and billing, conflicts checks |
-| `industry.finance` | accounts, positions, transactions as records (no advice) |
-| `industry.insurance` | policies, coverages, claims, adjusters |
-| `industry.professionalServices` | engagements, rate cards, utilization |
-| `industry.publicSector` | permits, licenses, inspections, case management |
 | `science.ecology` | surveys, transects, plots, species abundance |
 | `science.chemistry` | compounds, reactions, spectra, inventories by hazard |
 | `science.biology` | strains, plasmids, cell lines, sequences |
@@ -897,18 +926,6 @@ Each vertical adds models and screens over the scopes above; it never redefines 
 | `science.astronomy` | targets, observations by band, instruments on telescopes |
 | `science.physics` | runs, detectors, beam conditions |
 | `science.social` | surveys, questionnaires, respondents, coding schemes |
-
-**industry.software** subjects:
-- `partCatalog`: `listing` (`address`, `version`, `summary`, preview media, `owner →party`, `visibility`);
-  `installation` (relates `party`→`listing`; `mode`: link, copy); `rating`. Screens: Your apps tabs, gallery, part
-  detail with versions.
-- `connection`: `connection` (`service`, `baseUrl`, `auth #connectionAuth`, `endpoints` as an ordered map of
-  `{ method #httpMethod, path }`, `status`; secrets on the authority only). Logic: rule `endpointAllowed`; the `request`
-  effect. Screens: connections list, endpoint editor, test call.
-- `betaProgram`: `betaPlace` (`capacity`, `taken`); `waitlistEntry` (`party →`, `joinedAt`, `status`); a beta
-  invitation as `common.membership.invitation`. Screens: waitlist, places admin.
-- `editor`: components for the first-layer kinds themselves: the screens board under a `viewport`, the radial owner
-  tree of the Statenet view, the state inspector and its record forms, logic forms, theme and locale views.
 
 ## What Magnetic and the demo apps need
 Magnetic's pages become the system seed (roadmap step 6) and the demo apps the demo seed (step 5); both are built from
@@ -1140,6 +1157,19 @@ Built 2026-12-02 ("Part names").
   names"); statenet `UiPart.test.ts`, `StatenetPartRepository.test.ts` (nested names), `mesh/clientServer.test.ts`,
   `edge/grants/StateGrants.test.ts`, `seed.test.ts` (a dotted name read from a data folder); state-sync `Ownership.test.ts`; stateui-mcp `test/library.test.ts`
   and `test/libraryTake.test.ts`; stateui-pg `src/serve/server/startEdge.test.ts`.
+
+## As built: industry verticals
+Built 2026-12-04 ("`industry`").
+
+- stateui-mcp: `scripts/library/industry/`: `shared.mjs` (`vertical(name)`, `b` for business part names, the money,
+  rule and screen helpers the verticals share), one file per vertical (`software.mjs`, `retail.mjs`, `manufacturing.mjs`,
+  `healthcare.mjs`, `travel.mjs`, `hospitality.mjs`, `education.mjs`, `construction.mjs`, `realEstate.mjs`,
+  `agriculture.mjs`, `legal.mjs`, `finance.mjs`, `insurance.mjs`, `professionalServices.mjs`, `publicSector.mjs`) and
+  `index.mjs`; `author.mjs` writes them after the personal bundles and labels their code columns (`labelCodes`).
+- statenet: `seed/4` gains 699 parts at 1.0.0 (141 models, 146 reference sets, 15 lenses, 141 sample datasets, 56 logic
+  modules and 200 screen patterns); 1724 namespaces in all. No earlier part changed.
+- Tests: stateui-mcp `test/library.test.ts` (the seed is the build of the sources; every lens, industry ones included,
+  turns each sample record of its source into a valid record of its target).
 
 ## Accepted as built: taking library parts
 Choices the build made, accepted as built (owner, 2026-12-02: "Accept all as built").

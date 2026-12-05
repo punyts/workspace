@@ -391,10 +391,10 @@ test.describe('An app built by hand', () => {
     test('Theme: a theme is made from a preset, another made the default, and a token changed for all modes and for dark only', async () => {
         // Act: the app's first theme is its default; a second one is made the default with its button
         await pickView('Theme');
-        await newTheme(`paper-${stem}`, 'Moody');
+        await newTheme(`paper-${stem}`, 'Nord');
         const chosen = themePage().getByRole('combobox', { name: 'Theme', exact: true });
         await expect(chosen.locator('option:checked')).toHaveText(`★ paper-${stem}`);
-        await newTheme(`ink-${stem}`, 'Clean');
+        await newTheme(`ink-${stem}`, 'Zinc');
         await expect(chosen.locator('option:checked')).toHaveText(`ink-${stem}`);
         await themePage().getByRole('button', { name: 'Make it the default' }).click();
 
