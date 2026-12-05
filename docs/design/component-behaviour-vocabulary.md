@@ -5,7 +5,9 @@ Status: built (2026-12-04).
 Asked for on 2026-12-04, after a Copilot session told the owner a horizontal tab bar could not stop its labels
 wrapping: "There is a gap. Where else do we have gaps? Also, how do you not have a scrolling option for horizontal tab
 bars? Do we need to look at the component taxonomy?" Then: "Write the doc", and on the same day "Build it". The
-leftovers (collapse, named widths, list item titles) were asked for the same day: "Let's do 3".
+leftovers (collapse, named widths, list item titles) were asked for the same day: "Let's do 3". Asked what style gaps
+were left, the owner chose the five found ("Do all five"): stepper overflow, table cell text, drawer width, card
+overflow and region child widths.
 
 ## What we found
 
@@ -52,11 +54,13 @@ spacing). `test/catalog.test.ts` fails on a property without one.
 A component that lays its items out on one line takes `overflow` with the same value names:
 - `wrap`: items move to further lines.
 - `scroll`: items keep their width and the line scrolls sideways, with no visible scrollbar.
-- `shrink` (`toolbar` only): items shrink first and wrap below the narrow width, as the toolbar always did.
+- `shrink` (`toolbar` and `stepper`): items shrink first; a toolbar wraps below the narrow width, a stepper shows
+  only the current step's label there, as each always did.
 - `collapse` (`tabs`, `nav`, `toolbar`): the line keeps the items that fit, from the start, and moves the first
   that does not fit and every one after it into a menu behind a more button.
 
 Components and defaults: `nav` (`wrap`, unchanged), `tabs` (`scroll`), `toolbar` (`shrink`; replaces `wrap`),
+`stepper` (`shrink | scroll | wrap`, default `shrink`),
 `segmented`, `breadcrumb`, `chipList`, `pagination` and `actionBar` (`wrap`). Each default is the look it had.
 `buttonGroup` keeps its "more" menu and `breadcrumb` its `maxVisible` collapse. `breadcrumb`'s runtime holder of the
 collapsed crumbs, which was called `overflow`, is `hiddenCrumbs`.
@@ -70,7 +74,8 @@ events run unchanged. In a toolbar a menu entry cannot stand in for a field, so 
 and `menuItem` children move and the others hold their room. A vertical strip and a compact `nav` do not collapse.
 
 ### `overflow` on boxes
-`panel` takes `overflow: "visible" | "scroll"` in place of `scroll`, and `list` `overflow: "scroll" | "visible"` in
+`panel` and `card` take `overflow: "visible" | "scroll"` (`panel` in place of `scroll`; a scrolling card keeps its
+media, header and footer and scrolls its body), and `list` `overflow: "scroll" | "visible"` in
 place of `fit` (a visible list keeps no scrollbar gutter). The same name means "what happens to more than fits"
 everywhere; the values differ by whether the component is a strip or a box, and `ui_component_get` lists them.
 
@@ -79,7 +84,9 @@ A component with a short label takes `truncate`, an integer as on `text`: `0` le
 it to that many lines and ends it in an ellipsis. `button`, `toggleButton`, `badge`, `chip`, `tabs` (all its tabs)
 and `segmented` default to `1` (their labels never wrapped); `menuItem`, `card` (its title) and `stat` (its label)
 default to `0`. The view writes `data-truncate` (`wrap`, `line` or `lines`) on the label, and one shared sheet,
-`src/shared/css/truncate.css`, holds the rules.
+`src/shared/css/truncate.css`, holds the rules. A table column takes `truncate` too (default 1). Table rows keep one
+fixed height, as the virtual body needs, so the table takes `rowHeight` (`sm`, `md`, `lg`, `xl` for two lines) and a
+column that wraps is given rows that fit it.
 
 ### `width`
 `width` is the one name for a component's own width; each component declares the values it supports. `button` and
@@ -87,7 +94,10 @@ default to `0`. The view writes `data-truncate` (`wrap`, `line` or `lines`) on t
 `form` `md | fill` (`readable` becomes `md`, its token `width.md`), and fields `auto`, `fill` or a length with a
 unit (`20ch`, `12rem`, `240px`, `50%`) in place of a bare number of characters. The theme's `size.width.sm`, `md` and
 `lg` (22, 32 and 48 rem) are what `modal`'s widths and `form`'s `md` resolve to, so a theme sets a dialog width
-once. `popover` keeps its own narrower widths (240px and 400px).
+once. `drawer` takes `width: sm | md | lg | fill` from them too (default `md`, 32rem; it was a fixed 28rem), and a
+bottom drawer stays full width. `popover` keeps its own narrower widths (240px and 400px). A table column's `width`
+takes `rem` and `ch`. Its `minWidth` stays a number of pixels: the library seed uses it, and that seed was being
+rebuilt by other work when this was built.
 
 ### Labels in list items
 `truncate` on list item titles was left out: a list's rows are nodes the author writes, and the `text` in them
@@ -99,6 +109,8 @@ already takes `truncate`.
 `center`, `end`, `between`. `row` and `column` take `overflow: "visible" | "scroll"`: a scrolling row stays on one
 line and scrolls sideways, a scrolling column scrolls down, and the children without `shrink` keep their size.
 `row.wrap` stays, since in a layout wrapping and scrolling are not exclusive the way they are in a strip of items.
+A `region` child takes `minWidth` and `maxWidth`: a side region's track is as wide as its content, and they bound
+it. A `grid` child takes neither, since its width is its tracks (`cols`, `span`).
 
 ## Rules and Constraints
 - Properties set behaviour and tokens set the look. A token never decides whether something wraps, scrolls or shrinks.
@@ -117,13 +129,16 @@ line and scrolls sideways, a scrolling column scrolls down, and the children wit
   `src/core/articulation/lists.ts` (`ARTICULATION_DESCRIPTIONS`), `src/core/layout/lists.ts` (`JUSTIFIES`,
   `OVERFLOWS`, the new settings and placement), `src/dom/layout/layoutSheet.ts` (justify, shrink, sizing and overflow
   rules), `src/core/theme/tokens.default.json` and `tokens.descriptions.json` (`size.width`), the core gate in
-  `runtime-bundle/build.ts`. Tests: `src/core/layout/layout.test.ts`, `src/dom/layout/layoutSheet.test.ts`, the
+  `runtime-bundle/build.ts`, region placement in `src/core/layout/lists.ts`. Tests: `src/core/layout/layout.test.ts`, `src/dom/layout/layoutSheet.test.ts`, the
   catalog fixture in `src/build/build.test.ts`.
 - stateui-components: the `state.json`, views and CSS of the components above, `src/shared/css/truncate.css`,
   `src/shared/field/field.ts` (`fieldWidth`), the breadcrumb controller, `src/shared/collapse/collapse.ts` and
-  `src/shared/css/more.css` with the tabs, nav and toolbar controllers. Tests: `test/catalog.test.ts` (descriptions),
+  `src/shared/css/more.css` with the tabs, nav and toolbar controllers; the stepper, card, drawer, table and
+  tableRow views and shapes. Tests: `test/catalog.test.ts` (descriptions),
   `src/shared/field/field.test.ts`, `src/shared/collapse/collapse.test.ts`,
-  `test/composites/tabs.browser.test.ts` (wrap, collapse), `test/composites/panel-toolbar.browser.test.ts` (collapse), `test/atoms/button.browser.test.ts`
+  `test/composites/tabs.browser.test.ts` (wrap, collapse), `test/composites/panel-toolbar.browser.test.ts` (collapse), `test/molecules/stepper.browser.test.ts`,
+  `test/molecules/card.browser.test.ts`, `test/composites/modal-drawer.browser.test.ts` (drawer widths),
+  `test/composites/table.browser.test.ts` (cell truncate), `test/atoms/button.browser.test.ts`
   (truncate), the renamed cases in the list, form, text field and select field suites; `test/bundleSize.test.ts`'s
   baseline.
 - statenet: `src/stateui/application/componentView.ts` keeps `description`; `src/stateui/infrastructure/mcp/catalogTools.ts`
