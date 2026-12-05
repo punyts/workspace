@@ -4,7 +4,8 @@ Status: built (2026-12-04).
 
 Asked for on 2026-12-04, after a Copilot session told the owner a horizontal tab bar could not stop its labels
 wrapping: "There is a gap. Where else do we have gaps? Also, how do you not have a scrolling option for horizontal tab
-bars? Do we need to look at the component taxonomy?" Then: "Write the doc", and on the same day "Build it".
+bars? Do we need to look at the component taxonomy?" Then: "Write the doc", and on the same day "Build it". The
+leftovers (collapse, named widths, list item titles) were asked for the same day: "Let's do 3".
 
 ## What we found
 
@@ -52,12 +53,21 @@ A component that lays its items out on one line takes `overflow` with the same v
 - `wrap`: items move to further lines.
 - `scroll`: items keep their width and the line scrolls sideways, with no visible scrollbar.
 - `shrink` (`toolbar` only): items shrink first and wrap below the narrow width, as the toolbar always did.
+- `collapse` (`tabs`, `nav`, `toolbar`): the line keeps the items that fit, from the start, and moves the first
+  that does not fit and every one after it into a menu behind a more button.
 
 Components and defaults: `nav` (`wrap`, unchanged), `tabs` (`scroll`), `toolbar` (`shrink`; replaces `wrap`),
 `segmented`, `breadcrumb`, `chipList`, `pagination` and `actionBar` (`wrap`). Each default is the look it had.
-`buttonGroup` keeps its "more" menu and `breadcrumb` its `maxVisible` collapse; a collapse value for `overflow` was
-left out, since it needs measuring in each controller and no app asked for it. `breadcrumb`'s runtime holder of the
+`buttonGroup` keeps its "more" menu and `breadcrumb` its `maxVisible` collapse. `breadcrumb`'s runtime holder of the
 collapsed crumbs, which was called `overflow`, is `hiddenCrumbs`.
+
+Collapse needs the items' widths, which stateui never reads, so one shared controller measures
+(`src/shared/collapse/collapse.ts`). After a resize of the host or a change of the children it writes the runtime
+`collapsedKeys` empty, so every item shows, reads the widths in the same frame, plans and writes the keys that do not
+fit. stateui writes the DOM synchronously, so nothing paints in between. The shown tab and the active nav item are placed
+first and never move. A menu entry clicks the control of the item it stands for, so the item's own selection, press and
+events run unchanged. In a toolbar a menu entry cannot stand in for a field, so only `button`, `toggleButton`, `link`
+and `menuItem` children move and the others hold their room. A vertical strip and a compact `nav` do not collapse.
 
 ### `overflow` on boxes
 `panel` takes `overflow: "visible" | "scroll"` in place of `scroll`, and `list` `overflow: "scroll" | "visible"` in
@@ -75,8 +85,13 @@ default to `0`. The view writes `data-truncate` (`wrap`, `line` or `lines`) on t
 `width` is the one name for a component's own width; each component declares the values it supports. `button` and
 `toggleButton` take `auto | fill` (replacing `fill`), `modal` `sm | md | lg | fill` (`full` becomes `fill`),
 `form` `md | fill` (`readable` becomes `md`, its token `width.md`), and fields `auto`, `fill` or a length with a
-unit (`20ch`, `12rem`, `240px`, `50%`) in place of a bare number of characters. The global `size.width` tokens were
-left out: each component's sizes stay its own tokens.
+unit (`20ch`, `12rem`, `240px`, `50%`) in place of a bare number of characters. The theme's `size.width.sm`, `md` and
+`lg` (22, 32 and 48 rem) are what `modal`'s widths and `form`'s `md` resolve to, so a theme sets a dialog width
+once. `popover` keeps its own narrower widths (240px and 400px).
+
+### Labels in list items
+`truncate` on list item titles was left out: a list's rows are nodes the author writes, and the `text` in them
+already takes `truncate`.
 
 ### Layout placement and settings
 `row` and `column` children take `shrink` (0 to 12; 0 keeps the child at its width), `basis`, `minWidth` and
@@ -95,16 +110,20 @@ line and scrolls sideways, a scrolling column scrolls down, and the children wit
   token reference. A field width is a length with a unit (`ch`, `rem`, `px`, `%`).
 - No backwards compatibility: replaced properties are removed, and patterns and seeds are rewritten, not migrated.
 - stateui still writes the DOM synchronously and never reads layout; wrapping, scrolling and truncation are CSS only.
+  Collapse is the one behaviour that measures, in the shared collapse controller, one frame after a resize.
 
 ## As built
 - stateui-app: `src/core/shape/table.ts` (the `description` rule, `MAX_DESCRIPTION_LENGTH`), `src/core/shape/types.ts`,
   `src/core/articulation/lists.ts` (`ARTICULATION_DESCRIPTIONS`), `src/core/layout/lists.ts` (`JUSTIFIES`,
   `OVERFLOWS`, the new settings and placement), `src/dom/layout/layoutSheet.ts` (justify, shrink, sizing and overflow
-  rules). Tests: `src/core/layout/layout.test.ts`, `src/dom/layout/layoutSheet.test.ts`, the catalog fixture in
-  `src/build/build.test.ts`.
+  rules), `src/core/theme/tokens.default.json` and `tokens.descriptions.json` (`size.width`), the core gate in
+  `runtime-bundle/build.ts`. Tests: `src/core/layout/layout.test.ts`, `src/dom/layout/layoutSheet.test.ts`, the
+  catalog fixture in `src/build/build.test.ts`.
 - stateui-components: the `state.json`, views and CSS of the components above, `src/shared/css/truncate.css`,
-  `src/shared/field/field.ts` (`fieldWidth`), the breadcrumb controller. Tests: `test/catalog.test.ts` (descriptions),
-  `src/shared/field/field.test.ts`, `test/composites/tabs.browser.test.ts` (wrap), `test/atoms/button.browser.test.ts`
+  `src/shared/field/field.ts` (`fieldWidth`), the breadcrumb controller, `src/shared/collapse/collapse.ts` and
+  `src/shared/css/more.css` with the tabs, nav and toolbar controllers. Tests: `test/catalog.test.ts` (descriptions),
+  `src/shared/field/field.test.ts`, `src/shared/collapse/collapse.test.ts`,
+  `test/composites/tabs.browser.test.ts` (wrap, collapse), `test/composites/panel-toolbar.browser.test.ts` (collapse), `test/atoms/button.browser.test.ts`
   (truncate), the renamed cases in the list, form, text field and select field suites; `test/bundleSize.test.ts`'s
   baseline.
 - statenet: `src/stateui/application/componentView.ts` keeps `description`; `src/stateui/infrastructure/mcp/catalogTools.ts`
