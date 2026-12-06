@@ -45,6 +45,11 @@ Settings, Shared by me, privacy and the admin pages are server HTML and stay cod
 - The agent works on a draft as on any app; its turns are charged to the admin's budget.
 - Each person edits their own Your apps and editor (owner, 2026-11-18): "Your pages" on Your apps has Edit and Reset
   for both. The agent may work on a person's Your apps as on their editor.
+- Ctrl+Shift+- (Cmd on a Mac) on one of these pages opens it in the editor, as it does from any app (owner,
+  2026-12-06: "Like any other magnetic app, I should be able to ctrl+shft+[-] to open the editor", and "We don't need
+  to include it until that happens"). The page carries no editor: `appPage`'s `edit` names where to ask
+  (`data-edit`), and the chord posts there and opens what it answers. Your apps asks `POST /home` (the person's own
+  copy); every other seeded page asks `POST /admin/pages/<name>/edit` (its draft), and names it only to an admin.
 
 ### Draft and publish
 Draft and Publish, not live edits (owner, 2026-11-18).
@@ -164,6 +169,8 @@ Keep an edited version and flag it (owner, 2026-11-18).
 - An admin's published Your apps reaches a person whose copy is untouched, and not one whose copy is changed.
 
 ## As built
+- The editor chord: statenet `src/edge/http/appPage.ts` (`edit`, `data-edit`, the keydown in `/assets/app-page.js`)
+  and `startEdge.ts` (`pageEdit`); magnetic `sitePages.test.ts`.
 Built 2026-11-18.
 - `magnetic/src/pages/PageSpec.ts`: `PageSpec`, `pageStamp`, `makePage`, `ensureModels`, `contractGaps`.
 - `magnetic/src/pages/PageApps.ts`: the sign-in (`SIGN_IN`) and link (`LINK`) specs, and `PageApps`, the code versions
