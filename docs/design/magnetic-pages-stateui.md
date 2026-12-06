@@ -24,6 +24,7 @@ Every page Magnetic shows is an app of the system seed (owner 1, `statenet/seed/
 | The beta link | `/beta/<code>` | `magnetic-beta` |
 | Privacy | `/privacy` | `magnetic-privacy` |
 | Busy, try again | any page whose instance is on another server for now | `magnetic-busy` |
+| Not found, refused or failed | any page a browser opens that answers 404, 401 or 403, or fails | `magnetic-error` |
 
 The way the admin app works ([magnetic-admin.md](magnetic-admin.md)) is the way of each: the route writes the page's
 data (`$.data.<page>` and the lists it shows) in the person's language, with the texts the server makes (names,
@@ -35,6 +36,10 @@ and each tab has an address the route opens it on.
 Asked for on 2026-12-06, of the screen menu the editor's script drew with `createElement`: "Yes, the menu", and of
 where its state goes: "Yes, on its nodes". It is the board's dialog `screenMenu`, its fields each a node's own state,
 not a field of `$.data`.
+
+Asked for on 2026-12-06, of an address that leads nowhere showing the server's JSON: "Build the error page". An error
+of a `GET` a browser opens as a page (`Accept` names `text/html`) on the main origin is `magnetic-error` with the
+error's status; a request that asks for JSON still gets JSON.
 
 What stays HTML: the pages that host apps (`appPage.ts`, the editor and app shell `shell.ts`) and the stylesheet the
 host pages use. They are the frame StateUI runs in, not pages of their own.
@@ -71,6 +76,9 @@ host pages use. They are the frame StateUI runs in, not pages of their own.
     the row.
   - A list's rows have one fixed height (`theme.recordlist.row`).
 - A page navigates only within its own origin.
+- The error page: stateui-mcp `scripts/system/error.mjs` (texts in `smallPagesTexts.mjs`), statenet
+  `src/edge/http/errorPage.ts`, the option `htmlError` of `startHttpServer` (`src/stateui/infrastructure/http/HttpServer.ts`,
+  the main origin only) and `startEdge.ts`; magnetic `sitePages.test.ts`.
 - The screen menu: stateui-mcp `scripts/system/editor/screens.mjs` (`menuDialog`, the hearing entries `menu*`), statenet
   `src/edge/screens/ScreensPage.ts`, `src/edge/pages/ownMaps.ts` (`magnetic-screens`) and `src/edge/http/screens.ts`
   (`openMenu`, `onMenu`); e2e `screens.spec.ts`.
