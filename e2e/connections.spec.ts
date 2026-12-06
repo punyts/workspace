@@ -1,31 +1,56 @@
-import type { Page } from '@playwright/test';
-import { EditorPage, expect, signIn, test, uniqueName } from './fixtures.js';
+import type { Locator, Page } from '@playwright/test';
+import { EditorPage, expect, HomePage, signIn, test, uniqueName } from './fixtures.js';
 
 /** The stand-in outside API and OAuth provider of the test server */
 const API = `http://127.0.0.1:${Number(process.env['E2E_PORT'] ?? 4390) + 3}`;
 
 const nameOf = (stem: string): string => `${stem}-${Date.now().toString(36)}`;
 
-/** Makes a connection from the page's form */
-async function make(page: Page, name: string, kind: string, fields: Record<string, string>): Promise<void> {
-    await page.goto('/settings/connections');
-    const form = page.locator('form').filter({ has: page.getByRole('button', { name: 'Make the connection' }) });
-    await form.getByLabel('Name', { exact: true }).fill(name);
-    await form.getByLabel('Base URL').fill(API);
-    await form.locator('select[name="kind"]').selectOption(kind);
-    for (const [label, value] of Object.entries(fields)) await form.getByLabel(label, { exact: true }).fill(value);
-    await form.getByRole('button', { name: 'Make the connection' }).click();
-    await expect(page.getByText(`The connection ${name} is made. Add its endpoints.`)).toBeVisible();
+/** The Connections page's app */
+const appOf = (page: Page): Locator => page.locator('#page-app');
+
+/** What the page says after a change, or why it refused */
+const notice = (page: Page): Locator => appOf(page).locator('ui-alert').getByRole('status');
+const refusal = (page: Page): Locator => appOf(page).locator('ui-alert').getByRole('alert');
+
+/** The innermost panel of the page that holds `inside`: a section such as Make a connection, or the connection opened */
+const panelWith = (page: Page, inside: Locator): Locator => appOf(page).locator('ui-panel').filter({ has: inside }).last();
+
+/** Make a connection, at the foot of the page */
+const makeForm = (page: Page, button = 'Make the connection'): Locator => panelWith(page, page.getByRole('button', { name: button }));
+
+/** The connection opened on the page, under its name */
+const opened = (page: Page, name: string): Locator => panelWith(page, page.getByRole('heading', { name, level: 2, exact: true }));
+
+/** Fills Make a connection (its sign-in by the kind's value) and presses Make, without waiting for the answer */
+async function fillAndMake(page: Page, name: string, baseUrl: string, kind = 'none', fields: Record<string, string> = {}, button = 'Make the connection'): Promise<void> {
+    const form = makeForm(page, button);
+    await form.getByRole('textbox', { name: 'Name', exact: true }).fill(name);
+    await form.getByRole('textbox', { name: /^(Base URL|Basis-URL)$/ }).fill(baseUrl);
+    if (kind !== 'none') await form.getByRole('combobox', { name: 'Sign-in', exact: true }).selectOption(kind);
+    for (const [label, value] of Object.entries(fields)) await form.getByRole('textbox', { name: label, exact: true }).fill(value);
+    await form.getByRole('button', { name: button }).click();
 }
 
-/** Adds an endpoint to a connection */
+/** Makes a connection from the page's form: the page opens it */
+async function make(page: Page, name: string, kind: string, fields: Record<string, string>): Promise<Locator> {
+    await page.goto('/settings/connections');
+    await fillAndMake(page, name, API, kind, fields);
+    await expect(notice(page)).toHaveText(`The connection ${name} is made. Add its endpoints.`);
+    const section = opened(page, name);
+    await expect(section).toBeVisible();
+    return section;
+}
+
+/** Adds an endpoint to the connection opened */
 async function addEndpoint(page: Page, connection: string, name: string, path: string): Promise<void> {
-    const section = page.getByRole('region', { name: connection });
-    await section.getByText('Add an endpoint').click();
-    await section.getByLabel('Name', { exact: true }).fill(name);
-    await section.getByLabel('Path', { exact: true }).fill(path);
+    const section = opened(page, connection);
+    await section.getByText('Add an endpoint', { exact: true }).click();
+    await section.getByRole('textbox', { name: 'Name', exact: true }).fill(name);
+    await section.getByRole('textbox', { name: 'Path', exact: true }).fill(path);
     await section.getByRole('button', { name: 'Add the endpoint' }).click();
-    await expect(page.getByText('The endpoint is added.')).toBeVisible();
+    await expect(notice(page)).toHaveText('The endpoint is added.');
+    await expect(opened(page, connection).getByRole('row', { name: new RegExp(`^${name} `) })).toBeVisible();
 }
 
 test.describe('Connections', () => {
@@ -38,53 +63,56 @@ test.describe('Connections', () => {
         await home.openTab('Profile');
         await home.app.getByRole('button', { name: 'Connections' }).click();
         await page.waitForURL(/\/settings\/connections$/);
-        await expect(page.getByRole('heading', { name: 'Connections', level: 1 })).toBeVisible();
+        await expect(appOf(page).getByRole('heading', { name: 'Connections', level: 1 })).toBeVisible();
     });
 
     test('a connection with a key: its endpoint tried, and the key never on the page', async ({ page }) => {
         const name = nameOf('weather');
-        await make(page, name, 'key', { 'Header or parameter name': 'X-Api-Key', 'Key or client secret': 'k-e2e' });
-        const section = page.getByRole('region', { name });
+        const section = await make(page, name, 'key', { 'Header or parameter name': 'X-Api-Key', 'Key or client secret': 'k-e2e' });
         await expect(section.getByText('A key in the X-Api-Key header: set.')).toBeVisible();
         await addEndpoint(page, name, 'today', '/today/{city}');
-        await section.getByLabel('Params of today').fill('city=oslo');
-        await section.getByRole('button', { name: 'Try' }).click();
-        await expect(page.getByText('Answered 200:')).toBeVisible();
-        await expect(page.locator('pre.answer')).toContainText('"today":"snow"');
+        const tried = opened(page, name);
+        await tried.getByRole('combobox', { name: 'Endpoint', exact: true }).selectOption({ label: 'today' });
+        await tried.getByRole('textbox', { name: 'Params, such as city=oslo&units=metric' }).fill('city=oslo');
+        await tried.getByRole('button', { name: 'Try', exact: true }).click();
+        await expect(tried.getByText('Answered 200:')).toBeVisible();
+        await expect(tried.locator('ui-code-block')).toContainText('"today"');
+        await expect(tried.locator('ui-code-block')).toContainText('"snow"');
         expect(await page.content()).not.toContain('k-e2e');
+        const values = await Promise.all((await appOf(page).getByRole('textbox').all()).map((field) => field.inputValue()));
+        expect(values).not.toContain('k-e2e');
     });
 
     test('an address that is not allowed, or a bad name, is refused with the reason', async ({ page }) => {
         await page.goto('/settings/connections');
-        const form = page.locator('form').filter({ has: page.getByRole('button', { name: 'Make the connection' }) });
-        await form.getByLabel('Name', { exact: true }).fill(nameOf('ok'));
-        await form.getByLabel('Base URL').fill('ftp://files.example.com');
-        await form.getByRole('button', { name: 'Make the connection' }).click();
-        await expect(page.getByRole('alert')).toHaveText('Only https addresses can be called.');
+        await fillAndMake(page, nameOf('ok'), 'ftp://files.example.com');
+        await expect(refusal(page)).toHaveText('Only https addresses can be called.');
     });
 
     test('an OAuth connection is connected through the provider, then called with its token', async ({ page }) => {
         const name = nameOf('profile');
-        await make(page, name, 'oauth-code', { 'Client id': 'magnetic', 'Token URL': `${API}/token`, 'Sign-in URL (for Connect)': `${API}/authorize`, 'Key or client secret': 'cs-e2e' });
-        const section = page.getByRole('region', { name });
+        const section = await make(page, name, 'oauth-code', { 'Client id': 'magnetic', 'Token URL': `${API}/token`, 'Sign-in URL (for Connect)': `${API}/authorize`, 'Key or client secret': 'cs-e2e' });
         await expect(section.getByText(/not connected yet/)).toBeVisible();
-        await section.getByRole('button', { name: 'Connect' }).click();
-        await page.getByRole('link', { name: /^Sign in at 127\.0\.0\.1:/ }).click();
-        await expect(page.getByText(`${name} is connected.`)).toBeVisible();
-        await expect(page.getByRole('region', { name }).getByText(/; connected\./)).toBeVisible();
+        await section.getByRole('button', { name: 'Connect', exact: true }).click();
+        // Connect leaves through the server for the provider, which sends the person straight back
+        await expect(notice(page)).toHaveText(`${name} is connected.`);
+        await expect(opened(page, name).getByText(/; connected\./)).toBeVisible();
         await addEndpoint(page, name, 'me', '/me');
-        await page.getByRole('region', { name }).getByRole('button', { name: 'Try' }).click();
-        await expect(page.locator('pre.answer')).toContainText('"name":"Ada"');
+        await opened(page, name).getByRole('button', { name: 'Try', exact: true }).click();
+        await expect(opened(page, name).locator('ui-code-block')).toContainText('"Ada"');
     });
 
     test('a connection is deleted only with the box ticked', async ({ page }) => {
         const name = nameOf('gone');
-        await make(page, name, 'none', {});
-        const section = page.getByRole('region', { name });
-        await section.getByRole('checkbox').check();
-        await section.getByRole('button', { name: 'Delete' }).click();
-        await expect(page.getByText(`The connection ${name} is deleted.`)).toBeVisible();
-        await expect(page.getByRole('region', { name })).toHaveCount(0);
+        const section = await make(page, name, 'none', {});
+        await section.getByText('Delete the connection', { exact: true }).click();
+        await section.getByRole('button', { name: 'Delete', exact: true }).click();
+        await expect(refusal(page)).toBeVisible();
+        await expect(opened(page, name)).toBeVisible();
+        await opened(page, name).getByRole('checkbox').check();
+        await opened(page, name).getByRole('button', { name: 'Delete', exact: true }).click();
+        await expect(notice(page)).toHaveText(`The connection ${name} is deleted.`);
+        await expect(appOf(page).getByRole('row').filter({ hasText: name })).toHaveCount(0);
     });
 
     test("the page speaks the browser's language to someone who chose none", async ({ browser }) => {
@@ -93,13 +121,10 @@ test.describe('Connections', () => {
         const page = await context.newPage();
         const name = nameOf('wetter');
         await page.goto('/settings/connections');
-        await expect(page.getByRole('heading', { name: 'Verbindungen', level: 1 })).toBeVisible();
-        const form = page.locator('form').filter({ has: page.getByRole('button', { name: 'Verbindung anlegen' }) });
-        await form.getByLabel('Name', { exact: true }).fill(name);
-        await form.getByLabel('Basis-URL').fill(API);
-        await form.getByRole('button', { name: 'Verbindung anlegen' }).click();
-        await expect(page.getByText(`Die Verbindung ${name} ist angelegt. Füge ihre Endpunkte hinzu.`)).toBeVisible();
-        await expect(page.getByRole('region', { name }).getByText('Keine Anmeldung.')).toBeVisible();
+        await expect(appOf(page).getByRole('heading', { name: 'Verbindungen', level: 1 })).toBeVisible();
+        await fillAndMake(page, name, API, 'none', {}, 'Verbindung anlegen');
+        await expect(notice(page)).toHaveText(`Die Verbindung ${name} ist angelegt. Füge ihre Endpunkte hinzu.`);
+        await expect(opened(page, name).getByText('Keine Anmeldung.')).toBeVisible();
         await context.close();
     });
 });
@@ -136,33 +161,37 @@ test.describe('An org that turns connections off', () => {
 
     test("its Connections page and its apps' editor say so, and Try is gone", async ({ page }) => {
         const slug = nameOf('quiet');
+        const app = appOf(page);
+        const tabs = new HomePage(page);
         await page.goto('/settings/orgs');
-        await page.getByLabel('Name', { exact: true }).fill(`Quiet ${slug}`);
-        await page.getByLabel(/^Short name/).fill(slug);
-        await page.getByRole('button', { name: 'Make', exact: true }).click();
+        await app.getByRole('textbox', { name: 'Name', exact: true }).fill(`Quiet ${slug}`);
+        await app.getByRole('textbox', { name: /^Short name/ }).fill(slug);
+        await app.getByRole('button', { name: 'Make', exact: true }).click();
         await page.waitForURL(/\/settings\/orgs\/[0-9a-f-]+$/);
+        const org = page.url();
         // The policy, on by default, is turned off
-        const allowed = page.getByLabel('The org’s apps may call outside APIs through its connections');
+        await tabs.openTab('Policies');
+        const allowed = app.getByRole('switch', { name: 'The org’s apps may call outside APIs through its connections' });
         await expect(allowed).toBeChecked();
         await allowed.uncheck();
-        await page.locator('form').filter({ has: allowed }).getByRole('button', { name: 'Save' }).click();
-        await expect(page.getByLabel('The org’s apps may call outside APIs through its connections')).not.toBeChecked();
+        await app.getByRole('button', { name: 'Save', exact: true }).click();
+        await expect(notice(page)).toHaveText('Saved.');
+        await expect(tabs.tab('Policies')).toHaveAttribute('aria-selected', 'true');
+        await expect(app.getByRole('switch', { name: 'The org’s apps may call outside APIs through its connections' })).not.toBeChecked();
         // The org's connections: an endpoint shows, but cannot be tried
         await page.goto('/settings/connections');
-        await page.getByRole('link', { name: `Quiet ${slug}` }).click();
-        await expect(page.getByText(`Quiet ${slug} has turned connections off`, { exact: false })).toBeVisible();
+        await app.getByRole('combobox', { name: 'Workspace', exact: true }).selectOption({ label: `Quiet ${slug}` });
+        await expect(app.getByText(`Quiet ${slug} has turned connections off`, { exact: false })).toBeVisible();
         const name = nameOf('blocked');
-        const form = page.locator('form').filter({ has: page.getByRole('button', { name: 'Make the connection' }) });
-        await form.getByLabel('Name', { exact: true }).fill(name);
-        await form.getByLabel('Base URL').fill(API);
-        await form.getByRole('button', { name: 'Make the connection' }).click();
+        await fillAndMake(page, name, API);
+        await expect(notice(page)).toHaveText(`The connection ${name} is made. Add its endpoints.`);
         await addEndpoint(page, name, 'today', '/today/{city}');
-        await expect(page.getByRole('region', { name }).getByRole('button', { name: 'Try' })).toHaveCount(0);
+        await expect(opened(page, name).getByRole('button', { name: 'Try', exact: true })).toHaveCount(0);
         // An app of the org: the editor names the org, and its panel says connections are off
-        await page.goto('/settings/orgs');
-        await page.getByRole('link', { name: new RegExp(`Quiet ${slug}`) }).click();
-        await page.getByLabel('Make an app in the org').fill(`calls-${slug}`);
-        await page.getByRole('button', { name: 'Make', exact: true }).last().click();
+        await page.goto(org);
+        await tabs.openTab('Apps');
+        await app.getByRole('textbox', { name: 'Make an app in the org' }).fill(`calls-${slug}`);
+        await app.getByRole('button', { name: 'Make', exact: true }).click();
         await page.waitForURL(/\/edit\/[0-9a-f-]+$/);
         const editor = new EditorPage(page);
         await editor.ready();

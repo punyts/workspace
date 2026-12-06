@@ -372,7 +372,7 @@ calls and records web calls only from that filtered content.
 - Server: `--agent-web <off|fetch|search>` (env `EDGE_AGENT_WEB`), in `server/options.ts` with `HELP_TEXT`,
   `options.test.ts` and the README table. `fetch` offers `web_fetch` only; `search` offers both. A closed list.
 - Org: a policy `agentWeb`, one more entry of `SWITCHES` (`orgs/Policies.ts:32`), default on, shown on the org
-  settings page beside `connections` (`http/orgSettings.ts:247`, `server/orgSettingsRoutes.ts:167`) with its text in
+  settings page beside `connections` (the `magnetic-org` app of the system seed, `orgs/OrgApp.ts`, `server/orgSettingsRoutes.ts`) with its text in
   `orgText.ts` and the three locales. It narrows the server's setting for the org's apps and is checked where
   `modelsFor` is (`startMagnetic.ts:869`).
 - Org sites (W3): a policy `agentWebDomains`, up to 50 distinct lower-case host names (`MAX_WEB_DOMAINS`, below the
@@ -512,7 +512,7 @@ passed when that file was run again. No browser spec drives a web turn: the e2e 
 
 **W1 to W3, web fetch, web search, domains per org** (`src/agent/webTools.ts`, `src/agent/AgentTurns.ts`,
 `src/agent/instructions.ts`, `statenet-pg/src/edge/agent/Budgets.ts`, `migrations/0001_baseline.sql`, `statenet-pg/src/edge/orgs/Policies.ts`,
-`src/http/orgSettings.ts`, `src/http/orgText.ts`, `src/http/pages.ts`, `src/server/orgSettingsRoutes.ts`,
+`src/edge/orgs/OrgApp.ts`, `src/http/orgText.ts`, `src/http/pages.ts`, `src/server/orgSettingsRoutes.ts`,
 `src/server/options.ts`, `src/server/startMagnetic.ts`, `src/cli.ts`, `src/testing/mockAgentModel.ts`, README,
 CHANGELOG).
 - `webTools.ts`: `AGENT_WEB_MODES`, `TurnWeb`, `WEB_TOOL_VERSIONS`, `webTools()`, and `hostOf`, `webErrorOf`,

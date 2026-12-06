@@ -1,4 +1,4 @@
-import type { Browser } from '@playwright/test';
+import type { Browser, Locator, Page } from '@playwright/test';
 import { expect, seedDataset, signIn, test, uniqueName } from './fixtures.js';
 
 const nameOf = (stem: string): string => `${stem}-${Date.now().toString(36)}`;
@@ -8,6 +8,29 @@ async function pageOf(browser: Browser, user: string) {
     const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, viewport: test.info().project.use.viewport ?? null });
     await signIn(context, user);
     return { context, page: await context.newPage() };
+}
+
+/** The Data page's app */
+const appOf = (page: Page): Locator => page.locator('#page-app');
+
+/** What the page says after a change: its success notice, or its refusal */
+const notice = (page: Page): Locator => appOf(page).locator('ui-alert').getByRole('status');
+const refusal = (page: Page): Locator => appOf(page).locator('ui-alert').getByRole('alert');
+
+/** Opens the Data page on one of the workspace's datasets, from its row in the list of datasets */
+async function openDataset(page: Page, dataset: string): Promise<Locator> {
+    await page.goto('/settings/data');
+    const app = appOf(page);
+    await app.getByRole('row').filter({ hasText: dataset }).getByRole('button', { name: 'Open', exact: true }).click();
+    await page.waitForURL((url) => url.searchParams.get('d') === dataset);
+    await expect(app.getByRole('heading', { name: dataset, level: 3 })).toBeVisible();
+    return app;
+}
+
+/** Shares the opened dataset with an email or an org's short name */
+async function share(app: Locator, to: string): Promise<void> {
+    await app.getByRole('textbox', { name: "Share with (an email, or an org's short name)" }).fill(to);
+    await app.getByRole('button', { name: 'Share', exact: true }).click();
 }
 
 test.describe('Data', () => {
@@ -20,8 +43,8 @@ test.describe('Data', () => {
         await home.openTab('Profile');
         await home.app.getByRole('button', { name: 'Data', exact: true }).click();
         await page.waitForURL(/\/settings\/data$/);
-        await expect(page.getByRole('heading', { name: 'Data', level: 1 })).toBeVisible();
-        await expect(page.getByRole('heading', { name: "This workspace's datasets" })).toBeVisible();
+        await expect(appOf(page).getByRole('heading', { name: 'Data', level: 1 })).toBeVisible();
+        await expect(appOf(page).getByRole('heading', { name: "This workspace's datasets" })).toBeVisible();
     });
 
     test('a dataset is shared by email, shows for the other person, and stops being shared', async ({ browser, page }) => {
@@ -32,29 +55,30 @@ test.describe('Data', () => {
         await seedDataset({ user: 'alice', email: 'alice-data@example.test', dataset, records: { tea: { name: 'Tea' }, coffee: { name: 'Coffee' } } });
 
         // Act: alice shares it with bob
-        await page.goto('/settings/data');
-        const section = page.getByRole('region', { name: dataset });
-        await expect(section.getByText(`2 records · model ${dataset}-item`)).toBeVisible();
-        await expect(section.getByText('Not shared with anyone.')).toBeVisible();
-        await section.getByLabel("Share with (an email, or an org's short name)").fill('bob-data@example.test');
-        await section.getByRole('button', { name: 'Share', exact: true }).click();
+        const app = await openDataset(page, dataset);
+        // in the list of datasets (not on a phone) and under the opened dataset's name
+        await expect(app.getByText(`2 records · model ${dataset}-item`).filter({ visible: true }).last()).toBeVisible();
+        await expect(app.getByText('Not shared with anyone.')).toBeVisible();
+        await share(app, 'bob-data@example.test');
 
         // Assert: both sides see it
-        await expect(page.getByRole('status')).toHaveText(`${dataset} is shared with bob (bob-data@example.test). Their apps can read it now.`);
-        await expect(page.getByRole('region', { name: dataset }).getByText('bob (bob-data@example.test)')).toBeVisible();
+        await expect(notice(page)).toHaveText(`${dataset} is shared with bob (bob-data@example.test). Their apps can read it now.`);
+        const shared = app.getByRole('listitem').filter({ hasText: 'bob (bob-data@example.test)' });
+        await expect(shared).toBeVisible();
         await bob.page.goto('/settings/data');
-        const row = bob.page.getByRole('row').filter({ hasText: dataset });
+        const row = appOf(bob.page).getByRole('row').filter({ hasText: dataset });
         await expect(row).toContainText('alice (alice-data@example.test)');
         await expect(row).toContainText(`"dataset":"${dataset}"`);
 
         // Act: alice stops sharing it
-        await page.getByRole('button', { name: `Stop sharing ${dataset} with bob (bob-data@example.test)` }).click();
+        await shared.getByRole('button', { name: 'Stop sharing' }).click();
 
         // Assert
-        await expect(page.getByRole('status')).toHaveText(`${dataset} is no longer shared with bob (bob-data@example.test).`);
-        await expect(page.getByRole('region', { name: dataset }).getByText('Not shared with anyone.')).toBeVisible();
+        await expect(notice(page)).toHaveText(`${dataset} is no longer shared with them.`);
+        await expect(app.getByText('Not shared with anyone.')).toBeVisible();
         await bob.page.reload();
-        await expect(bob.page.getByRole('row').filter({ hasText: dataset })).toHaveCount(0);
+        await expect(appOf(bob.page).getByRole('heading', { name: 'Data', level: 1 })).toBeVisible();
+        await expect(appOf(bob.page).getByRole('row').filter({ hasText: dataset })).toHaveCount(0);
         await bob.context.close();
     });
 
@@ -64,11 +88,8 @@ test.describe('Data', () => {
         const dataset = nameOf('stock');
         await seedDataset({ user: 'alice', email: 'alice-data@example.test', dataset: nameOf('own'), records: { a: { name: 'A' } } });
         await seedDataset({ user: 'bob', email: 'bob-data@example.test', dataset, records: { bolt: { name: 'Bolt' } } });
-        await bob.page.goto('/settings/data');
-        const section = bob.page.getByRole('region', { name: dataset });
-        await section.getByLabel("Share with (an email, or an org's short name)").fill('alice-data@example.test');
-        await section.getByRole('button', { name: 'Share', exact: true }).click();
-        await expect(bob.page.getByRole('status')).toContainText(`${dataset} is shared with alice`);
+        await share(await openDataset(bob.page, dataset), 'alice-data@example.test');
+        await expect(notice(bob.page)).toContainText(`${dataset} is shared with alice`);
         await bob.context.close();
 
         // Act
@@ -90,10 +111,7 @@ test.describe('Data', () => {
     test('an email nobody has is refused with the reason', async ({ page }) => {
         const dataset = nameOf('lonely');
         await seedDataset({ user: 'alice', email: 'alice-data@example.test', dataset, records: { a: { name: 'A' } } });
-        await page.goto('/settings/data');
-        const section = page.getByRole('region', { name: dataset });
-        await section.getByLabel("Share with (an email, or an org's short name)").fill('nobody@example.test');
-        await section.getByRole('button', { name: 'Share', exact: true }).click();
-        await expect(page.getByRole('alert')).toHaveText('No one in Magnetic has the verified email nobody@example.test.');
+        await share(await openDataset(page, dataset), 'nobody@example.test');
+        await expect(refusal(page)).toHaveText('No one in Magnetic has the verified email nobody@example.test.');
     });
 });

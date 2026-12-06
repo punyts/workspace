@@ -66,7 +66,7 @@ contact them when we do the next beta test." That is **Signing up** below; it ch
 - `statenet-pg/src/edge/beta/Beta.ts`: the code, the status, joining, and a person's place. The org is made by
   `statenet-pg/src/edge/orgs/ServerOrgs.ts` at start.
 - `statenet-pg/src/edge/agent/Budgets.ts`: the allowance by beta place, and the refusals.
-- `magnetic/src/server/betaRoutes.ts` and `magnetic/src/http/betaPage.ts`: `/beta/<code>`, in four languages.
+- `statenet/src/edge/server/betaRoutes.ts`: `/beta/<code>`, served as the system seed's app `magnetic-beta` (`stateui-mcp/scripts/system/beta.mjs`), in four languages.
 - Admin: the link on the overview; "Beta place n" and the free use by place on People.
 - The Agent use page says the beta is full, or that free use comes with the invite link.
 - Tests: `src/server/beta.test.ts`, options.

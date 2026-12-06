@@ -229,7 +229,7 @@ S14b (2026-11-22):
   `ShareAnswers.ts`, `src/grants/StateGrants.ts` (shares, passed-on, dataset shares, org-read, tokens),
   `src/storage/importFiles.ts`. Tests: `statenet-pg/src/edge/sharing/Grants.test.ts`, `src/server/grants.test.ts`,
   `src/server/scim.test.ts`, `src/sharing/sharedData.test.ts`.
-- Shared by me: `src/http/orgSettings.ts` (`sharedPage` over entries), `src/http/orgText.ts`,
+- Shared by me: `src/edge/orgs/OrgApp.ts` (`sharedData` over entries, for the `magnetic-shared` app), `src/http/orgText.ts`,
   `src/server/grantRoutes.ts` (`namesOf`).
 
 S14c (2026-11-22):

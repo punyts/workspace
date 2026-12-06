@@ -410,9 +410,9 @@ R3c (2026-11-23):
 - **Magnetic**: `migrations/0001_baseline.sql` (`dataset_setting` with row-level security, `permission.request_days`);
   `statenet-pg/src/edge/permissions/Permissions.ts` (`requestDays`); `src/grants/StateGrants.ts` (`DatasetSetting`,
   `DEFAULT_DATASET_SETTING`, `datasetSetting(s)`, `setDatasetSetting`, `boundAccess` from the setting, `tokenFor`
-  with `lasts` and `requestMs`); `src/requests/PendingRequests.ts` (`of`, `count`); `src/http/dataPage.ts`,
+  with `lasts` and `requestMs`); `src/requests/PendingRequests.ts` (`of`, `count`); `src/settings/DataApp.ts`,
   `dataText.ts` and `src/server/dataRoutes.ts` (the setting, the waiting count, `managedWorkspaces`);
-  `src/http/requestsPage.ts` (`changeOf`), `requestsText.ts` and `src/server/requestsRoutes.ts`;
+  `src/settings/RequestsApp.ts` (`changeOf`), `requestsText.ts` and `src/server/requestsRoutes.ts`;
   `src/home/HomeApp.ts`, `src/http/home.ts` and `text.ts` (the alert and the Requests link);
   `src/server/startMagnetic.ts` (wiring, the count for Your apps).
 - Tests: state-sync `src/authority/Requests.test.ts` ("should keep a request past its token's expiry for the grant's

@@ -47,6 +47,6 @@ test.describe('Signing in and out', () => {
         await page.goto('/privacy');
         await expect(page.getByRole('heading', { name: 'Privacy' })).toBeVisible();
         for (const section of ['What we keep', 'Why', 'Who else sees it', 'How long', 'Your choices']) await expect(page.getByRole('heading', { name: section })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'operator@example.com' }).first()).toBeVisible();
+        await expect(page.getByText('operator@example.com').first()).toBeVisible();
     });
 });

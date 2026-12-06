@@ -4,13 +4,14 @@ import type { BrowserContext, FrameLocator, Locator, Page, TestInfo } from '@pla
 
 /**
  * Page objects for the suite. Magnetic's pages are StateUI apps run in the page itself:
- * - the sign-in and link pages and Your apps: the seed app in `#page-app`; Your apps shows a missing name as a caption
- *   under the name field and a refusal in its error alert (`notice(text)`);
+ * - the sign-in and link pages, Your apps and the settings pages (orgs, invites, Agent use, Connections, Data,
+ *   Requests): the seed app in `#page-app`; Your apps shows a missing name as a caption under the name field and a
+ *   refusal in its error alert (`notice(text)`). A settings page says what a change did in a success alert
+ *   (`ui-alert`, role status) and why it was refused in a danger alert (role alert);
  * - the editor: `#editor` (Magnetic's editor, an app of its own). Its canvas pages lie under its panels: the screens
  *   board (`BOARD`), where the person's app runs too (the live screen is `ui-embedded-app[live]`, the one app
  *   mounted; the other cards show their screens' names), and Statenet, Theme and Logic (`canvasPage`).
  * An app another person shared is the one page left in a frame from the runtime origin (`AppPage`).
- * The org settings, shared links and privacy pages are plain HTML.
  */
 
 /** One of the editor's canvas pages, by its title: the page's region inside its embeddedApp on the editor's stage */

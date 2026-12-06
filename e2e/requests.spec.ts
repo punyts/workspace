@@ -1,4 +1,4 @@
-import type { Browser, Page } from '@playwright/test';
+import type { Browser, Locator, Page } from '@playwright/test';
 import { AppPage, EditorPage, expect, HomePage, seedDataApp, seedDataset, signIn, test } from './fixtures.js';
 
 /** docs/design/statenet-requests.md, R3c: a person using Alice's app asks for a change, and Alice decides it */
@@ -26,13 +26,25 @@ async function useLink(page: Page, appId: string): Promise<string> {
     return url as string;
 }
 
-/** Alice's dataset set to wait for her approval on the Data page */
+/** The page's app: the Data and Requests pages are apps run in the page */
+const appOf = (page: Page): Locator => page.locator('#page-app');
+
+/** What the page says after a change, or why it refused */
+const notice = (page: Page): Locator => appOf(page).locator('ui-alert').getByRole('status');
+const refusal = (page: Page): Locator => appOf(page).locator('ui-alert').getByRole('alert');
+
+/** A waiting request's row on the Requests page, by its dataset */
+const requestRow = (page: Page, dataset: string): Locator => appOf(page).getByRole('row').filter({ hasText: dataset });
+
+/** Alice's dataset set to wait for her approval on the Data page, opened from its row */
 async function waitForApproval(page: Page, dataset: string): Promise<void> {
     await page.goto('/settings/data');
-    const section = page.getByRole('region', { name: dataset });
-    await section.getByLabel('Their changes wait for your approval').check();
-    await section.getByRole('button', { name: 'Save', exact: true }).click();
-    await expect(page.getByRole('status')).toHaveText(`Saved for ${dataset}. People using your apps get it with their next change.`);
+    const app = appOf(page);
+    await app.getByRole('row').filter({ hasText: dataset }).getByRole('button', { name: 'Open', exact: true }).click();
+    await page.waitForURL((url) => url.searchParams.get('d') === dataset);
+    await app.getByRole('radio', { name: 'Their changes wait for your approval' }).check();
+    await app.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(notice(page)).toHaveText(`Saved for ${dataset}. People using your apps get it with their next change.`);
 }
 
 test.describe('Requests', () => {
@@ -75,21 +87,23 @@ test.describe('Requests', () => {
         }).toPass({ timeout: 15_000 });
         await home.app.getByRole('button', { name: 'Review them' }).click();
         await page.waitForURL(/\/requests$/);
-        const row = page.getByRole('row').filter({ hasText: dataset });
+        const row = requestRow(page, dataset);
         await expect(row).toContainText('bob');
-        await row.getByRole('link', { name: 'Open' }).click();
+        await row.getByRole('button', { name: 'Open', exact: true }).click();
 
         // Assert: the record as it is and as asked
-        await expect(page.getByRole('heading', { name: 'The record tea' })).toBeVisible();
-        await expect(page.getByRole('row').filter({ hasText: 'name' })).toContainText('"Tea"');
-        await expect(page.getByRole('row').filter({ hasText: 'name' })).toContainText('"Green tea"');
+        const app = appOf(page);
+        await expect(app.getByText('The record tea', { exact: true })).toBeVisible();
+        const change = app.getByRole('row').filter({ hasText: 'name' }).filter({ hasText: 'Green tea' });
+        await expect(change).toContainText('"Tea"');
+        await expect(change).toContainText('"Green tea"');
 
         // Act
-        await page.getByRole('button', { name: 'Approve' }).click();
+        await app.getByRole('button', { name: 'Approve' }).click();
 
         // Assert: saved, gone from the list, and live in bob's app
-        await expect(page.getByRole('status')).toHaveText(`The change to ${dataset} is saved.`);
-        await expect(page.getByRole('row').filter({ hasText: dataset })).toHaveCount(0);
+        await expect(notice(page)).toHaveText(`The change to ${dataset} is saved.`);
+        await expect(requestRow(page, dataset)).toHaveCount(0);
         await expect(bobsApp.app.getByRole('heading', { name: 'Green tea', exact: true })).toBeVisible();
     });
 
@@ -97,22 +111,23 @@ test.describe('Requests', () => {
         // Arrange
         await bobsApp.app.getByRole('button', { name: 'Change it' }).click();
         await expect(bobsApp.app.getByText('Sent for approval.')).toBeVisible();
-        const row = page.getByRole('row').filter({ hasText: dataset });
+        const row = requestRow(page, dataset);
         await expect(async () => {
             await page.goto('/requests');
             await expect(row).toBeVisible({ timeout: 1_000 });
         }).toPass({ timeout: 15_000 });
-        await row.getByRole('link', { name: 'Open' }).click();
+        await row.getByRole('button', { name: 'Open', exact: true }).click();
+        await page.waitForURL(/\/requests\/.+/);
         const href = new URL(page.url()).pathname;
 
         // Act
-        await page.getByLabel('A note for them (optional)').fill('We keep the name');
-        await page.getByRole('button', { name: 'Reject' }).click();
+        await appOf(page).getByRole('textbox', { name: 'A note for them (optional)' }).fill('We keep the name');
+        await appOf(page).getByRole('button', { name: 'Reject' }).click();
 
         // Assert
-        await expect(page.getByRole('status')).toHaveText(`The change to ${dataset} is rejected.`);
+        await expect(notice(page)).toHaveText(`The change to ${dataset} is rejected.`);
         await page.goto(href);
-        await expect(page.getByRole('alert')).toHaveText('That request is no longer waiting.');
+        await expect(refusal(page)).toHaveText('That request is no longer waiting.');
         await expect(bobsApp.app.getByRole('heading', { name: 'Tea', exact: true })).toBeVisible();
     });
 });

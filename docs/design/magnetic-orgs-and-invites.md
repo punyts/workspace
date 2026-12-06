@@ -109,7 +109,7 @@ notice and the agent use ring stay as they are.
   the server's address is known), both under the advisory lock `server-orgs`. `MAGNETIC` in `Orgs.ts` and
   `Policies.ts` is the server as actor; `Orgs.bySlug`, `Orgs.unasked`, `Orgs.invitation`.
 - `magnetic/src/server/options.ts` and `src/cli.ts`: `--internal-org`, `--internal-budget`, `--beta-budget`.
-- `magnetic/src/server/inviteRoutes.ts` and `invitePage` in `src/http/orgSettings.ts`: `/invites/<token>`, signed
+- `magnetic/src/server/inviteRoutes.ts` and `inviteData` in `src/edge/orgs/OrgApp.ts` (the `magnetic-invite` app): `/invites/<token>`, signed
   in or not. `Accounts.signInByEmail` and `Accounts.byVerifiedEmail`; `Accounts.signIn` links a provider's first
   sign-in with a verified email to the account that has it verified.
 - `magnetic/src/server/startMagnetic.ts`: the email-link branch of `/signin/sso` (`mailSignInLink`, three per address

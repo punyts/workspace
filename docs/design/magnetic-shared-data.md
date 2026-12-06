@@ -71,7 +71,7 @@ owner share a dataset, read only, with another person or org, and lets that work
     `datasetsSharedWith`, `datasetShare`.
   - `sharing/SharedData.ts`: the port per reading workspace; it checks the signed grant as a read opens and on each
     change of the owner's dataset, and `revoked()` ends reads at once.
-  - `server/dataRoutes.ts`, `http/dataPage.ts`, `http/dataText.ts`: the Data page; `sharing/facts.ts`: the agent's
+  - `server/dataRoutes.ts`, `settings/DataApp.ts` (the `magnetic-data` app's data), `http/dataText.ts`: the Data page; `sharing/facts.ts`: the agent's
     facts.
 - Tests: `sharing/sharedData.test.ts` (6), stateui-mcp `externalReads.test.ts` (2 more), stateui-app
   `blueprint.test.ts` (2 more), `e2e/data.spec.ts` (3 at two sizes).

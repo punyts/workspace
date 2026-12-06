@@ -4,11 +4,12 @@ import { AppPage, EditorPage, expect, HomePage, signIn, signInNew, test, uniqueN
 /** Makes an org from /settings/orgs and waits for its page; answers its id */
 async function makeOrg(page: Page, name: string, slug: string): Promise<string> {
     await page.goto('/settings/orgs');
-    await page.getByLabel('Name', { exact: true }).fill(name);
-    await page.getByLabel(/^Short name/).fill(slug);
-    await page.getByRole('button', { name: 'Make', exact: true }).click();
+    const app = page.locator('#page-app');
+    await app.getByRole('textbox', { name: 'Name', exact: true }).fill(name);
+    await app.getByRole('textbox', { name: /^Short name/ }).fill(slug);
+    await app.getByRole('button', { name: 'Make', exact: true }).click();
     await page.waitForURL(/\/settings\/orgs\/[0-9a-f-]+$/);
-    await expect(page.getByRole('heading', { name: 'Members' })).toBeVisible();
+    await expect(app.getByRole('button', { name: 'Make the invite link' })).toBeVisible();
     return new URL(page.url()).pathname.split('/').pop() as string;
 }
 
@@ -36,16 +37,17 @@ test.describe("An org's team defaults", () => {
         await signIn(context, 'alice');
         const slug = uniqueName(info, 'defaults').toLowerCase();
         const orgId = await makeOrg(page, `Defaults ${slug}`, slug);
-        await page.getByLabel('Email', { exact: true }).fill(person.email);
-        await page.getByLabel('Role').selectOption({ label: 'Member' });
-        await page.getByRole('button', { name: 'Make the invite link' }).click();
-        await expect(page.getByText(`The invite was emailed to ${person.email}.`, { exact: false })).toBeVisible();
+        const orgPage = page.locator('#page-app');
+        await orgPage.getByRole('textbox', { name: 'Email', exact: true }).fill(person.email);
+        await orgPage.getByRole('combobox', { name: 'Role', exact: true }).last().selectOption({ label: 'Member' });
+        await orgPage.getByRole('button', { name: 'Make the invite link' }).click();
+        await expect(orgPage.getByText(`The invite was emailed to ${person.email}.`, { exact: false })).toBeVisible();
         const memberHome = new HomePage(member);
         await memberHome.goto();
         await memberHome.openTab('Orgs');
         await memberHome.app.getByRole('button', { name: 'Join', exact: true }).click();
         await member.waitForURL(/\/settings\/orgs\/[0-9a-f-]+$/);
-        await expect(member.getByText('You are a member here.')).toBeVisible();
+        await expect(member.locator('#page-app').getByText('You are a member here.')).toBeVisible();
         const appId = await makeOrgApp(page, orgId, `greet-${slug}`);
 
         // Act: alice opens the app to everyone in the org, and turns on Team defaults on the Share sheet. The switch reloads

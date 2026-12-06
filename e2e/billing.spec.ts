@@ -1,4 +1,17 @@
+import type { Locator, Page } from '@playwright/test';
 import { expect, refundCheckout, signIn, test } from './fixtures.js';
+
+/** The Agent use page's app */
+const appOf = (page: Page): Locator => page.locator('#page-app');
+
+/** One of the amounts of the balance (Included with your account, Added, Used, Left): its value under its label */
+const amountOf = (page: Page, label: string): Locator => appOf(page).locator('ui-panel').filter({ has: page.getByText(label, { exact: true }) }).last().locator('ui-text').last();
+
+/** What the page says after a payment */
+const notice = (page: Page): Locator => appOf(page).locator('ui-alert').getByRole('status');
+
+/** The payments, newest first: the rows of the table under its head */
+const payments = (page: Page): Locator => appOf(page).getByRole('row');
 
 // Only this spec buys agent use, each size as its own person, so a balance is one test's alone
 const buyer = (project: string): string => (project === 'phone' ? 'carol' : 'dan');
@@ -15,30 +28,33 @@ test.describe('Agent use', () => {
         await expect(home.app.getByText('You have used $0.00 of $5.00.')).toBeVisible();
         await home.app.getByRole('button', { name: 'Agent use', exact: true }).click();
         await page.waitForURL(/\/settings\/billing$/);
-        await expect(page.getByRole('heading', { name: 'Agent use', level: 1 })).toBeVisible();
-        await expect(page.getByRole('definition').first()).toHaveText('$5.00');
-        await expect(page.getByRole('button', { name: 'Add $10.00' })).toBeVisible();
-        await expect(page.getByRole('button', { name: 'Add $25.00' })).toBeVisible();
+        const app = appOf(page);
+        await expect(app.getByRole('heading', { name: 'Agent use', level: 1 })).toBeVisible();
+        await expect(amountOf(page, 'Included with your account')).toHaveText('$5.00');
+        await expect(app.getByRole('button', { name: 'Add $10.00' })).toBeVisible();
+        await expect(app.getByRole('button', { name: 'Add $25.00' })).toBeVisible();
     });
 
     test('a purchase through the checkout page adds agent use, a refund takes it off, and a cancel charges nothing', async ({ page }) => {
         // Arrange
         await page.goto('/settings/billing');
-        const added = page.locator('dl.balance div').filter({ hasText: 'Added' }).getByRole('definition');
+        const app = appOf(page);
+        const added = amountOf(page, 'Added');
+        await expect(added).toHaveText(/^\$\d+\.\d{2}$/);
         const before = Number((await added.innerText()).replace('$', ''));
 
         // Act: buy $10 on the stand-in checkout page
-        await page.getByRole('button', { name: 'Add $10.00' }).click();
+        await app.getByRole('button', { name: 'Add $10.00' }).click();
         await expect(page.getByRole('heading', { name: 'Stand-in checkout' })).toBeVisible();
         await expect(page.getByText('Magnetic agent use ($10.00)')).toBeVisible();
         await page.getByRole('button', { name: 'Pay $10.00' }).click();
 
         // Assert
         await page.waitForURL(/\/settings\/billing\?paid=cs_e2e_/);
-        await expect(page.getByRole('status')).toHaveText('$10.00 of agent use is added. Thank you.');
+        await expect(notice(page)).toHaveText('$10.00 of agent use is added. Thank you.');
         await expect(added).toHaveText(`$${(before + 10).toFixed(2)}`);
-        await expect(page.getByRole('row').nth(1)).toContainText('Payment');
-        await expect(page.getByRole('row').nth(1)).toContainText('$10.00');
+        await expect(payments(page).nth(1)).toContainText('Payment');
+        await expect(payments(page).nth(1)).toContainText('$10.00');
 
         // Act: the payment is refunded
         const session = new URL(page.url()).searchParams.get('paid') ?? '';
@@ -47,14 +63,14 @@ test.describe('Agent use', () => {
 
         // Assert
         await expect(added).toHaveText(`$${before.toFixed(2)}`);
-        await expect(page.getByRole('row').filter({ hasText: 'Refund' }).first()).toContainText('−$10.00');
+        await expect(payments(page).filter({ hasText: 'Refund' }).first()).toContainText('−$10.00');
 
         // Act: a checkout cancelled on the provider's page
-        await page.getByRole('button', { name: 'Add $25.00' }).click();
+        await app.getByRole('button', { name: 'Add $25.00' }).click();
         await page.getByRole('link', { name: 'Cancel' }).click();
 
         // Assert
-        await expect(page.getByRole('status')).toHaveText('The payment was cancelled. Nothing was charged.');
+        await expect(notice(page)).toHaveText('The payment was cancelled. Nothing was charged.');
         await expect(added).toHaveText(`$${before.toFixed(2)}`);
     });
 });

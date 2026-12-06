@@ -1157,7 +1157,7 @@ Built 2026-12-02 ("Part names").
   - `src/mesh/ClientServer.ts` (`addressOfNamespace` joins every step after the key into the name);
     `src/seed.ts` (a seed path step may hold single dots) and `src/FileNamespaceStorage.ts` (`addressOfFolder`, used by
     `FileEpochStorage` and `fileSeedSource`); `src/edge/grants/StateGrants.ts` and
-    `src/edge/http/orgSettings.ts` (a dataset grant's steps after `data` are its name).
+    `src/edge/orgs/OrgApp.ts` (a dataset grant's steps after `data` are its name).
   - `src/stateui/application/LibraryReleases.ts` (`libraryAddressOf`; `parseLibraryTarget` answers the library name;
     the `--` and camel mappings are gone). Tool descriptions in `partTools`, `appTools`, `themeTools` and
     `libraryTools`, and the `parts` guide topic.

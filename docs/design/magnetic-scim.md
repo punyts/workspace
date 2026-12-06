@@ -153,7 +153,7 @@ SCIM). Details name what changed (`active`, `members` added and removed by count
 - `statenet/src/edge/scim/filter.ts`, `schemas.ts`, `patch.ts`; `statenet-pg/src/edge/orgs/Scim.ts`; `statenet-pg/src/edge/orgs/Orgs.ts`
   (`SCIM_MEMBER`, `SCIM_GROUP`, `scimHolds`, `dropMember`); `statenet-pg/src/edge/orgs/SignInRules.ts`.
 - `magnetic/src/server/scimRoutes.ts`, wired before the org routes in `startMagnetic.ts`; the owner's actions
-  `scimOn`, `scimToken`, `scimOff` in `orgSettingsRoutes.ts`; the section and labels in `http/orgSettings.ts`, texts
+  `scimOn`, `scimToken`, `scimOff` in `orgSettingsRoutes.ts`; the section and labels in the `magnetic-org` app (`stateui-mcp/scripts/system/orgPages.mjs`), its data in `orgs/OrgApp.ts`, texts
   in `http/orgText.ts` (en, de, fr, es).
 - Tests: `statenet/src/edge/scim/filter.test.ts`, `statenet/src/edge/scim/patch.test.ts`; `src/server/scim.test.ts` (owner-only, the token once and
   for one org, discovery, 401s; held until sign-in then a member with pushed groups; linked at once, not removable by an
