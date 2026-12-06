@@ -23,7 +23,9 @@ deploy. Later the same day:
 
 On 2026-12-05: "change the initial deploy to change the org from ai-minion to geekshake and use rodger@geekshake.com,
 margarita@geekshake.com, and joseph@geekshake.com for the initial invites." The company org is `geekshake` on the host,
-and the three are its admins, listed in `infra/aws/deploy.mjs` rather than in Parameter Store.
+and its admins are listed in `infra/aws/deploy.mjs` rather than in Parameter Store.
+
+On 2026-12-06: "lets remove margarita and joseph from the invite". The admins are `rodger@geekshake.com` alone.
 
 This changes how people join in [magnetic-beta.md](magnetic-beta.md) ("Signing up"); the places, the $5, the full
 notice and the agent use ring stay as they are.
@@ -40,8 +42,7 @@ notice and the agent use ring stay as they are.
   link does.
 - **Both are made when the server starts**, if they are not there, with no members yet. Each gets the policies below.
   After that the policies are the org's own: an owner changes them on the org's settings page.
-- **The admins are invited as owners of both.** Each address in `EDGE_ADMIN_EMAILS` (`rodger@geekshake.com`,
-  `margarita@geekshake.com` and `joseph@geekshake.com` on the host, set in `infra/aws/deploy.mjs`) gets an invite to each org while it is not a member there and has no invite waiting; the invite is from
+- **The admins are invited as owners of both.** Each address in `EDGE_ADMIN_EMAILS` (`rodger@geekshake.com` on the host, set in `infra/aws/deploy.mjs`) gets an invite to each org while it is not a member there and has no invite waiting; the invite is from
   Magnetic itself. Accepting the first one makes the account and makes them owner of that org; the other waits on Your
   apps and in their email.
 
@@ -98,8 +99,7 @@ notice and the agent use ring stay as they are.
 ## Settings
 - `EDGE_INTERNAL_ORG` / `--internal-org` (`geekshake`), `EDGE_INTERNAL_BUDGET` / `--internal-budget` (`50`),
   `EDGE_BETA_BUDGET` / `--beta-budget` (`500`), `EDGE_MONTHLY_BUDGET` (`550`), in `infra/aws/host-deploy.sh`.
-- `EDGE_ADMIN_EMAILS` comes from `ADMIN_EMAILS` in `infra/aws/deploy.mjs`: `rodger@geekshake.com`,
-  `margarita@geekshake.com` and `joseph@geekshake.com` (owner, 2026-12-05).
+- `EDGE_ADMIN_EMAILS` comes from `ADMIN_EMAILS` in `infra/aws/deploy.mjs`: `rodger@geekshake.com` (owner, 2026-12-06).
 - Sending needs `EDGE_MAIL_FROM` (SES, out of the sandbox to reach any address).
 
 ## As built

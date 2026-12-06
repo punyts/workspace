@@ -13,7 +13,7 @@ const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const REGION = 'us-east-2';
 const STACK = 'magnetic';
 /** The admins, invited as owners of the company and beta orgs when the server starts; who runs the service is a setting (Admin, Settings) */
-const ADMIN_EMAILS = 'rodger@geekshake.com,margarita@geekshake.com,joseph@geekshake.com';
+const ADMIN_EMAILS = 'rodger@geekshake.com';
 const env = { ...process.env, AWS_PROFILE: process.env.AWS_PROFILE ?? 'magnetic', AWS_REGION: REGION, MSYS_NO_PATHCONV: '1' };
 
 /** Runs a command and answers its output; its errors go to the console */
