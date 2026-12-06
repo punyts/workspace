@@ -106,12 +106,14 @@ What the frames did for the page, and what replaces it:
 
 `magnetic-screens` is a `PageSpec`, as Statenet's is. Its screen is a `viewport` keyed `canvas` (`grid`, the window's
 height) around a bare `board` of cards, one column per place in a row of Screens in a row, one card per screen, each
-holding an `embeddedApp` node: the live one for the screen worked on mounts its app, the rest show their names. Its data is
-`$.data.screens`:
+holding an `embeddedApp` node: the live one for the screen worked on mounts its app, the rest show their names. It has
+no data: every field below is a node's own state, named by its path in `$.data.screens` and written to its node through
+`PAGE_OWN` (owner, 2026-12-06: "Let's move anything that is app state to the app state"). The canvas holds `view`,
+`inset` and `hand`; the board holds `tiles` (its `records`), `lanes` (its `columns`) and `names` (its `movable`):
 - `tiles`: one record per screen (`id` the screen name, `title`, `column`, `row`, `live`, `active`, `width`, `height`,
   and the flags that hide a card's head buttons).
 - `lanes`: the board's columns, one per place in a row.
-- `view`: `{ x, y, zoom }`, linked to the viewport, kept per person and app on the server as Statenet's is
+- `view`: `{ x, y, zoom }`, the viewport's own, kept per person and app on the server as Statenet's is
   (`editor_view` with `view = 'screens'`).
 - `names`: true while zoomed below both `NAMES_BELOW_ZOOM` (40%) and `NAMES_BELOW_FIT` (0.6) of the zoom that fits a
   card, however many are in view (a count of cards in view no longer counts: with one app mounted it only hid the screen
@@ -175,7 +177,7 @@ Steps:
   around it.
 - **B3b: the board as the `magnetic-screens` page.** The `PageSpec` of section 4, run in the page with the runtime
   that app host is given (since B4e the editor places it, as a live `embeddedApp` first on its stage); `screens.ts` keeps its board logic (names,
-  menu, order, add) and writes `$.data.screens` instead of DOM; `shell.ts`'s pan and zoom and `#world` go to the
+  menu, order, add) and writes its nodes' state instead of DOM; `shell.ts`'s pan and zoom and `#world` go to the
   `viewport`.
 - **B3c: the inspector, the views' layers and the e2e.** `inspect.ts` and `views.ts` reach the live app and previews
   through their `embeddedApp` elements; `e2e/fixtures.ts`, `screens.spec.ts` and `editor.spec.ts` find the apps in the
@@ -206,7 +208,7 @@ Steps:
   (owner, 2026-11-19).
 - The tiles are reordered with `board`'s own drag and its event; the board's drag and drop slot in `screens.ts` go
   (owner, 2026-11-19).
-- The name tiles are a mode of the page: the script writes `names` in `$.data.screens` from the zoom and the tiles in
+- The name tiles are a mode of the page: the script writes `names`, the board's `movable`, from the zoom and the tiles in
   view, and no app is active while it holds (owner, 2026-11-19).
 - The board's view is kept as Statenet's is, per person and app on the server.
 - The component is `embeddedApp`, not `app`: `app` is the root component of every app document. Its screen is

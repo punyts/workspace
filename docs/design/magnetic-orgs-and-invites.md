@@ -63,7 +63,7 @@ notice and the agent use ring stay as they are.
 
 ## Adding someone by email
 1. An owner or admin of the org enters an email and a role on the org's settings page (as built in P3), and Magnetic
-   emails the invite (SES). The link is `/invites/<token>`; it works once, for 7 days.
+   emails the invite (SES), in the inviter's language. The link is `/invites/<token>`; it works once, for 7 days.
 2. Opening the link, signed out or signed in as someone with another email, shows **Join <org>**: the org, the role,
    who invited them, the address the invite was sent to, and a name field (filled when the account exists). The link
    came to that address, so opening it verifies the email.
@@ -75,7 +75,8 @@ notice and the agent use ring stay as they are.
 ## Signing in with an email link
 - The sign-in page's email field (shown when the server can send email, or an org has its own sign-in) signs in by
   email: an address at a domain an org verified and signs in itself goes to that org's provider, as before; any other
-  address gets an email with a sign-in link, when an account has that address verified.
+  address gets an email with a sign-in link, when an account has that address verified, in the language the sign-in
+  page spoke.
 - The page then says the same either way: "If an account uses <address>, we sent it a link to sign in. It works once,
   for 10 minutes." So the field tells nobody which addresses have accounts.
 - The link is a one-time sign-in link (`device_link`, as for signing in another device): opening it asks to confirm,

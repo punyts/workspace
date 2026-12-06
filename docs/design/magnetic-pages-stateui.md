@@ -41,6 +41,14 @@ Asked for on 2026-12-06, of an address that leads nowhere showing the server's J
 of a `GET` a browser opens as a page (`Accept` names `text/html`) on the main origin is `magnetic-error` with the
 error's status; a request that asks for JSON still gets JSON.
 
+Asked for on 2026-12-06: "Let's move anything that is app state to the app state". The screens board has no data now:
+its view, inset, hand, cards, columns and names are its canvas's and board's own state, as its menu's are.
+
+Asked for on 2026-12-06, of the emails: "Let's translate". The sign-in link and invite emails are not StateUI (a mail
+reader runs no app); their words are statenet's `mail/mailTexts.ts` in en, de, fr and es. A sign-in link is in the
+language the sign-in page spoke, an invite in the inviter's; Magnetic's own invites to its admins and feedback to the
+operator stay English.
+
 What stays HTML: the pages that host apps (`appPage.ts`, the editor and app shell `shell.ts`) and the stylesheet the
 host pages use. They are the frame StateUI runs in, not pages of their own.
 
@@ -82,4 +90,10 @@ host pages use. They are the frame StateUI runs in, not pages of their own.
 - The screen menu: stateui-mcp `scripts/system/editor/screens.mjs` (`menuDialog`, the hearing entries `menu*`), statenet
   `src/edge/screens/ScreensPage.ts`, `src/edge/pages/ownMaps.ts` (`magnetic-screens`) and `src/edge/http/screens.ts`
   (`openMenu`, `onMenu`); e2e `screens.spec.ts`.
+- The board's state on its nodes: stateui-mcp `screens.mjs` (`own:` on the canvas and the board, no `data`), statenet
+  `ownMaps.ts` and `screens.ts` (every write through `ownWrites`); stateui-mcp `systemSeed.test.ts`, magnetic
+  `ScreensPage.test.ts`.
+- The emails' languages: statenet `src/edge/mail/mailTexts.ts` and `Mailer.ts` (`language` on `InviteMail` and
+  `SignInMail`, `role` the role's name), `orgRoutes.ts` (`mailInvite` takes the inviter's language) and `startEdge.ts`;
+  magnetic `mail.test.ts`.
 
