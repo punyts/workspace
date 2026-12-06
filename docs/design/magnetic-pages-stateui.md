@@ -32,6 +32,10 @@ effect (`posted`) to the route the HTML form posted to, which answers `{ next }`
 `?done=`) or `{ message }`; the server checks the person's role and refuses as before. A section of a page is a tab,
 and each tab has an address the route opens it on.
 
+Asked for on 2026-12-06, of the screen menu the editor's script drew with `createElement`: "Yes, the menu", and of
+where its state goes: "Yes, on its nodes". It is the board's dialog `screenMenu`, its fields each a node's own state,
+not a field of `$.data`.
+
 What stays HTML: the pages that host apps (`appPage.ts`, the editor and app shell `shell.ts`) and the stylesheet the
 host pages use. They are the frame StateUI runs in, not pages of their own.
 
@@ -67,4 +71,7 @@ host pages use. They are the frame StateUI runs in, not pages of their own.
     the row.
   - A list's rows have one fixed height (`theme.recordlist.row`).
 - A page navigates only within its own origin.
+- The screen menu: stateui-mcp `scripts/system/editor/screens.mjs` (`menuDialog`, the hearing entries `menu*`), statenet
+  `src/edge/screens/ScreensPage.ts`, `src/edge/pages/ownMaps.ts` (`magnetic-screens`) and `src/edge/http/screens.ts`
+  (`openMenu`, `onMenu`); e2e `screens.spec.ts`.
 

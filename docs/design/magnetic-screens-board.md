@@ -140,7 +140,7 @@ The page script (`screens.ts`) writes these and sets `active` for the live tile 
 (owner, 2026-11-20: "Let's just have one screen showing at a time, the one with the most in the screen"). It hears the
 page through its nodes' ids (`SCREENS_HEARING`): `app.press` (a card's `embeddedApp`) is `press`, which makes the screen
 the one worked on (or in names selects it); `app.menu`, and `headMore.press` and `cornerMore.press` with the row's id, are
-`menu`, which opens the tile menu at the pointer; `close.press` is `deselect`, which ends a selection; `canvas.press` (a
+`menu`, which opens the screen's menu, the board's dialog `screenMenu` (2026-12-06: its fields are its nodes' own state, `menu.*` in `PAGE_OWN`, and its buttons are heard as `menu<Action>`, `screenMenu.close` as `menuClosed`); `close.press` is `deselect`, which ends a selection; `canvas.press` (a
 press on the empty canvas) is `canvas`, which does too; `board.move` is `move`, which posts the new order;
 `app.navigated` is `navigated`, which follows the live app to its screen; `canvas.change` is `view`, which keeps the
 view, updates the zoom control and, out of names, makes the screen with the most of its card in view (`mostInView`,
