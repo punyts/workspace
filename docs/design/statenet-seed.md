@@ -47,6 +47,11 @@ the catalog and part embeddings (agents' search) stay with stateui-mcp.
 - **A node installs a seed when the owner has nothing.** It never overwrites a person's or an org's owner. A seed
   owner follows its own seed: what changed in the seed replaces what it holds (see "The library seed"). The installer
   is statenet's, over any of its storages (files, Postgres).
+- **A seed owner keeps the hash of its seed.** The batch that installs or updates a seed owner also writes
+  `<owner>/seed/installed` (`{ hash }`, `SEED_HASH_PATH`, `seedHashOf`): the hash of the seed's paths, states and kept
+  marks. An update whose seed has that hash compares only the seed's kept datasets, so a start loads a few namespaces
+  instead of every one of the seed (the library's 2,526 took about 25 s of each start). `seed` is not a key a seed holds,
+  so an export leaves the hash out; `PartNamespaces` hosts it as plain state beside the part index.
 - **A seed is exported, not hand-written.** `statenet seed export <owner> <dir>` writes an owner's state from a running
   statenet. A change to a seeded app is made in the statenet, by hand or by an agent through the agent edge, and
   exported.
@@ -523,7 +528,9 @@ which the owner decided (Decisions).
   on install, `checkRelease` and `SeedReleaseError`, `update` and the `updated` result in `src/seed.ts`; `seed/4/`
   (311 namespaces) and `seed/4.digest.json`. Tests: `src/seed.test.ts` ("should install a released part with the
   revision its namespace lands at in its release stamp", "should refuse a seed with a release unless a checkRelease
-  passes it", "should update a seed owner's changed namespaces in one batch", export and refusal).
+  passes it", "should update a seed owner's changed namespaces in one batch", export and refusal). The seed hash:
+  `SEED_HASH_PATH` and `seedHashOf` in `src/seed.ts`, `PartNamespaces.seedHashAddress`; test "should leave a seed owner
+  whose seed is unchanged alone, keeping an edit made in it, until its seed changes".
 - stateui-mcp: `scripts/buildLibrarySeed.mjs` (`library:build`, `library:check`), `scripts/library/` (`author.mjs`,
   `lib.mjs`, `universal.mjs`, `common.mjs`, `digest.mjs`), `installSeedOwners`, `LIBRARY_OWNER_ID`, `SEED_OWNER_IDS`
   and `seedOwner` in `src/config/seeds.ts`, `SeedInstallOptions` in `src/domain/starterId.ts`,
@@ -721,8 +728,10 @@ which the owner decided (Decisions).
 - Seed owners follow their seed; edits made in them may be lost at a seed change or reset during the refactor (owner,
   2026-12-01: "When the db is reset it gets seeded. When that database is used to test, adding and changing state, it's
   ok to trash that when we do another reset. We are doing rapid refactors and testing."). A seed owner (1 to 4,
-  never a person's or an org's workspace) is installed with `update`: at each start every namespace whose state
-  differs from the seed's is replaced under one write token, as one batch.
+  never a person's or an org's workspace) is installed with `update`: at a start after its seed changed, every namespace
+  whose state differs from the seed's is replaced under one write token, as one batch. A start with an unchanged seed
+  compares only its kept datasets, so an edit made in a seed owner stays until its seed changes or the database is
+  reset (owner, 2026-12-06, to cut the edge's start from about 30 s).
 - Rules keep `onLoad` (owner, 2026-12-01).
 - The agent edge stays in process: the agent's tools run in the edge's process and Docker runs one process; no MCP
   over HTTP (owner, 2026-12-02, accepting the recommendation).
