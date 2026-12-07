@@ -209,7 +209,7 @@ test.describe('Invites on Your apps', () => {
         (await personWith(browser, email, 'Joan Joiner')).page.context().close();
         await invited(page, slug, email);
         const mail = (await mailSent()).filter((sent) => sent.to === email);
-        expect(mail).toEqual([expect.objectContaining({ orgName: `Waiting ${slug}`, role: 'a builder', link: expect.stringMatching(/\/invites\/[A-Za-z0-9_-]{43}$/) })]);
+        expect(mail).toEqual([expect.objectContaining({ orgName: `Waiting ${slug}`, role: 'builder', link: expect.stringMatching(/\/invites\/[A-Za-z0-9_-]{43}$/) })]);
         const joan = await personWith(browser, email, 'Joan Joiner');
         await expect(joan.home.app.getByText('Orgs have invited you: see Orgs.')).toBeVisible();
         await joan.home.openTab('Orgs');
