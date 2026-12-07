@@ -1,6 +1,6 @@
 # The mesh editor: geometry kept in state, shaped in the scene
 
-Status: designed 2026-11-23; V1 to V4 built 2026-11-23.
+Status: designed 2026-11-23; V1 to V4 built 2026-11-23; V5 (generators) and undo as scene commands built 2026-12-06.
 
 Asked for on 2026-11-23: "Design the mesh editor", the gap the games and 3D analysis
 ([stateui-games-and-3d-modeling.md](stateui-games-and-3d-modeling.md)) leaves: "No mesh editing | Geometry is a
@@ -10,6 +10,11 @@ first": a person shapes a mesh in the running app, and an agent can write the sa
 which operations, the owner chose core box modeling: moving, turning and scaling picked vertices, edges and faces,
 extrude, inset, delete, merge and one level of subdivision, without booleans (owner, 2026-11-23). Asked where a mesh
 lives, the owner chose state, with the GLB export for a finished model (owner, 2026-11-23).
+
+Asked for on 2026-12-06: "Yes, build it", on a proposal to add shape generators after an agent modeling a dog had to
+compute a few hundred vertices in the page's JavaScript and paste them into state in pieces: loft, revolve, mirror and
+turning a built-in shape into a custom mesh, callable from logic so they run without a page. Then: "fix the undo bug
+next", after an agent's undo through `editRequest` also took back the person's edit.
 
 ## Why
 
@@ -66,9 +71,12 @@ tapered legs, a lamp shade, a game piece. Modeling tools start from a box and pu
   the moved vertices; Escape or a pointer cancel puts them back and writes nothing.
 - **Undo.** The `scene3d` controller keeps the scene's history (`MESH_HISTORY_LIMIT`, the last 100 edits over its
   meshes): the `geometry` before and after every edit the person made in this page. Ctrl+Z and Ctrl+Shift+Z (Cmd on macOS) undo and
-  redo while the scene has focus, and `editRequest` `undo` and `redo` (V4) do the same. An undo whose mesh someone else
+  redo while the scene has focus, and the `scene3d` commands `undo` and `redo` (`on` press
+  `{ command: "undo", target: "#scene" }`) do the same in their own page. An undo whose mesh someone else
   changed since (its `geometry` is no longer that entry's after) is skipped, so it never takes back another person's
-  work. The history lives in the page and is not written to state.
+  work. The history lives in the page and is not written to state. Undo is not an `editRequest`: every open page runs
+  a request, so each would step back its own last edit, another person's included. An agent takes back its own change
+  by writing the geometry it had.
 
 ### Operations (V4)
 - `mesh` has `editRequest`, as `scene3d` has `exportRequest`: `{ op, amount?, n? }`. While it is set and differs from
@@ -89,7 +97,7 @@ tapered legs, a lamp shade, a game piece. Modeling tools start from a box and pu
   - `flip` (faces): turns the picked faces to look the other way.
   - `subdivide` (any mode, the whole mesh): one level of Catmull-Clark subdivision, every face becoming quads; an
     open rim stays a rim. It clears the pick, and is refused when the result would pass the limits.
-  - `undo`, `redo`: as the keys.
+  - `mirror` (any mode, the whole mesh): see V5.
 - An operation that does not fit the mode or the pick (an `extrude` of vertices, a `fill` of two) writes only
   `edit.done` and is reported once as `SUI-RUN-3D` at the mesh's path, saying why.
 - Every operation rounds what it makes to 4 decimals, keeps the limits of `@punyts/stateui-app/core`, and removes only the
@@ -97,6 +105,37 @@ tapered legs, a lamp shade, a game piece. Modeling tools start from a box and pu
 - The operations are pure code over `{ vertices, faces }` in stateui-components (`src/shared/model/`), outside the
   runtime chunk, as the game loop's step is. The same code can later run as logic commands, so an agent shapes a mesh
   without a page.
+
+### Generators (V5)
+- Five built-in logic functions make a `custom` geometry from a few numbers, so a shape is built from parameters
+  instead of vertex by vertex. Any logic expression calls them by name, a rule's `set` included
+  (`"{{ loft($.data.dog.body) }}"`), and so does a model's or lens's compute:
+  - `loft({ path, radii, sides?, caps?, shading? })`: a ring of `sides` points (12 by default, 3 to 64) at each of the
+    2 to 256 points of `path`, at right angles to it, joined by four-sided faces. `radii` is one number or one per
+    point, each a number or `[width, height]` (width sideways, height along the ring's up). Rings keep their turn
+    along the path; up starts as +y, or +x for a path that starts along y. A radius 0 is one point, so a 0 at an end
+    makes a tip; `caps` (true by default) closes an open end with a face, or a fan when the ring has more than 32
+    sides.
+  - `revolve({ profile, sides?, angle?, shading? })`: `[radius, y]` points turned about y (16 sides by default);
+    radius 0 is one point on the axis; an `angle` under 360 leaves the shape open at its sides.
+  - `customOf(geometry)`: a primitive `mesh` geometry, the renderer's sizes and defaults, as a custom geometry of the
+    same shape and place, with fewer segments than the renderer draws (`CUSTOM_OF_SEGMENTS`) unless `segments` is set.
+  - `mirror(geometry, axis?, weld?)`: the geometry and its image across the plane at right angles to `axis` (x by
+    default) through the origin. Vertices within `weld` (0.0001) of the plane are put on it and shared; a face wholly
+    on the plane is left out; the image's faces are turned to look outwards.
+  - `combine(a, b, ...)` or `combine([a, b])`: several geometries as one mesh.
+- Loft and revolve are smooth by default, `customOf` is smooth for the round kinds and flat for a box and a plane,
+  and `mirror` and `combine` keep their input's shading. Every result keeps the `polyMesh` limits and 4 decimals; a
+  bad input or a result past the limits throws, naming the input and never its value, so the rule fails with the
+  reason (`ui_logic_trace`).
+- They live in stateui-app `/core`'s logic (`src/core/logic/meshes.ts`), DOM-free, so the logic engine runs them in
+  the page, on the authority and in the MCP's headless instance, and the runtime bundle keeps them in its `logic`
+  package, out of `core`. Only `mirror` itself sits in `core` (`src/core/geometry/mirror.ts`), bare of input checks,
+  because the editor's `mirror` operation runs in a page that may load no logic. An agent keeps the
+  parameters in data, writes a rule that sets the geometry from them, and changes a parameter with `ui_state_set`: no
+  page and no vertex list passes through the agent.
+- `editRequest` gains `op` `mirror` (any mode, the whole mesh, `axis` x, y or z, x by default), which runs the same
+  `mirror` in the page and clears the pick.
 
 ### The tools and the example (V4)
 - stateui-mcp: a guide topic `scene3d-modeling` (custom geometry, `edit`, the operations, writing `geometry` from a
@@ -123,6 +162,7 @@ tapered legs, a lamp shade, a game piece. Modeling tools start from a box and pu
 3. **V3, moving the pick**: the gizmo on the picked vertices, one write on release, the history and the undo keys.
 4. **V4, operations, the tools and the example**: `editRequest` and the operations, the guide topic, the Workshop
    section.
+5. **V5, generators**: loft, revolve, customOf, mirror and combine as logic functions; the `mirror` operation.
 
 ## Decisions
 - **Geometry in state, not a file** (owner, 2026-11-23): a mesh syncs, links and undoes like any value, and logic can
@@ -149,6 +189,11 @@ tapered legs, a lamp shade, a game piece. Modeling tools start from a box and pu
   too so it is reported once.
 - **The moved faces keep their places** (extrude, inset): a pick of face indices stays valid, so the same pick can be
   extruded again.
+- **Generators as logic functions, in stateui-app's core** (V5): the logic engine is the one place that runs in the page,
+  on the authority and headless, and its functions need no new command, tool or document key. The operations on a
+  pick stay in stateui-components; `mirror` is shared, the operation calling core's. The generators first put about
+  2.7 KB gzipped into the runtime's `core` package, past its gate; in the `logic` package they cost `core` nothing,
+  and the bare `mirror` fits under the gate unraised.
 - **Pointer picking only**: as with the gizmo, a keyboard user edits through fields beside the scene or the
   operations' buttons; vertices have no proxy buttons.
 
@@ -209,10 +254,31 @@ V4, 2026-11-23:
   `workshopOperation` and `workshopSave` in `logic.json`). Tests: `test/app.browser.test.ts` ("Northwind Ops Workshop").
 - The runtime chunk is unchanged: the operations run in the controller, outside it.
 
+V5, 2026-12-06:
+- stateui-app: `src/core/logic/meshes.ts` (`loft`, `revolve`, `customOf`, `combine`, `mirrorGeometry`,
+  `readCustomGeometry`, `MESH_FUNCTIONS`, `MAX_GENERATOR_POINTS`, `MIN_GENERATOR_SIDES`, `MAX_GENERATOR_SIDES`,
+  `DEFAULT_LOFT_SIDES`, `DEFAULT_REVOLVE_SIDES`, `CUSTOM_OF_SEGMENTS`, `PRIMITIVE_KINDS`), registered in
+  `HOST_FUNCTIONS` (`src/core/logic/hostFunctions.ts`); `src/core/geometry/mirror.ts` (`mirror`, `MIRROR_AXES`,
+  `DEFAULT_MIRROR_WELD`, `CustomGeometry`), in the runtime index; `isPolyMesh` exported from
+  `src/core/shape/validators.ts`. Tests: `src/core/logic/meshes.test.ts`, `src/core/logic/logic.test.ts` ("should build a mesh geometry from parameters",
+  "should fail a rule whose generator input is wrong").
+- stateui-components: `mirror` in `MESH_OPERATIONS` and `src/shared/model/operations.ts`; `axis` read by
+  `src/shared/scene3d/editRequest.ts`; `mirror` and `axis` in `mesh.state.json`. Undo: `undo` and `redo` left
+  `MESH_OPERATIONS`; the `scene3d` commands `undo` and `redo` (`scene3d.state.json`, `element.commands` in
+  `scene3d.controller.ts`). Tests: `src/shared/model/operations.test.ts`, `src/shared/scene3d/editRequest.test.ts` (an
+  undo request refused, the page history untouched), `test/graphics3d.test.ts`,
+  `test/composites/scene3d-events.browser.test.ts` (an extrude undone with the scene command).
+- statenet: the guide topic `scene3d-shapes` (the generators and the rule an agent writes) and the undo line of
+  `scene3d-modeling` (`src/stateui/infrastructure/mcp/guide.ts`). stateui-mcp: the topic in
+  `src/infrastructure/mcp/instructions.test.ts` and `test/toolSet.test.ts`.
+
 ## Rules and Constraints
 - Nothing is written while a handle is held; one `geometry` write per edit, on release or per operation.
 - A mesh that is not `custom`, and a custom mesh whose `edit.mode` is `none`, behaves as before.
 - The edit overlay is never exported, never in the scene's bounds and never what `hit` finds.
 - The operation, mode and shading vocabularies are closed lists.
-- The history stays in the page: undo is never written to state and never undoes another person's change.
+- The history stays in the page: undo is never written to state, never a request, and never undoes another person's
+  change.
 - The operations are pure, free of DOM and three.js, and outside the runtime chunk.
+- The generators are pure, free of DOM, three.js and Node, in stateui-app `/core`'s logic; they throw rather than return a
+  geometry past the limits, and their messages name inputs, never values.
