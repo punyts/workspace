@@ -10,14 +10,16 @@ reserved org ids. Anyone can access and point to these." And: "Let's create more
 The theme org is seed owner 5 (`SEED_OWNERS.themes`, id `00000000-0000-4000-8000-000000000005`), named `themes` in a
 dotted address. Like the library (owner 4, docs/design/statenet-library.md) it is a public owner: every other owner
 reads its released parts and nobody writes them. A theme's part name is `universal.<subject>.<name>`, the subject one
-of `platform`, `shadcn` or `editor`, so its address is `themes.theme.universal.platform.material`.
+of `platform`, `shadcn` or `editor`, so its address is `themes.theme.universal.platform.material`. The org also holds
+the facets its themes are composed of (`universal.<kind>.<name>`, docs/design/theme-facets.md); each theme names its
+facets and sets no tokens of its own.
 
 A workspace uses a theme org theme in one of three ways:
-- `ui_version` take `link` from its address with a range (`themes.theme.universal.editor.nord@^1.0.0`): the theme is
-  read-only in the workspace and follows the org's releases in that range.
+- `ui_version` take `link` from its address with a range (`themes.theme.universal.editor.nord@^2.0.0`): the theme is
+  read-only in the workspace and follows the org's releases in that range; the facets it names are linked with it.
 - `ui_version` take `copy`: the workspace gets its own copy, released as derived from the org's version, and a later
   take merges the org's newer release into its edits.
-- `ui_theme_create` with `preset`: the theme's base tokens and overlays are copied into a new theme of the workspace,
+- `ui_theme_create` with `preset`: the theme's tokens and overlays, with its facets applied, are copied into a new theme of the workspace,
   with no tie to the org. The preset name is the last segment of the theme's name (`material`, `rosePine`). The
   Theme page's Create and the Studio's new-theme form offer the same list, titled by each theme's name.
 
