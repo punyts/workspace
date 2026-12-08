@@ -1,6 +1,7 @@
 # The mesh editor: geometry kept in state, shaped in the scene
 
-Status: designed 2026-11-23; V1 to V4 built 2026-11-23; V5 (generators) and undo as scene commands built 2026-12-06.
+Status: designed 2026-11-23; V1 to V4 built 2026-11-23; V5 (generators) and undo as scene commands built 2026-12-06; V6 (shaping
+and staging) built 2026-12-07.
 
 Asked for on 2026-11-23: "Design the mesh editor", the gap the games and 3D analysis
 ([stateui-games-and-3d-modeling.md](stateui-games-and-3d-modeling.md)) leaves: "No mesh editing | Geometry is a
@@ -15,6 +16,11 @@ Asked for on 2026-12-06: "Yes, build it", on a proposal to add shape generators 
 compute a few hundred vertices in the page's JavaScript and paste them into state in pieces: loft, revolve, mirror and
 turning a built-in shape into a custom mesh, callable from logic so they run without a page. Then: "fix the undo bug
 next", after an agent's undo through `editRequest` also took back the person's edit.
+
+Asked for on 2026-12-07: "Yes, start", on a proposal drawn from an agent's twenty-item list after modeling a creature:
+a guide topic for what scenes already do (shadows, a ground, fog, a backdrop, a reference photo, colours, a walk),
+`ui_state_get` showing an uploaded picture, loft `up` and `twist`, lists of pieces with `mirror`, `scatter`, and
+a picture behind the scene.
 
 ## Why
 
@@ -137,6 +143,29 @@ tapered legs, a lamp shade, a game piece. Modeling tools start from a box and pu
 - `editRequest` gains `op` `mirror` (any mode, the whole mesh, `axis` x, y or z, x by default), which runs the same
   `mirror` in the page and clears the pick.
 
+### Shaping and staging (V6)
+- `loft` takes `up`, one `[x, y, z]` or one per path point: the ring's up at that point, made square to the path
+  (a direction along the path keeps the carried one). `twist` (degrees, one or one per point) turns each ring about
+  the path after that, so an oval can lie flat at one end and stand at the other.
+- `loft` and `revolve` take a list or keyed map of their inputs and make one mesh of them, in order; each input may
+  carry `mirror` (`x`, `y` or `z`), which adds its mirror image (`mirrorGeometry`). A body and a mirrored leg
+  are one call: `loft({ body: {...}, leg: { ..., mirror: "x" } })`.
+- `scatter(geometry, count, seed?)` gives `count` points (1 to `MAX_SCATTER_POINTS`, 2,000) on the surface of a
+  custom geometry, each `{ at, rotation }`: triangles of the faces' fans picked by area, a point picked evenly in
+  each, and the rotation (degrees, three.js's XYZ order) that stands a copy's +y on the face's normal, turned about it
+  by a seeded spin. The same seed gives the same points, so a `repeat3d` of grass, spikes or stones stays put.
+- `scene3d.backgroundImage` is a stored png, jpeg, gif or webp drawn behind the scene in place of the `background`
+  colour, filling the canvas and cut to its shape as CSS's `cover` does. The renderer reads it as it reads a
+  `material.map` (`MapTextures`, now over any `MapTarget`) and fits it before each frame; a file it cannot read
+  draws the colour and is `SUI-RUN-FILE` at `<scene>.backgroundImage`.
+- `ui_state_get` with a path that holds a picture's stream record returns the picture as MCP image content beside the
+  record (at most `MAX_STATE_IMAGE_BYTES`, 4 MiB; a note instead past it), so an agent sees a photo a person uploaded.
+  The tool list is unchanged.
+- The guide topic `scene3d-staging` gives what scenes already do for a model: shadows, a ground plane, the
+  environment presets, fog, the background picture, a reference photo as a faint plane, one mesh per colour in a
+  group, and a walk of rigid parts with `transition` and a machine's `after`. `scene3d-shapes` gains `up`,
+  `twist`, pieces and `scatter`.
+
 ### The tools and the example (V4)
 - stateui-mcp: a guide topic `scene3d-modeling` (custom geometry, `edit`, the operations, writing `geometry` from a
   tool, the limits); `ui_interact` already presses, holds keys and drags gizmo handles.
@@ -163,6 +192,8 @@ tapered legs, a lamp shade, a game piece. Modeling tools start from a box and pu
 4. **V4, operations, the tools and the example**: `editRequest` and the operations, the guide topic, the Workshop
    section.
 5. **V5, generators**: loft, revolve, customOf, mirror and combine as logic functions; the `mirror` operation.
+6. **V6, shaping and staging**: loft `up` and `twist`, pieces, `scatter`, `backgroundImage`, pictures in
+   `ui_state_get`, the `scene3d-staging` topic.
 
 ## Decisions
 - **Geometry in state, not a file** (owner, 2026-11-23): a mesh syncs, links and undoes like any value, and logic can
@@ -272,6 +303,23 @@ V5, 2026-12-06:
   `scene3d-modeling` (`src/stateui/infrastructure/mcp/guide.ts`). stateui-mcp: the topic in
   `src/infrastructure/mcp/instructions.test.ts` and `test/toolSet.test.ts`.
 
+V6, 2026-12-07:
+- stateui-app: `src/core/logic/meshes.ts` (`up` and `twist` of `loft`, pieces and `mirror` of `loft` and
+  `revolve`, `scatter`, `MAX_SCATTER_POINTS`), exported from `src/core/logic/index.ts` and `src/core/index.ts`.
+  Tests: `src/core/logic/meshes.test.ts` ("loft up and twist", "pieces", "scatter").
+- stateui-3d: `MapTarget` and `MapTextures` over it (`src/textures.ts`); `backgroundImage` in `Scene3dSettings`
+  (`src/tree.ts`); the backdrop and `SceneGraph.fitBackground` (`src/scene.ts`), called per frame in
+  `src/scene3d.ts`; `Scene3dIssue.node` `scene3d`. Tests: `test/texture.browser.test.ts` ("scene3d
+  backgroundImage from a picture file").
+- stateui-components: `backgroundImage` in `scene3d.state.json`, read by `scene3d.controller.ts` through
+  `asChunkFile` (now exported from `src/shared/scene3d/tree.ts`). Test:
+  `test/composites/scene3d-texture.browser.test.ts` ("should draw backgroundImage behind the scene").
+- statenet: `ui_state_get` returns a picture (`src/stateui/infrastructure/mcp/stateTools.ts`,
+  `MAX_STATE_IMAGE_BYTES`; `streamEdge` in `WorkspaceToolDependencies`); `ToolImageType` in `toolKit.ts`; the
+  topic `scene3d-staging` and the V6 line of `scene3d-shapes` (`guide.ts`), with shorter pointer lines to keep
+  the instructions under their cap. stateui-mcp: `test/glbUpload.test.ts` ("should return a stored picture at the
+  path as an image"), the topic in `src/infrastructure/mcp/instructions.test.ts` and `test/toolSet.test.ts`.
+
 ## Rules and Constraints
 - Nothing is written while a handle is held; one `geometry` write per edit, on release or per operation.
 - A mesh that is not `custom`, and a custom mesh whose `edit.mode` is `none`, behaves as before.
@@ -281,4 +329,5 @@ V5, 2026-12-06:
   change.
 - The operations are pure, free of DOM and three.js, and outside the runtime chunk.
 - The generators are pure, free of DOM, three.js and Node, in stateui-app `/core`'s logic; they throw rather than return a
-  geometry past the limits, and their messages name inputs, never values.
+  geometry past the limits, and their messages name inputs, never values. `scatter` is seeded, never random.
+- `ui_state_get` shows only a picture type of the stream store, under its size cap, and never a URL.
