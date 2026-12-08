@@ -306,7 +306,11 @@ revision. A refused write shows the tool's message.
   Full-mode app runs on the server. Outside Full mode every unit runs in the browser and `runs` is ignored.
 - `logicFor(logic, side)` (`@punyts/stateui-app/core`) is the part of a logic document one side runs:
   - In a Full-mode app the authority (`AppLogic`) runs the server units.
-  - `mountApp` runs the browser units on the person's own changes.
+  - `mountApp` runs the browser units on the person's own changes and on the changes synced from the server, so a
+    browser unit reacts to what a server unit did (a sound when a server machine reaches a state), in every open window
+    ("Make browser logic see changes synced from the server", owner, 2026-12-08). The sync's load of a whole branch at
+    connect is not a change and starts nothing. Outside Full mode synced changes start nothing, so several windows run
+    each transition once.
   - A browser unit's writes go to the server as the person's do, so the server's units and guards run on them.
 - **What must stay on the server:** a guard (a rule that only `reject`s: a browser can be bypassed), an effect (its
   connection's secrets are on the server), a `call` command, and any `$.server` path. `readLogic` refuses each of these
