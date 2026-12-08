@@ -42,9 +42,10 @@ A `repeat3d`'s `row` takes a `group3d` as well as a `mesh`. The group holds mesh
 - A part's instance matrix is the transforms of the groups above it in the copy, outermost first, then its own
   `position`, `rotation` and `scale`. A group with `visible: false` or `hidden: true` hides every part below it.
 - Each part instance has its own `position`, `rotation`, `scale`, visibility and `material.color`, as a mesh row's.
-  Each part's geometry, the rest of its material and its shadow flags are shared by its instances: a part whose
-  copies differ in one is `SUI-RUN-DRAW` naming it with the part (`children.head.geometry`), and the first copy's is
-  drawn.
+  A part's geometry, the rest of its material and its shadow flags make a copy's look: copies of one look share an
+  instanced mesh per part, and copies that differ draw in a look of their own (docs/design/stateui-3d-fur-and-speed.md).
+  `transition`, `animate` and `draggable` that differ are `SUI-RUN-DRAW` naming them with the part
+  (`children.head.transition`), and the first copy's is used.
 - A part's `material.map` is read once for all its instances, reported at the template's path of the part
   (`<repeat>.row.children.<part>`).
 - A mesh row draws as before: one part, the row itself.
