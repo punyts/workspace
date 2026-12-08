@@ -191,6 +191,9 @@ motion, a skeleton with skinning, inverse kinematics and spring bones, sculpt br
   turns about its head in its parent's posed frame (`posedBones` states the convention, which the renderer
   follows). `springs` makes bones lag and swing into their pose, stepped by the scheduler and settled under reduced
   motion. `reach(skin, pose, chain, target)` is inverse kinematics by cyclic coordinate descent.
+- A `group3d` with `bone` (`{ mesh, name }`: a sibling mesh's key and one of its bones) follows that bone: its own
+  position, rotation and scale are in the mesh's space at rest, carried by the bone's skin matrix and the mesh's
+  transform after every sync and spring frame. Eyes, a nose or a hat put in such a group move with the head.
 - `animate` `keyframes` blends `position`, `rotation`, `scale`, `target` and `pose` between keys; `path` moves a
   node along points (a Catmull-Rom curve with `smooth`) at an even speed, `face` turning it along the way. A camera
   plays both.
