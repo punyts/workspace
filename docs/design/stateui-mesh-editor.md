@@ -197,6 +197,11 @@ motion, a skeleton with skinning, inverse kinematics and spring bones, sculpt br
 - A `group3d` with `bone` (`{ mesh, name }`: a sibling mesh's key and one of its bones) follows that bone: its own
   position, rotation and scale are in the mesh's space at rest, carried by the bone's skin matrix and the mesh's
   transform after every sync and spring frame. Eyes, a nose or a hat put in such a group move with the head.
+- A mesh's `look` (`{ bone, most }`) turns that bone toward the camera on top of its pose, in every frame the camera
+  moves (asked for on 2026-12-08: "Make him look at the camera when it flies around"; the camera's place is the
+  renderer's, so logic cannot do it). The turn is about y, then up or down, from the mesh's front (+z), each at most
+  `most` degrees (60 by default), with no roll; the bone's children and the groups that follow them turn with it, and
+  a spring on the bone eases it. A GLB export writes the pose without the look.
 - `animate` `keyframes` blends `position`, `rotation`, `scale`, `target` and `pose` between keys; `path` moves a
   node along points (a Catmull-Rom curve with `smooth`) at an even speed, `face` turning it along the way. A camera
   plays both.
@@ -383,7 +388,10 @@ V7, 2026-12-07:
   `writeGlb` with frames, skins and animations (`src/glbWriter.ts`). Tests: `src/geometries.test.ts`,
   `src/animate.test.ts` ("keyframes and path"), `src/skinning.test.ts`, `src/glbWriter.test.ts` ("writeGlb with
   frames"), `src/scene3d.browser.test.ts` (a skinned mesh's bounds), `test/texture.browser.test.ts` (uvs, bump map).
-- stateui-components: `uvs`, `bumpMap`, `bumpScale`, `edit.brush`, `skin`, `pose`, `springs` in
+  The look (2026-12-08): `readLook`, `LOOK_MOST`, `MeshSkin.aim` (`src/skinning.ts`), `SceneGraph.lookAt`
+  (`src/scene.ts`), called by each paint (`src/scene3d.ts`). Tests: `src/skinning.test.ts` ("MeshSkin look"),
+  `src/scene.test.ts` ("should turn a mesh look bone").
+- stateui-components: `uvs`, `bumpMap`, `bumpScale`, `edit.brush`, `skin`, `pose`, `springs`, `look` in
   `mesh.state.json`; `keyframes` and `path` in `src/shared/shape/motion3d.json`; `recordRequest`, `recorded`
   in `scene3d.state.json`; `src/shared/scene3d/sculpt.ts`, `src/shared/scene3d/recording.ts`
   (`SceneRecording`), the animated request in `glbExport.ts`, uvs kept in `editRequest.ts`, the controller's
@@ -392,7 +400,8 @@ V7, 2026-12-07:
 - statenet: the topics `scene3d-surface` and `scene3d-character` (`src/stateui/infrastructure/mcp/guide.ts`).
   stateui-mcp: the topics in `src/infrastructure/mcp/instructions.test.ts` and `test/toolSet.test.ts`.
 - The runtime chunk is 202,710 bytes gzipped. The gate was raised by `MAPS_MOTION_GZIP_BYTES` (1,306),
-  `SKINNING_GZIP_BYTES` (1,763) and `SCULPT_EXPORT_GZIP_BYTES` (1,964). The video recorder runs outside it.
+  `SKINNING_GZIP_BYTES` (1,763) and `SCULPT_EXPORT_GZIP_BYTES` (1,964). The video recorder runs outside it. The look
+  raised it by `LOOK_GZIP_BYTES` (366): the chunk is 205,157 bytes gzipped.
 
 ## Rules and Constraints
 - Nothing is written while a handle is held; one `geometry` write per edit, on release or per operation.
