@@ -16,7 +16,6 @@
         "statenet-pg",
         "stateui-mcp",
         "stateui-pg",
-        "magnetic",
         "statenet-server"
     ],
     "overrides": {
@@ -29,6 +28,7 @@
     "scripts": {
         "setup": "node bin/workspace.mjs clone && npm install && npm run build && npx playwright install chromium chromium-headless-shell",
         "clone": "node bin/workspace.mjs clone",
+        "clone:magnetic": "node bin/workspace.mjs clone-products",
         "build": "node bin/workspace.mjs run build && npm run build:runtime-bundle -w @punyts/stateui-app",
         "test": "node bin/workspace.mjs run test",
         "typecheck": "node bin/workspace.mjs run typecheck",

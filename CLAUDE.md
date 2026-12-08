@@ -39,7 +39,7 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 | stateui-mcp | MCP server for building apps (stdio), use cases, preview/view host | stdout is the protocol: log to stderr |
 | stateui-pg | Postgres storage for the StateUI workspace services (parts, released bodies, embeddings, search), over statenet-pg | tests need Postgres; never depends on stateui-mcp, stateui-components or statenet-server |
 | magnetic | Magnetic as StateUI: its system seed (`seed/`, owner 1: pages, theme, settings) and its vectors, the build that makes the seed through the tools (`npm run system:build`), `brand/` (see `magnetic/CLAUDE.md`) | no server code and no build; its test checks the seed is the build of its sources |
-| statenet-server | the statenet provider: the browser edge composed over Postgres (`pgEdgeBackend`, `startPgEdge`, the agent's browser), bin `statenet-server`, serving the product `--product` names; the route tests over HTTP (see `statenet-server/CLAUDE.md`) | tests need Postgres and serve magnetic (a dev dependency); `test:browser` is separate; only `e2e/`, the image and the scripts use it |
+| statenet-server | the statenet provider: the browser edge composed over Postgres (`pgEdgeBackend`, `startPgEdge`, the agent's browser), bin `statenet-server`, serving the product `--product` names; the route tests over HTTP (see `statenet-server/CLAUDE.md`) | tests need Postgres and serve `../magnetic` (clone it); `test:browser` is separate; only `e2e/`, the image and the scripts use it |
 
 StateUI vocabulary: an **app is its screens** (`$.screens.<name>`, no shell). A **node** is
 `{ component, children, layout, placement, theme, on }`; `_` prefixes content, `<-` links a state path. An owner's
@@ -66,7 +66,9 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
   contradict.
 
 ## Commands (from the root)
-- `npm run setup`: clone, install, build, install Playwright's Chromium.
+- `npm run setup`: clone, install, build, install Playwright's Chromium. It does not clone magnetic, which is not an
+  npm workspace: `npm run clone:magnetic` clones it beside the libraries, for statenet-server's tests, `e2e/`, the
+  `edge*` scripts and the image (`npm test --prefix magnetic` runs its test).
 - `npm run build` / `test` / `typecheck`: every library in order; `node bin/workspace.mjs run <script> <lib…>` for
   some. `npm test` runs each library's unit tests only; browser suites need
   `node bin/workspace.mjs run test:browser <lib…>` (stateui, state-sync, stateui-app, stateui-components, stateui-3d,

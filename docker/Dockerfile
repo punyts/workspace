@@ -6,6 +6,8 @@ FROM node:22-bookworm-slim AS build
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 WORKDIR /punyts
 COPY . .
+# Magnetic is not an npm workspace: it is cloned beside the libraries (npm run clone:magnetic) and copied with them
+RUN test -d magnetic/seed || { echo 'magnetic is not cloned: npm run clone:magnetic' >&2; exit 1; }
 RUN npm ci --no-audit --no-fund
 # The runtime of the local embedding model (EDGE_EMBEDDING=local), which the workspace leaves optional: without it
 # semantic search is off. The model itself is fetched on first use into EDGE_MODEL_CACHE

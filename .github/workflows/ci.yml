@@ -49,6 +49,10 @@ jobs:
             - name: Clone the libraries (develop)
               run: node bin/workspace.mjs clone develop
 
+            # Magnetic, the product the server's tests and e2e serve; not an npm workspace
+            - name: Clone magnetic (develop)
+              run: node bin/workspace.mjs clone-products develop
+
             - uses: actions/setup-node@v4
               with:
                   # The production image's Node (docker/Dockerfile)
@@ -75,7 +79,7 @@ jobs:
               run: |
                   npm test -w @punyts/stateui-pg
                   npm test -w @punyts/statenet-server
-                  npm test -w @punyts/magnetic
+                  npm test --prefix magnetic
 
             - name: Playwright suite
               working-directory: e2e

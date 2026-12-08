@@ -4,7 +4,7 @@
 //   node infra/aws/deploy.mjs --reset-database   (the same, on an empty database: everything in it is lost)
 // Plain Node, like the workspace scripts, so it runs from cmd, PowerShell and bash.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +29,10 @@ const repository = outputs.RepositoryUri;
 process.stdout.write(`${outputs.InstanceId} at ${outputs.PublicIp}, image ${repository}\n`);
 
 step('the image');
+if (!existsSync(new URL('../../magnetic/seed', import.meta.url))) {
+    process.stderr.write('magnetic, the product the image serves, is not cloned: npm run clone:magnetic\n');
+    process.exit(1);
+}
 const commit = run('git', ['rev-parse', '--short', 'HEAD']);
 const dirty = ['.', 'core', 'expression', 'state', 'state-sync', 'statenet', 'statenet-pg', 'stateui', 'stateui-3d', 'stateui-app', 'stateui-components', 'stateui-mcp', 'stateui-pg', 'magnetic', 'statenet-server'].some((dir) => run('git', ['-C', dir, 'status', '--porcelain']) !== '');
 const tag = `${commit}${dirty ? '-dirty' : ''}-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}`;
