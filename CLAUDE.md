@@ -2,9 +2,11 @@
 
 The development workspace for the punyts libraries (a reactive state store, its sync and network, and StateUI: apps as
 declarative JSON documents) and Magnetic, the AI app builder built on them: the browser edge in statenet, served over
-Postgres by the magnetic package (`magnetic serve`). state-react, ai-minion and example were taken out of this
+Postgres by statenet-server (`statenet-server serve --product <dir>`), with Magnetic's system seed (the magnetic
+package, StateUI only) as its product. state-react, ai-minion and example were taken out of this
 workspace (owner, 2026-11-29); their GitHub repos stay active, and their last clones are in `../punyts-archive/`.
-magnetic left after stage 5 and came back with the server (owner, 2026-12-04; `docs/design/magnetic-package.md`).
+The server moved from magnetic to statenet-server, and magnetic holds Magnetic's system seed (owner, 2026-12-07;
+`docs/design/statenet-server.md`).
 
 ## Working style
 Be discerning without being argumentative: state facts, name problems, propose fixes directly. No apologies or
@@ -35,8 +37,9 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 | statenet | WebSocket sync service, mesh, relays, certificates, write tokens; the browser edge (`./edge`: routes, pages, sign-in, SCIM, mail, Stripe, the agent service, behind `EdgeBackend`; Node only); the node services (`./node`: the server's node, the aggregate, `StateWriter`, owner numbers) and the per-workspace StateUI services (`./stateui`, from stateui-mcp); bins `statenet`, `statenet-relay` | binds loopback only; depends on stateui-app (the logic engine), never on statenet-pg, stateui-mcp or stateui-pg |
 | statenet-pg | statenet's Postgres persistence: database, migrator, roles, state, directory, epoch and request storage, the node's stores (authority keys, owner numbers, namespace workspaces); the edge's stores (`./edge`, `STATENET_EDGE_MIGRATIONS`) | tests need Postgres; no StateUI imports |
 | stateui-mcp | MCP server for building apps (stdio), use cases, preview/view host | stdout is the protocol: log to stderr |
-| stateui-pg | Postgres storage for the StateUI workspace services (parts, released bodies, embeddings, search), over statenet-pg | tests need Postgres; never depends on stateui-mcp, stateui-components or magnetic |
-| magnetic | Magnetic's server: the browser edge composed over Postgres (`pgEdgeBackend`, `startPgEdge`, the agent's browser), bin `magnetic`, the route tests over HTTP; `brand/` (see `magnetic/CLAUDE.md`) | tests need Postgres; `test:browser` is separate; only `e2e/`, the image and the scripts use it |
+| stateui-pg | Postgres storage for the StateUI workspace services (parts, released bodies, embeddings, search), over statenet-pg | tests need Postgres; never depends on stateui-mcp, stateui-components or statenet-server |
+| magnetic | Magnetic as StateUI: its system seed (`seed/`, owner 1: pages, theme, settings) and its vectors, the build that makes the seed through the tools (`npm run system:build`), `brand/` (see `magnetic/CLAUDE.md`) | no server code and no build; its test checks the seed is the build of its sources |
+| statenet-server | the statenet provider: the browser edge composed over Postgres (`pgEdgeBackend`, `startPgEdge`, the agent's browser), bin `statenet-server`, serving the product `--product` names; the route tests over HTTP (see `statenet-server/CLAUDE.md`) | tests need Postgres and serve magnetic (a dev dependency); `test:browser` is separate; only `e2e/`, the image and the scripts use it |
 
 StateUI vocabulary: an **app is its screens** (`$.screens.<name>`, no shell). A **node** is
 `{ component, children, layout, placement, theme, on }`; `_` prefixes content, `<-` links a state path. An owner's
@@ -67,7 +70,7 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
 - `npm run build` / `test` / `typecheck`: every library in order; `node bin/workspace.mjs run <script> <lib…>` for
   some. `npm test` runs each library's unit tests only; browser suites need
   `node bin/workspace.mjs run test:browser <lib…>` (stateui, state-sync, stateui-app, stateui-components, stateui-3d,
-  magnetic).
+  statenet-server).
 - `npm run edge:build` (the edge and every library it uses), then `npm run edge` (also `edge:beta`, `edge:live`);
   `npm run e2e` (the Playwright suite in `e2e/`) and `npm run e2e:typecheck`; `ui:build`, `mcp:build`. Everything runs from `dist/`, so rebuild after a change; tests of a consumer otherwise run
   against the old code.
@@ -88,7 +91,7 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
 ### Speed first (owner, 2026-11-28)
 Nothing is released, so finishing fast beats verifying each step; problems get fixed afterwards.
 - Build a piece of work in one pass: no stages verified one at a time, and no review, fix or check agents per step.
-- While building, run only unit and API tests (vitest: `npm test`, including magnetic's route tests over HTTP),
+- While building, run only unit and API tests (vitest: `npm test`, including statenet-server's route tests over HTTP),
   near the change. No Playwright at all until the end: no e2e specs, not even one, and no browser suites.
 - At the end: one review, one fix round, then one full verification (typecheck, unit tests, the browser suites,
   the full e2e in `e2e/` on both projects) and one fix round for real failures.
@@ -137,7 +140,7 @@ Nothing is released, so finishing fast beats verifying each step; problems get f
 - Workspace commits for them read "Design and record <feature>; <what else changed>".
 
 ## Hosting and deploys
-- Magnetic (the edge, `magnetic serve`) runs on AWS (`infra/aws/magnetic.yml`, stack in us-east-2): one EC2 host with Docker Compose and Caddy
+- Magnetic (statenet-server with `EDGE_PRODUCT` set to magnetic) runs on AWS (`infra/aws/magnetic.yml`, stack in us-east-2): one EC2 host with Docker Compose and Caddy
   (`docker/`), RDS Postgres. The secret key and database passwords are in Secrets Manager (us-east-2); LinkedIn,
   Anthropic, Stripe and admin-email parameters are in SSM Parameter Store in **us-east-1** (`/magnetic/*`). Design:
   `docs/design/magnetic-hosting.md`.

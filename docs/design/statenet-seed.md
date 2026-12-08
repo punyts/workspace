@@ -171,7 +171,7 @@ Where the rest landed (5c):
   `@punyts/statenet-pg/edge`; stateui-pg's workspace tables implement the rest.
 - **Entry point**: `magnetic serve` (`@punyts/magnetic`: `pgEdgeBackend`, `startPgEdge`, the CLI), not
   statenet-pg: the composer needs StateUI's tables. It was built as stateui-pg's `serve` and moved to its own
-  package afterwards (docs/design/magnetic-package.md).
+  package afterwards (docs/design/statenet-server.md).
 - **The agent service** calls the StateUI tools in process; its headless browser is an `AgentBrowsers` the composer
   passes (`chromiumAgentBrowsers()` in stateui-pg over stateui-mcp's `SharedChromium` and `BrowserPreview`), so the
   edge does not import stateui-mcp. **Search** is stateui-pg's (`src/search`), handed to the edge by the backend.
@@ -665,7 +665,7 @@ which the owner decided (Decisions).
   `magnetic.lock`. stateui-pg: `src/search/` (`Search`, `similar`).
 - magnetic: everything under `src/`, the e2e suite, its Playwright, Vitest and TypeScript configs, `beta.dev.env` and
   its CI deleted; the package kept README, CHANGELOG, CLAUDE.md, LICENSE and `brand/` (the server came back
-  to it afterwards: docs/design/magnetic-package.md).
+  to it afterwards: docs/design/statenet-server.md).
 - workspace: `e2e/` (the suite, `fixtures.ts`, `server.mjs`, `shards.mjs`, `playwright.config.ts`, its own
   `tsconfig.json` and `package.json`); `.github/workflows/ci.yml`; `docker/Dockerfile` (entry
   `stateui-pg/dist/serve/cli.js`, magnetic not built), the compose files, `magnetic.local.env`, `beta.dev.env`,

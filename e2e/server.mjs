@@ -1,4 +1,4 @@
-// The server the Playwright suite runs against: the browser edge (magnetic's startPgEdge) from dist on a fresh schema of the test database, with the
+// The server the Playwright suite runs against: the browser edge (statenet-server's startPgEdge) serving Magnetic from dist on a fresh schema of the test database, with the
 // dev users, the mock OIDC provider and the scripted agent, so no test needs an API key or LinkedIn. The schema is
 // dropped when Playwright stops the server. It runs as hosted (docs/design/statenet-network.md, S11): the server
 // connects as a role that only reads people's state, and saves it through a relay to an aggregate of its own role.
@@ -10,8 +10,8 @@ import { report, setCategories } from '@punyts/core';
 import { configureFileLogger, startFileLogger, stopFileLogger } from '@punyts/core/logging/FileLogger.js';
 import { createTestDatabase } from '@punyts/statenet-pg/testing';
 import { generateKeyPair, startRelayNode } from '@punyts/statenet';
-import { ALL_MIGRATIONS, startPgEdge } from '@punyts/magnetic';
-import { roleDatabases } from '@punyts/magnetic/testing';
+import { ALL_MIGRATIONS, startPgEdge } from '@punyts/statenet-server';
+import { roleDatabases, TEST_SYSTEM_SEED } from '@punyts/statenet-server/testing';
 import { memoryMailer, SecretBox, signatureOf } from '@punyts/statenet/edge';
 import { MockAgentModel, startMockOidcProvider } from '@punyts/statenet/edge/testing';
 import { startStatenetAggregate, StatenetAuthority } from '@punyts/statenet/node';
@@ -53,6 +53,7 @@ const relay = await startRelayNode({ nodeId: 'relay-1', keys: relayKeys, certifi
 // Invites are "emailed" into memory; GET /mail on the control port lists them
 const mailer = memoryMailer();
 const magnetic = await startPgEdge({
+    systemSeed: TEST_SYSTEM_SEED,
     database: roles.server,
     host: '127.0.0.1',
     port,
