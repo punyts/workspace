@@ -1,6 +1,6 @@
 # scene3d speed, repeat3d looks and fur
 
-Status: built 2026-12-07, except that the runtime chunk is over its size gate (see As built).
+Status: built 2026-12-07.
 
 Asked for on 2026-12-07: "fix scene3d animation lag, instance repeat3d, and add a fur material (stateui-3d, with
 matching changes in stateui-app and stateui-components where their vocabularies need it)", find the cause by tracing
@@ -84,6 +84,6 @@ shells are not hit by rays, cast no shadow and are not exported to GLB.
 - stateui-components `components/atoms/mesh/mesh.state.json`: `material.fur`. `src/shared/scene3d/repeat.ts`:
   `LOOK_PROPERTIES` left out of `mixedProperties`. Tests: `test/graphics3d.test.ts` (the `fur` fields, bounds
   refused), `src/shared/scene3d/repeat.test.ts`, `test/composites/scene3d-repeat.browser.test.ts`.
-- **Size gate: not met.** The runtime chunk is 204,576 bytes gzipped against a gate of 203,248. The looks add 398
-  bytes and fur about 1,091; the chunk had 255 bytes left before. `runtime-chunk/build.test.ts` fails until the owner
-  raises the gate or the code is trimmed.
+- The runtime chunk gate rose by what looks (398 bytes gzipped) and fur (1,091) added: `LOOKS_FUR_GZIP_BYTES` = 1,489
+  in stateui-3d `runtime-chunk/build.test.ts` (owner, 2026-12-07: "Raise the gate"). The chunk is 204,576 bytes of
+  204,737.
