@@ -190,7 +190,10 @@ motion, a skeleton with skinning, inverse kinematics and spring bones, sculpt br
   child bone passes to its parent before its head and over the first 30% of its length, so a joint bends, not tears), and a bone
   turns about its head in its parent's posed frame (`posedBones` states the convention, which the renderer
   follows). `springs` makes bones lag and swing into their pose, stepped by the scheduler and settled under reduced
-  motion. `reach(skin, pose, chain, target)` is inverse kinematics by cyclic coordinate descent.
+  motion. `reach(skin, pose, chain, target)` is inverse kinematics by cyclic coordinate descent. `heading(from, to)` is
+  the turn about y in degrees that points +z from one floor point to another, so a rule turns a character to where it
+  goes and leaves it facing there (asked for on 2026-12-07: "Make him jump on the place you click on the floor"; the
+  floor is `interactive`, its `press` point is the target).
 - A `group3d` with `bone` (`{ mesh, name }`: a sibling mesh's key and one of its bones) follows that bone: its own
   position, rotation and scale are in the mesh's space at rest, carried by the bone's skin matrix and the mesh's
   transform after every sync and spring frame. Eyes, a nose or a hat put in such a group move with the head.
@@ -369,7 +372,7 @@ V6, 2026-12-07:
 V7, 2026-12-07:
 - stateui-app: `uvs` in `CustomGeometry` and `isPolyMesh`; the generators', `mirror`'s and `combine`'s uvs;
   `src/core/geometry/sculpt.ts` (`sculptDab`, `SCULPT_BRUSHES`, `vertexNormals`); `sculpt`, `displace`, `blend`,
-  `posedBones`, `reach`, `MAX_SCULPT_DABS`, `MAX_BLEND_PIECES`, `BLEND_KINDS`, `MAX_REACH_ITERATIONS` in
+  `posedBones`, `reach`, `heading`, `MAX_SCULPT_DABS`, `MAX_BLEND_PIECES`, `BLEND_KINDS`, `MAX_REACH_ITERATIONS` in
   `src/core/logic/meshes.ts`; the `skin` and `pose` validators (`isSkin`, `isPose`, `BONE_NAME`, `MAX_SKIN_BONES`).
   Tests: `src/core/logic/meshes.test.ts`, `src/core/geometry/sculpt.test.ts`, `src/core/shape/validators.test.ts`.
 - stateui-3d: `uvs` in `src/geometries.ts`; `bumpScale` (`src/materials.ts`); `bumpTarget`, `setMaterialMaps`,
