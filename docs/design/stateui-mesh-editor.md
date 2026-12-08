@@ -1,7 +1,7 @@
 # The mesh editor: geometry kept in state, shaped in the scene
 
 Status: designed 2026-11-23; V1 to V4 built 2026-11-23; V5 (generators) and undo as scene commands built 2026-12-06; V6 (shaping
-and staging) built 2026-12-07.
+and staging) and V7 (surfaces, characters and motion) built 2026-12-07.
 
 Asked for on 2026-11-23: "Design the mesh editor", the gap the games and 3D analysis
 ([stateui-games-and-3d-modeling.md](stateui-games-and-3d-modeling.md)) leaves: "No mesh editing | Geometry is a
@@ -166,6 +166,40 @@ tapered legs, a lamp shade, a game piece. Modeling tools start from a box and pu
   group, and a walk of rigid parts with `transition` and a machine's `after`. `scene3d-shapes` gains `up`,
   `twist`, pieces and `scatter`.
 
+### Surfaces, characters and motion (V7)
+Asked for on 2026-12-07: "Now do the bump map and whatever else is remaining", the rest of a list of twenty
+modeling gaps: texture coordinates on custom meshes, a bump map, the smooth merge, keyframes with a path and camera
+motion, a skeleton with skinning, inverse kinematics and spring bones, sculpt brushes, an animated GLB and a video.
+"Build everything now"; the runtime chunk's gate is raised per piece by what it measures (owner, 2026-12-07).
+- A `custom` geometry takes `uvs`, one `[u, v]` per vertex. The generators give them: a ring repeats its first
+  vertex at its end with u 1, the seam a texture wraps round at, so loft, revolve and the round `customOf` meshes have
+  one more vertex per ring. `mirror` copies them; `combine` keeps them when every input has them; an operation that
+  keeps the vertex count keeps them, any other drops them. A custom mesh with uvs draws `material.map`; one without
+  is `no_uvs` as before.
+  The renderer averages smooth normals across vertices at the same place, and a pick takes every vertex at the place
+  of a picked one, so a seam neither shades as a line nor tears when moved.
+- `material.bumpMap` is a stored greyscale picture read as a linear texture, scaled by `bumpScale` (0 to 10).
+- Logic functions `sculpt(geometry, dab | dabs)` (raise, lower, smooth, pinch with a falloff), `displace(geometry,
+  amount, scale?, seed?)` (seeded value noise along the normals) and `blend(pieces, { smooth?, cell? })` (spheres,
+  boxes and capsules joined by a smooth minimum and meshed by surface nets, coarsened to the `polyMesh` limits).
+- `edit.mode` `sculpt` with `edit.brush` makes a drag across an interactive custom mesh one stroke: the renderer
+  collects the dabs on the surface (at most `MAX_STROKE_DABS`) and gives them once on release; the controller applies
+  them with core's `sculptDab` and records one history step. Nothing is drawn while the stroke is held.
+- A mesh's `skin` (bones with `parent`, `head`, `tail`, at most 32) and `pose` (degrees per bone) deform it on the
+  CPU: each vertex follows its two nearest bone segments, weighted by inverse distance to the fourth power, and a bone
+  turns about its head in its parent's posed frame (`posedBones` states the convention, which the renderer
+  follows). `springs` makes bones lag and swing into their pose, stepped by the scheduler and settled under reduced
+  motion. `reach(skin, pose, chain, target)` is inverse kinematics by cyclic coordinate descent.
+- `animate` `keyframes` blends `position`, `rotation`, `scale`, `target` and `pose` between keys; `path` moves a
+  node along points (a Catmull-Rom curve with `smooth`) at an even speed, `face` turning it along the way. A camera
+  plays both.
+- `exportRequest` `{ animated: true }` samples the scene's motion at 30 frames a second over its longest animation
+  (at most 10 s) into the GLB: translation, rotation and scale channels per moving mesh, a skinned mesh as a glTF skin
+  with its joints' rotations. `recordRequest` records the canvas with MediaRecorder as a WebM for `seconds` (5 by
+  default, at most 30), stored as the export stores a GLB, answered in `recorded` and the `recorded` event.
+- The guide topics `scene3d-surface` and `scene3d-character`; four pointer lines were shortened so the
+  instructions stay under their cap.
+
 ### The tools and the example (V4)
 - stateui-mcp: a guide topic `scene3d-modeling` (custom geometry, `edit`, the operations, writing `geometry` from a
   tool, the limits); `ui_interact` already presses, holds keys and drags gizmo handles.
@@ -194,6 +228,8 @@ tapered legs, a lamp shade, a game piece. Modeling tools start from a box and pu
 5. **V5, generators**: loft, revolve, customOf, mirror and combine as logic functions; the `mirror` operation.
 6. **V6, shaping and staging**: loft `up` and `twist`, pieces, `scatter`, `backgroundImage`, pictures in
    `ui_state_get`, the `scene3d-staging` topic.
+7. **V7, surfaces, characters and motion**: uvs, the bump map, sculpt, displace, blend, skeletons, springs, IK,
+   keyframes, paths, camera motion, the animated GLB, the video, two guide topics.
 
 ## Decisions
 - **Geometry in state, not a file** (owner, 2026-11-23): a mesh syncs, links and undoes like any value, and logic can
@@ -227,6 +263,12 @@ tapered legs, a lamp shade, a game piece. Modeling tools start from a box and pu
   and the bare `mirror` fits under the gate unraised.
 - **Pointer picking only**: as with the gizmo, a keyboard user edits through fields beside the scene or the
   operations' buttons; vertices have no proxy buttons.
+
+- **The chunk gate rises per piece** (owner, 2026-12-07): V7's renderer work raised it by what each piece measured,
+  as named constants in `runtime-chunk/build.test.ts`.
+- **CPU skinning, sculpting outside the chunk**: posed vertices are written into the mesh's geometry, so picks,
+  bounds and the export see the posed shape (a pick on a posed mesh hits the deformed surface). The sculpt brush runs in
+  the controller through core, because stateui-3d must not depend on stateui-app.
 
 ## As built
 V1, 2026-11-23:
@@ -320,6 +362,31 @@ V6, 2026-12-07:
   the instructions under their cap. stateui-mcp: `test/glbUpload.test.ts` ("should return a stored picture at the
   path as an image"), the topic in `src/infrastructure/mcp/instructions.test.ts` and `test/toolSet.test.ts`.
 
+V7, 2026-12-07:
+- stateui-app: `uvs` in `CustomGeometry` and `isPolyMesh`; the generators', `mirror`'s and `combine`'s uvs;
+  `src/core/geometry/sculpt.ts` (`sculptDab`, `SCULPT_BRUSHES`, `vertexNormals`); `sculpt`, `displace`, `blend`,
+  `posedBones`, `reach`, `MAX_SCULPT_DABS`, `MAX_BLEND_PIECES`, `BLEND_KINDS`, `MAX_REACH_ITERATIONS` in
+  `src/core/logic/meshes.ts`; the `skin` and `pose` validators (`isSkin`, `isPose`, `BONE_NAME`, `MAX_SKIN_BONES`).
+  Tests: `src/core/logic/meshes.test.ts`, `src/core/geometry/sculpt.test.ts`, `src/core/shape/validators.test.ts`.
+- stateui-3d: `uvs` in `src/geometries.ts`; `bumpScale` (`src/materials.ts`); `bumpTarget`, `setMaterialMaps`,
+  `releaseMaterialMaps`, `asksForMaps` (`src/textures.ts`), used by `src/scene.ts` and `src/instances.ts`;
+  `keyframes`, `path`, camera animation and `Animations3d.sample` (`src/animate.ts`); `src/skinning.ts`
+  (`MeshSkin`, `readSkin`, `readPose`, `readSprings`, `skinWeights`); the sculpt stroke and `onSculpt`,
+  `exportGlb({ animated })` and the spring task (`src/scene3d.ts`); `sculpt` in `EDIT_MODES` (`src/edit.ts`);
+  `writeGlb` with frames, skins and animations (`src/glbWriter.ts`). Tests: `src/geometries.test.ts`,
+  `src/animate.test.ts` ("keyframes and path"), `src/skinning.test.ts`, `src/glbWriter.test.ts` ("writeGlb with
+  frames"), `src/scene3d.browser.test.ts` (a skinned mesh's bounds), `test/texture.browser.test.ts` (uvs, bump map).
+- stateui-components: `uvs`, `bumpMap`, `bumpScale`, `edit.brush`, `skin`, `pose`, `springs` in
+  `mesh.state.json`; `keyframes` and `path` in `src/shared/shape/motion3d.json`; `recordRequest`, `recorded`
+  in `scene3d.state.json`; `src/shared/scene3d/sculpt.ts`, `src/shared/scene3d/recording.ts`
+  (`SceneRecording`), the animated request in `glbExport.ts`, uvs kept in `editRequest.ts`, the controller's
+  `onSculpt` and recorder. Tests: `src/shared/scene3d/sculpt.test.ts`, `src/shared/scene3d/editRequest.test.ts`,
+  `test/graphics3d.test.ts`.
+- statenet: the topics `scene3d-surface` and `scene3d-character` (`src/stateui/infrastructure/mcp/guide.ts`).
+  stateui-mcp: the topics in `src/infrastructure/mcp/instructions.test.ts` and `test/toolSet.test.ts`.
+- The runtime chunk is 202,710 bytes gzipped. The gate was raised by `MAPS_MOTION_GZIP_BYTES` (1,306),
+  `SKINNING_GZIP_BYTES` (1,763) and `SCULPT_EXPORT_GZIP_BYTES` (1,964). The video recorder runs outside it.
+
 ## Rules and Constraints
 - Nothing is written while a handle is held; one `geometry` write per edit, on release or per operation.
 - A mesh that is not `custom`, and a custom mesh whose `edit.mode` is `none`, behaves as before.
@@ -328,6 +395,8 @@ V6, 2026-12-07:
 - The history stays in the page: undo is never written to state, never a request, and never undoes another person's
   change.
 - The operations are pure, free of DOM and three.js, and outside the runtime chunk.
+- A sculpt stroke and a skinned pose write nothing per frame: a stroke writes `geometry` once on release, and a pose
+  or spring never writes state.
 - The generators are pure, free of DOM, three.js and Node, in stateui-app `/core`'s logic; they throw rather than return a
   geometry past the limits, and their messages name inputs, never values. `scatter` is seeded, never random.
 - `ui_state_get` shows only a picture type of the stream store, under its size cap, and never a URL.
