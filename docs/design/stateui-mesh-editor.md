@@ -181,12 +181,13 @@ motion, a skeleton with skinning, inverse kinematics and spring bones, sculpt br
 - `material.bumpMap` is a stored greyscale picture read as a linear texture, scaled by `bumpScale` (0 to 10).
 - Logic functions `sculpt(geometry, dab | dabs)` (raise, lower, smooth, pinch with a falloff), `displace(geometry,
   amount, scale?, seed?)` (seeded value noise along the normals) and `blend(pieces, { smooth?, cell? })` (spheres,
-  boxes and capsules joined by a smooth minimum and meshed by surface nets, coarsened to the `polyMesh` limits).
+  boxes and capsules joined by a smooth minimum and meshed by surface nets, each vertex moved onto the smooth surface, coarsened to the `polyMesh` limits).
 - `edit.mode` `sculpt` with `edit.brush` makes a drag across an interactive custom mesh one stroke: the renderer
   collects the dabs on the surface (at most `MAX_STROKE_DABS`) and gives them once on release; the controller applies
   them with core's `sculptDab` and records one history step. Nothing is drawn while the stroke is held.
 - A mesh's `skin` (bones with `parent`, `head`, `tail`, at most 32) and `pose` (degrees per bone) deform it on the
-  CPU: each vertex follows its two nearest bone segments, weighted by inverse distance to the fourth power, and a bone
+  CPU: each vertex follows its two bones of most weight (inverse distance to the segment to the fourth power, which a
+  child bone passes to its parent before its head and over the first 30% of its length, so a joint bends, not tears), and a bone
   turns about its head in its parent's posed frame (`posedBones` states the convention, which the renderer
   follows). `springs` makes bones lag and swing into their pose, stepped by the scheduler and settled under reduced
   motion. `reach(skin, pose, chain, target)` is inverse kinematics by cyclic coordinate descent.
