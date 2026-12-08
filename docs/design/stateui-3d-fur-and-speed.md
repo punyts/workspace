@@ -10,6 +10,9 @@ inside the app's iframe first, "Assert that changing rotation or position does n
 "tell me if it doesn't fit rather than raising the limit on your own". Later, on the lag: "the state system allows
 you to update an entire object", so a machine can write one object where it writes many paths.
 
+Asked for on 2026-12-08, of a skinned dog's coat: "Make the shaggy coat not cover his eyes, and make the hair more
+realistic".
+
 ## The lag
 
 The sculpt app (a walking dog, about 25 state changes a second from its machines) drew at a median of 125 ms a
@@ -46,12 +49,20 @@ differing `geometry`, `material` or shadow flags as `SUI-RUN-DRAW`; it still rep
 
 ## Fur
 
-`material.fur` `{ length, density, curl, shells, color, tipColor }`: `length` in scene units (0 to 10, 0.05),
-`density` strands a unit (1 to 1,000, 60), `curl` 0 to 1 (0), `shells` 8 to 32 (16), `color` at the root (the
-material's colour when unset) and `tipColor` at the tips (the root's when unset). The shells are one `InstancedMesh`
-of the mesh's geometry, one instance per shell, so a fur is one draw. Its `MeshStandardMaterial` is patched in
-`onBeforeCompile`: shell `i` (`gl_InstanceID`) moves out along the normal by `length * (i + 1) / shells` with a slight
-droop, and a pixel is discarded where the strand height in a 64 by 64 noise texture is below the shell's height.
+`material.fur` `{ length, density, curl, droop, bones, shells, color, tipColor }`: `length` in scene units (0 to 10,
+0.05), `density` strands a unit (1 to 1,000, 60), `curl` 0 to 1 (0), `droop` 0 to 1 (0.3), `bones` a bone name to a
+scale 0 to 1, `shells` 8 to 32 (16), `color` at the root (the material's colour when unset) and `tipColor` at the
+tips (the root's when unset). The shells are one `InstancedMesh` of the mesh's geometry, one instance per shell, so a
+fur is one draw. Its `MeshStandardMaterial` is patched in `onBeforeCompile`: shell `i` (`gl_InstanceID`) moves out
+along the normal by `length * furScale * (i + 1) / shells` and down by `droop` times the square of its height.
+- **Strands.** Each cell of the strand grid holds one round strand: its height from a 64 by 64 noise texture, its
+  centre moved off the grid by a hash. It tapers to a point at its height, so a pixel shows where it is within the
+  strand's radius on that shell. A strand goes from root to tip colour along its own length, is darker near the skin
+  and a little lighter or darker than its neighbours. A strand was a square texel shaded by shell, which read as sand.
+- **Length by bone.** `furScale` is a vertex attribute of the geometry, 1 unless `bones` names bones of a skinned
+  mesh: then each vertex grows the weighted sum of its bones' scales, from the skin's binding, so a dog's face
+  (`snout`, `neck`) is clipped short under a long coat and the eyes show. It is made again only when the geometry, the
+  skin's binding or the bones change, never per pose.
 `curl` turns the lookup in a spiral as the shell rises. The noise is made in code from a fixed seed, so there is no
 image file. The lookup is planar on the axis the surface faces most, which is cheaper than triplanar blending. The
 shells are not hit by rays, cast no shadow and are not exported to GLB.
@@ -82,7 +93,13 @@ shells are not hit by rays, cast no shadow and are not exported to GLB.
   and freeing, not hit by rays), `src/transform.test.ts` (a walking dog over 20 steps rebuilds no geometry, counted
   with a spy on `createGeometry`).
 - stateui-components `components/atoms/mesh/mesh.state.json`: `material.fur`. `src/shared/scene3d/repeat.ts`:
-  `LOOK_PROPERTIES` left out of `mixedProperties`. Tests: `test/graphics3d.test.ts` (the `fur` fields, bounds
+  `LOOK_PROPERTIES` left out of `mixedProperties`.
+- Fur strands, droop and bones (2026-12-08): stateui-3d `src/fur.ts` (`furScales`, `FurSkin`, the strand shader, the
+  `furScale` attribute), `src/scene.ts` (`fur`, drawn again after the skin changes). stateui-components
+  `mesh.state.json` (`droop`, `bones`). statenet `guide.ts` (the fur line). Tests: stateui-3d `src/fur.test.ts`
+  (bounds, `furScales`, the attribute on a skinned mesh), stateui-components `test/graphics3d.test.ts`. The gate rose by
+  the measured 438 bytes (`FUR_STRANDS_GZIP_BYTES`, owner's per-piece rule of 2026-12-07); the chunk is 205,595 bytes
+  gzipped. Tests: `test/graphics3d.test.ts` (the `fur` fields, bounds
   refused), `src/shared/scene3d/repeat.test.ts`, `test/composites/scene3d-repeat.browser.test.ts`.
 - The runtime chunk gate rose by what looks (398 bytes gzipped) and fur (1,091) added: `LOOKS_FUR_GZIP_BYTES` = 1,489
   in stateui-3d `runtime-chunk/build.test.ts` (owner, 2026-12-07: "Raise the gate"). The chunk is 204,576 bytes of
