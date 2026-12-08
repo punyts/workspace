@@ -271,7 +271,13 @@ These were built as recommended and accepted as built (owner, 2026-12-01: "Accep
     the node the record goes to is there.
   - The statenet view (statenet relay) has no `/paths`: the page sends `GET`/`POST /streams/<steps>` as relay requests,
     which the MCP server maps onto the owner's test run of the page's app. A relay message carries a whole file, so a
-    read is at most 32 MiB; every statenet view is the owner's, so none is look-only.
+    read is at most 32 MiB; every statenet view is the owner's, so none is look-only. A media player needs a URL, which
+    the relay cannot give, so the shared server (`stateui-mcp daemon`) answers `GET`/`HEAD /streams/<app>/<steps>` over
+    HTTP on its loopback port as `/paths` does (byte ranges, inline, the file policy; `src/config/streamRoute.ts`), the
+    view page's Vite server forwards its own `/streams/` there, and the page names `/streams/{app}` in `data-streams`,
+    which becomes the view's `data-paths`: the runtime's `streams` URL is then of the page's origin, which the runtime
+    policy's `media-src` and `img-src` allow. The route has no grant, like the rest of the loopback dev view. Asked for
+    on 2026-12-07: "Yes, fix it here" (that stored sounds play in the preview). Test: `streamRoute.test.ts`.
   - Seeds carry streams in `streams/<hash>`; the showcase seed (`seed/3`) holds `landscape.png` and `box.glb` as
     records with their bytes, and `installStarters` puts them in the new owner's store. stateui-mcp's
     `installSeedOwners` (seed owners in a local data folder) reports a seed owner with streams and leaves it out.
