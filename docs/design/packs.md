@@ -155,6 +155,50 @@ Files: statenet `src/seed.ts` (`SEED_OWNERS.images`, `builtSeedDirOf`, `installe
 (the sample is the build, its pixels are the recipes', releases and licences, search by alt text, a pack take),
 statenet `src/seed.test.ts`, statenet-server `src/storage/ownerNumbers.test.ts`.
 
+### As built: the icons org
+Built 2026-12-08. The defaults taken, as the owner was not asked: the icons org takes the whole Tabler set now (4,825
+icons, `brand-*` left out); an app takes every free pack of the icons org, as there is no per-app pack choice yet;
+the six alias names (`close`, `delete`, `warning`, `error`, `success`, `info`) are icons of their own in the core
+pack, drawn like their Tabler target, which their tags name.
+
+- **Icon parts.** `icons` is a part kind (`PART_KINDS`, seed key `icon`, versioned, linked, taken, searched): a body
+  `{ category?, tags?, outline, filled? }` checked by `iconPartProblems` (stateui-app `core/icons/appIcons.ts`, up to
+  32 paths, named in lower-case words joined by hyphens). An app body has no `icons` any more; `ui_icons_write` writes the owner's icon parts (`WriteIcons`, one
+  `WritePart` per operation), and `ui_app_create` takes no icons.
+- **Resolution.** `loadPartSource` (statenet `application/partSource.ts`) loads the owner's icon parts whose names
+  appear as a string in the app (or the component or pattern being checked) or any part it reaches, their own before
+  linked ones, up to 256, and `assembleApp` puts them in the document's `icons`, so the
+  validator and the runtime find them first. Other names resolve through the icons org, read in memory from its seed
+  (`readIconSeed`, `stateUiLibrary.ts`) by `StateUiComponentCatalog` (`isIconName`, `iconPaths`, `searchIcons` with
+  a `pack` filter, `iconPacks`). An unknown name still fails validation. `copyAppParts` copies the icon parts an app
+  names with it (a person's editor takes Magnetic's editor icons); a target's own icon of the same name stays.
+- **The org.** `SEED_OWNERS.icons = "7"`, workspace `00000000-0000-4000-8000-000000000007`, address name `icons`,
+  public, installed at start beside owners 4 to 6. `npm run icons:build -w @punyts/stateui-mcp`
+  (`scripts/buildIconSeed.mjs`, `scripts/icons/tabler.mjs`, `scripts/icons/convert.ts`) writes `statenet/seed/7`
+  through `ui_icons_write`, `ui_bundle_write` and `ui_version` from the pinned `@tabler/icons` devDependency: 4,831
+  icons and 41 packs, `core` (78) and `tabler.<category>` (40), each `terms: { licence: "free", credit }` crediting
+  Tabler (MIT; the licence is in `scripts/icons/LICENSE-tabler-icons`). `icons:check` fails when the seed is stale.
+- **Out of code.** stateui-components no longer builds `dist/icons.json` or exports the icon name helpers; its build
+  reads the core pack from `statenet/seed/7` (`scripts/core-icons.ts`, `PUNYTS_ICON_SEED` overrides the folder),
+  fails when a name of `CORE_ICON_NAMES` is not in it, and embeds it in `icons/core.js`. `ui_icons_list` lists the
+  owner's icons, then the org's, with the packs and their counts when asked for nothing.
+- **Magnetic.** The editor's glyphs are owner 1's icon parts (`magnetic/seed/icon`), written by `system:build`.
+- **Install cost.** A fresh database installs owner 7's 4,872 namespaces at first start, before the server listens:
+  measured 341 s on the development Postgres (the library's 2,523 take 100 s; a whole first start, 470 s). The time is
+  spent waiting on Postgres, about 70 ms a namespace, rising with the size of the seed. Later starts compare the seed's
+  hash and skip it. statenet-server's full-server tests wait up to twenty minutes, and stateui-mcp's `library.test.ts`
+  installs every seed owner but this one. A deploy to a fresh database, and the e2e suite's server, pay it too; a faster
+  seed install is needed before the next deploy.
+- **Not done.** Removing an owner icon an app names is not refused (`partReferences` has no icon references); the app's
+  next write reports the name. The host does not cap the org icons it sends at the runtime's 256.
+- **Storage.** stateui-pg's baseline `0001_workspace.sql` CHECK lists take `icons`, and statenet-pg's
+  `0001_edge.sql` the owner-7 row, both changed in place: a local database needs a reset.
+- Tests: stateui-mcp `test/icons.test.ts` (the seed is the build of Tabler as it converts now, packs and terms,
+  releases, semantic names), `test/iconTools.test.ts`, `test/iconConvert.test.ts`,
+  `src/infrastructure/StateUiComponentCatalog.test.ts`; stateui-components `test/icons/iconPixels.browser.test.ts`
+  (the core pack draws like Tabler's SVGs), `test/atoms/icon.test.ts`, `test/catalog.test.ts`; stateui-app
+  `assemble.test.ts`, `blueprint.test.ts`; statenet `seed.test.ts`; statenet-server `ownerNumbers.test.ts`.
+
 ### Sold and leased packs (later)
 Owners will sell or lease packs of their own parts. The terms grow:
 - `licence: "sale"` with a price: a buyer may copy the parts and keep them.
@@ -227,6 +271,7 @@ Left open: five of the 22 screen patterns read datasets by default (`bagAndCheck
 `productDetail`, `signInForm`) and are left out of `universal.screen.preview`, which has no sample data.
 
 ## For the owner
-- Whether the icons org takes the whole Tabler set now, or only the core and the icons apps already use.
+- Whether the icons org keeps the whole Tabler set (taken by default, 2026-12-08), or only the core and the icons apps
+  use; and whether an app should choose the icon packs it takes.
 - Which image sources to start from: public-domain museum and government collections (CC0), images we generate, or
   both.

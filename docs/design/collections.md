@@ -28,7 +28,7 @@ stores them is its own concern ([statenet-media.md](statenet-media.md), "Every b
 |---|---|---|---|---|
 | Components | code | `stateui-components/components/<group>/<kebab>/` | 125: atoms 42, molecules 48, composites 35 | `ui_components_search`; a node names the component; the controller runs in the browser |
 | Screen patterns | the library (owner 4), plus owner parts | `stateui-mcp/scripts/library/screens/`, the `universal.screen.bundle` pack; an owner's own through `ui_pattern_write` | 22 screen trees with slots and params | `ui_patterns_search` (own, then the library's released), then `ui_app_create` or `ui_screen_create` |
-| Icons | code, plus an app's own | Tabler in `stateui-components/dist/icons.json` (`scripts/build-icons.ts`); the core subset in `src/icons/coreNames.ts`; an app's own in its body's `icons` (`ui_icons_write`) | 4,825 icons and their aliases | `ui_icons_list`; a node names the icon |
+| Icons | org, owner 7, plus an owner's own | `statenet/seed/7`, `icons:build`; an owner's own as `icons` parts (`ui_icons_write`) | 4,831 icons (Tabler's 4,825 and six semantic names) in 41 packs: `core` and Tabler's 40 categories | `ui_icons_list`; a node names the icon, found in the owner's icons, then the org's |
 | Logic functions and closed lists | code | stateui-app, stateui-3d | built-ins (`loft`, `reach`, `route`, `random`…), layouts, commands, tokens | named in expressions and nodes; a name outside a list is refused |
 | Library | org, owner 4 | `statenet/seed/4`, `library:build` | 167 free packs (`terms` on every bundle; 17 carry a CC BY credit), among them `universal.screen` (22 patterns) and `universal.composed` (8 composed components); 523 models, 399 reference sets, 158 logic modules, 52 lenses, 801 components, 424 datasets | search across kinds; a take brings what a part needs |
 | Themes | org, owner 5 | `statenet/seed/5`, `themes:build` | 126: facets (palette 23, typography 20, shape 20, elevation 19, spacing 10, motion 7, material 4) and whole themes (23), in 10 free packs (one per facet kind and per group of whole themes) credited per source | the presets of `ui_theme_create`; a theme names one facet per kind |
@@ -39,7 +39,7 @@ Owners 1 to 3 are not collections: the system seed (Magnetic's pages), the demo 
 ## What moves from code to state
 | From | To | Kept in code |
 |---|---|---|
-| Tabler icons | the icons org (7), as `icon` parts in packs | the runtime build embeds the core pack's icons from the seed |
+| Tabler icons | the icons org (7), as `icon` parts in packs (done, 2026-12-08) | the runtime build embeds the core pack's icons from the seed |
 | Screen patterns | the library, as pattern parts (done, 2026-12-08) | the pattern format and its checks |
 | Composed components in `components/composed/` | the library, as composed component parts (done, 2026-12-08) | nothing |
 
@@ -48,7 +48,7 @@ Components, the runtime, the logic functions, the closed lists and the default t
 ## What we should create
 | Collection | Held in | Contents | Code it needs | State |
 |---|---|---|---|---|
-| Icons | org, owner 7 | Tabler by category, the core pack, domain sets drawn by us | icon parts resolved by name at run time; the runtime build reading the core pack | proposed: `packs.md` |
+| Icon domain sets | the icons org | healthcare, laboratory, logistics, farming icons drawn by us | none: icon parts and packs exist | not designed |
 | Images | org, owner 8 | CC0 and public-domain photos, illustrations, backgrounds and textures: each an `image` record of metadata and its bytes in state as blocks | a lossy `webp` block value and a per-image block size; a seed built from a manifest, not git | proposed: `packs.md` |
 | Scene | org, owner 9 | rig figures, clips, controllers, prop kits, light rigs, camera moves | `RIG_FAMILIES` and its checks, `rig` and `sockets` on composed parts | designed: `scene-org.md` |
 | Material facets | the themes org | the `material` facet and a few material themes | the facet, its tokens, token references in a mesh's `material` | decided (owner, 2026-12-08) |
@@ -60,7 +60,5 @@ Components, the runtime, the logic functions, the closed lists and the default t
 ## Gaps in what we have
 - The library's design lists `locale` parts in every bundle, but `statenet/seed/4` holds none: its texts are English
   only.
-- An app's own icons live in its body's `icons`, not as `icon` parts, although `icon` is a seed key. The icons org
-  needs `icon` parts first.
 - Currencies, languages, time zones and units are spread across subject bundles (`universal.contactMechanism.country`,
   `universal.quantity`). Check what exists before planning more.
