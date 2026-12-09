@@ -7,8 +7,8 @@ theme (colors, etc.) I'm thinking we can do the same for 3D. We have skeletons f
 could be generic blocks we can use for 3D animation." Then: "Draft the 3D doc".
 
 ## Design
-The scene org is a new public seed owner, 7 (`SEED_OWNERS.scene`, address name `scene`), beside the library (4), the
-theme org (5) and the shapes org (6). Like the shapes org it holds parts of kinds that exist (`component`, `data`,
+The scene org is a new public seed owner, 9 (`SEED_OWNERS.scene`, address name `scene`), beside the library (4), the
+theme org (5), the shapes org (6), the icons org (7) and the images org (8). Like the shapes org it holds parts of kinds that exist (`component`, `data`,
 `model`, `logic`, `theme`), built through the tools, and adds no code repo. Versions, linking, search and the library's
 take work for it as for the other orgs.
 
@@ -105,10 +105,16 @@ group `material` holds named sets of tokens: `material.wood.color`, `material.wo
 `material.wood.metalness`, and the same for metal, brushedMetal, glass, plastic, rubber, fabric, leather, stone,
 concrete, skin, fur, foliage, water and ground. A colour is a palette role by default (`{color.accent.base}` for
 plastic), so a palette facet recolours them. A mesh's `material` fields take token references, as other components'
-colours and sizes do. The theme org gains a few material facets (natural, toy, industrial, night).
+colours and sizes do. The theme org gains a few material facets (natural, toy, industrial, night). A material that
+needs a picture (wood grain, a stone bump map) takes it from the images org's texture pack (`packs.md`).
+
+### Packs
+The org ships its parts as free packs (`packs.md`): one per rig family (its figures, clips and controller), one per
+prop kit, and one for staging. Taking the biped pack gives an app the figures, the clip dataset and the walker in one
+take.
 
 ### Build
-`npm run scene:build -w @punyts/stateui-mcp` builds `statenet/seed/7` through the tools, as `shapes:build` does:
+`npm run scene:build -w @punyts/stateui-mcp` builds `statenet/seed/9` through the tools, as `shapes:build` does:
 `scripts/scene/<family>.mjs` defines a family's figures and clips, `scripts/scene/<kit>.mjs` a kit's props. The build
 renders a sheet per family (`sheet-<family>`: each figure playing each clip, in a validated app) and per kit, and with
 `--sheets <dir>` saves `ui_screenshot`s of them for review.
@@ -124,7 +130,7 @@ renders a sheet per family (`sheet-<family>`: each figure playing each clip, in 
 2. `rig` and `sockets` on `ComposedPart`, written by `ui_composed_write`.
 3. The `material` facet in `FACET_GROUPS`, its tokens in `tokens.default.json`, and token references in a mesh's
    `material` (stateui-components and stateui-3d). The runtime chunk's gate is measured for it.
-4. `SEED_OWNERS.scene` and owner 7 wherever owner 6 was added (statenet, statenet-pg, statenet-server).
+4. `SEED_OWNERS.scene` and owner 9 wherever owner 6 was added (statenet, statenet-pg, statenet-server).
 
 Everything else is data the build writes.
 
@@ -137,7 +143,8 @@ Everything else is data the build writes.
 - Colours, roughness and metalness come from theme tokens, never literal values.
 - No character, creature or prop copied or traced from a game, film, vendor asset pack or another tool; every mesh and
   clip is made by the build from parameters.
-- The org is built only by `scene:build`; a part of seed 7 not made by it fails the seed test.
+- The org is built only by `scene:build`; a part of seed 9 not made by it fails the seed test, until an account takes
+  the org over (`packs.md`). No part may depend on being built by the script.
 - Clips are skeletal. Physics, cloth, audio and moving a clip from one family to another are out of scope.
 
 ## Decisions

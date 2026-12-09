@@ -3,52 +3,61 @@
 Status: reference (2026-12-08). Counts are as of that date.
 
 Asked for on 2026-12-08: "Let's get a list of these "collections" that we have and that we should create, how they are
-stored, and how they operate (state, code, etc)".
+stored, and how they operate (state, code, etc)". Then, the same day: "I would like to get as much out of code and into
+state as seed data as we can", which [packs.md](packs.md) designs.
 
-## Two ways a collection is held
-A collection is either **code** or **state**.
+## Code, orgs and packs
+A collection is held either in **code** or in an **org**. The direction is that only behaviour and closed lists stay
+in code, and all content moves into orgs (owner, 2026-12-08; `packs.md`).
 
-- A **code catalog** lives in a library repo, ships in the runtime, and is named by agents and apps directly
-  (`"component": "button"`, an icon name, a pattern name). Changing it is a code change: tests, a CHANGELOG entry, a
-  push of `develop`. Owners cannot change it, but some catalogs let an owner add parts of their own beside it.
-- A **seed org** is a public seed owner whose tree holds parts of the existing kinds (`SEED_KEYS`: `component`,
-  `model`, `logic`, `reference`, `lens`, `theme`, `locale`, `icon`, `bundle`, `data`). A script in stateui-mcp builds
-  it through the MCP tools and commits it as JSON under `statenet/seed/<owner>/<kind>/`, with embeddings in
-  `<owner>.embeddings.json`. The edge installs it into Postgres at start, and a changed part is released at its next
-  version. Owners find its parts with `ui_parts_search` (`library: true`) and take them with `ui_version take`, either
-  linked (following the org's releases) or copied into their own tree. A seed org adds no code: it is limited to
-  what the part kinds and the components can already express.
-
-New collections should be seed orgs, unless the blocks need behaviour the runtime does not have.
+- **Code** lives in a library repo and ships in the runtime. Apps and agents name its items directly
+  (`"component": "button"`). Changing it means a code change and a release.
+- An **org** is a public owner (reserved number, address name) whose tree holds parts of the existing kinds
+  (`SEED_KEYS`). A stateui-mcp script builds it through the tools and commits it as JSON under
+  `statenet/seed/<owner>/`, and the edge installs it at start. People find its parts with `ui_parts_search`
+  (`library: true`) and take them with `ui_version take`, linked (following the org's releases) or copied. An account
+  can later take an org over and curate it through the tools.
+- A **pack** is a `bundles` part with `terms`: the parts a taker gets in one take. The global orgs' packs are free;
+  owners will later sell or lease their own.
 
 ## What we have
-| Collection | Held as | Where | What it holds | How it is used |
+| Collection | Held in | Where | Contents | How it is used |
 |---|---|---|---|---|
-| Components | code | `stateui-components/components/<group>/<kebab>/` (state, view, css, controller, locales); `npm run build` | 133: atoms 42, molecules 48, composites 35, composed 8, across nine categories | `ui_components_search` over summaries and purposes; a node names the component; the controller runs in the browser |
-| Screen patterns | code, plus owner parts | `stateui-components/patterns/screen/<name>/<name>.pattern.json`; an owner's own through `ui_pattern_write` | 22 screen trees with slots and params (bottom tabs, master-detail, dashboard, checkout and so on) | `ui_patterns_search`, then `ui_app_create` or `ui_screen_create` with the pattern and params |
-| Icons | code, plus owner parts | Tabler, built into `stateui-components/dist/icons.json` by `scripts/build-icons.ts`; the core subset in `src/icons/coreNames.ts`; an owner's own with `ui_icons_write` (kind `icon`) | 4,825 icons and their aliases | `ui_icons_list`; a node names the icon; an unknown name fails validation |
-| Logic functions and vocabularies | code | stateui-app (`LOGIC_FUNCTIONS`, layouts, commands, tokens, `BONE_NAME`), stateui-3d (generators) | built-ins such as `loft`, `revolve`, `reach`, `route`, `heading`, `random`; the closed lists | called by name in expressions; a name outside a list is refused |
-| The library | seed org, owner 4 | `statenet/seed/4`, built by `npm run library:build -w @punyts/stateui-mcp` from `stateui-mcp/scripts/library/` | 165 bundles (universal, common, business, 15 industries, 8 sciences, personal): 523 models, 399 reference sets, 158 logic modules, 52 lenses, 801 components (screens, previews, composed), 424 datasets, 1 theme | search across every kind; a take brings a part with what it needs (a screen its model, a model its reference sets) |
-| The theme org | seed org, owner 5 | `statenet/seed/5`, built by `themes:build` from `stateui-mcp/scripts/themes/` | 122 theme parts: facets (palette 23, typography 20, shape 20, elevation 19, spacing 10, motion 7) and whole themes (editor 12, shadcn-style 8, platform 3) | the presets of `ui_theme_create`; a theme names one facet of each kind (`theme-facets.md`) |
-| The shapes org | seed org, owner 6 | `statenet/seed/6`, built by `shapes:build` from `stateui-mcp/scripts/shapes/` | 405 diagram shapes in 19 notations, each a composed component with anchors | search, then place in a `drawing`; colours are theme tokens (`shapes-org.md`) |
+| Components | code | `stateui-components/components/<group>/<kebab>/` | 133: atoms 42, molecules 48, composites 35, composed 8 | `ui_components_search`; a node names the component; the controller runs in the browser |
+| Screen patterns | code, plus owner parts | `stateui-components/patterns/screen/`; an owner's own through `ui_pattern_write` | 22 screen trees with slots and params | `ui_patterns_search`, then `ui_app_create` or `ui_screen_create` |
+| Icons | code, plus an app's own | Tabler in `stateui-components/dist/icons.json` (`scripts/build-icons.ts`); the core subset in `src/icons/coreNames.ts`; an app's own in its body's `icons` (`ui_icons_write`) | 4,825 icons and their aliases | `ui_icons_list`; a node names the icon |
+| Logic functions and closed lists | code | stateui-app, stateui-3d | built-ins (`loft`, `reach`, `route`, `random`…), layouts, commands, tokens | named in expressions and nodes; a name outside a list is refused |
+| Library | org, owner 4 | `statenet/seed/4`, `library:build` | 165 bundles: 523 models, 399 reference sets, 158 logic modules, 52 lenses, 801 components, 424 datasets | search across kinds; a take brings what a part needs |
+| Themes | org, owner 5 | `statenet/seed/5`, `themes:build` | 122: facets (palette 23, typography 20, shape 20, elevation 19, spacing 10, motion 7) and whole themes (23) | the presets of `ui_theme_create`; a theme names one facet per kind |
+| Shapes | org, owner 6 | `statenet/seed/6`, `shapes:build` | 405 shapes in 19 notations | search, then place in a `drawing` |
 
-These seed owners are products or examples, not collections to take from: the system seed (owner 1, `magnetic/seed`,
-Magnetic's own pages), the demo (2) and the showcase (3, regenerated by `showcase:build`, one example per component).
+Owners 1 to 3 are not collections: the system seed (Magnetic's pages), the demo and the showcase.
+
+## What moves from code to state
+| From | To | Kept in code |
+|---|---|---|
+| Tabler icons | the icons org (7), as `icon` parts in packs | the runtime build embeds the core pack's icons from the seed |
+| Screen patterns | the library, as component parts | the pattern format and its checks |
+| Composed components in `components/composed/` | the library, as composed component parts | nothing |
+
+Components, the runtime, the logic functions, the closed lists and the default token tree stay in code.
 
 ## What we should create
-| Collection | Held as | What it holds | Code it needs | State |
+| Collection | Held in | Contents | Code it needs | State |
 |---|---|---|---|---|
-| The scene org | seed org, owner 7 | rig families' figures, clips, the walker, flyer and swimmer controllers, prop kits with sockets, light rigs, camera moves | `RIG_FAMILIES` and its checks, `rig` and `sockets` on composed parts, the seed owner | designed: `scene-org.md` |
-| Material facets | theme org parts | a `material` facet: wood, metal, glass, fabric, skin and others, as tokens; a few facets (natural, toy, industrial, night) | the facet in `FACET_GROUPS`, the default tokens, token references in a mesh's `material` | decided as a facet (owner, 2026-12-08); part of the scene org's work |
-| Game kits | library bundles (`universal.game.*`) | boards (square, hex), card decks, dice, turn order, score, inventory, timers, as components, logic, reference sets and data | none expected: the game loop, keys and `random` exist | not designed |
-| Domain icons | seed org, or library `icon` parts | symbols Tabler lacks, by industry and work type, drawn by us as the shapes are | none: `icon` parts exist | not designed; worth it only where shapes and Tabler both fall short |
-| UI motion effects | code, then theme org parts | named enter, exit and attention effects over the motion facet's timings | effect names in the animation vocabulary, if they are not there | not designed; check the animation vocabulary first |
+| Icons | org, owner 7 | Tabler by category, the core pack, domain sets drawn by us | icon parts resolved by name at run time; the runtime build reading the core pack | proposed: `packs.md` |
+| Images | org, owner 8 | CC0 and public-domain photos, illustrations, backgrounds and textures, as `image` records with stored streams | an object store for the bytes; derived sizes at serve time | proposed: `packs.md` |
+| Scene | org, owner 9 | rig figures, clips, controllers, prop kits, light rigs, camera moves | `RIG_FAMILIES` and its checks, `rig` and `sockets` on composed parts | designed: `scene-org.md` |
+| Material facets | the themes org | the `material` facet and a few material themes | the facet, its tokens, token references in a mesh's `material` | decided (owner, 2026-12-08) |
+| Pack terms | every org | `terms` on bundles: `free` now, `sale` and `lease` later | the field, the credit shown on pages, later the check at take | proposed: `packs.md` |
+| Game kits | the library | boards, card decks, dice, turn order, score, inventory | none expected | not designed |
+| Fonts | an org, later | open-licence fonts a typography facet names | serving fonts from the org | not designed |
+| UI motion effects | the themes org, after code | named enter, exit and attention effects | effect names in the animation vocabulary, if missing | not designed |
 
 ## Gaps in what we have
-- The library design lists `locale` parts in every bundle, but `statenet/seed/4` holds none: the library's texts are
-  English only.
-- Screen patterns are a code catalog of 22, while the library holds 801 components, many of them screens. Whether
-  patterns should become library parts (searchable and versioned like everything else) is open.
-- Reference sets that every app wants (currencies, languages, time zones, units) are spread across subject bundles
-  (`universal.contactMechanism.country`, `universal.quantity`). Check that they exist before planning a separate
-  collection for them.
+- The library's design lists `locale` parts in every bundle, but `statenet/seed/4` holds none: its texts are English
+  only.
+- An app's own icons live in its body's `icons`, not as `icon` parts, although `icon` is a seed key. The icons org
+  needs `icon` parts first.
+- Currencies, languages, time zones and units are spread across subject bundles (`universal.contactMechanism.country`,
+  `universal.quantity`). Check what exists before planning more.
