@@ -193,7 +193,11 @@ motion, a skeleton with skinning, inverse kinematics and spring bones, sculpt br
   motion. `reach(skin, pose, chain, target)` is inverse kinematics by cyclic coordinate descent. `heading(from, to)` is
   the turn about y in degrees that points +z from one floor point to another, so a rule turns a character to where it
   goes and leaves it facing there (asked for on 2026-12-07: "Make him jump on the place you click on the floor"; the
-  floor is `interactive`, its `press` point is the target).
+  floor is `interactive`, its `press` point is the target). `route(from, to, obstacles)` is the run between two floor
+  points past obstacles (`{ at, radius, height }`): one taller than `jump` (0.4) is gone around `clearance` from its edge,
+  through two points beside it; a lower one is jumped, the keys rising over it to its height and `lift` more. It gives
+  keyframes keys a `step` apart, each facing the way it goes, with the length and the stretches in the air (asked for on
+  2026-12-08: "Add some obstacles that he has to jump over or go around").
 - A `group3d` with `bone` (`{ mesh, name }`: a sibling mesh's key and one of its bones) follows that bone: its own
   position, rotation and scale are in the mesh's space at rest, carried by the bone's skin matrix and the mesh's
   transform after every sync and spring frame. Eyes, a nose or a hat put in such a group move with the head.
@@ -386,7 +390,8 @@ V7, 2026-12-07:
 - stateui-app: `uvs` in `CustomGeometry` and `isPolyMesh`; the generators', `mirror`'s and `combine`'s uvs;
   `src/core/geometry/sculpt.ts` (`sculptDab`, `SCULPT_BRUSHES`, `vertexNormals`); `sculpt`, `displace`, `blend`,
   `posedBones`, `reach`, `heading`, `MAX_SCULPT_DABS`, `MAX_BLEND_PIECES`, `BLEND_KINDS`, `MAX_REACH_ITERATIONS` in
-  `src/core/logic/meshes.ts`; the `skin` and `pose` validators (`isSkin`, `isPose`, `BONE_NAME`, `MAX_SKIN_BONES`).
+  `src/core/logic/meshes.ts`; `route`, `ROUTE_DEFAULTS`, `MAX_ROUTE_OBSTACLES`, `MAX_ROUTE_KEYS` in `src/core/logic/route.ts`
+  (test `src/core/logic/route.test.ts`); the `skin` and `pose` validators (`isSkin`, `isPose`, `BONE_NAME`, `MAX_SKIN_BONES`).
   Tests: `src/core/logic/meshes.test.ts`, `src/core/geometry/sculpt.test.ts`, `src/core/shape/validators.test.ts`.
 - stateui-3d: `uvs` in `src/geometries.ts`; `bumpScale` (`src/materials.ts`); `bumpTarget`, `setMaterialMaps`,
   `releaseMaterialMaps`, `asksForMaps` (`src/textures.ts`), used by `src/scene.ts` and `src/instances.ts`;
