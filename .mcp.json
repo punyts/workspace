@@ -6,7 +6,9 @@
         "stateui-mcp/dist/cli.js",
         "shared",
         "--data-dir",
-        "stateui-mcp/data"
+        "stateui-mcp/data",
+        "--mcp-host",
+        "0.0.0.0"
       ]
     },
     "magnetic": {
