@@ -26,7 +26,8 @@ their state, and shadows and the environment are made once.
   the state through the store proxy, `withoutCovered`, two `JSON.stringify` calls and a put, about 240 KB each time,
   25 times a second. The confirmed state now saves at most once per `confirmedSaveEveryMs` (1000 by default): the
   first change after a quiet spell saves at once, later ones in one save at the end of the wait, and `stop` saves
-  what waits. The outbox and local changes still save at once, so nothing the user did is lost on a crash; a crash
+  what waits. The outbox and local changes still save at once, and a standalone client (no authority, so its
+  confirmed state is the user's own changes) saves the confirmed state at once too, so nothing the user did is lost on a crash; a crash
   loses at most a second of the authority's changes, which the authority sends again.
 - **statenet live-view host.** Each write copied and diffed the whole view state. `applyTo` is now copy-on-write:
   it copies only the containers along the written path.
