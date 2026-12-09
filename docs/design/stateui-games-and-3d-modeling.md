@@ -25,7 +25,9 @@ app's **Ridgeline** section (a 3D board game) is the worked example, and its **O
   (the game id and the turn) and every replica agrees. A `scene3d` with `keys` raises `key` for the listed keys, and a
   rule on `$.raised.<scene path>.key` turns each press into a move ([stateui-game-input.md](stateui-game-input.md)).
 - **Time.** `after` gives turn timers and card flip-backs; an `after` transition that stays in its state repeats, which
-  is a slow tick. `debounce` waits for a quiet input.
+  is a slow tick. An `after` may be an expression, read on entering the state, so a timer can come from data (a run
+  times its leaps from the jumps `route` gives; asked for on 2026-12-08: "Play the jump pose when he leaps over
+  obstacles"). `debounce` waits for a quiet input.
 - **Feel.** `transition` eases a piece to its new tile; `animate` (`spin`, `bob`, `pulse`) marks a selection or a win;
   `emissive` materials glow.
 - **Real time.** A `scene3d` that `play`s moves its bodies itself, by `velocity`, held keys and gravity, collides them,
