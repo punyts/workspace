@@ -200,7 +200,8 @@ packs for the library, themes and shapes orgs. Defaults taken without the owner 
 - **Dropped with the code.** The composed components' de/es/fr locale files, the pattern and composed browser suites
   in stateui-components, and the `patterns` section of the built catalog.
 - **Demo seed.** The demo apps place `confirmDialog`, now a composed part of owner 2 (`statenet/seed/2/component/confirmDialog.json`).
-- **Theme packs.** Nine: one per facet kind (`universal.palette.bundle`, typography, shape, spacing, elevation, motion)
+- **Theme packs.** Ten: one per facet kind (`universal.palette.bundle`, typography, shape, spacing, elevation, motion,
+  material)
   and one per group of whole themes (`universal.platform.bundle`, shadcn, editor).
 - **Shape packs.** One per notation, `universal.<notation>.bundle`, 19, with no credit.
 
