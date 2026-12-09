@@ -1,7 +1,8 @@
 # Media and images
 
 Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29), stage 2 (stored streams) built and reviewed
-(2026-11-30); stage 4 (live media) and the stream store's split are on hold for the owner's testing and research (2026-12-01). Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
+(2026-11-30); stage 4 (live media) and the stream store's split were on hold (2026-12-01) and are now taken up by
+"Every byte is state", a redesign proposed on 2026-12-08 and not built. Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
 files, images and media paragraph of [statenet-patterns.md](statenet-patterns.md) ("The first layer").
 
 Asked for on 2026-11-29, when a `file` key was proposed for the first layer: "Do we need file? Isn't a file just data?"
@@ -48,11 +49,7 @@ a download or export is a PNG made in the browser.
 **Too large to be state.** An image is state when an app edits its pixels or shows it small (an avatar, a sketch, an
 icon-sized picture). A photo, a scan, or anything over the size limit is stored media, kept as its encoded file.
 
-Asked for on 2026-12-08: "an image should be a collection of metadata plus the image bytes in state". This changes the
-paragraph above and is not built: a photo becomes state too, in blocks whose value may be `webp:<base64url>` (the
-block encoded lossy on its own), with a block size per image (256 for photos) so the encoding's overhead stays small.
-An image's record holds its metadata beside `width`, `height`, `block`, `pixel` and `pixels`. Stored media is
-then for audio, video, documents and GLB models. The images org is the first user (`packs.md`).
+"Every byte is state" below changes this paragraph: a photo becomes state too, in lossy blocks.
 
 ### Vector images are shapes
 A vector image is a `drawing` tree of shape nodes (`path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`,
@@ -124,6 +121,107 @@ paragraphs, JSON as it is) and no stream is kept.
 | `fileField` | uploads: stream records, or raster images when bound to an image model |
 | `model`, `mesh` | GLB streams |
 
+## Every byte is state (proposed, 2026-12-08)
+Asked for on 2026-12-08: "an image should be a collection of metadata plus the image bytes in state". Then: "audio and
+video should live on state as well. Look, it's all just data, how it's stored doesn't matter, what matters is the speed
+and simplicity of the statenet. That doesn't mean we can't stream the bytes from the statenet. Those bytes live in the
+statenet when they are actively being read."
+
+Nothing here is built. It replaces stored media and live media as designed above. Raster and vector images keep their
+forms, and photos join them.
+
+### One form: bytes at paths
+Every byte an app uses has a statenet path. Where a node keeps those bytes is the node's concern, not the reader's.
+Stored media, the stream store as an address, and a separate transport for live media all go. What remains is state
+in three layouts, chosen by how the bytes are read:
+
+| Layout | For | Pieces | Read in |
+|---|---|---|---|
+| Blocks | raster images, photos among them | `pixels.r<row>.c<col>` | row order, or the blocks in view |
+| Segments in time | audio, video, live media | `segments.s<n>`, each `{ at, bytes }`, `at` in seconds | time order, from the segment that holds a time |
+| Segments in order | documents (PDF, Word, Excel), GLB models, any other bytes | `segments.s<n>`, each `{ at, bytes }`, `at` in bytes | order, or from an offset |
+
+A record holds its metadata beside its pieces, and is a namespace of its own, as a raster image is:
+
+```json
+{ "type": "video/mp4", "codec": "avc1.64001f,mp4a.40.2", "size": 48211000, "duration": 312.4,
+  "width": 1280, "height": 720, "init": "<base64url>",
+  "segments": { "s0": { "at": 0, "bytes": "<base64url>" }, "s1": { "at": 4.004, "bytes": "<base64url>" } } }
+```
+
+- A time segment is one fragment of fragmented MP4 (or WebM) that starts at a key frame, 2 to 6 seconds long. `init`
+  is the initialization segment a player needs first. An order segment is 1 MiB. No segment is over 2 MiB, so each
+  fits in a frame (4 MiB) with room to spare.
+- A photo's blocks may be lossy: `webp:<base64url>`, each block encoded on its own, with a block size per image (256
+  for photos) so the encoding's overhead stays small. The raster limit is raised for photos; 4096 on the longer side
+  is the starting point, to be measured.
+- `bytes` is base64url in a path's value, which is how a reader sees it. The node stores raw bytes.
+
+### The node keeps the bytes in tiers
+A reader never sees a tier:
+- **Hot**: in the node's memory while a reader is subscribed to the record, with the segments ahead of each reader's
+  place. Bytes leave memory when no one is reading them.
+- **Warm**: Postgres, as raw bytes (`bytea`) keyed by owner and content hash. A copy of a record (a take, a move to an
+  org) shares the stored bytes.
+- **Cold**: blob storage by hash, for bytes no one has read in a long time. Added when warm storage needs it, not
+  before.
+
+### The change log carries hashes, not bytes
+A segment, block or `init` value of more than 1 KiB is a **byte value**. The change log, history, undo, instance
+layers and sync record a byte value as its path, hash and size; a reader that needs the bytes reads them from the node
+by path. A video does not pass through `PART_LOG_LENGTH`, an undo of a painted block restores a hash, and a node
+replaying the log replays references. The node keeps bytes while any state, history entry or pending request refers to
+their hash, and collects them after the 24-hour grace, as it collects streams now.
+
+### Reading
+- **Windows.** A reader asks for a window of an ordered map, a starting key and a count (`segments` from `s40`, 8 of
+  them), and receives later appends while it stays subscribed. Seeking is a new window. This is the one new piece of
+  the sync protocol.
+- **In the browser**, `mediaPlayer` feeds `init` and the window's segments to Media Source Extensions
+  (`ManagedMediaSource` on Safari), so the `<video>` or `<audio>` element needs no URL. `image` paints blocks as it
+  does now. `model` and `mesh` read a GLB's segments into one buffer for the loader.
+- **As a URL.** For a download, a PDF viewer, or anything else that needs a URL, the edge serves a record's path,
+  `GET /paths/<owner>/<path>`, joining its segments in order, with byte ranges worked out from the segments' sizes. It
+  checks the same grants as any read of that path.
+
+### Writing
+- **Upload.** The browser sends a file to its node. The node checks the type by magic number, then remuxes it into
+  segments without transcoding: MP4 and MOV with H.264 or HEVC and AAC, WebM with VP9 or AV1 and Opus, MP3, and
+  documents and GLB split by size. A file it cannot remux is refused; transcoding is later work. The node writes the
+  record as a change through the owner's authority, as any write.
+- **Live.** A publisher appends segments as they are made (`MediaRecorder` or WebCodecs in the browser) and sets
+  `live`. Viewers subscribed to the window receive the appends. A recording is the same record once `live` turns off:
+  nothing is converted. Latency is about one segment; calls that need less (WebRTC) are not this design. `playhead`,
+  `viewers`, `markers` and `captions` stay as designed above.
+- **Quota.** An owner's quota counts the bytes of their state, 1 GiB as now; a record is at most 100 MiB until live
+  recordings need more.
+
+### What it removes
+- The stream record (`source: 'sha256:<hex>'`), stream reads by hash, `guardStreamRecords` and `StreamAdmissions`: a
+  record can no longer be made up from a hash, since its bytes come with it.
+- `<owner>/system/streams`, replaced by the node's references from byte values.
+- The relay's `/streams` requests and the dev view's loopback `/streams` route: the view reads state.
+- Seeds' `streams/<hash>` folders: a seed's records carry their bytes.
+- The upload that writes a stream record: an upload writes segments.
+
+`PgStreamStore`'s chunk table becomes the warm tier, and `/paths` stays as the URL view of a record.
+
+### Stages of the redesign
+- R1. Byte values: the log, history and sync by hash; the warm tier; window reads of an ordered map.
+- R2. Photos as lossy blocks; the images org on them (`packs.md`).
+- R3. Media records: remuxing uploads, `mediaPlayer` on Media Source Extensions, the joined URL; GLB and documents as
+  order segments; stream records and their routes removed.
+- R4. Live media: appends, `live`, the hot tier's read-ahead.
+- R5. The cold tier, when warm storage needs it.
+
+### Rules after the redesign
+These replace the first, fourth and sixth rules under "Rules and Constraints" when R3 is built.
+- Every byte an app uses is state at a statenet path; how and where a node keeps it is the node's.
+- The change log, history, undo and sync carry a byte value's path, hash and size, never its bytes.
+- A segment is at most 2 MiB, and the keys of blocks and segments are never integer-like (`s<n>`, `r<n>`, `c<n>`).
+- A hash is never an address: bytes are read by the path that holds them, under its grants.
+- Uploads are remuxed, not transcoded; a type the node cannot remux is refused.
+
 ## Stages
 1. Raster images: the image model and block codec in stateui-app `/core` (DOM-free), row-ordered sends in statenet,
    `image`, `drawImage` and `paintField` on raster paths, browser and agent decoding; `data:` URLs removed.
@@ -145,6 +243,10 @@ paragraphs, JSON as it is) and no stream is kept.
 - Where stream bytes live (the edge's stream store by owner and hash, beside raster images as state) is on hold: "let's put
   this on hold, finish up everything else, and then do some research" (owner, 2026-12-01). Stored streams stay as built
   until then.
+- An image is its metadata plus its bytes in state (owner, 2026-12-08).
+- Audio, video and every other byte live in state: how they are stored does not matter, the statenet's speed and
+  simplicity do; bytes are streamed from the statenet and live in it while they are being read (owner, 2026-12-08).
+  This takes up both holds above.
 
 ## Accepted as built
 These were built as recommended and accepted as built (owner, 2026-12-01: "Accept all as built"); any can still change.

@@ -20,6 +20,9 @@ in code, and all content moves into orgs (owner, 2026-12-08; `packs.md`).
 - A **pack** is a `bundles` part with `terms`: the parts a taker gets in one take. The global orgs' packs are free;
   owners will later sell or lease their own.
 
+Every byte is state too: images, audio, video, documents and models are records at statenet paths, and how a node
+stores them is its own concern ([statenet-media.md](statenet-media.md), "Every byte is state"; owner, 2026-12-08).
+
 ## What we have
 | Collection | Held in | Where | Contents | How it is used |
 |---|---|---|---|---|

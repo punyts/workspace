@@ -90,7 +90,7 @@ An image is state: its metadata and its bytes, together in one record of the ima
 2026-12-08: "an image should be a collection of metadata plus the image bytes in state"):
 `{ title, alt, tags, purposes, focal, colors, source, licence, credit, width, height, block, pixel, pixels }`.
 - The bytes are the raster form of `statenet-media.md`: blocks at `pixels.r<row>.c<col>`, addressed by row and
-  column, sent in row order and drawn as they arrive. No image of the org is stored media.
+  column, sent in row order and drawn as they arrive (`statenet-media.md`, "Every byte is state").
 - A photo's blocks are lossy: a block's value is `webp:<base64url>`, the block encoded on its own, beside the lossless
   `deflate` and the one-colour value. Photos use 256-pixel blocks (`block` is per image), so the encoding's overhead
   per block stays small and a photo is near the size of its whole-file WebP. Icons, swatches and textures that must
@@ -130,7 +130,7 @@ packs exercise the path that paid packs will use.
   redistribution as a collection.
 - An org's parts must stay valid when a person, not a script, edits them.
 - A leased part is only ever linked, never copied.
-- An image's bytes are state, in blocks; a library image is never a stream record. The images org's seed is not
+- An image's bytes are state, in blocks, as every byte is (`statenet-media.md`). The images org's seed is not
   committed to git; its manifest is.
 
 ## For the owner
