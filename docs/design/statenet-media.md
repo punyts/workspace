@@ -1,8 +1,8 @@
 # Media and images
 
-Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29), stage 2 (stored streams) built and reviewed
-(2026-11-30); stage 4 (live media) and the stream store's split were on hold (2026-12-01) and are now taken up by
-"Every byte is state", a redesign proposed on 2026-12-08 and not built. Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
+Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29); "Every byte is state" built (2026-12-08):
+R1 (byte values), R3 (media records) and R4 (live media) in one piece of work, R2 (photos as lossy blocks) by the
+images session; R5 (the cold tier) not built. Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
 files, images and media paragraph of [statenet-patterns.md](statenet-patterns.md) ("The first layer").
 
 Asked for on 2026-11-29, when a `file` key was proposed for the first layer: "Do we need file? Isn't a file just data?"
@@ -14,16 +14,15 @@ bytes into rows of data, addressed by a row and col. Then a diff is easy."
 
 ## The design
 
-There are no files. What an upload brings in becomes one of five forms, each at an owner path and written only through
-the owner's authority ([statenet-write-token.md](statenet-write-token.md)).
+There are no files. What an upload brings in becomes one of four forms, each state at an owner path and written only
+through the owner's authority ([statenet-write-token.md](statenet-write-token.md)).
 
-| Form | What it is | Where the bytes are | Diffs by |
-|---|---|---|---|
-| Text and structured data | state: records, sections, paragraphs | state | path |
-| Raster image | decoded pixels in blocks at `<row>.<col>` | state | block |
-| Vector image | shapes and path data | state | shape |
-| Stored media | a stream record pointing at a content hash | the owner's stream store | never (replaced whole) |
-| Live media | a stream record pointing at a live stream | a streaming transport | never |
+| Form | What it is | Diffs by |
+|---|---|---|
+| Text and structured data | records, sections, paragraphs | path |
+| Raster image | decoded pixels in blocks at `<row>.<col>`, photos in lossy blocks | block |
+| Vector image | shapes and path data | shape |
+| Media record | metadata, `init` and segments: audio, video, documents, GLB models, live media | segment |
 
 ### Raster images are state
 A raster image is a namespace of its own: `{ width, height, block, pixel, pixels }`, where `pixels.r<row>.c<col>` is
@@ -46,93 +45,43 @@ never conflict.
 an offscreen canvas) and sent as blocks; the agent edge decodes PNG and JPEG in Node. It is encoded only on the way out:
 a download or export is a PNG made in the browser.
 
-**Too large to be state.** An image is state when an app edits its pixels or shows it small (an avatar, a sketch, an
-icon-sized picture). A photo, a scan, or anything over the size limit is stored media, kept as its encoded file.
-
-"Every byte is state" below changes this paragraph: a photo becomes state too, in lossy blocks.
+**Too large to be state.** There is no such image: a photo is lossy blocks (R2 below), up to 4096 pixels on the longer
+side. A picture kept as its encoded file (a PNG for a `drawImage`, a picture a model reads) is a media record of
+order segments.
 
 ### Vector images are shapes
 A vector image is a `drawing` tree of shape nodes (`path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`,
 `drawText`, `drawGroup`), the same form as `icon` parts, and diffs by shape. SVG is never markup in a page: it is shown
 only as an image source, and an SVG upload becomes shapes through a closed converter or is refused.
 
-### Stored media are streams
-Audio, video, documents (PDF, Word, Excel), 3D models (GLB) and images kept as their encoded file are streams. A model
-holds the stream record, never the bytes: `{ type, size, source: 'sha256:<hex>', name?, duration?, width?, height? }`.
-The bytes are in the owner's stream store, keyed by owner and hash.
-
-- **Reading.** The browser edge serves a stream at its record's path, `/paths/<owner>/<path of the record field>`,
-  with range requests, `ETag` of the hash, immutable caching, `nosniff` and today's file CSP. It reads the record
-  through the owner's authority, checks the reader may read that path, then streams the bytes. A hash is never an
-  address on its own: knowing a hash gives no read.
-- **Who may read.** Whoever may read the record's path: the owner, a grant on the collection, or a `/paths` read token
-  (`?g=`, as today). Media an app's definition shows (a hero image) is a collection of the app's owner, bound with
-  `from: 'appOwner'`. Revoking the grant stops reads; a browser's cache is not recalled.
-- **Uploads.** The browser sends the bytes to its node: `POST /paths/<owner>/<path>`. The node hashes them as they
-  arrive, checks the type by magic number (today's `detectFileType`), puts them in the stream store, then sends the
-  record as a change to the owner's authority under the person's `write` entry, or as a request that waits for the
-  owner ([statenet-requests.md](statenet-requests.md)). The change commits the upload; bytes whose change is refused or
-  never decided are collected.
-- **Collection.** The owner's node derives `<owner>/system/streams` (hash, size, type, references) from the records in
-  its owner's state, as it derives the part index. A stream with no reference is removed after a 24-hour grace, so undo
-  and pending requests survive. Quotas are read from the same index.
-
-### Live media
-A live stream's record has `source: { live: <id> }`; the media travels on a streaming transport, never on the state
-transport. What changes about a stream is state in the namespace that holds the record:
-
-| Path | Holds | Written by |
-|---|---|---|
-| `live` | whether it is live, `startedAt` | the publisher's node |
-| `playhead` | `{ position, playing, at }` for watching together | the person who controls playback |
-| `viewers.<person>` | `{ joinedAt }` | the node, from connections |
-| `markers.m<id>` | `{ at, _label }` | anyone with `write` |
-| `captions.c<id>` | `{ from, to, _text }` | the captioner or a transcriber |
-
-A stored media record carries the same `playhead`, `markers` and `captions` when an app binds them; a person's own
-playhead otherwise stays in the player's runtime state. A recording ends as stored media.
-
-### What it replaces
-
-| Today | After |
-|---|---|
-| `UiFileStore`, `FsUiFileStore`, `PgUiFileStore` (stateui-mcp, stateui-pg) | `StreamStore` in statenet (put, open a range, remove), a file adapter in statenet and a Postgres adapter in statenet-pg |
-| `UiFileRepository`, `PgUiFileRepository`, tables `app_file`, `app_file_content` | the stream record in state and `<owner>/system/streams`; tables dropped, no data moved |
-| `UploadFile`, `ReadFile`, `ReleaseFile`, `SweepAppFiles`, `isFileReferenced` | upload and read at the edge; release is removing the record; collection at the owner's node |
-| `POST /apps/:appId/files`, `DELETE /apps/:appId/files/:fileId`, `GET /paths/<owner>/apps/<app>/files/<id>` | `POST` and `GET /paths/<owner>/<path>` by record path |
-| `ui_file_read` | removed: text uploads are state (`ui_state_get`), other streams are records |
-| runtime `fileTransfer`, `fileUrl`, `files: { url, grant }`, the `file*` host messages | `upload(path, file)` and `streamUrl(path)` over the same grant |
-| `UiFileReference` `{ id, name, size, type }` in `fileField` values | stream records, or raster image paths |
-| `data:` URLs in `image.src`, `drawImage.src`, `poster` | refused; small images are raster state |
-| `magnetic/src/storage/importFiles.ts`'s files | dropped |
-
-Text uploads (`.txt`, `.md`, `.csv`, `.json`) are imported as state at the edge (CSV to records, Markdown to
-paragraphs, JSON as it is) and no stream is kept.
-
 ### Components
 
 | Component | Renders |
 |---|---|
-| `image`, `avatar`, `lightbox`, `carousel` slides | a raster image path, a stream record of an image, or an `https:` URL |
+| `image`, `avatar`, `lightbox`, `carousel` slides | a raster image path, a vector image, a media record of a picture, or an `https:` URL |
 | `paintField` | edits a raster image path by blocks; its value is the path, not a PNG |
-| `drawImage` | a raster image path or an image stream, inside a `drawing` |
+| `drawImage` | a raster image path or a media record of a picture, inside a `drawing` |
 | `drawing` and its shapes, `icon` | vector images |
-| `mediaPlayer` | audio and video streams, stored or live; captions and markers from state |
-| `fileField` | uploads: stream records, or raster images when bound to an image model |
-| `model`, `mesh` | GLB streams |
+| `mediaPlayer` | audio and video records, stored or live, through Media Source Extensions |
+| `fileField` | uploads: media records, or raster images when bound to an image model |
+| `model`, `mesh` | GLB records, their segments joined |
+| `scene3d` recording | publishes a live record of the canvas (R4) |
 
-## Every byte is state (proposed, 2026-12-08)
+Text uploads (`.txt`, `.md`, `.csv`, `.json`) are imported as state at the edge (CSV to records, Markdown to
+paragraphs, JSON as it is).
+
+## Every byte is state (built, 2026-12-08)
 Asked for on 2026-12-08: "an image should be a collection of metadata plus the image bytes in state". Then: "audio and
 video should live on state as well. Look, it's all just data, how it's stored doesn't matter, what matters is the speed
 and simplicity of the statenet. That doesn't mean we can't stream the bytes from the statenet. Those bytes live in the
 statenet when they are actively being read."
 
-R2 is built (see "As built: R2" below); the rest is not. It replaces stored media and live media as designed above. Raster and vector images keep their
-forms, and photos join them.
+It replaced stored streams (a record pointing at a content hash in a separate store, built 2026-11-30) and the live
+transport designed beside them. Raster and vector images keep their forms, and photos joined them.
 
 ### One form: bytes at paths
 Every byte an app uses has a statenet path. Where a node keeps those bytes is the node's concern, not the reader's.
-Stored media, the stream store as an address, and a separate transport for live media all go. What remains is state
+Stored streams, a store as an address, and a separate transport for live media are gone. What remains is state
 in three layouts, chosen by how the bytes are read:
 
 | Layout | For | Pieces | Read in |
@@ -171,7 +120,7 @@ A segment, block or `init` value of more than 1 KiB is a **byte value**. The cha
 layers and sync record a byte value as its path, hash and size; a reader that needs the bytes reads them from the node
 by path. A video does not pass through `PART_LOG_LENGTH`, an undo of a painted block restores a hash, and a node
 replaying the log replays references. The node keeps bytes while any state, history entry or pending request refers to
-their hash, and collects them after the 24-hour grace, as it collects streams now.
+their hash, and collects them after the 24-hour grace.
 
 ### Reading
 - **Windows.** A reader asks for a window of an ordered map, a starting key and a count (`segments` from `s40`, 8 of
@@ -196,31 +145,24 @@ their hash, and collects them after the 24-hour grace, as it collects streams no
 - **Quota.** An owner's quota counts the bytes of their state, 1 GiB as now; a record is at most 100 MiB until live
   recordings need more.
 
-### What it removes
+### What it removed
 - The stream record (`source: 'sha256:<hex>'`), stream reads by hash, `guardStreamRecords` and `StreamAdmissions`: a
-  record can no longer be made up from a hash, since its bytes come with it.
-- `<owner>/system/streams`, replaced by the node's references from byte values.
-- The relay's `/streams` requests and the dev view's loopback `/streams` route: the view reads state.
-- Seeds' `streams/<hash>` folders: a seed's records carry their bytes.
-- The upload that writes a stream record: an upload writes segments.
-
-`PgStreamStore`'s chunk table becomes the warm tier, and `/paths` stays as the URL view of a record.
+  record cannot be made up from a hash, since a reference the owner's tier does not hold is refused.
+- `<owner>/system/streams`: the collection counts references in state, history, logged changes and pending requests.
+- The relay's and the dev view's `/streams` routes: both answer `/paths`, which reads state.
+- Seeds' `streams/<hash>` folders: a seed's records carry their bytes as text.
+- `StreamStore`, `FileStreamStore`, `PgStreamStore`: `ByteStore`, `FileByteStore` and `PgByteStore` keep byte values.
 
 ### Stages of the redesign
-- R1. Byte values: the log, history and sync by hash; the warm tier; window reads of an ordered map.
-- R2. Photos as lossy blocks; the images org on them (`packs.md`).
+- R1. Byte values: the log, history and sync by hash; the warm tier; window reads of an ordered map. Built.
+- R2. Photos as lossy blocks; the images org on them (`packs.md`). Built.
 - R3. Media records: remuxing uploads, `mediaPlayer` on Media Source Extensions, the joined URL; GLB and documents as
-  order segments; stream records and their routes removed.
-- R4. Live media: appends, `live`, the hot tier's read-ahead.
-- R5. The cold tier, when warm storage needs it.
+  order segments; stream records and their routes removed. Built.
+- R4. Live media: appends, `live`, the hot tier's read-ahead. Built.
+- R5. The cold tier, when warm storage needs it. Not built.
 
 ### Rules after the redesign
-These replace the first, fourth and sixth rules under "Rules and Constraints" when R3 is built.
-- Every byte an app uses is state at a statenet path; how and where a node keeps it is the node's.
-- The change log, history, undo and sync carry a byte value's path, hash and size, never its bytes.
-- A segment is at most 2 MiB, and the keys of blocks and segments are never integer-like (`s<n>`, `r<n>`, `c<n>`).
-- A hash is never an address: bytes are read by the path that holds them, under its grants.
-- Uploads are remuxed, not transcoded; a type the node cannot remux is refused.
+They are the first, fourth, fifth, sixth and last rules under "Rules and Constraints" at the end.
 
 ### As built: R2
 Photos are lossy blocks, inside the block value format, so every reader and writer of raster state handles them:
@@ -258,14 +200,115 @@ Files: stateui-app `src/core/images/{types,read,codec}.ts` (the format, `encodeI
 the blocks), `src/dom/images/webp.browser.test.ts` (a 4096 × 2304 photo through Chromium), `decode.browser.test.ts`;
 stateui-components `src/shared/raster/sync.test.ts` (a lossy image's changed blocks written as `webp`).
 
+### As built: R1, byte values
+- **The value.** A string over 1 KiB (`BYTE_VALUE_MIN`) at a byte path is a byte value: `init`, `segments.s<n>.bytes`
+  or `pixels.r<n>.c<n>` (`isBytePath`), at most 2 MiB (`MAX_BYTE_VALUE`). The authority keeps it as a reference
+  `{ "@bytes": <sha256 hex>, size, prefix? }` (`prefix` keeps a block's `webp:` or `deflate:`) in state, the change
+  log, history, undo, instance layers and sync. Client changes, server writes and device batches are turned into
+  references as they arrive. A change bringing a reference the owner's tier does not hold is refused, unless another
+  owner of the same tier holds it (`adopt`: a moved app, a copied part); its bytes are copied at the next flush.
+- **Tiers.** `ByteTier` (state-sync `./authority`) is the hot tier: bytes in memory, oldest read trimmed first past
+  256 MiB (`MAX_HOT_BYTES`), bytes not yet flushed never trimmed. Under it a `ByteStore` is the warm tier, by owner and
+  hash: `PgByteStore` (statenet-pg, the existing `stream` and `stream_chunk` tables, 1 MiB rows) or `FileByteStore`
+  (statenet, `<dir>/<owner>/<hash[0..2]>/<hash>`). The authority flushes the owner's pending bytes before each save, so a saved
+  reference always has its bytes. The authorities of a workspace (parts, datasets, instances) share one tier
+  (`WorkspaceServices.bytes`); the Postgres store is per workspace (row-level security), so the tier is too.
+- **Loading.** On load the authority turns inline byte text in stored state into references: a seed installs its
+  records as text, and they become references the first time an authority opens them.
+- **Reading.** The client resolves references in `init` and blocks itself (`bytes`, wire code 16). Segments are read
+  through windows: `read` (wire code 15) asks for an ordered map's entries from a start key, at most 64
+  (`MAX_READ_COUNT`), with their bytes; later appends arrive while the reader stays subscribed; `closeWindow` ends
+  it. The authority reads the next window ahead into the hot tier.
+- **Collection.** `ByteCollection` (statenet) lists every value that may hold a reference (Postgres: `state_node`,
+  the pending requests and history of `namespace_head`, `state_change` values holding `@bytes`; files: every JSON file
+  of the data folder) and removes bytes no reference held for 24 hours (`collectBytes`, `BYTES_GRACE_MS`), and puts
+  cut short an hour ago. Without a list of the states nothing is removed.
+- **Quota.** 1 GiB of byte values per owner (`MAX_OWNER_BYTES`): `hold` refuses past it, and an upload answers `413`.
+
+Files: state-sync `src/Bytes.ts`, `src/authority/ByteTier.ts`, `src/authority/Authority.ts`, `src/Messages.ts`,
+`src/Validate.ts`, `src/Wire.ts`, `src/Client.ts`; statenet `src/media/FileByteStore.ts`, `src/media/collection.ts`,
+`src/stateui/infrastructure/statenet/ByteCollection.ts`, `src/stateui/config/workspaceServices.ts`; statenet-pg
+`src/state/PgByteStore.ts`, `src/edge/apps/AppMoves.ts`; statenet-server `src/storage/workspace/workspaceStorage.ts`.
+Tests: state-sync `src/authority/Bytes.test.ts`, `src/Wire.test.ts`; statenet `src/media/media.test.ts`,
+`src/stateui/infrastructure/statenet/ByteCollection.test.ts`; statenet-pg `src/state/bytes.test.ts`; statenet-server
+`src/storage/workspace/workspaceStorage.test.ts`, `src/orgs/orgs.test.ts` (a moved app's bytes).
+
+### As built: R3, media records
+- **The record.** `{ type, codec, size, duration?, width?, height?, init?, segments: { s<n>: { at, bytes } }, live? }`
+  (`MediaRecord`, `isMediaRecord`, stateui-app `src/core/media/`). `at` is seconds for time media and a byte offset
+  for order media. Other keys (a playhead, markers, a name) may sit beside it. The `media` field validator replaces
+  `stream`.
+- **Uploads.** `POST /paths/<owner>/<path>` (`MediaEdge.upload`) reads at most 100 MiB (`MAX_MEDIA_BYTES`), checks the
+  magic number (`detectMedia`) first, and splits without transcoding (`mediaPartsOf`, `src/core/media/parts.ts`): MP4,
+  MOV and M4A with H.264, HEVC or AAC become fragmented MP4 (`remuxMp4`); WebM with VP9, AV1 or Opus is split at
+  clusters (`splitWebm`); MP3 at frames (`splitMp3`); PDF, Office files, GLB and pictures into 1 MiB order segments
+  (`splitOrder`); anything else is `415`. No segment is over 2 MiB. Text is imported as state as before; a file whose
+  magic number names media is never imported as text. The pieces are held in the tier and the record is written
+  through the instance's authority; a list at the path gets it appended.
+- **`/paths` reads.** `GET /paths/<owner>/<path>` joins `init` and the segments in key order, with one byte range
+  (`206`, `416`), the record's type with `nosniff` and the file policy, inline for pictures, audio and video. The
+  `ETag` is a tag of the pieces' hashes. A path that holds no media record is `404`. The dev view's shared server and
+  the relay answer the same `/paths` (stateui-mcp `src/config/mediaRoute.ts`).
+- **In the browser.** The runtime opens windows (`openMediaWindow(path, from, count)`); the page's host fetches the
+  window's pieces from `/paths` in one range request and writes each piece's text into the view's state
+  (`mediaWindow`, `mediaWindowed`; statenet `src/stateui/browser/mediaWindow.ts`). `mediaPlayer` feeds `init` and a
+  window of about four segments to Media Source Extensions (`ManagedMediaSource` where `MediaSource` is missing), and
+  falls back to the `/paths` URL. `model` and `mesh` join a GLB's segments into one buffer. `ui_state_get` shows a
+  picture's record joined.
+- **Seeds.** Byte values stay inline as text in a seed; `statenet seed export --bytes-dir` writes an owner's
+  references back as text. The showcase (`statenet/seed/3`) holds `landscape.png` and `box.glb` as records with their
+  bytes inline.
+
+Files: stateui-app `src/core/media/` (`record.ts`, `parts.ts`, `detect.ts`, `mp4.ts`, `webm.ts`, `mp3.ts`, `order.ts`),
+`src/runtime/media.ts`, `src/runtime/mediaUrl.ts`; stateui-components `src/shared/field/files.ts`,
+`src/shared/media/mse.ts`, the `mediaPlayer`, `fileField`, `model` and `mesh` controllers; statenet
+`src/stateui/infrastructure/http/MediaEdge.ts`, `HttpServer.ts`, `src/stateui/browser/mediaWindow.ts`, `host.ts`,
+`src/seed.ts`; stateui-mcp `src/config/mediaRoute.ts`, the showcase build. Tests: stateui-app
+`src/core/media/media.test.ts`, `src/runtime/media.test.ts`; stateui-components `src/shared/media/mse.test.ts`;
+statenet `src/stateui/browser/mediaWindow.test.ts`, `src/media/media.test.ts`, `src/seed.test.ts`; stateui-mcp
+`src/config/mediaRoute.test.ts`, `test/showcase.test.ts`; statenet-server `src/server/sharing.test.ts`.
+
+### As built: R4, live media
+- A publisher writes a record with `live: true` and appends one segment at a time (`publishLive(writer, path, stream)`,
+  `@punyts/stateui-app/live`): `MediaRecorder` makes WebM every second (`LIVE_TIMESLICE_MS`), `WebmSplitter` cuts it
+  into the header (`init`) and clusters, and each cluster is one `segments.s<n>` write. Stopping sets `live` off; the
+  recording is the same record. `scene3d`'s recording publishes this way.
+- Viewers subscribed to the window receive the appends. `mediaPlayer` follows `live` with a window that ends at the
+  newest segment (`planWindow`), and drops what is more than 10 seconds behind.
+- The authority reads the next window ahead into the hot tier for each reader.
+
+Files: stateui-app `src/dom/media/live.ts`, `src/core/media/webm.ts`; stateui-components
+`src/shared/scene3d/recording.ts`, `src/shared/media/mse.ts`. Tests: stateui-app `src/dom/media/live.test.ts`;
+stateui-components `src/shared/media/mse.test.ts`.
+
+### Defaults chosen while building R1, R3 and R4
+Each open to change.
+- A reference carries its size and, for a block, its codec prefix, so a reader can size a window and decode without
+  the bytes.
+- One tier per workspace, shared by its authorities; the hot tier holds 256 MiB.
+- The collection's grace is kept in memory, not in an index namespace: a restart restarts the 24 hours. History and
+  logged changes are scanned for references, so undo keeps its bytes.
+- Seeds keep byte values as text, so a seed folder stays readable and diffs; the authority turns them into references.
+- `/paths` is `private, no-cache` instead of immutable, since a live record grows.
+- A window is at most 64 entries; the player keeps about four segments in its window.
+- The runtime's core package carries only the record helpers: the upload parsers stay on the node, and the live
+  publisher (`@punyts/stateui-app/live`) goes with `scene3d` in the graphics package, so `core` stays under its gzip
+  gate.
+- Not covered: relay reads in the statenet view fetch the whole record and cut the window out of it (the relay passes
+  no `Range`); held bytes of an upload whose record write is refused stay in memory until trimmed; the generic
+  `Statenet` authority, person settings and meetings keep byte values inline (no tier).
+- Open from the review (2026-12-08): a client of an owner may refer to any hash that owner holds, so a person who
+  knows the hash of another person's bytes of the same owner can read them; moving an app copies the bytes its state
+  refers to, not those its history and logged changes do; bytes held for an upload whose write is refused stay pending
+  until the next flush; the 100 MiB record limit is checked in the browser and at upload, not on appends; bytes
+  borrowed from another owner that its collection removes before the next flush make that flush fail.
+
 ## Stages
 1. Raster images: the image model and block codec in stateui-app `/core` (DOM-free), row-ordered sends in statenet,
    `image`, `drawImage` and `paintField` on raster paths, browser and agent decoding; `data:` URLs removed.
-2. Stored streams: `StreamStore` and its two adapters, upload and range reads at the edge by record path,
-   `<owner>/system/streams` and collection, text imports, `fileField`, `mediaPlayer`, `model` and `mesh` moved; the
-   file stores, repositories, routes, tables and `ui_file_read` removed.
+2. Stored streams: built 2026-11-30, replaced by media records (R3).
 3. Vector images: the SVG converter to shapes; `drawing` accepted wherever an image source is.
-4. Live media: the stream's state, the transport, `mediaPlayer` live.
+4. Live media: built as R4.
 
 ## Decisions
 - There is no `file` key; a file is data (owner, 2026-11-29).
@@ -277,8 +320,7 @@ stateui-components `src/shared/raster/sync.test.ts` (a lossy image's changed blo
 - Live media is on hold, including whether live bytes stream from the record's statenet path: "Put this on hold. I want
   to do some testing to see what we can get away with." (owner, 2026-12-01).
 - Where stream bytes live (the edge's stream store by owner and hash, beside raster images as state) is on hold: "let's put
-  this on hold, finish up everything else, and then do some research" (owner, 2026-12-01). Stored streams stay as built
-  until then.
+  this on hold, finish up everything else, and then do some research" (owner, 2026-12-01).
 - An image is its metadata plus its bytes in state (owner, 2026-12-08).
 - Audio, video and every other byte live in state: how they are stored does not matter, the statenet's speed and
   simplicity do; bytes are streamed from the statenet and live in it while they are being read (owner, 2026-12-08).
@@ -373,72 +415,18 @@ These were built as recommended and accepted as built (owner, 2026-12-01: "Accep
     `vectored` switches the view to a drawing surface fed by the SVG renderer. Order: `raster`, then `vector`, then
     `src`. `fit` maps onto the drawing's fit. `avatarGroup` and `mediaPlayer.poster` do not take it yet.
   - The agent edge's SVG import (an upload converted with `convertSvg`) is not wired.
-- **Stage 2 choices made while building it** (statenet `src/streams/`, statenet-pg `PgStreamStore`, stateui-mcp
-  `StreamEdge`, `StreamCollection`, `streamGuard`; stateui-app `src/core/streams/`, `src/runtime/streams.ts`), each
-  open to change:
-  - `/paths` names a view's instance, `/paths/<owner>/instance/<app>[.test]/<steps>`; the steps are the state path's
-    keys and array indexes. Only a person's own instance, or the owner's test run (`.test`) for a session that may
-    edit the app, is reached with the session; a token covers `$.<owner>.instance.<app>[.test]`. `$.runtime` and `$.server` are never a place. Without a
-    session or a token the answer is `401`, before the path is looked at; a token is verified before its owner's
-    workspace is looked up. Magnetic's app page and editor carry `data-paths` and `data-grant` for the instance they
-    sync with.
-  - The edge writes the record as a tool's write to the person's instance (`InstanceViews.write`): through its logic,
-    or the shared datasets' gate when no logic runs, not as a change under the person's `write` entry or a request.
-    A list at the path gets the record appended, read and written in one synchronous step. Bytes an upload stored are
-    removed again when the write is refused, unless a later upload stored them again (`remove(owner, hash,
-    storedAt)`). The upload is piped into its parser and cut off after 30 idle seconds; Postgres holds no transaction
-    while its bytes arrive (each 1 MiB row is its own statement under a pending key).
-  - A client change that brings a stream record the namespace has not held (same source, type and size; in its state
-    when it opened or in any change applied since) is rejected (`guardStreamRecords`), in instances and in datasets,
-    so a record cannot be made up from a hash and an undo can bring one back. A record the edge wrote in the last 5
-    minutes is admitted (`StreamAdmissions`), so the dataset hub can carry it on to a shared dataset; admissions are
-    one server's. A tool or server write
-    (`ui_state_set`) is not guarded; a forged record there reads `404` when the owner's store lacks the bytes, and
-    reads the owner's own bytes otherwise.
-  - A read is `404` unless the path holds a stream record of an allowed type whose bytes the store holds. A node
-    property the instance does not hold is read from the app's definition (`definitionSteps`), so a record the
-    definition carries (the showcase) is readable at its node path.
-  - Quota: an upload that makes the owner's store larger than 1 GiB is refused (`413 quota`) and its bytes removed.
-  - The collection runs on the owner's node after uploads (2 seconds later, one sweep at a time, and one server at a
-    time over a shared store: `exclusive`, an advisory lock in Postgres) and at start; it reads every stored state (the
-    file store: every JSON file of the data folder; Postgres: the values of `state_node` and the pending requests of
-    `namespace_head`). It removes a stream only when it was not stored again since it was listed, and removes the
-    bytes of puts cut short an hour ago (`cleanUp`). Without a list of the states it keeps the references it last
-    collected. The index is written to `<owner>/system/streams` under `streams`, entries `s<hash>`; no authority serves
-    it.
-  - Text is typed by extension among `.txt`, `.md`, `.csv`, `.json`, then checked as UTF-8 without NUL (and JSON
-    parsed; JSON with a stream source, a `__proto__`, `constructor` or `prototype` key, an integer-like key or more than
-    64 levels is refused). A Word, Excel or PowerPoint file is typed by its body, so one over 16 MiB is refused. CSV becomes `{ columns, records: { r1… } }` with every value a string, at most 10,000 rows.
-  - The page reads a stream for a component (`streamRead`) by path and rebuilds the record from the response headers
-    (`Content-Type`, `Content-Length`, the hash from the `ETag`, the name from `Content-Disposition`); `duration`,
-    `width` and `height` are not sent. The host waits for the sync client to settle (at most 5 s) before an upload, so
-    the node the record goes to is there.
-  - The statenet view (statenet relay) has no `/paths`: the page sends `GET`/`POST /streams/<steps>` as relay requests,
-    which the MCP server maps onto the owner's test run of the page's app. A relay message carries a whole file, so a
-    read is at most 32 MiB; every statenet view is the owner's, so none is look-only. A media player needs a URL, which
-    the relay cannot give, so the shared server (`stateui-mcp daemon`) answers `GET`/`HEAD /streams/<app>/<steps>` over
-    HTTP on its loopback port as `/paths` does (byte ranges, inline, the file policy; `src/config/streamRoute.ts`), the
-    view page's Vite server forwards its own `/streams/` there, and the page names `/streams/{app}` in `data-streams`,
-    which becomes the view's `data-paths`: the runtime's `streams` URL is then of the page's origin, which the runtime
-    policy's `media-src` and `img-src` allow. The route has no grant, like the rest of the loopback dev view. Asked for
-    on 2026-12-07: "Yes, fix it here" (that stored sounds play in the preview). Test: `streamRoute.test.ts`.
-  - Seeds carry streams in `streams/<hash>`; the showcase seed (`seed/3`) holds `landscape.png` and `box.glb` as
-    records with their bytes, and `installStarters` puts them in the new owner's store. stateui-mcp's
-    `installSeedOwners` (seed owners in a local data folder) reports a seed owner with streams and leaves it out.
-    `statenet seed export --streams-dir` exports the bytes of a seed's records.
-  - Moving a Magnetic app to an org copies the `stream` and `stream_chunk` rows its instances and copied parts hold
-    into the org's store, in the move's transaction.
-  - Not covered: a server write (`ui_state_set`) is not guarded; admissions do not cross servers; relay reads are
-    buffered, not streamed.
 
 ## Rules and Constraints
-- Bytes of encoded media are never state. An image in state is pixel blocks or shapes, never one value.
+- Every byte an app uses is state at a statenet path; how and where a node keeps it is the node's.
+- The change log, history, undo and sync carry a byte value's path, hash and size, never its bytes.
 - A block's compression never spans blocks; an edit changes only the blocks it touches.
-- Block and record keys are never integer-like (`r0`, `c0`, `m<id>`, `c<id>`).
-- A stream is read by the path of the record that holds it, under that path's grants; a hash alone reads nothing.
-- Uploads are committed by a change through the owner's authority; nothing writes a stream record but the authority.
-- Only the owner's node removes stream bytes, after the grace, when the derived index shows no reference.
+- A segment is at most 2 MiB; block, segment and record keys are never integer-like (`r0`, `c0`, `s0`, `m<id>`).
+- A hash is never an address: bytes are read by the path that holds them, under its grants.
+- Uploads are committed by a write through the owner's authority, remuxed, never transcoded; a type the node cannot
+  remux is refused.
+- Only the owner's node removes stored bytes, after the grace, when no state, history, logged change or pending request
+  refers to them.
 - Types are checked by magic number, never by the claimed type; HTML, XML and SVG markup are never served as documents.
-- stateui writes pixels with `putImageData` and never reads layout; the block codec in stateui-app `/core` stays free of
-  DOM and Node code.
-- Never log stream bytes, block values, file names or hashes tied to a person.
+- stateui writes pixels with `putImageData` and never reads layout; the block codec and the media record helpers in
+  stateui-app `/core` stay free of DOM and Node code.
+- Never log byte values, block values, file names or hashes tied to a person.
