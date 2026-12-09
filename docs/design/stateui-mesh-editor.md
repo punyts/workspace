@@ -211,7 +211,7 @@ motion, a skeleton with skinning, inverse kinematics and spring bones, sculpt br
 - `animate` `keyframes` blends `position`, `rotation`, `scale`, `target` and `pose` between keys; `path` moves a
   node along points (a Catmull-Rom curve with `smooth`) at an even speed, `face` turning it along the way. A camera
   plays both. An `animate` with `blend` (milliseconds, at most 5000) eases the node from where the animation it
-  replaces had it (or its own values) into the new one, smoothstep, value by value and bone by bone; a walk, run and
+  replaces had it (or its own values) into the new one, smoothstep, value by value (a rotation the short way round) and bone by bone; a walk, run and
   stand swap without a snap. Reduced motion and an export skip the blend.
 - `exportRequest` `{ animated: true }` samples the scene's motion at 30 frames a second over its longest animation
   (at most 10 s) into the GLB: translation, rotation and scale channels per moving mesh, a skinned mesh as a glTF skin
