@@ -20,11 +20,12 @@ const chosenTheme = (page: Page) => viewPage(page).getByRole('combobox', { name:
 /**
  * A token's value cell in the Theme view's table. The table draws only the rows in view, so its scroller (in the shadow
  * roots of the table and its list) is moved down until the row is drawn, and the row is brought into the window before
- * it is used: a scroll while a cell has focus draws other rows in the table's slots, the focused one too
+ * it is used: a scroll while a cell has focus draws other rows in the table's slots, the focused one too. On a phone the
+ * rows are cards, a few to a screen, so it may take a few hundred screens
  */
 async function tokenCell(page: Page, label: string): Promise<Locator> {
     const cell = viewPage(page).getByRole('textbox', { name: label, exact: true });
-    for (let step = 0; step < 60 && (await cell.count()) === 0; step += 1) {
+    for (let step = 0; step < 400 && (await cell.count()) === 0; step += 1) {
         await viewPage(page).locator('ui-table').evaluate((table) => {
             const scrollers: Element[] = [];
             const walk = (root: Element | ShadowRoot): void => {
@@ -36,7 +37,7 @@ async function tokenCell(page: Page, label: string): Promise<Locator> {
             walk(table.shadowRoot ?? table);
             for (const scroller of scrollers) scroller.scrollTop += scroller.clientHeight;
         });
-        await page.waitForTimeout(50);
+        await page.waitForTimeout(25);
     }
     for (let step = 0; step < 5; step += 1) {
         await cell.scrollIntoViewIfNeeded();

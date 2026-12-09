@@ -10,8 +10,8 @@ const amountOf = (page: Page, label: string): Locator => appOf(page).locator('ui
 /** What the page says after a payment */
 const notice = (page: Page): Locator => appOf(page).locator('ui-alert').getByRole('status');
 
-/** The payments, newest first: the rows of the table under its head */
-const payments = (page: Page): Locator => appOf(page).getByRole('row');
+/** The payments, newest first: the rows with cells, not the head, which a phone hides while its rows are cards */
+const payments = (page: Page): Locator => appOf(page).getByRole('row').filter({ has: page.getByRole('cell') });
 
 // Only this spec buys agent use, each size as its own person, so a balance is one test's alone
 const buyer = (project: string): string => (project === 'phone' ? 'carol' : 'dan');
@@ -53,8 +53,8 @@ test.describe('Agent use', () => {
         await page.waitForURL(/\/settings\/billing\?paid=cs_e2e_/);
         await expect(notice(page)).toHaveText('$10.00 of agent use is added. Thank you.');
         await expect(added).toHaveText(`$${(before + 10).toFixed(2)}`);
-        await expect(payments(page).nth(1)).toContainText('Payment');
-        await expect(payments(page).nth(1)).toContainText('$10.00');
+        await expect(payments(page).first()).toContainText('Payment');
+        await expect(payments(page).first()).toContainText('$10.00');
 
         // Act: the payment is refunded
         const session = new URL(page.url()).searchParams.get('paid') ?? '';
