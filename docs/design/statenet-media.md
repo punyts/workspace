@@ -127,7 +127,7 @@ video should live on state as well. Look, it's all just data, how it's stored do
 and simplicity of the statenet. That doesn't mean we can't stream the bytes from the statenet. Those bytes live in the
 statenet when they are actively being read."
 
-Nothing here is built. It replaces stored media and live media as designed above. Raster and vector images keep their
+R2 is built (see "As built: R2" below); the rest is not. It replaces stored media and live media as designed above. Raster and vector images keep their
 forms, and photos join them.
 
 ### One form: bytes at paths
@@ -221,6 +221,42 @@ These replace the first, fourth and sixth rules under "Rules and Constraints" wh
 - A segment is at most 2 MiB, and the keys of blocks and segments are never integer-like (`s<n>`, `r<n>`, `c<n>`).
 - A hash is never an address: bytes are read by the path that holds them, under its grants.
 - Uploads are remuxed, not transcoded; a type the node cannot remux is refused.
+
+### As built: R2
+Photos are lossy blocks, inside the block value format, so every reader and writer of raster state handles them:
+- A block value is `#rrggbbaa`, `deflate:<base64url>` or `webp:<base64url>`, the last a WebP of that block alone. An
+  image is lossy when any block is `webp` (`isLossyImage`). A lossy image's default block is 256 (`LOSSY_BLOCK_SIZE`),
+  its quality 0.85 (`LOSSY_QUALITY`).
+- The limit is 4096 on the longer side for a lossy image (`MAX_LOSSY_RASTER_SIDE`). Past 2048 (`MAX_RASTER_SIDE`) a
+  `deflate` block is `SUI-IMAGE-SIZE`: only a lossy image may be that large. A block that encodes no smaller than
+  `maxPackedBytes` as WebP, or a platform that does not encode WebP, falls back to `deflate`.
+- Core has no picture codec. `BlockCompressor` gains an optional `lossy` codec (`LossyBlockCodec`, encode and
+  decode); without one a `webp` block does not decode and lossy blocks are deflated. The browser's `streamCompressor`
+  carries `webpCodec`: encode with `OffscreenCanvas.convertToBlob('image/webp')` (or `toBlob`), decode with
+  `createImageBitmap` and `getImageData`. A decoded `rgb8` or `gray8` block is made opaque (and grey).
+- `decodePicture` makes JPEGs, and any picture larger than 2048, lossy blocks; PNG, GIF and WebP up to 2048 stay
+  lossless. `paintField` writes changed blocks back in the image's own codec (`encodeBlocks(..., lossy)`), and a
+  whole rewrite of a lossy image stays lossy.
+- A raster image is read by its five keys; any other key is metadata beside its blocks (`title`, `alt`, `source`),
+  which `paintField` keeps when it writes the image whole.
+
+Measured in headless Chromium on the development desktop (Windows), a JPEG photo of noise and gradients, 256-pixel
+blocks at quality 0.85:
+
+| Size | JPEG | State | Encode | Decode |
+|---|---|---|---|---|
+| 2048 × 1365 | 236 KB | 211 KB | 67 ms | 31 ms |
+| 4096 × 2731 | 707 KB | 621 KB | 251 ms | 112 ms |
+| 4096 × 4096 | 817 KB | 773 KB | 359 ms | 166 ms |
+
+State is about the size of the JPEG, and a 4096-pixel photo decodes in under 200 ms, so 4096 stays the limit.
+
+Files: stateui-app `src/core/images/{types,read,codec}.ts` (the format, `encodeImage`/`encodeBlocks` with `lossy`),
+`src/dom/images/webp.ts` (`webpCodec`), `src/dom/images/{compression,decode}.ts`; stateui-components
+`src/shared/raster/sync.ts` and `components/molecules/paint-field/paint-field.controller.ts`. Tests: stateui-app
+`src/core/images/lossy.test.ts` (a stand-in codec: fallback, limits, decode checks), `images.test.ts` (metadata beside
+the blocks), `src/dom/images/webp.browser.test.ts` (a 4096 × 2304 photo through Chromium), `decode.browser.test.ts`;
+stateui-components `src/shared/raster/sync.test.ts` (a lossy image's changed blocks written as `webp`).
 
 ## Stages
 1. Raster images: the image model and block codec in stateui-app `/core` (DOM-free), row-ordered sends in statenet,
