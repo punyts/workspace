@@ -1,6 +1,6 @@
 # Packs: content in state, the free global packs, and packs owners sell or lease
 
-Status: proposed (2026-12-08).
+Status: pack terms and the library moves built (2026-12-08); the icons, images and scene orgs proposed.
 
 Asked for on 2026-12-08: "I would like to get as much out of code and into state as seed data as we can. Things like
 collections of icons should be in an org that could one day be taken over by the owner. We need to curate a library of
@@ -177,6 +177,53 @@ packs exercise the path that paid packs will use.
 - A leased part is only ever linked, never copied.
 - An image's bytes are state, in blocks, as every byte is (`statenet-media.md`). The images org's seed is not
   committed to git; its manifest is.
+
+## As built: pack terms and the library moves
+Built 2026-12-08: `terms` on bundles, the screen patterns and composed components out of code into the library, and
+packs for the library, themes and shapes orgs. Defaults taken without the owner (noted here, to revisit):
+- **Terms shape.** `{ licence: 'free' | 'sale' | 'lease', credit?, price? }`; a price is `{ amount, currency, period? }`
+  with the amount a positive integer in the currency's minor unit, the currency ISO 4217, and a month or year period for
+  a lease only. A free pack has no price. A licence or price change is a minor release, a credit change alone a patch.
+- **The take.** Only a free pack, or a bundle without terms, can be taken. Taking a part that a sale or lease bundle
+  releases is refused with `SUI-BUNDLE-TERMS` (`ui_version` take answers `pack-terms`). The take result carries the
+  pack's `credit`; `ui_parts_search` hits carry `terms`.
+- **Credit rule.** A pack credits only sources whose licence asks for attribution: CC BY sources in the library (17
+  packs: QUDT, OBI, Darwin Core, GBIF, CRediT, ChEBI), MIT and Apache-2.0 sources in the themes org. Public-domain,
+  CC0, our own drawings and Apple's published values carry no credit. The preview app shows the credit as a caption on
+  its home screen.
+- **Names.** The screen patterns are `universal.screen.<name>` in the `universal.screen.bundle` pack; the composed
+  components `universal.composed.<name>` in `universal.composed.bundle`. A composed instance keeps its short id:
+  `#confirmDialog` finds an instance of `universal.composed.confirmDialog` (the last segment of the name).
+- **Pattern search.** `ui_patterns_search`, `ui_app_create` and `ui_screen_create` read the owner's own patterns, then
+  the library's latest released ones; an own pattern of a library name wins. Search by meaning ranks the library's
+  patterns only. Each hit carries `from` (the release address) instead of `source`.
+- **Dropped with the code.** The composed components' de/es/fr locale files, the pattern and composed browser suites
+  in stateui-components, and the `patterns` section of the built catalog.
+- **Demo seed.** The demo apps place `confirmDialog`, now a composed part of owner 2 (`statenet/seed/2/component/confirmDialog.json`).
+- **Theme packs.** Nine: one per facet kind (`universal.palette.bundle`, typography, shape, spacing, elevation, motion)
+  and one per group of whole themes (`universal.platform.bundle`, shadcn, editor).
+- **Shape packs.** One per notation, `universal.<notation>.bundle`, 19, with no credit.
+
+Files:
+- stateui-app: `src/core/blueprint/types.ts` (`BundleTerms`, `PackPrice`, `PACK_LICENCES`), `src/core/models/bundle.ts`
+  (terms checks, `isTakeable`), `src/core/versions/bump.ts`, `SUI-BUNDLE-TERMS` in the error catalog,
+  `src/core/on/resolveTarget.ts` (`instanceId`), `src/core/logic/documentIndex.ts`; `src/build/patterns.ts` and the
+  catalog's `patterns` removed. Tests: `models/bundle.test.ts` ("bundle terms"), `versions/versions.test.ts`,
+  `on/instanceId.test.ts`, `build/build.test.ts`.
+- statenet: `TakeLibraryPart.ts` (refusal, credit), `LibraryParts.ts` (terms on hits), `mcp/libraryTools.ts`;
+  `application/partPatterns.ts` (the owner's and the library's patterns) replacing `ownerPatterns.ts`,
+  `StateUiPatternCatalog.ts` over entries, `ports/PatternCatalog.ts` without `PatternSource`, `SearchPatterns`,
+  `CreateApp`, `CreateScreen`, `WritePattern`, `createUiBuilder.ts`, `stateUiLibrary.ts`; seeds 2, 4, 5 and 6.
+- stateui-components: `patterns/` and `components/composed/` removed; `scripts/buildComponents.mjs`;
+  `test/catalog.test.ts`, `test/catalog.browser.test.ts`.
+- stateui-mcp: `scripts/library/screens.mjs` with `screens/*.pattern.json` and `composed/*.composed.json`,
+  `scripts/library/author.mjs` (`termsOf`, the preview credit), `scripts/themes/themeBundles.mjs`,
+  `scripts/buildThemeSeed.mjs`, `scripts/buildShapeSeed.mjs` (`shapeBundles`), the showcase examples. Tests:
+  `test/libraryTake.test.ts` (free terms and credit, a lease refused), `test/patternCreate.test.ts` (every library
+  screen pattern installed as the library seed), `src/infrastructure/StateUiPatternCatalog.test.ts`.
+
+Left open: five of the 22 screen patterns read datasets by default (`bagAndCheckout`, `booking`, `dashboard`,
+`productDetail`, `signInForm`) and are left out of `universal.screen.preview`, which has no sample data.
 
 ## For the owner
 - Whether the icons org takes the whole Tabler set now, or only the core and the icons apps already use.

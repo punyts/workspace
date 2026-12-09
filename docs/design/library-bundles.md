@@ -99,6 +99,12 @@ Built 2026-12-05. The library seed (`statenet/seed/4`) has 2,523 namespaces: 165
   `writeBundlePart`), `kit.mjs` `rollupInto`, `sumInto` and `countInto`, the content in every scope, vertical and science vertical file. Tests:
   `test/libraryTools.test.ts` ("ui_bundle_write"), `test/libraryTake.test.ts` (take of a bundle), `test/library.test.ts`.
 
+Later (2026-12-08, `packs.md`): every bundle carries `terms` (`free`, with a credit where a CC BY source
+asks for one), shown as a caption on its preview's home screen. Two more bundles hold what was the component library's
+code: `universal.screen.bundle` (the 22 screen patterns, `universal.screen.<name>`, from `scripts/library/screens/`)
+and `universal.composed.bundle` (the 8 composed components, `universal.composed.<name>`, from
+`scripts/library/composed/`), written by `scripts/library/screens.mjs`. The seed has 167 bundles.
+
 Left open:
 - The editor graph (`statenet` `viewRoutes.ts` `ownerTreeOf`) lists themes, components and patterns only; bundles,
   reference sets and lenses are not in it.

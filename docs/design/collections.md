@@ -26,13 +26,13 @@ stores them is its own concern ([statenet-media.md](statenet-media.md), "Every b
 ## What we have
 | Collection | Held in | Where | Contents | How it is used |
 |---|---|---|---|---|
-| Components | code | `stateui-components/components/<group>/<kebab>/` | 133: atoms 42, molecules 48, composites 35, composed 8 | `ui_components_search`; a node names the component; the controller runs in the browser |
-| Screen patterns | code, plus owner parts | `stateui-components/patterns/screen/`; an owner's own through `ui_pattern_write` | 22 screen trees with slots and params | `ui_patterns_search`, then `ui_app_create` or `ui_screen_create` |
+| Components | code | `stateui-components/components/<group>/<kebab>/` | 125: atoms 42, molecules 48, composites 35 | `ui_components_search`; a node names the component; the controller runs in the browser |
+| Screen patterns | the library (owner 4), plus owner parts | `stateui-mcp/scripts/library/screens/`, the `universal.screen.bundle` pack; an owner's own through `ui_pattern_write` | 22 screen trees with slots and params | `ui_patterns_search` (own, then the library's released), then `ui_app_create` or `ui_screen_create` |
 | Icons | code, plus an app's own | Tabler in `stateui-components/dist/icons.json` (`scripts/build-icons.ts`); the core subset in `src/icons/coreNames.ts`; an app's own in its body's `icons` (`ui_icons_write`) | 4,825 icons and their aliases | `ui_icons_list`; a node names the icon |
 | Logic functions and closed lists | code | stateui-app, stateui-3d | built-ins (`loft`, `reach`, `route`, `random`…), layouts, commands, tokens | named in expressions and nodes; a name outside a list is refused |
-| Library | org, owner 4 | `statenet/seed/4`, `library:build` | 165 bundles: 523 models, 399 reference sets, 158 logic modules, 52 lenses, 801 components, 424 datasets | search across kinds; a take brings what a part needs |
-| Themes | org, owner 5 | `statenet/seed/5`, `themes:build` | 122: facets (palette 23, typography 20, shape 20, elevation 19, spacing 10, motion 7) and whole themes (23) | the presets of `ui_theme_create`; a theme names one facet per kind |
-| Shapes | org, owner 6 | `statenet/seed/6`, `shapes:build` | 405 shapes in 19 notations | search, then place in a `drawing` |
+| Library | org, owner 4 | `statenet/seed/4`, `library:build` | 167 free packs (`terms` on every bundle; 17 carry a CC BY credit), among them `universal.screen` (22 patterns) and `universal.composed` (8 composed components); 523 models, 399 reference sets, 158 logic modules, 52 lenses, 801 components, 424 datasets | search across kinds; a take brings what a part needs |
+| Themes | org, owner 5 | `statenet/seed/5`, `themes:build` | 122: facets (palette 23, typography 20, shape 20, elevation 19, spacing 10, motion 7) and whole themes (23), in 9 free packs (one per facet kind and per group of whole themes) credited per source | the presets of `ui_theme_create`; a theme names one facet per kind |
+| Shapes | org, owner 6 | `statenet/seed/6`, `shapes:build` | 405 shapes in 19 notations, one free pack per notation | search, then place in a `drawing` |
 
 Owners 1 to 3 are not collections: the system seed (Magnetic's pages), the demo and the showcase.
 
@@ -40,8 +40,8 @@ Owners 1 to 3 are not collections: the system seed (Magnetic's pages), the demo 
 | From | To | Kept in code |
 |---|---|---|
 | Tabler icons | the icons org (7), as `icon` parts in packs | the runtime build embeds the core pack's icons from the seed |
-| Screen patterns | the library, as component parts | the pattern format and its checks |
-| Composed components in `components/composed/` | the library, as composed component parts | nothing |
+| Screen patterns | the library, as pattern parts (done, 2026-12-08) | the pattern format and its checks |
+| Composed components in `components/composed/` | the library, as composed component parts (done, 2026-12-08) | nothing |
 
 Components, the runtime, the logic functions, the closed lists and the default token tree stay in code.
 
@@ -52,7 +52,7 @@ Components, the runtime, the logic functions, the closed lists and the default t
 | Images | org, owner 8 | CC0 and public-domain photos, illustrations, backgrounds and textures: each an `image` record of metadata and its bytes in state as blocks | a lossy `webp` block value and a per-image block size; a seed built from a manifest, not git | proposed: `packs.md` |
 | Scene | org, owner 9 | rig figures, clips, controllers, prop kits, light rigs, camera moves | `RIG_FAMILIES` and its checks, `rig` and `sockets` on composed parts | designed: `scene-org.md` |
 | Material facets | the themes org | the `material` facet and a few material themes | the facet, its tokens, token references in a mesh's `material` | decided (owner, 2026-12-08) |
-| Pack terms | every org | `terms` on bundles: `free` now, `sale` and `lease` later | the field, the credit shown on pages, later the check at take | proposed: `packs.md` |
+| Pack terms | every org | `terms` on bundles: `free` now, `sale` and `lease` later | the field, the credit on the take and the preview, the check at take | built for `free`: `packs.md` |
 | Game kits | the library | boards, card decks, dice, turn order, score, inventory | none expected | not designed |
 | Fonts | an org, later | open-licence fonts a typography facet names | serving fonts from the org | not designed |
 | UI motion effects | the themes org, after code | named enter, exit and attention effects | effect names in the animation vocabulary, if missing | not designed |
