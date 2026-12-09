@@ -186,7 +186,7 @@ motion, a skeleton with skinning, inverse kinematics and spring bones, sculpt br
   collects the dabs on the surface (at most `MAX_STROKE_DABS`) and gives them once on release; the controller applies
   them with core's `sculptDab` and records one history step. Nothing is drawn while the stroke is held.
 - A mesh's `skin` (bones with `parent`, `head`, `tail`, at most 32) and `pose` (degrees per bone) deform it on the
-  CPU: each vertex follows its two bones of most weight (inverse distance to the segment to the fourth power, which a
+  CPU: each vertex follows its four bones of most weight (two creased the side of a neck when the head turned on a chain) (inverse distance to the segment to the fourth power, which a
   child bone passes to its parent before its head and over the first 30% of its length, so a joint bends, not tears), and a bone
   turns about its head in its parent's posed frame (`posedBones` states the convention, which the renderer
   follows). `springs` makes bones lag and swing into their pose, stepped by the scheduler and settled under reduced
@@ -197,11 +197,17 @@ motion, a skeleton with skinning, inverse kinematics and spring bones, sculpt br
 - A `group3d` with `bone` (`{ mesh, name }`: a sibling mesh's key and one of its bones) follows that bone: its own
   position, rotation and scale are in the mesh's space at rest, carried by the bone's skin matrix and the mesh's
   transform after every sync and spring frame. Eyes, a nose or a hat put in such a group move with the head.
-- A mesh's `look` (`{ bone, most }`) turns that bone toward the camera on top of its pose, in every frame the camera
-  moves (asked for on 2026-12-08: "Make him look at the camera when it flies around"; the camera's place is the
-  renderer's, so logic cannot do it). The turn is about y, then up or down, from the mesh's front (+z), each at most
-  `most` degrees (60 by default), with no roll; the bone's children and the groups that follow them turn with it, and
-  a spring on the bone eases it. A GLB export writes the pose without the look.
+- A mesh's `look` (`{ bone, most, chain }`) turns that bone toward the camera on top of its pose (asked for on
+  2026-12-08: "Make him look at the camera when it flies around"; the camera's place is the renderer's, so logic cannot
+  do it). The turn is about y, then up or down, from the mesh's front (+z), each at most `most` degrees (60 by
+  default), with no roll; the bone's children and the groups that follow them turn with it. Later the same day: "Look
+  at the neck when he turns, it's not natural. Also, the fluidity of the neck when moving around is unnatural". The
+  look jumped to its target and a spring on the neck softened it into a wobble; one bone turned the whole head about
+  the shoulders; and a camera past `most` held the head at the edge until the body turned far enough to flip it to
+  the other side. Now the look eases there, critically damped (about half a second, no overshoot), and needs no
+  spring; `chain` (1 to 4) spreads the turn over the bone and those above it, the nearer the larger the share, so a
+  neck bends under a turning head; and a camera more than 25 degrees past `most` is let go for the front until it is
+  within `most` again. A GLB export writes the pose without the look.
 - `animate` `keyframes` blends `position`, `rotation`, `scale`, `target` and `pose` between keys; `path` moves a
   node along points (a Catmull-Rom curve with `smooth`) at an even speed, `face` turning it along the way. A camera
   plays both.
@@ -390,7 +396,10 @@ V7, 2026-12-07:
   frames"), `src/scene3d.browser.test.ts` (a skinned mesh's bounds), `test/texture.browser.test.ts` (uvs, bump map).
   The look (2026-12-08): `readLook`, `LOOK_MOST`, `MeshSkin.aim` (`src/skinning.ts`), `SceneGraph.lookAt`
   (`src/scene.ts`), called by each paint (`src/scene3d.ts`). Tests: `src/skinning.test.ts` ("MeshSkin look"),
-  `src/scene.test.ts` ("should turn a mesh look bone").
+  `src/scene.test.ts` ("should turn a mesh look bone"). The eased look, its chain and letting go (2026-12-08):
+  `LOOK_RATE`, `LOOK_CHAIN_MOST`, `LOOK_GIVE_UP`, `MeshSkin.follow`, `turnBy`, `lookShares`. Tests: the same
+  describe ("should ease toward the target", "should turn back to the front for a target behind", "should spread the
+  turn over a chain").
 - stateui-components: `uvs`, `bumpMap`, `bumpScale`, `edit.brush`, `skin`, `pose`, `springs`, `look` in
   `mesh.state.json`; `keyframes` and `path` in `src/shared/shape/motion3d.json`; `recordRequest`, `recorded`
   in `scene3d.state.json`; `src/shared/scene3d/sculpt.ts`, `src/shared/scene3d/recording.ts`
@@ -401,7 +410,8 @@ V7, 2026-12-07:
   stateui-mcp: the topics in `src/infrastructure/mcp/instructions.test.ts` and `test/toolSet.test.ts`.
 - The runtime chunk is 202,710 bytes gzipped. The gate was raised by `MAPS_MOTION_GZIP_BYTES` (1,306),
   `SKINNING_GZIP_BYTES` (1,763) and `SCULPT_EXPORT_GZIP_BYTES` (1,964). The video recorder runs outside it. The look
-  raised it by `LOOK_GZIP_BYTES` (366): the chunk is 205,157 bytes gzipped.
+  raised it by `LOOK_GZIP_BYTES` (366): the chunk is 205,157 bytes gzipped. The eased look raised it by
+  `LOOK_EASE_GZIP_BYTES` (435, the owner's per-piece rule of 2026-12-07): the chunk is 206,030 bytes gzipped.
 
 ## Rules and Constraints
 - Nothing is written while a handle is held; one `geometry` write per edit, on release or per operation.
