@@ -1,6 +1,6 @@
 # The scene org: 3D figures, motion, props and staging as blocks
 
-Status: proposed (2026-12-08).
+Status: built (2026-12-08).
 
 Asked for on 2026-12-08: "We've created building blocks for ui (components and layouts), data (models), 2D (shapes),
 theme (colors, etc.) I'm thinking we can do the same for 3D. We have skeletons for articulating, bipedal, etc. Those
@@ -102,7 +102,7 @@ the 3D counterpart of a shape's anchors: `ComposedPart.sockets`, at most 32, sto
 ### Materials
 Materials are a theme facet, `material` (owner, 2026-12-08), so a theme restyles a scene as the palette restyles shapes. The facet's
 group `material` holds named sets of tokens: `material.wood.color`, `material.wood.roughness`,
-`material.wood.metalness`, and the same for metal, brushedMetal, glass, plastic, rubber, fabric, leather, stone,
+`material.wood.metalness`, and the same for metal, brushedmetal, glass, plastic, rubber, fabric, leather, stone,
 concrete, skin, fur, foliage, water and ground. A colour is a palette role by default (`{color.accent.base}` for
 plastic), so a palette facet recolours them. A mesh's `material` fields take token references, as other components'
 colours and sizes do. The theme org gains a few material facets (natural, toy, industrial, night). A material that
@@ -151,7 +151,61 @@ Everything else is data the build writes.
 - Materials are a theme facet, not data records a rule copies into `material`: a theme restyles a scene, at the cost
   of token references in the mesh's material and the runtime chunk (owner, 2026-12-08).
 
+## Choices made while building
+The owner was away while this was built; these are the defaults taken, open to change.
+
+- Part names follow the other orgs, `universal.<subject>.<name>`: `universal.biped.person`,
+  `universal.biped.clips` (the dataset), `universal.scene.clip` (the model), `universal.motion.walker` (the
+  controller), `universal.room.door`, `universal.staging.studio`, `universal.biped.bundle` (the pack). The names
+  `scene.data.biped.walk` and `scene.logic.walker` above read as these.
+- The attach groups are siblings of `body` under the root, each following its bone, so a figure's exposes name
+  `children.<group>.children` directly.
+- A controller is a lookup table plus a rule per mode, not a machine: a machine's state path names one value, while a
+  table and rules capture `{id}` per record, so one module drives every figure in the bound dataset. The table maps
+  airborne, rise and speed to `mode`; a rule per mode sets the record's `animate` from the bound clip; a rule turns
+  `heading` toward `target`. Its record is the `universal.motion.mover` model (speed, vy, airborne, grounded, mode,
+  at, target, heading, animate). The game loop or the app writes speed, vy and airborne. A quadruped controller,
+  `pacer` (idle, walk, trot, gallop, jump), was added beside walker, flyer (idle, hop, flap, glide) and swimmer
+  (slither, coil on the ground; swim, sway in water). Hands and arms have none.
+- The clip model's `rig` is optional: mechanism clips (`universal.mechanisms.clips`) key a `group3d`'s `rotation`
+  or `position` and name no family. The `motion3d` animate fields are closed, so a rule copies `duration`, `loop`,
+  `keys` and `blend` from the record rather than spreading it.
+- The brushed metal token is `material.brushedmetal`, lower case like the other token names.
+- Materials resolve in stateui-3d through the scene's token reader; the runtime chunk's gate grew by 93 bytes. A
+  material's colour is a palette token, so a palette facet recolours it too.
+- The quadruped and bird spines run forward (+z) from the hips to the head, the tail back (-z) from the hips; the
+  chain runs back (-z) from its head segment, `seg1`.
+- The grass patch scatters points on a box's top (`scatter`) into the records of a `repeat3d` of blades.
+- Every pack carries `terms: { licence: "free" }`.
+- Sockets' `facing` is optional; a socket with none (a ball's `top`, a hinge) has no direction.
+- Magnetic's Theme page picks every facet kind but material (`PAGE_FACET_KINDS`): its model has no material field.
+  An agent sets a material facet with `ui_theme_write`; a material picker on the page is open.
+- A metalness or roughness given as a string must reference a number token; another token is refused when written.
+- The sheets light each scene with the studio rig and `environment: "none"`, so they show the rig works.
+
 ## For the owner
 - The address name: `scene` is used here.
-- Whether the first stage is biped and quadruped with the controller and the room and play kits, and the rest
-  follows.
+- Every family and kit was built in one stage.
+- The robot's sit and cheer poses stretch its four-sided body at the hips and shoulders (automatic skin weights over
+  few sides); the sheet shows it. A second pass on its shape or weights is open.
+
+## As built
+- stateui-app: `src/core/shape/rigs.ts` (`RIG_FAMILIES`, `rigSkinIssues`, `rigClipIssues`),
+  `src/core/assemble/rigChecks.ts` (`SUI-RIG-BONES`, `SUI-RIG-CLIP` in `validateApp`),
+  `src/core/convention/sockets.ts`, the codes in `src/core/errors/catalog.ts`, `rig` and `sockets` in
+  `ComposedPart`, the `material` facet in `src/core/theme/facets.ts` and its tokens in `tokens.default.json`.
+  Test: `src/core/shape/rigs.test.ts`.
+- stateui-components: `atoms/mesh/mesh.state.json` takes tokens for metalness and roughness. stateui-3d:
+  `src/materials.ts` reads them through the token reader; test `src/materials.test.ts`; gate in
+  `runtime-chunk/build.test.ts`.
+- statenet: `SEED_OWNERS.scene` (`src/seed.ts`), owner 9 in the edge's lists, `rig` and `sockets` in
+  `WriteComposed` and `ui_composed_write`, the guide topic `scene3d-blocks` (`src/stateui/infrastructure/mcp/guide.ts`),
+  and `seed/9` (89 parts). statenet-pg: owner 9 in `edge-migrations/0001_edge.sql`. statenet-server:
+  `src/storage/ownerNumbers.test.ts`.
+- stateui-mcp: `scripts/scene/` (`kit.mjs` the geometry and figure helpers; `biped`, `quadruped`, `bird`,
+  `chain`, `hand`, `arm` with 12 figures and 48 clips; `room`, `furniture`, `outdoor`, `play`,
+  `mechanisms` with 44 props and 7 mechanism clips; `staging.mjs` with 6 light rigs and 7 camera moves; `logic.mjs`
+  with the three models and four controllers; `index.mjs` with the 12 packs), `scripts/buildSceneSeed.mjs`
+  (`npm run scene:build`, `scene:check`, `--sheets <dir>`), and the material facets natural, toy, industrial and night
+  in `scripts/themes/facets.mjs` (seed 5). Tests: `test/scene.test.ts`, `test/composedTools.test.ts`,
+  `src/infrastructure/mcp/instructions.test.ts`.
