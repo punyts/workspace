@@ -46,7 +46,7 @@ Components, the runtime, the logic functions, the closed lists and the default t
 | Collection | Held in | Contents | Code it needs | State |
 |---|---|---|---|---|
 | Icons | org, owner 7 | Tabler by category, the core pack, domain sets drawn by us | icon parts resolved by name at run time; the runtime build reading the core pack | proposed: `packs.md` |
-| Images | org, owner 8 | CC0 and public-domain photos, illustrations, backgrounds and textures, as `image` records with stored streams | an object store for the bytes; derived sizes at serve time | proposed: `packs.md` |
+| Images | org, owner 8 | CC0 and public-domain photos, illustrations, backgrounds and textures: each an `image` record of metadata and its bytes in state as blocks | a lossy `webp` block value and a per-image block size; a seed built from a manifest, not git | proposed: `packs.md` |
 | Scene | org, owner 9 | rig figures, clips, controllers, prop kits, light rigs, camera moves | `RIG_FAMILIES` and its checks, `rig` and `sockets` on composed parts | designed: `scene-org.md` |
 | Material facets | the themes org | the `material` facet and a few material themes | the facet, its tokens, token references in a mesh's `material` | decided (owner, 2026-12-08) |
 | Pack terms | every org | `terms` on bundles: `free` now, `sale` and `lease` later | the field, the credit shown on pages, later the check at take | proposed: `packs.md` |

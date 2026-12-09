@@ -48,6 +48,12 @@ a download or export is a PNG made in the browser.
 **Too large to be state.** An image is state when an app edits its pixels or shows it small (an avatar, a sketch, an
 icon-sized picture). A photo, a scan, or anything over the size limit is stored media, kept as its encoded file.
 
+Asked for on 2026-12-08: "an image should be a collection of metadata plus the image bytes in state". This changes the
+paragraph above and is not built: a photo becomes state too, in blocks whose value may be `webp:<base64url>` (the
+block encoded lossy on its own), with a block size per image (256 for photos) so the encoding's overhead stays small.
+An image's record holds its metadata beside `width`, `height`, `block`, `pixel` and `pixels`. Stored media is
+then for audio, video, documents and GLB models. The images org is the first user (`packs.md`).
+
 ### Vector images are shapes
 A vector image is a `drawing` tree of shape nodes (`path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`,
 `drawText`, `drawGroup`), the same form as `icon` parts, and diffs by shape. SVG is never markup in a page: it is shown
