@@ -142,7 +142,7 @@ Defaults chosen while building (owner asleep, 2026-12-08: "take the defaults"):
 - Textures are lossy WebP although "Icons, swatches and textures that must tile exactly stay `deflate`" above: a
   lossless 512 × 512 noise texture is about 700 KB, near the part limit. Patterns, whose edges must stay exact, are
   lossless.
-- Packs carry no `terms` yet: the bundle's `terms` field has not landed. Their `sources` read "Magnetic (CC0-1.0)".
+- Packs carry `terms: { licence: "free", credit: "Magnetic, CC0-1.0" }`, and their `sources` read "Magnetic (CC0-1.0)".
 - Photo sourcing waits for the owner. The manifest refuses an image with a `url` until a fetch with licence checks is
   built; the manifest's `source`, `licence` and `credit` are ready for public-domain sources.
 - Edge-derived sizes (width steps) are not built.
