@@ -20,8 +20,11 @@ there is no full screen, no presenter view and no build.
 ### Two root components (stateui-components, `composites`)
 **`slideDeck`** shows its children, the slides, one at a time on a landscape stage.
 - The stage keeps an `aspect` (`16:9`, `4:3`, `16:10`) and is letterboxed into the space the deck has: as large as fits,
-  centred, on the deck's backdrop. Each slide is its own size container, so everything inside scales with it. The
-  stage's height is the screen's less the bar, so a deck fills its screen; a header above it pushes the bar down.
+  centred, on the deck's backdrop. The deck is a column that fits the height its placement gives it, and alone it is
+  the window's height less the bar: an app's height is only a least height, so nothing above the deck can cap it, and
+  a deck under a header is given `placement.height` (owner, 2026-12-10: "Fix the stage height so a header doesn't push
+  the bar down"). The stage is a size container and the slide is as large as fits it; each slide is its own width
+  container, so everything inside scales with it.
 - `active` is the key of the shown slide and `step` the number of builds shown on it. Both are ordinary properties,
   so two windows of one owner app instance follow each other (`$.screens` syncs there; docs/design/statenet-seed.md).
   A shared app moves each view alone.
@@ -74,6 +77,8 @@ its slot. Search finds them by their purposes; the `ui_guide` topic `slides` say
 
 ## Rules and Constraints
 - No layout reads: scaling is CSS (`aspect-ratio`, `contain`, container query units); the deck reads no sizes.
+- The deck re-reads its slides only on a change to their kind, placement or children, or to the placement of their
+  children, never on a change inside a slide's content.
 - One slide frame per child, never two renders of one node.
 - `view`, the timer and the shown slide are per window and never sync; `active` and `step` sync as node properties do.
 - Speaker notes are content like any `_` text: translated, never logged.
