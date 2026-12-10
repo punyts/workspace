@@ -1,7 +1,7 @@
 # Packs: content in state, the free global packs, and packs owners sell or lease
 
 Status: pack terms, the library moves and the icons, images and scene orgs built (2026-12-08); photos from public-domain
-collections and sold and leased packs being built (2026-12-09).
+collections and sold and leased packs built (2026-12-09).
 
 Asked for on 2026-12-08: "I would like to get as much out of code and into state as seed data as we can. Things like
 collections of icons should be in an org that could one day be taken over by the owner. We need to curate a library of
@@ -220,8 +220,8 @@ pack, drawn like their Tabler target, which their tags name.
   (the core pack draws like Tabler's SVGs), `test/atoms/icon.test.ts`, `test/catalog.test.ts`; stateui-app
   `assemble.test.ts`, `blueprint.test.ts`; statenet `seed.test.ts`; statenet-server `ownerNumbers.test.ts`.
 
-### Sold and leased packs (later)
-Owners will sell or lease packs of their own parts. The terms grow:
+### Sold and leased packs
+Owners sell or lease packs of their own parts. The terms grow:
 - `licence: "sale"` with a price: a buyer may copy the parts and keep them.
 - `licence: "lease"` with a price per period: a lessee may only link the parts. When the lease ends, the links stop
   resolving and the app falls back as it does for a missing part.
@@ -252,8 +252,9 @@ packs for the library, themes and shapes orgs. Defaults taken without the owner 
 - **Terms shape.** `{ licence: 'free' | 'sale' | 'lease', credit?, price? }`; a price is `{ amount, currency, period? }`
   with the amount a positive integer in the currency's minor unit, the currency ISO 4217, and a month or year period for
   a lease only. A free pack has no price. A licence or price change is a minor release, a credit change alone a patch.
-- **The take.** Only a free pack, or a bundle without terms, can be taken. Taking a part that a sale or lease bundle
-  releases is refused with `SUI-BUNDLE-TERMS` (`ui_version` take answers `pack-terms`). The take result carries the
+- **The take.** A free pack, or a bundle without terms, can always be taken; a sold or leased one as "As built: sold
+  and leased packs" says. Taking one the owner does not hold, or a part such a pack names, is refused with
+  `SUI-BUNDLE-TERMS` (`ui_version` take answers `pack-terms`). The take result carries the
   pack's `credit`; `ui_parts_search` hits carry `terms`.
 - **Credit rule.** A pack credits only sources whose licence asks for attribution: CC BY sources in the library (17
   packs: QUDT, OBI, Darwin Core, GBIF, CRediT, ChEBI), MIT and Apache-2.0 sources in the themes org. Public-domain,
@@ -294,5 +295,44 @@ Files:
 Left open: five of the 22 screen patterns read datasets by default (`bagAndCheckout`, `booking`, `dashboard`,
 `productDetail`, `signInForm`) and are left out of `universal.screen.preview`, which has no sample data.
 
+## As built: sold and leased packs
+Built 2026-12-09. Defaults taken without the owner (noted here, to revisit):
+- **Holding a pack.** An owner holds a pack `sale` once bought, for good, or `lease` while its subscription runs.
+  `mayTake(terms, take, held)` (stateui-app `/core`): a free pack always; a pack sold, linked or copied, once held
+  `sale`; a pack leased, linked only, while held `lease`. A leased pack names no datasets, since a dataset is always
+  copied (`readBundle` refuses one, `SUI-BUNDLE-SHAPE`).
+- **The take.** `TakeLibraryPart` asks the owner's `PackLicences` for the pack (`<library owner>/<bundle id>`,
+  `packKeyOf`). Every part a take plans, the one asked for and each it needs, is taken on the terms of the sold or
+  leased pack it is or that names it (`LibraryReleases.pricedPackOf`, the same library owner), never as a free part.
+- **Reading a link.** A link stores no pack. The part store works out the release's priced pack when it resolves a
+  link and reads the release only while the owner holds that pack, so a link taken any way stops resolving when a
+  lease ends, and reads as a link with no release, as a missing part does. The list of priced packs is read again at
+  most once a minute.
+- **Remix and move.** `copyAppParts` copies a linked part as its stored link, never the release it reads, so the
+  target reads it only while it holds the pack itself.
+- **Buying.** `GET /library/buy?pack=<address>&w=<workspace>` starts a Stripe Checkout for a workspace the person
+  manages, at the pack's own price and currency: payment mode for a sale, subscription mode with a monthly or yearly
+  interval for a lease. Only from this site, as a top-up is; a pack not sold or leased, or one held already, is
+  refused (`?error=badPack` on the Agent use page). The person comes back to the Agent use page, which says the pack
+  is theirs once the webhook recorded it.
+- **The webhook.** `checkout.session.completed` with a pack in its metadata records the licence
+  (`pack_licence`, one row per checkout session, so the same news twice adds nothing); `customer.subscription.deleted`
+  ends the lease, also when it comes before the checkout (kept as an `ended:<subscription>` row, so the lease is
+  recorded ended). `charge.refunded` of a pack's payment ends that licence. Money goes to the platform's Stripe account: paying the pack's owner (Connect, payouts, tax) is not
+  built and is the owner's decision.
+- **The table.** `pack_licence` is in the edge baseline (`statenet-pg/edge-migrations/0001_edge.sql`), which a hosted
+  database does not re-run: before a deploy it needs the table's SQL applied by hand, or a reset.
+- Files: stateui-app `src/core/models/bundle.ts`; statenet `src/stateui/application/LibraryReleases.ts`
+  (`pricedPackOf`, `packKeyOf`), `src/stateui/application/copyAppParts.ts`,
+  `src/stateui/application/use-cases/TakeLibraryPart.ts`, `src/stateui/application/ports/ReleasedBodies.ts`
+  (`PackLicences`), `StatenetPartRepository.withLink`, `src/edge/billing/Stripe.ts` (`packCheckout`, the pack
+  events), `src/edge/server/billingRoutes.ts`, `src/edge/stores/billing.ts` (`PackLicenceStore`); statenet-pg
+  `src/edge/billing/PackLicences.ts`. Tests: stateui-app `bundle.test.ts` ("sold and leased packs"); stateui-mcp
+  `test/libraryTake.test.ts` ("ui_version take of a pack sold or leased"); statenet
+  `copyAppParts.test.ts` ("a linked part as its link"); statenet-server
+  `src/billing/billing.test.ts` ("Buying and leasing a pack").
+
 ## For the owner
+- Whether and how a pack's owner is paid (Stripe Connect, payouts, tax); today the platform keeps the payment.
+- Applying `pack_licence` to the hosted database before the next deploy.
 - Whether an app should choose the icon packs it takes (today it takes every free pack of the icons org).

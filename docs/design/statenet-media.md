@@ -2,7 +2,8 @@
 
 Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29); "Every byte is state" built (2026-12-08):
 R1 (byte values), R3 (media records) and R4 (live media) in one piece of work, R2 (photos as lossy blocks) by the
-images session; R5 (the cold tier) not built. "A record is the unit of media" built (2026-12-09). Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
+images session; R5 (the cold tier), raster sizes at the edge and the release of refused bytes built (2026-12-09). "A record
+is the unit of media" built (2026-12-09). Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
 files, images and media paragraph of [statenet-patterns.md](statenet-patterns.md) ("The first layer").
 
 Asked for on 2026-11-29, when a `file` key was proposed for the first layer: "Do we need file? Isn't a file just data?"
@@ -159,7 +160,7 @@ their hash, and collects them after the 24-hour grace.
 - R3. Media records: remuxing uploads, `mediaPlayer` on Media Source Extensions, the joined URL; GLB and documents as
   order segments; stream records and their routes removed. Built.
 - R4. Live media: appends, `live`, the hot tier's read-ahead. Built.
-- R5. The cold tier, when warm storage needs it. Not built.
+- R5. The cold tier. Built (2026-12-09), off unless the server is given a folder for it.
 
 ### Rules after the redesign
 They are the first, fourth, fifth, sixth and last rules under "Rules and Constraints" at the end.
@@ -393,8 +394,33 @@ reader holds part of a record.
     edge holds and the authority does not.
   - A grant of a metadata key alone is not refused: whether a path is metadata depends on the state at read time, not
     on the pattern.
-  - The app move's byte copy and the images-org take are unchanged.
-  - Pack terms on a copy across owners: not built, since no pack is sold or leased yet.
+  - The app move and the images-org take need no change. An app move copies the `stream` and `stream_chunk` rows its
+    state and logged changes refer to in the same Postgres transaction as the state. The images org's parts carry their
+    blocks as `deflate:` and `webp:` text, never `@bytes`, so a take writes them as the taker's own bytes when its
+    authority first loads them.
+  - Pack terms on a copy across owners: a copy route copies state the reader may read; a pack's terms are checked at
+    the take (`packs.md`), which is the only way a pack's parts reach another owner.
+
+### As built: R5, raster sizes at the edge, refused bytes (2026-12-09)
+- **The cold tier.** `TieredByteStore` (state-sync `./authority`) is a `ByteStore` over a warm and a cold store: puts
+  go warm; a read finds bytes warm, else cold, and stores cold bytes warm again; `settle(owner, idleMs)` moves bytes
+  unread and not stored again for 90 days (`COLD_AFTER_MS`) from warm to cold. When bytes were last read is kept in
+  memory, so after a restart it is when they were stored: bytes read since go cold early and come back on the next
+  read. The byte collection settles after each sweep when its store is tiered. statenet-server takes
+  `--cold-bytes <dir>` (`EDGE_COLD_BYTES`): a `FileByteStore` there is the cold store of every workspace, under the
+  workspace's `PgByteStore`. Off by default; Postgres keeps every byte until it is set. Tests: state-sync
+  `src/authority/TieredByteStore.test.ts`.
+- **Raster sizes at the edge.** `GET /paths/<owner>/<path>?w=<width>` of a raster image answers one WebP picture of
+  it at that width, scaled down by averaging, never up: a lossy image as lossy WebP, any other as lossless. The widths
+  are steps (`WIDTH_STEPS`: 160, 320, 480, 640, 960, 1280, 1920, 2560, 3840); another width is 400 `bad_width`, and
+  `w` on a media record is 400. Without `w` the whole image comes at its own width. The `ETag` is a hash of the
+  image's blocks and header with the width; pictures are cached in memory (64 MiB, least recently used). Encoding is
+  `@jsquash/webp` (WebAssembly) in Node. Files: statenet `src/stateui/infrastructure/http/RasterSizes.ts`,
+  `MediaEdge.raster`, `HttpServer.rasterAnswer`. Tests: `RasterSizes.test.ts`; statenet-server
+  `src/server/sharing.test.ts` ("should serve a raster image as one WebP picture at a width step…").
+- **Bytes of refused changes.** Bytes a client change brought are flushed as soon as server logic or a device holding
+  the path refuses the change, not at the owner's next save. Test: state-sync `src/authority/Bytes.test.ts` ("should
+  store the bytes of a change server logic refuses at once…").
 
 ## Stages
 1. Raster images: the image model and block codec in stateui-app `/core` (DOM-free), row-ordered sends in statenet,
