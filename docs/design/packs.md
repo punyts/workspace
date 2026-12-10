@@ -125,8 +125,9 @@ The images org is owner 8 (`SEED_OWNERS.images`, workspace `00000000-0000-4000-8
   address, so an image is taken through its pack.
 - **Search.** A library search with no kinds reads the images org's datasets (datasets of `universal.media.image`) and
   no other datasets; an image's title is its name, its alt text its summary, its purposes its purposes and its tags
-  its properties. Embedding vectors (`<owner>.embeddings.json`) are not made for images yet, so a search matches
-  their words (BM25) only.
+  its properties. When the words fill fewer places than the limit, the rest are the images closest in meaning to the
+  need (`imageMeaningText`: title, alt text, purposes and tags, embedded through `CatalogMeanings` as the `image`
+  kind of `catalog_embedding`, once per set of images and model), marked `byMeaning`, so "spots" finds the polka dots.
 - **The build.** `npm run images:build -w @punyts/stateui-mcp` builds the seed from `scripts/images/manifest.json`:
   each image is generated from its recipe (`scripts/images/generate.mjs`) or taken from a collection
   (`scripts/images/sources.mjs`), encoded with `encodeImage` (lossless blocks through node's zlib, lossy blocks

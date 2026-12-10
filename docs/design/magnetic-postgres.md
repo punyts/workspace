@@ -264,7 +264,8 @@ Each app has an **access list** of entries: a member or a group, with one **app 
    (`catalog_embedding`, shared by every workspace). `ui_components_search` and `ui_patterns_search` mix the keyword
    index and vector similarity by reciprocal rank. The keyword index already answers its purpose phrases well ("choose
    start and end dates" finds `dateRangeField`); the vectors are for the requests it marks `weak`, phrased in words no
-   purpose phrase has.
+   purpose phrase has. The library's images are a third kind of that table: a library search fills the places its words
+   leave with the images closest in meaning (docs/design/packs.md, "Search").
 2. **Apps and parts.** Each part gets a search text: kind, name, and the text in its body (labels, headings, field
    names, model and dataset names), embedded on write. A new tool, `ui_parts_search`, searches the parts the agent may
    use. The home page gets a search box over the apps the person can open, personal, org and shared.
