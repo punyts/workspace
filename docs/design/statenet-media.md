@@ -205,8 +205,11 @@ stateui-components `src/shared/raster/sync.test.ts` (a lossy image's changed blo
   or `pixels.r<n>.c<n>` (`isBytePath`), at most 2 MiB (`MAX_BYTE_VALUE`). The authority keeps it as a reference
   `{ "@bytes": <sha256 hex>, size, prefix? }` (`prefix` keeps a block's `webp:` or `deflate:`) in state, the change
   log, history, undo, instance layers and sync. Client changes, server writes and device batches are turned into
-  references as they arrive. A change bringing a reference the owner's tier does not hold is refused, unless another
-  owner of the same tier holds it (`adopt`: a moved app, a copied part); its bytes are copied at the next flush.
+  references as they arrive. A client may write a reference only to bytes its namespace already refers to (state, log,
+  history, undone changes, pending requests) at a path its grants let it read, at the size held; anything else is
+  refused. Bytes never pass between owners by reference: a client sends bytes it holds as text, and an app move copies
+  the bytes its state and logged changes refer to. A write that takes a record's segments past 100 MiB
+  (`MAX_RECORD_BYTES`) is refused, an append included; bytes held for a refused write or upload are flushed at once.
 - **Tiers.** `ByteTier` (state-sync `./authority`) is the hot tier: bytes in memory, oldest read trimmed first past
   256 MiB (`MAX_HOT_BYTES`), bytes not yet flushed never trimmed. Under it a `ByteStore` is the warm tier, by owner and
   hash: `PgByteStore` (statenet-pg, the existing `stream` and `stream_chunk` tables, 1 MiB rows) or `FileByteStore`
@@ -295,13 +298,8 @@ Each open to change.
   publisher (`@punyts/stateui-app/live`) goes with `scene3d` in the graphics package, so `core` stays under its gzip
   gate.
 - Not covered: relay reads in the statenet view fetch the whole record and cut the window out of it (the relay passes
-  no `Range`); held bytes of an upload whose record write is refused stay in memory until trimmed; the generic
+  no `Range`); bytes held for a client change that its guards or logic refuse stay pending until the next flush; a client copying a media record between owners must read its segments first, since an unread segment is still a reference; the generic
   `Statenet` authority, person settings and meetings keep byte values inline (no tier).
-- Open from the review (2026-12-08): a client of an owner may refer to any hash that owner holds, so a person who
-  knows the hash of another person's bytes of the same owner can read them; moving an app copies the bytes its state
-  refers to, not those its history and logged changes do; bytes held for an upload whose write is refused stay pending
-  until the next flush; the 100 MiB record limit is checked in the browser and at upload, not on appends; bytes
-  borrowed from another owner that its collection removes before the next flush make that flush fail.
 
 ## Stages
 1. Raster images: the image model and block codec in stateui-app `/core` (DOM-free), row-ordered sends in statenet,
