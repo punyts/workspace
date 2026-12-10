@@ -179,8 +179,10 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
     (`sslmode=verify-full`).
   - `docker/magnetic.aws.compose.yml` mounts the authority and sends every container's log to CloudWatch `/magnetic`.
   - It gives every container a memory limit with no swap beyond it (owner, 2026-12-05: "add memory limits to the
-    containers"): each server 1 GB, the aggregate and migrate 512 MB, the relay and relay-certificate 256 MB, Caddy
-    128 MB; 2.9 GB of the t3.medium's 3.8 GB. A container over its limit is killed and restarted alone.
+    containers"): each server 1.5 GB (owner, 2026-12-10: "increase the memory", after the servers were killed at 1 GB
+    installing every seed owner on an empty database), the aggregate and migrate 512 MB, the relay and relay-certificate
+    256 MB, Caddy 128 MB; 3.9 GB in all on the t3.medium's 3.8 GB, as the servers rarely use their limits at once. A
+    container over its limit is killed and restarted alone.
 - **`/privacy`**: with the operator and the privacy contact set (Admin, Settings), Magnetic says what it keeps, why, who
   else sees it, how long, and how to have it deleted, without a sign-in. LinkedIn's app links to it.
 - **Where the secrets are.** The secret key, `magnetic_app`'s password and RDS's master password are in Secrets
