@@ -71,12 +71,13 @@ async function startServer(port, logs) {
     child.stdout.pipe(out);
     child.stderr.pipe(out);
     const closed = new Promise((resolve) => child.on('close', resolve));
-    const deadline = Date.now() + 60_000;
+    // a fresh schema installs every seed owner first: minutes, more with every lane starting at once
+    const deadline = Date.now() + 600_000;
     for (;;) {
         if (child.exitCode !== null) throw new Error(`The server on ${port} stopped; see ${logs}/server-output.log`);
         const up = await fetch(`http://127.0.0.1:${port}/privacy`).then((response) => response.ok, () => false);
         if (up) break;
-        if (Date.now() > deadline) throw new Error(`The server on ${port} did not answer in 60 s; see ${logs}/server-output.log`);
+        if (Date.now() > deadline) throw new Error(`The server on ${port} did not answer in 10 minutes; see ${logs}/server-output.log`);
         await new Promise((resolve) => setTimeout(resolve, 250));
     }
     return { stop: () => (child.stdin.end(), closed) };
