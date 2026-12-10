@@ -1,6 +1,6 @@
 # Slide decks
 
-Status: built (2026-12-09).
+Status: built (2026-12-09); editable notes and narration built (2026-12-10).
 
 Asked for on 2026-12-08, after a deck was built from a carousel and composed points:
 
@@ -9,6 +9,14 @@ Asked for on 2026-12-08, after a deck was built from a carousel and composed poi
 > created look more like a slide deck. Landscape, common layouts, spacing, background, etc.
 
 Then: "Include presenter view and builds" (owner, 2026-12-09).
+
+Then, on 2026-12-10:
+
+> Should we allow someone to add notes? Currently that is not editable. Also, what do you think about adding the
+> ability to point to audio files. Maybe each slide could have the ability to point to a path that is a wav or mp3 clip
+
+> Is there a way to get the best of both worlds? A way someone can work with an agent to construct a presentation like
+> this, but also not have to spend tokens every time they want to change their notes.
 
 ## Why the carousel is not a deck
 A carousel's height follows its slide, so its controls move from slide to slide. Its slides have no frame, background
@@ -75,16 +83,45 @@ statistic), quote, codeAndPoints, pointGrid, agenda and closing. A screen patter
 deck with a title slide, an agenda and a closing slide, its title and subtitle as params and the deck's children as
 its slot. Search finds them by their purposes; the `ui_guide` topic `slides` says how to build a deck.
 
+### Notes the presenter writes
+The agent writes a slide's notes into the definition (`placement._notes`, translated like any content); the presenter
+writes theirs while the app runs, at no cost in tokens. A value an instance holds hides the definition's, so a typed
+note written over `_notes` would hide every later edit the agent makes there. Typed notes therefore have a property
+of their own:
+- `notes` on the deck: slide key → language → `{ text, at }` (`at`, when it was written, ISO). Unlinked, it is
+  saved in the person's instance (a declared object property takes new keys there). Linked to a dataset record
+  (`"<-": "$.data.talk.notes"`), it is shared by everyone who presents and the agent reads and writes it as data.
+- The presenter view shows the typed note in the current language (`$.locale`), else `_notes`. With `editableNotes`
+  (default true) the notes panel is a text area; typing writes `notes.<slide>.<language>`. A note left empty when the
+  field loses focus is removed, so `_notes` shows again.
+- A note in one language is marked out of date (`_notesStale`) when a note of the same slide in another language was
+  written after it, or when the slide has a typed note only in another language. Whoever translates (the agent, by
+  writing `notes`) clears the mark by writing a newer entry. A deck in one language never sees it.
+
+### Narration
+A slide may carry a clip: `narration` on `slide` is a node, usually a `mediaPlayer` with `kind: audio` and `file`
+linked to a media record (an mp3 or wav the person uploaded) or `src`. It is drawn small at the slide's foot.
+- `narration` on the deck: `manual` (the slide's own controls), `auto` (default: the shown slide's clip plays when the
+  slide is shown and pauses when it is left) or `advance` (auto, and when the clip ends the deck shows the next
+  slide). Only a window in the audience view plays: the deck writes the runtime `narrate` on the shown slide there,
+  so a second window in the presenter view stays silent. A clip resumes where it was paused.
+- `slide` plays and pauses its narration when `narrate` changes, has commands `play` and `pause`, and raises
+  `narrated` when its clip ends; the deck moves on from that event only in `advance` and only for the shown slide.
+- A clip moved to by a key or a click plays at once; one moved to from another window may wait for a press, as
+  browsers refuse sound before a gesture.
+
 ## Rules and Constraints
 - No layout reads: scaling is CSS (`aspect-ratio`, `contain`, container query units); the deck reads no sizes.
 - The deck re-reads its slides only on a change to their kind, placement or children, or to the placement of their
   children, never on a change inside a slide's content.
 - One slide frame per child, never two renders of one node.
 - `view`, the timer and the shown slide are per window and never sync; `active` and `step` sync as node properties do.
-- Speaker notes are content like any `_` text: translated, never logged.
+- Speaker notes are content like any `_` text: translated, never logged. Typed notes are never written over `_notes`.
+- `narrate` is runtime and per window; it never syncs.
 
 ## As built
-- stateui-components: `components/composites/slide/`, `components/composites/slide-deck/`, `src/shared/slide/build.ts`;
+- stateui-components: `components/composites/slide/` (narration in `slide.controller.ts`), `components/composites/slide-deck/`
+  (typed notes, the stale mark and `narrate`), `src/shared/slide/build.ts`;
   `components/atoms/text/text.view.css` (inherit the size). Tests: `test/composites/slide.browser.test.ts`,
   `test/composites/slide-deck.browser.test.ts`, `src/shared/slide/build.test.ts`, `test/catalog.test.ts`.
 - stateui-app: `src/core/layout/validate.ts`, `src/core/shape/table.ts` (placement beside layout); test
