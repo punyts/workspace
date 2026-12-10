@@ -166,7 +166,8 @@ Defaults chosen while building (owner asleep, 2026-12-08: "take the defaults"):
   lossless.
 - Packs of generated images carry `terms: { licence: "free", credit: "Magnetic, CC0-1.0" }`, and their `sources`
   read "Magnetic (CC0-1.0)".
-- Edge-derived sizes (width steps) are not built.
+- Images are served at a width step by the edge (`GET /paths/…?w=`), derived when asked for, not stored
+  (`statenet-media.md`, "As built: R5, raster sizes at the edge, refused bytes").
 
 Files: statenet `src/seed.ts` (`SEED_OWNERS.images`, `builtSeedDirOf`, `installedSeedDirOf`), `.gitignore`,
 `src/stateui/config/{workspaceServices,seeds}.ts`, `src/stateui/application/LibraryReleases.ts`,
@@ -310,6 +311,11 @@ Built 2026-12-09. Defaults taken without the owner (noted here, to revisit):
   most once a minute.
 - **Remix and move.** `copyAppParts` copies a linked part as its stored link, never the release it reads, so the
   target reads it only while it holds the pack itself.
+- **The buy button.** The Agent use page lists the library's packs for sale or lease (title, price in the person's
+  language, and Yours, Leased, For sale or For lease for the person's own workspace) and, for each not held, a Buy or
+  Lease button that leaves for the buy page (`packsOnOffer` on the edge, `$.data.packs` and `$.data.packOffers`).
+  The section shows only when this server takes payments and the library offers a priced pack. A pack for an org is
+  bought through the same page with the org's workspace as `w`; the page offers the person's own workspace only.
 - **Buying.** `GET /library/buy?pack=<address>&w=<workspace>` starts a Stripe Checkout for a workspace the person
   manages, at the pack's own price and currency: payment mode for a sale, subscription mode with a monthly or yearly
   interval for a lease. Only from this site, as a top-up is; a pack not sold or leased, or one held already, is
@@ -330,7 +336,9 @@ Built 2026-12-09. Defaults taken without the owner (noted here, to revisit):
   `src/edge/billing/PackLicences.ts`. Tests: stateui-app `bundle.test.ts` ("sold and leased packs"); stateui-mcp
   `test/libraryTake.test.ts` ("ui_version take of a pack sold or leased"); statenet
   `copyAppParts.test.ts` ("a linked part as its link"); statenet-server
-  `src/billing/billing.test.ts` ("Buying and leasing a pack").
+  `src/billing/billing.test.ts` ("Buying and leasing a pack"). The buy button: statenet
+  `src/edge/settings/BillingApp.ts` (`PackOnOffer`, `priceOf`), `startEdge.ts` (`packsOnOffer`); magnetic
+  `scripts/system/billing.mjs`.
 
 ## For the owner
 - Whether and how a pack's owner is paid (Stripe Connect, payouts, tax); today the platform keeps the payment.
