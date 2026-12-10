@@ -1,7 +1,8 @@
 # Roadmap: the statenet refactor
 
-Status: in progress (2026-11-29). Steps 4 and 8's model format are done; step 1 (W3) and step 2 are fixed and wait
-to be committed; step 3's stages 1 and 2 are built (stage 2 not reviewed) and its stage 3 is being built.
+Status: done (2026-12-02). Steps 1 to 8 and items 9 to 13 are built, reviewed and verified (the last progress entry);
+later work is designed in its own docs (statenet-media.md, packs.md, scene-org.md, collections.md). Step 3's stage 4 (live
+media) was built on 2026-12-08 as R4 of statenet-media.md.
 
 Asked for on 2026-11-29: "What are the steps to get us through all the way to the end of the refactor, including making
 magnetic a pure stateui app and the other things we discussed?", then "Write it into the docs as a roadmap and setup so

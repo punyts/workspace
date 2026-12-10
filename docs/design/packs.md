@@ -1,6 +1,7 @@
 # Packs: content in state, the free global packs, and packs owners sell or lease
 
-Status: pack terms and the library moves built (2026-12-08); the icons, images and scene orgs proposed.
+Status: pack terms, the library moves and the icons, images and scene orgs built (2026-12-08); photos from public-domain
+collections and sold and leased packs being built (2026-12-09).
 
 Asked for on 2026-12-08: "I would like to get as much out of code and into state as seed data as we can. Things like
 collections of icons should be in an org that could one day be taken over by the owner. We need to curate a library of
@@ -212,6 +213,9 @@ packs exercise the path that paid packs will use.
 
 ## Decisions
 - An image is its metadata plus its bytes in state (owner, 2026-12-08).
+- The icons org keeps the whole Tabler set (owner, 2026-12-09: "Let's take the whole Tabler set").
+- The images org takes both images we generate and public-domain and CC0 works from museum and government collections
+  (owner, 2026-12-09: "For image sources let's do both").
 
 ## Rules and Constraints
 - Code holds behaviour and closed lists; content is state in an org's parts.
@@ -271,7 +275,4 @@ Left open: five of the 22 screen patterns read datasets by default (`bagAndCheck
 `productDetail`, `signInForm`) and are left out of `universal.screen.preview`, which has no sample data.
 
 ## For the owner
-- Whether the icons org keeps the whole Tabler set (taken by default, 2026-12-08), or only the core and the icons apps
-  use; and whether an app should choose the icon packs it takes.
-- Which image sources to start from: public-domain museum and government collections (CC0), images we generate, or
-  both.
+- Whether an app should choose the icon packs it takes (today it takes every free pack of the icons org).
