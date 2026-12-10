@@ -2,7 +2,7 @@
 
 Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29); "Every byte is state" built (2026-12-08):
 R1 (byte values), R3 (media records) and R4 (live media) in one piece of work, R2 (photos as lossy blocks) by the
-images session; R5 (the cold tier) not built. "A record is the unit of media" proposed (2026-12-09). Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
+images session; R5 (the cold tier) not built. "A record is the unit of media" built (2026-12-09). Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
 files, images and media paragraph of [statenet-patterns.md](statenet-patterns.md) ("The first layer").
 
 Asked for on 2026-11-29, when a `file` key was proposed for the first layer: "Do we need file? Isn't a file just data?"
@@ -301,22 +301,21 @@ Each open to change.
   no `Range`); bytes held for a client change that its guards or logic refuse stay pending until the next flush; a client copying a media record between owners must read its segments first, since an unread segment is still a reference; the generic
   `Statenet` authority, person settings and meetings keep byte values inline (no tier).
 
-## A record is the unit of media (proposed, 2026-12-09)
+## A record is the unit of media (built, 2026-12-09)
 
 Asked for on 2026-12-09: "I'm thinking that we need to put some rules around bytes for media. Something like a video,
 audio, images, etc. are addressed at the root of the object. Something like `<owner>.data.courses.week1.video1` would be
-used to grant access, transferring full data and other operations."
+used to grant access, transferring full data and other operations." Then: "Build it".
 
-Today bytes are checked one reference at a time: any path ending in `init`, `segments.s<n>.bytes` or
-`pixels.r<n>.c<n>` is a byte path wherever it sits, a grant may end inside a record, and a client copying a record
-to another owner must first read every segment, because a segment it has not read is still a reference. This proposal
-makes the media record the unit. One address names the whole record, and every operation on media acts at that
-root.
+Before this, bytes were checked one reference at a time: a grant could end inside a record, and a client copying a
+record to another owner had to read every segment first, because a reference it had not been sent was refused. Now
+the media record is the unit. One address names the whole record, and grants, reads, copies and instances act at
+that root.
 
 ### What a record is
-A record is an object that holds `type` and one of `segments`, `init` or `pixels`. Its closed keys are `type`,
-`codec`, `size`, `duration`, `width`, `height`, `hash`, `init`, `segments` and `pixels`; any other key is metadata (a
-name, alt text, tags). Records do not nest, and a byte value outside a record is refused.
+A record is an object that holds `segments` or `pixels` (objects) or an `init`. Its own keys are `type`, `codec`,
+`size`, `duration`, `width`, `height`, `live`, `init`, `segments`, `block`, `pixel` and `pixels`; any other key is
+metadata (a name, alt text, tags). Records do not nest.
 
 ```jsonc
 // <owner>.data.courses.week1
@@ -328,7 +327,6 @@ name, alt text, tags). Records do not nest, and a byte value outside a record is
     "size": 48203112,
     "duration": 612.4,
     "width": 1920, "height": 1080,
-    "hash": "9f2c…e1",               // the hash over init and segment hashes: the record's identity
     "name": "Intro lecture",         // metadata
     "init": { "@bytes": "a41b…", "size": 1180 },
     "segments": {
@@ -340,55 +338,63 @@ name, alt text, tags). Records do not nest, and a byte value outside a record is
 }
 ```
 
-Audio, images and models take the same shape: audio and models use `segments`, images use `pixels`
-(`"cover": { "type": "image/webp", "width": 1024, "height": 768, "hash": "…", "pixels": { "r0": { "c0": … } }, "alt":
-"Classroom" }`).
+Audio and models use `segments`; raster images use `pixels` and have no `type` (`"cover": { "width": 1024, "height":
+768, "block": 256, "pixel": "rgba", "pixels": { "r0": { "c0": … } }, "alt": "Classroom" }`).
 
-`<owner>.data.courses.week1.video1` is how people write the address. Grants and copies store the statenet form: the
-owner, the namespace and the `$` path.
+`<owner>.data.courses.week1.video1` is how people write the address. Grants and URLs store the statenet form: the
+owner, the namespace and the `$` path (`/paths/<owner>/instance/<app>/data/courses/week1/video1`).
 
 ### Grants cover a whole record
-A grant at or above a record root covers the whole record. A grant that ends inside one is refused when it is written.
+A grant at or above a record root covers the whole record. A grant pattern with a step `init`, `segments` or `pixels`
+ends inside a record and is not a pattern (`grantPattern` answers undefined, so signing, checking and storing it
+fail).
 
 | Grant path | |
 |---|---|
 | `data.courses` | covers every record below it |
 | `data.courses.week1.video1` | the whole video |
 | `data.courses.week1.video1.segments` | refused: ends inside a record |
-| `data.courses.week1.video1.name` | refused: metadata goes with its record |
 
-A read then needs one access check per record, not one per segment, and no reader ever holds part of a record.
+A read of a byte reference, and a reference a client sends back, is checked for read at its record's root, so no
+reader holds part of a record.
 
 ### Operations act at the root
-- **Read**: a reader asks for the record and gets all of it. A window (`from`, `count`) or an HTTP byte range is a way of
-  reading the record, not a separate address. `GET /paths/<owner>/data/courses/week1/video1` serves the whole file
-  with ranges.
-- **Copy and move**: one operation names a source and a target record. It needs read at the source and write at the
-  target, and the server copies the bytes, across owners included. This replaces client-sent segment references, the
-  app move's byte copy and the take of an images-org part.
-  `{ "type": "copy", "from": "<owner A>.data.courses.week1.video1", "to": "<owner B>.data.library.lectures.intro" }`
-- **Writes inside a record**:
-  - Only three kinds are allowed: append a segment (live media), repaint a block (images) and set a metadata key.
-  - Any other change replaces the whole record.
-  - An append is checked against the record's 100 MiB limit.
-- **Instances**: a persona's instance replaces a record whole and never merges its segments into the definition's
-  record.
-- **Limits and cleanup**: the size limit, quota and collection count records. The record hash lets copies of the
-  same media share their bytes and be checked in one step.
+- **Read**: `GET /paths/<owner>/instance/<app>/<steps>` serves the whole record joined, with byte ranges.
+- **Copy**: `POST /paths/<target>` with JSON `{ "from": "/paths/<source>" }` copies a record on the server. It needs read
+  at the source (the session, or a grant `?g=` carried in `from`) and write at the target (the session's own instance,
+  not a view-only share). The server reads every byte from the source owner's tier, holds it for the target owner,
+  and writes the record whole, metadata included. Across owners this replaces the client reading every segment. A live
+  record is not copied until it ends.
+- **Writes inside a record** from a client:
+  - set or delete a metadata key;
+  - repaint a block under `pixels`;
+  - while the record is `live`, write its own keys and append segments (checked against the 100 MiB limit).
+  Any other change inside a record is rejected; the client replaces the whole record. A record inside another
+  record's metadata is refused. Writes the authority trusts (the server's, undo) are not checked.
+- **Instances**: `layValues` and `diffInstance` treat a record as one value: a persona's instance replaces a record
+  whole and never merges its segments or blocks into the definition's.
 
-### What it changes in the code
-- state-sync's grant check gets a record-boundary rule, and the authority recognises record roots; byte paths are
-  byte paths only inside a record.
-- The sync protocol gains `copy`. Client-sent references are kept only for writes inside one record (a repaint that
-  restores a block, an undo), and are checked against that record.
-- `paintField`, live appends and `MediaEdge` uploads write through the record rules; the record `hash` is set when a
-  record is written whole and updated on each append or repaint.
-- No migrations: nothing has users.
-
-### For the owner
-- Whether metadata keys may be granted on their own (default: no, a record is granted whole).
-- Whether `copy` keeps the source's metadata (default: yes) and whether a copy across owners must take the pack's
-  terms (default: yes, once sold and leased packs exist).
+### As built
+- state-sync `src/Bytes.ts`: `RECORD_KEYS`, `RECORD_INNER_STEPS`, `isRecordRoot`, `recordRootAbove`,
+  `recordOfBytePath`, `nestedRecordProblem`, `recordWriteProblem`. `src/authority/Authority.ts`: client changes go
+  through `recordWriteProblem`; byte reads and `mayRefer` check access at the record root (`recordAt`).
+  `src/authority/Grants.ts`: `grantPattern` refuses steps inside a record. Tests: `src/authority/Bytes.test.ts`
+  ("should let a client set metadata and repaint blocks inside a record…", "should let a client append to a live
+  record"), `src/authority/Grants.test.ts` ("grants of records").
+- stateui-app `src/core/snapshot/instance.ts`: `isRecordValue`; records laid and diffed whole. Tests:
+  `instance.test.ts` ("records in instances").
+- statenet `src/stateui/infrastructure/http/MediaEdge.ts`: `copy`, `valueAt`, `MediaCopyAnswer`;
+  `HttpServer.ts`: `copyRoute`, taken for a JSON `POST /paths/…`. Test: statenet-server `src/server/sharing.test.ts`
+  ("should copy a media record on the server…").
+- Differences from the proposal:
+  - No stored `hash`: the `ETag` is already a tag of the pieces' hashes, and a hash kept in state would have to be
+    checked on every write.
+  - Copy is an HTTP route, not a sync protocol message, because a copy moves bytes between owners' tiers, which the
+    edge holds and the authority does not.
+  - A grant of a metadata key alone is not refused: whether a path is metadata depends on the state at read time, not
+    on the pattern.
+  - The app move's byte copy and the images-org take are unchanged.
+  - Pack terms on a copy across owners: not built, since no pack is sold or leased yet.
 
 ## Stages
 1. Raster images: the image model and block codec in stateui-app `/core` (DOM-free), row-ordered sends in statenet,
@@ -509,7 +515,8 @@ These were built as recommended and accepted as built (owner, 2026-12-01: "Accep
 - A block's compression never spans blocks; an edit changes only the blocks it touches.
 - A segment is at most 2 MiB; block, segment and record keys are never integer-like (`r0`, `c0`, `s0`, `m<id>`).
 - A hash is never an address: bytes are read by the path that holds them, under its grants.
-- (Proposed) A media record is addressed, granted, read and copied at its root; no grant ends inside a record.
+- A media record is addressed, granted, read and copied at its root; no grant ends inside a record, and a client
+  writes inside one only metadata, repainted blocks and a live record's appends.
 - Uploads are committed by a write through the owner's authority, remuxed, never transcoded; a type the node cannot
   remux is refused.
 - Only the owner's node removes stored bytes, after the grace, when no state, history, logged change or pending request
