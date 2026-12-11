@@ -101,8 +101,13 @@ of their own:
 
 ### Narration
 A slide may carry a clip: `narration` on `slide` is a node, usually a `mediaPlayer` with `kind: audio` and `file`
-linked to a media record (an mp3, m4a or webm the person uploaded) or `src`. It is drawn small in the slide's top corner, and hidden while it
-  has no clip (owner, 2026-12-10).
+linked to a media record (an mp3, m4a or webm the person uploaded) or `src`. A slide alone draws it small in its top
+corner, and hides it while it has no clip (owner, 2026-12-10). In a deck the player stays mounted but out of sight, and
+the bar plays it: a play button and the clip's time sit beside the counter while the shown slide has a clip (owner,
+2026-12-10: "move the media controls to the bottom with the nav controls").
+- The library model `universal.slides.narration` keeps the clips: one record per slide with `slide`, `clip` (an object,
+  default `{}`, so a link to it resolves before any upload) and `script`. Each slide's narration `file` links to its
+  record's `clip`; the slides guide topic says so.
 - `narration` on the deck: `manual` (the slide's own controls), `auto` (default: the shown slide's clip plays when the
   slide is shown and pauses when it is left) or `advance` (auto, and when the clip ends the deck shows the next
   slide). Only a window in the audience view plays: the deck writes the runtime `narrate` on the shown slide there,
@@ -114,7 +119,8 @@ linked to a media record (an mp3, m4a or webm the person uploaded) or `src`. It 
   narration node and `editableNarration` (default true) is on. Add and Replace upload an mp3, m4a or webm to the
   narration's `file`, through its link when it has one, so the record lands where the app keeps it (a dataset record,
   say). Remove writes an empty `file`. A file of another type is refused, and the row says so. A "Play automatically"
-  checkbox in the row turns `narration` to `manual` and back to the last mode that was not (owner, 2026-12-10).
+  checkbox in the row turns `narration` to `manual` and back to the last mode that was not (owner, 2026-12-10). The
+  previous and next slides of the presenter view carry a stronger shadow than the current one (owner, 2026-12-10).
 - A clip moved to by a key or a click plays at once; one moved to from another window may wait for a press, as
   browsers refuse sound before a gesture.
 
