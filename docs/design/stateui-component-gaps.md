@@ -270,8 +270,9 @@ same statenet path pattern?" Tiles and files are addressed by statenet path and 
 - `lightbox` takes a keyed map or a list of records, so it binds to a dataset as well as to literal pictures. Its
   pictures are https or `data:` PNG, JPEG, GIF or WebP; SVG is refused, as the URL rule refuses it for `image`.
 - `mediaPlayer` plays https URLs, paths of the app's own origin and stored files only. The URL rule allows `data:`
-  only for pictures and the runtime frame allows no `blob:`, so an uploaded file plays from its `/paths` URL (`file`).
-  stateui-mcp's runtime frame and app pages allow `media-src https:` and the host's origin, as their `img-src` does.
+  only for pictures. A stored file (`file`) streams through Media Source Extensions, whose URL is a `blob:` URL, so the
+  runtime frame and app pages allow `media-src blob: https:` and the host's origin, and `blob:` nowhere else
+  (owner, 2026-12-10); without MSE it plays from its `/paths` URL.
 - The crop step is part of `fileField` (`crop`), not an `imageField` of its own: the transfer, the rules and the
   field contract stay one component's. The picture is decoded with `createImageBitmap` and drawn on a canvas, so no
   URL of it is made and no byte reaches the store; the framed part is re-encoded in its own type (a GIF as a PNG) and
