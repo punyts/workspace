@@ -38,7 +38,7 @@ there is no full screen, no presenter view and no build.
   A shared app moves each view alone.
 - `view` is per window (`runtime`): `audience` (the stage alone), `presenter` (the timer and the counter on top, the current
   slide with its notes beside it at the slide's height, the previous slide under it on the left and the next slide on the
-  right under the notes, each smaller; owner, 2026-12-10) and `overview` (every slide as a thumbnail; choosing one shows it). P switches to
+  right under the notes, each filling the height left; owner, 2026-12-10) and `overview` (every slide as a thumbnail; choosing one shows it). P switches to
   the presenter view, O to the overview, Escape back to the audience. To present, the person opens the app a second
   time, puts that window on the projector, and presses P in their own; there is no window opening, since the runtime
   frame allows no pop-ups.
