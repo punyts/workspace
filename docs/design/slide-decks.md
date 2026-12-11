@@ -1,6 +1,6 @@
 # Slide decks
 
-Status: built (2026-12-09); editable notes and narration built (2026-12-10).
+Status: built (2026-12-09); editable notes, narration and the clip row in the presenter view built (2026-12-10).
 
 Asked for on 2026-12-08, after a deck was built from a carousel and composed points:
 
@@ -107,6 +107,11 @@ linked to a media record (an mp3 or wav the person uploaded) or `src`. It is dra
   so a second window in the presenter view stays silent. A clip resumes where it was paused.
 - `slide` plays and pauses its narration when `narrate` changes, has commands `play` and `pause`, and raises
   `narrated` when its clip ends; the deck moves on from that event only in `advance` and only for the shown slide.
+- The presenter view edits the shown slide's clip (owner, 2026-12-10: "Not in the presentation view, but in the notes
+  view"). Under the notes, a Narration row names the clip, with Add or Replace and Remove, while the slide has a
+  narration node and `editableNarration` (default true) is on. Add and Replace upload an mp3, m4a or webm to the
+  narration's `file`, through its link when it has one, so the record lands where the app keeps it (a dataset record,
+  say). Remove writes an empty `file`. A file of another type is refused, and the row says so.
 - A clip moved to by a key or a click plays at once; one moved to from another window may wait for a press, as
   browsers refuse sound before a gesture.
 
@@ -121,7 +126,7 @@ linked to a media record (an mp3 or wav the person uploaded) or `src`. It is dra
 
 ## As built
 - stateui-components: `components/composites/slide/` (narration in `slide.controller.ts`), `components/composites/slide-deck/`
-  (typed notes, the stale mark and `narrate`), `src/shared/slide/build.ts`;
+  (typed notes, the stale mark, `narrate` and the clip row), `src/shared/slide/build.ts`;
   `components/atoms/text/text.view.css` (inherit the size). Tests: `test/composites/slide.browser.test.ts`,
   `test/composites/slide-deck.browser.test.ts`, `src/shared/slide/build.test.ts`, `test/catalog.test.ts`.
 - stateui-app: `src/core/layout/validate.ts`, `src/core/shape/table.ts` (placement beside layout); test
