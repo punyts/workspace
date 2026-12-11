@@ -121,6 +121,16 @@ the bar plays it: a play button and the clip's time sit beside the counter while
   say). Remove writes an empty `file`. A file of another type is refused, and the row says so. A "Play automatically"
   checkbox in the row turns `narration` to `manual` and back to the last mode that was not (owner, 2026-12-10). The
   previous and next slides of the presenter view carry a stronger shadow than the current one (owner, 2026-12-10).
+
+### Style panel
+Asked for on 2026-12-10: "Let's add a style / theme controls between the next and previous. It could be a color
+selector, styles selector, handful of themes", "Something to allow variation".
+- The presenter view fills the room between the previous and next slides with a style panel while `editableLook`
+  (default true) is on. Theme buttons list the deck's `themes` (keys are the app's theme names, from `uses.themes`)
+  and set `$.theme.active.theme`; Light, Dark and High contrast set `$.theme.active.mode`, the shipped mode overlays.
+  Both change the whole app, so a second window follows.
+- `accent` (`theme`, `one` to `five`) recolours the slides' accent from the theme's own chart colours, so the
+  choices stay in the theme's palette and change with it. It is a property, so it syncs like `active`.
 - A clip moved to by a key or a click plays at once; one moved to from another window may wait for a press, as
   browsers refuse sound before a gesture.
 
