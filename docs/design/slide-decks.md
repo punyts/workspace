@@ -112,7 +112,8 @@ linked to a media record (an mp3 or wav the person uploaded) or `src`. It is dra
   view"). Under the notes, a Narration row names the clip, with Add or Replace and Remove, while the slide has a
   narration node and `editableNarration` (default true) is on. Add and Replace upload an mp3, m4a or webm to the
   narration's `file`, through its link when it has one, so the record lands where the app keeps it (a dataset record,
-  say). Remove writes an empty `file`. A file of another type is refused, and the row says so.
+  say). Remove writes an empty `file`. A file of another type is refused, and the row says so. A "Play automatically"
+  checkbox in the row turns `narration` to `manual` and back to the last mode that was not (owner, 2026-12-10).
 - A clip moved to by a key or a click plays at once; one moved to from another window may wait for a press, as
   browsers refuse sound before a gesture.
 
