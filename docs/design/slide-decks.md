@@ -36,8 +36,9 @@ there is no full screen, no presenter view and no build.
 - `active` is the key of the shown slide and `step` the number of builds shown on it. Both are ordinary properties,
   so two windows of one owner app instance follow each other (`$.screens` syncs there; docs/design/statenet-seed.md).
   A shared app moves each view alone.
-- `view` is per window (`runtime`): `audience` (the stage alone), `presenter` (the current slide, the next one, its
-  notes, a timer and the counter) and `overview` (every slide as a thumbnail; choosing one shows it). P switches to
+- `view` is per window (`runtime`): `audience` (the stage alone), `presenter` (the timer and the counter on top, the current
+  slide with its notes beside it at the slide's height, and the next slide, smaller, under the current one; owner,
+  2026-12-10) and `overview` (every slide as a thumbnail; choosing one shows it). P switches to
   the presenter view, O to the overview, Escape back to the audience. To present, the person opens the app a second
   time, puts that window on the projector, and presses P in their own; there is no window opening, since the runtime
   frame allows no pop-ups.
