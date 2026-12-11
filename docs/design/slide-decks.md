@@ -101,7 +101,8 @@ of their own:
 
 ### Narration
 A slide may carry a clip: `narration` on `slide` is a node, usually a `mediaPlayer` with `kind: audio` and `file`
-linked to a media record (an mp3 or wav the person uploaded) or `src`. It is drawn small at the slide's foot.
+linked to a media record (an mp3, m4a or webm the person uploaded) or `src`. It is drawn small in the slide's top corner, and hidden while it
+  has no clip (owner, 2026-12-10).
 - `narration` on the deck: `manual` (the slide's own controls), `auto` (default: the shown slide's clip plays when the
   slide is shown and pauses when it is left) or `advance` (auto, and when the clip ends the deck shows the next
   slide). Only a window in the audience view plays: the deck writes the runtime `narrate` on the shown slide there,
