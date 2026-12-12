@@ -39,11 +39,9 @@ Every shape has the same structure, so an agent places any shape the same way:
   text, and a tone's `base` and `on` where a notation marks meaning (an error event is `danger`). A theme or palette
   facet recolours every shape.
 - A shape lists its **anchors**: the named points a connector attaches to (`n`, `e`, `s`, `w`, and notation-specific
-  ones such as a gateway's corners), as `[x, y]` in the unscaled outline's units. `ComposedPart` has an optional
-  `anchors` map of at most 32 key names to finite pairs, stored beside the tree as the search fields are. Until there are connectors an agent draws a
-  `line` or `polyline` between `x + ax × sx` and `y + ay × sy`.
-- Arrowheads and line ends (open, filled, diamond, crow's foot) are small shapes of their own, placed and rotated at a
-  line's end.
+  ones such as a gateway's corners), as `[x, y]` in the unscaled outline's units: the `anchors` of its `body` group,
+  so they scale and turn with it ([stateui-2d-connectors.md](stateui-2d-connectors.md)).
+- Arrowheads and line ends (open, filled, diamond, crow's foot) are the ends of a `connector`, not shapes.
 
 ### The catalog
 Shapes are grouped by notation. A notation's shapes are named `universal.<notation>.<name>`
@@ -71,9 +69,8 @@ diagram" or "shapes for a seating plan" finds them.
 | Genogram and pedigree (NSGC style) | male, female, unknown sex, affected, carrier, deceased, proband, pregnancy, loss, union, twins | healthcare, genetics, social work | family history, counselling |
 | Thinking and planning | sticky note, card, central topic, topic, cause-effect spine, SWOT quadrant, journey stage, milestone, swimlane, callout | all | brainstorming, strategy, customer research |
 | Safety and wayfinding | warning, prohibition, mandatory and safe-condition frames, exit, assembly point, first aid, extinguisher | construction, facilities, manufacturing | safety planning, evacuation plans |
-| Lines | arrowheads (open, filled, hollow), diamond and hollow diamond, circle, crow's foot one, many, zero-or-one, zero-or-many | all | every notation's connectors |
 
-That is 405 shapes. Each notation's page of the spec is read for what the shapes mean and how they differ. Every
+That is 387 shapes. Each notation's page of the spec is read for what the shapes mean and how they differ. Every
 outline is drawn by us: no symbol is traced or copied from a spec, a vendor's set or another tool.
 
 ### Build
@@ -87,7 +84,7 @@ notation (a `sheet-<key>` app with a drawing of every shape, validated on every 
 ### Tools and pages
 - `ui_parts_search` with `library: true` searches the shapes org beside the library and the theme org; the take links
   or copies a shape as for any component.
-- The guide topic `drawing-shapes` gives the placement rules: centre, `scale`, label, anchors, line ends. The
+- The guide topic `drawing-shapes` gives the placement rules: centre, `scale`, label, connectors, anchors and arrangement. The
   `drawing` topic was at its size cap, so it is a topic of its own.
 - The showcase has no shape drawing: the build's sheets draw every shape in a validated app, and a take test draws a
   linked shape in an app.
@@ -105,14 +102,13 @@ notation (a `sheet-<key>` app with a drawing of every shape, validated on every 
 ## As built
 - statenet: `SEED_OWNERS.shapes` (`src/seed.ts`), `SHAPES_ADDRESS_OWNER` and the org in `LibraryReleases`, the seed
   owner in `stateui/config/seeds.ts` and `workspaceServices.ts`, `SHAPES_WORKSPACE_ID` (`edge/inspector/constants.ts`)
-  and its seed in `startEdge.ts`; `anchors` in `WriteComposed` and `ui_composed_write`; the guide topic
-  `drawing-shapes` (`guide.ts`); the seed `seed/6` (405 components). Tests: `src/seed.test.ts`.
+  and its seed in `startEdge.ts`; the guide topic `drawing-shapes` (`guide.ts`); the seed `seed/6` (387 components). Tests: `src/seed.test.ts`.
 - statenet-pg: owner 6 among the system owners (`edge-migrations/0001_edge.sql`).
-- stateui-app: `anchorsProblem` and `ComposedAnchors` (`core/convention/anchors.ts`), `ComposedPart.anchors`. Tests:
-  `anchors.test.ts`.
-- stateui-mcp: the kit and the 19 notations (`scripts/shapes/`), the build (`scripts/buildShapeSeed.mjs`,
+- stateui-app: `anchorsProblem` and the `anchors` validator (`core/shape/anchors.ts`, `shape/validators.ts`). Tests:
+  `shape/anchors.test.ts`.
+- stateui-mcp: the kit and the 18 notations (`scripts/shapes/`), the build (`scripts/buildShapeSeed.mjs`,
   `npm run shapes:build`, `shapes:check`). Tests: `test/shapes.test.ts` (the seed is the build of the notations,
   starter ids and releases, structure and colours), `test/libraryTake.test.ts` (link a shape and draw it in an app),
-  `test/composedTools.test.ts` (anchors kept, removed and refused), the topic lists in `toolSet.test.ts` and
+  `test/composedTools.test.ts` (anchors kept in the tree and refused), the topic lists in `toolSet.test.ts` and
   `instructions.test.ts`.
 - statenet-server: owner 6 in `src/storage/ownerNumbers.test.ts`.

@@ -32,7 +32,7 @@ stores them is its own concern ([statenet-media.md](statenet-media.md), "Every b
 | Logic functions and closed lists | code | stateui-app, stateui-3d | built-ins (`loft`, `reach`, `route`, `random`…), layouts, commands, tokens | named in expressions and nodes; a name outside a list is refused |
 | Library | org, owner 4 | `statenet/seed/4`, `library:build` | 167 free packs (`terms` on every bundle; 17 carry a CC BY credit), among them `universal.screen` (22 patterns) and `universal.composed` (8 composed components); 523 models, 399 reference sets, 158 logic modules, 52 lenses, 801 components, 424 datasets | search across kinds; a take brings what a part needs |
 | Themes | org, owner 5 | `statenet/seed/5`, `themes:build` | 126: facets (palette 23, typography 20, shape 20, elevation 19, spacing 10, motion 7, material 4) and whole themes (23), in 10 free packs (one per facet kind and per group of whole themes) credited per source | the presets of `ui_theme_create`; a theme names one facet per kind |
-| Shapes | org, owner 6 | `statenet/seed/6`, `shapes:build` | 405 shapes in 19 notations, one free pack per notation | search, then place in a `drawing` |
+| Shapes | org, owner 6 | `statenet/seed/6`, `shapes:build` | 387 shapes in 18 notations, one free pack per notation | search, then place in a `drawing` |
 
 Owners 1 to 3 are not collections: the system seed (Magnetic's pages), the demo and the showcase.
 
