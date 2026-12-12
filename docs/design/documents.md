@@ -9,6 +9,10 @@ Asked for on 2026-12-11, after a primer on quantum entanglement was built as eig
 > Let's do the same thing we did with the slides. Let's make some components that we would use to create a word like
 > document. Header, footer, watermark, images with wrapping mechanics.
 
+Asked for on 2026-12-11, after the primer was rebuilt with these components:
+
+> We should add controls like we did with the slide deck. We can have font, margin, print
+
 ## Why panels are not a document
 The primer's pages are raised panels whose height follows their content. Nothing knows they are pages: the page
 numbers, the section in each running header, the contents page and the figure and heading numbers are typed by hand,
@@ -35,6 +39,15 @@ document (@id doc; children are the pages)
 **`document`** (composites) holds its pages.
 - `paper` (`letter`, `a4`, `legal`), `orientation` (`portrait`, `landscape`) and `margins` (`normal`,
   `narrow`, `wide`) apply to every page, as inches the pages turn into shares of their width.
+- `font` sets every page's text in one of the theme's families: `theme` keeps each role's own, `heading` takes the
+  title family, `body` the body family and `code` the code family for all of them. A theme has no serif or sans
+  token, so a theme with a serif title and a sans body gives the serif and sans choices. The host reads the family
+  from the theme around it and the pages take it, so the two never cycle. `fontSize` (`small`, `medium`, `large`)
+  is the body size on the paper, 10, 11 or 12 points; everything a page sizes in em follows it, and the export
+  scales every style by it.
+- Slot `toolbar`: a node above the pages, sticky on the desk above 30rem, never printed or exported. Its controls link
+  to the document by node reference, as the slide deck's footer does: a `segmented` with `"<-value": "#doc.font"`, a
+  button that sends `{ "command": "print", "target": "#doc" }`. Its children are `page`s only (`childComponents`).
 - It reads its pages' node tree, never their layout, and writes each page's `position`, `count` and `section`,
   each `heading`'s outline `number` and each numbered `figure`'s `number` (figures and tables apart). It exposes
   `count`, `outline` (headings, figures and tables in order, keyed `e1`…, each `{ kind, level, number, text, label,
@@ -43,7 +56,8 @@ document (@id doc; children are the pages)
   which writes an ECMA-376 WordprocessingML package with `stateui-folio` and saves it in the browser as `_exportName`
   with the extension Word expects. Event: `exported` (`{ ok, name }` or `{ ok: false, code }`).
 
-**`page`** (composites) is one sheet.
+**`page`** (composites) is one sheet. It sets the control heights (`size.control.*`) in em, so a list or table row
+on it scales with the paper as its text does; at the theme's pixel heights a contents page ran past its paper.
 - Its paper's proportions and margins come from the document; its type and spacing are shares of its width (11 points
   on the paper), so a page reads the same as a thumbnail, on a laptop and in print.
 - Slots `header` and `footer` sit in the margins; `watermark` lies faint and turned across the paper, never taking a
@@ -128,6 +142,10 @@ Composed pages in `stateui-mcp/scripts/library/docs/`, each a `page` with its te
 - stateui-app: layout `flow` and placement `clear` (`src/core/layout/lists.ts`, `src/dom/layout/layoutSheet.ts`;
   tests `src/core/layout/layout.test.ts`, `src/dom/layout/layoutSheet.test.ts`); `#component` references
   (`src/core/on/resolveTarget.ts`; test `src/core/links/references.test.ts`).
+- The toolbar, `font` and `fontSize`: `components/composites/document/document.view.css`, `document.state.json`;
+  `points` in `stateui-folio/src/model.ts` and `wordprocessing.ts`. Tests: `src/wordprocessing.test.ts` ("should
+  scale the text sizes…"), `test/composites/document.browser.test.ts` ("should set every page in the font and size…").
+  The primer's toolbar is a panel of three `segmented` controls and two buttons, written through the tools.
 - stateui-folio: `src/model.ts`, `src/wordprocessing.ts`, `src/zip.ts`, `src/utf8.ts`; test
   `src/wordprocessing.test.ts`.
 - stateui-components: `components/composites/{document,page,figure}`, `components/atoms/heading`;
