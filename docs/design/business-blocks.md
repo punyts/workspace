@@ -28,16 +28,23 @@ which nine research docs in `docs/research/` answer (2026-12-12): [data-standard
 Asked for on 2026-12-12: "I would like this to be comprehensive. That means more businesses", then "Go top down",
 then a diagram "that shows the businesses, each as a card with some detail. Do the same for the apps, screens and
 components ... when you hover over a card, related cards, in any section are highlighted." Later: "Let's also stop
-selection on hover, only when you click to select", and "add the vertical layer" between industry and business.
+selection on hover, only when you click to select", and "add the vertical layer" between industry and business; the industries were then made exactly the NAICS sectors, and technology businesses were added where NAICS places them
+(a hosting provider, a regional carrier, a cabling contractor, an electronics maker and an IT reseller).
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 22 industries (the NAICS sectors), 59 verticals, 186 businesses, 149 apps (17 shared, 132 industry), 779 screens (330 in the library, 345 from a new pattern, 104
-new) and 103 components (12 still to build: filter bar, barcode field, line-item editor, activity timeline, object
+name 20 industries, 59 verticals, 191 businesses, 154 apps (17 shared, 137 industry), 796 screens (330 in the library, 348 from a new pattern, 118
+new) and 104 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker).
 
 `node bin/catalog.mjs build` merges them into `docs/research/catalog.json`. It reads each library screen's components
 from its part in `statenet/seed/4/component`, and gives a screen built from a pattern the components of its screen type.
+The industries are the 20 NAICS sectors: a business falls in the sector of its code's first two digits, and the
+build fails on one in none. NAICS was used because every business already carries a code, the US establishment counts
+are published by it, and empty sectors show gaps in coverage. Cards show a short name (`SECTOR_NAMES` holds the full
+one the drawer shows: "Health care" is Health Care and Social Assistance, so child care and food banks sit in it). An
+online-only seller falls in Retail by what it sells, as NAICS 2022 classes it. `load` removes records the build no
+longer has.
 A vertical is the businesses of one sector that take the same industry apps (restaurants and bars: kitchen display,
 recipes, catering; clinics: patient chart, claims billing, patient portal). `VERTICALS` in the script places each
 business in one by hand, from the industry apps it takes, and the build fails on a business in none. The vertical is the

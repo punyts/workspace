@@ -25,10 +25,23 @@ const SHARED = {
     ASSET: 'Assets and maintenance', LOG: 'Compliance logs',
 };
 
+/** The NAICS sectors' full names, by the short name a card shows */
+const SECTOR_NAMES = {
+    'Agriculture': 'Agriculture, Forestry, Fishing and Hunting', 'Mining': 'Mining, Quarrying, and Oil and Gas Extraction',
+    'Utilities': 'Utilities', 'Construction': 'Construction', 'Manufacturing': 'Manufacturing', 'Wholesale': 'Wholesale Trade',
+    'Retail': 'Retail Trade', 'Transport and warehousing': 'Transportation and Warehousing', 'Information': 'Information',
+    'Finance': 'Finance and Insurance', 'Real estate': 'Real Estate and Rental and Leasing',
+    'Professional': 'Professional, Scientific, and Technical Services', 'Holding': 'Management of Companies and Enterprises',
+    'Support services': 'Administrative and Support and Waste Management and Remediation Services',
+    'Education': 'Educational Services', 'Health care': 'Health Care and Social Assistance',
+    'Recreation': 'Arts, Entertainment, and Recreation', 'Food and lodging': 'Accommodation and Food Services',
+    'Other services': 'Other Services (except Public Administration)', 'Public administration': 'Public Administration',
+};
+
 const SECTORS = {
     '11': 'Agriculture', '21': 'Mining', '22': 'Utilities', '23': 'Construction', '31': 'Manufacturing',
     '32': 'Manufacturing', '33': 'Manufacturing', '42': 'Wholesale', '44': 'Retail', '45': 'Retail',
-    '48': 'Transport', '49': 'Warehousing', '51': 'Information', '52': 'Finance', '53': 'Real estate',
+    '48': 'Transport and warehousing', '49': 'Transport and warehousing', '51': 'Information', '52': 'Finance', '53': 'Real estate',
     '54': 'Professional', '55': 'Holding', '56': 'Support services', '61': 'Education', '62': 'Health care',
     '71': 'Recreation', '72': 'Food and lodging', '81': 'Other services', '92': 'Public administration',
 };
@@ -43,10 +56,10 @@ const VERTICALS = {
     'Livestock': ['mixedFarm', 'cattleRanch', 'dairyFarm', 'poultryFarm'],
     'Forestry and fishing': ['logging', 'commercialFishing'],
     'Home building': ['homeBuilder', 'remodeler'],
-    'Building trades': ['electrician', 'plumbingHvac', 'roofer', 'specialtyTrade', 'solarInstaller'],
+    'Building trades': ['electrician', 'cablingContractor', 'plumbingHvac', 'roofer', 'specialtyTrade', 'solarInstaller'],
     'Commercial and civil': ['commercialBuilder', 'siteContractor'],
     'Food and drink makers': ['brewery', 'craftDistillery', 'foodManufacturer', 'smallBatchMaker'],
-    'Job shops': ['machineShop', 'printShop', 'furnitureMaker', 'apparelMaker'],
+    'Job shops': ['machineShop', 'electronicsMaker', 'printShop', 'furnitureMaker', 'apparelMaker'],
     'Extraction': ['aggregateQuarry', 'oilGasOperator'],
     'Utilities': ['waterUtility'],
     'Online selling': ['onlineStore'],
@@ -63,13 +76,13 @@ const VERTICALS = {
     'Passenger transport': ['limoAndCharter', 'airCharter', 'schoolBusContractor', 'taxiFleet'],
     'Moving and towing': ['movingCompany', 'towingCompany'],
     'Delivery and fulfilment': ['courierDelivery', 'warehouse3pl'],
-    'Distribution': ['foodDistributor', 'durableGoodsDistributor', 'medicalSupplyDistributor'],
+    'Distribution': ['foodDistributor', 'durableGoodsDistributor', 'medicalSupplyDistributor', 'itReseller'],
     'Trade and sales agents': ['consumerGoodsWholesaler', 'manufacturersRep', 'importExportTrader'],
     'Advice and insurance': ['financialAdviser', 'insuranceAgency'],
     'Lending': ['mortgageBroker', 'communityLender'],
     'Holding': ['holdingCompany'],
     'Media and publishing': ['mediaProducer', 'publisher'],
-    'Software and networks': ['softwareCompany', 'internetServiceProvider'],
+    'Software and networks': ['softwareCompany', 'internetServiceProvider', 'regionalCarrier', 'dataCenterHost'],
     'Libraries': ['publicLibrary'],
     'Agencies and consultancies': ['freelanceDesigner', 'managementConsultancy', 'marketingAgency', 'webAgency', 'translationAgency', 'photoStudio', 'itServicesMsp'],
     'Accounting': ['cpaFirm', 'bookkeepingTaxFirm'],
@@ -319,8 +332,14 @@ function build() {
     const appRef = new Map(appList.map((app) => [app.code, app.ref]));
     const strOf = (refs) => `|${refs.join('|')}|`;
 
+    // Industries are the NAICS sectors: a business's sector is the first two digits of its code
+    const sectors = [...new Set(Object.values(SECTORS))];
+    const indRef = (sector) => `i${sectors.indexOf(sector) + 1}`;
+    const sectorOf = new Map(uniqueBusinesses.map((b) => [b.id, SECTORS[b.naics.match(/\d\d/)?.[0] ?? '']]));
+    const outside = uniqueBusinesses.filter((b) => !sectorOf.get(b.id));
+    if (outside.length) throw new Error(`businesses in no NAICS sector: ${outside.map((b) => b.id).join(', ')}`);
     const businessRecords = uniqueBusinesses
-        .map((b) => ({ ...b, sector: SECTORS[b.naics.match(/\d\d/)?.[0] ?? ''] ?? 'Other' }))
+        .map((b) => ({ ...b, sector: sectorOf.get(b.id) }))
         .sort((a, b) => a.file.localeCompare(b.file) || a.sector.localeCompare(b.sector) || a.priority - b.priority || a.name.localeCompare(b.name))
         .map((b) => {
             const refs = b.apps.map((code) => appRef.get(code)).filter(Boolean);
@@ -336,16 +355,12 @@ function build() {
             };
         });
     // Industries: one per sector, with the industries each app serves through its businesses
-    const sectorNames = [...new Set([...Object.values(SECTORS), 'Other'])];
-    const indRef = (sector) => `i${sectorNames.indexOf(sector) + 1}`;
-    const sectorOf = new Map(uniqueBusinesses.map((b) => [b.id, SECTORS[b.naics.match(/\d\d/)?.[0] ?? ''] ?? 'Other']));
     const appInds = new Map(appList.map((app) => [app.ref, new Set([...app.businesses].map((id) => indRef(sectorOf.get(id))))]));
     const indsOf = (refs) => [...new Set(refs.flatMap((ref) => [...(appInds.get(ref) ?? [])]))].sort();
     for (const record of businessRecords) {
         record.inds = [indRef(record.line1.split(' · ')[0])];
         record.kindLabel = 'Business';
     }
-    const sectors = [...new Set([...Object.values(SECTORS), 'Other'])];
     const industryRecords = sectors.map((sector) => {
         const members = businessRecords.filter((b) => b.inds[0] === indRef(sector));
         const refs = [...new Set(members.flatMap((b) => b.apps))];
@@ -354,7 +369,8 @@ function build() {
         const codes = Object.entries(SECTORS).filter(([, name]) => name === sector).map(([code]) => code);
         return {
             key: `i_${camel(sector)}`, ref: indRef(sector), kind: 'industry', kindLabel: 'Industry',
-            title: sector, line1: codes.length ? `NAICS ${codes.length > 1 ? `${codes[0]}–${codes.at(-1)}` : codes[0]}` : 'no NAICS sector',
+            title: short(sector, 25), name: SECTOR_NAMES[sector], info: codes.length ? `NAICS ${codes.length > 1 ? `${codes[0]}–${codes.at(-1)}` : codes[0]}` : '',
+            line1: codes.length ? `NAICS ${codes.length > 1 ? `${codes[0]}–${codes.at(-1)}` : codes[0]}` : 'no NAICS sector',
             line2: `${members.length} ${members.length === 1 ? 'business' : 'businesses'} · ${refs.length} apps`,
             line3: sites ? `${sites.toLocaleString('en-US')} US sites` : 'US count unverified',
             fill: '#f1efe8', accent: '#444441', apps: refs, comps: [], appStr: `|${refs.join('|')}|`.slice(0, 1000), appRe: '',
@@ -458,6 +474,13 @@ async function load() {
     for (const section of ['industries', 'verticals', 'businesses', 'apps', 'screens', 'components']) {
         const records = Object.values(catalog[section]);
         const lean = section === 'screens' || section === 'components';
+        // records the catalog no longer has are removed, so a reload matches the build
+        const stored = await call('ui_get', { kind: 'data', name: `catalog-${section}`, path: 'records', depth: 0 }).catch(() => undefined);
+        const stale = Object.keys(stored?.value ?? {}).filter((key) => !(key in catalog[section]));
+        for (let i = 0; i < stale.length; i += 50) {
+            await call('ui_data_write', { dataset: `catalog-${section}`, operations: stale.slice(i, i + 50).map((path) => ({ op: 'remove', path })) });
+        }
+        if (stale.length) console.log(`${section}: removed ${stale.join(', ')}`);
         for (let i = 0; i < records.length; i += 50) {
             const operations = records.slice(i, i + 50).map(({ key, part, status, ...record }) => ({ op: 'set', path: key,
                 value: Object.fromEntries(Object.entries({ name: record.title, info: record.line1, ...record }).filter(([field, value]) => value !== ''

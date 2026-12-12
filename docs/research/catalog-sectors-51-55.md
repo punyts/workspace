@@ -20,13 +20,15 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 
 | id | business | NAICS | forms | apps | library subjects | missing models | level | US establishments | priority |
 |---|---|---|---|---|---|---|---|---|---|
-| `softwareCompany` | Software or SaaS company: sells software by subscription, supports customers, ships releases | 511210 (2022: 513210), 518210 | solo small ent | FIN CRM SUBS DESK WORK PEOPLE MKT MAIL DOCS +releases | `business.subscription`, `business.support`, `business.project`, `business.customerRelationship`, `industry.software.betaProgram`, `industry.software.connection` | release, incident, statusComponent, featureFlag, apiKey, dpaAgreement | P1 (GDPR or CCPA on customer data, DPA to customers; P2 when customers ask for SOC 2) | 18,425 (511210); 18,544 (518210) | 1 |
+| `softwareCompany` | Software or SaaS company: sells software by subscription, supports customers, ships releases | 511210 (2022: 513210) | solo small ent | FIN CRM SUBS DESK WORK PEOPLE MKT MAIL DOCS +releases | `business.subscription`, `business.support`, `business.project`, `business.customerRelationship`, `industry.software.betaProgram`, `industry.software.connection` | release, incident, statusComponent, featureFlag, apiKey, dpaAgreement | P1 (GDPR or CCPA on customer data, DPA to customers; P2 when customers ask for SOC 2) | 18,425 (511210) | 1 |
 | `itServicesMsp` | IT services and managed service provider: supports client devices and networks on contract | 541512, 541513, 541519 | solo small ent | DESK FIELD ASSET SUBS FIN CRM WORK PEOPLE DOCS INV +managedServices | `business.support`, `common.asset`, `business.subscription`, `business.workEffort`, `common.agreement` | managedDevice, monitoringAlert, serviceContract (block hours), slaPolicy, credentialEntry | P2 (holds client admin credentials; clients' own Safeguards Rule vendor oversight) | 58,113 (541512) | 2 |
 | `webAgency` | Web and digital agency or dev shop: builds sites and apps for clients by project or retainer | 541511, 541430 | solo small | CRM WORK DOCS FIN PEOPLE DESK SUBS +engagements | `industry.professionalServices` (engagement, rateCard, utilization), `business.project`, `business.workEffort`, `business.invoice` | proposal (salesQuote), changeRequest, retainer, hostingPlan | P0 | 68,051 (541511) | 1 |
 | `publisher` | Publisher of a newspaper, magazine, newsletter or books, print or online | 511110, 511120, 511130, 519130 (2022: 513110–513130, 516210) | solo small np ent | FIN CRM SUBS SHOP MKT MAIL DOCS WORK PEOPLE +editorial | `science.publication`, `common.document`, `business.subscription`, `business.marketing`, `common.media` | issue, contentItem, contributorPayment, rightsGrant, adInsertion, royaltyStatement | P1 (subscriber data, automatic renewal laws, CAN-SPAM; COPPA if aimed at children) | 21,830 (four codes) | 2 |
 | `mediaProducer` | Podcast, video or film producer and recording studio: makes shows for clients or its own channel | 512110, 512240 (2022 podcasting: 516210, unverified) | solo small | FIN CRM WORK DOCS PEOPLE MKT BOOK +production | `common.media`, `common.event`, `business.project`, `common.agreement` | show, episode, shoot, callSheet, talentRelease, sponsorship, distributionTarget | P0 (talent releases; P1 with real data) | 17,366 (512110); 2,131 (512240) | 2 |
 | `photoStudio` | Photographer or videographer studio: sessions, contracts, proofing galleries and print sales | 541921, 541922 | solo small | BOOK CRM DOCS FIN SHOP MKT +clientGallery | `common.media`, `common.agreement`, `business.order`, `business.product` | sessionPackage, proofSelection, galleryAccess, modelRelease | P0 (model releases; minors flag on images) | 16,504 (two codes) | 2 |
 | `internetServiceProvider` | Small or rural internet service provider (fiber, cable or fixed wireless) | 517311, 517919 (2022: 517111, 517112, 517810) | small ent | FIN CRM SUBS DESK FIELD ASSET INV +network | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.shipment` | serviceAddress, coverageArea, cpeDevice, ipAssignment, outage | P1 (FCC broadband labels and data collection filings; CPNI rules only if it sells voice, see Notes; CALEA, unverified) | small ISPs unverified; 28,618 (517311, all wired carriers) | 3 |
+| `dataCenterHost` | Hosting or colocation provider: cabinets, power and bandwidth sold to customers, servers it runs for them, remote hands | 518210 | small ent | FIN CRM SUBS DESK ASSET INV FIELD +hosting | `common.asset`, `business.subscription`, `business.support`, `common.agreement`, `common.place` | cabinet, powerCircuit, crossConnect, accessEntry, maintenanceWindow, slaPolicy | P1 (customer data on its servers; P2 when customers ask for SOC 2 or ISO 27001) | 18,544 (518210, all data processing and hosting; hosting alone unverified) | 2 |
+| `regionalCarrier` | Regional telecom carrier: fibre, business circuits and voice for homes, businesses and other carriers | 517311, 517312 (2022: 517111, 517112) | small ent | FIN CRM SUBS DESK FIELD ASSET INV WORK +network +circuits | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.order`, `common.agreement` | circuit, circuitPath, telephoneNumber, portRequest, cpniAccess | P2 (CPNI records for voice, see Notes; FCC filings; CALEA, unverified) | 28,618 (517311) and 24,269 (517312), all carriers; regional carriers alone unverified | 3 |
 | `insuranceAgency` | Independent insurance agency or broker: places policies with carriers, renews, earns commission | 524210, 524291 | solo small ent | FIN CRM DOCS MAIL MKT DESK LOG +policyAdmin | `industry.insurance.policy`, `industry.insurance.claim`, `industry.insurance.underwriting`, `business.customerRelationship`, `common.agreement` | carrier, carrierAppointment, commissionStatement, certificateOfInsurance, producerLicense | P2 (GLBA privacy, state insurance data security laws, producer licensing and CE, E&O) | 133,728 (524210) | 2 |
 | `financialAdviser` | Independent financial adviser (RIA): client households, accounts and fee billing; records only, no advice features | 523930, 523920 | solo small | FIN CRM DOCS MAIL LOG +clientPortfolios | `industry.finance.account`, `industry.finance.position`, `industry.finance.transaction`, `common.party` (householdMembership) | custodian, feeSchedule, advisoryFeeBill, complianceReview, personalTradeReport | P2 (SEC books and records rule 204-2, Reg S-P, GLBA; state RIA rules) | 23,359 (523930); 44,443 (523920, includes funds) | 2 |
 | `bookkeepingTaxFirm` | Bookkeeping, payroll and tax preparation firm: monthly books and yearly returns for clients | 541213, 541219, 541214 | solo small | FIN CRM DOCS DESK SUBS WORK MAIL +practice | `industry.professionalServices.engagement`, `business.workEffort`, `common.document`, `common.agreement`, `business.subscription` | recurringJob, documentRequest, taxReturnJob, efileSubmission, disclosureConsent | P2 (FTC Safeguards Rule written security plan, IRC 7216 consent, PTIN) | 76,461 (541213, 541219); 5,556 (541214) | 2 |
@@ -55,7 +57,7 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `vetClinic` | Veterinary clinic: appointments, patient records, treatments, pharmacy and controlled drugs | 541940 | solo small ent | FIN INV POS CRM PEOPLE BOOK LOG DOCS MAIL +vetChart | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `personal.pets`, `personal.health`, `business.inventory` | animalPatient, soapNote, prescription, controlledSubstanceEntry, vaccineCertificate, treatmentEstimate | P1 (DEA records and biennial inventory, state records retention; not HIPAA) | 34,296 | 2 |
 | `holdingCompany` | Holding company with subsidiaries: entities, ownership, intercompany and consolidated statements | 551112, 551114 | small ent | FIN PEOPLE DOCS +consolidation | `business.accounting`, `common.party` (partyRelationship, enterpriseParty), `universal.quantity` (exchangeRate), `business.budget` | legalEntity, ownershipStake, intercompanyTransaction, eliminationRule, consolidationRun, allocationRule | P1 | 6,582 (551112); 42,331 (551114) | 2 |
 
-34 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
+36 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
 already holds `industry.professionalServices` and `industry.realEstate`, and they run on P0 or P1 (the brokerage holding
 earnest money needs `+trust` and P2). The law firm, property manager, insurance agency and tax firms are common and well
@@ -182,6 +184,39 @@ provisioning, installs, outages and usage. Users: `internetServiceProvider`.
 
 Models: `business.subscription` (subscription, usageRecord), `common.asset`, `common.place`, `business.support`;
 missing serviceAddress, coverageArea, cpeDevice, ipAssignment, outage, broadbandLabel.
+
+### +hosting
+Runs a hosting or colocation provider: cabinets with their power and circuits per customer, the servers it runs for
+them, cross-connects, remote hands, power and bandwidth billing, and the log of who entered the facility. Users:
+`dataCenterHost`.
+- cabinets — list report — has: `common.asset.register`
+- cabinet page — object page — pattern: objectPage (history from `common.asset.assetHistory`)
+- customer services — list report — has: `business.subscription.subscriptionsList`
+- cross-connects — list report — missing
+- remote hands tickets — worklist — has: `business.support.caseQueue`
+- power and bandwidth used — analytical list — has: `business.subscription.usageChart`
+- SLA dashboard — overview — has: `business.support.slaDashboard`
+- maintenance windows — calendar — missing
+- facility access log — list report — missing
+
+Models: `common.asset`, `business.subscription` (subscription, usageRecord), `business.support`, `common.agreement`;
+missing cabinet, powerCircuit, crossConnect, accessEntry, maintenanceWindow, slaPolicy.
+
+### +circuits
+Sells and runs a regional carrier's business and wholesale circuits and voice: serviceability and quotes by address,
+circuit orders through installation, the circuit inventory with each circuit's path, telephone numbers and ports, and
+trouble tickets against a circuit. Users: `regionalCarrier`.
+- serviceability and quote — wizard — has: `universal.composed.wizard`
+- circuit orders — kanban — has: `business.order.ordersBoard`
+- circuit inventory — list report — has: `common.asset.register`
+- circuit path — hierarchy view — has: `universal.relationship.relationshipGraph`
+- telephone numbers and ports — list report — missing
+- trouble tickets — worklist — has: `business.support.caseQueue`
+- customer contracts — list report — has: `common.agreement.agreementsList`
+- CPNI access log — list report — missing
+
+Models: `common.asset`, `business.order`, `business.support`, `common.agreement`, `common.place`; missing circuit,
+circuitPath, telephoneNumber, portRequest, cpniAccess.
 
 ### +policyAdmin
 Agency management: clients and households, policies across carriers, quotes marketed to carriers, renewals,
@@ -575,9 +610,8 @@ microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate
 - Folded in rather than listed: claims adjusting (524291, 4,934) into `insuranceAgency` (`industry.insurance.claim`
   screens); payroll services (541214) into `bookkeepingTaxFirm`; notaries (541120) into `titleCompany` (count not
   found); surveying (541370) into `engineeringFirm`; landscape architecture (541320) into `architectureFirm`; PR and
-  marketing consulting into `marketingAgency`; R&D labs (541715) into `testingLab`; data hosting (518210) into
-  `softwareCompany`; community association (HOA) management into `propertyManager` at enterprise scale; consumer
-  lending (522291) into `communityLender`.
+  marketing consulting into `marketingAgency`; R&D labs (541715) into `testingLab`; community
+  association (HOA) management into `propertyManager` at enterprise scale; consumer lending (522291) into `communityLender`.
 - Left out: commercial banks (522110, 82,989), securities brokerage (523120, 21,990) and insurance carriers (5241):
   core systems, FINRA and state insurance department rules a canned business cannot meet; market research (541910) and
   all other professional services (541990, 24,892) as too varied.
@@ -597,11 +631,16 @@ microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate
   `connection` fit a software business.
 - `+loanOrigination`'s pipeline borrows `submissionPipeline` from insurance underwriting; a generic `kanban` pattern
   would serve both better.
+- Technology across sectors (added 2026-12-12): NAICS has no technology sector. Software, telecom and hosting are
+  sector 51 (`softwareCompany`, `internetServiceProvider`, `regionalCarrier`, `dataCenterHost`), computer services
+  sector 54 (`itServicesMsp`, `webAgency`); cabling, electronics making, equipment resale, retail and repair sit in
+  sectors 23, 31-33, 42, 44-45 and 81. `regionalCarrier` differs from `internetServiceProvider` by selling voice and
+  business and wholesale circuits, which brings the CPNI records above.
 
 ## Sources
 - Establishment counts: VantaInsights industry pages, each citing US Census County Business Patterns 2023
   (secondary; one page is marked AI-drafted), fetched 2026-12-12 at `https://vantainsights.com/industry/<code>.md` for
-  511110, 511120, 511130, 511210, 512110, 512240, 517311, 517919, 518210, 519130, 522110, 522130, 522291, 522310,
+  511110, 511120, 511130, 511210, 512110, 512240, 517311, 517919, 518210, 519130, 517312, 522110, 522130, 522291, 522310,
   522390, 523120, 523920, 523930, 524210, 524291, 531110, 531120, 531130, 531210, 531390, 532111, 532289, 532310,
   532412, 532490, 541110, 541191, 541211, 541213, 541214, 541219, 541310, 541330, 541350, 541370, 541380, 541410,
   541430, 541511, 541512, 541611, 541613, 541715, 541810, 541820, 541921, 541922, 541930, 541940, 541990, 551112,

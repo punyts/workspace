@@ -39,6 +39,7 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | waterUtility | Small water or sewer system (district, mutual or private) | 221310, 221320 | district, mutual, coop, LLC | FIN CRM FIELD ASSET LOG MAIL DESK +meterBilling | `common.asset`, `common.place`, `business.invoice`, `business.payment`, `business.customerRelationship`, `science.sample`, `science.measurement` | *serviceLocation*, *meter*, *meterRead*, *readRoute*, *rateSchedule*, *utilityBill*, *shutoffNotice*, *serviceLine* | P1 (customer accounts). SDWA monitoring, annual Consumer Confidence Report, operator certification, lead service line inventory, PUC rates if private | about 52,000 community water systems (older EPA count), about 83% serve 3,300 or fewer | 3 |
 | solarInstaller | Residential and small commercial solar and battery installer | 238210, 238220 | LLC, S corp | FIN CRM WORK FIELD INV DOCS PEOPLE +estimating +interconnection +safety | `business.customerRelationship`, `business.pricing`, `business.project`, `business.inventory`, `common.agreement`, `industry.publicSector.permit`, `industry.construction.inspection` | *siteSurvey*, *systemDesign*, *interconnectionApplication*, *incentiveClaim*, *serialRegister* (panels, inverters) | P0; P2 payroll. Electrical licence, permits and inspections, utility interconnection, consumer financing disclosures (unverified) | about 11,000 installer businesses (IBISWorld 2026, unverified) | 2 |
 | electrician | Electrical contractor (service and new work) | 238210 | sole, LLC, S corp | FIN CRM FIELD WORK INV BOOK DOCS SUBS PEOPLE +pricebook +estimating | `business.workEffort`, `business.invoice`, `business.inventory`, `business.customerRelationship`, `business.subscription`, `industry.publicSector.permit` | *serviceVisit*, *crew*, *route* (in *`business.fieldService`*), *pricebookTask*, *maintenancePlanVisit* | P0; P2 payroll. State licence, permits, OSHA electrical safety | about 115,600 entities (naics.com, undated) | 1 |
+| cablingContractor | Low-voltage and network cabling contractor: data, fibre, security and AV wiring | 238210 | sole, LLC, S corp | FIN CRM FIELD WORK INV DOCS PEOPLE +estimating +jobCosting +cablePlant | `business.workEffort`, `business.invoice`, `business.inventory`, `business.customerRelationship`, `common.place`, `common.document` | *cableRun*, *testResult*, *termination*, *labelScheme*, *serviceVisit* (in *`business.fieldService`*) | P0; P2 payroll. State low-voltage licence where one is required (unverified by state) | 83,342 (238210, all electrical contractors, CBP 2023 via aggregator; the cabling share is unknown) | 2 |
 | plumbingHvac | Plumbing, heating and air-conditioning contractor | 238220 | sole, LLC, S corp | FIN CRM FIELD WORK INV BOOK DOCS SUBS PEOPLE ASSET +pricebook +estimating | `business.workEffort`, `business.invoice`, `business.inventory`, `business.subscription`, `common.asset` (customer equipment), `business.customerRelationship` | *serviceVisit*, *crew*, *route*, *pricebookTask*, *customerEquipment*, *refrigerantLog* | P0; P2 payroll. Licence, permits, EPA 608 refrigerant certification and records, backflow tests | about 190,800 entities (naics.com, undated) | 1 |
 | roofer | Roofing contractor (replacement, repair, storm work) | 238160 | sole, LLC, S corp | FIN CRM WORK FIELD INV DOCS PEOPLE +estimating +safety | `business.customerRelationship`, `business.project`, `business.pricing`, `common.agreement`, `common.media`, `industry.construction.inspection` | *roofMeasurement*, *insuranceClaim* (carrier, adjuster, scope, supplement), *materialOrder* | P0; P2 payroll. Licence, OSHA fall protection, storm-chasing and assignment-of-benefits rules by state (unverified) | unverified | 2 |
 | homeBuilder | Custom and production home builder | 236115, 236117 | LLC, S corp | FIN CRM WORK DOCS INV PEOPLE +estimating +jobCosting +progressBilling +selections | `construction.site`, `construction.bid`, `construction.changeOrder`, `construction.inspection`, `business.project`, `business.procurement`, `industry.realEstate.listing` (spec homes) | *costCode*, *jobBudgetLine*, *commitment*, *costEntry*, *drawRequest*, *lienWaiver*, *selection*, *lot* (land), *warrantyClaim* | P0; P2 payroll. Liens, licence, warranty statutes, construction lender draws | 77,455 residential builders, single and multifamily (2022 EC via NAHB) | 1 |
@@ -51,6 +52,7 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | brewery | Craft brewery and taproom | 312120 | LLC, S corp | FIN INV BUY POS CRM PEOPLE LOG BOOK SHOP +formulation +cellar +excise | `business.inventory`, `business.procurement`, `industry.retail.pointOfSale`, `industry.hospitality.dining`, `business.order`, `manufacturing.productionRun` | *vessel*, *brewBatch*, *transfer*, *packagingRun*, *keg*, *distributorOrder*, *exciseReport* | P0; P2 payroll. TTB Brewer's Notice and Report of Operations, excise, state licence and three-tier, age check | 9,612 to 9,796 craft breweries (Brewers Association 2024) | 1 |
 | craftDistillery | Craft distillery with tasting room | 312140 | LLC, S corp | FIN INV BUY POS CRM SHOP PEOPLE LOG BOOK +formulation +cellar +excise | `business.inventory`, `business.procurement`, `industry.retail.pointOfSale`, `manufacturing.productionRun` | *vessel*, *barrel*, *gauge* (proof gallons), *spiritLot*, *bottlingRun*, *exciseReport* | P0; P2 payroll. TTB DSP permit, monthly production, storage and processing reports, excise, labels, three-tier | about 2,700 (ACSA 2022); fell about 25% to Aug 2025 (total unverified) | 2 |
 | apparelMaker | Small apparel and textile maker (cut and sew, private label, print on demand) | 315, 3149 | sole, LLC | FIN INV BUY SHOP CRM PEOPLE +productionPlanning +proofing | `business.product` (`variant` for size and colour), `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun` | *techPack*, *cutTicket*, *sizeRun*, *contractorBundle*, *fabricRoll* | P0; P2 payroll. FTC textile and care labels, CPSIA for children's wear, California garment piece-rate law | unverified | 2 |
+| electronicsMaker | Small electronics maker: circuit boards, devices and instruments, built to order or as its own products | 334418, 334419, 334290, 334513 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP DESK ASSET +productionPlanning +shopFloor +quality +deviceRegistry | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset` | *serialUnit*, *firmwareRelease*, *testRecord*, *rma*, *productCertification*, *componentLifecycle* | P0; P2 payroll. FCC equipment authorization for radio and digital devices (unverified detail); defence work as for machineShop | 3,163 (861 + 1,081 + 332 + 889 across the four codes, CBP 2023 via aggregator) | 2 |
 | furnitureMaker | Furniture and cabinet maker (custom and small batch) | 337110, 337122 | sole, LLC, S corp | FIN INV BUY CRM SHOP WORK PEOPLE DOCS +jobQuoting +productionPlanning +proofing | `business.product` (`component` as BOM), `business.inventory`, `manufacturing.routing`, `manufacturing.productionRun`, `business.project`, `business.order` | *cutList*, *sheetNest*, *finishSpec*, *installVisit* | P0; P2 payroll. TSCA Title VI formaldehyde, CPSC tip-over rule for clothing storage, CPSIA for children's furniture | unverified | 2 |
 | printShop | Commercial print, sign and screen-print shop | 323111, 323113, 339950 | sole, LLC, S corp | FIN INV BUY CRM SHOP PEOPLE +jobQuoting +productionPlanning +proofing | `business.product`, `business.pricing`, `business.order`, `business.inventory`, `manufacturing.workCenter`, `manufacturing.productionRun`, `common.media` | *printSpec* (stock, size, colours, finishing), *proof*, *artFile*, *pressRun*, *installVisit* | P0; P2 payroll. Few: state sign permits for installers, copyright on artwork (warnings) | unverified | 2 |
 | smallBatchMaker | Small-batch consumer goods maker: soap, cosmetics, candles | 325611, 325620, 339999 | sole, LLC | FIN INV BUY SHOP POS CRM +formulation +traceability | `business.product`, `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun`, `science.chemistry.compound` | *formula*, *formulaLine*, *batchTicket*, *ingredientDeclaration*, *adverseEventReport*, *`business.inventory.inventoryLot`* | P0. MoCRA registration, product listing and adverse event records for cosmetics; true soap exempt; candle labelling (unverified) | unverified | 2 |
@@ -475,6 +477,34 @@ Screens:
 Models: `common.document.document`, `business.support.supportCase` (as a pattern only); missing *`rfi`*, *`submittal`*,
 *`drawingSheet`*.
 
+### +cablePlant
+Records a cabling job's plant: the runs and their labels per site, the test results that certify each run, and the
+as-built drawings handed to the customer. Users: `cablingContractor`.
+- sites — map — has: `common.place.placeMap`
+- cable runs — list report — missing
+- test results — import — missing (from the cable tester's export)
+- certification report — report — missing
+- as-built drawings — document view — has: `common.document.library`
+- labels to print — list report — missing
+- site network — hierarchy view — has: `universal.relationship.relationshipGraph`
+
+Models: `common.place`, `common.document`, `common.asset`; missing *cableRun*, *testResult*, *termination*,
+*labelScheme*.
+
+### +deviceRegistry
+Follows each unit an electronics maker builds after it ships: serial number, build, firmware and test results,
+returns and repairs, and the certifications each product holds. Users: `electronicsMaker`.
+- units — list report — has: `common.asset.register`
+- unit page — object page — pattern: objectPage (history from `common.asset.assetHistory`)
+- bill of materials — master-detail — has: `business.product.billOfMaterials`
+- returns and repairs — worklist — has: `business.support.caseQueue`
+- firmware releases — list report — missing
+- certifications — list report — missing
+- component obsolescence — analytical list — missing
+
+Models: `common.asset`, `business.product` (component as BOM), `business.support`; missing *serialUnit*,
+*firmwareRelease*, *testRecord*, *rma*, *productCertification*, *componentLifecycle*.
+
 ## Notes
 - Overlaps with businesses.md: `remodeler` is its general contractor and `mixedFarm` its farm; this catalog keeps their
   apps and missing models. Its WORK-plus-estimating "job costing" and "billing" apps are named here `+jobCosting` and
@@ -496,8 +526,13 @@ Models: `common.document.document`, `business.support.supportCase` (as a pattern
   refuse to claim fitness (unverified which controls apply to a hosted service).
 - Counts from naics.com and IBISWorld count business entities, not CBP establishments, and give no year in the cited
   pages; they are upper-bound estimates.
+- Technology here (added 2026-12-12): `cablingContractor` shares 238210 with `electrician` and its count includes
+  every electrical contractor; `electronicsMaker` reuses the machine shop's production apps and adds
+  `+deviceRegistry` for units in the field.
 
 ## Sources
+- VantaInsights industry pages citing Census County Business Patterns 2023 (secondary), fetched 2026-12-12 at
+  `https://vantainsights.com/industry/<code>.md` for 238210, 334418, 334419, 334290, 334513.
 - USDA NASS, 2022 Census of Agriculture, US tables: https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Volume_1,_Chapter_1_US/
 - USDA NASS, 2022 Census dairy highlights: https://data-origin.nass.usda.gov/Publications/Highlights/2024/Census22_HL_Dairy.pdf
 - Agri-Pulse, dairy farms 2017 to 2022: https://agri-pulse.com/articles/20653-nearly-four-of-ten-dairy-farms-disappeared-in-five-years
