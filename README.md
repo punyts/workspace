@@ -67,3 +67,7 @@ Move them together.
 on no other punyts library, so it builds early, and `stateui-mcp` takes it as an optional dependency (from G3.3 the server serves
 its runtime chunk, `stateui-3d/dist/runtime-chunk/`), so `npm run mcp:build` builds it too (the view page's runtime origin serves the chunk). It brings `three` into
 the workspace lockfile.
+
+## License
+
+The libraries (core, expression, state, state-sync, stateui, stateui-2d, stateui-3d, stateui-game, stateui-app, stateui-components, statenet, statenet-pg, stateui-mcp, stateui-pg) and this workspace are licensed under Apache-2.0. statenet-server and magnetic are licensed under the Functional Source License 1.1 with Apache-2.0 as the future license (FSL-1.1-ALv2): anyone may use them for any purpose except a competing product or service, and each release becomes Apache-2.0 two years after it is made available. Releases made before 2026-12-11 remain available under MIT.

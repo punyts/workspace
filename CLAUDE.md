@@ -19,6 +19,8 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 - Commit in the repo that owns the file (`git -C <lib> …`). A change often spans several repos (a library, the
   edge, a design doc here) and needs a commit in each. `npm run status` shows every repo's branch, changes and unpushed
   commits.
+- Licenses (owner, 2026-12-11): the libraries and this workspace are Apache-2.0; statenet-server and magnetic are
+  FSL-1.1-ALv2. A new library repo gets Apache-2.0's `LICENSE` and `"license": "Apache-2.0"`.
 - Commit straight to `develop` in every punyts repo: no feature branches or pull requests (owner, 2026-11-17). Pushing a
   library's `develop` is its release: the workspace's CI and the Docker image clone `develop` of each library fresh. Nothing
   is published to npm. Bump a `version` only when a consumer raises its range.
