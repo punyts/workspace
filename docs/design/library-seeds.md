@@ -71,6 +71,11 @@ parts already, so workspaces made before get it on their next open, and statenet
 when any of its namespaces was ever written, so a deleted app or link stays deleted. The seed is read once a process.
 The links need the shapes org on the same server: the edge installs it at start, a stateui-mcp server beside its owner.
 
+Every drawing in the apps (the notation sheets and the controls) uses the drawing's `fit: "width"`: it spans the
+screen's width at its viewBox's aspect ratio. A fixed pixel height left a 1440 × 1400 sheet 1400 px tall at any width,
+with empty bands above and below on a narrow screen. A workspace that took the apps earlier keeps the old sizing until
+it deletes them; the starters do not reinstall a written app.
+
 ## Rules and Constraints
 - A library's seed is built, never edited by hand, and its test fails when the committed seed is not the build.
 - statenet never imports code from a library whose seed it installs; it reads the folder only.
@@ -100,3 +105,6 @@ The links need the shapes org on the same server: the edge installs it at start,
   hold the shapes showcase apps and a link to the shapes org for every shape they draw", "should add the shapes
   showcase to a workspace that holds parts, and leave a deleted one deleted"); stateui-mcp `test/showcase.test.ts`
   (the three apps valid in a new workspace, the log line, added beside a part).
+- The sheets' sizing: stateui-components `drawing` (`fit: "width"`: `drawing.view.html`'s inline `aspect-ratio`), test
+  `test/composites/drawing-view.browser.test.ts` ("should span its width at its viewBox's aspect ratio with fit
+  width…"); stateui-mcp `scripts/shapes/showcase.mjs` (`sheetOf` and the controls drawings).
