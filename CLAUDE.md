@@ -112,7 +112,7 @@ Nothing is released, so finishing fast beats verifying each step; problems get f
 3. Add it to `test/catalog.test.ts`, write `test/<group>/<name>.browser.test.ts` with `mountComponent`, add a README
    section and a CHANGELOG entry.
 4. Give it an example in `stateui-mcp/showcase/examples` and regenerate the showcase seed
-   (`npm run showcase:build -w @punyts/stateui-mcp` writes `statenet/seed/3`; its test fails when stale).
+   (`npm run showcase:build -w @punyts/stateui-mcp` writes `stateui-components/seed`; its test fails when stale).
    stateui-components' `test/seeds.test.ts` requires every catalog component in the demo or showcase seed.
 
 ### Gotchas

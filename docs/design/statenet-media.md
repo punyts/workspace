@@ -260,7 +260,7 @@ Tests: state-sync `src/authority/Bytes.test.ts`, `src/Wire.test.ts`; statenet `s
   falls back to the `/paths` URL. `model` and `mesh` join a GLB's segments into one buffer. `ui_state_get` shows a
   picture's record joined.
 - **Seeds.** Byte values stay inline as text in a seed; `statenet seed export --bytes-dir` writes an owner's
-  references back as text. The showcase (`statenet/seed/3`) holds `landscape.png` and `box.glb` as records with their
+  references back as text. The showcase (`stateui-components/seed`) holds `landscape.png` and `box.glb` as records with their
   bytes inline.
 
 Files: stateui-app `src/core/media/` (`record.ts`, `parts.ts`, `detect.ts`, `mp4.ts`, `webm.ts`, `mp3.ts`, `order.ts`),

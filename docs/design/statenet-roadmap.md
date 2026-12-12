@@ -150,7 +150,7 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   `npm run library:build`).
 - 2026-11-29: step 5 (seeds and the demo owner) built, not committed (statenet 126 tests, statenet-pg 23, stateui-mcp
   1,221 of 1,222, stateui-components 1,918, Magnetic 1,148; typecheck clean). `statenet seed export` and `installSeed`;
-  `statenet/seed/2` holds Tide & Timber, Northwind Ops and the Lumen desktop, `seed/3` the showcase, both installed as
+  `statenet/seed/2` holds Tide & Timber, Northwind Ops and the Lumen desktop, the showcase (now `stateui-components/seed`), both installed as
   copies in a new owner (`installStarters`). Magnetic numbers people and orgs from 1,000,000,000 and installs the seed
   owners at start; the local database was reset. `shop/` is deleted and example left the workspace. Orchard and
   Workshop are left out (sections of example's single-document app), and Tide's `payment.charge` procedure has no
@@ -181,7 +181,7 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   clean; browser suites not run). Uploads and reads go by record path (`/paths/<owner>/instance/<app>[.test]/<steps>`,
   `/streams/<steps>` over the relay) into the owner's `StreamStore` (files in stateui-mcp, `PgStreamStore` in
   Magnetic); the collection keeps `<owner>/system/streams`. The app file stores, routes, tables and `ui_file_read` are
-  removed; text uploads are state. The showcase files are stream records in `seed/3`. The local database was reset.
+  removed; text uploads are state. The showcase files are stream records in the showcase seed. The local database was reset.
   The failing stateui-mcp tests are the library seed (another lane's sources) and `datasetHub`'s "Saved only once",
   which passes alone. A component change needs `build:runtime-bundle` of stateui-app, or the frame runs the old code.
 - 2026-11-30: step 3's stage 2 reviewed and fixed, not committed (statenet 181 tests, statenet-pg 31, stateui-components

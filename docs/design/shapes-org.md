@@ -74,19 +74,20 @@ That is 387 shapes. Each notation's page of the spec is read for what the shapes
 outline is drawn by us: no symbol is traced or copied from a spec, a vendor's set or another tool.
 
 ### Build
-`npm run shapes:build -w @punyts/stateui-mcp` builds the org's seed (`statenet/seed/6`) through the tools, as
+`npm run shapes:build -w @punyts/stateui-mcp` builds the org's seed (`stateui-2d/seed`, docs/design/library-seeds.md) through the tools, as
 `themes:build` and `library:build` do: `scripts/shapes/<notation>.mjs` defines each notation's shapes with a small
 drawing kit (box, rounded box, circle, diamond, cylinder, document, label), and the build writes and releases each one.
-A shape whose outline, anchors or tokens changed is released at its next version. The build renders a contact sheet per
-notation (a `sheet-<key>` app with a drawing of every shape, validated on every build; with `--sheets <dir>` it saves
-`ui_screenshot`s of each, light and dark) for review, then deletes the sheets.
+A shape whose outline, anchors or tokens changed is released at its next version. The build then makes the shapes
+showcase (docs/design/library-seeds.md): three apps of the org with a screen per notation, a drawing of every shape,
+validated on every build and kept in the seed; with `--sheets <dir>` it saves `ui_screenshot`s of each screen, light and
+dark, for review.
 
 ### Tools and pages
 - `ui_parts_search` with `library: true` searches the shapes org beside the library and the theme org; the take links
   or copies a shape as for any component.
 - The guide topic `drawing-shapes` gives the placement rules: centre, `scale`, label, connectors, anchors and arrangement. The
   `drawing` topic was at its size cap, so it is a topic of its own.
-- The showcase has no shape drawing: the build's sheets draw every shape in a validated app, and a take test draws a
+- The component showcase has no shape drawing: the shapes showcase apps draw every shape, and a take test draws a
   linked shape in an app.
 
 ## Rules and Constraints
@@ -102,7 +103,7 @@ notation (a `sheet-<key>` app with a drawing of every shape, validated on every 
 ## As built
 - statenet: `SEED_OWNERS.shapes` (`src/seed.ts`), `SHAPES_ADDRESS_OWNER` and the org in `LibraryReleases`, the seed
   owner in `stateui/config/seeds.ts` and `workspaceServices.ts`, `SHAPES_WORKSPACE_ID` (`edge/inspector/constants.ts`)
-  and its seed in `startEdge.ts`; the guide topic `drawing-shapes` (`guide.ts`); the seed `seed/6` (387 components). Tests: `src/seed.test.ts`.
+  and its seed in `startEdge.ts`; the guide topic `drawing-shapes` (`guide.ts`); the seed, now in stateui-2d's `seed/` (387 components, 18 bundles and the showcase apps). Tests: `src/seed.test.ts`.
 - statenet-pg: owner 6 among the system owners (`edge-migrations/0001_edge.sql`).
 - stateui-app: `anchorsProblem` and the `anchors` validator (`core/shape/anchors.ts`, `shape/validators.ts`). Tests:
   `shape/anchors.test.ts`.

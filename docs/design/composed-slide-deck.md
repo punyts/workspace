@@ -104,6 +104,6 @@ it and edits the tree like any other screen. The blocks-over-code deck was rebui
   Tests: `test/composites/slide-deck.browser.test.ts`, `test/composites/deck-parts.browser.test.ts`,
   `test/catalog.test.ts`.
 - stateui-mcp: the composed deck in `scripts/library/slides/deck.pattern.json` and `showcase/examples/content.json`,
-  with a showcase card for each part; the seeds in `statenet/seed/3` and `/4` rebuilt.
+  with a showcase card for each part; the showcase seed (`stateui-components/seed`) and the library seed (`statenet/seed/4`) rebuilt.
 - The blocks-over-code app's `kit` screen, written with `ui_nodes_write`, checked at 1440×900, 1440×600, 800×928
   and 390×844.

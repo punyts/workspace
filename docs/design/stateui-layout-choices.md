@@ -82,7 +82,7 @@ a horizontal card does. The property descriptions say the rest through `ui_compo
   rooms), the form, tabs, nav, stepper, chip, menu, breadcrumb and field suites named in the CHANGELOG.
 - stateui-app: `src/dom/mount/logic.ts` (`SYNC_ORIGIN`). Test: `src/dom/mount/logic.test.ts`; the core gate in
   `runtime-bundle/build.ts`.
-- statenet: `src/stateui/infrastructure/mcp/guide.ts` (the spacing topic); the seeds in `seed/3` and `seed/4`.
+- statenet: `src/stateui/infrastructure/mcp/guide.ts` (the spacing topic); the seeds in `stateui-components/seed` and `seed/4`.
 - stateui-mcp: `scripts/library/*.mjs` and `industry/shared.mjs` (tables with `stackBelow: 'sm'`), the showcase and
   demo sources.
 - magnetic: `scripts/system/*.mjs` (the page tables) and the seed built from them.

@@ -64,7 +64,7 @@ the catalog and part embeddings (agents' search) stay with stateui-mcp.
 |---|---|---|
 | system | Magnetic's pages: sign-in, the link page, Your apps, editor, admin, statenet, inspector | sign-in, the link page, home and admin: `stateui-mcp/scripts/buildSystemSeed.mjs`, written by `npm run system:build` (`statenet/seed/1`); the rest: `magnetic/src/pages/PageApps.ts` builds them through the tools at start |
 | demo | Tide & Timber (`tide-store`, `tide-admin`); Northwind Ops and the Lumen desktop | built through the tools and exported (`statenet/seed/2`) |
-| showcase | the component showcase | `stateui-mcp/showcase/`, written by `npm run showcase:build` (`statenet/seed/3`) |
+| showcase | the component showcase | `stateui-mcp/showcase/`, written by `npm run showcase:build` (`stateui-components/seed`, docs/design/library-seeds.md) |
 | library | the pattern library's universal and common bundles, released | `stateui-mcp/scripts/library/`, written by `npm run library:build` (`statenet/seed/4`) |
 
 ### Magnetic's code that is not StateUI
@@ -502,14 +502,14 @@ which the owner decided (Decisions).
 - state-sync: `HeldToken.discard`. Tests: `src/Holding.test.ts`.
 - statenet: `src/seed.ts` (format, `SEED_KEYS`, `readSeed`, `writeSeed`, `seedOf`, `exportSeed`, `fileSeedSource` with
   its batch-journal snapshot, `installSeed`, `seedNamespaceProblem`, `SEED_OWNERS`), `src/seedCli.ts` and `src/cli.ts`
-  (`statenet seed export`, dispatched before the server's options), `seed/2/` (demo, 37 namespaces), `seed/3/`
-  (showcase, 28). Tests: `src/seed.test.ts` (the built CLI spawned, refused folders, empty export, key filtering,
+  (`statenet seed export`, dispatched before the server's options), `seed/2/` (demo, 37 namespaces); the showcase's
+  seed is stateui-components' `seed/` (docs/design/library-seeds.md). Tests: `src/seed.test.ts` (the built CLI spawned, refused folders, empty export, key filtering,
   `@version`, the batch wait, a discarded token).
 - statenet-pg: `PgEpochStorage.addresses(prefix)` and `snapshot`; `TransactionOptions.isolation`. Tests:
   `src/state/seed.test.ts`.
 - stateui-mcp: `src/config/seeds.ts` (`installStarters`, replacing `installShowcase`), `src/config/partsSeed.ts`,
   `src/domain/starterId.ts`, `src/config/demoProcedures.ts`, `StatenetPartRepository.installSeed`;
-  `scripts/buildShowcase.mjs` writes `statenet/seed/3`; `scripts/buildDemoSeed.mjs` and `scripts/demo/tide/` write
+  `scripts/buildShowcase.mjs` writes `stateui-components/seed`; `scripts/buildDemoSeed.mjs` and `scripts/demo/tide/` write
   Tide & Timber into `statenet/seed/2`; `showcase/starters` removed. Tests: `test/showcase.test.ts` (seeds up to
   date, `landscape.png`, starter ids, refused seeds reported, no read once installed, files only on install, the mock
   payment); `test/browser.integration.test.ts` (paintField into raster state, run with the browser suites).

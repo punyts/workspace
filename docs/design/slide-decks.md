@@ -151,7 +151,7 @@ selector, styles selector, handful of themes", "Something to allow variation".
 - stateui-app: `src/core/layout/validate.ts`, `src/core/shape/table.ts` (placement beside layout); test
   `src/core/layout/layout.test.ts`.
 - statenet: `src/stateui/browser/host.ts` (`allow="fullscreen"`), `src/stateui/infrastructure/mcp/guide.ts` (topic
-  `slides`), `seed/4` (the library), `seed/3` (the showcase).
+  `slides`), `seed/4` (the library), `stateui-components/seed` (the showcase).
 - stateui-mcp: `scripts/library/slides/`, `scripts/library/screens.mjs` (the bundle),
   `showcase/examples/content.json`; `npm run library:check`, `test/showcase.test.ts`,
   `src/infrastructure/mcp/instructions.test.ts`.
