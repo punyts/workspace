@@ -29,27 +29,26 @@ there is no full screen, no presenter view and no build.
 **`slideDeck`** shows its children, the slides, one at a time on a landscape stage.
 - The stage keeps an `aspect` (`16:9`, `4:3`, `16:10`) and is letterboxed into the space the deck has: as large as fits,
   centred, on the deck's backdrop. The deck is a column that fits the height its placement gives it, and alone it is
-  the window's height less the bar: an app's height is only a least height, so nothing above the deck can cap it, and
+  the window's height: an app's height is only a least height, so nothing above the deck can cap it, and
   a deck under a header is given `placement.height` (owner, 2026-12-10: "Fix the stage height so a header doesn't push
   the bar down"). The stage is a size container and the slide is as large as fits it; each slide is its own width
   container, so everything inside scales with it.
 - `active` is the key of the shown slide and `step` the number of builds shown on it. Both are ordinary properties,
   so two windows of one owner app instance follow each other (`$.screens` syncs there; docs/design/statenet-seed.md).
   A shared app moves each view alone.
-- `view` is per window (`runtime`): `audience` (the stage alone), `presenter` (the timer and the counter on top, the current
-  slide with its notes beside it at the slide's height, the previous slide under it on the left and the next slide on the
-  right under the notes, each filling the height left; owner, 2026-12-10) and `overview` (every slide as a thumbnail; choosing one shows it). P switches to
+- `view` is per window (`runtime`): `audience` (the stage alone), `presenter` (the deck's `presenter` node in place
+  of the stage; docs/design/composed-slide-deck.md) and `overview` (every slide as a thumbnail; choosing one shows it). P switches to
   the presenter view, O to the overview, Escape back to the audience. To present, the person opens the app a second
   time, puts that window on the projector, and presses P in their own; there is no window opening, since the runtime
   frame allows no pop-ups.
 - Keys while focus is in the deck, or anywhere when it is the only deck mounted (not in a text field): Right, Down, Space, PageDown and Enter go forward; Left, Up,
   PageUp and Backspace go back (Left and Right swap in right-to-left text); Home and End go to the ends; F switches
-  full screen. A horizontal swipe of a finger or pen on the stage moves too. A bar under the stage holds previous, the counter
-  (`_counter`, "{index} / {count}"), next, overview, presenter and full screen buttons; in full screen it shows
-  while the pointer is near it or focus is in it. A thin progress line runs along the stage's foot.
+  full screen. A horizontal swipe of a finger or pen on the stage moves too. The deck draws no bar: its `header` and `footer` nodes hold the
+  counter (`_counter`, "{index} / {count}"), the moves and the view and full screen buttons, linked to it
+  (docs/design/composed-slide-deck.md); in full screen the header hides and the footer lies over the slide. A thin progress line runs along the stage's foot.
 - Forward shows the slide's next build; past its last it goes to the next slide at step 0. Back hides the last build
   shown; at step 0 it goes to the previous slide with all its builds shown. Choosing a slide (overview, `select`,
-  Home, End) shows it at step 0. Commands: `select` (key), `next`, `previous`, `show` (a view name); event `change`.
+  Home, End) shows it at step 0. Commands: `select` (key), `next`, `previous`, `show` (a view name), `fullscreen`, `play`; event `change`.
 - `transition`: `fade` (default), `slide` (in from the side it comes from) or `none`; reduced motion is always none.
 - A slide's placement: `_slide` names it (the slide's accessible name, the overview, and a hidden live region that
   reads out the name and the counter on each move), `_notes` holds its speaker notes, shown only in the presenter view.
@@ -92,8 +91,8 @@ of their own:
 - `notes` on the deck: slide key → language → `{ text, at }` (`at`, when it was written, ISO). Unlinked, it is
   saved in the person's instance (a declared object property takes new keys there). Linked to a dataset record
   (`"<-": "$.data.talk.notes"`), it is shared by everyone who presents and the agent reads and writes it as data.
-- The presenter view shows the typed note in the current language (`$.locale`), else `_notes`. With `editableNotes`
-  (default true) the notes panel is a text area; typing writes `notes.<slide>.<language>`. A note left empty when the
+- `deckNotes` shows the typed note in the current language (`$.locale`), else `_notes`. With `editable`
+  (default true) it is a text area; typing writes `notes.<slide>.<language>`. A note left empty when the
   field loses focus is removed, so `_notes` shows again.
 - A note in one language is marked out of date (`_notesStale`) when a note of the same slide in another language was
   written after it, or when the slide has a typed note only in another language. Whoever translates (the agent, by
@@ -103,7 +102,7 @@ of their own:
 A slide may carry a clip: `narration` on `slide` is a node, usually a `mediaPlayer` with `kind: audio` and `file`
 linked to a media record (an mp3, m4a or webm the person uploaded) or `src`. A slide alone draws it small in its top
 corner, and hides it while it has no clip (owner, 2026-12-10). In a deck the player stays mounted but out of sight, and
-the bar plays it: a play button and the clip's time sit beside the counter while the shown slide has a clip (owner,
+the deck's `play` command plays it, from a button in the footer linked to `clipPlaying` and `clipMissing` (owner,
 2026-12-10: "move the media controls to the bottom with the nav controls").
 - The library model `universal.slides.narration` keeps the clips: one record per slide with `slide`, `clip` (an object,
   default `{}`, so a link to it resolves before any upload) and `script`. Each slide's narration `file` links to its
@@ -114,7 +113,7 @@ the bar plays it: a play button and the clip's time sit beside the counter while
   so a second window in the presenter view stays silent. A clip resumes where it was paused.
 - `slide` plays and pauses its narration when `narrate` changes, has commands `play` and `pause`, and raises
   `narrated` when its clip ends; the deck moves on from that event only in `advance` and only for the shown slide.
-- The presenter view edits the shown slide's clip (owner, 2026-12-10: "Not in the presentation view, but in the notes
+- `deckNotes` in the presenter view edits the shown slide's clip (owner, 2026-12-10: "Not in the presentation view, but in the notes
   view"). Under the notes, a Narration row names the clip, with Add or Replace and Remove, while the slide has a
   narration node and `editableNarration` (default true) is on. Add and Replace upload an mp3, m4a or webm to the
   narration's `file`, through its link when it has one, so the record lands where the app keeps it (a dataset record,
@@ -125,18 +124,13 @@ the bar plays it: a play button and the clip's time sit beside the counter while
 ### Style panel
 Asked for on 2026-12-10: "Let's add a style / theme controls between the next and previous. It could be a color
 selector, styles selector, handful of themes", "Something to allow variation".
-- The presenter view fills the room between the previous and next slides with a style panel while `editableLook`
-  (default true) is on. Theme buttons list the deck's `themes` (keys are the app's theme names, from `uses.themes`)
+- `deckLook` in the presenter view is the style panel. Theme buttons list its `themes` (keys are the app's theme names, from `uses.themes`)
   and set `$.theme.active.theme`; Light, Dark and High contrast set `$.theme.active.mode`, the shipped mode overlays.
   Both change the whole app, so a second window follows.
 - `accent` (`theme`, `one` to `five`) recolours the slides' accent from the theme's own chart colours, so the
   choices stay in the theme's palette and change with it. It is a property, so it syncs like `active`.
-- The panel is one box, its controls kept together at one size: it sits beside the previous slide while it fits in the
-  width and height there, and moves under the slides when it does not (owner, 2026-12-11). The controller measures
-  with a ResizeObserver and writes `lookBelow`; the box's size does not depend on where it is, so it cannot flip back.
-- Without room for the notes beside the current slide (a stage under 48rem wide or of aspect ratio under 0.9), the
-  notes fall under the slide, 13rem tall, the slide takes the stage's width, and the previous and next slides take half
-  of it each (owner, 2026-12-11).
+- Where the panel, the notes and the previous and next slides sit is the composition's layout, not the deck's
+  (docs/design/composed-slide-deck.md): the style panel under the notes, beside the slide while there is room.
 - A clip moved to by a key or a click plays at once; one moved to from another window may wait for a press, as
   browsers refuse sound before a gesture.
 

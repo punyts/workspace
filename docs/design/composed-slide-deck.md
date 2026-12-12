@@ -1,6 +1,6 @@
 # Composed slide deck
 
-Status: planned (2026-12-11).
+Status: built (2026-12-11).
 
 Asked for on 2026-12-11, after the presenter view's layout had been tuned in the deck's own CSS for several rounds:
 
@@ -17,31 +17,43 @@ Asked for on 2026-12-11, after the presenter view's layout had been tuned in the
 The deck keeps what only code can do: which slide is shown, builds, keys, swipes, transitions, the timer, full screen,
 narration playback, the per-window view, syncing, and saving notes, theme, mode and accent. Everything it draws around
 the slides becomes StateUI nodes in three slots of the deck, `header`, `presenter` and `footer`, whose nodes link to
-the deck's state by node reference (`#deck.clock`) and send it commands (`{ "command": "next", "target": "#deck" }`).
+the deck's state by node reference (`#deck.counter`) and send it commands (`{ "command": "next", "target": "#deck" }`).
 The audience body (the shown slide) and the overview body (every slide as a card) stay in the deck.
 
 ```
 slideDeck (@id deck; children are the slides)
-├─ header: row, justify between: clock · counter
-├─ presenter: panel (padding md, overflow scroll), row, wrap, gap md
-│    slideView (current) · notes · style · slideView (preceding) · slideView (following)
-│    each child's placement linked to a computed record: order, basis, grow
-└─ footer: row, justify between: previous · counter · next  ·  view buttons
+├─ header: panel, row, justify between: deckClock · text (counter)
+├─ presenter: panel (padding md, overflow scroll), column, gap md
+│    panel top, row, collapse below md (grow 2):
+│      slideView shown (fit box, overlay shadow, grow 3) · panel side, column (basis 30%, min 18rem): deckNotes · deckLook
+│    panel bottom, row (grow 3):
+│      "Previous" over slideView preceding · "Next" over slideView following (fit box, flat, bordered, preview)
+└─ footer: panel, row, justify between
+     panel (basis 6rem): previous · next   ·   panel (grow, justify end): play · segmented view · full screen
 ```
 
 ### What StateUI gains
 
 1. **Layout `order`.** A child of a `row` or `column` takes `order` (0–12), drawn as flex `order`. With a placement
-   linked to state, a compute moves children without changing the tree: on a narrow stage the style panel comes
-   before the previous slide.
+   linked to state, a compute could move children without changing the tree; the deck pattern needs only fixed
+   orders, as wrapping alone gives the narrow layout.
 2. **A panel's size.** `panel` writes its measured `width` and `height` (runtime, px) the way nav measures itself, a
-   frame after a ResizeObserver entry. A compute reads `#body.width` and `#body.height` and writes each child's
-   placement: the shown slide's `basis` as wide as fits the height, the notes beside it or under it, the previews at
-   half the width on a narrow or portrait stage.
-3. **`slideView`.** A new component that draws one slide: its node property `slide` links to the deck's `shownSlide`,
+   frame after a ResizeObserver entry, so a compute can read `#body.width` and `#body.height`. The deck pattern does
+   not need it: a percentage basis and a minimum width decide what shares a line.
+3. **`slideView`.** A new component that draws one slide, at its place's width or (`fit: box`) as large as fits the
+   place, with the shared `elevation`, `bordered`, and `preview` (inert): its node property `slide` links to the deck's `shownSlide`,
    `precedingSlide` or `followingSlide`, store links the deck re-points at its children as the shown slide changes (a
    template cannot take a computed path, and a re-pointed link notifies every alias down a chain). `aspect` and
    `accent` link to the deck's. No slide draws `_empty`, the start or end card.
+
+The presenter view never scrolls on a desktop screen (owner, 2026-12-11: "We shouldn't have a scrollbar"). The
+presenter room has a fixed height, so the slides are sized by it: `slideView` with `fit: box` is as large as fits
+the width and height its place is given, as the stage is. The top row takes the shown slide and the notes column, the
+bottom row the labelled previous and next slides (owner: "We also lost the previous and next labels"); the rows share
+the room's height by `grow`, and the notes column does not grow, so the slide takes the rest of the width (owner: "make
+the slide a little bigger"). The shown slide carries the shadow; previous and next are flat with a thin border (owner:
+"remove the shadow on the pre and next and add one to the slide", "We might need a border on prev and next"). In a
+presenter room under 48rem the top row stacks, the slides take their height from their width, and the room scrolls.
 
 Spacing is the panel's padding and the row's gap at the same step, so every edge and every space between cards is
 the same, scrollbar side included. No inset setting is added.
@@ -56,7 +68,11 @@ the deck and keep every feature the presenter view has today:
 - `deckClock`: the timer with pause, resume and reset (the timer moves out of the deck).
 - `deckNotes`: the notes, editable or not, the stale-note line, and the narration clip row (add, replace, remove,
   play automatically), linked to the deck's `notes` and `shownSlide`.
-- `deckLook`: the style panel: theme, mode and the accent swatches, linked to the deck's `themes` and `accent`.
+- `deckLook`: the style panel: theme, mode and the accent swatches; it holds `themes` and links `accent` to the deck's.
+
+A node reference to a runtime property reads the node's runtime branch, so the deck links each exposed property
+there to the value it writes, and `shownSlide`, `precedingSlide` and `followingSlide` live there as links it
+re-points.
 
 ### What goes
 
@@ -66,20 +82,28 @@ property goes too: a deck without a footer has no bar.
 
 ### Where the tree comes from
 
-A pattern, `slideDeckPresenter`, in the library: a deck with `@id deck` and the three slots filled, plus the compute.
-An app copies it and edits the tree like any other screen. The blocks-over-code deck is rebuilt from it.
+The library's deck pattern, `universal.slides.deck`: a deck with `@id deck` and the three slots filled. An app copies
+it and edits the tree like any other screen. The blocks-over-code deck was rebuilt the same way, through the tools.
 
 ## Rules and Constraints
 
 - The deck never reads layout to place its parts; only `panel` measures, and only its own box, so a placement change
   cannot change what is measured.
 - Every part links to the deck by node reference; no part reaches into the deck's shadow DOM.
-- Narration editing (add, replace and remove a clip) stays out of the first build; the deck still plays clips.
+- A part that holds no size of its own (a panel grouping buttons) needs a `basis` or `grow`: a layout host is a
+  size container, so its width never comes from its content.
 
-## Stages
+## As built
 
-1. Layout `order` (stateui-app layout list, sheet, validation, tests).
-2. `panel` width and height (stateui-components, browser test).
-3. `slideView` (component, catalog, browser test, showcase example).
-4. The deck: slots, writes, commands; the bar and presenter template removed.
-5. The pattern, the compute, the blocks-over-code deck rebuilt and checked at wide, short, narrow and portrait sizes.
+- stateui-app: layout `order` (`src/core/layout/lists.ts`, `src/dom/layout/layoutSheet.ts`), and the core
+  package's size gate raised to 254,500 bytes for it and the panel's size (`runtime-bundle/build.ts`).
+- stateui-components: `panel` `width` and `height`; the deck's `playIcon` and `fullIcon`, so the footer's play and full
+  screen buttons change icon; `slideDeck` reduced to the stage, the overview, the slots and its
+  exposed state (`components/composites/slide-deck/`); new `slideView`, `deckNotes`, `deckLook`, `deckClock`
+  (`components/composites/{slide-view,deck-notes,deck-look,deck-clock}/`, package `extended`).
+  Tests: `test/composites/slide-deck.browser.test.ts`, `test/composites/deck-parts.browser.test.ts`,
+  `test/catalog.test.ts`.
+- stateui-mcp: the composed deck in `scripts/library/slides/deck.pattern.json` and `showcase/examples/content.json`,
+  with a showcase card for each part; the seeds in `statenet/seed/3` and `/4` rebuilt.
+- The blocks-over-code app's `kit` screen, written with `ui_nodes_write`, checked at 1440×900, 1440×600, 800×928
+  and 390×844.
