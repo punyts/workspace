@@ -54,11 +54,14 @@ Components, the runtime, the logic functions, the closed lists and the default t
 | Material facets | the themes org | the `material` facet and a few material themes | the facet, its tokens, token references in a mesh's `material` | decided (owner, 2026-12-08) |
 | Pack terms | every org | `terms` on bundles: `free` now, `sale` and `lease` later | the field, the credit on the take and the preview, the check at take | built for `free`: `packs.md` |
 | Game kits | the library | boards, card decks, dice, turn order, score, inventory | none expected | not designed |
+| Apps and businesses | the library | canned apps (finance, inventory, ecommerce) and businesses (a restaurant) over the subject bundles, with a setup app | profiles, the `app` and `business` roles, scaling between forms | designed: `business-blocks.md` |
+| Tests | every org | JSON tests shipped with each part: logic tests without a DOM, UI tests in the agent's browser | the `test` kind, two runners, `ui_test_write`, `ui_test_run` | designed: `business-blocks.md` |
+| Open data | org, owner 10 | reference datasets (CLDR countries, currencies and languages, time zones, units, NAICS, NACE), then domain data | `SEED_OWNERS.data`; a seed built from a manifest | designed: `business-blocks.md` |
 | Fonts | an org, later | open-licence fonts a typography facet names | serving fonts from the org | not designed |
 | UI motion effects | the themes org, after code | named enter, exit and attention effects | effect names in the animation vocabulary, if missing | not designed |
 
 ## Gaps in what we have
 - The library's design lists `locale` parts in every bundle, but `statenet/seed/4` holds none: its texts are English
-  only.
+  only. `business-blocks.md` makes them the first step.
 - Currencies, languages, time zones and units are spread across subject bundles (`universal.contactMechanism.country`,
   `universal.quantity`). Check what exists before planning more.
