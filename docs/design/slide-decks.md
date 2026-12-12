@@ -131,6 +131,9 @@ selector, styles selector, handful of themes", "Something to allow variation".
   Both change the whole app, so a second window follows.
 - `accent` (`theme`, `one` to `five`) recolours the slides' accent from the theme's own chart colours, so the
   choices stay in the theme's palette and change with it. It is a property, so it syncs like `active`.
+- The panel stays inside the row the previous slide sizes and scrolls there; labels sit beside their choices when it is
+  wide enough, its controls shrink on a short stage, and a tall or narrow stage (aspect ratio under 1.1 or under 40rem)
+  gives it its own row under the slides.
 - A clip moved to by a key or a click plays at once; one moved to from another window may wait for a press, as
   browsers refuse sound before a gesture.
 
