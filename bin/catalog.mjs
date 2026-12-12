@@ -4,7 +4,7 @@
  *
  * - `node bin/catalog.mjs build` reads the sector catalogs (`catalog-sectors-*.md`) and the shared apps
  *   (`catalog-shared-apps.md`), reads the components of every library screen they name from
- *   `statenet/seed/4/component`, and writes `docs/research/catalog.json`: four record maps (businesses, apps,
+ *   `statenet/seed/4/component`, and writes `docs/research/catalog.json`: six record maps (industries, verticals, businesses, apps,
  *   screens, components) with the card text, the card's place in its section and the links the hover uses.
  * - `node bin/catalog.mjs load` writes those records into the datasets of the local StateUI server
  *   (`stateui-mcp shared`, loopback port 4205) through its MCP tools.
@@ -31,6 +31,73 @@ const SECTORS = {
     '48': 'Transport', '49': 'Warehousing', '51': 'Information', '52': 'Finance', '53': 'Real estate',
     '54': 'Professional', '55': 'Holding', '56': 'Support services', '61': 'Education', '62': 'Health care',
     '71': 'Recreation', '72': 'Food and lodging', '81': 'Other services', '92': 'Public administration',
+};
+
+/**
+ * The verticals: businesses of one sector that take the same industry apps, by business id. Grouped by hand from the
+ * industry apps each business takes; a vertical is the scope a business part is named in
+ * (`industry.<vertical>.business.<name>`).
+ */
+const VERTICALS = {
+    'Crop farming': ['produceFarm', 'grainFarm', 'greenhouseNursery', 'customAgServices', 'vineyardWinery'],
+    'Livestock': ['mixedFarm', 'cattleRanch', 'dairyFarm', 'poultryFarm'],
+    'Forestry and fishing': ['logging', 'commercialFishing'],
+    'Home building': ['homeBuilder', 'remodeler'],
+    'Building trades': ['electrician', 'plumbingHvac', 'roofer', 'specialtyTrade', 'solarInstaller'],
+    'Commercial and civil': ['commercialBuilder', 'siteContractor'],
+    'Food and drink makers': ['brewery', 'craftDistillery', 'foodManufacturer', 'smallBatchMaker'],
+    'Job shops': ['machineShop', 'printShop', 'furnitureMaker', 'apparelMaker'],
+    'Extraction': ['aggregateQuarry', 'oilGasOperator'],
+    'Utilities': ['waterUtility'],
+    'Online selling': ['onlineStore'],
+    'Studios and gyms': ['fitnessStudio', 'gym'],
+    'Venues and events': ['familyEntertainmentCenter', 'eventOrganizer', 'musicVenue', 'bowlingCenter'],
+    'Clubs and leagues': ['sportsClub', 'golfCourse', 'marina'],
+    'Arts and heritage': ['theaterCompany', 'museum'],
+    'Shops': ['clothingBoutique', 'retailShop', 'liquorStore', 'petStore', 'thriftConsignment', 'convenienceStore', 'groceryStore'],
+    'Shops with service': ['electronicsStore', 'jewelryStore', 'sportingGoods', 'hardwareStore'],
+    'Shops that deliver': ['florist', 'furnitureStore', 'gardenCenter', 'fuelDealer'],
+    'Vehicles and parts': ['vehicleDealer', 'autoPartsStore'],
+    'Pharmacy': ['pharmacy'],
+    'Freight': ['freightBroker', 'truckingCompany'],
+    'Passenger transport': ['limoAndCharter', 'airCharter', 'schoolBusContractor', 'taxiFleet'],
+    'Moving and towing': ['movingCompany', 'towingCompany'],
+    'Delivery and fulfilment': ['courierDelivery', 'warehouse3pl'],
+    'Distribution': ['foodDistributor', 'durableGoodsDistributor', 'medicalSupplyDistributor'],
+    'Trade and sales agents': ['consumerGoodsWholesaler', 'manufacturersRep', 'importExportTrader'],
+    'Advice and insurance': ['financialAdviser', 'insuranceAgency'],
+    'Lending': ['mortgageBroker', 'communityLender'],
+    'Holding': ['holdingCompany'],
+    'Media and publishing': ['mediaProducer', 'publisher'],
+    'Software and networks': ['softwareCompany', 'internetServiceProvider'],
+    'Libraries': ['publicLibrary'],
+    'Agencies and consultancies': ['freelanceDesigner', 'managementConsultancy', 'marketingAgency', 'webAgency', 'translationAgency', 'photoStudio', 'itServicesMsp'],
+    'Accounting': ['cpaFirm', 'bookkeepingTaxFirm'],
+    'Design and engineering': ['architectureFirm', 'engineeringFirm', 'interiorDesigner', 'homeInspector'],
+    'Legal and title': ['lawFirm', 'titleCompany'],
+    'Labs and veterinary': ['testingLab', 'vetClinic'],
+    'Property': ['landlord', 'propertyManager', 'realEstateBrokerage'],
+    'Space rental': ['coworkingSpace', 'selfStorage', 'vacationRentalHost'],
+    'Equipment and vehicle rental': ['equipmentRental', 'carRental'],
+    'Lessons and classes': ['danceStudio', 'sportsInstruction', 'musicLessons', 'tutoringCenter', 'martialArtsSchool', 'drivingSchool'],
+    'Schools and courses': ['onlineCourse', 'vocationalSchool', 'privateSchool'],
+    'Clinics': ['chiropractor', 'mentalHealthPractice', 'dentalOffice', 'optometrist', 'orthodontist', 'therapyPractice', 'doctorOffice', 'urgentCare'],
+    'Care at home': ['seniorHomeCare', 'homeHealth', 'hospice'],
+    'Residential care': ['assistedLiving', 'nursingHome', 'adultDayCare', 'substanceUseTreatment'],
+    'Community services': ['childCare', 'socialServices', 'foodBank', 'homelessShelter'],
+    'Medical services': ['ambulance', 'medicalLab'],
+    'Beauty and wellness': ['medSpa', 'barbershop', 'hairSalon', 'nailSalon', 'daySpa', 'tattooStudio'],
+    'Repair shops': ['autoRepair', 'autoBody', 'deviceRepair', 'carWash'],
+    'Pet care': ['dogWalkerPetSitter', 'petGroomingBoarding'],
+    'Laundry': ['dryCleaner', 'laundromat'],
+    'Associations and congregations': ['smallCharity', 'religiousCongregation', 'communityAssociation', 'membershipAssociation'],
+    'Funeral': ['funeralHome'],
+    'Route services': ['cleaningService', 'junkRemoval', 'landscaping', 'pestControl', 'poolService', 'documentShredding', 'wasteHauler'],
+    'Staffing and security': ['securityGuard', 'staffingAgency', 'callCenter'],
+    'Planning and travel': ['eventPlanner', 'travelAgency'],
+    'Restaurants and bars': ['cafeCoffeeShop', 'quickServiceRestaurant', 'fullServiceRestaurant', 'foodTruck', 'caterer', 'barNightclub'],
+    'Lodging': ['bedAndBreakfast', 'hotel', 'campgroundRvPark'],
+    'Local government': ['smallMunicipality', 'specialDistrict', 'parksDepartment', 'volunteerFireDepartment'],
 };
 
 /** Screen types by the words the research uses, to one name each */
@@ -294,6 +361,30 @@ function build() {
             inds: [indRef(sector)],
         };
     }).filter((record) => record.line2[0] !== '0');
+    // Verticals: each business in exactly one; the verticals each app serves through its businesses
+    const vertNames = Object.keys(VERTICALS);
+    const vertOfBusiness = new Map(Object.entries(VERTICALS).flatMap(([name, ids], i) => ids.map((id) => [id, `v${i + 1}`])));
+    const unplaced = uniqueBusinesses.filter((b) => !vertOfBusiness.has(b.id.replace(/`/g, '')));
+    if (unplaced.length) throw new Error(`businesses in no vertical: ${unplaced.map((b) => b.id).join(', ')}`);
+    const vertOf = (b) => vertOfBusiness.get(b.id.replace(/`/g, ''));
+    const businessById = new Map(uniqueBusinesses.map((b) => [b.id, b]));
+    for (const record of businessRecords) record.vert = [vertOf(businessById.get(record.ref.slice(2)))];
+    const appByRef = new Map(appList.map((app) => [app.ref, app]));
+    const verticalRecords = vertNames.map((name, i) => {
+        const ref = `v${i + 1}`;
+        const members = businessRecords.filter((b) => b.vert[0] === ref);
+        const refs = [...new Set(members.flatMap((b) => b.apps))];
+        const own = refs.map((r) => appByRef.get(r)).filter((app) => !app.shared).map((app) => app.name);
+        const sector = members[0].line1.split(' · ')[0];
+        return {
+            key: `v_${camel(name)}`, ref, kind: 'vertical', kindLabel: 'Vertical',
+            title: short(name, 25), name, info: `${sector} · ${own.length ? own.join(', ') : 'shared apps only'}`,
+            line1: sector, line2: `${members.length} ${members.length === 1 ? 'business' : 'businesses'} · ${refs.length} apps`,
+            line3: short(own.length ? own.join(', ') : 'shared apps only', 31),
+            fill: '#f4efe6', accent: '#8a6a3b', apps: refs, comps: [], appStr: '', appRe: `\\|(${refs.join('|')})\\|`,
+            inds: [members[0].inds[0]], vert: [ref],
+        };
+    });
     const appRecords = appList.map((app) => {
         const counts = { has: 0, pattern: 0, missing: 0 };
         for (const screen of screenList) if (screen.apps.has(app)) counts[screen.status]++;
@@ -342,6 +433,7 @@ function build() {
 
     const heights = {
         industries: place(industryRecords, 2, 190, 84, 10),
+        verticals: place(verticalRecords, 3, 190, 84, 10),
         businesses: place(businessRecords, 8, 190, 84, 10),
         apps: place(appRecords, 8, 190, 84, 10),
         screens: place(screenRecords, 16, 150, 56, 10),
@@ -350,8 +442,8 @@ function build() {
     const byKey = (records) => Object.fromEntries(records.map((record) => [record.key, record]));
     const catalog = {
         built: new Date().toISOString().slice(0, 10), heights,
-        counts: { industries: industryRecords.length, businesses: businessRecords.length, apps: appRecords.length, screens: screenRecords.length, components: componentRecords.length },
-        industries: byKey(industryRecords), businesses: byKey(businessRecords), apps: byKey(appRecords), screens: byKey(screenRecords), components: byKey(componentRecords),
+        counts: { industries: industryRecords.length, verticals: verticalRecords.length, businesses: businessRecords.length, apps: appRecords.length, screens: screenRecords.length, components: componentRecords.length },
+        industries: byKey(industryRecords), verticals: byKey(verticalRecords), businesses: byKey(businessRecords), apps: byKey(appRecords), screens: byKey(screenRecords), components: byKey(componentRecords),
     };
     writeFileSync(out, `${JSON.stringify(catalog, null, 1)}\n`);
     const status = { has: 0, pattern: 0, missing: 0 };
@@ -363,11 +455,14 @@ function build() {
 async function load() {
     const catalog = JSON.parse(readFileSync(out, 'utf8'));
     const { client, call } = await connect();
-    for (const section of ['industries', 'businesses', 'apps', 'screens', 'components']) {
+    for (const section of ['industries', 'verticals', 'businesses', 'apps', 'screens', 'components']) {
         const records = Object.values(catalog[section]);
+        const lean = section === 'screens' || section === 'components';
         for (let i = 0; i < records.length; i += 50) {
             const operations = records.slice(i, i + 50).map(({ key, part, status, ...record }) => ({ op: 'set', path: key,
-                value: Object.fromEntries(Object.entries({ name: record.title, info: record.line1, ...record }).filter(([, value]) => value !== '')) }));
+                value: Object.fromEntries(Object.entries({ name: record.title, info: record.line1, ...record }).filter(([field, value]) => value !== ''
+                    // screens and components, which no related list shows, keep a full name only where the card shortens it
+                    && !(lean && field === 'name' && value === record.title) && !(lean && field === 'info' && value === record.line1))) }));
             await call('ui_data_write', { dataset: `catalog-${section}`, model: 'catalog-card', operations });
         }
         console.log(`${section}: ${records.length}`);
@@ -380,27 +475,32 @@ const SECTIONS = [
     { name: 'inds', dataset: 'industries', kind: 'industry', title: 'Industries', w: 190, h: 84, bar: true, columns: 2,
         legend: 'NAICS sectors the businesses fall in',
         on: "$h.kind != 'industry' && includes($h.inds, $ref)" },
+    { name: 'verts', dataset: 'verticals', kind: 'vertical', title: 'Verticals', w: 190, h: 84, bar: true, columns: 3,
+        legend: 'businesses of a sector that take the same industry apps',
+        on: "($h.kind == 'industry' && includes($inds, $h.ref)) || ($h.kind == 'business' && includes($h.vert, $ref)) || ($h.kind != 'vertical' && $h.kind != 'industry' && $h.kind != 'business' && matches($h.appStr, $appRe))" },
     { name: 'biz', dataset: 'businesses', kind: 'business', title: 'Businesses', w: 190, h: 84, bar: true, columns: 8,
         legend: 'fill: priority 1 green, 2 purple, 3 grey · bar: level P0 green to P4 red',
-        on: "($h.kind == 'industry' && includes($inds, $h.ref)) || ($h.kind != 'business' && $h.kind != 'industry' && matches($h.appStr, $appRe))" },
+        on: "($h.kind == 'industry' && includes($inds, $h.ref)) || ($h.kind == 'vertical' && includes($vert, $h.ref)) || ($h.kind != 'business' && $h.kind != 'industry' && $h.kind != 'vertical' && matches($h.appStr, $appRe))" },
     { name: 'apps', dataset: 'apps', kind: 'app', title: 'Apps', w: 190, h: 84, bar: true, columns: 8,
         legend: 'purple: shared apps · grey: industry apps · screens in the library, from a pattern, new',
         on: "$h.kind != 'app' && includes($h.apps, $ref)" },
     { name: 'screens', dataset: 'screens', kind: 'screen', title: 'Screens', w: 150, h: 56, bar: false, columns: 16,
         legend: 'green: in the library · purple: from a new pattern · coral: new screen',
-        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($apps, $h.ref)) || ($h.kind == 'comp' && includes($comps, $h.ref)) || ($h.kind == 'industry' && includes($inds, $h.ref))" },
+        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($apps, $h.ref)) || ($h.kind == 'comp' && includes($comps, $h.ref)) || ($h.kind == 'industry' && includes($inds, $h.ref)) || ($h.kind == 'vertical' && matches($appStr, $h.appRe))" },
     { name: 'comps', dataset: 'components', kind: 'comp', title: 'Components', w: 150, h: 56, bar: false, columns: 6,
         legend: 'green: library root · purple: composed · coral: still to build (panels, text, buttons left out)',
-        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($apps, $h.ref)) || ($h.kind == 'screen' && includes($h.comps, $ref)) || ($h.kind == 'industry' && includes($inds, $h.ref))" },
+        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($apps, $h.ref)) || ($h.kind == 'screen' && includes($h.comps, $ref)) || ($h.kind == 'industry' && includes($inds, $h.ref)) || ($h.kind == 'vertical' && matches($appStr, $h.appRe))" },
 ];
 
 /** The space above each section's cards and between sections */
 const HEADER = 64;
 const GAP = 160;
 /** The empty selection: the record `$.data.sel.current` holds when no card is selected */
-const NONE = { kind: 'none', ref: '', kindLabel: 'none', name: '', info: '', title: '', line1: '', line2: '', line3: '' };
+const NONE = { kind: 'none', ref: '', kindLabel: 'none', vert: [], name: '', info: '', title: '', line1: '', line2: '', line3: '' };
 /** Where the selected card's record lives, the drawer's path, and the commands that select a card and clear it */
 const CURRENT = '$.data.sel.current';
+/** The drawer's full name and detail line: the record's own, or its card text where it has none */
+const VIEW = '$.data.sel.view';
 const PANEL = '$.screens.home.children.side.hidden';
 const SELECT = [{ command: 'set', target: CURRENT, from: '$row' }, { command: 'set', target: PANEL, value: false }];
 const CLEAR = [{ command: 'set', target: CURRENT, value: NONE }];
@@ -496,7 +596,7 @@ async function app() {
                     component: 'panel', layout: { type: 'row', gap: 'sm', align: 'center' },
                     children: {
                         title: { component: 'text', _text: 'Business blocks catalog', element: 'h1' },
-                        counts: { component: 'text', muted: true, _text: `${catalog.counts.industries} industries · ${catalog.counts.businesses} businesses · ${catalog.counts.apps} apps · ${catalog.counts.screens} screens · ${catalog.counts.components} components` },
+                        counts: { component: 'text', muted: true, _text: `${catalog.counts.industries} industries · ${catalog.counts.verticals} verticals · ${catalog.counts.businesses} businesses · ${catalog.counts.apps} apps · ${catalog.counts.screens} screens · ${catalog.counts.components} components` },
                         zoomOut: zoomButton('zoomOut', 'Zoom out', 'minus', 'zoomOut'),
                         zoomIn: zoomButton('zoomIn', 'Zoom in', 'plus', 'zoomIn'),
                         fit: zoomButton('fit', 'Fit everything', 'maximize', 'fit'),
@@ -535,7 +635,7 @@ async function app() {
                     },
                 },
                 empty: { component: 'emptyState', '@id': 'emptyHint', hidden: false, icon: 'pointer', _title: 'Select a card',
-                    _text: 'Click any card to light up everything related to it and see the industries, businesses and apps it involves.' },
+                    _text: 'Click any card to light up everything related to it and see the industries, verticals, businesses and apps it involves.' },
                 selection: {
                     component: 'panel', '@id': 'selection', hidden: true, padding: 'none', layout: { type: 'column', gap: 'lg' },
                     children: {
@@ -543,21 +643,22 @@ async function app() {
                             component: 'panel', bordered: true, padding: 'lg', layout: { type: 'column', gap: 'sm' },
                             children: {
                                 kind: { component: 'badge', tone: 'accent', size: 'sm', '<-_text': `${CURRENT}.kindLabel` },
-                                name: { component: 'text', textRole: 'title', '<-_text': `${CURRENT}.name` },
-                                detail: { component: 'text', '<-_text': `${CURRENT}.info` },
+                                name: { component: 'text', textRole: 'title', '<-_text': `${VIEW}.name` },
+                                detail: { component: 'text', '<-_text': `${VIEW}.info` },
                                 detail2: { component: 'text', textRole: 'caption', muted: true, '<-_text': `${CURRENT}.line2` },
                                 detail3: { component: 'text', textRole: 'caption', muted: true, '<-_text': `${CURRENT}.line3` },
                             },
                         },
                         inds: { ...relatedList(SECTIONS[0]), '@id': 'indsList', hidden: false },
-                        biz: { ...relatedList(SECTIONS[1]), '@id': 'bizList', hidden: false },
-                        apps: { ...relatedList(SECTIONS[2]), '@id': 'appsList', hidden: false },
+                        verts: { ...relatedList(SECTIONS[1]), '@id': 'vertsList', hidden: false },
+                        biz: { ...relatedList(SECTIONS[2]), '@id': 'bizList', hidden: false },
+                        apps: { ...relatedList(SECTIONS[3]), '@id': 'appsList', hidden: false },
                     },
                 },
             },
         },
     };
-    await call('ui_data_write', { dataset: 'catalog-selection', model: 'catalog-card', operations: [{ op: 'set', path: 'current', value: NONE }] });
+    await call('ui_data_write', { dataset: 'catalog-selection', model: 'catalog-card', operations: [{ op: 'set', path: 'current', value: NONE }, { op: 'set', path: 'view', value: NONE }] });
     const existing = await call('ui_list', { kind: 'apps', query: 'catalog-diagram' });
     const old = existing.items?.find((item) => item.name === 'catalog-diagram');
     if (old) await call('ui_delete', { kind: 'apps', name: 'catalog-diagram', expectedRevision: old.revision });
@@ -570,12 +671,12 @@ async function app() {
     for (const section of SECTIONS) {
         const at = (field) => `$.data.${section.name}.{id}.${field}`;
         const on = `(${section.on})`;
-        const picks = ['inds', 'biz', 'apps'].includes(section.name);
+        const picks = ['inds', 'verts', 'biz', 'apps'].includes(section.name);
         const picked = `{{ $s.kind != 'none' && ${on.replaceAll('$h', '$s')} }}`;
         operations.push({ op: 'set', unit: `tables.light_${section.name}`, value: {
             runs: 'browser',
             inputs: { h: CURRENT, ...(picks ? { s: CURRENT } : {}),
-                ref: at('ref'), inds: at('inds'), apps: at('apps'), comps: at('comps'), appStr: at('appStr'), appRe: at('appRe') },
+                ref: at('ref'), inds: at('inds'), vert: at('vert'), apps: at('apps'), comps: at('comps'), appStr: at('appStr'), appRe: at('appRe') },
             outputs: { opacity: at('opacity'), stroke: at('stroke'), strokeWidth: at('strokeWidth'), ...(picks ? { picked: at('picked') } : {}) },
             rows: [{
                 opacity: `{{ ($h.kind == 'none' || $h.ref == $ref || ${on}) ? 1 : 0.18 }}`,
@@ -588,10 +689,11 @@ async function app() {
     operations.push({ op: 'set', unit: 'tables.drawer', value: {
         runs: 'browser',
         inputs: { s: CURRENT },
-        outputs: { empty: '#emptyHint.hidden', selection: '#selection.hidden', inds: '#indsList.hidden', biz: '#bizList.hidden', apps: '#appsList.hidden' },
+        outputs: { name: `${VIEW}.name`, info: `${VIEW}.info`, empty: '#emptyHint.hidden', selection: '#selection.hidden', inds: '#indsList.hidden', verts: '#vertsList.hidden', biz: '#bizList.hidden', apps: '#appsList.hidden' },
         rows: [{
+            name: '{{ $s.name ? $s.name : $s.title }}', info: '{{ $s.info ? $s.info : $s.line1 }}',
             empty: "{{ $s.kind != 'none' }}", selection: "{{ $s.kind == 'none' }}",
-            inds: "{{ $s.kind == 'industry' }}", biz: "{{ $s.kind == 'business' }}", apps: "{{ $s.kind == 'app' }}",
+            inds: "{{ $s.kind == 'industry' }}", verts: "{{ $s.kind == 'vertical' }}", biz: "{{ $s.kind == 'business' }}", apps: "{{ $s.kind == 'app' }}",
         }],
     } });
     const configured = await call('ui_app_configure', { name: 'catalog-diagram', expectedRevision: created.revision,

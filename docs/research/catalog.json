@@ -2,6 +2,7 @@
  "built": "2026-12-12",
  "heights": {
   "industries": 1024,
+  "verticals": 1870,
   "businesses": 2246,
   "apps": 1776,
   "screens": 3224,
@@ -9,6 +10,7 @@
  },
  "counts": {
   "industries": 22,
+  "verticals": 59,
   "businesses": 186,
   "apps": 149,
   "screens": 779,
@@ -928,6 +930,2337 @@
    "y": 940
   }
  },
+ "verticals": {
+  "v_cropFarming": {
+   "key": "v_cropFarming",
+   "ref": "v1",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Crop farming",
+   "name": "Crop farming",
+   "info": "Agriculture · field book, traceability, cellar, excise, grain marketing, scale tickets",
+   "line1": "Agriculture",
+   "line2": "5 businesses · 18 apps",
+   "line3": "field book, traceability, cell…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a3",
+    "a15",
+    "a6",
+    "a13",
+    "a7",
+    "a11",
+    "a2",
+    "a26",
+    "a33",
+    "a8",
+    "a53",
+    "a57",
+    "a14",
+    "a9",
+    "a110",
+    "a64"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a3|a15|a6|a13|a7|a11|a2|a26|a33|a8|a53|a57|a14|a9|a110|a64)\\|",
+   "inds": [
+    "i1"
+   ],
+   "vert": [
+    "v1"
+   ],
+   "x": 0,
+   "y": 0
+  },
+  "v_livestock": {
+   "key": "v_livestock",
+   "ref": "v2",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Livestock",
+   "name": "Livestock",
+   "info": "Agriculture · field book, herd book, traceability",
+   "line1": "Agriculture",
+   "line2": "4 businesses · 11 apps",
+   "line3": "field book, herd book, traceab…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a3",
+    "a15",
+    "a6",
+    "a13",
+    "a7",
+    "a9",
+    "a26",
+    "a44",
+    "a33"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a3|a15|a6|a13|a7|a9|a26|a44|a33)\\|",
+   "inds": [
+    "i1"
+   ],
+   "vert": [
+    "v2"
+   ],
+   "x": 200,
+   "y": 0
+  },
+  "v_forestryAndFishing": {
+   "key": "v_forestryAndFishing",
+   "ref": "v3",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Forestry and fishing",
+   "name": "Forestry and fishing",
+   "info": "Agriculture · timber tracts, scale tickets, safety, catch log",
+   "line1": "Agriculture",
+   "line2": "2 businesses · 11 apps",
+   "line3": "timber tracts, scale tickets,…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a3",
+    "a9",
+    "a6",
+    "a4",
+    "a14",
+    "a144",
+    "a64",
+    "a34",
+    "a5",
+    "a88"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a3|a9|a6|a4|a14|a144|a64|a34|a5|a88)\\|",
+   "inds": [
+    "i1"
+   ],
+   "vert": [
+    "v3"
+   ],
+   "x": 400,
+   "y": 0
+  },
+  "v_homeBuilding": {
+   "key": "v_homeBuilding",
+   "ref": "v4",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Home building",
+   "name": "Home building",
+   "info": "Construction · estimating, job costing, progress billing, selections",
+   "line1": "Construction",
+   "line2": "2 businesses · 10 apps",
+   "line3": "estimating, job costing, progr…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a15",
+    "a4",
+    "a5",
+    "a3",
+    "a24",
+    "a45",
+    "a47",
+    "a81"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a15|a4|a5|a3|a24|a45|a47|a81)\\|",
+   "inds": [
+    "i4"
+   ],
+   "vert": [
+    "v4"
+   ],
+   "x": 0,
+   "y": 94
+  },
+  "v_buildingTrades": {
+   "key": "v_buildingTrades",
+   "ref": "v5",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Building trades",
+   "name": "Building trades",
+   "info": "Construction · pricebook, estimating, interconnection, safety",
+   "line1": "Construction",
+   "line2": "5 businesses · 14 apps",
+   "line3": "pricebook, estimating, interco…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a14",
+    "a15",
+    "a5",
+    "a8",
+    "a4",
+    "a11",
+    "a3",
+    "a78",
+    "a24",
+    "a9",
+    "a115",
+    "a34"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a14|a15|a5|a8|a4|a11|a3|a78|a24|a9|a115|a34)\\|",
+   "inds": [
+    "i4"
+   ],
+   "vert": [
+    "v5"
+   ],
+   "x": 200,
+   "y": 94
+  },
+  "v_commercialAndCivil": {
+   "key": "v_commercialAndCivil",
+   "ref": "v6",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Commercial and civil",
+   "name": "Commercial and civil",
+   "info": "Construction · estimating, job costing, progress billing, submittals, safety",
+   "line1": "Construction",
+   "line2": "2 businesses · 13 apps",
+   "line3": "estimating, job costing, progr…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a15",
+    "a4",
+    "a3",
+    "a5",
+    "a6",
+    "a24",
+    "a45",
+    "a47",
+    "a142",
+    "a34",
+    "a14",
+    "a9"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a15|a4|a3|a5|a6|a24|a45|a47|a142|a34|a14|a9)\\|",
+   "inds": [
+    "i4"
+   ],
+   "vert": [
+    "v6"
+   ],
+   "x": 400,
+   "y": 94
+  },
+  "v_foodAndDrinkMakers": {
+   "key": "v_foodAndDrinkMakers",
+   "ref": "v7",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Food and drink makers",
+   "name": "Food and drink makers",
+   "info": "Manufacturing · formulation, cellar, excise, production planning, food safety, traceability",
+   "line1": "Manufacturing",
+   "line2": "4 businesses · 15 apps",
+   "line3": "formulation, cellar, excise, p…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a12",
+    "a7",
+    "a2",
+    "a3",
+    "a6",
+    "a8",
+    "a13",
+    "a43",
+    "a53",
+    "a57",
+    "a37",
+    "a107",
+    "a33"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a12|a7|a2|a3|a6|a8|a13|a43|a53|a57|a37|a107|a33)\\|",
+   "inds": [
+    "i5"
+   ],
+   "vert": [
+    "v7"
+   ],
+   "x": 0,
+   "y": 188
+  },
+  "v_jobShops": {
+   "key": "v_jobShops",
+   "ref": "v8",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Job shops",
+   "name": "Job shops",
+   "info": "Manufacturing · job quoting, production planning, shop floor, quality, proofing",
+   "line1": "Manufacturing",
+   "line2": "4 businesses · 15 apps",
+   "line3": "job quoting, production planni…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a12",
+    "a2",
+    "a3",
+    "a9",
+    "a6",
+    "a59",
+    "a37",
+    "a50",
+    "a132",
+    "a13",
+    "a61",
+    "a15",
+    "a4"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a12|a2|a3|a9|a6|a59|a37|a50|a132|a13|a61|a15|a4)\\|",
+   "inds": [
+    "i5"
+   ],
+   "vert": [
+    "v8"
+   ],
+   "x": 200,
+   "y": 188
+  },
+  "v_extraction": {
+   "key": "v_extraction",
+   "ref": "v9",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Extraction",
+   "name": "Extraction",
+   "info": "Mining · scale tickets, safety, well book, revenue distribution",
+   "line1": "Mining",
+   "line2": "2 businesses · 12 apps",
+   "line3": "scale tickets, safety, well bo…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a3",
+    "a9",
+    "a6",
+    "a2",
+    "a64",
+    "a34",
+    "a4",
+    "a14",
+    "a149",
+    "a134"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a3|a9|a6|a2|a64|a34|a4|a14|a149|a134)\\|",
+   "inds": [
+    "i2"
+   ],
+   "vert": [
+    "v9"
+   ],
+   "x": 400,
+   "y": 188
+  },
+  "v_utilities": {
+   "key": "v_utilities",
+   "ref": "v10",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Utilities",
+   "name": "Utilities",
+   "info": "Utilities · meter billing",
+   "line1": "Utilities",
+   "line2": "1 business · 8 apps",
+   "line3": "meter billing",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a14",
+    "a9",
+    "a6",
+    "a10",
+    "a17",
+    "a122"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a14|a9|a6|a10|a17|a122)\\|",
+   "inds": [
+    "i3"
+   ],
+   "vert": [
+    "v10"
+   ],
+   "x": 0,
+   "y": 282
+  },
+  "v_onlineSelling": {
+   "key": "v_onlineSelling",
+   "ref": "v11",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Online selling",
+   "name": "Online selling",
+   "info": "Other · channel listings",
+   "line1": "Other",
+   "line2": "1 business · 10 apps",
+   "line3": "channel listings",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a12",
+    "a13",
+    "a2",
+    "a16",
+    "a10",
+    "a17",
+    "a11",
+    "a35"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a12|a13|a2|a16|a10|a17|a11|a35)\\|",
+   "inds": [
+    "i22"
+   ],
+   "vert": [
+    "v11"
+   ],
+   "x": 200,
+   "y": 282
+  },
+  "v_studiosAndGyms": {
+   "key": "v_studiosAndGyms",
+   "ref": "v12",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Studios and gyms",
+   "name": "Studios and gyms",
+   "info": "Recreation · classes",
+   "line1": "Recreation",
+   "line2": "2 businesses · 10 apps",
+   "line3": "classes",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a7",
+    "a2",
+    "a3",
+    "a8",
+    "a4",
+    "a11",
+    "a16",
+    "a23",
+    "a9"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a7|a2|a3|a8|a4|a11|a16|a23|a9)\\|",
+   "inds": [
+    "i18"
+   ],
+   "vert": [
+    "v12"
+   ],
+   "x": 400,
+   "y": 282
+  },
+  "v_venuesAndEvents": {
+   "key": "v_venuesAndEvents",
+   "ref": "v13",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Venues and events",
+   "name": "Venues and events",
+   "info": "Recreation · ticketing, venue events, volunteers, registration, kitchen display, leagues",
+   "line1": "Recreation",
+   "line2": "4 businesses · 17 apps",
+   "line3": "ticketing, venue events, volun…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a7",
+    "a2",
+    "a3",
+    "a8",
+    "a4",
+    "a11",
+    "a16",
+    "a29",
+    "a10",
+    "a67",
+    "a20",
+    "a38",
+    "a27",
+    "a9",
+    "a46"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a7|a2|a3|a8|a4|a11|a16|a29|a10|a67|a20|a38|a27|a9|a46)\\|",
+   "inds": [
+    "i18"
+   ],
+   "vert": [
+    "v13"
+   ],
+   "x": 0,
+   "y": 376
+  },
+  "v_clubsAndLeagues": {
+   "key": "v_clubsAndLeagues",
+   "ref": "v14",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Clubs and leagues",
+   "name": "Clubs and leagues",
+   "info": "Recreation · slip rentals, rental counter, repair ticket, registration, leagues, volunteers, fundraising, ticketing, tee sheet, kitchen display, catering, classes",
+   "line1": "Recreation",
+   "line2": "3 businesses · 22 apps",
+   "line3": "slip rentals, rental counter,…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a7",
+    "a2",
+    "a3",
+    "a9",
+    "a8",
+    "a4",
+    "a139",
+    "a63",
+    "a39",
+    "a11",
+    "a10",
+    "a38",
+    "a46",
+    "a20",
+    "a22",
+    "a29",
+    "a5",
+    "a143",
+    "a27",
+    "a42",
+    "a23"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a7|a2|a3|a9|a8|a4|a139|a63|a39|a11|a10|a38|a46|a20|a22|a29|a5|a143|a27|a42|a23)\\|",
+   "inds": [
+    "i18"
+   ],
+   "vert": [
+    "v14"
+   ],
+   "x": 200,
+   "y": 376
+  },
+  "v_artsAndHeritage": {
+   "key": "v_artsAndHeritage",
+   "ref": "v15",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Arts and heritage",
+   "name": "Arts and heritage",
+   "info": "Recreation · ticketing, productions, fundraising, volunteers, grants, collections, classes",
+   "line1": "Recreation",
+   "line2": "2 businesses · 16 apps",
+   "line3": "ticketing, productions, fundra…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a11",
+    "a16",
+    "a10",
+    "a29",
+    "a130",
+    "a22",
+    "a20",
+    "a36",
+    "a7",
+    "a13",
+    "a96",
+    "a23"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a3|a4|a11|a16|a10|a29|a130|a22|a20|a36|a7|a13|a96|a23)\\|",
+   "inds": [
+    "i18"
+   ],
+   "vert": [
+    "v15"
+   ],
+   "x": 400,
+   "y": 376
+  },
+  "v_shops": {
+   "key": "v_shops",
+   "ref": "v16",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Shops",
+   "name": "Shops",
+   "info": "Retail · channel listings, fuel site, fresh department, used goods",
+   "line1": "Retail",
+   "line2": "7 businesses · 15 apps",
+   "line3": "channel listings, fuel site, f…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a12",
+    "a7",
+    "a13",
+    "a2",
+    "a3",
+    "a16",
+    "a35",
+    "a6",
+    "a109",
+    "a69",
+    "a8",
+    "a11",
+    "a66"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a12|a7|a13|a2|a3|a16|a35|a6|a109|a69|a8|a11|a66)\\|",
+   "inds": [
+    "i7"
+   ],
+   "vert": [
+    "v16"
+   ],
+   "x": 0,
+   "y": 470
+  },
+  "v_shopsWithService": {
+   "key": "v_shopsWithService",
+   "ref": "v17",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Shops with service",
+   "name": "Shops with service",
+   "info": "Retail · rental counter, repair ticket, used goods, firearms book",
+   "line1": "Retail",
+   "line2": "4 businesses · 11 apps",
+   "line3": "rental counter, repair ticket,…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a12",
+    "a7",
+    "a13",
+    "a2",
+    "a3",
+    "a63",
+    "a39",
+    "a66",
+    "a104"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a12|a7|a13|a2|a3|a63|a39|a66|a104)\\|",
+   "inds": [
+    "i7"
+   ],
+   "vert": [
+    "v17"
+   ],
+   "x": 200,
+   "y": 470
+  },
+  "v_shopsThatDeliver": {
+   "key": "v_shopsThatDeliver",
+   "ref": "v18",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Shops that deliver",
+   "name": "Shops that deliver",
+   "info": "Retail · dispatch, fresh department, fuel delivery, fleet compliance",
+   "line1": "Retail",
+   "line2": "4 businesses · 15 apps",
+   "line3": "dispatch, fresh department, fu…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a12",
+    "a7",
+    "a13",
+    "a2",
+    "a3",
+    "a15",
+    "a21",
+    "a69",
+    "a14",
+    "a11",
+    "a9",
+    "a108",
+    "a30"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a12|a7|a13|a2|a3|a15|a21|a69|a14|a11|a9|a108|a30)\\|",
+   "inds": [
+    "i7"
+   ],
+   "vert": [
+    "v18"
+   ],
+   "x": 400,
+   "y": 470
+  },
+  "v_vehiclesAndParts": {
+   "key": "v_vehiclesAndParts",
+   "ref": "v19",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Vehicles and parts",
+   "name": "Vehicles and parts",
+   "info": "Retail · parts lookup, dispatch, vehicle sales, repair ticket",
+   "line1": "Retail",
+   "line2": "2 businesses · 13 apps",
+   "line3": "parts lookup, dispatch, vehicl…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a12",
+    "a7",
+    "a13",
+    "a2",
+    "a3",
+    "a75",
+    "a21",
+    "a4",
+    "a9",
+    "a147",
+    "a39"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a12|a7|a13|a2|a3|a75|a21|a4|a9|a147|a39)\\|",
+   "inds": [
+    "i7"
+   ],
+   "vert": [
+    "v19"
+   ],
+   "x": 0,
+   "y": 564
+  },
+  "v_pharmacy": {
+   "key": "v_pharmacy",
+   "ref": "v20",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Pharmacy",
+   "name": "Pharmacy",
+   "info": "Retail · pharmacy dispensing",
+   "line1": "Retail",
+   "line2": "1 business · 9 apps",
+   "line3": "pharmacy dispensing",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a12",
+    "a7",
+    "a2",
+    "a3",
+    "a6",
+    "a4",
+    "a127"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a12|a7|a2|a3|a6|a4|a127)\\|",
+   "inds": [
+    "i7"
+   ],
+   "vert": [
+    "v20"
+   ],
+   "x": 200,
+   "y": 564
+  },
+  "v_freight": {
+   "key": "v_freight",
+   "ref": "v21",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Freight",
+   "name": "Freight",
+   "info": "Transport · load management, trade docs, dispatch, fleet compliance",
+   "line1": "Transport",
+   "line2": "2 businesses · 10 apps",
+   "line3": "load management, trade docs, d…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a73",
+    "a65",
+    "a9",
+    "a6",
+    "a21",
+    "a30"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a3|a4|a73|a65|a9|a6|a21|a30)\\|",
+   "inds": [
+    "i8"
+   ],
+   "vert": [
+    "v21"
+   ],
+   "x": 400,
+   "y": 564
+  },
+  "v_passengerTransport": {
+   "key": "v_passengerTransport",
+   "ref": "v22",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Passenger transport",
+   "name": "Passenger transport",
+   "info": "Transport · charter booking, fleet compliance, flight ops, bus routes, ride dispatch",
+   "line1": "Transport",
+   "line2": "4 businesses · 11 apps",
+   "line3": "charter booking, fleet complia…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a3",
+    "a9",
+    "a6",
+    "a4",
+    "a68",
+    "a30",
+    "a105",
+    "a87",
+    "a135"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a3|a9|a6|a4|a68|a30|a105|a87|a135)\\|",
+   "inds": [
+    "i8"
+   ],
+   "vert": [
+    "v22"
+   ],
+   "x": 0,
+   "y": 658
+  },
+  "v_movingAndTowing": {
+   "key": "v_movingAndTowing",
+   "ref": "v23",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Moving and towing",
+   "name": "Moving and towing",
+   "info": "Transport · move estimating, dispatch, fleet compliance, impound lot",
+   "line1": "Transport",
+   "line2": "2 businesses · 11 apps",
+   "line3": "move estimating, dispatch, fle…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a3",
+    "a9",
+    "a14",
+    "a4",
+    "a123",
+    "a21",
+    "a30",
+    "a6",
+    "a112"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a3|a9|a14|a4|a123|a21|a30|a6|a112)\\|",
+   "inds": [
+    "i8"
+   ],
+   "vert": [
+    "v23"
+   ],
+   "x": 200,
+   "y": 658
+  },
+  "v_deliveryAndFulfilment": {
+   "key": "v_deliveryAndFulfilment",
+   "ref": "v24",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Delivery and fulfilment",
+   "name": "Delivery and fulfilment",
+   "info": "Warehousing · dispatch, route service, warehouse ops, channel listings",
+   "line1": "Warehousing",
+   "line2": "2 businesses · 11 apps",
+   "line3": "dispatch, route service, wareh…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a3",
+    "a9",
+    "a13",
+    "a21",
+    "a49",
+    "a5",
+    "a6",
+    "a52",
+    "a35"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a3|a9|a13|a21|a49|a5|a6|a52|a35)\\|",
+   "inds": [
+    "i9"
+   ],
+   "vert": [
+    "v24"
+   ],
+   "x": 400,
+   "y": 658
+  },
+  "v_distribution": {
+   "key": "v_distribution",
+   "ref": "v25",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Distribution",
+   "name": "Distribution",
+   "info": "Wholesale · wholesale orders, warehouse ops, dispatch, route service, traceability, fleet compliance",
+   "line1": "Wholesale",
+   "line2": "3 businesses · 15 apps",
+   "line3": "wholesale orders, warehouse op…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a12",
+    "a2",
+    "a3",
+    "a13",
+    "a6",
+    "a40",
+    "a52",
+    "a21",
+    "a49",
+    "a33",
+    "a30",
+    "a15",
+    "a4"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a12|a2|a3|a13|a6|a40|a52|a21|a49|a33|a30|a15|a4)\\|",
+   "inds": [
+    "i6"
+   ],
+   "vert": [
+    "v25"
+   ],
+   "x": 0,
+   "y": 752
+  },
+  "v_tradeAndSalesAgents": {
+   "key": "v_tradeAndSalesAgents",
+   "ref": "v26",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Trade and sales agents",
+   "name": "Trade and sales agents",
+   "info": "Wholesale · wholesale orders, channel listings, rep commissions, trade docs",
+   "line1": "Wholesale",
+   "line2": "3 businesses · 13 apps",
+   "line3": "wholesale orders, channel list…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a12",
+    "a2",
+    "a13",
+    "a16",
+    "a40",
+    "a35",
+    "a80",
+    "a65",
+    "a15",
+    "a4",
+    "a10"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a12|a2|a13|a16|a40|a35|a80|a65|a15|a4|a10)\\|",
+   "inds": [
+    "i6"
+   ],
+   "vert": [
+    "v26"
+   ],
+   "x": 200,
+   "y": 752
+  },
+  "v_adviceAndInsurance": {
+   "key": "v_adviceAndInsurance",
+   "ref": "v27",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Advice and insurance",
+   "name": "Advice and insurance",
+   "info": "Finance · client portfolios, policy admin",
+   "line1": "Finance",
+   "line2": "2 businesses · 9 apps",
+   "line3": "client portfolios, policy admin",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a4",
+    "a10",
+    "a6",
+    "a93",
+    "a16",
+    "a17",
+    "a128"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a4|a10|a6|a93|a16|a17|a128)\\|",
+   "inds": [
+    "i11"
+   ],
+   "vert": [
+    "v27"
+   ],
+   "x": 400,
+   "y": 752
+  },
+  "v_lending": {
+   "key": "v_lending",
+   "ref": "v28",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Lending",
+   "name": "Lending",
+   "info": "Finance · loan origination, loan servicing",
+   "line1": "Finance",
+   "line2": "2 businesses · 9 apps",
+   "line3": "loan origination, loan servici…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a2",
+    "a4",
+    "a10",
+    "a6",
+    "a1",
+    "a16",
+    "a74",
+    "a17",
+    "a119"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a2|a4|a10|a6|a1|a16|a74|a17|a119)\\|",
+   "inds": [
+    "i11"
+   ],
+   "vert": [
+    "v28"
+   ],
+   "x": 0,
+   "y": 846
+  },
+  "v_holding": {
+   "key": "v_holding",
+   "ref": "v29",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Holding",
+   "name": "Holding",
+   "info": "Holding · consolidation",
+   "line1": "Holding",
+   "line2": "1 business · 4 apps",
+   "line3": "consolidation",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a3",
+    "a4",
+    "a99"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a3|a4|a99)\\|",
+   "inds": [
+    "i14"
+   ],
+   "vert": [
+    "v29"
+   ],
+   "x": 200,
+   "y": 846
+  },
+  "v_mediaAndPublishing": {
+   "key": "v_mediaAndPublishing",
+   "ref": "v30",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Media and publishing",
+   "name": "Media and publishing",
+   "info": "Information · production, editorial",
+   "line1": "Information",
+   "line2": "2 businesses · 12 apps",
+   "line3": "production, editorial",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a15",
+    "a4",
+    "a3",
+    "a16",
+    "a8",
+    "a129",
+    "a11",
+    "a13",
+    "a10",
+    "a101"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a15|a4|a3|a16|a8|a129|a11|a13|a10|a101)\\|",
+   "inds": [
+    "i10"
+   ],
+   "vert": [
+    "v30"
+   ],
+   "x": 400,
+   "y": 846
+  },
+  "v_softwareAndNetworks": {
+   "key": "v_softwareAndNetworks",
+   "ref": "v31",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Software and networks",
+   "name": "Software and networks",
+   "info": "Information · releases, network",
+   "line1": "Information",
+   "line2": "2 businesses · 14 apps",
+   "line3": "releases, network",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a11",
+    "a17",
+    "a15",
+    "a3",
+    "a16",
+    "a10",
+    "a4",
+    "a133",
+    "a14",
+    "a9",
+    "a5",
+    "a124"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a11|a17|a15|a3|a16|a10|a4|a133|a14|a9|a5|a124)\\|",
+   "inds": [
+    "i10"
+   ],
+   "vert": [
+    "v31"
+   ],
+   "x": 0,
+   "y": 940
+  },
+  "v_libraries": {
+   "key": "v_libraries",
+   "ref": "v32",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Libraries",
+   "name": "Libraries",
+   "info": "Information · circulation, classes, volunteers, fundraising, meetings, public records",
+   "line1": "Information",
+   "line2": "1 business · 10 apps",
+   "line3": "circulation, classes, voluntee…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a12",
+    "a3",
+    "a10",
+    "a90",
+    "a23",
+    "a20",
+    "a22",
+    "a31",
+    "a62"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a12|a3|a10|a90|a23|a20|a22|a31|a62)\\|",
+   "inds": [
+    "i10"
+   ],
+   "vert": [
+    "v32"
+   ],
+   "x": 200,
+   "y": 940
+  },
+  "v_agenciesAndConsultancies": {
+   "key": "v_agenciesAndConsultancies",
+   "ref": "v33",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Agencies and consultanci…",
+   "name": "Agencies and consultancies",
+   "info": "Professional · engagements, client campaigns, managed services, client gallery, translation jobs",
+   "line1": "Professional",
+   "line2": "7 businesses · 20 apps",
+   "line3": "engagements, client campaigns,…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a2",
+    "a15",
+    "a4",
+    "a1",
+    "a25",
+    "a3",
+    "a10",
+    "a16",
+    "a91",
+    "a17",
+    "a11",
+    "a14",
+    "a9",
+    "a5",
+    "a120",
+    "a8",
+    "a13",
+    "a92",
+    "a12",
+    "a145"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a2|a15|a4|a1|a25|a3|a10|a16|a91|a17|a11|a14|a9|a5|a120|a8|a13|a92|a12|a145)\\|",
+   "inds": [
+    "i13"
+   ],
+   "vert": [
+    "v33"
+   ],
+   "x": 400,
+   "y": 940
+  },
+  "v_accounting": {
+   "key": "v_accounting",
+   "ref": "v34",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Accounting",
+   "name": "Accounting",
+   "info": "Professional · practice, engagements",
+   "line1": "Professional",
+   "line2": "2 businesses · 10 apps",
+   "line3": "practice, engagements",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a4",
+    "a15",
+    "a3",
+    "a10",
+    "a11",
+    "a77",
+    "a25",
+    "a17"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a4|a15|a3|a10|a11|a77|a25|a17)\\|",
+   "inds": [
+    "i13"
+   ],
+   "vert": [
+    "v34"
+   ],
+   "x": 0,
+   "y": 1034
+  },
+  "v_designAndEngineering": {
+   "key": "v_designAndEngineering",
+   "ref": "v35",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Design and engineering",
+   "name": "Design and engineering",
+   "info": "Professional · engagements, design projects, inspection reports",
+   "line1": "Professional",
+   "line2": "4 businesses · 12 apps",
+   "line3": "engagements, design projects,…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a15",
+    "a4",
+    "a3",
+    "a25",
+    "a56",
+    "a14",
+    "a8",
+    "a114",
+    "a12",
+    "a5"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a15|a4|a3|a25|a56|a14|a8|a114|a12|a5)\\|",
+   "inds": [
+    "i13"
+   ],
+   "vert": [
+    "v35"
+   ],
+   "x": 200,
+   "y": 1034
+  },
+  "v_legalAndTitle": {
+   "key": "v_legalAndTitle",
+   "ref": "v36",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Legal and title",
+   "name": "Legal and title",
+   "info": "Professional · matters, trust, closings",
+   "line1": "Professional",
+   "line2": "2 businesses · 9 apps",
+   "line3": "matters, trust, closings",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a15",
+    "a4",
+    "a10",
+    "a121",
+    "a51",
+    "a6",
+    "a95"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a15|a4|a10|a121|a51|a6|a95)\\|",
+   "inds": [
+    "i13"
+   ],
+   "vert": [
+    "v36"
+   ],
+   "x": 400,
+   "y": 1034
+  },
+  "v_labsAndVeterinary": {
+   "key": "v_labsAndVeterinary",
+   "ref": "v37",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Labs and veterinary",
+   "name": "Labs and veterinary",
+   "info": "Professional · bench, samples, lab testing, vet chart",
+   "line1": "Professional",
+   "line2": "2 businesses · 15 apps",
+   "line3": "bench, samples, lab testing, v…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a3",
+    "a6",
+    "a4",
+    "a2",
+    "a12",
+    "a9",
+    "a86",
+    "a136",
+    "a116",
+    "a7",
+    "a8",
+    "a10",
+    "a148"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a3|a6|a4|a2|a12|a9|a86|a136|a116|a7|a8|a10|a148)\\|",
+   "inds": [
+    "i13"
+   ],
+   "vert": [
+    "v37"
+   ],
+   "x": 0,
+   "y": 1128
+  },
+  "v_property": {
+   "key": "v_property",
+   "ref": "v38",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Property",
+   "name": "Property",
+   "info": "Real estate · leasing, listings, trust, owners",
+   "line1": "Real estate",
+   "line2": "3 businesses · 14 apps",
+   "line3": "leasing, listings, trust, owne…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a4",
+    "a10",
+    "a72",
+    "a2",
+    "a16",
+    "a6",
+    "a8",
+    "a118",
+    "a51",
+    "a15",
+    "a14",
+    "a17",
+    "a125"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a4|a10|a72|a2|a16|a6|a8|a118|a51|a15|a14|a17|a125)\\|",
+   "inds": [
+    "i12"
+   ],
+   "vert": [
+    "v38"
+   ],
+   "x": 200,
+   "y": 1128
+  },
+  "v_spaceRental": {
+   "key": "v_spaceRental",
+   "ref": "v39",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Space rental",
+   "name": "Space rental",
+   "info": "Real estate · space rentals, stays",
+   "line1": "Real estate",
+   "line2": "3 businesses · 12 apps",
+   "line3": "space rentals, stays",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a11",
+    "a8",
+    "a2",
+    "a1",
+    "a17",
+    "a4",
+    "a7",
+    "a82",
+    "a9",
+    "a10",
+    "a14",
+    "a141"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a11|a8|a2|a1|a17|a4|a7|a82|a9|a10|a14|a141)\\|",
+   "inds": [
+    "i12"
+   ],
+   "vert": [
+    "v39"
+   ],
+   "x": 400,
+   "y": 1128
+  },
+  "v_equipmentAndVehicleRental": {
+   "key": "v_equipmentAndVehicleRental",
+   "ref": "v40",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Equipment and vehicle re…",
+   "name": "Equipment and vehicle rental",
+   "info": "Real estate · rentals",
+   "line1": "Real estate",
+   "line2": "2 businesses · 9 apps",
+   "line3": "rentals",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a5",
+    "a9",
+    "a14",
+    "a4",
+    "a7",
+    "a13",
+    "a79"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a5|a9|a14|a4|a7|a13|a79)\\|",
+   "inds": [
+    "i12"
+   ],
+   "vert": [
+    "v40"
+   ],
+   "x": 0,
+   "y": 1222
+  },
+  "v_lessonsAndClasses": {
+   "key": "v_lessonsAndClasses",
+   "ref": "v41",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Lessons and classes",
+   "name": "Lessons and classes",
+   "info": "Education · classes, lessons, courses, registration",
+   "line1": "Education",
+   "line2": "6 businesses · 14 apps",
+   "line3": "classes, lessons, courses, reg…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a11",
+    "a7",
+    "a4",
+    "a10",
+    "a23",
+    "a8",
+    "a60",
+    "a9",
+    "a6",
+    "a55",
+    "a16",
+    "a38"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a11|a7|a4|a10|a23|a8|a60|a9|a6|a55|a16|a38)\\|",
+   "inds": [
+    "i16"
+   ],
+   "vert": [
+    "v41"
+   ],
+   "x": 200,
+   "y": 1222
+  },
+  "v_schoolsAndCourses": {
+   "key": "v_schoolsAndCourses",
+   "ref": "v42",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Schools and courses",
+   "name": "Schools and courses",
+   "info": "Education · courses, student records",
+   "line1": "Education",
+   "line2": "3 businesses · 11 apps",
+   "line3": "courses, student records",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a13",
+    "a11",
+    "a16",
+    "a10",
+    "a2",
+    "a55",
+    "a3",
+    "a4",
+    "a83",
+    "a6"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a13|a11|a16|a10|a2|a55|a3|a4|a83|a6)\\|",
+   "inds": [
+    "i16"
+   ],
+   "vert": [
+    "v42"
+   ],
+   "x": 400,
+   "y": 1222
+  },
+  "v_clinics": {
+   "key": "v_clinics",
+   "ref": "v43",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Clinics",
+   "name": "Clinics",
+   "info": "Health care · patient chart, claims billing, patient portal",
+   "line1": "Health care",
+   "line2": "8 businesses · 13 apps",
+   "line3": "patient chart, claims billing,…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a8",
+    "a11",
+    "a4",
+    "a19",
+    "a18",
+    "a28",
+    "a10",
+    "a3",
+    "a6",
+    "a5",
+    "a7"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a8|a11|a4|a19|a18|a28|a10|a3|a6|a5|a7)\\|",
+   "inds": [
+    "i17"
+   ],
+   "vert": [
+    "v43"
+   ],
+   "x": 0,
+   "y": 1316
+  },
+  "v_careAtHome": {
+   "key": "v_careAtHome",
+   "ref": "v44",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Care at home",
+   "name": "Care at home",
+   "info": "Health care · home care, patient chart, claims billing, volunteers",
+   "line1": "Health care",
+   "line2": "3 businesses · 10 apps",
+   "line3": "home care, patient chart, clai…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a3",
+    "a14",
+    "a4",
+    "a6",
+    "a58",
+    "a19",
+    "a18",
+    "a20"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a3|a14|a4|a6|a58|a19|a18|a20)\\|",
+   "inds": [
+    "i17"
+   ],
+   "vert": [
+    "v44"
+   ],
+   "x": 200,
+   "y": 1316
+  },
+  "v_residentialCare": {
+   "key": "v_residentialCare",
+   "ref": "v45",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Residential care",
+   "name": "Residential care",
+   "info": "Health care · resident care, case management, patient chart, claims billing",
+   "line1": "Health care",
+   "line2": "4 businesses · 11 apps",
+   "line3": "resident care, case management…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a3",
+    "a6",
+    "a4",
+    "a48",
+    "a41",
+    "a5",
+    "a8",
+    "a19",
+    "a18"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a3|a6|a4|a48|a41|a5|a8|a19|a18)\\|",
+   "inds": [
+    "i17"
+   ],
+   "vert": [
+    "v45"
+   ],
+   "x": 400,
+   "y": 1316
+  },
+  "v_communityServices": {
+   "key": "v_communityServices",
+   "ref": "v46",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Community services",
+   "name": "Community services",
+   "info": "Health care · child care, case management, volunteers, fundraising, food distribution",
+   "line1": "Health care",
+   "line2": "4 businesses · 13 apps",
+   "line3": "child care, case management, v…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a11",
+    "a2",
+    "a3",
+    "a10",
+    "a4",
+    "a6",
+    "a89",
+    "a41",
+    "a20",
+    "a22",
+    "a5",
+    "a106"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a11|a2|a3|a10|a4|a6|a89|a41|a20|a22|a5|a106)\\|",
+   "inds": [
+    "i17"
+   ],
+   "vert": [
+    "v46"
+   ],
+   "x": 0,
+   "y": 1410
+  },
+  "v_medicalServices": {
+   "key": "v_medicalServices",
+   "ref": "v47",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Medical services",
+   "name": "Medical services",
+   "info": "Health care · ems run, claims billing, clinical lab",
+   "line1": "Health care",
+   "line2": "2 businesses · 11 apps",
+   "line3": "ems run, claims billing, clini…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a3",
+    "a9",
+    "a6",
+    "a14",
+    "a102",
+    "a18",
+    "a2",
+    "a5",
+    "a4",
+    "a94"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a3|a9|a6|a14|a102|a18|a2|a5|a4|a94)\\|",
+   "inds": [
+    "i17"
+   ],
+   "vert": [
+    "v47"
+   ],
+   "x": 200,
+   "y": 1410
+  },
+  "v_beautyAndWellness": {
+   "key": "v_beautyAndWellness",
+   "ref": "v48",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Beauty and wellness",
+   "name": "Beauty and wellness",
+   "info": "Other services · patient chart",
+   "line1": "Other services",
+   "line2": "6 businesses · 11 apps",
+   "line3": "patient chart",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a8",
+    "a7",
+    "a5",
+    "a11",
+    "a4",
+    "a19",
+    "a3",
+    "a6",
+    "a16"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a8|a7|a5|a11|a4|a19|a3|a6|a16)\\|",
+   "inds": [
+    "i20"
+   ],
+   "vert": [
+    "v48"
+   ],
+   "x": 400,
+   "y": 1410
+  },
+  "v_repairShops": {
+   "key": "v_repairShops",
+   "ref": "v49",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Repair shops",
+   "name": "Repair shops",
+   "info": "Other services · shop floor",
+   "line1": "Other services",
+   "line2": "4 businesses · 14 apps",
+   "line3": "shop floor",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a7",
+    "a2",
+    "a3",
+    "a9",
+    "a11",
+    "a6",
+    "a16",
+    "a5",
+    "a12",
+    "a8",
+    "a50",
+    "a14",
+    "a4"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a7|a2|a3|a9|a11|a6|a16|a5|a12|a8|a50|a14|a4)\\|",
+   "inds": [
+    "i20"
+   ],
+   "vert": [
+    "v49"
+   ],
+   "x": 0,
+   "y": 1504
+  },
+  "v_petCare": {
+   "key": "v_petCare",
+   "ref": "v50",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Pet care",
+   "name": "Pet care",
+   "info": "Other services · pet care",
+   "line1": "Other services",
+   "line2": "2 businesses · 10 apps",
+   "line3": "pet care",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a8",
+    "a14",
+    "a11",
+    "a76",
+    "a5",
+    "a7",
+    "a3",
+    "a6"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a8|a14|a11|a76|a5|a7|a3|a6)\\|",
+   "inds": [
+    "i20"
+   ],
+   "vert": [
+    "v50"
+   ],
+   "x": 200,
+   "y": 1504
+  },
+  "v_laundry": {
+   "key": "v_laundry",
+   "ref": "v51",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Laundry",
+   "name": "Laundry",
+   "info": "Other services · laundry orders",
+   "line1": "Other services",
+   "line2": "2 businesses · 8 apps",
+   "line3": "laundry orders",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a7",
+    "a2",
+    "a3",
+    "a14",
+    "a11",
+    "a71",
+    "a9"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a7|a2|a3|a14|a11|a71|a9)\\|",
+   "inds": [
+    "i20"
+   ],
+   "vert": [
+    "v51"
+   ],
+   "x": 400,
+   "y": 1504
+  },
+  "v_associationsAndCongregations": {
+   "key": "v_associationsAndCongregations",
+   "ref": "v52",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Associations and congreg…",
+   "name": "Associations and congregations",
+   "info": "Other services · fundraising, volunteers, grants, programs, congregation, meetings, community association, registration",
+   "line1": "Other services",
+   "line2": "4 businesses · 17 apps",
+   "line3": "fundraising, volunteers, grant…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a16",
+    "a10",
+    "a22",
+    "a20",
+    "a36",
+    "a131",
+    "a98",
+    "a31",
+    "a8",
+    "a17",
+    "a97",
+    "a11",
+    "a38"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a3|a4|a16|a10|a22|a20|a36|a131|a98|a31|a8|a17|a97|a11|a38)\\|",
+   "inds": [
+    "i20"
+   ],
+   "vert": [
+    "v52"
+   ],
+   "x": 0,
+   "y": 1598
+  },
+  "v_funeral": {
+   "key": "v_funeral",
+   "ref": "v53",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Funeral",
+   "name": "Funeral",
+   "info": "Other services · arrangements",
+   "line1": "Other services",
+   "line2": "1 business · 7 apps",
+   "line3": "arrangements",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a2",
+    "a3",
+    "a4",
+    "a6",
+    "a85"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a2|a3|a4|a6|a85)\\|",
+   "inds": [
+    "i20"
+   ],
+   "vert": [
+    "v53"
+   ],
+   "x": 200,
+   "y": 1598
+  },
+  "v_routeServices": {
+   "key": "v_routeServices",
+   "ref": "v54",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Route services",
+   "name": "Route services",
+   "info": "Support services · chemical applications, route service",
+   "line1": "Support services",
+   "line2": "7 businesses · 14 apps",
+   "line3": "chemical applications, route s…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a3",
+    "a8",
+    "a14",
+    "a15",
+    "a4",
+    "a6",
+    "a7",
+    "a5",
+    "a9",
+    "a54",
+    "a11",
+    "a49"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a3|a8|a14|a15|a4|a6|a7|a5|a9|a54|a11|a49)\\|",
+   "inds": [
+    "i15"
+   ],
+   "vert": [
+    "v54"
+   ],
+   "x": 400,
+   "y": 1598
+  },
+  "v_staffingAndSecurity": {
+   "key": "v_staffingAndSecurity",
+   "ref": "v55",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Staffing and security",
+   "name": "Staffing and security",
+   "info": "Support services · contact center, guard tour, staffing",
+   "line1": "Support services",
+   "line2": "3 businesses · 11 apps",
+   "line3": "contact center, guard tour, st…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a3",
+    "a17",
+    "a10",
+    "a100",
+    "a14",
+    "a4",
+    "a6",
+    "a111",
+    "a140"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a3|a17|a10|a100|a14|a4|a6|a111|a140)\\|",
+   "inds": [
+    "i15"
+   ],
+   "vert": [
+    "v55"
+   ],
+   "x": 0,
+   "y": 1692
+  },
+  "v_planningAndTravel": {
+   "key": "v_planningAndTravel",
+   "ref": "v56",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Planning and travel",
+   "name": "Planning and travel",
+   "info": "Support services · event planning, travel booking",
+   "line1": "Support services",
+   "line2": "2 businesses · 9 apps",
+   "line3": "event planning, travel booking",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a15",
+    "a4",
+    "a8",
+    "a10",
+    "a103",
+    "a16",
+    "a146"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a15|a4|a8|a10|a103|a16|a146)\\|",
+   "inds": [
+    "i15"
+   ],
+   "vert": [
+    "v56"
+   ],
+   "x": 200,
+   "y": 1692
+  },
+  "v_restaurantsAndBars": {
+   "key": "v_restaurantsAndBars",
+   "ref": "v57",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Restaurants and bars",
+   "name": "Restaurants and bars",
+   "info": "Food and lodging · kitchen display, recipes, catering, ticketing, venue events",
+   "line1": "Food and lodging",
+   "line2": "6 businesses · 16 apps",
+   "line3": "kitchen display, recipes, cate…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a5",
+    "a7",
+    "a13",
+    "a2",
+    "a3",
+    "a6",
+    "a27",
+    "a32",
+    "a12",
+    "a16",
+    "a8",
+    "a42",
+    "a29",
+    "a67",
+    "a4"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a5|a7|a13|a2|a3|a6|a27|a32|a12|a16|a8|a42|a29|a67|a4)\\|",
+   "inds": [
+    "i19"
+   ],
+   "vert": [
+    "v57"
+   ],
+   "x": 400,
+   "y": 1692
+  },
+  "v_lodging": {
+   "key": "v_lodging",
+   "ref": "v58",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Lodging",
+   "name": "Lodging",
+   "info": "Food and lodging · front desk, recipes, site rental, kitchen display, catering",
+   "line1": "Food and lodging",
+   "line2": "3 businesses · 16 apps",
+   "line3": "front desk, recipes, site rent…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a2",
+    "a8",
+    "a10",
+    "a16",
+    "a70",
+    "a32",
+    "a5",
+    "a7",
+    "a3",
+    "a9",
+    "a138",
+    "a12",
+    "a6",
+    "a27",
+    "a42"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a2|a8|a10|a16|a70|a32|a5|a7|a3|a9|a138|a12|a6|a27|a42)\\|",
+   "inds": [
+    "i19"
+   ],
+   "vert": [
+    "v58"
+   ],
+   "x": 0,
+   "y": 1786
+  },
+  "v_localGovernment": {
+   "key": "v_localGovernment",
+   "ref": "v59",
+   "kind": "vertical",
+   "kindLabel": "Vertical",
+   "title": "Local government",
+   "name": "Local government",
+   "info": "Public administration · registration, classes, leagues, ticketing, permits, licensing, service requests, public records, meetings, utility billing, grants, incidents, volunteers, fundraising",
+   "line1": "Public administration",
+   "line2": "4 businesses · 25 apps",
+   "line3": "registration, classes, leagues…",
+   "fill": "#f4efe6",
+   "accent": "#8a6a3b",
+   "apps": [
+    "a1",
+    "a7",
+    "a3",
+    "a8",
+    "a4",
+    "a9",
+    "a10",
+    "a38",
+    "a23",
+    "a46",
+    "a29",
+    "a12",
+    "a17",
+    "a126",
+    "a117",
+    "a137",
+    "a62",
+    "a31",
+    "a84",
+    "a36",
+    "a6",
+    "a113",
+    "a20",
+    "a22",
+    "a14"
+   ],
+   "comps": [],
+   "appStr": "",
+   "appRe": "\\|(a1|a7|a3|a8|a4|a9|a10|a38|a23|a46|a29|a12|a17|a126|a117|a137|a62|a31|a84|a36|a6|a113|a20|a22|a14)\\|",
+   "inds": [
+    "i21"
+   ],
+   "vert": [
+    "v59"
+   ],
+   "x": 200,
+   "y": 1786
+  }
+ },
  "businesses": {
   "b_mixedFarm": {
    "key": "b_mixedFarm",
@@ -960,6 +3293,9 @@
     "i1"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v2"
+   ],
    "x": 0,
    "y": 0
   },
@@ -995,6 +3331,9 @@
     "i1"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v1"
+   ],
    "x": 200,
    "y": 0
   },
@@ -1031,6 +3370,9 @@
     "i1"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v1"
+   ],
    "x": 400,
    "y": 0
   },
@@ -1063,6 +3405,9 @@
     "i1"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v2"
+   ],
    "x": 600,
    "y": 0
   },
@@ -1095,6 +3440,9 @@
     "i1"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v1"
+   ],
    "x": 800,
    "y": 0
   },
@@ -1126,6 +3474,9 @@
     "i1"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v2"
+   ],
    "x": 1000,
    "y": 0
   },
@@ -1159,6 +3510,9 @@
     "i1"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v1"
+   ],
    "x": 1200,
    "y": 0
   },
@@ -1192,6 +3546,9 @@
     "i1"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v1"
+   ],
    "x": 1400,
    "y": 0
   },
@@ -1225,6 +3582,9 @@
     "i1"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v3"
+   ],
    "x": 0,
    "y": 94
   },
@@ -1255,6 +3615,9 @@
     "i1"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v3"
+   ],
    "x": 200,
    "y": 94
   },
@@ -1287,6 +3650,9 @@
     "i1"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v2"
+   ],
    "x": 400,
    "y": 94
   },
@@ -1321,6 +3687,9 @@
     "i4"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v4"
+   ],
    "x": 600,
    "y": 94
   },
@@ -1356,6 +3725,9 @@
     "i4"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v5"
+   ],
    "x": 800,
    "y": 94
   },
@@ -1392,6 +3764,9 @@
     "i4"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v5"
+   ],
    "x": 1000,
    "y": 94
   },
@@ -1426,6 +3801,9 @@
     "i4"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v4"
+   ],
    "x": 1200,
    "y": 94
   },
@@ -1460,6 +3838,9 @@
     "i4"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v5"
+   ],
    "x": 1400,
    "y": 94
   },
@@ -1493,6 +3874,9 @@
     "i4"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v5"
+   ],
    "x": 0,
    "y": 188
   },
@@ -1524,6 +3908,9 @@
     "i4"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v5"
+   ],
    "x": 200,
    "y": 188
   },
@@ -1559,6 +3946,9 @@
     "i4"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v6"
+   ],
    "x": 400,
    "y": 188
   },
@@ -1594,6 +3984,9 @@
     "i4"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v6"
+   ],
    "x": 600,
    "y": 188
   },
@@ -1630,6 +4023,9 @@
     "i5"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v7"
+   ],
    "x": 800,
    "y": 188
   },
@@ -1665,6 +4061,9 @@
     "i5"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v8"
+   ],
    "x": 1000,
    "y": 188
   },
@@ -1700,6 +4099,9 @@
     "i5"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v7"
+   ],
    "x": 1200,
    "y": 188
   },
@@ -1733,6 +4135,9 @@
     "i5"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v8"
+   ],
    "x": 1400,
    "y": 188
   },
@@ -1769,6 +4174,9 @@
     "i5"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v7"
+   ],
    "x": 0,
    "y": 282
   },
@@ -1804,6 +4212,9 @@
     "i5"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v8"
+   ],
    "x": 200,
    "y": 282
   },
@@ -1836,6 +4247,9 @@
     "i5"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v8"
+   ],
    "x": 400,
    "y": 282
   },
@@ -1868,6 +4282,9 @@
     "i5"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v7"
+   ],
    "x": 600,
    "y": 282
   },
@@ -1900,6 +4317,9 @@
     "i2"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v9"
+   ],
    "x": 800,
    "y": 282
   },
@@ -1931,6 +4351,9 @@
     "i2"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v9"
+   ],
    "x": 1000,
    "y": 282
   },
@@ -1963,6 +4386,9 @@
     "i3"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v10"
+   ],
    "x": 1200,
    "y": 282
   },
@@ -1997,6 +4423,9 @@
     "i22"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v11"
+   ],
    "x": 1400,
    "y": 282
   },
@@ -2031,6 +4460,9 @@
     "i18"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v14"
+   ],
    "x": 0,
    "y": 376
   },
@@ -2064,6 +4496,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v16"
+   ],
    "x": 200,
    "y": 376
   },
@@ -2096,6 +4531,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v17"
+   ],
    "x": 400,
    "y": 376
   },
@@ -2128,6 +4566,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v16"
+   ],
    "x": 600,
    "y": 376
   },
@@ -2161,6 +4602,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v19"
+   ],
    "x": 800,
    "y": 376
   },
@@ -2193,6 +4637,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v16"
+   ],
    "x": 1000,
    "y": 376
   },
@@ -2225,6 +4672,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v16"
+   ],
    "x": 1200,
    "y": 376
   },
@@ -2258,6 +4708,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v17"
+   ],
    "x": 1400,
    "y": 376
   },
@@ -2292,6 +4745,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v18"
+   ],
    "x": 0,
    "y": 470
   },
@@ -2324,6 +4780,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v18"
+   ],
    "x": 200,
    "y": 470
   },
@@ -2357,6 +4816,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v16"
+   ],
    "x": 400,
    "y": 470
   },
@@ -2390,6 +4852,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v19"
+   ],
    "x": 600,
    "y": 470
   },
@@ -2423,6 +4888,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v17"
+   ],
    "x": 800,
    "y": 470
   },
@@ -2455,6 +4923,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v18"
+   ],
    "x": 1000,
    "y": 470
   },
@@ -2488,6 +4959,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v16"
+   ],
    "x": 1200,
    "y": 470
   },
@@ -2522,6 +4996,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v17"
+   ],
    "x": 1400,
    "y": 470
   },
@@ -2554,6 +5031,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v16"
+   ],
    "x": 0,
    "y": 564
   },
@@ -2588,6 +5068,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v18"
+   ],
    "x": 200,
    "y": 564
   },
@@ -2621,6 +5104,9 @@
     "i7"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v20"
+   ],
    "x": 400,
    "y": 564
   },
@@ -2651,6 +5137,9 @@
     "i8"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v21"
+   ],
    "x": 600,
    "y": 564
   },
@@ -2683,6 +5172,9 @@
     "i8"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v22"
+   ],
    "x": 800,
    "y": 564
   },
@@ -2716,6 +5208,9 @@
     "i8"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v23"
+   ],
    "x": 1000,
    "y": 564
   },
@@ -2748,6 +5243,9 @@
     "i8"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v23"
+   ],
    "x": 1200,
    "y": 564
   },
@@ -2781,6 +5279,9 @@
     "i8"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v21"
+   ],
    "x": 1400,
    "y": 564
   },
@@ -2813,6 +5314,9 @@
     "i8"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v22"
+   ],
    "x": 0,
    "y": 658
   },
@@ -2843,6 +5347,9 @@
     "i8"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v22"
+   ],
    "x": 200,
    "y": 658
   },
@@ -2873,6 +5380,9 @@
     "i8"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v22"
+   ],
    "x": 400,
    "y": 658
   },
@@ -2904,6 +5414,9 @@
     "i9"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v24"
+   ],
    "x": 600,
    "y": 658
   },
@@ -2936,6 +5449,9 @@
     "i9"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v24"
+   ],
    "x": 800,
    "y": 658
   },
@@ -2973,6 +5489,9 @@
     "i6"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v25"
+   ],
    "x": 1000,
    "y": 658
   },
@@ -3007,6 +5526,9 @@
     "i6"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v25"
+   ],
    "x": 1200,
    "y": 658
   },
@@ -3041,6 +5563,9 @@
     "i6"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v26"
+   ],
    "x": 1400,
    "y": 658
   },
@@ -3071,6 +5596,9 @@
     "i6"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v26"
+   ],
    "x": 0,
    "y": 752
   },
@@ -3102,6 +5630,9 @@
     "i6"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v26"
+   ],
    "x": 200,
    "y": 752
   },
@@ -3136,6 +5667,9 @@
     "i6"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v25"
+   ],
    "x": 400,
    "y": 752
   },
@@ -3166,6 +5700,9 @@
     "i11"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v27"
+   ],
    "x": 600,
    "y": 752
   },
@@ -3198,6 +5735,9 @@
     "i11"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v27"
+   ],
    "x": 800,
    "y": 752
   },
@@ -3229,6 +5769,9 @@
     "i11"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v28"
+   ],
    "x": 1000,
    "y": 752
   },
@@ -3261,6 +5804,9 @@
     "i11"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v28"
+   ],
    "x": 1200,
    "y": 752
   },
@@ -3289,6 +5835,9 @@
     "i14"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v29"
+   ],
    "x": 1400,
    "y": 752
   },
@@ -3323,6 +5872,9 @@
     "i10"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v31"
+   ],
    "x": 0,
    "y": 846
   },
@@ -3355,6 +5907,9 @@
     "i10"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v30"
+   ],
    "x": 200,
    "y": 846
   },
@@ -3389,6 +5944,9 @@
     "i10"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v30"
+   ],
    "x": 400,
    "y": 846
   },
@@ -3421,6 +5979,9 @@
     "i10"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v31"
+   ],
    "x": 600,
    "y": 846
   },
@@ -3450,6 +6011,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v33"
+   ],
    "x": 800,
    "y": 846
   },
@@ -3481,6 +6045,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v33"
+   ],
    "x": 1000,
    "y": 846
   },
@@ -3514,6 +6081,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v33"
+   ],
    "x": 1200,
    "y": 846
   },
@@ -3546,6 +6116,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v33"
+   ],
    "x": 1400,
    "y": 846
   },
@@ -3579,6 +6152,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v34"
+   ],
    "x": 0,
    "y": 940
   },
@@ -3610,6 +6186,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v35"
+   ],
    "x": 200,
    "y": 940
   },
@@ -3642,6 +6221,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v34"
+   ],
    "x": 400,
    "y": 940
   },
@@ -3674,6 +6256,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v35"
+   ],
    "x": 600,
    "y": 940
   },
@@ -3704,6 +6289,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v35"
+   ],
    "x": 800,
    "y": 940
   },
@@ -3736,6 +6324,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v35"
+   ],
    "x": 1000,
    "y": 940
   },
@@ -3771,6 +6362,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v33"
+   ],
    "x": 1200,
    "y": 940
   },
@@ -3802,6 +6396,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v36"
+   ],
    "x": 1400,
    "y": 940
   },
@@ -3833,6 +6430,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v33"
+   ],
    "x": 0,
    "y": 1034
   },
@@ -3868,6 +6468,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v37"
+   ],
    "x": 200,
    "y": 1034
   },
@@ -3902,6 +6505,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v37"
+   ],
    "x": 400,
    "y": 1034
   },
@@ -3933,6 +6539,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v36"
+   ],
    "x": 600,
    "y": 1034
   },
@@ -3965,6 +6574,9 @@
     "i13"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v33"
+   ],
    "x": 800,
    "y": 1034
   },
@@ -3993,6 +6605,9 @@
     "i12"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v38"
+   ],
    "x": 1000,
    "y": 1034
   },
@@ -4026,6 +6641,9 @@
     "i12"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v38"
+   ],
    "x": 1200,
    "y": 1034
   },
@@ -4058,6 +6676,9 @@
     "i12"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v39"
+   ],
    "x": 1400,
    "y": 1034
   },
@@ -4091,6 +6712,9 @@
     "i12"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v40"
+   ],
    "x": 0,
    "y": 1128
   },
@@ -4124,6 +6748,9 @@
     "i12"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v38"
+   ],
    "x": 200,
    "y": 1128
   },
@@ -4155,6 +6782,9 @@
     "i12"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v39"
+   ],
    "x": 400,
    "y": 1128
   },
@@ -4186,6 +6816,9 @@
     "i12"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v39"
+   ],
    "x": 600,
    "y": 1128
   },
@@ -4217,6 +6850,9 @@
     "i12"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v40"
+   ],
    "x": 800,
    "y": 1128
   },
@@ -4248,6 +6884,9 @@
     "i16"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v41"
+   ],
    "x": 1000,
    "y": 1128
   },
@@ -4279,6 +6918,9 @@
     "i16"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v41"
+   ],
    "x": 1200,
    "y": 1128
   },
@@ -4310,6 +6952,9 @@
     "i16"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v41"
+   ],
    "x": 1400,
    "y": 1128
   },
@@ -4341,6 +6986,9 @@
     "i16"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v42"
+   ],
    "x": 0,
    "y": 1222
   },
@@ -4372,6 +7020,9 @@
     "i16"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v41"
+   ],
    "x": 200,
    "y": 1222
   },
@@ -4404,6 +7055,9 @@
     "i16"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v42"
+   ],
    "x": 400,
    "y": 1222
   },
@@ -4436,6 +7090,9 @@
     "i16"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v41"
+   ],
    "x": 600,
    "y": 1222
   },
@@ -4468,6 +7125,9 @@
     "i16"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v42"
+   ],
    "x": 800,
    "y": 1222
   },
@@ -4500,6 +7160,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v46"
+   ],
    "x": 1000,
    "y": 1222
   },
@@ -4531,6 +7194,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v46"
+   ],
    "x": 1200,
    "y": 1222
   },
@@ -4563,6 +7229,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v46"
+   ],
    "x": 1400,
    "y": 1222
   },
@@ -4594,6 +7263,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v46"
+   ],
    "x": 0,
    "y": 1316
   },
@@ -4625,6 +7297,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v44"
+   ],
    "x": 200,
    "y": 1316
   },
@@ -4656,6 +7331,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v45"
+   ],
    "x": 400,
    "y": 1316
   },
@@ -4687,6 +7365,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v47"
+   ],
    "x": 600,
    "y": 1316
   },
@@ -4718,6 +7399,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v45"
+   ],
    "x": 800,
    "y": 1316
   },
@@ -4750,6 +7434,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v43"
+   ],
    "x": 1000,
    "y": 1316
   },
@@ -4782,6 +7469,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v47"
+   ],
    "x": 1200,
    "y": 1316
   },
@@ -4814,6 +7504,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v43"
+   ],
    "x": 1400,
    "y": 1316
   },
@@ -4848,6 +7541,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v43"
+   ],
    "x": 0,
    "y": 1410
   },
@@ -4880,6 +7576,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v44"
+   ],
    "x": 200,
    "y": 1410
   },
@@ -4913,6 +7612,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v44"
+   ],
    "x": 400,
    "y": 1410
   },
@@ -4946,6 +7648,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v43"
+   ],
    "x": 600,
    "y": 1410
   },
@@ -4978,6 +7683,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v43"
+   ],
    "x": 800,
    "y": 1410
   },
@@ -5012,6 +7720,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v45"
+   ],
    "x": 1000,
    "y": 1410
   },
@@ -5044,6 +7755,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v43"
+   ],
    "x": 1200,
    "y": 1410
   },
@@ -5078,6 +7792,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v43"
+   ],
    "x": 1400,
    "y": 1410
   },
@@ -5110,6 +7827,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v45"
+   ],
    "x": 0,
    "y": 1504
   },
@@ -5143,6 +7863,9 @@
     "i17"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v43"
+   ],
    "x": 200,
    "y": 1504
   },
@@ -5175,6 +7898,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v48"
+   ],
    "x": 400,
    "y": 1504
   },
@@ -5207,6 +7933,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v54"
+   ],
    "x": 600,
    "y": 1504
   },
@@ -5236,6 +7965,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v54"
+   ],
    "x": 800,
    "y": 1504
   },
@@ -5269,6 +8001,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v54"
+   ],
    "x": 1000,
    "y": 1504
   },
@@ -5302,6 +8037,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v54"
+   ],
    "x": 1200,
    "y": 1504
   },
@@ -5332,6 +8070,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v55"
+   ],
    "x": 1400,
    "y": 1504
   },
@@ -5363,6 +8104,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v54"
+   ],
    "x": 0,
    "y": 1598
   },
@@ -5394,6 +8138,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v56"
+   ],
    "x": 200,
    "y": 1598
   },
@@ -5425,6 +8172,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v54"
+   ],
    "x": 400,
    "y": 1598
   },
@@ -5456,6 +8206,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v55"
+   ],
    "x": 600,
    "y": 1598
   },
@@ -5486,6 +8239,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v55"
+   ],
    "x": 800,
    "y": 1598
   },
@@ -5516,6 +8272,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v56"
+   ],
    "x": 1000,
    "y": 1598
   },
@@ -5548,6 +8307,9 @@
     "i15"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v54"
+   ],
    "x": 1200,
    "y": 1598
   },
@@ -5581,6 +8343,9 @@
     "i16"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v41"
+   ],
    "x": 1400,
    "y": 1598
   },
@@ -5614,6 +8379,9 @@
     "i19"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v57"
+   ],
    "x": 0,
    "y": 1692
   },
@@ -5648,6 +8416,9 @@
     "i19"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v57"
+   ],
    "x": 200,
    "y": 1692
   },
@@ -5684,6 +8455,9 @@
     "i19"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v57"
+   ],
    "x": 400,
    "y": 1692
   },
@@ -5718,6 +8492,9 @@
     "i19"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v57"
+   ],
    "x": 600,
    "y": 1692
   },
@@ -5749,6 +8526,9 @@
     "i19"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v58"
+   ],
    "x": 800,
    "y": 1692
   },
@@ -5781,6 +8561,9 @@
     "i19"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v58"
+   ],
    "x": 1000,
    "y": 1692
   },
@@ -5817,6 +8600,9 @@
     "i19"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v58"
+   ],
    "x": 1200,
    "y": 1692
   },
@@ -5850,6 +8636,9 @@
     "i19"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v57"
+   ],
    "x": 1400,
    "y": 1692
   },
@@ -5883,6 +8672,9 @@
     "i19"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v57"
+   ],
    "x": 0,
    "y": 1786
   },
@@ -5917,6 +8709,9 @@
     "i10"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v32"
+   ],
    "x": 200,
    "y": 1786
   },
@@ -5948,6 +8743,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v48"
+   ],
    "x": 400,
    "y": 1786
   },
@@ -5980,6 +8778,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v48"
+   ],
    "x": 600,
    "y": 1786
   },
@@ -6011,6 +8812,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v48"
+   ],
    "x": 800,
    "y": 1786
   },
@@ -6045,6 +8849,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v52"
+   ],
    "x": 1000,
    "y": 1786
   },
@@ -6077,6 +8884,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v49"
+   ],
    "x": 1200,
    "y": 1786
   },
@@ -6110,6 +8920,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v52"
+   ],
    "x": 1400,
    "y": 1786
   },
@@ -6143,6 +8956,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v48"
+   ],
    "x": 0,
    "y": 1880
   },
@@ -6173,6 +8989,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v50"
+   ],
    "x": 200,
    "y": 1880
   },
@@ -6204,6 +9023,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v51"
+   ],
    "x": 400,
    "y": 1880
   },
@@ -6236,6 +9058,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v49"
+   ],
    "x": 600,
    "y": 1880
   },
@@ -6267,6 +9092,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v52"
+   ],
    "x": 800,
    "y": 1880
   },
@@ -6300,6 +9128,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v50"
+   ],
    "x": 1000,
    "y": 1880
   },
@@ -6332,6 +9163,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v49"
+   ],
    "x": 1200,
    "y": 1880
   },
@@ -6362,6 +9196,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v48"
+   ],
    "x": 1400,
    "y": 1880
   },
@@ -6395,6 +9232,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v52"
+   ],
    "x": 0,
    "y": 1974
   },
@@ -6425,6 +9265,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v51"
+   ],
    "x": 200,
    "y": 1974
   },
@@ -6456,6 +9299,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v49"
+   ],
    "x": 400,
    "y": 1974
   },
@@ -6487,6 +9333,9 @@
     "i20"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v53"
+   ],
    "x": 600,
    "y": 1974
   },
@@ -6522,6 +9371,9 @@
     "i21"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v59"
+   ],
    "x": 800,
    "y": 1974
   },
@@ -6560,6 +9412,9 @@
     "i21"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v59"
+   ],
    "x": 1000,
    "y": 1974
   },
@@ -6594,6 +9449,9 @@
     "i21"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v59"
+   ],
    "x": 1200,
    "y": 1974
   },
@@ -6627,6 +9485,9 @@
     "i21"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v59"
+   ],
    "x": 1400,
    "y": 1974
   },
@@ -6660,6 +9521,9 @@
     "i18"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v12"
+   ],
    "x": 0,
    "y": 2068
   },
@@ -6694,6 +9558,9 @@
     "i18"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v13"
+   ],
    "x": 200,
    "y": 2068
   },
@@ -6728,6 +9595,9 @@
     "i18"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v13"
+   ],
    "x": 400,
    "y": 2068
   },
@@ -6762,6 +9632,9 @@
     "i18"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v12"
+   ],
    "x": 600,
    "y": 2068
   },
@@ -6795,6 +9668,9 @@
     "i18"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v13"
+   ],
    "x": 800,
    "y": 2068
   },
@@ -6831,6 +9707,9 @@
     "i18"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v15"
+   ],
    "x": 1000,
    "y": 2068
   },
@@ -6865,6 +9744,9 @@
     "i18"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v14"
+   ],
    "x": 1200,
    "y": 2068
   },
@@ -6898,6 +9780,9 @@
     "i18"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v13"
+   ],
    "x": 1400,
    "y": 2068
   },
@@ -6934,6 +9819,9 @@
     "i18"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v14"
+   ],
    "x": 0,
    "y": 2162
   },
@@ -6971,6 +9859,9 @@
     "i18"
    ],
    "kindLabel": "Business",
+   "vert": [
+    "v15"
+   ],
    "x": 200,
    "y": 2162
   }
