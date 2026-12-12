@@ -135,7 +135,8 @@ selector, styles selector, handful of themes", "Something to allow variation".
   width and height there, and moves under the slides when it does not (owner, 2026-12-11). The controller measures
   with a ResizeObserver and writes `lookBelow`; the box's size does not depend on where it is, so it cannot flip back.
 - Without room for the notes beside the current slide (a stage under 48rem wide or of aspect ratio under 0.9), the
-  notes fall under the slide, 13rem tall, and the slide takes the stage's width (owner, 2026-12-11).
+  notes fall under the slide, 13rem tall, the slide takes the stage's width, and the previous and next slides take half
+  of it each (owner, 2026-12-11).
 - A clip moved to by a key or a click plays at once; one moved to from another window may wait for a press, as
   browsers refuse sound before a gesture.
 
