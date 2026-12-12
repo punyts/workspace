@@ -46,7 +46,7 @@ document (@id doc; children are the pages)
   is the body size on the paper, 10, 11 or 12 points; everything a page sizes in em follows it, and the export
   scales every style by it.
 - Slot `toolbar`: a node above the pages, sticky on the desk above 30rem, never printed or exported. Its controls link
-  to the document by node reference, as the slide deck's footer does: a `segmented` with `"<-value": "#doc.font"`, a
+  to the document by node reference, as the slide deck's footer does: a `select` with `"<-value": "#doc.font"`, a
   button that sends `{ "command": "print", "target": "#doc" }`. Its children are `page`s only (`childComponents`).
 - It reads its pages' node tree, never their layout, and writes each page's `position`, `count` and `section`,
   each `heading`'s outline `number` and each numbered `figure`'s `number` (figures and tables apart). It exposes
@@ -145,7 +145,7 @@ Composed pages in `stateui-mcp/scripts/library/docs/`, each a `page` with its te
 - The toolbar, `font` and `fontSize`: `components/composites/document/document.view.css`, `document.state.json`;
   `points` in `stateui-folio/src/model.ts` and `wordprocessing.ts`. Tests: `src/wordprocessing.test.ts` ("should
   scale the text sizes…"), `test/composites/document.browser.test.ts` ("should set every page in the font and size…").
-  The primer's toolbar is a panel of three `segmented` controls and two buttons, written through the tools.
+  The primer's toolbar is one row: three `select` dropdowns and two icon-only buttons, written through the tools.
 - stateui-folio: `src/model.ts`, `src/wordprocessing.ts`, `src/zip.ts`, `src/utf8.ts`; test
   `src/wordprocessing.test.ts`.
 - stateui-components: `components/composites/{document,page,figure}`, `components/atoms/heading`;
