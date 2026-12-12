@@ -34,7 +34,7 @@ if (!existsSync(new URL('../../magnetic/seed', import.meta.url))) {
     process.exit(1);
 }
 const commit = run('git', ['rev-parse', '--short', 'HEAD']);
-const dirty = ['.', 'core', 'expression', 'state', 'state-sync', 'statenet', 'statenet-pg', 'stateui', 'stateui-3d', 'stateui-game', 'stateui-app', 'stateui-2d', 'stateui-components', 'stateui-mcp', 'stateui-pg', 'magnetic', 'statenet-server'].some((dir) => run('git', ['-C', dir, 'status', '--porcelain']) !== '');
+const dirty = ['.', 'core', 'expression', 'state', 'state-sync', 'statenet', 'statenet-pg', 'stateui', 'stateui-3d', 'stateui-game', 'stateui-app', 'stateui-2d', 'stateui-folio', 'stateui-components', 'stateui-mcp', 'stateui-pg', 'magnetic', 'statenet-server'].some((dir) => run('git', ['-C', dir, 'status', '--porcelain']) !== '');
 const tag = `${commit}${dirty ? '-dirty' : ''}-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}`;
 const image = `${repository}:${tag}`;
 run('docker', ['build', '-f', 'docker/Dockerfile', '-t', image, '.'], { stdio: 'inherit' });
