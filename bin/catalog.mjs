@@ -259,6 +259,7 @@ function build() {
             const refs = b.apps.map((code) => appRef.get(code)).filter(Boolean);
             return {
                 key: `b_${b.id}`, ref: `b_${b.id}`, kind: 'business',
+                name: b.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), info: `${b.sector} · NAICS ${b.naics}`,
                 title: short(b.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), 25),
                 line1: short(`${b.sector} · NAICS ${b.naics}`, 31),
                 line2: short(`${b.apps.length} apps · ${b.level} · priority ${b.priority}`, 31),
@@ -267,17 +268,45 @@ function build() {
                 apps: refs, comps: [], appStr: strOf(refs), appRe: refs.length ? `\\|(${refs.join('|')})\\|` : '\\|none\\|',
             };
         });
+    // Industries: one per sector, with the industries each app serves through its businesses
+    const sectorNames = [...new Set([...Object.values(SECTORS), 'Other'])];
+    const indRef = (sector) => `i${sectorNames.indexOf(sector) + 1}`;
+    const sectorOf = new Map(uniqueBusinesses.map((b) => [b.id, SECTORS[b.naics.match(/\d\d/)?.[0] ?? ''] ?? 'Other']));
+    const appInds = new Map(appList.map((app) => [app.ref, new Set([...app.businesses].map((id) => indRef(sectorOf.get(id))))]));
+    const indsOf = (refs) => [...new Set(refs.flatMap((ref) => [...(appInds.get(ref) ?? [])]))].sort();
+    for (const record of businessRecords) {
+        record.inds = [indRef(record.line1.split(' · ')[0])];
+        record.kindLabel = 'Business';
+    }
+    const sectors = [...new Set([...Object.values(SECTORS), 'Other'])];
+    const industryRecords = sectors.map((sector) => {
+        const members = businessRecords.filter((b) => b.inds[0] === indRef(sector));
+        const refs = [...new Set(members.flatMap((b) => b.apps))];
+        const sites = uniqueBusinesses.filter((b) => sectorOf.get(b.id) === sector)
+            .reduce((sum, b) => sum + (Number((b.establishments.match(/^[\d,]+/)?.[0] ?? '0').replace(/,/g, '')) || 0), 0);
+        const codes = Object.entries(SECTORS).filter(([, name]) => name === sector).map(([code]) => code);
+        return {
+            key: `i_${camel(sector)}`, ref: indRef(sector), kind: 'industry', kindLabel: 'Industry',
+            title: sector, line1: codes.length ? `NAICS ${codes.length > 1 ? `${codes[0]}–${codes.at(-1)}` : codes[0]}` : 'no NAICS sector',
+            line2: `${members.length} ${members.length === 1 ? 'business' : 'businesses'} · ${refs.length} apps`,
+            line3: sites ? `${sites.toLocaleString('en-US')} US sites` : 'US count unverified',
+            fill: '#f1efe8', accent: '#444441', apps: refs, comps: [], appStr: `|${refs.join('|')}|`.slice(0, 1000), appRe: '',
+            inds: [indRef(sector)],
+        };
+    }).filter((record) => record.line2[0] !== '0');
     const appRecords = appList.map((app) => {
         const counts = { has: 0, pattern: 0, missing: 0 };
         for (const screen of screenList) if (screen.apps.has(app)) counts[screen.status]++;
         return {
             key: `a_${app.code.replace('+', 'x')}`, ref: app.ref, kind: 'app',
+            name: app.shared ? `${app.name} (${app.code})` : app.name,
             title: short(app.shared ? `${app.name} (${app.code})` : app.name, 25),
             line1: app.shared ? 'shared app' : 'industry app',
             line2: `${app.businesses.size} businesses · ${counts.has + counts.pattern + counts.missing} screens`,
             line3: `has ${counts.has} · pattern ${counts.pattern} · new ${counts.missing}`,
             fill: app.shared ? COLOURS.app.shared : COLOURS.app.industry, accent: app.shared ? '#7f77dd' : '#888780',
-            apps: [app.ref], comps: [], appStr: strOf([app.ref]), appRe: `\\|${app.ref}\\|`,
+            apps: [app.ref], comps: [], appStr: strOf([app.ref]), appRe: '',
+            inds: indsOf([app.ref]), kindLabel: app.shared ? 'Shared app' : 'Industry app',
         };
     });
     const screenRecords = screenList
@@ -287,37 +316,42 @@ function build() {
             const appNames = [...screen.apps].map((app) => app.shared ? app.code : app.name);
             return {
                 key: screen.ref, ref: screen.ref, kind: 'screen',
+                name: screen.name,
                 title: short(screen.name, 22),
                 line1: short(screen.type, 25),
                 line2: short(screen.apps.size > 1 ? `${screen.apps.size} apps` : appNames[0], 25),
-                line3: '', fill: COLOURS.status[screen.status], accent: '#888780',
-                apps: refs, comps: screen.components.map((c) => c.ref), appStr: strOf(refs), appRe: `\\|(${refs.join('|')})\\|`,
-                part: screen.part, status: screen.status,
+                line3: { has: 'in the library', pattern: 'built from a new pattern', missing: 'a new screen' }[screen.status],
+                fill: COLOURS.status[screen.status], accent: '',
+                apps: refs, comps: screen.components.map((c) => c.ref), appStr: strOf(refs), appRe: '',
+                part: screen.part, status: screen.status, inds: indsOf(refs), kindLabel: 'Screen',
             };
         });
     const componentRecords = componentList.map((component) => {
         const refs = [...component.apps];
         return {
             key: `c_${component.name.replace(/[^A-Za-z0-9]/g, '_')}`, ref: component.ref, kind: 'comp',
+            name: component.name.replace(/^universal\.composed\./, ''),
             title: short(component.name.replace(/^universal\.composed\./, ''), 22),
             line1: short(`${component.tier} · ${component.category}`, 25),
             line2: `${component.screens.size} screens · ${refs.length} apps`,
-            line3: '', fill: COLOURS.tier[component.tier], accent: '#888780',
-            apps: refs, comps: [component.ref], appStr: strOf(refs).slice(0, 1000), appRe: '\\|none\\|',
+            line3: '\u00a0', fill: COLOURS.tier[component.tier], accent: '',
+            apps: refs, comps: [component.ref], appStr: strOf(refs).slice(0, 1000), appRe: '',
+            inds: indsOf(refs), kindLabel: 'Component',
         };
     });
 
     const heights = {
+        industries: place(industryRecords, 2, 190, 84, 10),
         businesses: place(businessRecords, 8, 190, 84, 10),
         apps: place(appRecords, 8, 190, 84, 10),
-        screens: place(screenRecords, 10, 150, 56, 10),
-        components: place(componentRecords, 10, 150, 56, 10),
+        screens: place(screenRecords, 16, 150, 56, 10),
+        components: place(componentRecords, 6, 150, 56, 10),
     };
     const byKey = (records) => Object.fromEntries(records.map((record) => [record.key, record]));
     const catalog = {
         built: new Date().toISOString().slice(0, 10), heights,
-        counts: { businesses: businessRecords.length, apps: appRecords.length, screens: screenRecords.length, components: componentRecords.length },
-        businesses: byKey(businessRecords), apps: byKey(appRecords), screens: byKey(screenRecords), components: byKey(componentRecords),
+        counts: { industries: industryRecords.length, businesses: businessRecords.length, apps: appRecords.length, screens: screenRecords.length, components: componentRecords.length },
+        industries: byKey(industryRecords), businesses: byKey(businessRecords), apps: byKey(appRecords), screens: byKey(screenRecords), components: byKey(componentRecords),
     };
     writeFileSync(out, `${JSON.stringify(catalog, null, 1)}\n`);
     const status = { has: 0, pattern: 0, missing: 0 };
@@ -329,10 +363,11 @@ function build() {
 async function load() {
     const catalog = JSON.parse(readFileSync(out, 'utf8'));
     const { client, call } = await connect();
-    for (const section of ['businesses', 'apps', 'screens', 'components']) {
+    for (const section of ['industries', 'businesses', 'apps', 'screens', 'components']) {
         const records = Object.values(catalog[section]);
         for (let i = 0; i < records.length; i += 50) {
-            const operations = records.slice(i, i + 50).map(({ key, ...record }) => ({ op: 'set', path: key, value: record }));
+            const operations = records.slice(i, i + 50).map(({ key, part, status, ...record }) => ({ op: 'set', path: key,
+                value: Object.fromEntries(Object.entries({ name: record.title, info: record.line1, ...record }).filter(([, value]) => value !== '')) }));
             await call('ui_data_write', { dataset: `catalog-${section}`, model: 'catalog-card', operations });
         }
         console.log(`${section}: ${records.length}`);
@@ -340,23 +375,37 @@ async function load() {
     await client.close();
 }
 
-/** The sections of the diagram, top down */
+/** The sections of the diagram, top down; `on` says when a card relates to the focused card $h */
 const SECTIONS = [
-    { name: 'biz', dataset: 'businesses', kind: 'business', title: 'Businesses', w: 190, h: 84, bar: true,
-        intro: 'Each card is a canned business: its sector and NAICS code, how many apps it takes, its regulated level and build priority, and how many US establishments there are. Fill: priority 1 green, 2 purple, 3 grey. Left bar: level P0 green, P1 blue, P2 amber, P3 orange, P4 red.',
-        on: "$h.kind != 'business' && matches($h.appStr, $appRe)" },
-    { name: 'apps', dataset: 'apps', kind: 'app', title: 'Apps', w: 190, h: 84, bar: true,
-        intro: 'Each card is a canned app: shared apps (purple) serve many businesses, industry apps (grey) a few. The card counts the businesses that take it and its screens: in the library, built from a new pattern, or new.',
+    { name: 'inds', dataset: 'industries', kind: 'industry', title: 'Industries', w: 190, h: 84, bar: true, columns: 2,
+        legend: 'NAICS sectors the businesses fall in',
+        on: "$h.kind != 'industry' && includes($h.inds, $ref)" },
+    { name: 'biz', dataset: 'businesses', kind: 'business', title: 'Businesses', w: 190, h: 84, bar: true, columns: 8,
+        legend: 'fill: priority 1 green, 2 purple, 3 grey · bar: level P0 green to P4 red',
+        on: "($h.kind == 'industry' && includes($inds, $h.ref)) || ($h.kind != 'business' && $h.kind != 'industry' && matches($h.appStr, $appRe))" },
+    { name: 'apps', dataset: 'apps', kind: 'app', title: 'Apps', w: 190, h: 84, bar: true, columns: 8,
+        legend: 'purple: shared apps · grey: industry apps · screens in the library, from a pattern, new',
         on: "$h.kind != 'app' && includes($h.apps, $ref)" },
-    { name: 'screens', dataset: 'screens', kind: 'screen', title: 'Screens', w: 150, h: 56, bar: false,
-        intro: 'Each card is a screen an app needs, with its screen type and the app that uses it. Fill: in the library (green), built from a new universal pattern (purple), or a new screen (coral). A library screen used by several apps is one card.',
-        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($apps, $h.ref)) || ($h.kind == 'comp' && includes($comps, $h.ref))" },
-    { name: 'comps', dataset: 'components', kind: 'comp', title: 'Components', w: 150, h: 56, bar: false,
-        intro: 'Each card is a component the screens are built from: library root components (green), composed components (purple) and components still to build (coral), with how many screens and apps use it. Panels, text, headings, icons and buttons are left out: every screen has them.',
-        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($apps, $h.ref)) || ($h.kind == 'screen' && includes($h.comps, $ref))" },
+    { name: 'screens', dataset: 'screens', kind: 'screen', title: 'Screens', w: 150, h: 56, bar: false, columns: 16,
+        legend: 'green: in the library · purple: from a new pattern · coral: new screen',
+        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($apps, $h.ref)) || ($h.kind == 'comp' && includes($comps, $h.ref)) || ($h.kind == 'industry' && includes($inds, $h.ref))" },
+    { name: 'comps', dataset: 'components', kind: 'comp', title: 'Components', w: 150, h: 56, bar: false, columns: 6,
+        legend: 'green: library root · purple: composed · coral: still to build (panels, text, buttons left out)',
+        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($apps, $h.ref)) || ($h.kind == 'screen' && includes($h.comps, $ref)) || ($h.kind == 'industry' && includes($inds, $h.ref))" },
 ];
 
-/** The card drawn once per record of a section */
+/** The space above each section's cards and between sections */
+const HEADER = 64;
+const GAP = 160;
+/** The empty selection: the record `$.data.sel.current` holds when no card is selected */
+const NONE = { kind: 'none', ref: '', kindLabel: 'none', name: '', info: '', title: '', line1: '', line2: '', line3: '' };
+/** Where the selected card's record lives, the drawer's path, and the commands that select a card and clear it */
+const CURRENT = '$.data.sel.current';
+const PANEL = '$.screens.home.children.side.hidden';
+const SELECT = [{ command: 'set', target: CURRENT, from: '$row' }, { command: 'set', target: PANEL, value: false }];
+const CLEAR = [{ command: 'set', target: CURRENT, value: NONE }];
+
+/** The card drawn once per record of a section: a press selects it */
 function cardRow(section) {
     const { w, h } = section;
     const big = h > 60;
@@ -373,7 +422,9 @@ function cardRow(section) {
             second: text('line2', big ? 60 : 50, big ? 11 : 10.5, 0, '#5f5e5a'),
             ...(big ? { third: text('line3', 76, 11, 0, '#5f5e5a') } : {}),
             hit: { component: 'rect', width: w, height: h, fill: '#ffffff', opacity: 0, interactive: true, '<-_label': '$row.title',
-                on: { hover: [{ command: 'set', target: '#hovered.values', from: '$row' }] } },
+                on: {
+                    press: SELECT,
+                } },
         },
     };
 }
@@ -392,58 +443,159 @@ async function connect() {
     return { client, call };
 }
 
+/** A list of the selected card's related records of one section */
+function relatedList(section) {
+    return {
+        component: 'panel', _title: section.title, collapsible: true, padding: 'none',
+        children: {
+            items: {
+                component: 'list', key: 'ref', '<-items': `$.data.${section.name}`, where: { picked: true }, divided: true,
+                rowHeight: 'xl', overflow: 'visible', _empty: `No ${section.title.toLowerCase()}`,
+                row: { component: 'panel', padding: 'sm', layout: { type: 'row' }, children: {
+                    lines: { component: 'panel', padding: 'none', layout: { type: 'column', gap: 'none' }, placement: { grow: 1, minWidth: '0px' }, children: {
+                        name: { component: 'text', textRole: 'label', truncate: 1, '<-_text': '$row.name' },
+                        detail: { component: 'text', textRole: 'caption', muted: true, truncate: 1, '<-_text': '$row.info' },
+                    } },
+                } },
+            },
+        },
+    };
+}
+
 async function app() {
     const catalog = JSON.parse(readFileSync(out, 'utf8'));
     const { client, call } = await connect();
-    const width = 1590;
-    const children = {
-        hovered: { component: 'text', '@id': 'hovered', hidden: true, values: { kind: 'none', ref: '' } },
-        intro: { component: 'text', _text: `What we are building, top down: ${catalog.counts.businesses} businesses take ${catalog.counts.apps} apps, the apps need ${catalog.counts.screens} screens, and the screens are built from ${catalog.counts.components} components. Hover over a card to light up every related card in every section; move off the cards to clear it. Built from the research in docs/research on ${catalog.built}.`, muted: true },
-    };
+    const bands = {};
+    let left = 0;
+    let height = 0;
     for (const section of SECTIONS) {
-        const height = catalog.heights[section.dataset];
-        children[section.name] = {
-            component: 'panel', _title: `${section.title} (${catalog.counts[section.dataset]})`,
+        height = Math.max(height, HEADER + catalog.heights[section.dataset]);
+        bands[section.name] = {
+            component: 'drawGroup', x: left, y: 0,
             children: {
-                note: { component: 'text', _text: section.intro, muted: true },
-                diagram: {
-                    component: 'drawing', _title: section.title, viewBox: { x: -6, y: -6, width: width + 12, height: height + 12 },
-                    theme: { drawing: { height: `calc((100vw - 72px) * ${((height + 12) / (width + 12)).toFixed(4)})` } },
+                heading: { component: 'drawText', x: 0, y: 30, fontSize: 30, weight: 700, fill: '#1f1e1c',
+                    _text: `${section.title} (${catalog.counts[section.dataset]})` },
+                legend: { component: 'drawText', x: 0, y: 52, fontSize: 13, fill: '#5f5e5a', _text: section.legend },
+                cards: { component: 'drawGroup', x: 0, y: HEADER, children: {
+                    rows: { component: 'drawRepeat', '<-records': `$.data.${section.name}`, row: cardRow(section) },
+                } },
+            },
+        };
+        left += section.columns * (section.w + 10) - 10 + GAP;
+    }
+    const width = left - GAP;
+    const pad = 40;
+    const box = { x: -pad, y: -pad, width: width + 2 * pad, height: height + 2 * pad };
+    const zoomButton = (name, title, icon, commandName) => ({ component: 'button', size: 'sm', variant: 'ghost', _title: title, icon,
+        iconPosition: 'only', on: { press: { command: commandName, target: '#canvas' } } });
+    const children = {
+        main: {
+            component: 'panel', layout: { type: 'column', gap: 'none' }, placement: { grow: 1, minWidth: '0px' },
+            children: {
+                toolbar: {
+                    component: 'panel', layout: { type: 'row', gap: 'sm', align: 'center' },
                     children: {
-                        clear: { component: 'rect', x: -6, y: -6, width: width + 12, height: height + 12, fill: '#ffffff', opacity: 0,
-                            interactive: true, _label: 'Clear the highlight',
-                            on: { hover: [{ command: 'set', target: '#hovered.values', value: { kind: 'none', ref: '' } }] } },
-                        cards: { component: 'drawRepeat', '<-records': `$.data.${section.name}`, row: cardRow(section) },
+                        title: { component: 'text', _text: 'Business blocks catalog', element: 'h1' },
+                        counts: { component: 'text', muted: true, _text: `${catalog.counts.industries} industries · ${catalog.counts.businesses} businesses · ${catalog.counts.apps} apps · ${catalog.counts.screens} screens · ${catalog.counts.components} components` },
+                        zoomOut: zoomButton('zoomOut', 'Zoom out', 'minus', 'zoomOut'),
+                        zoomIn: zoomButton('zoomIn', 'Zoom in', 'plus', 'zoomIn'),
+                        fit: zoomButton('fit', 'Fit everything', 'maximize', 'fit'),
+                        details: { component: 'button', size: 'sm', variant: 'ghost', _title: 'Show or hide the details', icon: 'layout-sidebar-right',
+                            iconPosition: 'only', on: { press: { command: 'toggle', target: PANEL } } },
+                    },
+                },
+                canvas: {
+                    component: 'viewport', '@id': 'canvas', _label: 'The catalog canvas', grid: true, x: 0, y: 0, zoom: 0.5,
+                    minZoom: 0.05, maxZoom: 3, hand: false, placement: { height: 'calc(100vh - 76px)' },
+                    on: {
+                        'key.space': { command: 'set', target: '#canvas.hand', value: true },
+                        'keyup.space': { command: 'set', target: '#canvas.hand', value: false },
+                        'key.escape': CLEAR,
+                    },
+                    content: {
+                        component: 'drawing', _title: 'Business blocks catalog', viewBox: box,
+                        theme: { drawing: { height: `${box.height}px` } },
+                        children: { ...bands },
                     },
                 },
             },
-        };
-    }
+        },
+        side: {
+            component: 'panel', hidden: false, elevation: 'raised', corners: 'square', padding: 'lg', overflow: 'scroll',
+            layout: { type: 'column', gap: 'lg' }, placement: { basis: '380px', shrink: 0, height: 'calc(100vh - 2px)' },
+            children: {
+                header: {
+                    component: 'panel', padding: 'none', layout: { type: 'row', gap: 'sm', align: 'center' },
+                    children: {
+                        title: { component: 'text', textRole: 'heading', _text: 'Details', placement: { grow: 1 } },
+                        clear: { component: 'button', size: 'sm', variant: 'ghost', _title: 'Clear selection', icon: 'eraser',
+                            iconPosition: 'only', on: { press: CLEAR } },
+                        close: { component: 'button', size: 'sm', variant: 'ghost', _title: 'Close the details', icon: 'close',
+                            iconPosition: 'only', on: { press: { command: 'set', target: PANEL, value: true } } },
+                    },
+                },
+                empty: { component: 'emptyState', '@id': 'emptyHint', hidden: false, icon: 'pointer', _title: 'Select a card',
+                    _text: 'Click any card to light up everything related to it and see the industries, businesses and apps it involves.' },
+                selection: {
+                    component: 'panel', '@id': 'selection', hidden: true, padding: 'none', layout: { type: 'column', gap: 'lg' },
+                    children: {
+                        card: {
+                            component: 'panel', bordered: true, padding: 'lg', layout: { type: 'column', gap: 'sm' },
+                            children: {
+                                kind: { component: 'badge', tone: 'accent', size: 'sm', '<-_text': `${CURRENT}.kindLabel` },
+                                name: { component: 'text', textRole: 'title', '<-_text': `${CURRENT}.name` },
+                                detail: { component: 'text', '<-_text': `${CURRENT}.info` },
+                                detail2: { component: 'text', textRole: 'caption', muted: true, '<-_text': `${CURRENT}.line2` },
+                                detail3: { component: 'text', textRole: 'caption', muted: true, '<-_text': `${CURRENT}.line3` },
+                            },
+                        },
+                        inds: { ...relatedList(SECTIONS[0]), '@id': 'indsList', hidden: false },
+                        biz: { ...relatedList(SECTIONS[1]), '@id': 'bizList', hidden: false },
+                        apps: { ...relatedList(SECTIONS[2]), '@id': 'appsList', hidden: false },
+                    },
+                },
+            },
+        },
+    };
+    await call('ui_data_write', { dataset: 'catalog-selection', model: 'catalog-card', operations: [{ op: 'set', path: 'current', value: NONE }] });
     const existing = await call('ui_list', { kind: 'apps', query: 'catalog-diagram' });
     const old = existing.items?.find((item) => item.name === 'catalog-diagram');
     if (old) await call('ui_delete', { kind: 'apps', name: 'catalog-diagram', expectedRevision: old.revision });
     const created = await call('ui_app_create', {
         name: 'catalog-diagram', title: 'Business blocks catalog', themes: ['catalog-paper'],
-        data: Object.fromEntries(SECTIONS.map((s) => [s.name, { dataset: `catalog-${s.dataset}` }])),
-        home: { component: 'panel', _title: 'Business blocks catalog', overflow: 'scroll', children },
+        data: { ...Object.fromEntries(SECTIONS.map((s) => [s.name, { dataset: `catalog-${s.dataset}` }])), sel: { dataset: 'catalog-selection' } },
+        home: { component: 'panel', layout: { type: 'row', gap: 'none' }, children },
     });
-    const operations = [{ op: 'set', unit: 'rules.start', value: {
-        when: { path: '$.data.biz' }, onLoad: true, do: [{ command: 'set', target: '#hovered.values', value: { kind: 'none', ref: '' } }] } }];
+    const operations = [];
     for (const section of SECTIONS) {
         const at = (field) => `$.data.${section.name}.{id}.${field}`;
         const on = `(${section.on})`;
+        const picks = ['inds', 'biz', 'apps'].includes(section.name);
+        const picked = `{{ $s.kind != 'none' && ${on.replaceAll('$h', '$s')} }}`;
         operations.push({ op: 'set', unit: `tables.light_${section.name}`, value: {
-            inputs: { h: '#hovered.values', ref: at('ref'), apps: at('apps'), comps: at('comps'), appStr: at('appStr'), appRe: at('appRe') },
-            outputs: { opacity: at('opacity'), stroke: at('stroke'), strokeWidth: at('strokeWidth') },
+            runs: 'browser',
+            inputs: { h: CURRENT, ...(picks ? { s: CURRENT } : {}),
+                ref: at('ref'), inds: at('inds'), apps: at('apps'), comps: at('comps'), appStr: at('appStr'), appRe: at('appRe') },
+            outputs: { opacity: at('opacity'), stroke: at('stroke'), strokeWidth: at('strokeWidth'), ...(picks ? { picked: at('picked') } : {}) },
             rows: [{
                 opacity: `{{ ($h.kind == 'none' || $h.ref == $ref || ${on}) ? 1 : 0.18 }}`,
                 stroke: `{{ $h.ref == $ref ? '#1f1e1c' : ($h.kind != 'none' && ${on}) ? '#2f6fde' : '#d3d1c7' }}`,
                 strokeWidth: `{{ $h.ref == $ref ? 3 : ($h.kind != 'none' && ${on}) ? 2.5 : 1 }}`,
+                ...(picks ? { picked } : {}),
             }],
         } });
     }
+    operations.push({ op: 'set', unit: 'tables.drawer', value: {
+        runs: 'browser',
+        inputs: { s: CURRENT },
+        outputs: { empty: '#emptyHint.hidden', selection: '#selection.hidden', inds: '#indsList.hidden', biz: '#bizList.hidden', apps: '#appsList.hidden' },
+        rows: [{
+            empty: "{{ $s.kind != 'none' }}", selection: "{{ $s.kind == 'none' }}",
+            inds: "{{ $s.kind == 'industry' }}", biz: "{{ $s.kind == 'business' }}", apps: "{{ $s.kind == 'app' }}",
+        }],
+    } });
     const configured = await call('ui_app_configure', { name: 'catalog-diagram', expectedRevision: created.revision,
-        ephemeral: SECTIONS.flatMap((s) => ['opacity', 'stroke', 'strokeWidth'].map((field) => `$.data.${s.name}.*.${field}`)) });
+        ephemeral: [...SECTIONS.flatMap((s) => ['opacity', 'stroke', 'strokeWidth', 'picked'].map((field) => `$.data.${s.name}.*.${field}`)), '$.data.sel.*'] });
     const logic = await call('ui_logic_write', { app: 'catalog-diagram', expectedRevision: configured.revision, operations });
     console.log(JSON.stringify({ app: created.name, revision: logic.revision, warnings: [...(created.warnings ?? []), ...(logic.warnings ?? [])] }));
     await client.close();

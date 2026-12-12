@@ -31,17 +31,14 @@ components ... when you hover over a card, related cards, in any section are hig
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 186 businesses, 149 apps (17 shared, 132 industry), 779 screens (330 in the library, 345 from a new pattern, 104
+name 22 industries (the NAICS sectors), 186 businesses, 149 apps (17 shared, 132 industry), 779 screens (330 in the library, 345 from a new pattern, 104
 new) and 103 components (12 still to build: filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker).
 
 `node bin/catalog.mjs build` merges them into `docs/research/catalog.json`. It reads each library screen's components
 from its part in `statenet/seed/4/component`, and gives a screen built from a pattern the components of its screen type.
-`load` writes the four record maps into the local StateUI server's datasets (`catalog-businesses`, `catalog-apps`,
-`catalog-screens`, `catalog-components`, model `catalog-card`). `app` writes the `catalog-diagram` app: one section per
-layer, each a drawing with one card per record. Hovering a card stores it in a hidden node (`#hovered`), and one
-lookup table per section sets each card's opacity and outline. Those three fields are ephemeral paths of the app, so a
-hover is shared and never stored. Each card holds only its direct links: a business's apps, a screen's apps and
+`load` writes the five record maps into the local StateUI server's datasets (`catalog-industries`, `catalog-businesses`, `catalog-apps`,
+`catalog-screens`, `catalog-components`, model `catalog-card`). `app` writes the `catalog-diagram` app: one drawing in a `viewport`, as in the Magnetic editor, with the five layers side by side from industries to components; it pans by dragging and zooms by wheel, pinch or the toolbar. A press copies the card's record to `$.data.sel.current` (dataset `catalog-selection`, ephemeral); hovering does nothing. The drawer is a form linked to that record: a kind badge, the full name (`name`; `title` is shortened to fit a card) and details, and the related lists; a `drawer` table hides the empty state or the selection, and the list of the record's own kind. One lookup table per section, run in the browser, sets each card's opacity and outline from the selection and marks the industries, businesses and apps the selection involves (`picked`), which the side panel lists; the panel closes from its header and reopens from the toolbar, and selecting a card opens it. Those fields are ephemeral paths of the app, so they are shared and never stored. Escape or Clear selection clears it. Each card holds only its direct links: the industries it serves (`inds`), a business's apps, a screen's apps and
 components, a component's apps. Links through a business compare its apps with `matches` against a pattern of short
 app refs, since the expression language has no list intersection.
 
