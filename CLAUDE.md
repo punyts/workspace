@@ -34,7 +34,9 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 | state-sync | changes, protocol, sync client; `./authority` subpath (Node) | `test:browser` is separate from `test` |
 | stateui | reactive custom elements over state; `{{ }}`, `repeat`, `if`, `key` | depends only on state, expression, core |
 | stateui-3d | three.js renderer for `scene3d`, a lazy runtime chunk | must not depend on `@punyts/stateui-*` |
+| stateui-game | the game loop: `PlayWorld` (the fixed-step bodies), `SceneLoop`, the scene keys | DOM-free; no `@punyts/*` dependency; reads the scene by structure |
 | stateui-app | documents, validation, logic engine, mount/runtime, build CLI, runtime bundle | `/core` is DOM-free |
+| stateui-2d | the 2D drawing model and its SVG and canvas renderers, chart builders and scales, painting, raster views, tree layout | depends only on `@punyts/stateui-app/core`; per-module exports (`@punyts/stateui-2d/drawing/svgRenderer.js`) so the runtime bundle splits it; `test:browser` is separate |
 | stateui-components | the component library, screen patterns, presets, icons | builds against stateui-app's `dist` and vice versa |
 | statenet | WebSocket sync service, mesh, relays, certificates, write tokens; the browser edge (`./edge`: routes, pages, sign-in, SCIM, mail, Stripe, the agent service, behind `EdgeBackend`; Node only); the node services (`./node`: the server's node, the aggregate, `StateWriter`, owner numbers) and the per-workspace StateUI services (`./stateui`, from stateui-mcp); bins `statenet`, `statenet-relay` | binds loopback only; depends on stateui-app (the logic engine), never on statenet-pg, stateui-mcp or stateui-pg |
 | statenet-pg | statenet's Postgres persistence: database, migrator, roles, state, directory, epoch and request storage, the node's stores (authority keys, owner numbers, namespace workspaces); the edge's stores (`./edge`, `STATENET_EDGE_MIGRATIONS`) | tests need Postgres; no StateUI imports |
@@ -73,8 +75,8 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
   `edge*` scripts and the image (`npm test --prefix magnetic` runs its test).
 - `npm run build` / `test` / `typecheck`: every library in order; `node bin/workspace.mjs run <script> <lib…>` for
   some. `npm test` runs each library's unit tests only; browser suites need
-  `node bin/workspace.mjs run test:browser <lib…>` (stateui, state-sync, stateui-app, stateui-components, stateui-3d,
-  statenet-server).
+  `node bin/workspace.mjs run test:browser <lib…>` (stateui, state-sync, stateui-app, stateui-2d, stateui-components,
+  stateui-3d, statenet-server).
 - `npm run edge:build` (the edge and every library it uses), then `npm run edge` (also `edge:beta`, `edge:live`);
   `npm run e2e` (the Playwright suite in `e2e/`) and `npm run e2e:typecheck`; `ui:build`, `mcp:build`. Everything runs from `dist/`, so rebuild after a change; tests of a consumer otherwise run
   against the old code.

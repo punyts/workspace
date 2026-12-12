@@ -125,7 +125,7 @@ Shrinking `core` (2026-12-01):
   provider list), and `recordList` and `skeleton`, which `list` and `card` draw. `standard` holds 36, `extended`
   31, `graphics` 26 (`chart` and `sparkline` joined it). `packageProblems` refuses a component whose default nodes
   use a component of a later package. `src/shared/vectorBinding.ts` (`bindVector`, `provideVectorBinding`): `image`
-  and `avatar` no longer import `shared/drawing`; `shared/drawing/vectorHost` installs the binding when it runs, and
+  and `avatar` no longer import `shared/drawing`; `shared/vectorHost` installs the binding when it runs, and
   `drawing` imports it, so the drawing code (52 KB raw) left `core`.
 - stateui-app: `RUNTIME_PACKAGES` and `PACKAGE_NAMES` gain `standard`. `runtime-bundle/build.ts`: a module belongs
   to `core` or to the first package in load order that reaches it; each package publishes its modules a later one

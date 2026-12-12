@@ -304,8 +304,8 @@ V1, 2026-11-23:
   `src/geometries.test.ts` ("custom geometry"), `src/scene3d.browser.test.ts` (drawn, hit and bounded; the issues told
   once), `src/glbWriter.test.ts` (exported flat and smooth).
 - stateui-components: `mesh.state.json` (`custom`, `vertices`, `faces`, `shading`, `polyMesh`); `geometryHalf` of
-  `src/shared/play/play.ts` for the game loop; `Scene3dIssue` in `src/shared/scene3d/tree.ts`, reported as `SUI-RUN-3D` by
-  the controller. Tests: `test/graphics3d.test.ts`, `src/shared/play/play.test.ts`,
+  `stateui-game/src/world.ts` for the game loop; `Scene3dIssue` in `src/shared/scene3d/tree.ts`, reported as `SUI-RUN-3D` by
+  the controller. Tests: `test/graphics3d.test.ts`, `stateui-game/src/world.test.ts`,
   `test/composites/scene3d-texture.browser.test.ts` ("custom square").
 - stateui-mcp: the 3D guide topic names custom geometry, so an agent can write one before V4's `scene3d-modeling` topic.
 - The runtime chunk grew by 648 bytes gzipped (194,515 of the 195,269 the gate allows), so V1 needed no raise; 754 bytes

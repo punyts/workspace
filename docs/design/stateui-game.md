@@ -1,6 +1,6 @@
 # stateui-game: the game library
 
-Status: designed (2026-12-11), not built.
+Status: built (2026-12-11).
 
 Asked for on 2026-12-11: "we should move the game related code to a new repo stateui-game", then, after the owner
 created `punyts/stateui-game`: "Design the stateui-2d and stateui-game splits".
@@ -38,14 +38,13 @@ DOM-free; a test or the authority passes its own clock.
   `scene3d/repeat.ts`, which binds copies with a `body` to their records and imports `readBody` from stateui-game.
 - stateui-app: `seededRandom` and `random` in the logic functions. They serve any logic, not only games.
 - stateui-mcp: the preview's `hold`, `pressKey` and `waitResting`, and the `scene3d-play` guide topic.
-- example: the Orchard and Ridgeline sections.
 
 ### Workspace
 
 - `stateui-game` joins the npm `workspaces` after `stateui-3d` (it needs no StateUI library), so `clone`, `build`,
   `test`, CI and `npm run status` take it. It goes in `.gitignore`, in `mcp:build`, `edge:build` and the image's build
   line.
-- The package is `@punyts/stateui-game`, single quotes, `tsc -p`, Apache-2.0, `test` only (no browser suite: the
+- The package is `@punyts/stateui-game`, single quotes, built like stateui-3d (`tsc -b tsconfig.build.json`), Apache-2.0, `test` only (no browser suite: the
   browser checks of the loop stay in stateui-components' `scene3d-play.browser.test.ts`).
 - CLAUDE.md's library table gains a row.
 
@@ -66,3 +65,15 @@ the authority by the same step, and bodies in a 2D `drawing` (stateui-2d's drawi
 ## Decisions
 
 - The repo exists; the owner created it (2026-12-11). Apache-2.0, as every library (owner, 2026-12-11).
+
+## As built
+
+- `stateui-game/`: `src/world.ts` and `src/world.test.ts` (from `play/play.ts`), `src/loop.ts` (from `play/loop.ts`),
+  `src/keys.ts` and `src/keys.test.ts`, `src/json.ts` (`JsonValue`), `src/index.ts`. `SceneLoop<T extends PlayNode>`
+  takes the node type as a parameter; `PlayNode` is `kind`, `key`, `path`, `properties` and `children`. It builds
+  like stateui-3d (`tsc -b tsconfig.build.json`) and has no dependency.
+- stateui-components: the `scene3d` controller runs `new SceneLoop<Scene3dTree>(...)` and imports the keys from
+  `@punyts/stateui-game`; `src/shared/scene3d/repeat.ts` imports `readBody` and `readVector`. The loop's browser
+  checks stay in `test/composites/scene3d-play.browser.test.ts`.
+- Workspace: `package.json` workspaces and the `mcp:build` and `edge:build` scripts, `.gitignore`,
+  `docker/Dockerfile`, `infra/aws/deploy.mjs`'s list of repos, CLAUDE.md's table.

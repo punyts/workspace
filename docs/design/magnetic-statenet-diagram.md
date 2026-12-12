@@ -174,7 +174,7 @@ Moving them under a `viewport` needs apps in the page rather than in frames, des
 ## As built
 
 stateui-components:
-- `src/shared/diagram/layoutTree.ts`: `leafBlock`. Tests: `layoutTree.test.ts`.
+- `stateui-2d/src/diagram/layoutTree.ts`: `leafBlock`. Tests: `layoutTree.test.ts`.
 - `components/composites/tree-diagram/`: `card`, `wrapField`, `linksShown`, `box` in `select` and `open`, `layout`, the
   press between the cards, the measuring and the `cards` alias. Tests: `test/composites/tree-diagram.browser.test.ts`,
   `test/catalog.browser.test.ts`, and the time to draw 300 cards in `test/composites/tree-diagram.perf.browser.test.ts`

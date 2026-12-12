@@ -72,7 +72,7 @@ A `repeat3d`'s `row` takes a `group3d` as well as a `mesh`. The group holds mesh
   `src/scene3d.ts` picks the nearest interactive node of the chain. Tests: `src/instances.test.ts` ("group3d rows":
   parts, the cap, placement under groups, a hidden group, one instanced mesh per part, bounds, a removed part).
 - stateui-components: `repeat3d.state.json` (`childComponents` `mesh` and `group3d`, a fourth purpose),
-  `src/shared/drawing/rows.ts` (`GROUP_KINDS` compiles a `group3d`'s children), `src/shared/scene3d/repeat.ts`
+  `stateui-2d/src/drawing/rows.ts` (`GROUP_KINDS` compiles a `group3d`'s children), `src/shared/scene3d/repeat.ts`
   (`REPEAT3D_ROW_KINDS`, `REPEAT3D_MAX_PARTS`, `surplusParts`, `mixedProperties` by place). Tests:
   `src/shared/scene3d/repeat.test.ts` ("a group3d row"), `test/graphics3d.test.ts`,
   `test/composites/scene3d-repeat.browser.test.ts` (bases and heads at their pixels, a press on a head gives the copy).

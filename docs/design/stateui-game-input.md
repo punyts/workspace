@@ -63,8 +63,8 @@ built-in functions" and "A key-binding entry on `scene3d` (`on.key` with the key
   Tests: `src/core/logic/logic.test.ts` ("values: random": the same value for a seed, whole numbers below n, an even
   spread over 4,000 seeds, JSON seeds and `null` for a bad seed or n).
 - stateui-components: `keys` and the event `key` on `scene3d` (`scene3d.state.json`), the key names and the
-  press test in `src/shared/scene3d/keys.ts`, the listener (on the host, in the capture phase), `tabindex` and
-  `aria-keyshortcuts` in `scene3d.controller.ts`; README, "Keys". Tests: `src/shared/scene3d/keys.test.ts`,
+  press test in `stateui-game/src/keys.ts`, the listener (on the host, in the capture phase), `tabindex` and
+  `aria-keyshortcuts` in `scene3d.controller.ts`; README, "Keys". Tests: `stateui-game/src/keys.test.ts`,
   `test/graphics3d.test.ts`, `test/composites/scene3d-events.browser.test.ts` (with the real chunk: keys taken and
   raised, the `on.key` entry, a `$.raised` write per press, the camera left alone by a taken key and moved by another,
   Enter on a proxy button pressing the node, the `tabindex` given back).

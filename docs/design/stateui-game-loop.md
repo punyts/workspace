@@ -98,12 +98,12 @@ rest, and which bodies met.
   leaves the scene. They raise `key` only when `keys` lists them too.
 
 ### Where it runs
-- The step is pure code in stateui-components (`src/shared/play/play.ts`, `PlayWorld`): bodies, held keys and a time
+- The step is pure code in stateui-game (`src/world.ts`, `PlayWorld`): bodies, held keys and a time
   step in, positions, speeds, contacts and rests out. No rotation from collisions, no friction, no rolling, no stacking
   beyond resting on a top: bodies move, stop, bounce or pass. Only the bodies that may move are stepped; the solids that
   stand still sit in a uniform grid per parent (cells about the median size of those solids), so a moving body checks
   only those near it and pairs of still solids are never checked.
-- `SceneLoop` (`src/shared/play/loop.ts`) runs it for the `scene3d` controller: it reads the bodies from the node tree
+- `SceneLoop` (`stateui-game/src/loop.ts`) runs it for the `scene3d` controller: it reads the bodies from the node tree
   on every draw, steps on the animation frame, and gives the renderer each frame's tree through the renderer's own
   `update`, with each body at its position in the game. stateui-3d and its runtime chunk are unchanged.
 - The step is not tied to 3D: a later `drawing` can run the same code.
@@ -125,7 +125,7 @@ rest, and which bodies met.
   apple's record, and a machine whose `after` transition back to its own state drops the next apple.
 
 ## Stages
-1. **F1, the step and one body** (built): `src/shared/play/` with its tests; `play` on `scene3d`, `velocity` and `body`
+1. **F1, the step and one body** (built): `stateui-game/src/` with its tests; `play` on `scene3d`, `velocity` and `body`
    on the 3D nodes; held keys; contacts with node keys; writes at rest, contact and stop.
 2. **F2, copies** (built): `repeat3d` copies as bodies, through their `<-position` and `<-velocity` links, and contacts
    that name the record and the repeat; sphere shapes; a uniform grid, so a board of many standing copies costs little.
@@ -163,16 +163,16 @@ rest, and which bodies met.
 
 ## As built
 - stateui-components:
-  - `src/shared/play/play.ts`: `PlayWorld` (`step`, `settle`, `anyMoves`), its `Grid` and `reach` (box and sphere
+  - `stateui-game/src/world.ts`: `PlayWorld` (`step`, `settle`, `anyMoves`), its `Grid` and `reach` (box and sphere
     shapes), `readBody`, `readBounds`, `geometryHalf`, `turnedHalf`, `sphereRadius`, the limits and vocabularies.
   - `src/shared/scene3d/repeat.ts`: copies with a `body` (`bodyCopy`), their record targets, `stuck`,
     `Repeat3dFeeder.writesNowhere`; `velocity` and `body` in `INSTANCE_PROPERTIES`.
-  - `src/shared/play/loop.ts`: `SceneLoop`.
+  - `stateui-game/src/loop.ts`: `SceneLoop`.
   - `src/shared/shape/interaction3d.json`: `velocity`, `body`, the event `contact`; `src/shared/scene3d/tree.ts` lists
     them in `SHARED_PROPERTIES`.
   - `components/composites/scene3d/scene3d.state.json`: `play`; `scene3d.controller.ts` runs the loop, takes the
     control keys, raises `contact`.
-- Tests: `src/shared/play/play.test.ts` (the step, landing, bounce and pass, bounds, a thin wall at speed, parents,
+- Tests: `stateui-game/src/world.test.ts` (the step, landing, bounce and pass, bounds, a thin wall at speed, parents,
   settling; spheres, copies and the grid), `src/shared/scene3d/repeat.test.ts` ("copies as bodies of the game loop"),
   `test/composites/scene3d-play.browser.test.ts` (with the real chunk: a fall that lands and raises `contact` for an
   `on` entry, a held key, a velocity logic sets and a stop, copies that land and write their records, a bad control

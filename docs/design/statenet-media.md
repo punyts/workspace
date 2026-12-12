@@ -196,10 +196,10 @@ State is about the size of the JPEG, and a 4096-pixel photo decodes in under 200
 
 Files: stateui-app `src/core/images/{types,read,codec}.ts` (the format, `encodeImage`/`encodeBlocks` with `lossy`),
 `src/dom/images/webp.ts` (`webpCodec`), `src/dom/images/{compression,decode}.ts`; stateui-components
-`src/shared/raster/sync.ts` and `components/molecules/paint-field/paint-field.controller.ts`. Tests: stateui-app
+`stateui-2d/src/raster/sync.ts` and `components/molecules/paint-field/paint-field.controller.ts`. Tests: stateui-app
 `src/core/images/lossy.test.ts` (a stand-in codec: fallback, limits, decode checks), `images.test.ts` (metadata beside
 the blocks), `src/dom/images/webp.browser.test.ts` (a 4096 × 2304 photo through Chromium), `decode.browser.test.ts`;
-stateui-components `src/shared/raster/sync.test.ts` (a lossy image's changed blocks written as `webp`).
+stateui-components `stateui-2d/src/raster/sync.test.ts` (a lossy image's changed blocks written as `webp`).
 
 ### As built: R1, byte values
 - **The value.** A string over 1 KiB (`BYTE_VALUE_MIN`) at a byte path is a byte value: `init`, `segments.s<n>.bytes`
@@ -491,7 +491,7 @@ These were built as recommended and accepted as built (owner, 2026-12-01: "Accep
   - No Node compressor: Node has `CompressionStream`, so `streamCompressor` serves both. The agent edge's PNG and JPEG
     decoding is not built.
 - **Stage 3 choices made while building it** (stateui-app `src/core/vector/`, `src/core/geometry/`; stateui-components
-  `image`, `avatar`, `src/shared/drawing/vectorView.ts`), each open to change:
+  `image`, `avatar`, `stateui-2d/src/drawing/vectorView.ts`), each open to change:
   - `convertSvg(text, { path })` gives `{ image, errors }`: a vector image `{ viewBox, children }` of the existing shape
     nodes with their prop names, or refusals. It has its own strict XML reader: no DOCTYPE, entities other than the five
     and character references, or processing instructions. Caps: 1 MiB of text, 5,000 elements and output shapes, 32

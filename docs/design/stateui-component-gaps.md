@@ -351,9 +351,9 @@ same statenet path pattern?" Tiles and files are addressed by statenet path and 
   refund").
 
 ### C3. Charts, sparkline and meter
-- `stateui-components/src/shared/chart/polar.ts`: `buildScatter`, `buildRadar`, `buildHeatmap`, dispatched by
+- `stateui-components/stateui-2d/src/chart/polar.ts`: `buildScatter`, `buildRadar`, `buildHeatmap`, dispatched by
   `buildScene`; `CHART_TYPES` gains the three, `ChartInput.formatX` formats a scatter's x. The drawing tree passes
-  `opacity` and paints the `web` rings. Tests: `src/shared/chart/polar.test.ts`,
+  `opacity` and paints the `web` rings. Tests: `stateui-2d/src/chart/polar.test.ts`,
   `test/composites/chart-types.browser.test.ts`.
 - `components/atoms/meter/` with `src/shared/meter/level.ts`. Tests: `src/shared/meter/level.test.ts`,
   `test/atoms/meter.browser.test.ts`.

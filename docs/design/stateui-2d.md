@@ -1,6 +1,6 @@
 # stateui-2d: the 2D drawing library
 
-Status: designed (2026-12-11), not built.
+Status: built (2026-12-11).
 
 Asked for on 2026-12-08: "What do you think about separating 2D into it's own repo. We can include a whole library of
 shapes, beyond the primitives." The shapes became a data org ([shapes-org.md](shapes-org.md)) and the repo waited for
@@ -59,7 +59,7 @@ stateui-2d imports them from `@punyts/stateui-app/core`. The `SUI-RUN-DRAW` code
 - `stateui-2d` joins the npm `workspaces` after `stateui-app` and before `stateui-components`, so `clone`, `build`,
   `test`, CI and `npm run status` take it. It goes in `.gitignore`, in the `mcp:build` and `edge:build` scripts and in
   the image's build line (`docker/Dockerfile`).
-- The package is `@punyts/stateui-2d`, single quotes, `tsc -p`, Apache-2.0, with `test` and `test:browser`.
+- The package is `@punyts/stateui-2d`, single quotes, built like stateui-3d (`tsc -b tsconfig.build.json`), Apache-2.0, with `test` and `test:browser`.
 - CLAUDE.md's library table gains a row.
 
 ## Rules and Constraints
@@ -75,3 +75,23 @@ stateui-2d imports them from `@punyts/stateui-app/core`. The `SUI-RUN-DRAW` code
 ## Decisions
 
 - The repo exists; the owner created it (2026-12-11). Apache-2.0, as every library (owner, 2026-12-11).
+
+## As built
+
+- `stateui-2d/`: `src/drawing/`, `src/chart/`, `src/paint/`, `src/raster/`, `src/diagram/` as the table above lists, with
+  their tests; `test/harness/fakePaintCanvas.ts` and `test/scheduler.fixture.test.ts` with its fixture and generator.
+  `package.json` exports `.` (the scales and `layoutTree`) and `./*.js`, every module by its path: the runtime
+  bundle keeps a module in the runtime package that imports it, and a barrel would put both renderers in every
+  package. It builds like stateui-3d (`tsc -b tsconfig.build.json`); `vitest.browser.config.ts` runs
+  `svgRenderer.browser.test.ts`. `@punyts/state` is a dev dependency only (`rows.test.ts` binds a store).
+- `drawing/images.ts` holds `readImageBitmap`; `images.ts` and `render.ts` read media from
+  `@punyts/stateui-app/core`.
+- stateui-app: `src/core/media/stored.ts` (`IMAGE_FILE_TYPES`, `MEDIA_ERROR_CODES`, `mediaErrorCode`, `mediaIdentity`,
+  `StoredMedia`, `ReadStoredMedia`), exported from `core`; test `src/core/media/stored.test.ts`.
+- stateui-components: `src/shared/vectorHost.ts` (moved from `drawing/`); the controllers of `chart`, `drawing`,
+  `treeDiagram`, `paintField`, `image`, `carousel`, `avatar`, `avatarGroup`, `mediaPlayer`, `richTextField`,
+  `slideDeck`, `composer`, `fileField` and `scene3d` import `@punyts/stateui-2d/<folder>/<module>.js` or
+  `@punyts/stateui-app/core`; `src/index.ts` no longer exports the scales or `layoutTree`;
+  `test/browserServing.ts` pre-bundles the package for the browser suite.
+- Workspace: `package.json` workspaces and the `mcp:build` and `edge:build` scripts, `.gitignore`,
+  `docker/Dockerfile`, `infra/aws/deploy.mjs`'s list of repos, CLAUDE.md's table.
