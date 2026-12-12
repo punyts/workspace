@@ -12,7 +12,7 @@ RUN npm ci --no-audit --no-fund
 # The runtime of the local embedding model (EDGE_EMBEDDING=local), which the workspace leaves optional: without it
 # semantic search is off. The model itself is fetched on first use into EDGE_MODEL_CACHE
 RUN npm install --no-save --no-audit --no-fund --workspaces=false @huggingface/transformers@4.3.2
-RUN node bin/workspace.mjs run build core expression state state-sync stateui stateui-3d stateui-game stateui-app stateui-2d stateui-components statenet statenet-pg stateui-mcp stateui-pg statenet-server \
+RUN node bin/workspace.mjs run build core expression state state-sync stateui stateui-3d stateui-game stateui-app stateui-2d stateui-folio stateui-components statenet statenet-pg stateui-mcp stateui-pg statenet-server \
     && npm run build:runtime-bundle -w @punyts/stateui-app
 
 FROM node:22-bookworm-slim
