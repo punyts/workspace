@@ -99,8 +99,8 @@ notation (a `sheet-<key>` app with a drawing of every shape, validated on every 
 - No vendor or trademarked icon sets (cloud providers' service icons, network vendors' device icons), and no symbol
   copied from a standard's figures: each shape is our own drawing of what the notation describes.
 - The org is built only by `shapes:build`; a part of seed 6 not made by it fails the seed test.
-- Shapes ship no code. Connectors that follow their shapes, routing and automatic layout are a 2D library's work,
-  designed when it starts.
+- Shapes ship no code. Connectors that follow their shapes, routing and automatic layout are stateui-2d's work,
+  designed in [stateui-2d-connectors.md](stateui-2d-connectors.md).
 
 ## As built
 - statenet: `SEED_OWNERS.shapes` (`src/seed.ts`), `SHAPES_ADDRESS_OWNER` and the org in `LibraryReleases`, the seed

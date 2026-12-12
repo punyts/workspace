@@ -14,7 +14,7 @@ scheduler, transitions and animation, shape drag, the chart's scene, painting, r
 layout. That is about 8,300 lines of code with their unit tests. The components (`drawing`, `chart`, `paint-field`,
 `tree-diagram`, the `draw*` and shape atoms) stay in stateui-components as their controllers, which import the library.
 Connector routing, automatic layout and snapping, the work [shapes-org.md](shapes-org.md) held back for this repo, are
-written here from the start.
+not part of the split; they are designed in [stateui-2d-connectors.md](stateui-2d-connectors.md).
 
 The library is browser code (canvas and SVG) and is not a lazy chunk: drawing is in the runtime bundle today and stays
 there, so `test/bundleSize.test.ts` in stateui-components still counts it.
