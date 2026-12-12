@@ -131,9 +131,11 @@ selector, styles selector, handful of themes", "Something to allow variation".
   Both change the whole app, so a second window follows.
 - `accent` (`theme`, `one` to `five`) recolours the slides' accent from the theme's own chart colours, so the
   choices stay in the theme's palette and change with it. It is a property, so it syncs like `active`.
-- The panel stays inside the row the previous slide sizes and scrolls there; labels sit beside their choices when it is
-  wide enough, its controls shrink on a short stage, and a tall or narrow stage (aspect ratio under 1.1 or under 40rem)
-  gives it its own row under the slides.
+- The panel is one box, its controls kept together at one size: it sits beside the previous slide while it fits in the
+  width and height there, and moves under the slides when it does not (owner, 2026-12-11). The controller measures
+  with a ResizeObserver and writes `lookBelow`; the box's size does not depend on where it is, so it cannot flip back.
+- Without room for the notes beside the current slide (a stage under 48rem wide or of aspect ratio under 0.9), the
+  notes fall under the slide, 13rem tall, and the slide takes the stage's width (owner, 2026-12-11).
 - A clip moved to by a key or a click plays at once; one moved to from another window may wait for a press, as
   browsers refuse sound before a gesture.
 
