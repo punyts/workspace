@@ -1,0 +1,627 @@
+# Catalog: information, finance, real estate, professional services
+
+Status: research (2026-12-12).
+
+This catalog lists the canned businesses of [business-blocks.md](../design/business-blocks.md) for NAICS sectors 51
+(information), 52 (finance and insurance), 53 (real estate, rental and leasing), 54 (professional, scientific and
+technical services) and 55 (management of companies): the kinds a sole proprietor, small or mid-size organization runs
+and that software serves. Apps use the shared codes of the catalog and `+name` for industry apps; subjects and
+screens are named as they are in `statenet/seed/4` today; missing models are written without a scope where the
+subject is obvious from the business. Regulated levels are those of the design's "Regulated data" table, and every rule
+named is a warning setup shows, never a compliance claim. Establishment counts are US employer establishments from the
+Census County Business Patterns 2023 (NAICS 2017 codes), read through a secondary aggregator (see Sources); they leave
+out nonemployer sole proprietors, who are the majority in most of these industries. "Unverified" marks a claim the
+sources did not settle. Large carriers, banks, broker-dealers and insurers are out of scope: they run core systems no
+canned business replaces.
+
+## Businesses
+
+Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonProfit, gov = government, rg = researchGroup.
+
+| id | business | NAICS | forms | apps | library subjects | missing models | level | US establishments | priority |
+|---|---|---|---|---|---|---|---|---|---|
+| `softwareCompany` | Software or SaaS company: sells software by subscription, supports customers, ships releases | 511210 (2022: 513210), 518210 | solo small ent | FIN CRM SUBS DESK WORK PEOPLE MKT MAIL DOCS +releases | `business.subscription`, `business.support`, `business.project`, `business.customerRelationship`, `industry.software.betaProgram`, `industry.software.connection` | release, incident, statusComponent, featureFlag, apiKey, dpaAgreement | P1 (GDPR or CCPA on customer data, DPA to customers; P2 when customers ask for SOC 2) | 18,425 (511210); 18,544 (518210) | 1 |
+| `itServicesMsp` | IT services and managed service provider: supports client devices and networks on contract | 541512, 541513, 541519 | solo small ent | DESK FIELD ASSET SUBS FIN CRM WORK PEOPLE DOCS INV +managedServices | `business.support`, `common.asset`, `business.subscription`, `business.workEffort`, `common.agreement` | managedDevice, monitoringAlert, serviceContract (block hours), slaPolicy, credentialEntry | P2 (holds client admin credentials; clients' own Safeguards Rule vendor oversight) | 58,113 (541512) | 2 |
+| `webAgency` | Web and digital agency or dev shop: builds sites and apps for clients by project or retainer | 541511, 541430 | solo small | CRM WORK DOCS FIN PEOPLE DESK SUBS +engagements | `industry.professionalServices` (engagement, rateCard, utilization), `business.project`, `business.workEffort`, `business.invoice` | proposal (salesQuote), changeRequest, retainer, hostingPlan | P0 | 68,051 (541511) | 1 |
+| `publisher` | Publisher of a newspaper, magazine, newsletter or books, print or online | 511110, 511120, 511130, 519130 (2022: 513110–513130, 516210) | solo small np ent | FIN CRM SUBS SHOP MKT MAIL DOCS WORK PEOPLE +editorial | `science.publication`, `common.document`, `business.subscription`, `business.marketing`, `common.media` | issue, contentItem, contributorPayment, rightsGrant, adInsertion, royaltyStatement | P1 (subscriber data, automatic renewal laws, CAN-SPAM; COPPA if aimed at children) | 21,830 (four codes) | 2 |
+| `mediaProducer` | Podcast, video or film producer and recording studio: makes shows for clients or its own channel | 512110, 512240 (2022 podcasting: 516210, unverified) | solo small | FIN CRM WORK DOCS PEOPLE MKT BOOK +production | `common.media`, `common.event`, `business.project`, `common.agreement` | show, episode, shoot, callSheet, talentRelease, sponsorship, distributionTarget | P0 (talent releases; P1 with real data) | 17,366 (512110); 2,131 (512240) | 2 |
+| `photoStudio` | Photographer or videographer studio: sessions, contracts, proofing galleries and print sales | 541921, 541922 | solo small | BOOK CRM DOCS FIN SHOP MKT +clientGallery | `common.media`, `common.agreement`, `business.order`, `business.product` | sessionPackage, proofSelection, galleryAccess, modelRelease | P0 (model releases; minors flag on images) | 16,504 (two codes) | 2 |
+| `internetServiceProvider` | Small or rural internet service provider (fiber, cable or fixed wireless) | 517311, 517919 (2022: 517111, 517112, 517810) | small ent | FIN CRM SUBS DESK FIELD ASSET INV +network | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.shipment` | serviceAddress, coverageArea, cpeDevice, ipAssignment, outage | P1 (FCC broadband labels and data collection filings; CPNI rules only if it sells voice, see Notes; CALEA, unverified) | small ISPs unverified; 28,618 (517311, all wired carriers) | 3 |
+| `insuranceAgency` | Independent insurance agency or broker: places policies with carriers, renews, earns commission | 524210, 524291 | solo small ent | FIN CRM DOCS MAIL MKT DESK LOG +policyAdmin | `industry.insurance.policy`, `industry.insurance.claim`, `industry.insurance.underwriting`, `business.customerRelationship`, `common.agreement` | carrier, carrierAppointment, commissionStatement, certificateOfInsurance, producerLicense | P2 (GLBA privacy, state insurance data security laws, producer licensing and CE, E&O) | 133,728 (524210) | 2 |
+| `financialAdviser` | Independent financial adviser (RIA): client households, accounts and fee billing; records only, no advice features | 523930, 523920 | solo small | FIN CRM DOCS MAIL LOG +clientPortfolios | `industry.finance.account`, `industry.finance.position`, `industry.finance.transaction`, `common.party` (householdMembership) | custodian, feeSchedule, advisoryFeeBill, complianceReview, personalTradeReport | P2 (SEC books and records rule 204-2, Reg S-P, GLBA; state RIA rules) | 23,359 (523930); 44,443 (523920, includes funds) | 2 |
+| `bookkeepingTaxFirm` | Bookkeeping, payroll and tax preparation firm: monthly books and yearly returns for clients | 541213, 541219, 541214 | solo small | FIN CRM DOCS DESK SUBS WORK MAIL +practice | `industry.professionalServices.engagement`, `business.workEffort`, `common.document`, `common.agreement`, `business.subscription` | recurringJob, documentRequest, taxReturnJob, efileSubmission, disclosureConsent | P2 (FTC Safeguards Rule written security plan, IRC 7216 consent, PTIN) | 76,461 (541213, 541219); 5,556 (541214) | 2 |
+| `cpaFirm` | Accounting (CPA) firm: audits, reviews, tax and advisory work | 541211 | solo small ent | FIN CRM DOCS WORK PEOPLE MAIL SUBS +practice +engagements | `industry.professionalServices`, `business.workEffort`, `common.document`, `business.accounting` (client trial balances) | workpaper, pbcRequest, independenceConfirmation, reviewSignOff, cpeCredit | P2 (AICPA independence, state board licensing, peer review and CPE, Safeguards Rule, IRC 7216) | 55,052 | 2 |
+| `communityLender` | Credit union or community lender (records): member accounts, loan applications and servicing | 522130, 522291 | small np ent | FIN CRM DOCS DESK LOG MKT +loanOrigination +loanServicing | `industry.finance.account`, `industry.finance.transaction`, `business.payment` | loanApplication, loan, amortizationLine, collateral, adverseActionNotice, delinquencyEvent | P2 (GLBA, FCRA, ECOA and Reg B, TILA, BSA/AML, NCUA or state exams) | 19,605 (522130); 12,106 (522291) | 3 |
+| `mortgageBroker` | Mortgage broker: takes applications, shops lenders, manages conditions to closing | 522310 | solo small | CRM DOCS MAIL LOG FIN MKT +loanOrigination | `business.customerRelationship`, `common.agreement`, `common.document` | loanApplication, loanCondition, rateLock, lenderSubmission, disclosureEvent, compensationPlan | P2 (SAFE Act NMLS licensing, TRID timing, FCRA, ECOA, Safeguards Rule; HMDA by volume) | 9,792 | 2 |
+| `realEstateBrokerage` | Real estate brokerage: agents list and sell property, the broker supervises deals and splits commission | 531210 | solo small ent | CRM MKT DOCS FIN MAIL LOG BOOK +listings +trust | `industry.realEstate.listing`, `industry.realEstate.property`, `business.customerRelationship`, `common.agreement` | realEstateTransaction, offer, commissionSplit, earnestMoneyDeposit, agentLicense | P2 if it holds earnest money (state trust rules); otherwise P1 (fair housing advertising, RESPA section 8, TCPA) | 163,894 | 1 |
+| `propertyManager` | Property manager for owners: leases, rent, maintenance and owner statements | 531311, 531312 | small ent | FIN CRM WORK DOCS FIELD DESK +leasing +owners +trust | `industry.realEstate` (all four), `business.invoice`, `business.payment`, `business.procurement` (supplier), `business.accounting` | rentalApplication, screeningResult, securityDeposit, managementAgreement, ownerStatement, ownerDistribution, unitInspection, leaseNotice | P2 (FCRA adverse action, deposits by state, fair housing, trust accounts) | 60,818 (531311, unverified secondary) | 2 |
+| `landlord` | Individual landlord with a few units: the property manager at solo scale, with no owners app | 531110 | solo small household | FIN DOCS MAIL +leasing | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.realEstate.maintenance`, `business.payment` | rentalApplication, securityDeposit, leaseNotice | P1 (FCRA when screening, deposit rules by state) | 74,459 (531110, employer only) | 1 |
+| `selfStorage` | Self-storage facility: unit rentals, auto-pay, gate access, lien sales | 531130 | small ent | FIN CRM POS DOCS SUBS ASSET +spaceRentals | `industry.realEstate.property` (unit), `industry.realEstate.lease`, `common.place`, `business.subscription` | accessCredential, lienNotice, lienSale, protectionPlan | P1 (state self-storage lien laws: notice content, delivery and sale timing; PCI) | 18,564 | 2 |
+| `coworkingSpace` | Coworking space: desk and office memberships, meeting-room bookings | 531120 | small | SUBS BOOK CRM FIN DESK DOCS POS +spaceRentals | `business.subscription`, `common.place`, `common.membership`, `industry.realEstate.property` | spaceReservation, accessCredential, guestPass | P0 | unverified (inside 34,559 for 531120) | 2 |
+| `equipmentRental` | Equipment, tool and party rental: rental contracts, availability, delivery and returns | 532412, 532490, 532310, 532289 | solo small ent | FIN CRM INV ASSET FIELD DOCS POS SHOP +rentals | `common.asset`, `business.order`, `business.pricing`, `business.shipment`, `science.instrument` (booking) | rentalContract, rentalLine, assetReservation, conditionReport, rentalDeposit | P0 (PCI; ID copies sensitive) | 23,789 (four codes) | 2 |
+| `carRental` | Independent car or van rental | 532111 | small | FIN CRM ASSET FIELD DOCS POS +rentals | `common.asset`, `business.order`, `business.pricing` | vehicle, driverVerification, rentalContract, conditionReport, tollCharge | P1 (driver licence data, damage waiver disclosures by state, unverified; PCI) | 9,548 | 3 |
+| `vacationRentalHost` | Short-term or vacation rental host or manager: bookings across channels, cleaning turnovers, occupancy tax | 531110 (also 721199) | solo small | BOOK FIN CRM MAIL FIELD DOCS +stays | `industry.hospitality.reservation`, `industry.hospitality.room`, `industry.hospitality.stay`, `business.pricing` | channelListing, calendarFeed, seasonalRate, occupancyTaxFiling, strPermit | P1 (local permits, occupancy taxes, guest ID) | unverified | 2 |
+| `lawFirm` | Law firm: intake, conflicts, matters, time and billing, client trust | 541110 | solo small ent | FIN CRM WORK DOCS MAIL +matters +trust | `industry.legal` (all four), `business.workEffort`, `business.invoice`, `business.payment`, `common.agreement` | trustLedger, retainer, expenseEntry, legalEngagement | P2 (Rule 1.15 trust accounting, confidentiality and privilege) | 165,491 | 2 |
+| `titleCompany` | Title, escrow and settlement company, including notaries: title search, closing, escrow disbursement | 541191, 541120 | solo small ent | FIN CRM DOCS LOG MAIL +closings +trust | `industry.realEstate.property`, `common.agreement`, `common.document`, `business.payment` | titleOrder, titleCommitment, curativeItem, settlementStatement, wireInstruction, recording, notarialAct | P2 (escrow trust reconciliation, GLBA, RESPA, wire fraud controls, notary journal rules by state) | 9,825 (541191); notaries unverified | 3 |
+| `architectureFirm` | Architecture firm: design projects by phase, fees by phase, drawings, RFIs and submittals | 541310, 541320 | solo small ent | FIN CRM WORK DOCS PEOPLE +engagements +designProjects | `industry.professionalServices`, `business.project`, `business.workEffort`, `industry.construction` (inspection, changeOrder) | projectPhase, drawingSheet, sheetRevision, rfi, submittal, transmittal | P0 (licensure as a credential) | 22,805 (541310) | 2 |
+| `engineeringFirm` | Engineering or surveying firm: civil, structural or MEP design, field surveys, stamped deliverables | 541330, 541370 | solo small ent | FIN CRM WORK DOCS PEOPLE FIELD +engagements +designProjects | `industry.professionalServices`, `business.project`, `industry.construction`, `common.place` | projectPhase, drawingSheet, rfi, submittal, surveyPoint, plat | P0 (PE and surveyor licensure, seals) | 63,233 (541330); 7,288 (541370) | 2 |
+| `homeInspector` | Home or building inspector: books inspections, inspects on site, delivers a photo report | 541350 | solo small | BOOK FIELD DOCS FIN CRM +inspectionReports | `industry.construction.inspection`, `industry.publicSector.inspection`, `common.media`, `common.agreement` | inspectionFinding, reportTemplate, preInspectionAgreement | P0 (state licensing in many states, unverified) | 7,496 | 2 |
+| `marketingAgency` | Marketing, advertising or PR agency: client campaigns, content, approvals, reports | 541810, 541820, 541613 | solo small ent | CRM WORK DOCS FIN PEOPLE MKT MAIL +engagements +clientCampaigns | `business.marketing`, `industry.professionalServices`, `business.project`, `common.media` | brief, creativeAsset, mediaPlan, insertionOrder, clientReport | P1 (processes clients' contact lists: CAN-SPAM, TCPA, GDPR processor terms) | 76,416 (three codes) | 1 |
+| `managementConsultancy` | Management or HR consultancy: proposals, engagements, staffing, deliverables | 541611, 541612, 541618 | solo small ent | CRM WORK DOCS FIN PEOPLE MAIL +engagements | `industry.professionalServices` (all three), `business.project`, `business.workEffort`, `business.invoice` | proposal, changeRequest, engagementBudget | P0 | 104,494 (541611) | 1 |
+| `translationAgency` | Translation and interpreting agency: quotes by word count, linguist assignments, interpreting bookings | 541930 | solo small | CRM WORK FIN DOCS PEOPLE BOOK BUY +translationJobs | `business.humanResources` (partySkill), `business.workEffort`, `business.procurement` (supplier) | translationJob, languagePair, wordCountAnalysis, termEntry, interpretingAssignment | P1 (confidential client documents; P4 when medical interpreting under a BAA) | 2,801 | 3 |
+| `freelanceDesigner` | Freelance graphic designer or creative: proposals, projects, time, invoices | 541430, 541490 | solo | CRM WORK DOCS FIN +engagements | `industry.professionalServices.engagement`, `business.workEffort`, `business.invoice`, `common.media` | proposal, retainer | P0 | 15,828 (541430, employer only) | 1 |
+| `interiorDesigner` | Interior designer: design fees plus purchasing furniture and finishes for clients | 541410 | solo small | CRM WORK DOCS FIN BUY INV +engagements +designProjects | `industry.professionalServices`, `business.procurement`, `business.product`, `business.order` | specificationItem, clientSelectionApproval, markupRule | P0 (sales tax on resold goods; licensing in a few states, unverified) | 16,797 | 2 |
+| `testingLab` | Research or testing lab: samples, protocols, runs, results and certificates of analysis | 541380, 541715 | small rg ent | FIN INV PEOPLE LOG DOCS CRM BUY ASSET +bench +samples +labTesting | `science.sample`, `science.assay`, `science.protocol`, `science.instrument`, `science.measurement`, `science.material`, `science.investigation` | testMethod, testOrder, resultRelease, coaReport, qcRun, proficiencyTest | P1 (ISO/IEC 17025, OSHA lab standard); P3 for GLP; P4 for clinical (CLIA) | 7,463 (541380); 12,929 (541715) | 2 |
+| `vetClinic` | Veterinary clinic: appointments, patient records, treatments, pharmacy and controlled drugs | 541940 | solo small ent | FIN INV POS CRM PEOPLE BOOK LOG DOCS MAIL +vetChart | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `personal.pets`, `personal.health`, `business.inventory` | animalPatient, soapNote, prescription, controlledSubstanceEntry, vaccineCertificate, treatmentEstimate | P1 (DEA records and biennial inventory, state records retention; not HIPAA) | 34,296 | 2 |
+| `holdingCompany` | Holding company with subsidiaries: entities, ownership, intercompany and consolidated statements | 551112, 551114 | small ent | FIN PEOPLE DOCS +consolidation | `business.accounting`, `common.party` (partyRelationship, enterpriseParty), `universal.quantity` (exchangeRate), `business.budget` | legalEntity, ownershipStake, intercompanyTransaction, eliminationRule, consolidationRun, allocationRule | P1 | 6,582 (551112); 42,331 (551114) | 2 |
+
+34 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
+`freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
+already holds `industry.professionalServices` and `industry.realEstate`, and they run on P0 or P1 (the brokerage holding
+earnest money needs `+trust` and P2). The law firm, property manager, insurance agency and tax firms are common and well
+covered by the library but wait on P2.
+
+## Industry apps
+
+Screen status: `has:` a component part in `statenet/seed/4/component/`; `pattern:` a new universal pattern of
+[screens.md](screens.md) "Pattern gaps" (`listReport`, `objectPage`, `transactionEntry`, `worklist`, `overview`,
+`analyticalList`, `report`, `taskList`, `reconcile`, `mapList`, `mobileTask`); `missing`: neither. List, detail and form
+screens over any model also come from `universal.collection` and `universal.composed`.
+
+### +releases
+Plans and ships a software product: roadmap, releases and notes, incidents and a status page, beta waitlists,
+integrations and feature requests. Users: `softwareCompany`.
+- roadmap — gantt — has: `business.project.milestoneTimeline`
+- releases — list report — pattern: listReport
+- release notes — document view — has: `common.document.reader`
+- feature requests — kanban — has: `business.support.feedbackBoard`
+- beta waitlist — list report — has: `industry.software.betaProgram.waitlist`
+- integrations — list report — has: `industry.software.connection.connectionList`
+- incidents — worklist — pattern: worklist
+- status page — overview — missing
+
+Models: `business.project.milestone`, `business.support.feedback`, `industry.software.betaProgram.waitlistEntry`,
+`industry.software.connection.connection`; missing release, releaseNote, incident, statusComponent, featureFlag.
+
+### +managedServices
+Runs IT for clients on contract: managed devices per client site, monitoring alerts into tickets, block hours and SLAs,
+site documentation, a credential vault. Users: `itServicesMsp`.
+- client contracts — list report — has: `common.agreement.agreementsList`
+- devices — list report — has: `common.asset.register`
+- device page — object page — pattern: objectPage (history from `common.asset.assetHistory`)
+- alerts and tickets — worklist — has: `business.support.caseQueue`
+- SLA dashboard — overview — has: `business.support.slaDashboard`
+- block hours used — analytical list — has: `business.subscription.usageChart`
+- site documentation — document view — has: `common.document.library`
+- network diagram — hierarchy view — has: `universal.relationship.relationshipGraph`
+- credential vault — list report — missing (values kept in `$.server`, reads logged)
+
+Models: `common.asset.asset`, `common.asset.assetEvent`, `business.support.supportCase`,
+`business.subscription.usageRecord`, `common.agreement.agreement`; missing managedDevice, monitoringAlert,
+serviceContract, slaPolicy (also missing for DESK), credentialEntry.
+
+### +engagements
+Sells and delivers client work: proposals, statements of work, rate cards, deliverables, staffing, utilization, budget
+against actual, change requests, retainers. Users: `webAgency`, `marketingAgency`, `managementConsultancy`,
+`freelanceDesigner`, `interiorDesigner`, `architectureFirm`, `engineeringFirm`, `cpaFirm`.
+- engagements — list report — has: `industry.professionalServices.engagement.engagementList`
+- engagement page — object page — has: `industry.professionalServices.engagement.engagementDetail`
+- proposal builder — transaction entry — pattern: transactionEntry
+- deliverables — kanban — has: `industry.professionalServices.engagement.deliverableBoard`
+- deliverable dates — calendar — has: `industry.professionalServices.engagement.deliverableCalendar`
+- rate cards — settings — has: `industry.professionalServices.rateCard.rateCardEditor`
+- staffing — gantt — has: `industry.professionalServices.utilization.staffingTimeline`
+- utilization — analytical list — has: `industry.professionalServices.utilization.utilizationChart`
+- timesheet — transaction entry — has: `business.workEffort.timesheet`
+- budget against actual — report — has: `business.budget.varianceChart`
+- change requests — worklist — has: `universal.rule.approvalInbox`
+
+Models: `industry.professionalServices.engagement` (engagement, statementOfWork, sowSummary, deliverable),
+`rateCard` (rateCard, roleRate), `utilization` (staffingAssignment, utilization), `business.workEffort.timeEntry`;
+missing proposal (the finance app's salesQuote), changeRequest, retainer, engagementBudget.
+
+### +editorial
+Plans and produces published content: editorial calendar, assignments, manuscripts through review, issues,
+contributors and their payments, rights, and royalty statements for books. Users: `publisher`.
+- editorial calendar — calendar — has: `common.event.eventCalendar`
+- story board — kanban — has: `science.publication.manuscriptBoard`
+- manuscript — document view — has: `common.document.editor`
+- versions — document view — has: `common.document.compare`
+- contributors — list report — has: `science.publication.authorList`
+- submissions — gantt — has: `science.publication.submissionTimeline`
+- issue plan (flatplan) — missing
+- contributor payments — list report — pattern: listReport
+- rights and permissions — list report — pattern: listReport
+- royalty statements — report — pattern: report
+
+Models: `science.publication` (manuscript, submission, peerReview, authorship), `common.document`; missing issue,
+contentItem, contributorPayment, rightsGrant, adInsertion, royaltyContract, royaltyStatement.
+
+### +production
+Produces shows and shoots: shows and episodes, shoot schedule, call sheets, media assets and review, talent and
+location releases, sponsorships and ad reads, distribution. Users: `mediaProducer`.
+- productions — kanban — has: `business.workEffort.taskBoard`
+- shoot schedule — calendar — has: `common.event.eventCalendar`
+- call sheet — document view — missing
+- asset library — card list — has: `common.media.gallery`
+- review and playback — document view — has: `common.media.player`
+- releases — document view — has: `common.agreement.signaturePanel`
+- sponsorships — list report — pattern: listReport
+- distribution checklist — task list — pattern: taskList
+
+Models: `common.media` (album, mediaItem), `common.event` (event, participation), `common.agreement`,
+`business.project`; missing show, episode, shoot, callSheet, talentRelease (on `common.consent`), sponsorship,
+distributionTarget.
+
+### +clientGallery
+Delivers a photo session: client galleries, proof selection, album design, downloads and print sales. Users:
+`photoStudio`.
+- upload — wizard — has: `common.media.uploader`
+- client gallery — card list — has: `common.media.gallery`
+- proof selection — card list — missing (favorites and selection limits)
+- album design — kanban — has: `common.media.albumBoard`
+- packages — card list — has: `business.subscription.planComparison`
+- print shop — card list — has: `business.product.catalogGrid`
+- checkout — checkout — has: `business.order.checkoutWizard`
+
+Models: `common.media`, `business.order`, `business.product`, `common.agreement`; missing sessionPackage,
+proofSelection, galleryAccess, modelRelease.
+
+### +network
+Runs a small ISP's service: coverage and serviceability, subscribers at service addresses, customer equipment,
+provisioning, installs, outages and usage. Users: `internetServiceProvider`.
+- coverage map — map — has: `common.place.placeMap`
+- serviceability check — wizard — has: `universal.composed.wizard`
+- subscribers — list report — has: `business.subscription.subscriptionsList`
+- customer equipment — list report — has: `common.asset.register`
+- provisioning queue — worklist — pattern: worklist
+- install schedule — calendar — has: `business.shipment.dispatchBoard`
+- outages — map — has: `industry.publicSector.caseManagement.requestMap`
+- usage — analytical list — has: `business.subscription.usageChart`
+- IP address pools — list report — missing
+
+Models: `business.subscription` (subscription, usageRecord), `common.asset`, `common.place`, `business.support`;
+missing serviceAddress, coverageArea, cpeDevice, ipAssignment, outage, broadbandLabel.
+
+### +policyAdmin
+Agency management: clients and households, policies across carriers, quotes marketed to carriers, renewals,
+certificates of insurance, commission reconciliation, claims follow-up, producer licences. Users: `insuranceAgency`.
+- clients — overview — has: `business.customerRelationship.customerOverview`
+- policies — list report — has: `industry.insurance.policy.policyList`
+- policy page — object page — has: `industry.insurance.policy.policyDetail`
+- premium schedule — report — has: `industry.insurance.policy.premiumSchedule`
+- quote marketing — kanban — has: `industry.insurance.underwriting.submissionPipeline`
+- carrier quote comparison — report — has: `business.procurement.quoteComparison` (through a lens)
+- renewals — calendar — has: `common.agreement.renewalCalendar`
+- certificates of insurance — document view — missing
+- commission statements — reconciliation — pattern: reconcile
+- claims — kanban — has: `industry.insurance.claim.claimBoard`
+- producer licences — calendar — has: `industry.publicSector.license.renewalCalendar` (through a lens)
+
+Models: `industry.insurance.policy` (policy, coverage, premiumInstallment), `industry.insurance.claim` (claim,
+claimSummary, adjusterAssignment), `industry.insurance.underwriting` (submission, riskAssessment); missing carrier,
+carrierAppointment, commissionStatement, commissionLine, certificateOfInsurance, producerLicense (as
+`common.compliance` credential).
+
+### +clientPortfolios
+Keeps an adviser's client records: households, accounts and holdings imported from custodians, valuations, fee billing
+on assets under management, compliance reviews. It holds no recommendations, rebalancing or trading. Users:
+`financialAdviser`.
+- households — object page — pattern: objectPage
+- accounts — list report — has: `industry.finance.account.accountList`
+- account page — object page — has: `industry.finance.account.accountDetail`
+- holdings — list report — has: `industry.finance.position.holdings`
+- allocation — report — has: `industry.finance.position.allocation`
+- valuation history — report — has: `industry.finance.position.valuationHistory`
+- transactions — list report — has: `industry.finance.transaction.transactionList`
+- statements — document view — has: `industry.finance.transaction.statementView`
+- custodian import — import and mapping — has: `universal.collection.importExport`
+- fee billing run — wizard — has: `universal.composed.wizard`
+- compliance reviews — worklist — has: `universal.rule.approvalInbox`
+
+Models: `industry.finance.account` (account, accountHolder), `industry.finance.position` (position, instrument,
+valuation, holdingSummary), `industry.finance.transaction` (transaction, statement),
+`common.membership.householdMembership`; missing custodian, feeSchedule, advisoryFeeBill, complianceReview,
+personalTradeReport, clientProfile (sensitive).
+
+### +practice
+Runs an accounting or tax practice's client work: recurring jobs per period, due dates, document requests and uploads,
+organizers, e-file status, signature authorizations, disclosure consents; for CPA firms, workpapers, review sign-off and
+independence. Users: `bookkeepingTaxFirm`, `cpaFirm`.
+- clients — overview — has: `business.customerRelationship.customerOverview`
+- jobs by period — kanban — has: `business.workEffort.taskBoard`
+- due dates — calendar — has: `industry.legal.filing.deadlineCalendar` (through a lens)
+- document requests — worklist — missing
+- client upload — wizard — has: `common.media.uploader`
+- organizer — wizard — has: `universal.composed.wizard`
+- engagement letters — list report — has: `common.agreement.agreementsList`
+- e-file authorization signing — document view — has: `common.agreement.signaturePanel`
+- e-file status — list report — pattern: listReport
+- workpapers — document view — has: `common.document.library`
+- review sign-off — worklist — has: `universal.rule.approvalInbox`
+- independence confirmations — task list — pattern: taskList
+
+Models: `industry.professionalServices.engagement`, `business.workEffort` (workEffort, assignment, timeEntry),
+`common.document`, `common.agreement`, `universal.timePeriod.recurrence`; missing recurringJob, documentRequest,
+taxReturnJob, efileSubmission, disclosureConsent (IRC 7216, on `common.consent`), workpaper, independenceConfirmation.
+
+### +loanOrigination
+Takes a loan from application to closing: application, borrower file, conditions, disclosures and their dates, rate
+locks, lender submissions, adverse action notices, compensation. Users: `mortgageBroker`, `communityLender`.
+- pipeline — kanban — has: `industry.insurance.underwriting.submissionPipeline` (generic stages; a lens)
+- application — wizard — has: `universal.composed.wizard`
+- borrower file — object page — pattern: objectPage
+- conditions — task list — pattern: taskList
+- disclosure dates — gantt — has: `universal.status.stepper`
+- rate locks — list report — pattern: listReport
+- closing calendar — calendar — has: `common.event.eventCalendar`
+- adverse action notice — document view — has: `universal.docs.letter`
+- compensation — report — pattern: report
+
+Models: `common.party`, `common.document`, `common.agreement`; missing loanApplication, borrower (party role),
+loanCondition, rateLock, disclosureEvent, lenderSubmission, adverseActionNotice, hmdaRecord.
+
+### +loanServicing
+Services loans after funding: loan records, amortization schedules, payment posting, delinquency, collection notes,
+member account statements. Users: `communityLender`.
+- loans — list report — pattern: listReport
+- loan page — object page — pattern: objectPage
+- amortization schedule — report — pattern: report
+- post payments — transaction entry — has: `business.payment.applyPayment`
+- delinquency — analytical list — has: `business.invoice.agingChart`
+- collection notes — activity view — has: `universal.note.notesThread`
+- member accounts — list report — has: `industry.finance.account.accountList`
+- statements — document view — has: `industry.finance.transaction.statementView`
+
+Models: `industry.finance.account`, `industry.finance.transaction`, `business.payment`; missing loan, amortizationLine,
+collateral, delinquencyEvent, collectionActivity.
+
+### +listings
+Runs a brokerage's deals: listings, showings, transactions from offer to close with a checklist, commission splits, the
+agent roster with licences. Users: `realEstateBrokerage`.
+- listings — card list — has: `industry.realEstate.listing.listingCards`
+- listing map — map — has: `industry.realEstate.listing.listingMap`
+- showings — calendar — has: `industry.realEstate.listing.showingCalendar`
+- showing feedback — list report — has: `industry.realEstate.listing.showingList`
+- transactions — kanban — has: `business.customerRelationship.pipelineBoard`
+- transaction checklist — task list — pattern: taskList
+- offers — list report — pattern: listReport
+- commission splits — report — missing
+- agent licences — list report — has: `industry.publicSector.license.licenseList` (through a lens)
+
+Models: `industry.realEstate.listing` (unitListing, showing), `industry.realEstate.property` (property, building,
+unit), `business.customerRelationship`; missing realEstateTransaction, offer, commissionSplit (with the payroll
+commissionPlan), earnestMoneyDeposit (on trustLedger), agentLicense (a credential).
+
+### +leasing
+Rents residential units: properties and units, applications and screening, leases, rent, deposits, notices,
+maintenance, move-in and move-out inspections. Named "leasing" in [businesses.md](businesses.md). Users:
+`propertyManager`, `landlord`.
+- properties — list report — has: `industry.realEstate.property.propertyList`
+- property page — object page — has: `industry.realEstate.property.propertyDetail`
+- property map — map — has: `industry.realEstate.property.propertyMap`
+- units — kanban — has: `industry.realEstate.property.unitBoard`
+- applications — worklist — missing
+- screening result — object page — missing
+- leases — list report — has: `industry.realEstate.lease.leaseList`
+- lease page — object page — has: `industry.realEstate.lease.leaseDetail`
+- tenants — list report — has: `industry.realEstate.lease.tenantList`
+- rent calendar — calendar — has: `industry.realEstate.lease.rentCalendar`
+- maintenance requests — kanban — has: `industry.realEstate.maintenance.requestBoard`
+- work order — object page — has: `industry.realEstate.maintenance.workOrderDetail`
+- vendor schedule — calendar — has: `industry.realEstate.maintenance.vendorSchedule`
+- move-in and move-out inspection — mobile task — pattern: mobileTask
+- deposit return letter — document view — has: `universal.docs.letter`
+
+Models: `industry.realEstate` (property, building, unit, tenant, lease, leaseSummary, rentCharge, maintenanceRequest,
+workOrder, vendorVisit); missing rentalApplication, screeningResult, securityDeposit, unitInspection, leaseNotice.
+
+### +owners
+Serves the owners a manager works for: management agreements, monthly owner statements, distributions, the owner
+portal. Users: `propertyManager`.
+- owners — list report — has: `common.party.directory`
+- management agreements — list report — has: `common.agreement.agreementsList`
+- owner statement — document view — has: `business.invoice.statement`
+- distribution run — wizard — has: `universal.composed.wizard`
+- owner portal — overview — pattern: overview
+
+Models: `common.party`, `common.agreement`, `business.payment.payout`; missing managementAgreement, ownerStatement,
+ownerDistribution.
+
+### +trust
+Holds money for others: trust accounts, a ledger per client (or owner, or file), deposits and disbursements, a
+three-way reconciliation of bank, trust journal and the sum of client ledgers, approvals before any disbursement.
+Users: `lawFirm`, `titleCompany`, `propertyManager`, `realEstateBrokerage`.
+- trust accounts — list report — pattern: listReport
+- client ledger — register — has: `business.accounting.ledger`
+- trust entry — transaction entry — has: `business.accounting.entryForm`
+- bank reconciliation — reconciliation — has: `business.accounting.bankReconciliation`
+- three-way reconciliation — reconciliation — missing
+- disbursement approvals — worklist — has: `universal.rule.approvalInbox`
+- trust report — report — pattern: report
+
+Models: `business.accounting` (ledgerAccount, journalEntry, journalLine, bankStatementLine, cashEntry); missing
+trustAccount, trustEntry, trustReconciliation (the *`business.accounting.trustLedger`* of businesses.md).
+
+### +matters
+The law firm's work: matters and parties, conflict checks, docket and deadlines, legal time, pre-bills and invoices.
+Named "matters" in [businesses.md](businesses.md). Users: `lawFirm`.
+- matters — list report — has: `industry.legal.matter.matterList`
+- matter board — kanban — has: `industry.legal.matter.matterBoard`
+- matter page — object page — has: `industry.legal.matter.matterDetail`
+- new conflict check — wizard — has: `industry.legal.conflictCheck.newCheck`
+- conflict hits — worklist — has: `industry.legal.conflictCheck.hitReview`
+- docket — list report — has: `industry.legal.filing.docket`
+- deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
+- timesheet — transaction entry — has: `industry.legal.timeBilling.legalTimesheet`
+- pre-bill review — worklist — pattern: worklist
+- invoices — list report — has: `industry.legal.timeBilling.invoiceList`
+- invoice — document view — has: `industry.legal.timeBilling.invoiceDetail`
+- hours — analytical list — has: `industry.legal.timeBilling.hoursChart`
+
+Models: `industry.legal` (matter, matterParty, conflictSearch, conflictHit, filing, courtDeadline, legalTimeEntry,
+legalInvoice); missing retainer, expenseEntry, legalEngagement.
+
+### +closings
+Runs title and escrow files: orders, title search and commitment, curative items, the settlement statement, escrow
+disbursements, wire verification, recording, the notary journal. Users: `titleCompany`.
+- orders — list report — pattern: listReport
+- order page — object page — pattern: objectPage
+- title commitment — document view — has: `common.document.editor`
+- curative items — task list — pattern: taskList
+- closing calendar — calendar — has: `common.event.eventCalendar`
+- settlement statement — transaction entry — missing
+- disbursements — list report — has: `business.payment.paymentsList`
+- wire verification log — list report — missing
+- recordings — list report — pattern: listReport
+- notary journal — register — missing
+
+Models: `industry.realEstate.property`, `common.agreement`, `common.document`, `business.payment`; missing titleOrder,
+titleCommitment, curativeItem, settlementStatement, settlementLine, wireInstruction (sensitive), recording, notarialAct
+(signer ID fields sensitive).
+
+### +designProjects
+Delivers design work by phase: phases with fees and percent complete, the drawing register with revisions, RFIs,
+submittals, transmittals, site observations; specifications and client approvals for interiors. Users:
+`architectureFirm`, `engineeringFirm`, `interiorDesigner`.
+- project schedule — gantt — has: `business.workEffort.gantt`
+- fees by phase — report — pattern: report
+- drawing register — list report — pattern: listReport
+- RFIs — worklist — pattern: worklist
+- submittals — kanban — has: `universal.status.statusBoard`
+- transmittal — document view — has: `universal.docs.letter`
+- site observations — mobile task — has: `industry.construction.site.dailyLogForm`
+- punch list — list report — has: `industry.construction.inspection.punchList`
+- change orders — worklist — has: `industry.construction.changeOrder.changeOrderApproval`
+- specifications and selections — list report — missing
+
+Models: `business.project`, `business.workEffort`, `industry.construction` (jobSite, dailyLog, siteInspection,
+punchItem, changeOrder, approval); missing projectPhase, drawingSheet, sheetRevision, rfi, submittal, transmittal,
+siteObservation, specificationItem.
+
+### +inspectionReports
+Books, performs and reports inspections: checklists on site with photos, findings by severity, a report from a
+template, delivery with the pre-inspection agreement. Users: `homeInspector`.
+- bookings — booking — has: `universal.screen.booking`
+- inspections map — map — has: `industry.publicSector.inspection.inspectionMap`
+- inspection checklist — mobile task — pattern: mobileTask
+- findings — list report — has: `industry.publicSector.inspection.violationList`
+- report — document view — has: `universal.docs.report`
+- agreement signing — document view — has: `common.agreement.signaturePanel`
+- report templates — settings — missing
+
+Models: `industry.construction.inspection` (siteInspection, punchItem), `industry.publicSector.inspection`,
+`common.media.mediaItem`, *`common.compliance`* checklistTemplate and checklistRun (missing); missing inspectionFinding,
+reportTemplate, preInspectionAgreement.
+
+### +clientCampaigns
+Runs campaigns for clients: briefs, a content calendar, creative assets with approval rounds, media plans and
+insertion orders, results and client report decks. Users: `marketingAgency`.
+- campaigns — list report — has: `business.marketing.campaignsList`
+- content calendar — calendar — has: `business.marketing.campaignCalendar`
+- brief — document view — has: `common.document.editor`
+- creative approvals — worklist — has: `universal.rule.approvalInbox`
+- asset library — card list — has: `common.media.gallery`
+- media plan — transaction entry — pattern: transactionEntry
+- results — analytical list — has: `business.marketing.campaignResults`
+- client report — document view — has: `universal.slides.deck`
+
+Models: `business.marketing` (campaign, campaignResponse, segment), `common.media`; missing brief, creativeAsset
+(version and approval), mediaPlan, insertionOrder, clientReport.
+
+### +translationJobs
+Runs translation and interpreting work: jobs by language pair, quotes from word counts with match bands, linguist
+assignments and purchase orders, a term base, QA review, interpreting bookings. Users: `translationAgency`.
+- jobs — list report — pattern: listReport
+- quote — transaction entry — pattern: transactionEntry
+- linguists — list report — has: `business.humanResources.staffDirectory`
+- assignments — kanban — has: `business.workEffort.taskBoard`
+- linguist purchase orders — list report — has: `business.procurement.requisitions`
+- interpreting schedule — calendar — has: `common.event.eventCalendar`
+- QA review — worklist — pattern: worklist
+- term base — list report — missing
+
+Models: `business.humanResources.partySkill` (language pairs), `business.workEffort`,
+`business.procurement.supplier`; missing translationJob, languagePair, wordCountAnalysis, termEntry,
+interpretingAssignment.
+
+### +stays
+Hosts short-term rentals: a multi-unit calendar, reservations from channels, nightly rates, cleaning turnovers, guest
+check-in, folios and payouts, occupancy tax. Users: `vacationRentalHost`.
+- calendar — calendar — has: `industry.hospitality.reservation.reservationCalendar`
+- reservations — list report — has: `industry.hospitality.reservation.reservationList`
+- reservation page — object page — has: `industry.hospitality.reservation.reservationDetail`
+- units — list report — has: `industry.hospitality.room.roomList`
+- turnovers — kanban — has: `industry.hospitality.room.housekeepingBoard`
+- check-in — wizard — has: `industry.hospitality.stay.checkIn`
+- folio — document view — has: `industry.hospitality.stay.folio`
+- nightly rates — settings — has: `business.pricing.priceListGrid`
+- channels — list report — has: `industry.software.connection.connectionList`
+- occupancy tax — report — pattern: report
+
+Models: `industry.hospitality.reservation.reservation`, `industry.hospitality.room` (room, roomType,
+housekeepingTask), `industry.hospitality.stay` (guestStay, folioCharge, folioSummary); missing channelListing,
+calendarFeed, seasonalRate, occupancyTaxFiling, strPermit.
+
+### +spaceRentals
+Rents spaces by the month or hour: a space map, move-in, recurring rent, access codes, delinquency and lien sales for
+storage, room and desk bookings for coworking. Users: `selfStorage`, `coworkingSpace`.
+- space map — map — has: `common.place.floorPlan`
+- units — kanban — has: `industry.realEstate.property.unitBoard`
+- move-in — checkout — has: `business.order.checkoutWizard`
+- rentals — list report — has: `industry.realEstate.lease.leaseList`
+- memberships — list report — has: `business.subscription.subscriptionsList`
+- room bookings — booking — has: `universal.screen.booking`
+- access codes — list report — missing
+- delinquency and lien steps — worklist — missing
+- lien sales — list report — missing
+- occupancy — analytical list — pattern: analyticalList
+
+Models: `industry.realEstate.property.unit`, `industry.realEstate.lease` (lease, rentCharge),
+`business.subscription`, `common.place`; missing accessCredential, lienNotice, lienSale, protectionPlan,
+spaceReservation (with *`business.appointment`* resource).
+
+### +rentals
+Rents out equipment or vehicles: a rental catalog, availability per asset, rental contracts, check-out and check-in
+with condition reports, delivery and pickup, damage, fleet upkeep. Users: `equipmentRental`, `carRental`.
+- rental catalog — card list — has: `business.product.catalogGrid`
+- availability — calendar — has: `science.instrument.bookingCalendar` (through a lens)
+- rental contract — transaction entry — pattern: transactionEntry
+- check-out and check-in — mobile task — pattern: mobileTask
+- condition report with photos — mobile task — missing
+- deliveries — calendar — has: `business.shipment.dispatchBoard`
+- delivery map — map — has: `business.shipment.deliveryMap`
+- fleet — list report — has: `common.asset.register`
+- maintenance history — activity view — has: `common.asset.assetHistory`
+- utilization — analytical list — pattern: analyticalList
+- damage claims — list report — pattern: listReport
+
+Models: `common.asset` (asset, assetEvent), `business.order`, `business.pricing.priceList`, `business.shipment`,
+`science.instrument.booking`; missing rentalContract, rentalLine, assetReservation, conditionReport, rentalDeposit,
+vehicle (shared with the auto repair shop), driverVerification.
+
+### +consolidation
+Runs a group of companies: the entity tree and ownership, intercompany transactions and their matching, eliminations,
+currency translation, consolidated statements, management fee allocations. Users: `holdingCompany`.
+- entity tree — hierarchy view — has: `common.party.orgChart`
+- ownership — hierarchy view — has: `universal.relationship.relationshipGraph`
+- intercompany transactions — list report — pattern: listReport
+- intercompany matching — reconciliation — pattern: reconcile
+- consolidation run — wizard — has: `universal.composed.wizard`
+- eliminations — transaction entry — has: `business.accounting.entryForm`
+- trial balance by entity — report — has: `business.accounting.trialBalance`
+- consolidated income statement — report — has: `business.accounting.incomeStatement`
+- exchange rates — settings — has: `universal.quantity.rateTable`
+- allocations — settings — missing
+
+Models: `business.accounting` (ledgerAccount, journalEntry, journalLine, accountingPeriod), `common.party`
+(partyRelationship, enterpriseParty), `universal.quantity.exchangeRate`; missing legalEntity, ownershipStake,
+intercompanyTransaction, eliminationRule, consolidationRun, allocationRule.
+
+### +bench, +samples, +labTesting
+Defined by the research lab of [businesses.md](businesses.md) ("Bench", "Samples", "Testing"); listed here so the merge
+finds them under `testingLab`.
+- `+bench`: investigations — overview — has: `science.investigation.dashboard`; study tree — hierarchy view — has:
+  `science.investigation.studyTree`; protocols — list report — has: `science.protocol.protocolList`; protocol steps —
+  create and edit form — has: `science.protocol.stepEditor`; run checklist — mobile task — has:
+  `science.protocol.runChecklist`; notebook — document view — has: `science.analysis.notebookView`; instruments —
+  list report — has: `science.instrument.registry`; instrument bookings — calendar — has:
+  `science.instrument.bookingCalendar`; calibration — register — has: `science.measurement.calibrationLog`.
+- `+samples`: sample register — list report — has: `science.sample.sampleRegister`; freezer box — hierarchy view —
+  has: `science.sample.freezerBox`; labels — document view — has: `science.sample.labelPrint`; lineage — hierarchy
+  view — has: `science.sample.lineageTree`; custody — activity view — has: `universal.provenance.historyTimeline`.
+- `+labTesting`: test catalogue — list report — has: `business.product.productList`; orders and accessioning —
+  transaction entry — pattern: transactionEntry; run sheet — worklist — has: `science.assay.runSheet`; plate layout —
+  has: `science.assay.plateLayout`; results — list report — has: `science.assay.resultsTable`; review and release —
+  worklist — has: `universal.rule.approvalInbox`; certificate of analysis — document view — has:
+  `universal.docs.report`; QC chart — analytical list — has: `science.measurement.liveChart`.
+
+Models: `science.sample` (sample, custodyTransfer, boxPosition, sampleLabel), `science.assay` (assay, assayRun, well,
+deviation), `science.protocol`, `science.instrument`, `science.measurement.calibration`, `science.material.lot`;
+missing testMethod, testOrder, resultRelease, coaReport, qcRun, proficiencyTest, storageUnit.
+
+### +vetChart
+The veterinary record: animal patients with their owners, visits with SOAP notes, treatment board, vaccines and
+reminders, estimates, prescriptions, the controlled drug log, lab results. Users: `vetClinic`.
+- patients — list report — has: `industry.healthcare.patient.patientList`
+- patient chart — object page — has: `industry.healthcare.patient.patientChart`
+- patient banner — card — has: `industry.healthcare.patient.patientBannerCard`
+- history — activity view — has: `industry.healthcare.patient.patientHistory`
+- appointments — calendar — has: `industry.healthcare.encounter.clinicCalendar`
+- visit (SOAP) — transaction entry — has: `industry.healthcare.encounter.encounterDetail` (SOAP sections missing)
+- treatment board — kanban — has: `industry.healthcare.carePlan.activityBoard`
+- vaccines and reminders — calendar — has: `personal.pets.careCalendar`
+- vitals — analytical list — has: `personal.health.vitalsChart`
+- lab results — list report — has: `personal.health.labResults`
+- estimate — transaction entry — pattern: transactionEntry
+- controlled drug log — register — missing
+
+Models: `industry.healthcare.patient` (patient, relatedPerson as the owner), `industry.healthcare.encounter`
+(encounter, vitalSignEntry, practitionerRole), `industry.healthcare.carePlan`, `personal.pets.pet` (as a shape),
+`personal.health` (immunization, medication, labResult); missing animalPatient (species, breed, sex and neuter status,
+microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate (rabies), treatmentEstimate.
+
+## Notes
+- Counts are employer establishments; most solo practitioners (freelance designers, photographers, consultants,
+  landlords, notaries, bookkeepers) are nonemployers and do not appear. Census Nonemployer Statistics would add them;
+  not read here.
+- Codes: CBP 2023 still uses NAICS 2017. In NAICS 2022, software publishers moved to 513210, newspaper, periodical and
+  book publishers to 513110–513130, internet publishing and podcasting to 516210, and wired, wireless and other telecom
+  to 517111, 517112 and 517810 (unverified for each, from the code lists, not checked against the concordance).
+- Placed here but owned elsewhere: `vetClinic` (NAICS 541940) runs like the doctor's office of sector 62 and reuses
+  `industry.healthcare` through lenses; the sector 62 catalog should share BOOK, LOG and the chart screens with it.
+  `vacationRentalHost` is 531110 when the owner rents their own property and 721199 when it runs as lodging; `+stays`
+  overlaps the hospitality apps of sector 72. `photoStudio` overlaps 812921 (photofinishing, sector 81).
+- Folded in rather than listed: claims adjusting (524291, 4,934) into `insuranceAgency` (`industry.insurance.claim`
+  screens); payroll services (541214) into `bookkeepingTaxFirm`; notaries (541120) into `titleCompany` (count not
+  found); surveying (541370) into `engineeringFirm`; landscape architecture (541320) into `architectureFirm`; PR and
+  marketing consulting into `marketingAgency`; R&D labs (541715) into `testingLab`; data hosting (518210) into
+  `softwareCompany`; community association (HOA) management into `propertyManager` at enterprise scale; consumer
+  lending (522291) into `communityLender`.
+- Left out: commercial banks (522110, 82,989), securities brokerage (523120, 21,990) and insurance carriers (5241):
+  core systems, FINRA and state insurance department rules a canned business cannot meet; market research (541910) and
+  all other professional services (541990, 24,892) as too varied.
+- The financial adviser business carries records only. It must never gain recommendation, rebalancing, trading or
+  model-portfolio features; the agent explains it is not a licensed adviser when asked for advice.
+- CPNI: the FCC's CPNI certification applies to telecommunications carriers and interconnected VoIP; a 2016 Enforcement
+  Bureau advisory says the rules do not apply to broadband internet access, so a broadband-only ISP is P1 and one that
+  sells voice adds CPNI records (on an FCC advisory and secondary commentary, not the current CFR text).
+- Shared missing models across this catalog, for the merge: *`business.accounting.trustLedger`* (`+trust`: law, title,
+  property, brokerage); *`common.compliance`* credential (licences in nearly every business here: producer, NMLS, bar,
+  CPA, PE, architect, broker, notary, DEA registration); *`common.consent`* (IRC 7216, talent and model releases,
+  marketing opt-in); a proposal or salesQuote (every `+engagements` user, `+translationJobs`, `+rentals`); a commission
+  plan and split (brokerage, insurance, mortgage), matching *`business.payroll.commissionPlan`* of businesses.md;
+  loanApplication (broker and lender); vehicle (car rental and auto repair); *`business.appointment`* resource
+  (coworking rooms, rental assets, instrument bookings); slaPolicy (DESK and `+managedServices`).
+- `industry.software` (editor, partCatalog) models Magnetic's own builder and catalog; only `betaProgram` and
+  `connection` fit a software business.
+- `+loanOrigination`'s pipeline borrows `submissionPipeline` from insurance underwriting; a generic `kanban` pattern
+  would serve both better.
+
+## Sources
+- Establishment counts: VantaInsights industry pages, each citing US Census County Business Patterns 2023
+  (secondary; one page is marked AI-drafted), fetched 2026-12-12 at `https://vantainsights.com/industry/<code>.md` for
+  511110, 511120, 511130, 511210, 512110, 512240, 517311, 517919, 518210, 519130, 522110, 522130, 522291, 522310,
+  522390, 523120, 523920, 523930, 524210, 524291, 531110, 531120, 531130, 531210, 531390, 532111, 532289, 532310,
+  532412, 532490, 541110, 541191, 541211, 541213, 541214, 541219, 541310, 541330, 541350, 541370, 541380, 541410,
+  541430, 541511, 541512, 541611, 541613, 541715, 541810, 541820, 541921, 541922, 541930, 541940, 541990, 551112,
+  551114; for example [541110](https://vantainsights.com/industry/541110-offices-of-lawyers). The count for 531311 came
+  from a search summary of [the 531311 page](https://vantainsights.com/industry/531311-residential-property-managers.md).
+  The Census API itself now requires a key and was not used.
+- [FTC, Safeguards Rule: what your business needs to know](https://www.ftc.gov/business-guidance/resources/safeguards-rule-what-your-business-needs-know)
+  (covers tax preparers, mortgage brokers, unregistered advisers); [Journal of Accountancy on the Safeguards Rule and CPA
+  firms](https://www.journalofaccountancy.com/issues/2023/feb/how-the-ftc-safeguards-rule-may-affect-your-cpa-firm/).
+- [IRS Section 7216 information center](https://www.irs.gov/tax-professionals/section-7216-information-center),
+  [26 CFR 301.7216-3](https://www.law.cornell.edu/cfr/text/26/301.7216-3).
+- [17 CFR 275.204-2, adviser books and records](https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.204-2)
+  (five-year retention read from state rules that adopt it; the federal paragraph not read).
+- [47 CFR part 64 subpart U, CPNI](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-U),
+  [FCC 2016 advisory DA 16-127](https://transition.fcc.gov/eb/Public_Notices/DA-16-127A1.html).
+- [21 CFR part 1304, DEA records](https://www.ecfr.gov/current/title-21/chapter-II/part-1304),
+  [California Veterinary Medical Board on controlled substances](https://www.vmb.ca.gov/enforcement/controlled_subs.shtml).
+- [Inside Self-Storage, lien-sale process](https://www.insideselfstorage.com/legal/self-storage-self-help-remedy-overview-lien-sales-process),
+  [Minnesota 514.973](https://www.revisor.mn.gov/statutes/cite/514.973/pdf) (one state's notice and sale timing).
+- Law firm, property manager and research lab rules: the sources of [businesses.md](businesses.md) (ABA Model Rule 1.15,
+  FTC guidance for landlords, ISO/IEC 17025).
+- Not checked in this research and marked unverified where used: CALEA scope for small ISPs, damage waiver rules for
+  car rental, home inspector and interior designer licensing by state, NAICS 2022 code moves.

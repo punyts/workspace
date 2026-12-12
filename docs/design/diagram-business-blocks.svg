@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" viewBox="0 0 1000 1310" role="img"><title>Business blocks: what is planned</title><desc>How businesses, apps, screens and components compose over models, data and logic, with themes, localization and tests across them; the setup app's steps; the orgs the blocks come from; the build order; the regulated data levels; and the platform work.</desc>
+<style>svg{--b:#B4B2A9;--s:#5F5E5A}.bg{fill:#FFFFFF}text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}.tt{font-size:18px;font-weight:600;fill:#2C2C2A}.th{font-size:14px;font-weight:500;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.arr{stroke:#888780;stroke-width:1.5;fill:none}.c-gray>rect,rect.c-gray{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th{fill:#444441}.c-gray>.ts{fill:#5F5E5A}.c-teal>rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}.c-purple>rect,rect.c-purple{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th{fill:#3C3489}.c-purple>.ts{fill:#534AB7}.c-coral>rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D}.c-coral>.th{fill:#712B13}.c-coral>.ts{fill:#993C1D}@media (prefers-color-scheme:dark){svg{--b:#5F5E5A;--s:#B4B2A9}.bg{fill:#1F1E1C}.tt{fill:#F1EFE8}.th{fill:#F1EFE8}.ts{fill:#B4B2A9}.c-gray>rect,rect.c-gray{fill:#2C2C2A;stroke:#B4B2A9}.c-gray>.th{fill:#F1EFE8}.c-gray>.ts{fill:#D3D1C7}.c-teal>rect,rect.c-teal{fill:#085041;stroke:#5DCAA5}.c-teal>.th{fill:#E1F5EE}.c-teal>.ts{fill:#9FE1CB}.c-purple>rect,rect.c-purple{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th{fill:#EEEDFE}.c-purple>.ts{fill:#CECBF6}.c-coral>rect,rect.c-coral{fill:#712B13;stroke:#F0997B}.c-coral>.th{fill:#FAECE7}.c-coral>.ts{fill:#F5C4B3}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<text class="tt" x="30" y="34" dominant-baseline="central">Business blocks: what is planned</text>
+<g class="c-teal"><rect x="600" y="24" width="20" height="20" rx="4" stroke-width="0.5"/><text class="ts" x="626" y="34" dominant-baseline="central">exists</text></g>
+<g class="c-purple"><rect x="690" y="24" width="20" height="20" rx="4" stroke-width="0.5"/><text class="ts" x="716" y="34" dominant-baseline="central">exists, extended</text></g>
+<g class="c-coral"><rect x="830" y="24" width="20" height="20" rx="4" stroke-width="0.5"/><text class="ts" x="856" y="34" dominant-baseline="central">new</text></g>
+
+<!-- How the blocks compose -->
+<g class="c-gray"><rect x="30" y="60" width="640" height="570" rx="16" stroke-width="0.5"/><text class="th" x="50" y="82" dominant-baseline="central">How the blocks compose</text></g>
+
+<g class="c-coral"><rect x="50" y="100" width="400" height="86" rx="8" stroke-width="0.5"/><text class="th" x="66" y="122" dominant-baseline="central">Business (an org)</text><text class="ts" x="66" y="146" dominant-baseline="central">apps, shared data, flows, roles, profile, setup</text><text class="ts" x="66" y="166" dominant-baseline="central">retail shop, restaurant, lab … doctor's office last</text></g>
+<path class="arr" d="M250 186L250 208" marker-end="url(#arrow)"/><text class="ts" x="260" y="197" dominant-baseline="central">takes</text>
+<g class="c-coral"><rect x="50" y="210" width="400" height="86" rx="8" stroke-width="0.5"/><text class="th" x="66" y="232" dominant-baseline="central">App</text><text class="ts" x="66" y="256" dominant-baseline="central">takes bundles; screens, data, connections, setup, tests</text><text class="ts" x="66" y="276" dominant-baseline="central">finance, inventory, point of sale, HR and payroll</text></g>
+<path class="arr" d="M250 296L250 318" marker-end="url(#arrow)"/><text class="ts" x="260" y="307" dominant-baseline="central">lays out</text>
+<g class="c-purple"><rect x="50" y="320" width="400" height="86" rx="8" stroke-width="0.5"/><text class="th" x="66" y="342" dominant-baseline="central">Screens</text><text class="ts" x="66" y="366" dominant-baseline="central">list, detail and form per model; 22 patterns</text><text class="ts" x="66" y="386" dominant-baseline="central">new: listReport, objectPage, transactionEntry, +12</text></g>
+<path class="arr" d="M250 406L250 428" marker-end="url(#arrow)"/><text class="ts" x="260" y="417" dominant-baseline="central">built from</text>
+<g class="c-purple"><rect x="50" y="430" width="400" height="86" rx="8" stroke-width="0.5"/><text class="th" x="66" y="452" dominant-baseline="central">Components</text><text class="ts" x="66" y="476" dominant-baseline="central">125 in code, 8 composed</text><text class="ts" x="66" y="496" dominant-baseline="central">new: filter bar, line-item editor, approval panel, +17</text></g>
+
+<g class="c-purple"><rect x="470" y="100" width="180" height="120" rx="8" stroke-width="0.5"/><text class="th" x="484" y="122" dominant-baseline="central">Logic</text><text class="ts" x="484" y="146" dominant-baseline="central">158 modules: machines,</text><text class="ts" x="484" y="164" dominant-baseline="central">rules, computes</text><text class="ts" x="484" y="182" dominant-baseline="central">new: flows between apps</text><text class="ts" x="484" y="200" dominant-baseline="central">and the spread operation</text></g>
+<g class="c-purple"><rect x="470" y="236" width="180" height="120" rx="8" stroke-width="0.5"/><text class="th" x="484" y="258" dominant-baseline="central">Models</text><text class="ts" x="484" y="282" dominant-baseline="central">524 models, 399 code lists</text><text class="ts" x="484" y="300" dominant-baseline="central">levels per subject, lenses</text><text class="ts" x="484" y="318" dominant-baseline="central">new: scheduling, consent,</text><text class="ts" x="484" y="336" dominant-baseline="central">appointment, compliance …</text></g>
+<g class="c-purple"><rect x="470" y="372" width="180" height="144" rx="8" stroke-width="0.5"/><text class="th" x="484" y="394" dominant-baseline="central">Data</text><text class="ts" x="484" y="418" dominant-baseline="central">424 sample datasets</text><text class="ts" x="484" y="436" dominant-baseline="central">new: the data org (10):</text><text class="ts" x="484" y="454" dominant-baseline="central">CLDR, time zones, units,</text><text class="ts" x="484" y="472" dominant-baseline="central">NAICS, foods, occupations</text><text class="ts" x="484" y="490" dominant-baseline="central">and import from CSV</text></g>
+<path class="arr" d="M450 143L468 143" marker-end="url(#arrow)"/>
+<path class="arr" d="M450 266L468 266" marker-end="url(#arrow)"/>
+<path class="arr" d="M450 340L468 340" marker-end="url(#arrow)"/>
+<path class="arr" d="M450 470L468 470" marker-end="url(#arrow)"/>
+
+<g class="c-teal"><rect x="50" y="532" width="600" height="24" rx="6" stroke-width="0.5"/><text class="ts" x="62" y="544" dominant-baseline="central">Themes: 23 themes from 103 facets · a brand step in setup · a contrast check per theme</text></g>
+<g class="c-purple"><rect x="50" y="562" width="600" height="24" rx="6" stroke-width="0.5"/><text class="ts" x="62" y="574" dominant-baseline="central">Localization: en, de, es, fr · a glossary · fallback chain · build checks · formats by country</text></g>
+<g class="c-coral"><rect x="50" y="592" width="600" height="24" rx="6" stroke-width="0.5"/><text class="ts" x="62" y="604" dominant-baseline="central">Tests: the test kind on every layer · logic and UI runners · generated baseline tests</text></g>
+
+<!-- Setup app -->
+<g class="c-gray"><rect x="690" y="60" width="280" height="570" rx="16" stroke-width="0.5"/><text class="th" x="710" y="82" dominant-baseline="central">The setup app</text></g>
+<g class="c-coral"><rect x="710" y="100" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="724" y="118" dominant-baseline="central">1 Profile</text><text class="ts" x="724" y="140" dominant-baseline="central">form, field, jurisdiction</text></g>
+<path class="arr" d="M830 156L830 170" marker-end="url(#arrow)"/>
+<g class="c-coral"><rect x="710" y="172" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="724" y="190" dominant-baseline="central">2 Brand</text><text class="ts" x="724" y="212" dominant-baseline="central">name, logo, theme</text></g>
+<path class="arr" d="M830 228L830 242" marker-end="url(#arrow)"/>
+<g class="c-coral"><rect x="710" y="244" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="724" y="262" dominant-baseline="central">3 Apps</text><text class="ts" x="724" y="284" dominant-baseline="central">each app's setup questions</text></g>
+<path class="arr" d="M830 300L830 314" marker-end="url(#arrow)"/>
+<g class="c-coral"><rect x="710" y="316" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="724" y="334" dominant-baseline="central">4 Connections</text><text class="ts" x="724" y="356" dominant-baseline="central">made by the owner, then checked</text></g>
+<path class="arr" d="M830 372L830 386" marker-end="url(#arrow)"/>
+<g class="c-coral"><rect x="710" y="388" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="724" y="406" dominant-baseline="central">5 People</text><text class="ts" x="724" y="428" dominant-baseline="central">roles as org groups, invites</text></g>
+<path class="arr" d="M830 444L830 458" marker-end="url(#arrow)"/>
+<g class="c-coral"><rect x="710" y="460" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="724" y="478" dominant-baseline="central">6 Data</text><text class="ts" x="724" y="500" dominant-baseline="central">sample, open or imported</text></g>
+<path class="arr" d="M830 516L830 534" marker-end="url(#arrow)"/>
+<g class="c-teal"><rect x="710" y="536" width="240" height="76" rx="8" stroke-width="0.5"/><text class="th" x="724" y="554" dominant-baseline="central">Result</text><text class="ts" x="724" y="576" dominant-baseline="central">parts taken, datasets and groups</text><text class="ts" x="724" y="594" dominant-baseline="central">made, invites sent, tests run</text></g>
+
+<!-- Where the blocks come from -->
+<g class="c-gray"><rect x="30" y="650" width="940" height="150" rx="16" stroke-width="0.5"/><text class="th" x="50" y="672" dominant-baseline="central">Where the blocks come from: public orgs</text></g>
+<g class="c-teal"><rect x="50" y="690" width="118" height="44" rx="8" stroke-width="0.5"/><text class="ts" x="109" y="712" text-anchor="middle" dominant-baseline="central">library (4)</text></g>
+<g class="c-teal"><rect x="178" y="690" width="118" height="44" rx="8" stroke-width="0.5"/><text class="ts" x="237" y="712" text-anchor="middle" dominant-baseline="central">themes (5)</text></g>
+<g class="c-teal"><rect x="306" y="690" width="118" height="44" rx="8" stroke-width="0.5"/><text class="ts" x="365" y="712" text-anchor="middle" dominant-baseline="central">shapes (6)</text></g>
+<g class="c-teal"><rect x="434" y="690" width="118" height="44" rx="8" stroke-width="0.5"/><text class="ts" x="493" y="712" text-anchor="middle" dominant-baseline="central">icons (7)</text></g>
+<g class="c-teal"><rect x="562" y="690" width="118" height="44" rx="8" stroke-width="0.5"/><text class="ts" x="621" y="712" text-anchor="middle" dominant-baseline="central">images (8)</text></g>
+<g class="c-teal"><rect x="690" y="690" width="118" height="44" rx="8" stroke-width="0.5"/><text class="ts" x="749" y="712" text-anchor="middle" dominant-baseline="central">scene (9)</text></g>
+<g class="c-coral"><rect x="818" y="690" width="118" height="44" rx="8" stroke-width="0.5"/><text class="ts" x="877" y="712" text-anchor="middle" dominant-baseline="central">data (10)</text></g>
+<text class="ts" x="50" y="754" dominant-baseline="central">Seeds in Apache-2.0 libraries, so any statenet provider installs them. Taken by link with a version range; apps with validated records pin exact versions.</text>
+<text class="ts" x="50" y="778" dominant-baseline="central">Found by people in Magnetic's catalog (new) and by agents through ui_parts_search and ui_setup (new). Owners may publish their own as packs.</text>
+
+<!-- Build order -->
+<g class="c-gray"><rect x="30" y="820" width="940" height="210" rx="16" stroke-width="0.5"/><text class="th" x="50" y="842" dominant-baseline="central">Build order</text></g>
+<g class="c-coral"><rect x="50" y="858" width="296" height="48" rx="8" stroke-width="0.5"/><text class="th" x="64" y="873" dominant-baseline="central">1 Library fixes</text><text class="ts" x="64" y="892" dominant-baseline="central">licences, lenses, EN 16931, locale parts</text></g>
+<g class="c-coral"><rect x="356" y="858" width="296" height="48" rx="8" stroke-width="0.5"/><text class="th" x="370" y="873" dominant-baseline="central">2 Tests</text><text class="ts" x="370" y="892" dominant-baseline="central">the test kind, runners, generated tests</text></g>
+<g class="c-coral"><rect x="662" y="858" width="296" height="48" rx="8" stroke-width="0.5"/><text class="th" x="676" y="873" dominant-baseline="central">3 Platform</text><text class="ts" x="676" y="892" dominant-baseline="central">spread, formats by country, field classes</text></g>
+<g class="c-coral"><rect x="50" y="914" width="296" height="48" rx="8" stroke-width="0.5"/><text class="th" x="64" y="929" dominant-baseline="central">4 Screens</text><text class="ts" x="64" y="948" dominant-baseline="central">new patterns and composed components</text></g>
+<g class="c-coral"><rect x="356" y="914" width="296" height="48" rx="8" stroke-width="0.5"/><text class="th" x="370" y="929" dominant-baseline="central">5 Apps</text><text class="ts" x="370" y="948" dominant-baseline="central">finance, inventory, POS, HR and payroll</text></g>
+<g class="c-coral"><rect x="662" y="914" width="296" height="48" rx="8" stroke-width="0.5"/><text class="th" x="676" y="929" dominant-baseline="central">6 Businesses</text><text class="ts" x="676" y="948" dominant-baseline="central">retail shop, then restaurant</text></g>
+<g class="c-coral"><rect x="50" y="970" width="296" height="48" rx="8" stroke-width="0.5"/><text class="th" x="64" y="985" dominant-baseline="central">7 Catalog and data</text><text class="ts" x="64" y="1004" dominant-baseline="central">Magnetic's catalog, the data org's release</text></g>
+<g class="c-coral"><rect x="356" y="970" width="296" height="48" rx="8" stroke-width="0.5"/><text class="th" x="370" y="985" dominant-baseline="central">8 Scaling</text><text class="ts" x="370" y="1004" dominant-baseline="central">moves between levels, per subject</text></g>
+<g class="c-coral"><rect x="662" y="970" width="296" height="48" rx="8" stroke-width="0.5"/><text class="th" x="676" y="985" dominant-baseline="central">9 Further</text><text class="ts" x="676" y="1004" dominant-baseline="central">CRM, appointments, ecommerce, lab, P1</text></g>
+
+<!-- Regulated data -->
+<g class="c-gray"><rect x="30" y="1050" width="460" height="240" rx="16" stroke-width="0.5"/><text class="th" x="50" y="1072" dominant-baseline="central">Regulated data: platform levels</text></g>
+<g class="c-teal"><rect x="50" y="1086" width="420" height="32" rx="6" stroke-width="0.5"/><text class="ts" x="62" y="1102" dominant-baseline="central">P0  none: retail, restaurant, salon, contractor, farm (US, sample)</text></g>
+<g class="c-gray"><rect x="50" y="1126" width="420" height="32" rx="6" stroke-width="0.5"/><text class="ts" x="62" y="1142" dominant-baseline="central">P1  DPA, export and deletion, retention: real data, nonprofits</text></g>
+<g class="c-gray"><rect x="50" y="1166" width="420" height="32" rx="6" stroke-width="0.5"/><text class="ts" x="62" y="1182" dominant-baseline="central">P2  SOC 2, per-org keys, audit trail: payroll, property, law</text></g>
+<g class="c-gray"><rect x="50" y="1206" width="420" height="32" rx="6" stroke-width="0.5"/><text class="ts" x="62" y="1222" dominant-baseline="central">P3  validated records, e-signatures: regulated research</text></g>
+<g class="c-gray"><rect x="50" y="1246" width="420" height="32" rx="6" stroke-width="0.5"/><text class="ts" x="62" y="1262" dominant-baseline="central">P4  BAAs, access logging, EU region: doctor, dental, clinical lab</text></g>
+
+<!-- Platform work -->
+<g class="c-gray"><rect x="510" y="1050" width="460" height="240" rx="16" stroke-width="0.5"/><text class="th" x="530" y="1072" dominant-baseline="central">Platform work (code, not parts)</text>
+<text class="ts" x="530" y="1098" dominant-baseline="central">· the spread lens operation and lens kinds</text>
+<text class="ts" x="530" y="1122" dominant-baseline="central">· formats by language and country; a currency format</text>
+<text class="ts" x="530" y="1146" dominant-baseline="central">· inbound webhooks for connections</text>
+<text class="ts" x="530" y="1170" dominant-baseline="central">· PROPFIND and REPORT for CalDAV calendars</text>
+<text class="ts" x="530" y="1194" dominant-baseline="central">· an IMAP and SMTP bridge on the server</text>
+<text class="ts" x="530" y="1218" dominant-baseline="central">· devices: card terminals, receipt printers, scanners</text>
+<text class="ts" x="530" y="1242" dominant-baseline="central">· per-person export, retention, legal hold, audit trail</text>
+<text class="ts" x="530" y="1266" dominant-baseline="central">· ui_setup, ui_test_write, ui_test_run</text></g>
+</svg>

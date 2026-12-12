@@ -1,0 +1,492 @@
+# Catalog: shared apps
+Status: research (2026-12-12).
+
+## Shared apps
+### FIN
+Finance: the ledger, invoices and bills, payments in and out, bank reconciliation, sales tax, reports and period close.
+
+Screens:
+- dashboard — overview — has: `universal.screen.dashboard`
+- chart of accounts — hierarchy — has: `business.accounting.chartOfAccounts`
+- general ledger — list report — has: `business.accounting.ledger`
+- journal entry — transaction entry — has: `business.accounting.entryForm`
+- cash book (solo) — list report — has: `business.accounting.cashBook`
+- invoices — list report — has: `business.invoice.invoicesList`
+- invoice with lines and tax — transaction entry — pattern: transaction entry
+- printable invoice — document view — has: `business.invoice.printableInvoice`
+- customer statement — document view — has: `business.invoice.statement`
+- aged receivables — analytical list — has: `business.invoice.agingChart`
+- quotes (estimates) — list report — pattern: list report
+- bills (invoices of the `bill` subtype) — list report — pattern: list report
+- payments — list report — has: `business.payment.paymentsList`
+- apply a payment to invoices — form — has: `business.payment.applyPayment`
+- bank reconciliation — reconciliation — has: `business.accounting.bankReconciliation` (two tables; needs the
+  matcher with suggestions and split matches)
+- bank statement import — import — has: `universal.collection.importExport`
+- income statement — report — has: `business.accounting.incomeStatement`
+- balance sheet and cash flow — report — pattern: report
+- sales tax summary per period — report — has: `business.tax.taxSummary`
+- period close — task list — pattern: task list
+
+Models: `business.accounting.ledgerAccount`, `business.accounting.journalEntry`, `business.accounting.journalLine`,
+`business.accounting.cashEntry`, `business.accounting.bankStatementLine`, `business.accounting.accountingPeriod`,
+`business.invoice.invoice`, `business.invoice.invoiceLine`, `business.invoice.paymentTerm`, `business.payment.payment`,
+`business.payment.paymentApplication`, `business.tax.taxRate`, `business.tax.taxTotal`, `common.party.party`,
+`universal.numbering.numberSeries`, `universal.quantity.exchangeRate`; missing *`business.accounting.bankAccount`*,
+*`business.invoice.salesQuote`*, *`business.invoice.recurringSchedule`*, *`business.invoice.dunningLevel`*,
+*`business.tax.taxReturn`*, *`business.accounting.postingRule`*, *`business.accounting.trustLedger`*.
+
+### INV
+Inventory: stock per item and place, movements, counts, transfers, reorder points and valuation.
+
+Screens:
+- stock list — list report — has: `business.inventory.stockList`
+- low stock and reorder — analytical list — pattern: analytical list
+- stock item — object page — pattern: object page
+- products — list report — has: `business.product.productList`
+- product — object page — has: `business.product.productPage`
+- variants — form — has: `business.product.variantMatrix`
+- kits and assemblies — transaction entry — has: `business.product.billOfMaterials`
+- movement ledger — list report — has: `business.inventory.movementLedger`
+- stock adjustment — form — has: `universal.collection.form`
+- stock count — mobile task — has: `business.inventory.countSheet`
+- scan and look up — mobile task — pattern: mobile task
+- transfer between locations — transaction entry — pattern: transaction entry
+- locations and bins — hierarchy — has: `common.place.placeTree`
+- warehouse floor — map — has: `business.inventory.warehouseFloor`
+- lot and serial trace — hierarchy — missing
+- valuation — report — pattern: report
+- item import — import — has: `universal.collection.importExport`
+- inventory settings (per place, lots, negative stock, valuation) — settings — has: `universal.composed.settingsPanel`
+
+Models: `business.inventory.inventoryItem`, `business.inventory.enterpriseInventoryItem`, `business.inventory.movement`,
+`business.inventory.stockMovementLine`, `business.inventory.stockCount`, `business.inventory.reorderPoint`,
+`business.product.product`, `business.product.variant`, `business.product.component`, `common.place.place`,
+`universal.identifier.identifier`, `universal.quantity.conversion`; missing *`business.inventory.transfer`*,
+*`business.inventory.inventoryLot`*, *`business.inventory.serialNumber`*, *`business.inventory.costLayer`*,
+*`business.inventory.reservation`*.
+
+### BUY
+Purchasing: suppliers and their prices, requisitions with approval, quotes, purchase orders, receiving and the match to
+bills.
+
+Screens:
+- suppliers — list report — pattern: list report
+- supplier — object page — has: `business.procurement.supplierCard`
+- supplier scorecard — report — has: `business.procurement.supplierScorecard`
+- supplier price list — list report — pattern: list report
+- requisitions — list report — has: `business.procurement.requisitions`
+- requisition — form — has: `business.procurement.requisitionForm`
+- approvals — task list — has: `universal.rule.approvalInbox`
+- request for quotes — transaction entry — pattern: transaction entry
+- quote comparison — report — has: `business.procurement.quoteComparison`
+- purchase orders by status — kanban — has: `business.order.ordersBoard`
+- purchase orders — list report — pattern: list report
+- purchase order with lines — transaction entry — pattern: transaction entry
+- printable purchase order — document view — missing
+- receiving against an order — mobile task — missing
+- three-way match of order, receipt and bill — reconciliation — pattern: reconciliation
+- approval thresholds and approvers — settings — has: `universal.rule.decisionTableEditor`
+- spend by supplier — report — pattern: report
+
+Models: `business.procurement.supplier`, `business.procurement.supplierProduct`, `business.procurement.requisition`,
+`business.procurement.requestForQuote`, `business.procurement.quote`, `business.procurement.quoteSummary`,
+`business.order.order`, `business.order.orderLine`, `business.order.enterpriseOrder`, `business.invoice.invoice`,
+`universal.rule.approvalRequest`, `universal.rule.policy`; missing *`business.procurement.goodsReceipt`*,
+*`business.procurement.receiptLine`*, *`business.procurement.matchResult`*.
+
+### POS
+Point of sale: selling at a counter or table, tenders and tips, refunds, gift cards, loyalty and the end-of-day close.
+
+Screens:
+- register (tiles, basket, keypad) — register — pattern: register
+- tender, split and tip — checkout — missing
+- open tickets — card list — missing
+- tables — map — has: `industry.hospitality.dining.floorBoard`
+- register open with float — form — missing
+- receipts — list report — has: `industry.retail.pointOfSale.receiptList`
+- receipt — document view — missing
+- refund of receipt lines — transaction entry — pattern: transaction entry
+- till close — reconciliation — has: `industry.retail.pointOfSale.tillClose`
+- sales dashboard — overview — has: `industry.retail.pointOfSale.salesDashboard`
+- loyalty members — list report — has: `industry.retail.loyalty.memberList`
+- loyalty member — object page — has: `industry.retail.loyalty.memberCard`
+- loyalty tiers — overview — has: `industry.retail.loyalty.tierOverview`
+- gift cards — list report — pattern: list report
+- prices — list report — has: `business.pricing.priceListGrid`
+- promotions — form — has: `business.pricing.promotionEditor`
+- registers, tenders and tips settings — settings — has: `universal.composed.settingsPanel`
+
+Models: `industry.retail.pointOfSale.register`, `industry.retail.pointOfSale.saleReceipt`,
+`industry.retail.pointOfSale.tillSession`, `industry.retail.loyalty.program`, `industry.retail.loyalty.member`,
+`industry.retail.loyalty.tier`, `industry.retail.loyalty.pointsEntry`, `business.product.product`,
+`business.pricing.priceList`, `business.pricing.promotion`, `business.payment.payment`, `business.tax.taxRate`; missing
+*`industry.retail.pointOfSale.receiptLine`*, *`industry.retail.pointOfSale.tender`*,
+*`industry.retail.pointOfSale.refundReceipt`*, *`industry.retail.pointOfSale.openTicket`*,
+*`business.giftCard.giftCard`*, *`business.giftCard.giftCardEntry`*.
+
+### SHOP
+Ecommerce: storefront, cart and checkout, orders, pickup or shipping, returns and discount codes, with stock shared with
+POS.
+
+Screens:
+- storefront home — overview — has: `universal.screen.marketing`
+- product grid — card list — has: `universal.screen.productGrid`
+- search results with facets — card list — missing
+- product detail — object page — has: `universal.screen.productDetail`
+- bag — checkout — has: `business.order.bag`
+- checkout — checkout — has: `business.order.checkoutWizard`
+- order confirmation — result — has: `business.order.confirmation`
+- customer account (orders, addresses) — object page — missing
+- shipment tracking for the shopper — activity — has: `business.shipment.tracking`
+- orders by status — kanban — has: `business.order.ordersBoard`
+- order history — activity — has: `business.order.orderTimeline`
+- pick and pack — mobile task — has: `business.shipment.pickPackList`
+- returns — form — has: `business.order.returnsForm`
+- abandoned carts — list report — has: `industry.retail.cart.cartList` (filtered to abandoned)
+- discount codes — form — has: `business.pricing.promotionEditor`
+- pickup locations — map — has: `industry.retail.storefront.storeLocator`
+- shipping zones and rates — settings — missing
+- store settings — settings — has: `universal.screen.settings`
+
+Models: `business.product.product`, `business.product.variant`, `business.pricing.priceList`,
+`business.pricing.promotion`, `industry.retail.cart.cart`, `industry.retail.cart.cartLine`, `business.order.order`,
+`business.order.orderLine`, `business.order.returnRequest`, `business.shipment.shipment`, `business.shipment.package`,
+`business.payment.payment`, `business.tax.taxRate`, `industry.retail.storefront.store`; missing
+*`business.shipment.shippingZone`*, *`business.shipment.shippingRate`*, *`common.identity.customerAccount`*,
+*`business.giftCard.giftCard`*, *`business.product.review`*, *`business.order.wishlist`*.
+
+### CRM
+Customers: people and companies with consent, leads and deals on a pipeline, activities and history across apps.
+
+Screens:
+- customers — list report — has: `common.party.directory`
+- customer — object page — has: `business.customerRelationship.customerCard`
+- customer overview — overview — has: `business.customerRelationship.customerOverview`
+- person — object page — has: `common.party.personProfile`
+- company — object page — has: `common.party.organizationCard`
+- account hierarchy — hierarchy — has: `universal.hierarchy.tree`
+- leads — list report — has: `business.customerRelationship.leadList`
+- pipeline — kanban — has: `business.customerRelationship.pipelineBoard` (no stage totals or weighted values)
+- deal — object page — has: `business.customerRelationship.dealCard`
+- funnel — report — has: `business.customerRelationship.funnelChart`
+- contact timeline — activity — has: `common.communication.contactTimeline`
+- log a call or meeting — form — missing
+- follow-ups — task list — pattern: task list
+- quote builder — transaction entry — pattern: transaction entry
+- consents per contact — list report — pattern: list report
+- merge duplicates — wizard — has: `common.party.mergeWizard`
+- contact import — import — has: `universal.collection.importExport`
+- pipeline stages and lead sources — settings — has: `universal.composed.settingsPanel`
+
+Models: `business.customerRelationship.customer`, `business.customerRelationship.lead`,
+`business.customerRelationship.prospect`, `business.customerRelationship.opportunity`,
+`business.customerRelationship.pipelineStage`, `common.party.party`, `common.party.partyRelationship`,
+`universal.contactMechanism.contactMechanism`, `common.communication.message`, `common.event.event`,
+`business.workEffort.workEffort`; missing *`business.customerRelationship.activity`*,
+*`business.customerRelationship.opportunityLine`*, *`business.invoice.salesQuote`*,
+*`business.customerRelationship.territory`*, *`common.consent.consent`*.
+
+### PEOPLE
+Staff, scheduling, time and payroll: staff records, shifts, time clock, leave, approvals, pay runs and payslips, tips
+and commission.
+
+Screens:
+- staff directory — list report — has: `business.humanResources.staffDirectory`
+- employee — object page — has: `business.humanResources.employeeCard`
+- reporting chart — hierarchy — has: `business.humanResources.reportingChart`
+- onboarding — wizard — has: `business.humanResources.onboardingWizard`
+- my home (shifts, leave, payslips) — overview — pattern: overview
+- shift roster — calendar — missing
+- staff availability — calendar — missing
+- clock in and out — mobile task — missing
+- timesheets — transaction entry — has: `business.workEffort.timesheet`
+- leave calendar — calendar — has: `business.humanResources.leaveCalendar`
+- approvals (leave, timesheets, swaps, expenses) — task list — has: `universal.rule.approvalInbox`
+- expense claim with receipt — transaction entry — missing
+- pay runs — list report — has: `business.payroll.payRunsList`
+- pay run — wizard — has: `business.payroll.payRunWizard`
+- payslip — document view — has: `business.payroll.payslipView`
+- tips and commission — report — pattern: report
+- performance review — form — has: `business.humanResources.reviewForm`
+- applicants — kanban — has: `universal.screen.lanes`
+- pay, leave and work week settings — settings — has: `universal.composed.settingsPanel`
+
+Models: `business.humanResources.employee`, `business.humanResources.position`,
+`business.humanResources.positionFulfillment`, `business.humanResources.compensation`,
+`business.humanResources.leaveRequest`, `business.humanResources.leaveSummary`, `business.humanResources.onboarding`,
+`business.humanResources.review`, `business.humanResources.partySkill`, `business.payroll.payRun`,
+`business.payroll.payslip`, `business.payroll.deduction`, `business.workEffort.timeEntry`,
+`common.agreement.agreement`, `universal.timePeriod.calendar`; missing *`business.scheduling.shift`*,
+*`business.scheduling.shiftTemplate`*, *`business.scheduling.availability`*, *`business.scheduling.timeClockEntry`*,
+*`business.scheduling.shiftSwap`*, *`business.humanResources.expenseClaim`*, *`business.humanResources.leavePolicy`*,
+*`business.humanResources.applicant`*, *`business.humanResources.jobOpening`*, *`business.payroll.tipPool`*,
+*`business.payroll.tipShare`*, *`business.payroll.commissionPlan`*, *`business.payroll.commissionEntry`*.
+
+### BOOK
+Appointments and bookings: services with durations, staff and resources, availability, online booking, reminders,
+deposits and no-show rules.
+
+Screens:
+- online booking (service, staff, slot, details) — booking — has: `universal.screen.booking`
+- booking confirmation — result — pattern: result
+- reschedule or cancel — booking — missing
+- day across staff and resources — calendar — missing
+- week — calendar — has: `personal.calendar.weekView`
+- month — calendar — has: `personal.calendar.monthView`
+- agenda — list report — has: `common.event.agenda`
+- appointment — object page — pattern: object page
+- arrivals today — task list — pattern: task list
+- services (duration, buffer, price) — list report — pattern: list report
+- staff hours and exceptions — form — missing
+- resources (rooms, chairs, bays) — list report — pattern: list report
+- recurring appointment — form — has: `universal.timePeriod.recurrenceEditor`
+- reminders — list report — has: `personal.calendar.reminders`
+- waitlist — list report — pattern: list report
+- no-shows and utilization — report — pattern: report
+- booking policies (notice, cancellation, deposit, no-show fee) — settings — has: `universal.composed.settingsPanel`
+
+Models: `common.event.event`, `common.event.participation`, `personal.calendar.appointment`,
+`personal.calendar.availability`, `personal.calendar.reminder`, `business.product.product`, `business.payment.payment`,
+`universal.timePeriod.recurrence`, `universal.timePeriod.calendarException`, `common.party.party`; missing
+*`business.appointment.serviceOffering`*, *`business.appointment.appointment`*, *`business.appointment.resource`*,
+*`business.appointment.bookingPolicy`*, *`business.appointment.availabilityRule`*.
+
+### WORK
+Jobs and projects: jobs or projects with tasks, assignments, milestones, time entries, costs and status.
+
+Screens:
+- my work — overview — pattern: overview
+- portfolio — overview — has: `business.project.portfolio`
+- projects — list report — pattern: list report
+- project overview — overview — has: `business.project.projectOverview`
+- project — object page — has: `business.project.projectCard`
+- task board — kanban — has: `business.workEffort.taskBoard`
+- task — object page — has: `business.workEffort.taskCard`
+- tasks by list — task list — pattern: task list
+- Gantt — gantt — has: `business.workEffort.gantt`
+- milestones — gantt — has: `business.project.milestoneTimeline`
+- workload — report — has: `business.workEffort.workloadChart`
+- risks — report — has: `business.project.riskMatrix`
+- notes and files — activity — has: `universal.note.notesThread`
+- timesheet — transaction entry — has: `business.workEffort.timesheet`
+- timer — mobile task — missing
+- time approval — task list — has: `universal.rule.approvalInbox`
+- unbilled time to invoice — wizard — pattern: wizard
+- job costing (budget against actual) — report — pattern: report
+
+Models: `business.project.project`, `business.project.projectTask`, `business.project.milestone`,
+`business.project.projectMember`, `business.project.risk`, `business.project.issue`, `business.workEffort.workEffort`,
+`business.workEffort.assignment`, `business.workEffort.dependency`, `business.workEffort.timeEntry`,
+`business.workEffort.timeEntryLine`, `business.workEffort.workload`, `universal.note.note`, `universal.tag.tagging`,
+`industry.professionalServices.rateCard.rateCard`; missing *`business.project.cycle`*,
+*`business.project.checklistItem`*, *`business.project.projectTemplate`*, *`business.workEffort.timesheetPeriod`*.
+
+### FIELD
+Field service: service locations, recurring plans, visits scheduled on routes, crews, and checklists, photos and
+signatures at each visit.
+
+Screens:
+- dispatch board — kanban — has: `business.shipment.dispatchBoard` (over shipments; needs visits)
+- schedule by crew — calendar — missing
+- route map — map — has: `business.shipment.deliveryMap`
+- visits — list report — pattern: list report
+- visit — object page — pattern: object page
+- today's visits — mobile task — pattern: mobile task
+- visit checklist — task list — pattern: task list
+- photos and signature at the visit — mobile task — missing
+- on-my-way notice — activity — has: `business.shipment.trackingCard`
+- service locations — map — pattern: map
+- service location — object page — has: `common.place.placeCard`
+- recurring plans — list report — pattern: list report
+- recurring plan schedule — form — has: `universal.timePeriod.recurrenceEditor`
+- crews — list report — pattern: list report
+- quote by property size — transaction entry — pattern: transaction entry
+- visit to invoice — wizard — pattern: wizard
+- payment at the door — checkout — missing
+
+Models: `common.place.place`, `business.workEffort.workEffort`, `business.workEffort.assignment`,
+`business.workEffort.timeEntry`, `business.shipment.routeSegment`, `universal.timePeriod.recurrence`,
+`common.party.party`, `common.media.mediaItem`; missing *`business.fieldService.serviceLocation`*,
+*`business.fieldService.recurringPlan`*, *`business.fieldService.visit`*, *`business.fieldService.crew`*,
+*`business.fieldService.route`*, *`common.compliance.checklistRun`*.
+
+### DESK
+Helpdesk: support cases from mail and a web form, assignment, replies and internal notes, SLA targets and a knowledge
+base.
+
+Screens:
+- case queue — list report — has: `business.support.caseQueue`
+- case — object page — has: `business.support.caseCard`
+- case thread with replies and notes — activity — has: `business.support.caseThread`
+- reply — form — has: `common.communication.composer`
+- SLA dashboard — overview — has: `business.support.slaDashboard`
+- feedback board — kanban — has: `business.support.feedbackBoard`
+- web form — form — has: `business.support.feedbackForm`
+- saved replies and macros — list report — pattern: list report
+- knowledge base home — card list — missing
+- article — document view — has: `common.document.reader`
+- article editor — document view — has: `common.document.editor`
+- CSAT results — report — pattern: report
+- customer portal (my cases) — list report — missing
+- routing and automation rules — settings — has: `universal.rule.decisionTableEditor`
+- SLA policies and business hours — settings — has: `universal.composed.settingsPanel`
+
+Models: `business.support.supportCase`, `business.support.caseUpdate`, `business.support.caseSummary`,
+`business.support.feedback`, `business.support.supportTotal`, `common.communication.message`,
+`common.communication.thread`, `common.agreement.agreement`, `common.document.document`, `universal.timePeriod.calendar`,
+`universal.timePeriod.calendarException`, `universal.rule.decisionRow`; missing *`business.support.slaPolicy`*,
+*`business.support.macro`*, *`business.support.kbArticle`*, *`business.support.csatResponse`*,
+*`business.support.routingRule`*.
+
+### DOCS
+Agreements, documents and signatures: a document library with versions, agreements from templates, e-signatures,
+renewals, and consents and waivers kept with the person.
+
+Screens:
+- document library — list report — has: `common.document.library`
+- document — object page — has: `common.document.documentCard`
+- editor — document view — has: `common.document.editor`
+- reader — document view — has: `common.document.reader`
+- compare versions — document view — has: `common.document.compare`
+- upload — import — has: `common.media.uploader`
+- sharing — settings — has: `common.access.shareDialog`
+- templates — list report — pattern: list report
+- fill a template — form — missing
+- agreements — list report — has: `common.agreement.agreementsList`
+- agreement terms — object page — has: `common.agreement.termTable`
+- send for signature (signers, order, fields) — wizard — missing
+- sign — document view — has: `common.agreement.signaturePanel`
+- signing status and audit log — activity — missing
+- renewals — calendar — has: `common.agreement.renewalCalendar`
+- obligations — task list — pattern: task list
+- consents and waivers per person — list report — pattern: list report
+- letter — document view — has: `universal.docs.letter`
+
+Models: `common.document.document`, `common.document.section`, `common.agreement.agreement`,
+`common.agreement.agreementParty`, `common.agreement.agreementTerm`, `common.party.party`, `common.media.mediaItem`,
+`common.access.grant`; missing *`common.document.documentVersion`*, *`common.document.documentRelation`*,
+*`common.document.template`*, *`common.agreement.signatureRequest`*, *`common.agreement.signingEvent`*,
+*`common.agreement.obligation`*, *`common.consent.consent`*.
+
+### SUBS
+Memberships and subscriptions: plans, trials, recurring billing, usage, plan changes, pauses and dunning.
+
+Screens:
+- billing overview — overview — has: `business.subscription.billingOverview`
+- plans compared — card list — has: `business.subscription.planComparison`
+- plan — object page — has: `business.subscription.planCard`
+- sign up and pay — checkout — has: `universal.screen.bagAndCheckout`
+- subscriptions — list report — has: `business.subscription.subscriptionsList`
+- subscription — object page — pattern: object page
+- usage — analytical list — has: `business.subscription.usageChart`
+- plan change with proration preview — wizard — pattern: wizard
+- member portal (change plan, payment method, pause, cancel) — object page — missing
+- renewal invoices — list report — has: `business.invoice.invoicesList`
+- failed payments and dunning — list report — pattern: list report
+- coupons — form — has: `business.pricing.promotionEditor`
+- retries, pause and end action settings — settings — has: `universal.composed.settingsPanel`
+
+Models: `business.subscription.plan`, `business.subscription.subscription`, `business.subscription.usageRecord`,
+`business.subscription.spendingCap`, `business.subscription.subscriptionSummary`, `business.invoice.invoice`,
+`business.payment.payment`, `business.payment.paymentMethod`, `business.pricing.promotion`, `business.product.product`;
+missing *`business.subscription.subscriptionChange`*, *`business.subscription.coupon`*,
+*`business.subscription.invoiceSchedule`*, *`business.subscription.dunningAttempt`*.
+
+### MKT
+Marketing: segments, mail campaigns, sign-up forms, consent and unsubscribe, landing pages and results.
+
+Screens:
+- marketing overview — overview — has: `universal.screen.dashboard`
+- campaigns — list report — has: `business.marketing.campaignsList`
+- campaign calendar — calendar — has: `business.marketing.campaignCalendar`
+- campaign results — report — has: `business.marketing.campaignResults`
+- segments — list report — has: `business.marketing.segments`
+- segment builder — form — missing
+- mail designer with phone and desktop preview — document view — missing
+- sign-up form builder — form — missing
+- form submissions — list report — pattern: list report
+- consents and unsubscribes — list report — pattern: list report
+- landing page — document view — has: `universal.screen.marketing`
+- discount codes — form — has: `business.pricing.promotionEditor`
+- contact import — import — has: `universal.collection.importExport`
+- sending domain and opt-in settings — settings — has: `universal.composed.settingsPanel`
+
+Models: `business.marketing.campaign`, `business.marketing.campaignResponse`, `business.marketing.segment`,
+`common.party.party`, `common.communication.message`, `common.document.document`, `business.pricing.promotion`;
+missing *`common.consent.consent`*, *`business.marketing.emailTemplate`*, *`business.marketing.form`*,
+*`business.marketing.formSubmission`*, *`business.marketing.leadScore`*, *`business.marketing.journey`*.
+
+### MAIL
+Email and messaging: mailboxes, threads, composing, folders and labels, templates, signatures and filter rules.
+
+Screens:
+- mail (folders, list, message) — master-detail — has: `universal.screen.threePane`
+- inbox — list report — has: `common.communication.inbox`
+- thread — activity — has: `common.communication.threadView`
+- compose — form — has: `common.communication.composer`
+- text and chat messages — activity — has: `universal.composed.chatView`
+- contact timeline — activity — has: `common.communication.contactTimeline`
+- contacts — list report — has: `common.party.directory`
+- folders and labels — hierarchy — has: `universal.hierarchy.tree`
+- search results — list report — pattern: list report
+- templates and signatures — list report — pattern: list report
+- filter rules — settings — missing
+- mailbox connection and sync — settings — has: `universal.composed.settingsPanel`
+
+Models: `common.communication.message`, `common.communication.thread`, `common.party.party`,
+`universal.contactMechanism.contactMechanism`, `universal.note.attachment`, `universal.tag.tagging`; missing
+*`common.communication.mailbox`*, *`common.communication.folder`*, *`common.communication.mailRule`*,
+*`common.communication.template`*, *`common.communication.signature`*.
+
+### ASSET
+Assets and maintenance: the asset register, who has what, warranty and licence expiry, preventive plans and work
+orders.
+
+Screens:
+- asset register — list report — has: `common.asset.register`
+- asset — object page — pattern: object page
+- asset history — activity — has: `common.asset.assetHistory`
+- asset map — map — has: `common.asset.assetMap`
+- places — hierarchy — has: `common.place.placeTree`
+- labels — document view — has: `common.asset.labelPrint`
+- check out and check in with acceptance — mobile task — missing
+- expiring warranties and licences — list report — pattern: list report
+- maintenance calendar — calendar — missing
+- work orders by status — kanban — has: `universal.status.statusBoard`
+- work order with parts and labour — transaction entry — pattern: transaction entry
+- preventive plans — list report — pattern: list report
+- meter readings — list report — pattern: list report
+- depreciation schedule — report — missing
+- asset audit — mobile task — missing
+- asset import — import — has: `universal.collection.importExport`
+
+Models: `common.asset.asset`, `common.asset.assetEvent`, `business.workEffort.workEffort`, `common.place.place`,
+`business.accounting.journalEntry`, `common.party.party`; missing *`common.asset.assetAssignment`*,
+*`common.asset.maintenancePlan`*, *`common.asset.workOrderLine`*, *`common.asset.meterReading`*,
+*`common.asset.depreciationSchedule`*, *`common.asset.licenseSeat`*.
+
+### LOG
+Compliance logs and credentials: checklists on a schedule, readings against limits, sign-off, incidents with
+corrective action, and credentials with expiry dates.
+
+Screens:
+- compliance overview — overview — has: `universal.screen.dashboard`
+- today's checklists — task list — pattern: task list
+- run a checklist with sign-off — mobile task — pattern: mobile task
+- checklist templates — list report — pattern: list report
+- checklist template with items and limits — transaction entry — pattern: transaction entry
+- check schedule — form — has: `universal.timePeriod.recurrenceEditor`
+- readings log — list report — pattern: list report
+- readings against limits — analytical list — pattern: analytical list
+- incidents and corrective actions — kanban — has: `universal.status.statusBoard`
+- incident — object page — pattern: object page
+- sign-off history — activity — has: `universal.status.statusHistory`
+- credentials — list report — pattern: list report
+- credential expiry — calendar — has: `personal.records.expiryCalendar`
+- inspection report — report — pattern: report
+
+Models: `universal.timePeriod.recurrence`, `universal.status.statusChange`, `common.party.party`,
+`common.media.mediaItem`, `industry.publicSector.license.license` (the issuer's view, reached by a lens); missing
+*`common.compliance.checklistTemplate`*, *`common.compliance.checklistRun`*, *`common.compliance.reading`*,
+*`common.compliance.credential`*, *`common.compliance.incident`*.

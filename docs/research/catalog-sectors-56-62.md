@@ -1,0 +1,421 @@
+# Catalog: support services, education, health care and social assistance
+
+Status: research (2026-12-12).
+
+This catalog covers the businesses of NAICS 56 (administrative and support, waste management and remediation), 61
+(educational services) and 62 (health care and social assistance) that a sole proprietor, small or mid-size
+organization runs and that canned apps can serve. Each row names the shared apps (codes from
+[businesses.md](businesses.md)) and the industry apps (`+name`) it takes, the library subjects in `statenet/seed/4`
+it uses, the models still missing, its regulated level from [business-blocks.md](../design/business-blocks.md)
+("Regulated data") and a US establishment count. Counts are the 2024 annual average of private employer
+establishments from the BLS Quarterly Census of Employment and Wages (QCEW) open data API, US total, ownership code 5;
+they count worksites with payroll, not firms, and leave out nonemployer sole proprietors, which dominate lessons,
+tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale businesses are out of scope.
+
+## Businesses
+
+| id | business | NAICS | forms | apps | library subjects | missing models | level | US establishments | priority |
+|---|---|---|---|---|---|---|---|---|---|
+| cleaningService | house cleaning and janitorial (carpet and window variants) | 561720, 561740 | sole, LLC, S corp | FIN CRM PEOPLE BOOK FIELD WORK DOCS LOG | `business.customerRelationship`, `business.invoice`, `business.payment`, `business.workEffort`, `common.place`, `common.agreement` | fieldService (serviceLocation, recurringPlan, visit, crew, route), visitChecklist, tipPool, quote by home size | P0; P2 with in-house payroll | 83,174 + 6,954 | 1 |
+| landscaping | landscaping and lawn care | 561730 | sole, LLC, S corp | FIN CRM PEOPLE FIELD WORK INV ASSET DOCS +chemicalApplications | `business.workEffort`, `business.project`, `business.inventory`, `common.asset`, `common.place`, `business.subscription` | fieldService, chemicalApplication, seasonal contract, snow event | P0; P2 with payroll; state applicator licence | 123,133 | 1 |
+| pestControl | pest control | 561710 | sole, LLC, S corp | FIN CRM PEOPLE FIELD SUBS INV DOCS LOG +chemicalApplications | `business.subscription`, `business.inventory`, `common.agreement`, `common.place`, `business.workEffort` | fieldService, chemicalApplication, trap/bait station, termite bond (agreement subtype) | P0; P2 with payroll; FIFRA applicator records (40 CFR 171), state use records | 17,606 | 1 |
+| poolService | pool and spa cleaning | 561790 | sole, LLC | FIN CRM FIELD SUBS INV LOG +chemicalApplications | `business.subscription`, `common.place`, `business.inventory`, `common.asset` | fieldService, waterReading (common.compliance reading), equipment on site | P0 | 20,997 (561790, all other building services; pool share unverified) | 2 |
+| securityGuard | security guard and patrol company | 561612 | LLC, corp | FIN CRM PEOPLE FIELD DOCS LOG +guardTour | `business.humanResources`, `business.payroll`, `common.place`, `common.agreement`, `business.invoice` | shift, post, postOrder, checkpoint, tourScan, incidentReport, credential | P2: guard licences, background checks, I-9 | 17,262 | 2 |
+| staffingAgency | temporary staffing and placement | 561320, 561311 | LLC, corp | FIN CRM PEOPLE DOCS MAIL +staffing | `business.customerRelationship`, `business.humanResources`, `business.payroll`, `business.workEffort`, `industry.professionalServices.rateCard` | jobOrder, candidate, submission, placement, assignment timesheet, bill/pay rate | P2: SSNs, I-9, FCRA background checks, E-Verify | 97,214 + 27,264 | 2 |
+| callCenter | call center and telephone answering service | 561422, 561421 | LLC, corp | FIN CRM PEOPLE DESK MAIL +contactCenter | `business.support`, `common.communication`, `business.customerRelationship`, `business.subscription` | callRecord, campaign, script, disposition, qaScore, clientAccount | P1: TCPA, call recording consent; P4 for medical answering | 12,350 + 3,270 | 2 |
+| travelAgency | travel agency and tour operator | 561510, 561520 | sole, LLC | FIN CRM DOCS MAIL MKT +travelBooking | `industry.travel.reservation`, `industry.travel.fare`, `business.customerRelationship`, `business.invoice` | trip itinerary, supplierBooking, commission, traveller documents | P1: passport numbers sensitive, PCI, seller of travel registration (CA, FL, WA, HI) | 13,523 + 3,480 | 2 |
+| eventPlanner | event and wedding planner | 561920 | sole, LLC | FIN CRM WORK DOCS BOOK MAIL +eventPlanning | `common.event`, `business.project`, `business.budget`, `common.agreement`, `business.procurement` | vendorBooking, runOfShow, guest, seatingTable | P0 | 8,006 (561920; planners also coded 812990, unverified) | 2 |
+| wasteHauler | waste and recycling hauler (septic and portable toilet variant) | 562111, 562991 | LLC, corp | FIN CRM PEOPLE SUBS FIELD ASSET LOG +routeService | `business.subscription`, `common.asset`, `common.place`, `business.invoice`, `industry.travel.carrier` | container, stop, serviceEvent, weightTicket, disposalSite, driver file | P2: DOT driver files, drug and alcohol testing; state hauler permits | 10,929 + 4,547 | 2 |
+| junkRemoval | junk removal and hauling | 562119, 562111 | sole, LLC | FIN CRM BOOK FIELD POS | `business.customerRelationship`, `business.invoice`, `business.payment`, `common.place` | fieldService, loadSize quote, disposal ticket | P0 | 2,435 (562119; most junk removal unverified) | 1 |
+| documentShredding | document shredding and destruction | 561990 | LLC, corp | FIN CRM SUBS FIELD DOCS LOG +routeService | `business.subscription`, `common.asset`, `common.document`, `common.agreement` | container, stop, chainOfCustody, certificateOfDestruction | P1: FACTA disposal rule, HIPAA BAAs with clients (unverified scope), NAID AAA certification | 21,903 (561990, all other support services; shredding share unverified) | 2 |
+| privateSchool | private K-12 school | 611110 | nonprofit, religious, LLC | FIN SUBS CRM PEOPLE MAIL DOCS LOG +studentRecords | `industry.education.student`, `industry.education.course`, `industry.education.enrolment`, `industry.education.grade`, `business.fundraising` | application, tuitionPlan, reportCard, immunizationRecord, pickupAuthorization | P2: minors, staff background checks, immunization records; FERPA only with federal funds; COPPA for under-13 users | 21,852 | 2 |
+| tutoringCenter | tutoring, test prep and language school | 611691, 611630 | sole, LLC, franchise | FIN CRM BOOK SUBS MAIL +lessons +classes | `business.subscription`, `industry.education.student`, `industry.education.grade`, `business.customerRelationship` | lessonSeries, lessonPack, progressNote, assessment | P1: minors, COPPA when children log in | 11,451 + 2,074 | 1 |
+| drivingSchool | driving school | 611692 | sole, LLC | FIN CRM BOOK ASSET DOCS LOG +lessons +courses | `industry.education.student`, `common.asset`, `business.subscription`, `common.agreement` | lessonSeries, vehicle, permit record, behind-the-wheel log, DMV certificate | P1: learner permit numbers, state DMV and education department licensing | 2,781 | 2 |
+| musicLessons | music, art and private lesson studio | 611610 | sole, LLC | FIN CRM BOOK SUBS POS MAIL +lessons | `business.subscription`, `common.event`, `industry.education.student`, `business.payment` | lessonSeries, makeupCredit, lessonPack, recital | P1: minors | 16,080 (611610, fine arts schools incl. dance) | 1 |
+| danceStudio | dance studio | 611610 | sole, LLC | FIN CRM SUBS POS DOCS MAIL +classes | `business.subscription`, `common.event`, `industry.education.course`, `industry.education.enrolment` | classSession, classPack, checkIn, waiver, costume order, recital | P1: minors, waivers | in 611610 above | 1 |
+| sportsInstruction | martial arts, swim and sports instruction | 611620 | sole, LLC, franchise | FIN CRM SUBS POS DOCS MAIL +classes | `business.subscription`, `industry.education.enrolment`, `industry.education.grade`, `common.membership` | classSession, checkIn, waiver, rank/level promotion | P1: minors, waivers, autorenewal law | 21,468 | 1 |
+| vocationalSchool | coding bootcamp, trade, cosmetology or computer training school | 611519, 611420, 611511 | LLC, corp, nonprofit | FIN CRM PEOPLE SUBS DOCS MAIL +studentRecords +courses | `industry.education.*` (all four), `business.subscription`, `common.agreement` | application, clockHours, tuitionPlan, placement outcome, certificate | P2: SSNs, FERPA with Title IV aid, state postsecondary authorization | 6,782 + 4,322 + 2,000 | 2 |
+| onlineCourse | online course creator | 611699 | sole, LLC | FIN SHOP SUBS MKT MAIL CRM +courses | `business.product`, `business.order`, `business.subscription`, `business.marketing` | module, lesson, progress, quiz, certificate | P0; P1 with real customers; COPPA if aimed at under-13s | 12,243 (611699; fit unverified, mostly nonemployers) | 1 |
+| childCare | daycare, preschool and after-school program | 624410 | sole (home daycare), LLC, nonprofit, religious | FIN SUBS CRM PEOPLE MAIL DOCS LOG +childCare | `industry.education.student` (child, guardian), `industry.education.enrolment`, `business.subscription`, `business.humanResources` | checkIn with authorized pickup, ratio, dailyReport, mealRecord (CACFP), subsidy authorization, immunizationRecord | P2: minors, state child care licensing, CCDBG background checks, CACFP records | 78,926 | 2 |
+| doctorOffice | primary care and specialist physician office | 621111 | PC/PLLC, LLC | FIN CRM PEOPLE BOOK LOG DOCS INV +patientChart +claimsBilling +patientPortal | `industry.healthcare.*` (all four), `business.invoice`, `business.payment` | coverage, eligibilityCheck, clinical (condition, medicationRequest, observation), charge, remittance | P4: HIPAA, EPCS, CLIA waiver, Medicare/Medicaid billing | 224,051 | 3 |
+| dentalOffice | general dental office | 621210 | PC/PLLC, DSO-owned | FIN CRM PEOPLE BOOK LOG DOCS INV +patientChart +claimsBilling +patientPortal | `industry.healthcare.*`, `business.invoice`, `business.payment` | toothCondition, perioReading, treatmentPlan phase, recall, dental claim (837D), image | P4: HIPAA, state dental board, radiograph retention | 136,040 (incl. specialists) | 3 |
+| orthodontist | orthodontic practice | 621210 | PC/PLLC | FIN CRM PEOPLE BOOK DOCS +patientChart +claimsBilling +patientPortal | `industry.healthcare.*`, `business.payment`, `common.agreement` | treatmentContract with payment plan, appliance, adjustment visit | P4: HIPAA, minors | in 621210 (count unverified) | 3 |
+| optometrist | optometry office with optical shop | 621320 | PC/PLLC, LLC | FIN CRM PEOPLE BOOK POS INV +patientChart +claimsBilling +patientPortal | `industry.healthcare.*`, `business.product`, `business.inventory`, `industry.retail.pointOfSale` | eyeExam (refraction), prescription, opticalOrder, vision plan coverage | P4: HIPAA, vision plan billing, FTC Eyeglass and Contact Lens Rules | 21,438 | 3 |
+| chiropractor | chiropractic office | 621310 | sole, PC/PLLC | FIN CRM BOOK SUBS DOCS +patientChart +claimsBilling +patientPortal | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `business.subscription` | soapNote, visit plan, care package, coverage | P4: HIPAA, Medicare documentation (cash practices may not be covered entities, unverified) | 39,387 | 3 |
+| therapyPractice | physical, occupational and speech therapy practice | 621340 | PC/PLLC, LLC | FIN CRM PEOPLE BOOK DOCS +patientChart +claimsBilling +patientPortal | `industry.healthcare.*`, `business.humanResources` | plan of care with certification, functional outcome, home exercise program, school contract (speech) | P4: HIPAA, Medicare therapy rules; FERPA for school-contracted speech work | 51,724 | 3 |
+| mentalHealthPractice | counseling, psychology and psychiatry practice | 621330, 621112 | sole, PC/PLLC, group | FIN CRM BOOK DOCS MAIL +patientChart +claimsBilling +patientPortal | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `industry.healthcare.claim` | psychotherapyNote (separate under HIPAA), assessment score, telehealth session, superbill | P4: HIPAA psychotherapy notes, 42 CFR Part 2 where SUD is treated, state minor-consent rules | 46,404 + 15,789 | 3 |
+| substanceUseTreatment | outpatient and residential substance use treatment | 621420, 623220 | nonprofit, LLC | FIN CRM PEOPLE BOOK DOCS LOG +patientChart +claimsBilling +caseManagement +residentCare | `industry.healthcare.*`, `industry.publicSector.caseManagement`, `common.agreement` | Part 2 consent, drug screen, level of care (ASAM), dosing record (OTP) | P4: 42 CFR Part 2, HIPAA, DEA for opioid treatment programs, state licensing | 17,556 + 10,166 | 3 |
+| urgentCare | urgent care clinic | 621493, 621111 | LLC, PC | FIN CRM PEOPLE BOOK INV LOG +patientChart +claimsBilling +patientPortal | `industry.healthcare.*`, `business.inventory` | walk-in queue, triage, coverage, occupational medicine employer account | P4: HIPAA, CLIA, EMTALA does not apply (unverified for all states) | 9,130 (621493; many coded 621111, unverified) | 3 |
+| medicalLab | clinical and reference laboratory | 621511 | LLC, corp | FIN CRM PEOPLE INV LOG DOCS +clinicalLab +claimsBilling | `industry.healthcare.patient`, `industry.healthcare.claim`, `science.sample`, `science.assay`, `science.instrument` | testOrder, specimen, result, qcRun, correctedReport | P4 (and P3): CLIA, CAP, HIPAA | 21,784 | 3 |
+| ambulance | ambulance and medical transport | 621910 | LLC, nonprofit, municipal | FIN PEOPLE ASSET LOG FIELD +emsRun +claimsBilling | `industry.healthcare.patient`, `industry.healthcare.encounter`, `common.asset`, `industry.travel.carrier` | run, patientCareReport (NEMSIS), crew credential, vehicle check, physician certification statement | P4: HIPAA, NEMSIS state reporting, Medicare ambulance fee schedule | 5,820 | 3 |
+| homeHealth | home health agency | 621610 | LLC, nonprofit | FIN PEOPLE FIELD LOG DOCS +homeCare +patientChart +claimsBilling | `industry.healthcare.*`, `business.humanResources`, `business.payroll` | visit with EVV, OASIS assessment, plan of care (485), episode | P4: HIPAA, Medicare CoPs, OASIS, EVV | 51,628 (incl. home hospice) | 3 |
+| hospice | hospice | 621610, 623110 | nonprofit, LLC | FIN PEOPLE FIELD LOG DOCS +homeCare +patientChart +claimsBilling +volunteers | `industry.healthcare.*`, `business.fundraising` | benefit period, interdisciplinary team meeting, bereavement contact, level of care | P4: HIPAA, Medicare hospice CoPs (42 CFR 418) | in 621610 (Medicare hospice count unverified) | 3 |
+| assistedLiving | assisted living and memory care | 623312 | LLC, nonprofit | FIN CRM PEOPLE INV LOG DOCS +residentCare | `industry.healthcare.patient`, `industry.healthcare.carePlan`, `industry.realEstate.lease`, `industry.hospitality.room` | resident, bed, admission, medicationAdministration (eMAR), ADL record, incident, service level charge | P4: state licensing, health records (HIPAA where billing electronically, unverified) | 21,802 | 3 |
+| nursingHome | skilled nursing facility | 623110 | LLC, nonprofit, corp | FIN PEOPLE INV LOG DOCS +residentCare +patientChart +claimsBilling | `industry.healthcare.*`, `industry.hospitality.room` | MDS assessment, eMAR, bed, census, staffing ratio | P4: HIPAA, CMS requirements, MDS, PBJ staffing reports | 20,113 | 3 |
+| medSpa | medical spa | 812199, 621111 | LLC, PC (state corporate practice rules) | FIN CRM BOOK POS INV SUBS DOCS +patientChart | `business.subscription`, `industry.retail.pointOfSale`, `business.inventory`, `industry.healthcare.patient` | treatment record, before/after photo, injectable lot, good-faith exam, appointment | P4: medical board supervision, health data (state law; HIPAA if billing insurance) | 31,986 (812199; med spa share unverified) | 3 |
+| seniorHomeCare | non-medical senior home care | 624120 | sole, LLC, franchise | FIN CRM PEOPLE FIELD DOCS LOG +homeCare | `business.humanResources`, `business.payroll`, `industry.healthcare.carePlan`, `common.place` | visit with EVV, care task, caregiver match, credential | P2 private pay; P4 when billing Medicaid (EVV, HIPAA) | 1,019,682 (624120; inflated by households in consumer-directed programs, agency count unverified) | 2 |
+| adultDayCare | adult day services center | 624120 | nonprofit, LLC | FIN CRM PEOPLE LOG DOCS +residentCare +caseManagement | `industry.healthcare.carePlan`, `industry.education.enrolment` (attendance pattern), `business.invoice` | participant attendance, transport run, medication record, Medicaid waiver authorization | P4: Medicaid waivers, health records, state licensing | in 624120 (count unverified) | 3 |
+| foodBank | food bank and food pantry | 624210 | nonprofit | FIN INV CRM DOCS MAIL +foodDistribution +volunteers +fundraising | `business.inventory`, `business.fundraising`, `business.accounting` (fund), `common.party` | donationReceipt by weight, partnerAgency, agencyOrder, clientVisit, TEFAP record | P1: client records, USDA TEFAP rules | 4,113 | 2 |
+| homelessShelter | homeless and domestic violence shelter | 624221 | nonprofit | FIN PEOPLE DOCS LOG +caseManagement +volunteers +fundraising | `industry.publicSector.caseManagement`, `industry.healthcare.carePlan`, `business.fundraising`, `common.place` | bed, stay, intake assessment, HMIS export, grant | P2: HUD HMIS privacy standards, VAWA confidentiality (comparable database for DV) | 4,279 | 2 |
+| socialServices | family and individual social services nonprofit | 624190, 624110 | nonprofit | FIN PEOPLE DOCS MAIL +caseManagement +volunteers +fundraising | `industry.publicSector.caseManagement`, `industry.healthcare.carePlan`, `business.fundraising`, `business.budget` | intake, eligibility, referral, service record, outcome, grant | P2: special-category data, minors; P4 if clinical services or Part 2 | 44,932 + 14,156 | 2 |
+
+## Industry apps
+
+### +patientChart
+The clinical record of a practice: registration, problems, allergies, medications, immunizations, vitals, visit notes,
+orders, results and care plans, with a specialty variant per business (SOAP note, tooth chart, eye exam, therapy plan of
+care, psychotherapy note). Users: doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice,
+mentalHealthPractice, substanceUseTreatment, urgentCare, homeHealth, hospice, nursingHome, medSpa.
+- patient list — list report — has: industry.healthcare.patient.patientList
+- patient chart — object page — has: industry.healthcare.patient.patientChart
+- patient banner — card — has: industry.healthcare.patient.patientBannerCard
+- history timeline — activity view — has: industry.healthcare.patient.patientHistory
+- registration — create and edit form — pattern: wizard
+- clinic day — calendar — has: industry.healthcare.encounter.clinicCalendar
+- visit note — transaction entry — has: industry.healthcare.encounter.encounterDetail (no note template, signing or addenda: missing)
+- encounter list — list report — has: industry.healthcare.encounter.encounterList
+- care plan — object page — has: industry.healthcare.carePlan.carePlanDetail
+- vitals trend — analytical list — has: personal.health.vitalsChart (a lens from `vitalSignEntry` needed)
+- results inbox — worklist — pattern: worklist
+- tooth chart and perio chart (dental) — document view — missing
+- eye exam (optometry) — transaction entry — pattern: transaction entry
+Models: existing `industry.healthcare.patient.patient`, `relatedPerson`, `industry.healthcare.encounter.encounter`,
+`practitionerRole`, `vitalSignEntry`, `industry.healthcare.carePlan.carePlan`, `goal`, `activity`; missing
+`industry.healthcare.clinical` (condition, allergyIntolerance, medicationRequest, immunization, serviceRequest,
+diagnosticReport, observation, clinicalNote, psychotherapyNote), dental (toothCondition, perioReading), eyeExam,
+`common.consent` (with a Part 2 purpose).
+
+### +claimsBilling
+Charge capture to cash: charges with codes, claims, eligibility, clearinghouse hand-off, remittance posting, denials,
+patient statements. Users: doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice,
+mentalHealthPractice, substanceUseTreatment, urgentCare, medicalLab, ambulance, homeHealth, hospice, nursingHome.
+- claims overview — overview — has: industry.healthcare.claim.claimsOverview
+- claim list — list report — has: industry.healthcare.claim.claimList
+- claim — object page — has: industry.healthcare.claim.claimDetail
+- charge entry — transaction entry — pattern: transaction entry
+- eligibility check — create and edit form — missing
+- remittance posting — reconciliation — has: business.payment.applyPayment (835 lines and adjustment codes: missing)
+- denial queue — worklist — pattern: worklist
+- aging by payer — analytical list — has: business.invoice.agingChart
+- patient statement — document view — has: business.invoice.statement
+Models: existing `industry.healthcare.claim.claim`, `claimLine`, `business.invoice.invoice`, `business.payment.payment`,
+`paymentApplication`; missing `industry.healthcare.coverage` (coverage, eligibilityCheck), `industry.healthcare.billing`
+(charge, remittance, remittanceLine, denial, feeSchedule, patientStatement, superbill).
+
+### +patientPortal
+The patient's side: appointments, forms and consents, messages, results, statements and payments. Users: doctorOffice,
+dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHealthPractice, urgentCare.
+- portal home — overview — has: personal.health.dashboard
+- book a visit — booking — has: universal.screen.booking
+- intake forms — wizard — has: universal.composed.wizard
+- messages — activity view — has: common.communication.threadView
+- results — list report — has: personal.health.labResults
+- pay a statement — checkout — pattern: checkout
+Models: existing `common.communication.thread`, `message`, `business.payment.payment`; missing `business.appointment`,
+`common.consent`, intake form response.
+
+### +homeCare
+Care delivered in the client's home: visit schedule by caregiver, electronic visit verification (clock in and out at
+the home), care tasks, visit notes, assessments, caregiver matching. Users: homeHealth, hospice, seniorHomeCare.
+- visit schedule — calendar — has: industry.professionalServices.utilization.staffingTimeline
+- today's visits (caregiver) — mobile task — pattern: mobile task
+- visit map — map — has: business.shipment.deliveryMap
+- care plan — object page — has: industry.healthcare.carePlan.carePlanDetail
+- care tasks — kanban — has: industry.healthcare.carePlan.activityBoard
+- EVV exceptions — worklist — pattern: worklist
+- OASIS assessment (home health) — wizard — missing
+Models: existing `industry.healthcare.carePlan.*`, `business.humanResources.employee`, `business.workEffort.timeEntry`;
+missing visit with EVV fields (location, method, exception), careTask, caregiverMatch, oasisAssessment, episode,
+benefitPeriod, idtMeeting (hospice).
+
+### +residentCare
+Care in a facility or day center: census, beds and admissions, medication administration (eMAR), activities of daily
+living, incidents, assessments, service-level charges. Users: assistedLiving, nursingHome, substanceUseTreatment
+(residential), adultDayCare (participants and daily attendance instead of beds).
+- census and beds — kanban — has: industry.hospitality.room.housekeepingBoard (a bed board variant: missing)
+- resident list — list report — has: industry.healthcare.patient.patientList
+- resident — object page — has: industry.healthcare.patient.patientChart
+- medication pass (eMAR) — mobile task — missing
+- ADL charting — mobile task — pattern: mobile task
+- incidents — list report — pattern: list report
+- daily attendance (adult day) — task list — has: industry.education.enrolment.takeAttendance
+- MDS assessment (nursing home) — wizard — missing
+- monthly charges — transaction entry — has: industry.hospitality.stay.folio
+Models: existing `industry.healthcare.patient.patient`, `industry.healthcare.carePlan.*`, `industry.hospitality.room.room`,
+`industry.hospitality.stay.folioCharge`; missing resident (or a patient role), bed, admission, discharge,
+medicationAdministration, adlRecord, incident (common.compliance), mdsAssessment, serviceLevel.
+
+### +clinicalLab
+Specimen to report: orders from clients, accessioning, specimen tracking, results by instrument, QC, reports and
+corrected reports. Users: medicalLab (the research lab's `bench` app is its research counterpart).
+- order intake — transaction entry — pattern: transaction entry
+- accessioning — mobile task — missing
+- specimen tracking — list report — pattern: list report
+- result entry and review — worklist — pattern: worklist
+- QC chart — analytical list — has: industry.manufacturing.qualityInspection.controlChart
+- report — document view — has: universal.docs.report
+Models: existing `science.sample.*`, `science.assay.*`, `science.instrument.*`, `industry.healthcare.patient.patient`;
+missing testOrder, specimen (clinical), result, qcRun, labReport with corrections kept.
+
+### +emsRun
+An ambulance run from call to claim: dispatch, crew and unit, patient care report in NEMSIS form, signatures,
+physician certification statement, hand-off to billing. Users: ambulance.
+- dispatch board — kanban — has: business.shipment.dispatchBoard
+- units — map — has: industry.travel.carrier.fleetBoard
+- patient care report — transaction entry — missing
+- vehicle check — task list — pattern: task list
+- run list — list report — pattern: list report
+Models: existing `common.asset.asset`, `industry.travel.carrier.vehicle`, `industry.healthcare.encounter.encounter`;
+missing run, patientCareReport, crewAssignment, pcs.
+
+### +routeService
+Recurring stops on fixed routes: containers placed at customer sites, stop-level service confirmation with photo,
+missed-stop handling, weight tickets, disposal or destruction records, certificates. Differs from FIELD, which books
+visits; here the route is the unit of work. Users: wasteHauler, documentShredding.
+- route map — map — has: industry.travel.route.routeMap
+- driver's route — mobile task — pattern: mobile task
+- dispatch — kanban — has: business.shipment.dispatchBoard
+- containers — list report — has: common.asset.register
+- missed stops — worklist — pattern: worklist
+- certificate of destruction — document view — has: universal.docs.letter
+Models: existing `common.asset.asset`, `assetEvent`, `industry.travel.route.route`, `business.subscription.subscription`,
+`common.place.place`; missing container (asset subtype), stop, serviceEvent, weightTicket, disposalSite,
+chainOfCustody, certificateOfDestruction.
+
+### +chemicalApplications
+Records of each pesticide, fertilizer or pool chemical applied: product and its EPA registration number, rate, area,
+target, weather, applicator and licence, re-entry interval, customer notice. Users: pestControl, landscaping, poolService.
+- application log — list report — pattern: list report
+- record application — mobile task — pattern: mobile task
+- product labels — list report — has: business.product.productList
+- applicator licences — list report — has: industry.publicSector.license.licenseList
+- state use report — report — pattern: report
+Models: existing `business.product.product`, `business.inventory.movement`, `common.place.place`; missing
+chemicalApplication, credential (common.compliance), waterReading (common.compliance reading).
+
+### +guardTour
+Posts and patrols: sites with post orders, guard shifts, checkpoint scans on tours, daily activity and incident reports
+sent to clients. Users: securityGuard.
+- post schedule — calendar — has: business.humanResources.leaveCalendar (a shift scheduler: pattern: calendar)
+- guard's shift — mobile task — pattern: mobile task
+- sites — map — has: common.place.placeMap
+- post orders — document view — has: common.document.reader
+- incident report — create and edit form — has: universal.collection.form
+- client report — report — pattern: report
+Models: existing `common.place.place`, `common.document.document`, `business.humanResources.employee`; missing post,
+postOrder, checkpoint, tourScan, dailyActivityReport, incidentReport, shift.
+
+### +staffing
+Job orders from clients filled by candidates: sourcing, submissions, placements, weekly timesheets, bill and pay rates,
+client invoicing. Users: staffingAgency.
+- job orders — list report — pattern: list report
+- candidate pipeline — kanban — has: business.customerRelationship.pipelineBoard
+- candidate — object page — has: common.party.personProfile
+- placements — gantt — has: industry.professionalServices.utilization.staffingTimeline
+- timesheets — transaction entry — has: business.workEffort.timesheet
+- rates — list report — has: industry.professionalServices.rateCard.rateCardEditor
+Models: existing `industry.professionalServices.utilization.staffingAssignment`, `rateCard`, `roleRate`,
+`business.humanResources.partySkill`, `business.workEffort.timeEntry`; missing jobOrder, candidate, submission,
+placement, backgroundCheck (with FCRA consent).
+
+### +contactCenter
+Calls handled for clients: client accounts with scripts, call queue, dispositions, messages taken and relayed, QA scoring,
+billing by minute or call. Users: callCenter.
+- live queue — worklist — has: business.support.caseQueue
+- call screen — transaction entry — pattern: transaction entry
+- scripts — document view — has: common.document.reader
+- service levels — overview — has: business.support.slaDashboard
+- QA review — worklist — has: business.humanResources.reviewForm
+Models: existing `business.support.supportCase`, `caseUpdate`, `common.communication.message`; missing callRecord,
+clientAccount, script, disposition, qaScore, usage per client (`business.subscription.usageRecord` fits).
+
+### +travelBooking
+Trips sold to travellers: quotes, itineraries across suppliers, payments and final balances, supplier commissions,
+travel documents. Users: travelAgency.
+- trips — list report — has: industry.travel.reservation.bookingList
+- trip — object page — has: industry.travel.reservation.trip
+- book — wizard — has: industry.travel.reservation.bookTrip
+- trip board — kanban — has: industry.travel.reservation.bookingBoard
+- fare compare — analytical list — has: industry.travel.fare.fareCompare
+- commissions — reconciliation — pattern: reconciliation
+- itinerary — document view — has: universal.docs.report
+Models: existing `industry.travel.reservation.*` (booking, passenger, segment), `industry.travel.fare.*`; missing
+supplierBooking (hotel, cruise, tour), commission, travellerDocument (passport sensitive).
+
+### +eventPlanning
+Events for clients: timeline, vendors, budget, guest list and RSVPs, seating, run of show. Users: eventPlanner.
+- events — calendar — has: common.event.eventCalendar
+- event — object page — has: common.event.eventSummaryCard
+- checklist — gantt — has: business.workEffort.gantt
+- budget — transaction entry — has: business.budget.budgetGrid
+- guests and RSVPs — list report — has: common.event.rsvpCard
+- seating — canvas — has: common.place.floorPlan
+- run of show — document view — has: common.event.agenda
+Models: existing `common.event.event`, `participation`, `business.budget.*`, `business.procurement.supplier`; missing
+vendorBooking, runOfShowItem, seatingTable.
+
+### +studentRecords
+A school's records: admissions, enrolment, classes, attendance, grades, report cards, transcripts, guardians. Users:
+privateSchool, vocationalSchool.
+- admissions — kanban — has: industry.education.enrolment.enrolmentBoard
+- students — list report — has: industry.education.student.studentList
+- student — object page — has: industry.education.student.studentProfile
+- homerooms — card list — has: industry.education.student.homeroomCards
+- course catalog — list report — has: industry.education.course.courseCatalog
+- schedule — calendar — has: industry.education.course.weeklySchedule
+- roster — list report — has: industry.education.enrolment.roster
+- take attendance — mobile task — has: industry.education.enrolment.takeAttendance
+- gradebook — transaction entry — has: industry.education.grade.gradebook
+- transcript — document view — has: industry.education.grade.transcript
+- report card — document view — missing
+Models: existing `industry.education.student.*`, `course.*`, `enrolment.*`, `grade.*`; missing application, reportCard,
+immunizationRecord, clockHours (vocational), tuitionPlan.
+
+### +lessons
+Private and small-group lessons: recurring lesson slots per teacher, makeups and credits, lesson packs, progress notes,
+recitals. Users: tutoringCenter, drivingSchool, musicLessons.
+- teacher schedule — calendar — has: industry.education.course.weeklySchedule
+- book or reschedule — booking — has: universal.screen.booking
+- students — list report — has: industry.education.student.studentList
+- progress notes — activity view — has: universal.note.notesThread
+- lesson packs and credits — list report — has: business.subscription.subscriptionsList
+- recital — object page — has: common.event.eventSummaryCard
+Models: existing `industry.education.student.student`, `guardian`, `business.subscription.*`, `common.event.event`;
+missing lessonSeries, makeupCredit, lessonPack, progressNote; `business.appointment`.
+
+### +classes
+Scheduled group classes (as in the fitness studio): sessions, rosters, passes and packs, check-in, waitlists, levels or
+ranks. Users: tutoringCenter (language and group classes), danceStudio, sportsInstruction. Also the fitness studio in
+[businesses.md](businesses.md).
+- class schedule — calendar — has: industry.education.course.termCalendar
+- sections — list report — has: industry.education.course.sectionList
+- check-in — mobile task — has: industry.education.enrolment.takeAttendance
+- roster — list report — has: industry.education.enrolment.roster
+- rank promotion — worklist — pattern: worklist
+- passes — list report — has: business.subscription.subscriptionsList
+Models: existing `industry.education.course.classSection`, `classMeeting`, `industry.education.enrolment.enrolment`,
+`attendance`, `business.subscription.*`; missing classPack, checkIn, waitlistEntry, rankPromotion, waiver
+(`common.consent`).
+
+### +courses
+Self-paced and cohort courses: modules and lessons, progress, quizzes, certificates, drip schedule. Users: onlineCourse,
+vocationalSchool, drivingSchool (classroom hours).
+- course catalog — card list — has: industry.education.course.courseCatalog
+- course outline — hierarchy view — has: common.document.outline
+- lesson player — document view — has: common.media.player
+- quiz — wizard — has: universal.composed.wizard
+- learner progress — analytical list — has: industry.education.grade.resultsChart
+- certificate — document view — has: universal.docs.letter
+Models: existing `industry.education.course.course`, `industry.education.grade.assignment`, `grade`,
+`common.media.mediaItem`; missing module, lesson, lessonProgress, quiz, certificate.
+
+### +childCare
+A child care center or home daycare: check-in and out with authorized pickup, ratios by room, daily reports to parents,
+meals for CACFP, immunization and allergy records, subsidy authorizations and tuition billing. Users: childCare (daycare,
+preschool, after-school).
+- sign in and out — mobile task — missing (signature and pickup check)
+- rooms and ratios — overview — pattern: overview
+- children — list report — has: industry.education.student.studentList
+- child — object page — has: industry.education.student.studentProfile
+- daily report — activity view — has: universal.note.notesThread
+- meal count — transaction entry — pattern: transaction entry
+- tuition billing — list report — has: business.subscription.billingOverview
+Models: existing `industry.education.student.student`, `guardian`, `industry.education.enrolment.attendance`,
+`business.subscription.*`; missing pickupAuthorization, ratioReading, dailyReport, mealRecord, immunizationRecord,
+subsidyAuthorization.
+
+### +caseManagement
+Services to clients over time: intake, eligibility, assessment, case plan, services delivered, referrals, outcomes,
+funder reports; a bed board for shelters. Users: substanceUseTreatment, adultDayCare, homelessShelter, socialServices.
+- intake — wizard — has: universal.composed.wizard
+- cases — list report — has: industry.publicSector.caseManagement.caseList
+- case — object page — has: industry.publicSector.caseManagement.caseDetail
+- caseload — kanban — has: industry.publicSector.caseManagement.caseBoard
+- case plan — object page — has: industry.healthcare.carePlan.carePlanDetail
+- bed board (shelter) — kanban — missing
+- funder report and HMIS export — report — pattern: report
+Models: existing `industry.publicSector.caseManagement.case`, `caseActivity`, `industry.healthcare.carePlan.*`;
+missing intakeAssessment, eligibility, referral, serviceRecord, outcome, bed, stay, grant, hmisExport.
+
+### +foodDistribution
+A food bank's flow: donations received by weight, warehouse stock, partner agency orders, distributions, client visits
+for TEFAP. Users: foodBank.
+- receiving — transaction entry — pattern: transaction entry
+- stock — list report — has: business.inventory.stockList
+- agency orders — kanban — has: business.order.ordersBoard
+- pick and pack — task list — has: business.shipment.pickPackList
+- client visit — mobile task — pattern: mobile task
+- pounds distributed — analytical list — pattern: analytical list
+Models: existing `business.inventory.*`, `business.order.order`, `business.procurement.supplier`; missing
+donationReceipt (in-kind by weight), partnerAgency, agencyOrder, clientVisit, tefapRecord.
+
+### +volunteers
+Volunteers and their shifts, hours and credentials. Named in the nonprofit business of [businesses.md](businesses.md);
+reused here by foodBank, homelessShelter, socialServices, hospice.
+- volunteer shifts — calendar — pattern: calendar
+- sign up — booking — has: universal.screen.booking
+- volunteers — list report — has: common.party.directory
+- hours — transaction entry — has: business.workEffort.timesheet
+Models: existing `common.party.party`, `business.workEffort.timeEntry`; missing volunteer, volunteerShift, credential.
+
+### +fundraising
+Donors, gifts, campaigns, pledges, acknowledgements. Named in the nonprofit business of [businesses.md](businesses.md);
+reused by foodBank, homelessShelter, socialServices.
+- donor — object page — has: business.fundraising.donorOverview
+- donations — list report — has: business.fundraising.donationsList
+- campaign — overview — has: business.fundraising.campaignThermometer
+- acknowledgements — worklist — has: business.fundraising.acknowledgements
+Models: existing `business.fundraising.*`; missing grant, inKindGift.
+
+## Notes
+- Placed elsewhere: pharmacy (456110, 62,507 establishments, sector 44-45; P4 with DEA and state board rules) belongs to
+  the retail sector's catalog and would reuse +patientChart and +claimsBilling; summer camps are 721214 (sector 72) and
+  would reuse +childCare and +classes; veterinarians are 541940 (sector 54); remediation (562910, 8,979) fits the
+  contractor business with LOG; translation (541930) is sector 54.
+- Left out to stay near 40: alarm monitoring (561621, 11,162), locksmiths (561622, 4,274), collection agencies (561440,
+  6,258; FDCPA, P2), private investigators (561611, 5,780), group homes for developmental disabilities (623210, 24,640;
+  P4, would reuse +residentCare), allied health practices (podiatry 621391, 6,618; acupuncture, dietitians and others
+  621399, 39,156; would reuse +patientChart), education consultants (611710, 32,250; CRM WORK DOCS).
+- Merged rows: tutoring includes test prep and language schools; childCare includes after-school programs; therapyPractice
+  includes speech therapy; vocationalSchool includes coding bootcamps and cosmetology schools; cleaningService includes
+  carpet and window cleaning; wasteHauler includes septic and portable toilets.
+- The cleaning variant of the general contractor in [businesses.md](businesses.md) is cleaningService here; doctorOffice
+  and dentalOffice match the doctor's office and its dental variant there.
+- FIELD carries `business.fieldService` (serviceLocation, recurringPlan, visit, crew, route); seven rows here need it
+  (cleaning, landscaping, pest, pool, junk, plus homeCare and routeService build on it).
+- `business.appointment` and `common.consent` recur across nearly every row in 61 and 62; `common.compliance`
+  credential recurs in every licensed trade (applicators, guards, drivers, caregivers, clinicians, teachers).
+- `industry.education.student` covers children in childCare and pupils in lessons; whether a child in daycare is a
+  `student` or needs a person role is open. A minors flag ("Regulated data") applies to every row in 61 and to childCare.
+- Several health rows (chiropractor, medSpa, assistedLiving, seniorHomeCare) are HIPAA covered entities only if they bill
+  electronically; state health privacy laws apply regardless. The level is kept at P4 for all but private-pay
+  seniorHomeCare; a later merge may move cash-only practices to P2 (unverified, needs legal review).
+- QCEW counts for 624120 include private households that employ caregivers under consumer-directed Medicaid programs,
+  so the figure overstates agencies by an unknown factor. Counts for 561790, 561990, 611699 and 812199 cover broader
+  industries than the business named.
+- Ordered-map keys: tooth numbers, bed numbers, room numbers and route stop sequences are integer-like and must be values,
+  never keys.
+
+## Sources
+- BLS QCEW open data API, 2024 annual averages by industry, US private: `https://data.bls.gov/cew/data/api/2024/a/industry/<naics>.csv` (queried 2026-12-12 for every code above).
+- HIPAA and 42 CFR Part 2: [compliance.md](compliance.md); <https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-2>.
+- FERPA: <https://studentprivacy.ed.gov/ferpa>. COPPA: [compliance.md](compliance.md).
+- Home health OASIS: <https://www.cms.gov/medicare/quality/home-health/oasis-data-sets>; hospice conditions of
+  participation: <https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-418>; nursing home MDS:
+  <https://www.cms.gov/medicare/quality/nursing-home-improvement/resident-assessment-instrument-manual>.
+- Electronic visit verification (21st Century Cures Act): Medicaid.gov EVV guidance (page refused automated access; not
+  re-read here).
+- Ambulance: <https://nemsis.org/>, <https://www.cms.gov/medicare/payment/fee-schedules/ambulance>.
+- Child care: CACFP <https://www.fns.usda.gov/cacfp>; Office of Child Care (CCDBG background checks)
+  <https://www.acf.hhs.gov/occ>.
+- Food banks: TEFAP <https://www.fns.usda.gov/tefap>.
+- Shelters: HMIS data and technical standards, 69 FR 45888
+  <https://www.federalregister.gov/documents/2004/07/30/04-17097/homeless-management-information-systems-hmis-data-and-technical-standards-final-notice>;
+  comparable databases for victim service providers (HUD manual, cited by
+  <https://discover.pbc.gov/communityservices/financiallyassisted/PDF/2024/FY-2024-HMIS-Comparable-Database-Manual.pdf>).
+- Pesticide applicators: 40 CFR 171 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-E/part-171/subpart-B>,
+  2017 final rule <https://www.federalregister.gov/documents/2017/01/04/2016-30332/pesticides-certification-of-pesticide-applicators>.
+- Security guard licensing (California example): <https://www.bsis.ca.gov/>.
+- Seller of travel (California example): <https://oag.ca.gov/travel>.
+- Document destruction certification (NAID AAA): <https://isigmaonline.org/certifications/>.
+- Library parts named: `statenet/seed/4/model/`, `statenet/seed/4/component/`, `statenet/seed/4/bundle/`.

@@ -1,0 +1,635 @@
+# Catalog: recreation, accommodation and food, other services, public administration
+
+Status: research (2026-12-12).
+
+This catalog lists the canned businesses of [business-blocks.md](../design/business-blocks.md) for NAICS sectors 71
+(arts, entertainment and recreation), 72 (accommodation and food services), 81 (other services) and 92 (public
+administration, for small governments). Each row names the shared apps and industry apps the business takes, the
+library subjects in `statenet/seed/4` it uses, the main models the library lacks, its regulated level (P0 to P4, from
+the design's "Regulated data" table) and a build priority. App codes are those of the shared list; a `+name` is an
+industry app, described under "Industry apps". Model and subject names follow
+[businesses.md](businesses.md); its restaurant, salon, fitness studio, nonprofit and auto repair blueprints are reused
+here and not repeated. Establishment counts are the BLS Quarterly Census of Employment and Wages (QCEW) 2023 annual
+average of private establishments for the 6-digit NAICS code, which counts employers only (no sole proprietors without
+staff); the Census County Business Patterns API required a key and was not used. Public bodies are counted from the
+Census of Governments and sector registries. Regulatory points are warnings for setup, never compliance claims, and are
+given for the United States.
+
+Level notes: the level is what the business's real data needs. PEOPLE with in-house payroll raises any business to P2,
+as the design's table says; the levels below assume payroll goes to a provider. Priority: 1 build soon, 2 later, 3
+last, judged by commonness, reuse of shared and industry apps, and regulation.
+
+## Businesses
+
+| id | business | NAICS | forms | apps | library subjects | missing models | level | US establishments | priority |
+|---|---|---|---|---|---|---|---|---|---|
+| fullServiceRestaurant | Table-service restaurant | 722511 | smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE BOOK LOG MKT +kitchenDisplay +recipes +catering | `industry.hospitality.dining`, `industry.hospitality.reservation`, `industry.retail.pointOfSale`, `industry.retail.loyalty`, `business.inventory`, `business.procurement`, `business.payroll` | check, checkLine, modifierGroup, kitchenTicket, recipe, recipeLine, shift, tipPool, giftCard, reading | P0 | 262,155 | 1 |
+| quickServiceRestaurant | Counter-service and fast-casual restaurant | 722513 | soleProprietor smallBusiness enterprise | FIN INV BUY POS SHOP PEOPLE LOG MKT +kitchenDisplay +recipes | as fullServiceRestaurant, plus `industry.retail.cart`, `business.order` | as above, plus orderAheadSlot, deliveryPlatformOrder | P0 | 263,503 | 1 |
+| cafeCoffeeShop | Cafe, coffee, juice or ice cream shop | 722515 | soleProprietor smallBusiness | FIN INV POS SHOP CRM PEOPLE LOG +kitchenDisplay +recipes | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `industry.retail.loyalty`, `business.product`, `business.inventory` | check, modifierGroup, recipe, giftCard, tipPool, shift | P0 | 80,027 | 1 |
+| barNightclub | Bar, tavern, brewpub taproom or nightclub | 722410 | soleProprietor smallBusiness | FIN INV BUY POS PEOPLE LOG MKT +recipes +ticketing +venueEvents | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `business.inventory`, `business.procurement`, `common.event` | tab (open check with card on file), pourSpec, idCheck, incident, shift, tipPool | P0 | 42,680 | 2 |
+| foodTruck | Mobile food vendor | 722330 | soleProprietor smallBusiness | FIN INV POS SHOP BOOK LOG MKT +recipes +kitchenDisplay | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `industry.retail.storefront` (opening hours), `common.place` | stop (place, window), commissaryVisit, permitHeld (credential), recipe | P0 | 10,918 (employers; most are nonemployers) | 2 |
+| caterer | Off-site caterer and banquet kitchen | 722320 | soleProprietor smallBusiness | FIN INV BUY CRM PEOPLE DOCS LOG +catering +recipes | `common.event`, `business.pricing` (quotes), `business.invoice`, `business.inventory`, `common.agreement` | eventOrder (banquet event order), eventOrderLine, headcountChange, depositSchedule, staffingRequest | P0 | 13,639 | 2 |
+| hotel | Independent hotel or motel | 721110 | smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE ASSET LOG MAIL +frontDesk +kitchenDisplay +catering | `industry.hospitality.room`, `industry.hospitality.stay`, `industry.hospitality.reservation`, `business.pricing`, `common.asset` | ratePlan, rateCalendar (inventory by night), channelBooking, guestProfile, groupBlock, nightAudit, lostItem | P1 | 61,273 (hotels and motels) | 2 |
+| bedAndBreakfast | Bed and breakfast inn, guesthouse, hostel | 721191 | soleProprietor smallBusiness | FIN CRM BOOK MAIL MKT +frontDesk +recipes | `industry.hospitality.room`, `industry.hospitality.stay`, `industry.hospitality.reservation` | ratePlan, channelBooking, guestProfile, bed (for hostel dorms), dietaryNote | P1 | 2,454 | 2 |
+| campgroundRvPark | Campground, RV park, cabin resort | 721211 | soleProprietor smallBusiness | FIN INV POS CRM BOOK PEOPLE ASSET +siteRental | `industry.hospitality.reservation`, `industry.realEstate.property` (sites as units), `common.place`, `industry.retail.pointOfSale` | site (hookups, length, pets), seasonalContract, meterReading, siteRule | P0 | 5,529 | 2 |
+| fitnessStudio | Fitness, yoga, pilates, barre or cycling studio | 713940 | soleProprietor smallBusiness enterprise | FIN POS CRM PEOPLE BOOK DOCS SUBS MKT +classes | `business.subscription`, `common.membership`, `industry.retail.pointOfSale`, `business.customerRelationship` | classType, classSession, classBooking, classPack, checkIn, consent (waiver), appointment | P0 | 44,125 (with gyms) | 1 |
+| gym | Membership gym or health club | 713940 | smallBusiness enterprise | FIN POS CRM PEOPLE BOOK DOCS SUBS ASSET MKT +classes | as fitnessStudio, plus `common.asset` | as fitnessStudio, plus accessCard, accessEvent, freeze, guestPass | P0 | in 713940 | 2 |
+| martialArtsSchool | Martial arts school | 611620 | soleProprietor smallBusiness | FIN POS CRM BOOK DOCS SUBS MKT +classes +registration | `business.subscription`, `industry.education.enrolment`, `industry.education.student` (with guardian) | rank, rankAward (belt test), classSession, classBooking, consent | P1 (minors) | unverified (611620 not fetched) | 2 |
+| danceStudio | Dance school with recitals | 611610 | soleProprietor smallBusiness | FIN POS CRM DOCS SUBS MKT +classes +registration +ticketing +productions | `industry.education.course`, `industry.education.enrolment`, `industry.education.student`, `business.subscription` | classSession, tuitionPlan, costume, costumeOrder, recitalRole | P1 (minors) | unverified (611610 not fetched) | 2 |
+| golfCourse | Golf course or country club | 713910 | smallBusiness enterprise | FIN INV POS CRM PEOPLE SUBS ASSET +teeSheet +kitchenDisplay +catering +leagues +classes | `business.subscription`, `common.membership`, `industry.retail.pointOfSale`, `industry.hospitality.dining`, `common.asset` | teeTime, teeTimePlayer, round, handicapIndex (link only), memberAccount (house charge), cart | P0 | 11,077 | 3 |
+| bowlingCenter | Bowling center | 713950 | smallBusiness | FIN INV POS PEOPLE BOOK ASSET MKT +leagues +kitchenDisplay | `industry.retail.pointOfSale`, `industry.hospitality.dining`, `common.asset` | lane (resource), partyPackage, league, team, score | P0 | 3,433 | 3 |
+| familyEntertainmentCenter | Escape room, trampoline park, arcade, laser tag, mini golf | 713120 713990 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK DOCS SUBS MKT +ticketing | `industry.retail.pointOfSale`, `business.subscription`, `common.event` | partyPackage, timedAdmission, consent (waiver with minors), gameCard (stored value), resource | P1 (waivers for minors) | 2,751 arcades; 24,295 all other amusement | 2 |
+| theaterCompany | Theater, dance or music company (performing arts) | 711110 711120 711130 | nonProfit smallBusiness | FIN CRM PEOPLE DOCS SUBS MKT MAIL +ticketing +productions +fundraising +volunteers +grants | `business.fundraising`, `business.accounting` (fund), `business.subscription` (season subscriptions), `common.event`, `common.agreement` | production, performance, seatMap, castMember, rehearsal, contract rider, grant | P1 (donors) | 4,038 theater; 1,440 dance; 5,907 music groups | 2 |
+| musicVenue | Music venue or club that books acts | 711310 | soleProprietor smallBusiness | FIN INV POS PEOPLE DOCS MKT +ticketing +venueEvents +kitchenDisplay | `common.event`, `common.agreement`, `industry.retail.pointOfSale`, `business.payment` (payouts) | hold, offer, deal (guarantee, door split), settlement, advanceSheet | P0 | 4,615 (promoters with facilities) | 2 |
+| eventOrganizer | Festival, fair, conference or event organizer | 711320 | soleProprietor smallBusiness nonProfit | FIN CRM PEOPLE DOCS MKT MAIL +ticketing +venueEvents +volunteers +registration | `common.event`, `common.agreement`, `common.place` (site maps), `business.marketing` | vendorBooth, vendorApplication, sponsorship, runOfShow, volunteerShift | P0 | 6,230 (promoters without facilities) | 2 |
+| museum | Museum, historical site, nature center | 712110 712120 | nonProfit government | FIN POS SHOP CRM PEOPLE SUBS MKT +ticketing +collections +fundraising +volunteers +grants +classes | `business.fundraising`, `business.subscription` (members), `common.membership`, `industry.retail.pointOfSale`, `common.media` | collectionObject, objectLocation, loan, conditionReport, deaccession, timedEntrySlot, grant | P1 (donors) | 5,192 museums; 681 historical sites | 3 |
+| sportsClub | Youth or adult amateur sports club or league | 713990 711211 | nonProfit smallBusiness | FIN CRM DOCS SUBS MAIL +registration +leagues +volunteers +fundraising +ticketing | `common.membership`, `business.subscription`, `common.event`, `industry.education.student` (guardian) | team, season, fixture, standing, rosterSpot, backgroundCheck (link), credential (coach) | P1 (minors; background checks under FCRA) | 3,473 sports teams; amateur clubs unverified | 2 |
+| marina | Marina, boat storage and service yard | 713930 | smallBusiness | FIN INV POS CRM PEOPLE ASSET +siteRental +shopFloor | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.retail.pointOfSale`, `common.asset` | slip, vessel, seasonalContract, meterReading (shore power), launchRequest, insuranceCertificate | P0 | 4,035 | 3 |
+| hairSalon | Hair or beauty salon | 812112 | soleProprietor smallBusiness enterprise | FIN INV POS CRM PEOPLE BOOK LOG MKT | `industry.retail.pointOfSale`, `industry.retail.loyalty`, `business.product`, `business.inventory`, `business.payroll`, `common.agreement` | appointment, serviceOffering, commissionPlan, tipShare, clientFormula, boothRental, giftCard, credential | P0 | 77,602 | 1 |
+| barbershop | Barbershop, walk-in first | 812111 | soleProprietor smallBusiness | FIN POS CRM PEOPLE BOOK LOG MKT | as hairSalon | as hairSalon, plus walkInQueueEntry | P0 | 7,728 | 1 |
+| nailSalon | Nail salon | 812113 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK LOG | as hairSalon | as hairSalon, plus pedicureTubLog (checklistRun), credential | P0 | 32,997 | 1 |
+| daySpa | Day spa, massage, esthetics, waxing | 812199 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK DOCS LOG SUBS | as hairSalon, plus `business.subscription` (memberships) | appointment, room (resource), intakeForm, consent, package | P1 (health intake notes) | 29,933 (other personal care, shared with tattoo) | 2 |
+| tattooStudio | Tattoo and piercing studio | 812199 | soleProprietor smallBusiness | FIN POS CRM BOOK DOCS LOG | `industry.retail.pointOfSale`, `common.agreement`, `common.media`, `business.customerRelationship` | appointment, deposit, consent (procedure release), ageVerification, sterilizationLog, credential | P1 (ID, health questions, consent retention) | in 812199 | 2 |
+| dryCleaner | Dry cleaner with pickup and delivery | 812320 | soleProprietor smallBusiness | FIN POS CRM PEOPLE FIELD SUBS +laundryOrders | `industry.retail.pointOfSale`, `business.order`, `business.shipment` (routes), `business.subscription` | garmentTicket, garment, rackSlot, deliveryRoute, damageClaim | P0 | 15,498 | 2 |
+| laundromat | Coin laundry with wash-and-fold | 812310 | soleProprietor smallBusiness | FIN POS CRM ASSET FIELD +laundryOrders | `industry.retail.pointOfSale`, `common.asset`, `business.order` | machine (as asset with meter), machineCollection (coin or card counts), washFoldOrder | P0 | 9,905 | 3 |
+| petGroomingBoarding | Pet grooming, daycare and boarding | 812910 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK SUBS LOG +petCare | `personal.pets` (pet model as a start), `industry.retail.pointOfSale`, `business.subscription`, `business.customerRelationship` | pet (owned by a customer), vaccinationRecord, kennel, boardingStay, feedingPlan, medicationDose, reportCard | P0 | 25,822 (pet care, shared) | 2 |
+| dogWalkerPetSitter | Dog walker or pet sitter | 812910 | soleProprietor | FIN CRM BOOK FIELD SUBS +petCare | `personal.pets`, `business.subscription`, `business.invoice` | pet, visit, route, homeAccess (sensitive: keys, codes), visitReport | P1 (home access codes) | in 812910 | 2 |
+| funeralHome | Funeral home, cremation provider | 812210 | soleProprietor smallBusiness | FIN INV CRM PEOPLE DOCS LOG +arrangements | `common.agreement`, `common.document`, `business.product` (merchandise), `business.invoice`, `business.pricing` (price lists) | decedentCase, informant, generalPriceList, goodsAndServicesStatement, vitalRecord, dispositionPermit, preneedContract, trustDeposit | P2 (decedent SSN, preneed trust) | 13,892 | 3 |
+| autoRepair | General auto repair shop | 811111 | soleProprietor smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE BOOK +shopFloor | `business.product`, `business.inventory`, `business.procurement`, `business.pricing`, `business.workEffort`, `business.invoice`, `common.asset` | vehicle, repairOrder, jobLine, vehicleInspection, inspectionItem, authorization, cannedJob, core | P0 | 86,018 | 2 |
+| autoBody | Collision and body shop | 811121 | smallBusiness | FIN INV BUY CRM PEOPLE DOCS +shopFloor | as autoRepair, plus `industry.insurance.claim` (the shop's view of a claim) | as autoRepair, plus estimateSupplement, insurerProgram, rentalCarHandoff, photoSet | P0 | 35,584 | 3 |
+| carWash | Car wash with wash club | 811192 | smallBusiness | FIN POS CRM PEOPLE ASSET SUBS LOG MKT | `business.subscription`, `industry.retail.pointOfSale`, `common.asset` | washPackage, plateRead (link to club member), tunnelEvent, damageClaim, waterReading | P1 (plate reads are personal data in some states) | 19,151 | 2 |
+| deviceRepair | Phone, computer and appliance repair | 811210 811412 | soleProprietor smallBusiness | FIN INV BUY POS CRM FIELD BOOK +shopFloor | `business.product`, `business.inventory`, `business.workEffort`, `common.asset` | serviceItem (device with serial), repairOrder, jobLine, authorization, warrantyClaim, passcodeHandling | P1 (customer data on devices) | 16,464 (electronic equipment); 811412 unverified | 2 |
+| religiousCongregation | Church, synagogue, mosque or temple | 813110 | nonProfit | FIN CRM DOCS MAIL MKT +congregation +fundraising +volunteers +meetings | `business.fundraising`, `business.accounting` (fund), `common.membership.householdMembership`, `common.event`, `common.communication` | memberRecord (stage, sacraments), attendance, childCheckIn, smallGroup, serviceRota, pledgeCampaign, givingStatement | P1 (religion is special-category data in the EU) | 356,642 congregations (US Religion Census 2020); 25,826 employer establishments (QCEW) | 2 |
+| smallCharity | Small charity or advocacy nonprofit | 813219 813311 813312 813319 | nonProfit | FIN CRM PEOPLE DOCS MKT MAIL +fundraising +volunteers +grants +programs | `business.fundraising`, `business.accounting` (fund, fundLine), `business.budget`, `business.marketing`, `common.membership.householdMembership`, `common.event` | volunteer, volunteerShift, volunteerHours, grant, grantRequirement, inKindGift, acknowledgement, program, serviceRecord | P1 | 40,552 (sum of the four codes) | 1 |
+| membershipAssociation | Trade, professional, civic or fraternal association | 813910 813920 813410 | nonProfit | FIN CRM DOCS SUBS MKT MAIL +registration +meetings +fundraising | `business.subscription` (dues), `common.membership`, `common.event`, `business.marketing`, `common.document` | duesTier, chapter, continuingEducationCredit, committee, election, ballot | P1 | 21,395 business; 11,660 professional; 27,666 civic and social | 2 |
+| communityAssociation | Homeowners, condominium or cooperative association | 813990 | nonProfit | FIN DOCS MAIL BOOK DESK +communityAssociation +meetings | `industry.realEstate.property` (units), `business.accounting` (fund: operating and reserve), `business.budget`, `business.invoice`, `common.document` | ownerAccount, assessment, assessmentSchedule, violation, architecturalRequest, reserveStudyItem, amenity (resource) | P1 | 367,000 to 370,000 associations (FCAR 2024); 15,496 employer establishments in 813990 (QCEW) | 2 |
+| smallMunicipality | Town, village, city or township government | 921110 921120 921190 | government | FIN BUY PEOPLE DESK ASSET DOCS MAIL +permits +licensing +serviceRequests +publicRecords +meetings +utilityBilling +grants | `industry.publicSector` (all four), `business.budget` (appropriation, encumbrance), `business.accounting` (fund), `common.asset`, `common.document` | ordinance, recordsRequest, retentionSchedule, agendaItem, motion, vote, taxParcel (link), receiptBatch | P2 (public records law, retention, audit trail) | 90,837 local governments (2022); municipalities and townships unverified | 3 |
+| specialDistrict | Water, sewer, utility or other special district | 921190 (221310 when it runs the utility) | government | FIN BUY PEOPLE ASSET DESK FIELD +utilityBilling +meetings +publicRecords | `business.accounting` (fund), `business.budget`, `common.asset`, `industry.publicSector.caseManagement` | serviceAccount, serviceAddress, meter, meterRead, rateSchedule, utilityBill, shutoffNotice, backflowTest | P2 | 39,555 special districts (2022) | 3 |
+| publicLibrary | Public library system | 519210 | government nonProfit | FIN BUY PEOPLE MAIL +circulation +classes +volunteers +fundraising +meetings +publicRecords | `common.media`, `universal.collection`, `common.event`, `common.membership` | bibliographicRecord (link to MARC source), itemCopy, patron, loan, hold, fine, programSession, roomBooking | P1 (patron records are confidential by state law) | about 9,000 systems and 17,000 outlets (IMLS; 9,290 in FY2013) | 3 |
+| parksDepartment | Parks and recreation department | 924120 (government; programs as 713990) | government | FIN POS PEOPLE BOOK DOCS ASSET MAIL +registration +classes +leagues +ticketing | `common.place`, `common.asset`, `common.event`, `industry.education.enrolment`, `industry.realEstate.maintenance` | facilityRental (pavilion, field), activitySession, waitlistEntry, scholarship, fieldClosure | P1 (minors) | unverified | 3 |
+| volunteerFireDepartment | Volunteer or combination fire department | 922160 | government nonProfit | FIN PEOPLE ASSET LOG DOCS +incidents +volunteers +fundraising +grants +meetings | `common.asset` (apparatus, gear), `business.humanResources`, `common.event`, `business.fundraising` | incident, incidentUnit, responderAttendance, trainingRecord, credential, apparatusCheck, scbaTest, hydrant | P2 (P4 if EMS patient care reports are kept) | 27,126 registered departments, 69.8% volunteer and 15.5% mostly volunteer (USFA registry) | 3 |
+
+## Industry apps
+
+### +kitchenDisplay
+Routes fired order lines to kitchen and bar stations, times them, bumps them when done, and keeps the 86 list.
+Users: fullServiceRestaurant, quickServiceRestaurant, cafeCoffeeShop, foodTruck, hotel, golfCourse, bowlingCenter,
+musicVenue.
+
+Screens:
+- station tickets — kanban — missing
+- expo view (all stations, by check) — kanban — missing
+- 86 list (items out of stock) — list report — pattern: list report
+- ticket times report — report — pattern: report
+- stations and routing settings — settings — has: universal.composed.settingsPanel
+
+Models: missing `industry.hospitality.dining` `station`, `kitchenTicket`, `kitchenTicketLine`, `routingRule`; uses
+`menuItem` and the missing `check` and `checkLine`.
+
+### +recipes
+Menus, recipes with sub-recipes and yields, plate cost from supplier prices, allergens, prep lists and waste.
+Users: fullServiceRestaurant, quickServiceRestaurant, cafeCoffeeShop, barNightclub (pour specs), foodTruck, caterer,
+bedAndBreakfast.
+
+Screens:
+- menus — list report — has: industry.hospitality.dining.menuList
+- menu item — object page — has: industry.hospitality.dining.menuCard
+- recipe with lines and cost — transaction entry — pattern: transaction entry (`business.product.billOfMaterials` lacks
+  yield and waste)
+- prep list for a day — task list — pattern: task list
+- waste log — mobile task — pattern: mobile task
+- food cost by item — analytical list — pattern: analytical list
+
+Models: uses `industry.hospitality.dining.menu`, `menuItem`, `business.inventory.inventoryItem`,
+`business.procurement.supplierProduct`; missing `recipe`, `recipeLine`, `prepList`, `wasteEntry`, `pourSpec`.
+
+### +catering
+Event orders for off-site and private events: quote, menu per head, headcount changes, deposits, staffing and the
+banquet event order sheet.
+Users: caterer, fullServiceRestaurant, hotel, golfCourse.
+
+Screens:
+- event orders — calendar — has: common.event.eventCalendar
+- event order with lines — transaction entry — pattern: transaction entry
+- banquet event order sheet — document view — missing
+- deposit and payment schedule — list report — has: business.payment.payoutSchedule (as a start; needs inbound)
+- staffing for an event — calendar — missing
+- pipeline of inquiries — kanban — has: business.customerRelationship.pipelineBoard
+
+Models: uses `common.event.event`, `business.pricing.priceQuote`, `business.invoice.invoice`, `common.agreement`;
+missing `eventOrder`, `eventOrderLine`, `headcountChange`, `depositSchedule`, `staffingRequest`.
+
+### +frontDesk
+A property management system for rooms and beds: reservations by night, rate plans, check-in and out, folios, night
+audit, housekeeping, and channel bookings from online travel agencies.
+Users: hotel, bedAndBreakfast.
+
+Screens:
+- room grid (rooms by night) — gantt — missing
+- reservations — list report — has: industry.hospitality.reservation.reservationList
+- reservation — object page — has: industry.hospitality.reservation.reservationDetail
+- arrivals calendar — calendar — has: industry.hospitality.reservation.reservationCalendar
+- check-in — wizard — has: industry.hospitality.stay.checkIn
+- guest folio — transaction entry — has: industry.hospitality.stay.folio
+- in-house guests — list report — has: industry.hospitality.stay.stayList
+- housekeeping board — kanban — has: industry.hospitality.room.housekeepingBoard
+- rooms and room types — list report — has: industry.hospitality.room.roomList, industry.hospitality.room.roomTypes
+- rate calendar — report — missing
+- night audit — task list — pattern: task list
+- booking engine for guests — booking — has: universal.screen.booking
+
+Models: uses `industry.hospitality.room` and `stay`, `reservation` (room subtype); missing `ratePlan`,
+`rateCalendar`, `channelBooking`, `guestProfile`, `groupBlock`, `nightAudit`, `bed`.
+
+### +siteRental
+Rentable sites on a map with transient stays and seasonal contracts, and metered utilities billed per site.
+Users: campgroundRvPark, marina.
+
+Screens:
+- site map with availability — map — has: common.place.floorPlan (as a start; needs availability by date)
+- site grid (sites by night) — gantt — missing
+- booking a site — booking — has: universal.screen.booking
+- seasonal contracts — list report — has: industry.realEstate.lease.leaseList
+- meter reads round — mobile task — pattern: mobile task
+- arrivals and departures — calendar — has: industry.hospitality.reservation.reservationCalendar
+
+Models: uses `industry.realEstate.property` (`unit` as a site or slip), `industry.realEstate.lease`,
+`industry.hospitality.reservation`; missing `site` or `slip` subtypes of `unit`, `vessel`, `seasonalContract`,
+`meterReading` (shared with +utilityBilling), `siteRule`.
+
+### +classes
+Scheduled group classes with capacity, waitlists, packs and check-in, plus private lessons through BOOK.
+Users: fitnessStudio, gym, martialArtsSchool, danceStudio, golfCourse, museum, publicLibrary, parksDepartment.
+
+Screens:
+- class schedule — calendar — has: industry.education.course.weeklySchedule
+- class types — card list — has: industry.education.course.courseCatalog
+- class roster and check-in — mobile task — has: industry.education.enrolment.roster,
+  industry.education.enrolment.takeAttendance
+- book a class (member) — booking — has: universal.screen.booking
+- packs and memberships — list report — has: business.subscription.subscriptionsList
+- instructor substitutions — worklist — pattern: worklist
+- rank progress (martial arts) — object page — pattern: object page
+
+Models: uses `industry.education.course` (`classSection`, `classMeeting`), `industry.education.enrolment`
+(`attendance`), `business.subscription`; missing `classType`, `classSession`, `classBooking`, `classPack`, `checkIn`,
+`rank`, `rankAward` (the `business.class` subject of businesses.md).
+
+### +registration
+Enrolls people in seasons, camps and programs through forms: eligibility, guardians, waivers, fees with discounts and
+scholarships, placement on rosters, and waitlists.
+Users: martialArtsSchool, danceStudio, eventOrganizer, sportsClub, membershipAssociation, parksDepartment.
+
+Screens:
+- program catalog — card list — has: industry.education.course.courseCatalog
+- registration form — wizard — has: universal.composed.wizard
+- registrations — list report — has: industry.education.enrolment.enrolmentBoard
+- roster placement — kanban — pattern: list report (missing drag-free placement board)
+- waitlist — worklist — pattern: worklist
+- form builder — settings — missing
+
+Models: uses `industry.education.enrolment`, `industry.education.student` (`guardian`), `business.invoice`; missing
+`registrationForm`, `formSubmission` (shared with MKT's forms), `scholarship`, `waitlistEntry`, `consent`.
+
+### +leagues
+Teams, seasons, fixtures, results and standings, with officials and fields.
+Users: sportsClub, bowlingCenter, golfCourse, parksDepartment.
+
+Screens:
+- seasons and divisions — list report — pattern: list report
+- team roster — object page — pattern: object page
+- fixture schedule — calendar — has: common.event.eventCalendar
+- enter result or score — mobile task — pattern: mobile task
+- standings — report — missing
+- field and lane allocation — gantt — missing
+
+Models: uses `common.event`, `common.place`, `common.party`; missing `league`, `season`, `division`, `team`,
+`rosterSpot`, `fixture`, `result`, `standing`, `official`.
+
+### +ticketing
+Sells admissions to dated performances, sessions or timed entry: seat maps or general admission, price levels, holds,
+scanning at the door, and season or member benefits.
+Users: barNightclub, danceStudio, familyEntertainmentCenter, theaterCompany, musicVenue, eventOrganizer, museum,
+sportsClub, parksDepartment.
+
+Screens:
+- performances — calendar — has: common.event.eventCalendar
+- seat map selection — booking — missing
+- buy tickets (public) — checkout — has: business.order.checkoutWizard
+- box office sale — register — pattern: register
+- scan at the door — mobile task — pattern: mobile task
+- sales by performance — analytical list — pattern: analytical list
+- ticket confirmation — document view — has: business.order.confirmation
+
+Models: uses `common.event.event`, `common.event.participation`, `business.order`, `business.pricing`; missing
+`performance`, `seatMap`, `seat`, `priceLevel`, `ticket`, `ticketScan`, `timedEntrySlot`, `seasonPackage`.
+
+### +productions
+Plans a production or show: season, cast and crew, rehearsals, conflicts, run sheet and production budget.
+Users: theaterCompany, danceStudio (recitals), eventOrganizer (run of show), musicVenue (advancing).
+
+Screens:
+- season — gantt — has: business.workEffort.gantt
+- production — object page — pattern: object page
+- cast and crew — list report — has: business.humanResources.staffDirectory (as a start)
+- rehearsal calendar with conflicts — calendar — missing
+- run sheet — document view — has: universal.docs.report (as a start)
+- production budget — report — has: business.budget.budgetGrid
+
+Models: uses `business.project`, `business.workEffort`, `business.budget`, `common.event`; missing `production`,
+`castMember`, `crewRole`, `rehearsal`, `conflict`, `runSheetCue`.
+
+### +venueEvents
+Books acts and rentals into a venue: holds on dates, offers, deals (guarantee, door split, bar minimum), advancing and
+the night's settlement.
+Users: barNightclub, musicVenue, eventOrganizer, theaterCompany (rentals).
+
+Screens:
+- holds calendar — calendar — has: common.event.eventCalendar
+- offers pipeline — kanban — has: business.customerRelationship.pipelineBoard
+- deal — object page — pattern: object page
+- settlement — transaction entry — pattern: transaction entry
+- advance sheet — document view — missing
+
+Models: uses `common.event`, `common.agreement`, `business.payment.payout`; missing `hold`, `offer`, `deal`,
+`settlement`, `settlementLine`, `advanceSheet`.
+
+### +teeSheet
+Tee times with players, carts and rates, member and guest rules, outings and rounds.
+Users: golfCourse (and municipal courses run by a parksDepartment).
+
+Screens:
+- tee sheet for a day — calendar — missing (a slot grid by interval and course)
+- book a tee time (public) — booking — has: universal.screen.booking
+- check-in at the pro shop — register — pattern: register
+- rounds played — analytical list — pattern: analytical list
+- booking rules — settings — has: universal.rule.decisionTableEditor
+
+Models: uses `business.pricing`, `common.membership`; missing `teeTime`, `teeTimePlayer`, `round`, `cart`,
+`bookingWindowRule`.
+
+### +fundraising
+Donors and households, gifts, pledges, campaigns, acknowledgements and year-end statements; posts gifts to funds.
+Users: theaterCompany, museum, sportsClub, religiousCongregation, smallCharity, membershipAssociation, publicLibrary,
+volunteerFireDepartment. The same app as the nonprofit's in businesses.md.
+
+Screens:
+- donor — object page — has: business.fundraising.donorOverview
+- gifts — list report — has: business.fundraising.donationsList
+- gift entry batch — transaction entry — pattern: transaction entry
+- campaign progress — overview — has: business.fundraising.campaignThermometer, business.fundraising.campaignCard
+- acknowledgements — worklist — has: business.fundraising.acknowledgements
+- year-end giving statement — document view — missing
+- pledges due — list report — pattern: list report
+
+Models: uses `business.fundraising` (all), `business.accounting.fund`, `common.membership.householdMembership`;
+missing `inKindGift`, `acknowledgement`, `givingStatement`, `recurringGift`.
+
+### +volunteers
+Opportunities, shifts, sign-up, hours, waivers and screening status.
+Users: theaterCompany, eventOrganizer, museum, sportsClub, religiousCongregation, smallCharity, publicLibrary,
+volunteerFireDepartment.
+
+Screens:
+- opportunities — card list — has: universal.collection.cardList
+- shift sign-up — booking — has: universal.screen.booking
+- shift roster — calendar — missing (needs the `business.scheduling` resource calendar)
+- hours log and approval — worklist — has: universal.rule.approvalInbox
+- volunteer — object page — has: common.party.personProfile
+
+Models: missing `business.volunteer` (`volunteer`, `volunteerOpportunity`, `volunteerShift`, `volunteerHours`),
+`consent`, `credential` (screening and certifications).
+
+### +grants
+Grants applied for and awarded: pipeline, requirements and reports due, restricted funds; a grantmaker variant reviews
+and pays applications.
+Users: theaterCompany, museum, smallCharity, smallMunicipality, publicLibrary, volunteerFireDepartment.
+
+Screens:
+- grant pipeline — kanban — has: business.customerRelationship.pipelineBoard
+- grant — object page — pattern: object page
+- requirements due — calendar — has: common.agreement.renewalCalendar
+- grant report — document view — has: universal.docs.report
+- spending against award — report — has: business.budget.varianceChart
+
+Models: uses `common.agreement` (a funding grant is its subtype, per statenet-library.md), `business.accounting.fund`,
+`business.budget`; missing `grant`, `grantRequirement`, `grantReport`.
+
+### +programs
+Programs, people served, service records and outcome measures for funder reports.
+Users: smallCharity.
+
+Screens:
+- programs — list report — pattern: list report
+- service record entry — mobile task — pattern: mobile task
+- outcomes — analytical list — pattern: analytical list
+
+Models: missing `business.program` (`program`, `serviceRecord`, `outcomeMeasure`).
+
+### +congregation
+Members and households through their stages, attendance, child check-in with matching security labels, small groups,
+volunteer rotas for services, and pastoral care notes.
+Users: religiousCongregation.
+
+Screens:
+- directory — list report — has: common.party.directory
+- household — object page — has: common.party.personProfile (as a start)
+- child check-in kiosk — mobile task — missing (label printing and security codes)
+- attendance by service — analytical list — pattern: analytical list
+- small groups — card list — has: universal.collection.cardList
+- service plan and rota — calendar — has: common.event.agenda (as a start)
+- care notes — activity — has: universal.note.notesThread
+
+Models: uses `common.membership.householdMembership`, `common.party`, `common.event`, `universal.note`; missing
+`memberRecord`, `attendance` (business scope), `childCheckIn`, `authorizedPickup`, `smallGroup`, `serviceRota`,
+`careNote` (sensitive).
+
+### +collections
+A museum's objects: accession, location, condition, loans in and out, images, provenance and deaccession.
+Users: museum.
+
+Screens:
+- objects — list report — pattern: list report
+- object record — object page — pattern: object page
+- object images — card list — has: common.media.gallery
+- storage locations — hierarchy — has: common.place.placeTree
+- loans — list report — has: common.agreement.agreementsList
+- provenance — activity — has: universal.provenance.historyTimeline
+- object labels — document view — has: common.asset.labelPrint
+
+Models: uses `common.media`, `common.place`, `common.agreement`, `universal.provenance`; missing `collectionObject`,
+`accession`, `objectLocation`, `conditionReport`, `loan`, `deaccession` (aligned with Spectrum and CIDOC-CRM where
+licences allow; unverified).
+
+### +circulation
+A library's catalog, patrons, loans, holds, renewals and fines, with room booking and programs through other apps.
+Users: publicLibrary.
+
+Screens:
+- catalog search — list report — has: universal.classification.facetFilter
+- item record — object page — pattern: object page
+- check out and in — register — pattern: register
+- holds to pull — worklist — pattern: worklist
+- patron account — object page — pattern: object page
+- overdue notices — worklist — pattern: worklist
+
+Models: uses `common.media`, `universal.identifier`; missing `bibliographicRecord`, `itemCopy`, `patron`, `loan`,
+`hold`, `fine`. Catalog records come from MARC sources under their own terms (unverified which allow redistribution).
+
+### +petCare
+Pets and their owners, vaccinations with expiry, grooming notes, daycare check-in, boarding stays by kennel, feeding
+and medication, and report cards to owners.
+Users: petGroomingBoarding, dogWalkerPetSitter.
+
+Screens:
+- pet — object page — pattern: object page (`personal.pets` screens are for an owner, not a business)
+- kennel occupancy — gantt — missing
+- daycare check-in — mobile task — pattern: mobile task
+- feeding and medication round — task list — pattern: task list
+- vaccinations expiring — worklist — pattern: worklist
+- report card — document view — missing
+- walk visits on a map — map — has: business.shipment.deliveryMap (as a start)
+
+Models: uses `personal.pets.pet` as a base; missing `pet` (business scope, owned by a customer), `vaccinationRecord`,
+`kennel`, `boardingStay`, `feedingPlan`, `medicationDose`, `groomingNote`, `reportCard`, `homeAccess` (sensitive).
+
+### +laundryOrders
+Garment tickets and wash-and-fold orders: tag, process, rack, notify, pick up or deliver, and damage claims.
+Users: dryCleaner, laundromat.
+
+Screens:
+- intake (ticket and tags) — transaction entry — pattern: transaction entry
+- orders by stage — kanban — has: business.order.ordersBoard
+- rack lookup — mobile task — pattern: mobile task
+- delivery routes — map — has: business.shipment.deliveryMap
+- pickup at counter — register — pattern: register
+
+Models: uses `business.order`, `business.shipment`; missing `garmentTicket`, `garment`, `rackSlot`, `washFoldOrder`,
+`damageClaim`.
+
+### +arrangements
+A funeral case from first call to disposition: decedent and informant, the services chosen against the General Price
+List, the itemised statement, vital record fields, permits, merchandise and preneed contracts.
+Users: funeralHome (cemeteries and crematories, 812220, as a later variant).
+
+Screens:
+- cases — list report — pattern: list report
+- case — object page — pattern: object page
+- arrangement conference — wizard — has: universal.composed.wizard
+- General Price List — document view — missing
+- statement of funeral goods and services selected — transaction entry — pattern: transaction entry
+- service schedule — calendar — has: common.event.eventCalendar
+- case tasks — task list — pattern: task list
+- authorizations and signatures — document view — has: common.agreement.signaturePanel
+
+Models: uses `common.agreement`, `common.document`, `business.product`, `business.pricing.priceList`,
+`business.invoice`; missing `decedentCase`, `informant`, `generalPriceList`, `goodsAndServicesStatement`,
+`vitalRecord`, `dispositionPermit`, `preneedContract`, `trustDeposit` (shares `business.trust`).
+
+### +shopFloor
+Repair orders for anything a customer brings in: check-in, inspection with photos, estimate, authorisation, technician
+assignment and clock, parts, invoice and declined work. The name follows businesses.md.
+Users: autoRepair, autoBody, deviceRepair, marina.
+
+Screens:
+- repair orders by stage — kanban — has: industry.realEstate.maintenance.requestBoard (as a start)
+- repair order — object page — pattern: object page
+- inspection with photos — mobile task — pattern: mobile task
+- estimate and authorisation — transaction entry — pattern: transaction entry
+- technician board and clock — kanban — has: industry.manufacturing.workCenter.floorStatus (as a start)
+- canned jobs — list report — pattern: list report
+- declined work follow-up — worklist — pattern: worklist
+
+Models: uses `business.workEffort` (`timeEntry`), `business.inventory`, `business.invoice`, `business.pricing`;
+missing `repairOrder`, `jobLine`, `inspectionItem`, `authorization`, `cannedJob`, `core`, `serviceItem`, and
+`vehicle` in the new `industry.automotive`.
+
+### +communityAssociation
+An association's owners and units, assessments and their ledger, violations with notices and hearings, architectural
+requests, and amenity reservations through BOOK.
+Users: communityAssociation.
+
+Screens:
+- units and owners — list report — has: industry.realEstate.property.unitBoard
+- owner account ledger — transaction entry — has: business.invoice.statement
+- assessment run — wizard — has: universal.composed.wizard
+- violations — kanban — has: industry.publicSector.inspection.violationList (as a start)
+- architectural requests — worklist — has: universal.rule.approvalInbox
+- reserve fund — report — has: business.budget.varianceChart
+- owner portal home — overview — pattern: overview
+
+Models: uses `industry.realEstate.property`, `business.accounting.fund`, `business.invoice`, `business.budget`;
+missing `ownerAccount`, `assessment`, `assessmentSchedule`, `violation` (association scope), `architecturalRequest`,
+`reserveStudyItem`, `amenity`.
+
+### +permits
+Building and use permits: applications, plan review steps, fees, inspections and issued permits.
+Users: smallMunicipality.
+
+Screens:
+- applications — list report — has: industry.publicSector.permit.applicationList
+- application — object page — has: industry.publicSector.permit.applicationDetail
+- review progress — worklist — has: industry.publicSector.permit.reviewProgress
+- permits by stage — kanban — has: industry.publicSector.permit.permitBoard
+- inspections — calendar — has: industry.publicSector.inspection.inspectionCalendar
+- inspection result in the field — mobile task — has: industry.publicSector.inspection.inspectionDetail
+- apply online (public) — wizard — has: universal.composed.wizard
+
+Models: uses `industry.publicSector.permit` and `inspection`; missing `parcel` (link to the county's), `contractor
+registration` (a `credential`), `certificateOfOccupancy`.
+
+### +licensing
+Business, pet, liquor and other licences the government issues, with renewals and fees.
+Users: smallMunicipality.
+
+Screens:
+- licences — list report — has: industry.publicSector.license.licenseList
+- licence — object page — has: industry.publicSector.license.licenseDetail
+- renewals due — calendar — has: industry.publicSector.license.renewalCalendar
+- licence certificate — document view — has: industry.publicSector.license.licenseCard
+
+Models: uses `industry.publicSector.license`; nothing main missing.
+
+### +serviceRequests
+Residents' requests and complaints (potholes, code enforcement) routed to departments, tracked to closure.
+Users: smallMunicipality, specialDistrict, communityAssociation could reuse it for maintenance requests.
+
+Screens:
+- requests — list report — has: industry.publicSector.caseManagement.caseList
+- request — object page — has: industry.publicSector.caseManagement.caseDetail
+- requests by stage — kanban — has: industry.publicSector.caseManagement.caseBoard
+- requests map — map — has: industry.publicSector.caseManagement.requestMap
+- trend — analytical list — has: industry.publicSector.caseManagement.requestTrend
+- report a problem (public) — wizard — has: universal.composed.wizard
+
+Models: uses `industry.publicSector.caseManagement`; nothing main missing.
+
+### +publicRecords
+Public records requests with statutory deadlines, fees, redaction and release; and retention schedules on the
+government's records.
+Users: smallMunicipality, specialDistrict, publicLibrary.
+
+Screens:
+- requests — list report — pattern: list report
+- request — object page — pattern: object page
+- deadlines — calendar — has: industry.legal.filing.deadlineCalendar (as a start)
+- release package — document view — has: common.document.reader
+- retention schedule — settings — pattern: list report
+
+Models: uses `common.document`, `industry.publicSector.caseManagement` (a request as a case subtype); missing
+`recordsRequest`, `responsiveDocument`, `redaction`, `retentionSchedule`, `exemptionCitation`.
+
+### +meetings
+Board and council meetings: notice deadlines, agendas, packets, minutes, motions and votes, published to the public.
+Users: religiousCongregation, membershipAssociation, communityAssociation, smallMunicipality, specialDistrict,
+publicLibrary, volunteerFireDepartment.
+
+Screens:
+- meetings — calendar — has: common.event.eventCalendar
+- agenda builder — object page — has: common.event.agenda
+- packet — document view — has: common.document.reader
+- minutes — document view — has: common.document.editor
+- motions and votes — transaction entry — pattern: transaction entry
+- public meeting archive — list report — has: common.document.library
+
+Models: uses `common.event`, `common.document` (`minutes` kind); missing `agendaItem`, `motion`, `vote`,
+`meetingNotice`, `ordinance`.
+
+### +utilityBilling
+Water, sewer and trash accounts: service addresses, meters and reads, rate schedules, bills, payments, late fees and
+shutoff notices.
+Users: smallMunicipality, specialDistrict.
+
+Screens:
+- accounts — list report — pattern: list report
+- account — object page — pattern: object page
+- read route — mobile task — pattern: mobile task
+- billing run — wizard — has: universal.composed.wizard
+- bill — document view — has: business.invoice.printableInvoice
+- delinquencies and shutoffs — worklist — pattern: worklist
+- meters on a map — map — has: common.asset.assetMap
+
+Models: uses `business.invoice`, `business.payment`, `common.asset` (meters); missing `serviceAccount`,
+`serviceAddress`, `meter`, `meterRead`, `rateSchedule`, `utilityBill`, `shutoffNotice`.
+
+### +incidents
+Fire and rescue incident records for national reporting, units and responders on each call, and response times.
+Users: volunteerFireDepartment.
+
+Screens:
+- incidents — list report — pattern: list report
+- incident report — wizard — has: universal.composed.wizard
+- responders on a call — mobile task — pattern: mobile task
+- incident map — map — has: industry.publicSector.caseManagement.requestMap (as a start)
+- response statistics — analytical list — pattern: analytical list
+
+Models: missing `incident` (business scope; `common.compliance.incident` is a workplace incident), `incidentUnit`,
+`responderAttendance`, `incidentExport` to the national system (NERIS replacing NFIRS; unverified dates).
+
+## Notes
+- **Placed here from other sectors.** martialArtsSchool (611620) and danceStudio (611610) are sector 61; publicLibrary
+  is 519210 (sector 51); parksDepartment and the public bodies sit in 92 only as government units. The sector 61 and 51
+  agents should not list them again, or the merge keeps one row.
+- **Left to other sectors.** Bakery-cafe (311811, sector 31; reuses +recipes and +kitchenDisplay); locksmith (561622,
+  sector 56); event venue and banquet hall (531120, sector 53; reuses +venueEvents and +catering); short-term rental
+  manager (531311 or 721199; overlaps the property manager); art gallery (459920, retail; needs a consignment app);
+  veterinary clinic (541940, sector 54; reuses +petCare's pet and vaccination models); school district office (611110,
+  sector 61; reuses +meetings and +publicRecords with FIN's fund ledger); summer camp (721214, 3,259 establishments;
+  reuses +registration and +classes with health forms for minors); county government (reuses this sector's apps plus
+  property tax billing); labor union (813930, 12,935; dues check-off, grievances in DESK, DOL OLMS reports; P2 since
+  union membership is special-category data); grantmaking foundation (813211, 11,533; the grantmaker side of +grants);
+  cemetery and crematory (812220, 4,409; plots and interment rights); ski area (713920, 417).
+- **Overlaps with businesses.md.** fullServiceRestaurant, hairSalon, fitnessStudio, smallCharity and autoRepair are its
+  restaurant, salon, fitness studio, nonprofit and auto repair. Its "kitchen", "classes", "fundraising, volunteers" and
+  "shop floor" apps are this catalog's `+kitchenDisplay` (with `+recipes` split off), `+classes`, `+fundraising`
+  `+volunteers` and `+shopFloor`. It lists grants and programs as nonprofit apps; here they are `+grants` and
+  `+programs`.
+- **Candidates for shared apps.** BOOK needs a walk-in queue screen (barbershop, nail salon, restaurant host stand,
+  auto service lane) rather than a separate app. `+registration` and MKT both need a form builder with submissions;
+  one model should serve both. `+frontDesk`, `+siteRental` and `+teeSheet` all need a resource-by-time grid; one
+  composed component (the design's resource calendar) serves them and `+petCare`'s kennels.
+- **Shared missing models across these sectors.** `consent` (waivers) in 12 businesses; `credential` in nearly all
+  (food handler cards, cosmetology, funeral director, tattoo artist, coach screening, firefighter certifications);
+  `giftCard` or stored value in restaurants, salons, family entertainment and golf; `resource` from
+  `business.appointment` for lanes, rooms, sites, kennels and courts.
+- **Regulatory warnings for setup** (all unverified beyond the cited pages): food safety under state adoptions of the
+  FDA Food Code; liquor licences, dram shop liability and ID checks by state; PCI DSS for all card takers; state
+  cosmetology, barbering and body art licensing and sanitation logs; FTC Funeral Rule (General Price List; amendments
+  proposed in 2020 and 2022, none adopted in the sources found) and state preneed trust laws; FCRA for coach and
+  volunteer background checks; state library patron confidentiality laws; state public records and open meeting laws
+  with retention schedules; GASB fund reporting for governments (small towns often keep cash-basis books); HOA records
+  access and collection rules by state; automatic renewal laws for memberships and wash clubs.
+- **Counts.** QCEW counts private employer establishments covered by unemployment insurance, so congregations
+  (largely exempt), nonemployer food trucks, sole stylists and HOAs without staff are undercounted; the other sources
+  given beside them are better measures of how many exist.
+
+## Sources
+- BLS QCEW 2023 annual averages, United States, all industries:
+  [data.bls.gov/cew/data/api/2023/a/area/US000.csv](https://data.bls.gov/cew/data/api/2023/a/area/US000.csv) and
+  [722511](https://data.bls.gov/cew/data/api/2023/a/industry/722511.csv).
+- Census of Governments 2022: [Census story](https://census.gov/library/stories/2023/08/2022-census-of-governments.html),
+  [St. Louis Fed breakdown](https://www.stlouisfed.org/publications/regional-economist/2024/march/local-governments-us-number-type),
+  [special districts by function](https://www.census.gov/content/dam/Census/library/visualizations/2023/econ/special-district-governments-by-function.pdf).
+- USFA National Fire Department Registry: [summary](https://apps.usfa.fema.gov/registry/summary),
+  [2024 summary](https://www.usfa.fema.gov/downloads/pdf/registry-summary-2024.pdf).
+- Congregations: [Hartford Institute fast facts](https://hirr.hartfordinternational.edu/?p=40),
+  [US Religion Census 2020 overview](https://www.usreligioncensus.org/sites/default/files/2023-10/Intro-NationalOverview-Grammich.pdf).
+- Community associations: [FCAR 2023 Statistical Review](https://foundation.caionline.org/wp-content/uploads/2024/01/2023StatsReviewDigital-002.pdf),
+  [CAI 2024 release](https://www.caionline.org/condominiums-homeowners-associations-to-see-continued-growth-in-2024/).
+- Public libraries: [IMLS Public Libraries Survey](https://www.imls.gov/PLS),
+  [FY2013 documentation](https://www.IMLS.gov/sites/default/files/fy2013_pls_data_file_documentation.pdf).
+- Funeral Rule: [FTC Funeral Rule](https://www.ftc.gov/funeralrule),
+  [Complying with the Funeral Rule](https://ftc.gov/business-guidance/resources/complying-funeral-rule),
+  [2022 advance notice](https://www.govinfo.gov/content/pkg/FR-2022-11-02/pdf/2022-23832.pdf).
+- Small government accounting: [South Dakota small city guidance](https://legislativeaudit.sd.gov/resources/municipalities/SmallCityGuidance/QuickBooks/Narrative%20on%20QuickBooks%20Records%207-14-2021.docx),
+  [gWorks, a vendor](https://www.gworks.com/resource/6-reasons-gworks-is-the-best-choice-for-small-municipal-governments),
+  [MIP, a vendor](https://www.mip.com/solutions/government/).
+- Vendor feature sets (named for features only): [Gingr](https://www.gingrapp.com/features),
+  [Planning Center check-in](https://www.planningcenter.com/use-cases/chms),
+  [Breeze check-in](https://breezechms.com/blog/check-in-systems-for-churches),
+  [Cloudbeds on G2](https://www.g2.com/products/cloudbeds/features),
+  [Campspot](https://software.campspot.com/campground-management-system/),
+  [FareHarbor](https://fareharbor.com/solutions/tours).
+- Workspace: [business-blocks.md](../design/business-blocks.md), [businesses.md](businesses.md),
+  [apps.md](apps.md), [screens.md](screens.md), [statenet-library.md](../design/statenet-library.md),
+  `statenet/seed/4/model`, `statenet/seed/4/component`, `statenet/seed/4/bundle`.

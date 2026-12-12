@@ -21,6 +21,33 @@ which nine research docs in `docs/research/` answer (2026-12-12): [data-standard
 [testing.md](../research/testing.md), [localization.md](../research/localization.md) and
 [compliance.md](../research/compliance.md). This design cites them where they change it.
 
+![Business blocks: what is planned](diagram-business-blocks.svg)
+
+## The catalog
+
+Asked for on 2026-12-12: "I would like this to be comprehensive. That means more businesses", then "Go top down",
+then a diagram "that shows the businesses, each as a card with some detail. Do the same for the apps, screens and
+components ... when you hover over a card, related cards, in any section are highlighted."
+
+The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
+(`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
+name 186 businesses, 149 apps (17 shared, 132 industry), 779 screens (330 in the library, 345 from a new pattern, 104
+new) and 103 components (12 still to build: filter bar, barcode field, line-item editor, activity timeline, object
+header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker).
+
+`node bin/catalog.mjs build` merges them into `docs/research/catalog.json`. It reads each library screen's components
+from its part in `statenet/seed/4/component`, and gives a screen built from a pattern the components of its screen type.
+`load` writes the four record maps into the local StateUI server's datasets (`catalog-businesses`, `catalog-apps`,
+`catalog-screens`, `catalog-components`, model `catalog-card`). `app` writes the `catalog-diagram` app: one section per
+layer, each a drawing with one card per record. Hovering a card stores it in a hidden node (`#hovered`), and one
+lookup table per section sets each card's opacity and outline. Those three fields are ephemeral paths of the app, so a
+hover is shared and never stored. Each card holds only its direct links: a business's apps, a screen's apps and
+components, a component's apps. Links through a business compare its apps with `matches` against a pattern of short
+app refs, since the expression language has no list intersection.
+
+Gaps the catalog shows: the research lab's `+bench`, `+labTesting` and `+samples` have no screens yet, and the counts
+of US establishments are employer establishments (BLS QCEW and Census CBP), so owners without staff are left out.
+
 ## Where each layer stands
 Every block is a part in an owner's tree, held by a public org and found by `ui_parts_search` with `library: true`
 ([collections.md](collections.md), [packs.md](packs.md)). The orgs ship as seeds in Apache-2.0 libraries (statenet,
