@@ -4,7 +4,8 @@ Status: built (2026-12-11).
 
 Asked for on 2026-12-11: "Shall we create a showcase app with all of the shapes and the controls? We can add a seed file
 to the 2d library so anyone that uses that library can use the seed. Same thing with the component showcase, a seed file
-in that repo." Then "Design them" and "Implement the plan fully".
+in that repo." Then "Design them" and "Implement the plan fully". On 2026-12-12, once the deploy showed no person
+could open the shapes showcase apps: "Install them as starters".
 
 ## Design
 Every seed was in `statenet/seed/<owner>`. Two of them belong to a library rather than to the statenet: the component
@@ -58,6 +59,18 @@ Every screen's menu links to the others, so the build makes each screen with a p
 roots with `ui_nodes_write`. `--sheets <dir>` screenshots each screen, light and dark. The apps are not released, and the
 shapes' bundles do not list them.
 
+### The shapes showcase as starters
+A person's workspace gets the three apps beside the component showcase and the demo (owner, 2026-12-12), without copies
+of the 387 shapes. `shapeStarters()` makes that seed from the shapes org's: the three apps, and for each shape they
+draw (and each shape such a shape draws) a link to the shapes org's release, `{ "@part": <the shape's>, "@link": {
+owner: the shapes org, id, name, range: "^<version>" } }`, the part a `ui_version take` with `link` makes. The links
+keep the shapes' starter ids, which a seed part must have.
+
+`installStarters` installs it as a second seed after the starters, with `alongside`: it lands in a workspace that holds
+parts already, so workspaces made before get it on their next open, and statenet's `installSeed` still leaves it out
+when any of its namespaces was ever written, so a deleted app or link stays deleted. The seed is read once a process.
+The links need the shapes org on the same server: the edge installs it at start, a stateui-mcp server beside its owner.
+
 ## Rules and Constraints
 - A library's seed is built, never edited by hand, and its test fails when the committed seed is not the build.
 - statenet never imports code from a library whose seed it installs; it reads the folder only.
@@ -66,6 +79,7 @@ shapes' bundles do not list them.
 - Every notation is in exactly one showcase app (`shapeShowcases` refuses otherwise), and each app stays under the
   document's node limit.
 - Owner numbers and workspace ids do not change: only where the folders are.
+- A workspace holds links to the shapes, never copies; only the three apps are its own parts.
 
 ## As built
 - statenet: `src/seed.ts` (`SEED_PACKAGES`, `seedDirOf` resolving a package's `seed`, `seedEmbeddingsFileOf`),
@@ -80,3 +94,9 @@ shapes' bundles do not list them.
   bundles must be released), `scripts/buildShowcase.mjs` (comment). Test: `test/shapes.test.ts` ("should hold the
   showcase apps, every notation a screen of one of them and the drawing controls in the first").
 - statenet-server: `src/cli.ts` (`seedEmbeddingsFileOf`), `src/options.ts` (help).
+- The starters: statenet `src/stateui/config/seeds.ts` (`SHAPE_SHOWCASE_PREFIX`, `shapeStarters`, `SHAPES_INSTALLED`,
+  `installStarters` installing it `alongside`), `src/stateui/domain/starterId.ts` (`SeedInstallOptions.alongside`),
+  `src/stateui/infrastructure/statenet/StatenetPartRepository.ts`. Tests: `src/stateui/config/seeds.test.ts` ("should
+  hold the shapes showcase apps and a link to the shapes org for every shape they draw", "should add the shapes
+  showcase to a workspace that holds parts, and leave a deleted one deleted"); stateui-mcp `test/showcase.test.ts`
+  (the three apps valid in a new workspace, the log line, added beside a part).
