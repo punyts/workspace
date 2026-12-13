@@ -55,6 +55,8 @@ to look at shapes while drawing them: `node stateui-mcp/scripts/shapes/render.mj
 - Every drawing is original line work from the kit's primitives; nothing is traced from an icon set, and no shape
   carries a brand, a protected emblem (the first aid kit's plus is a plain plus) or a real product's features.
 - A text slot's box is in the outline's units and fixed by the shape; a drawing changes only its text and place.
+- A turned group turns about its own point (`origin: [0, 0]`, set by the kit's `group`), as it is drawn; a drawing
+  otherwise turns it about the centre of its bounds.
 - A picture is two to four parts in back-to-front order, each part one tone layer; colours come only from the slot.
 - Clip art shapes and the icons org stay apart: icons are single-colour glyphs for controls, shapes are drawings.
 
