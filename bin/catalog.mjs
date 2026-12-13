@@ -58,7 +58,7 @@ const VERTICALS = {
     'Home building': ['homeBuilder', 'remodeler', 'landDeveloper'],
     'Building trades': ['electrician', 'cablingContractor', 'fireProtection', 'plumbingHvac', 'roofer', 'specialtyTrade', 'solarInstaller'],
     'Commercial and civil': ['commercialBuilder', 'siteContractor'],
-    'Food and drink makers': ['brewery', 'craftDistillery', 'foodManufacturer', 'smallBatchMaker'],
+    'Food and drink makers': ['brewery', 'craftDistillery', 'foodManufacturer', 'retailBakery', 'smallBatchMaker'],
     'Job shops': ['machineShop', 'electronicsMaker', 'dentalLab', 'printShop', 'furnitureMaker', 'apparelMaker'],
     'Materials plants': ['plasticsMolder', 'foundry', 'sawmill', 'countertopFabricator'],
     'Equipment builders': ['machineryBuilder', 'panelBuilder', 'specialtyVehicleBuilder', 'contractAssembler'],
@@ -201,13 +201,15 @@ function readApps(text) {
         if (!app.summary && line.trim() && !line.startsWith('Users') && !line.startsWith('Screens') && !line.startsWith('Models') && !line.startsWith('- ')) {
             app.summary = plain(line);
         }
-        const screen = line.match(/^- (.+?) — (.+?) — (.+)$/);
+        const gate = line.match(/ — for: (not )?([A-Za-z]+)\s*$/);
+        const screen = line.replace(/ — for: .*$/, '').match(/^- (.+?) — (.+?) — (.+)$/);
         if (screen) {
             const [, name, type, status] = screen;
             const part = status.match(/has:\s*`?([A-Za-z0-9_.]+)`?/);
             app.screens.push({
                 name: plain(name), type: TYPE_ALIASES[plain(type).toLowerCase()] ?? plain(type).toLowerCase(),
                 status: part ? 'has' : /pattern/.test(status) ? 'pattern' : 'missing', part: part?.[1],
+                gate: gate ? { trait: gate[2], hide: Boolean(gate[1]) } : undefined,
             });
         }
     }
@@ -250,6 +252,17 @@ function readModels(text, known) {
         models.push({ name, library: known.has(name) });
     }
     return models;
+}
+
+/** The traits of `## Traits`: each trait's businesses, by trait */
+function readTraits(text) {
+    const traits = new Map();
+    const at = text.indexOf('\n## Traits');
+    if (at < 0) return traits;
+    for (const [, trait, list] of text.slice(at).matchAll(/^- `([A-Za-z]+)`:[^\n]*?Businesses: ([^\n]+)/gm)) {
+        traits.set(trait, new Set([...list.matchAll(/`([A-Za-z]+)`/g)].map((m) => m[1])));
+    }
+    return traits;
 }
 
 /** The library's model names, from the seed's model files */
@@ -310,6 +323,7 @@ function build() {
     }
     const sharedFile = join(research, 'catalog-shared-apps.md');
     if (existsSync(sharedFile)) appSources.push(...readApps(readFileSync(sharedFile, 'utf8')));
+    const traits = existsSync(sharedFile) ? readTraits(readFileSync(sharedFile, 'utf8')) : new Map();
 
     const known = libraryModels();
     // Apps: one per code, screens merged by name
@@ -366,9 +380,18 @@ function build() {
                 const status = screen.status === 'has' && !used ? 'missing' : screen.status;
                 const names = (used ?? TYPE_COMPONENTS[screen.type] ?? ['panel']).filter((name) => !GENERIC.has(name.replace(/\*$/, '')));
                 screens.set(key, { key, name: screen.name, type: screen.type, status, part: used ? screen.part : '',
-                    apps: new Set(), components: names.map((name) => componentOf(name)) });
+                    apps: new Set(), names: new Set(), gate: '', open: new Set(), components: names.map((name) => componentOf(name)) });
             }
+            if (screen.gate) screens.get(key).gate ||= `${screen.gate.hide ? '!' : ''}${screen.gate.trait}`;
+            else screens.get(key).open.add(app);
             screens.get(key).apps.add(app);
+            screens.get(key).names.add(screen.name);
+        }
+    }
+    // a library screen the apps call by different names is named after its part ("settings panel"), not the first app's use
+    for (const screen of screens.values()) {
+        if (screen.names.size > 1 && screen.part) {
+            screen.name = screen.part.split('.').at(-1).replace(/([A-Z])/g, ' $1').toLowerCase();
         }
     }
     const screenList = [...screens.values()];
@@ -409,7 +432,11 @@ function build() {
             };
         });
     // Industries: one per sector; apps, screens and components reach an industry through its apps
+    const unknown = [...traits.values()].flatMap((ids) => [...ids]).filter((id) => !uniqueBusinesses.some((b) => b.id === id));
+    if (unknown.length) throw new Error(`traits name unknown businesses: ${unknown.join(', ')}`);
     for (const record of businessRecords) {
+        const own = [...traits].filter(([, ids]) => ids.has(record.ref.slice(2))).map(([trait]) => trait);
+        record.traits = own.length ? `|${own.join('|')}|` : '';
         record.inds = [indRef(record.line1.split(' · ')[0])];
         record.kindLabel = 'Business';
     }
@@ -483,6 +510,10 @@ function build() {
                 fill: COLOURS.status[screen.status], accent: '',
                 apps: refs, comps: screen.components.map((c) => c.ref), appStr: strOf(refs), appRe: '',
                 part: screen.part, status: screen.status, kindLabel: 'Screen',
+                // a screen only some businesses of its apps use: shown to those with the trait, or hidden from them (hide)
+                // the apps that use it ungated (openStr) reach it for every business that takes them
+                ...(screen.gate ? { gate: `|${screen.gate.replace('!', '')}|`, ...(screen.gate.startsWith('!') ? { hide: true } : {}),
+                    ...(screen.open.size ? { openStr: strOf([...screen.open].map((app) => app.ref)) } : {}) } : {}),
             };
         });
     const componentRecords = componentList.map((component) => {
@@ -588,7 +619,8 @@ const SECTIONS = [
         on: "$h.kind != 'app' && includes($h.appStr, $appStr)" },
     { name: 'screens', dataset: 'screens', kind: 'screen', title: 'Screens', w: 150, h: 56, bar: false, columns: 16,
         legend: 'green: in the library · purple: from a new pattern · coral: new screen',
-        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($appStr, $h.appStr)) || ($h.kind == 'comp' && includes($comps, $h.ref)) || ($h.kind == 'industry' && matches($appStr, $h.appRe)) || ($h.kind == 'vertical' && matches($appStr, $h.appRe))" },
+        // a business reaches a gated screen only when its traits say it uses it
+        on: "($h.kind == 'business' && matches($appStr, $h.appRe) && (!$gate || matches($openStr, $h.appRe) || ($hide ? !includes($h.traits, $gate) : includes($h.traits, $gate)))) || ($h.kind == 'app' && includes($appStr, $h.appStr)) || ($h.kind == 'comp' && includes($comps, $h.ref)) || ($h.kind == 'industry' && matches($appStr, $h.appRe)) || ($h.kind == 'vertical' && matches($appStr, $h.appRe))" },
     { name: 'comps', dataset: 'components', kind: 'comp', title: 'Components', w: 150, h: 56, bar: false, columns: 6,
         legend: 'green: library root · purple: composed · coral: still to build (panels, text, buttons left out)',
         on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($appStr, $h.appStr)) || ($h.kind == 'screen' && includes($h.comps, $ref)) || ($h.kind == 'industry' && matches($appStr, $h.appRe)) || ($h.kind == 'vertical' && matches($appStr, $h.appRe))" },
@@ -783,7 +815,7 @@ async function app() {
         operations.push({ op: 'set', unit: `tables.light_${section.name}`, value: {
             runs: 'browser',
             inputs: { h: CURRENT, ...(picks ? { s: CURRENT } : {}),
-                ref: at('ref'), inds: at('inds'), vert: at('vert'), comps: at('comps'), appStr: at('appStr'), appRe: at('appRe') },
+                ref: at('ref'), inds: at('inds'), vert: at('vert'), comps: at('comps'), gate: at('gate'), hide: at('hide'), openStr: at('openStr'), appStr: at('appStr'), appRe: at('appRe') },
             outputs: { opacity: at('opacity'), stroke: at('stroke'), strokeWidth: at('strokeWidth'), ...(picks ? { picked: at('picked') } : {}) },
             rows: [{
                 opacity: `{{ ($h.kind == 'none' || $h.ref == $ref || ${on}) ? 1 : 0.18 }}`,

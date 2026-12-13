@@ -53,6 +53,7 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | commercialBuilder | Commercial general contractor (small and mid-size) | 236220 | LLC, S corp, C corp | FIN WORK DOCS PEOPLE INV LOG +estimating +jobCosting +progressBilling +submittals +safety | `construction.site`, `construction.bid`, `construction.changeOrder`, `construction.inspection`, `business.project`, `business.procurement`, `common.document` | *costCode*, *commitment*, *payApplication* (schedule of values), *lienWaiver*, *rfi*, *submittal*, *drawingSheet*, *subcontractorCompliance* | P2. Certified payroll on public jobs, bonds, retainage law, liens, OSHA | unverified | 3 |
 | machineShop | Machine and fabrication shop (job shop, contract machining, welding) | 332710, 3323 | sole, LLC, S corp | FIN INV BUY CRM PEOPLE ASSET LOG +jobQuoting +productionPlanning +shopFloor +quality | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `science.measurement` (calibration) | *partQuote*, *jobTraveler*, *operationTime*, *materialCert*, *gauge*, *firstArticle*, *`business.inventory.inventoryLot`* | P0; P2 payroll. ITAR and CUI work needs controls beyond P4 (CMMC, unverified); ISO 9001 or AS9100 as customer demand | 17,156 machine shops (CBP 2023 via aggregator, unconfirmed) | 1 |
 | foodManufacturer | Small food maker: wholesale bakery, sauces, snacks, co-packer | 311 (311812, 311421, 311919) | sole, LLC, S corp | FIN INV BUY CRM SHOP PEOPLE LOG +formulation +productionPlanning +foodSafety +traceability | `business.product`, `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.shipment` | *formula*, *formulaLine*, *batchTicket*, *allergen*, *nutritionPanel*, *ccpReading*, *traceLot*, *`business.inventory.inventoryLot`* | P0; P2 payroll. FDA registration, FSMA preventive controls, FSMA 204 lots, allergen labelling, USDA FSIS if meat | 42,708 food and beverage plants (2022 CBP via USDA ERS) | 1 |
+| retailBakery | Retail bakery: bagel, bread, pastry or donut shop baking on site, selling over the counter, by pre-order and wholesale to cafes and offices | 311811, 722515 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE LOG +recipes +kitchenDisplay +bakePlan | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `business.product`, `business.order`, `business.inventory` | *parLevel*, *bakeSheet*, *standingOrder*, *preOrder*, *allergen*, *dayOldMarkdown* | P0; P2 payroll. Retail food permit, allergen labels on packaged goods (FALCPA), sales tax on prepared food | US count unverified: 311811 counts bakeries selling to take home; bagel shops serving on site are 722515 | 1 |
 | brewery | Craft brewery and taproom | 312120 | LLC, S corp | FIN INV BUY POS CRM PEOPLE LOG BOOK SHOP +formulation +cellar +excise | `business.inventory`, `business.procurement`, `industry.retail.pointOfSale`, `industry.hospitality.dining`, `business.order`, `manufacturing.productionRun` | *vessel*, *brewBatch*, *transfer*, *packagingRun*, *keg*, *distributorOrder*, *exciseReport* | P0; P2 payroll. TTB Brewer's Notice and Report of Operations, excise, state licence and three-tier, age check | 9,612 to 9,796 craft breweries (Brewers Association 2024) | 1 |
 | craftDistillery | Craft distillery with tasting room | 312140 | LLC, S corp | FIN INV BUY POS CRM SHOP PEOPLE LOG BOOK +formulation +cellar +excise | `business.inventory`, `business.procurement`, `industry.retail.pointOfSale`, `manufacturing.productionRun` | *vessel*, *barrel*, *gauge* (proof gallons), *spiritLot*, *bottlingRun*, *exciseReport* | P0; P2 payroll. TTB DSP permit, monthly production, storage and processing reports, excise, labels, three-tier | about 2,700 (ACSA 2022); fell about 25% to Aug 2025 (total unverified) | 2 |
 | apparelMaker | Small apparel and textile maker (cut and sew, private label, print on demand) | 315, 3149 | sole, LLC | FIN INV BUY SHOP CRM PEOPLE +productionPlanning +proofing | `business.product` (`variant` for size and colour), `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun` | *techPack*, *cutTicket*, *sizeRun*, *contractorBundle*, *fabricRoll* | P0; P2 payroll. FTC textile and care labels, CPSIA for children's wear, California garment piece-rate law | unverified | 2 |
@@ -658,6 +659,23 @@ Runs a dental lab's cases: intake from the dentist's prescription and scans, due
 Models: `manufacturing.productionRun`, `manufacturing.qualityInspection`, `common.document`; missing *labCase*,
 *labPrescription*, *shade*, *scanFile*, *remake*.
 
+### +bakePlan
+Plans a retail bakery's day: par levels per product and weekday, the bake sheet from pars plus pre-orders and standing
+wholesale orders, pre-orders for dozens and trays with pickup times, standing orders from cafes and offices and their
+delivery run, day-old markdowns and waste, and allergen and ingredient labels. Users: `retailBakery`.
+- bake sheet for a day — task list — pattern: task list
+- par levels by weekday — transaction entry — pattern: transaction entry
+- pre-orders by pickup time — calendar — missing
+- pre-order (dozens, trays, pickup time) — create and edit form — pattern: create and edit form
+- standing orders — list report — pattern: list report
+- delivery run — mobile task — pattern: mobile task
+- day-old and waste — mobile task — pattern: mobile task
+- allergen and ingredient labels — document view — has: `common.asset.labelPrint`
+
+Models: `business.order.order`, `business.order.orderLine`, `business.product.product`,
+`industry.hospitality.dining.menuItem`; missing *parLevel*, *bakeSheet*, *standingOrder*, *preOrder*, *allergen*,
+*dayOldMarkdown*.
+
 ## Notes
 - Overlaps with businesses.md: `remodeler` is its general contractor and `mixedFarm` its farm; this catalog keeps their
   apps and missing models. Its WORK-plus-estimating "job costing" and "billing" apps are named here `+jobCosting` and
@@ -667,8 +685,9 @@ Models: `manufacturing.productionRun`, `manufacturing.qualityInspection`, `commo
   `+jobQuoting` and `+estimating` could be one app with construction and manufacturing modes; they are kept apart here
   because their lines differ (cost codes against operations).
 - Placed elsewhere: landscaping (561730), pest control and cleaning go to sector 56; equine boarding (115210 support for
-  animal production) behaves like a booking business and could join sector 71 or 81; retail bakeries sell over the
-  counter and are sector 44-45 or 72 in practice, though 311811 is manufacturing; tasting rooms and taprooms reuse the
+  animal production) behaves like a booking business and could join sector 71 or 81; retail bakeries (`retailBakery`) sell
+  over the counter like a cafe but plan a bake each day and sell wholesale; NAICS places them in 311811 when they sell
+  to take home and in 722515 (bagel and donut shops) when they serve on site, and the catalog files them by the first; tasting rooms and taprooms reuse the
   restaurant's apps.
 - Left out as variants: sawmill (3211) is a manufacturing variant of logging with `+scaleTickets` and
   `+productionPlanning`; aquaculture (1125) is a variant of `+herdBook` with tanks as groups; meat processing adds USDA
@@ -692,6 +711,8 @@ Models: `manufacturing.productionRun`, `manufacturing.qualityInspection`, `commo
   elections; capital credits are its missing model.
 
 ## Sources
+- Census NAICS 311811 definition (retail bakeries: baked on the premises, not for immediate consumption), fetched
+  2026-12-12 through the UNT web archive of census.gov/epcd/naics02/def/ND311811.HTM.
 - VantaInsights pages for 115115, 237210, 339116, 238220 and 561621 citing Census County Business Patterns 2023
   (secondary), fetched 2026-12-12.
 - VantaInsights industry pages citing Census County Business Patterns 2023 (secondary), fetched 2026-12-12 at

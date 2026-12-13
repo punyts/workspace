@@ -11,15 +11,15 @@ Screens:
 - general ledger — list report — has: `business.accounting.ledger`
 - journal entry — transaction entry — has: `business.accounting.entryForm`
 - cash book (solo) — list report — has: `business.accounting.cashBook`
-- invoices — list report — has: `business.invoice.invoicesList`
-- invoice with lines and tax — transaction entry — pattern: transaction entry
-- printable invoice — document view — has: `business.invoice.printableInvoice`
-- customer statement — document view — has: `business.invoice.statement`
-- aged receivables — analytical list — has: `business.invoice.agingChart`
-- quotes (estimates) — list report — pattern: list report
+- invoices — list report — has: `business.invoice.invoicesList` — for: not counterSales
+- invoice with lines and tax — transaction entry — pattern: transaction entry — for: not counterSales
+- printable invoice — document view — has: `business.invoice.printableInvoice` — for: not counterSales
+- customer statement — document view — has: `business.invoice.statement` — for: not counterSales
+- aged receivables — analytical list — has: `business.invoice.agingChart` — for: not counterSales
+- quotes (estimates) — list report — pattern: list report — for: quotes
 - bills (invoices of the `bill` subtype) — list report — pattern: list report
 - payments — list report — has: `business.payment.paymentsList`
-- apply a payment to invoices — form — has: `business.payment.applyPayment`
+- apply a payment to invoices — form — has: `business.payment.applyPayment` — for: not counterSales
 - bank reconciliation — reconciliation — has: `business.accounting.bankReconciliation` (two tables; needs the
   matcher with suggestions and split matches)
 - bank statement import — import — has: `universal.collection.importExport`
@@ -46,15 +46,15 @@ Screens:
 - products — list report — has: `business.product.productList`
 - product — object page — has: `business.product.productPage`
 - variants — form — has: `business.product.variantMatrix`
-- kits and assemblies — transaction entry — has: `business.product.billOfMaterials`
+- kits and assemblies — transaction entry — has: `business.product.billOfMaterials` — for: assembles
 - movement ledger — list report — has: `business.inventory.movementLedger`
 - stock adjustment — form — has: `universal.collection.form`
 - stock count — mobile task — has: `business.inventory.countSheet`
 - scan and look up — mobile task — pattern: mobile task
-- transfer between locations — transaction entry — pattern: transaction entry
-- locations and bins — hierarchy — has: `common.place.placeTree`
-- warehouse floor — map — has: `business.inventory.warehouseFloor`
-- lot and serial trace — hierarchy — missing
+- transfer between locations — transaction entry — pattern: transaction entry — for: warehouse
+- locations and bins — hierarchy — has: `common.place.placeTree` — for: warehouse
+- warehouse floor — map — has: `business.inventory.warehouseFloor` — for: warehouse
+- lot and serial trace — hierarchy — missing — for: lots
 - valuation — report — pattern: report
 - item import — import — has: `universal.collection.importExport`
 - inventory settings (per place, lots, negative stock, valuation) — settings — has: `universal.composed.settingsPanel`
@@ -75,18 +75,18 @@ Screens:
 - supplier — object page — has: `business.procurement.supplierCard`
 - supplier scorecard — report — has: `business.procurement.supplierScorecard`
 - supplier price list — list report — pattern: list report
-- requisitions — list report — has: `business.procurement.requisitions`
-- requisition — form — has: `business.procurement.requisitionForm`
-- approvals — task list — has: `universal.rule.approvalInbox`
-- request for quotes — transaction entry — pattern: transaction entry
-- quote comparison — report — has: `business.procurement.quoteComparison`
+- requisitions — list report — has: `business.procurement.requisitions` — for: procurement
+- requisition — form — has: `business.procurement.requisitionForm` — for: procurement
+- approvals — task list — has: `universal.rule.approvalInbox` — for: procurement
+- request for quotes — transaction entry — pattern: transaction entry — for: procurement
+- quote comparison — report — has: `business.procurement.quoteComparison` — for: procurement
 - purchase orders by status — kanban — has: `business.order.ordersBoard`
 - purchase orders — list report — pattern: list report
 - purchase order with lines — transaction entry — pattern: transaction entry
 - printable purchase order — document view — missing
 - receiving against an order — mobile task — missing
-- three-way match of order, receipt and bill — reconciliation — pattern: reconciliation
-- approval thresholds and approvers — settings — has: `universal.rule.decisionTableEditor`
+- three-way match of order, receipt and bill — reconciliation — pattern: reconciliation — for: procurement
+- approval thresholds and approvers — settings — has: `universal.rule.decisionTableEditor` — for: procurement
 - spend by supplier — report — pattern: report
 
 Models: `business.procurement.supplier`, `business.procurement.supplierProduct`, `business.procurement.requisition`,
@@ -102,7 +102,7 @@ Screens:
 - register (tiles, basket, keypad) — register — pattern: register
 - tender, split and tip — checkout — missing
 - open tickets — card list — missing
-- tables — map — has: `industry.hospitality.dining.floorBoard`
+- tables — map — has: `industry.hospitality.dining.floorBoard` — for: tables
 - register open with float — form — missing
 - receipts — list report — has: `industry.retail.pointOfSale.receiptList`
 - receipt — document view — missing
@@ -138,15 +138,15 @@ Screens:
 - checkout — checkout — has: `business.order.checkoutWizard`
 - order confirmation — result — has: `business.order.confirmation`
 - customer account (orders, addresses) — object page — missing
-- shipment tracking for the shopper — activity — has: `business.shipment.tracking`
+- shipment tracking for the shopper — activity — has: `business.shipment.tracking` — for: ships
 - orders by status — kanban — has: `business.order.ordersBoard`
 - order history — activity — has: `business.order.orderTimeline`
-- pick and pack — mobile task — has: `business.shipment.pickPackList`
+- pick and pack — mobile task — has: `business.shipment.pickPackList` — for: ships
 - returns — form — has: `business.order.returnsForm`
 - abandoned carts — list report — has: `industry.retail.cart.cartList` (filtered to abandoned)
 - discount codes — form — has: `business.pricing.promotionEditor`
 - pickup locations — map — has: `industry.retail.storefront.storeLocator`
-- shipping zones and rates — settings — missing
+- shipping zones and rates — settings — missing — for: ships
 - store settings — settings — has: `universal.screen.settings`
 
 Models: `business.product.product`, `business.product.variant`, `business.pricing.priceList`,
@@ -165,19 +165,19 @@ Screens:
 - customer overview — overview — has: `business.customerRelationship.customerOverview`
 - person — object page — has: `common.party.personProfile`
 - company — object page — has: `common.party.organizationCard`
-- account hierarchy — hierarchy — has: `universal.hierarchy.tree`
-- leads — list report — has: `business.customerRelationship.leadList`
-- pipeline — kanban — has: `business.customerRelationship.pipelineBoard` (no stage totals or weighted values)
-- deal — object page — has: `business.customerRelationship.dealCard`
-- funnel — report — has: `business.customerRelationship.funnelChart`
+- account hierarchy — hierarchy — has: `universal.hierarchy.tree` — for: pipeline
+- leads — list report — has: `business.customerRelationship.leadList` — for: pipeline
+- pipeline — kanban — has: `business.customerRelationship.pipelineBoard` (no stage totals or weighted values) — for: pipeline
+- deal — object page — has: `business.customerRelationship.dealCard` — for: pipeline
+- funnel — report — has: `business.customerRelationship.funnelChart` — for: pipeline
 - contact timeline — activity — has: `common.communication.contactTimeline`
 - log a call or meeting — form — missing
 - follow-ups — task list — pattern: task list
-- quote builder — transaction entry — pattern: transaction entry
+- quote builder — transaction entry — pattern: transaction entry — for: quotes
 - consents per contact — list report — pattern: list report
 - merge duplicates — wizard — has: `common.party.mergeWizard`
 - contact import — import — has: `universal.collection.importExport`
-- pipeline stages and lead sources — settings — has: `universal.composed.settingsPanel`
+- pipeline stages and lead sources — settings — has: `universal.composed.settingsPanel` — for: pipeline
 
 Models: `business.customerRelationship.customer`, `business.customerRelationship.lead`,
 `business.customerRelationship.prospect`, `business.customerRelationship.opportunity`,
@@ -207,7 +207,7 @@ Screens:
 - pay runs — list report — has: `business.payroll.payRunsList`
 - pay run — wizard — has: `business.payroll.payRunWizard`
 - payslip — document view — has: `business.payroll.payslipView`
-- tips and commission — report — pattern: report
+- tips and commission — report — pattern: report — for: tips
 - performance review — form — has: `business.humanResources.reviewForm`
 - applicants — kanban — has: `universal.screen.lanes`
 - pay, leave and work week settings — settings — has: `universal.composed.settingsPanel`
@@ -490,3 +490,18 @@ Models: `universal.timePeriod.recurrence`, `universal.status.statusChange`, `com
 `common.media.mediaItem`, `industry.publicSector.license.license` (the issuer's view, reached by a lens); missing
 *`common.compliance.checklistTemplate`*, *`common.compliance.checklistRun`*, *`common.compliance.reading`*,
 *`common.compliance.credential`*, *`common.compliance.incident`*.
+
+## Traits
+A trait says which businesses use a shared-app screen that only some need. A screen line that ends `— for: <trait>`
+is shown only to businesses with the trait; `— for: not <trait>` hides it from them. Every other screen of a shared app
+is used by every business that takes the app.
+- `counterSales`: paid at the counter or online at the time of sale, never billed on account: the invoice and receivables screens are hidden. Businesses: `cafeCoffeeShop`, `quickServiceRestaurant`, `barNightclub`, `foodTruck`, `convenienceStore`, `liquorStore`, `groceryStore`, `pharmacy`, `clothingBoutique`, `retailShop`, `onlineStore`, `thriftConsignment`, `sportingGoods`, `jewelryStore`, `electronicsStore`, `petStore`, `barbershop`, `hairSalon`, `nailSalon`, `tattooStudio`, `carWash`, `laundromat`, `daySpa`, `medSpa`, `fitnessStudio`, `gym`, `bowlingCenter`, `familyEntertainmentCenter`, `musicVenue`, `museum`, `campgroundRvPark`, `danceStudio`, `sportsInstruction`, `musicLessons`, `martialArtsSchool`.
+- `quotes`: prices work or orders before taking them: estimates in FIN and the quote builder in CRM. Businesses: `homeBuilder`, `electrician`, `plumbingHvac`, `remodeler`, `fireProtection`, `cablingContractor`, `solarInstaller`, `roofer`, `specialtyTrade`, `commercialBuilder`, `siteContractor`, `landDeveloper`, `machineShop`, `printShop`, `contractAssembler`, `panelBuilder`, `machineryBuilder`, `furnitureMaker`, `plasticsMolder`, `foundry`, `electronicsMaker`, `specialtyVehicleBuilder`, `countertopFabricator`, `apparelMaker`, `sawmill`, `aggregateQuarry`, `customAgServices`, `logging`, `foodDistributor`, `durableGoodsDistributor`, `consumerGoodsWholesaler`, `itReseller`, `manufacturersRep`, `importExportTrader`, `medicalSupplyDistributor`, `freelanceDesigner`, `managementConsultancy`, `marketingAgency`, `webAgency`, `cpaFirm`, `architectureFirm`, `bookkeepingTaxFirm`, `engineeringFirm`, `interiorDesigner`, `itServicesMsp`, `photoStudio`, `testingLab`, `translationAgency`, `mediaProducer`, `softwareCompany`, `dataCenterHost`, `cleaningService`, `junkRemoval`, `landscaping`, `pestControl`, `alarmCompany`, `documentShredding`, `eventPlanner`, `poolService`, `securityGuard`, `staffingAgency`, `wasteHauler`, `contractPackager`, `callCenter`, `autoRepair`, `autoBody`, `deviceRepair`, `caterer`, `equipmentRental`, `movingCompany`, `courierDelivery`, `freightBroker`, `truckingCompany`, `limoAndCharter`, `airCharter`, `warehouse3pl`, `lumberYard`, `florist`.
+- `pipeline`: sells through leads and deals worked over weeks: leads, pipeline, deals, funnel and account hierarchy. Businesses: `homeBuilder`, `electrician`, `plumbingHvac`, `remodeler`, `fireProtection`, `cablingContractor`, `solarInstaller`, `roofer`, `specialtyTrade`, `landDeveloper`, `machineShop`, `printShop`, `contractAssembler`, `panelBuilder`, `machineryBuilder`, `furnitureMaker`, `plasticsMolder`, `foundry`, `electronicsMaker`, `specialtyVehicleBuilder`, `countertopFabricator`, `foodManufacturer`, `aggregateQuarry`, `foodDistributor`, `durableGoodsDistributor`, `consumerGoodsWholesaler`, `itReseller`, `manufacturersRep`, `importExportTrader`, `medicalSupplyDistributor`, `freelanceDesigner`, `managementConsultancy`, `marketingAgency`, `webAgency`, `cpaFirm`, `architectureFirm`, `bookkeepingTaxFirm`, `engineeringFirm`, `interiorDesigner`, `itServicesMsp`, `lawFirm`, `testingLab`, `chipDesignFirm`, `titleCompany`, `translationAgency`, `softwareCompany`, `dataCenterHost`, `mediaProducer`, `publisher`, `regionalCarrier`, `internetServiceProvider`, `radioStation`, `financialAdviser`, `insuranceAgency`, `mortgageBroker`, `communityLender`, `realEstateBrokerage`, `coworkingSpace`, `propertyManager`, `franchisor`, `equipmentRental`, `alarmCompany`, `callCenter`, `contractPackager`, `documentShredding`, `securityGuard`, `staffingAgency`, `wasteHauler`, `collectionAgency`, `eventPlanner`, `cleaningService`, `landscaping`, `freightBroker`, `truckingCompany`, `courierDelivery`, `warehouse3pl`, `limoAndCharter`, `airCharter`, `movingCompany`, `vocationalSchool`, `privateSchool`, `vehicleDealer`, `eventOrganizer`, `hotel`, `caterer`.
+- `ships`: sends goods to customers by carrier: shipment tracking, pick and pack, shipping zones and rates. Businesses: `vineyardWinery`, `foodManufacturer`, `printShop`, `furnitureMaker`, `apparelMaker`, `electronicsMaker`, `smallBatchMaker`, `clothingBoutique`, `retailShop`, `onlineStore`, `autoPartsStore`, `electronicsStore`, `jewelryStore`, `petStore`, `sportingGoods`, `thriftConsignment`, `durableGoodsDistributor`, `consumerGoodsWholesaler`, `itReseller`, `publisher`, `photoStudio`, `museum`.
+- `warehouse`: keeps stock in several places or bins: transfers, locations and bins, warehouse floor. Businesses: `foodDistributor`, `durableGoodsDistributor`, `consumerGoodsWholesaler`, `itReseller`, `importExportTrader`, `medicalSupplyDistributor`, `warehouse3pl`, `machineShop`, `foodManufacturer`, `specialtyVehicleBuilder`, `printShop`, `contractAssembler`, `panelBuilder`, `machineryBuilder`, `furnitureMaker`, `plasticsMolder`, `sawmill`, `apparelMaker`, `electronicsMaker`, `foundry`, `brewery`, `craftDistillery`, `onlineStore`, `autoPartsStore`, `lumberYard`, `hardwareStore`, `furnitureStore`, `equipmentRental`, `contractPackager`, `foodBank`, `aggregateQuarry`, `dmeSupplier`.
+- `lots`: tracks lots, batches or serial numbers: lot and serial trace. Businesses: `foodManufacturer`, `brewery`, `craftDistillery`, `vineyardWinery`, `smallBatchMaker`, `electronicsMaker`, `machineryBuilder`, `specialtyVehicleBuilder`, `contractAssembler`, `panelBuilder`, `plasticsMolder`, `foundry`, `dentalLab`, `foodDistributor`, `medicalSupplyDistributor`, `durableGoodsDistributor`, `itReseller`, `pharmacy`, `dmeSupplier`, `contractPackager`, `testingLab`, `medicalLab`, `vehicleDealer`, `electronicsStore`, `jewelryStore`, `pawnShop`, `poultryFarm`, `dairyFarm`, `produceFarm`, `commercialFishing`, `vetClinic`, `doctorOffice`, `urgentCare`, `dentalOffice`, `equipmentRental`, `deviceRepair`.
+- `assembles`: builds products, kits or bundles from parts: kits and assemblies. Businesses: `machineShop`, `foodManufacturer`, `specialtyVehicleBuilder`, `printShop`, `contractAssembler`, `panelBuilder`, `machineryBuilder`, `furnitureMaker`, `plasticsMolder`, `apparelMaker`, `electronicsMaker`, `smallBatchMaker`, `foundry`, `onlineStore`, `florist`, `contractPackager`, `itReseller`, `durableGoodsDistributor`, `consumerGoodsWholesaler`.
+- `tables`: serves at tables: the table map in POS. Businesses: `fullServiceRestaurant`, `barNightclub`, `hotel`, `golfCourse`, `brewery`, `craftDistillery`, `vineyardWinery`.
+- `procurement`: buys through requisitions, approvals and competing quotes: requisitions, approvals, requests for quotes, quote comparison, three-way match and approval thresholds. Businesses: `smallMunicipality`, `specialDistrict`, `publicLibrary`, `machineShop`, `machineryBuilder`, `contractAssembler`, `panelBuilder`, `electronicsMaker`, `foundry`, `plasticsMolder`, `hotel`, `itReseller`, `durableGoodsDistributor`, `medicalSupplyDistributor`, `foodDistributor`, `importExportTrader`, `testingLab`.
+- `tips`: pays tips or commission: the tips and commission report. Businesses: `cafeCoffeeShop`, `quickServiceRestaurant`, `fullServiceRestaurant`, `barNightclub`, `foodTruck`, `caterer`, `hotel`, `retailBakery`, `barbershop`, `hairSalon`, `nailSalon`, `daySpa`, `medSpa`, `tattooStudio`, `carWash`, `petGroomingBoarding`, `vehicleDealer`, `realEstateBrokerage`, `clothingBoutique`, `jewelryStore`, `furnitureStore`, `electronicsStore`, `insuranceAgency`, `limoAndCharter`, `taxiFleet`, `golfCourse`, `bowlingCenter`, `musicVenue`, `fitnessStudio`, `gym`.

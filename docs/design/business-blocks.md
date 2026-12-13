@@ -36,15 +36,19 @@ contractor, a franchisor, a pawn shop, a collection agency, a lumber yard, a med
 a farm labor contractor, a land developer, a radio station, medical transport and an airport services operator).
 Locksmiths, septic pumping, equipment repair, bakeries and butchers, imaging and hearing clinics, group homes, gas
 utilities, parking and talent agencies are variants of listed businesses. Then "add the data": a models layer after the
-components. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
+components. Testing it with "What screens would a local bagel bakery business use?" found three gaps, fixed on
+the owner's "Fix all three": a library screen several apps use took the first app's name, the cafe had no bake plan or
+wholesale, and every business got every screen of its apps. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
 business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 63 verticals, 216 businesses, 177 apps (17 shared, 160 industry), 875 screens (331 in the library, 354 from a new pattern, 190
+name 20 industries, 63 verticals, 217 businesses, 178 apps (17 shared, 161 industry), 882 screens (331 in the library, 360 from a new pattern, 191
 new) and 104 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
-Models lines name 630 models: 207 in the library (`statenet/seed/4/model`) and 423 new.
+Models lines name 634 models: 207 in the library (`statenet/seed/4/model`) and 427 new. A retail bakery
+(`retailBakery`, 311811 and 722515: bagel, bread and donut shops) takes the cafe's apps plus `+bakePlan` (pars, the
+bake sheet, pre-orders, standing wholesale orders, day-old and allergen labels).
 
 `node bin/catalog.mjs build` merges them into `docs/research/catalog.json`. It reads each library screen's components
 from its part in `statenet/seed/4/component`, and gives a screen built from a pattern the components of its screen type.
@@ -53,7 +57,16 @@ build fails on one in none. NAICS was used because every business already carrie
 are published by it, and empty sectors show gaps in coverage. Cards show a short name (`SECTOR_NAMES` holds the full
 one the drawer shows: "Health care" is Health Care and Social Assistance, so child care and food banks sit in it). An
 online-only seller falls in Retail by what it sells, as NAICS 2022 classes it. `load` removes records the build no
-longer has.
+longer has. A library screen is one card for every app that uses it; when the apps call it by different names
+the card takes its part's name ("settings panel", "import export") instead of the first app's.
+A trait says which businesses use a shared-app screen that only some need (`## Traits` in
+`catalog-shared-apps.md`: `counterSales`, `quotes`, `pipeline`, `ships`, `warehouse`, `lots`, `assembles`,
+`tables`, `procurement`, `tips`, each with its businesses). A screen line ending `— for: <trait>` shows only to
+businesses with the trait and `— for: not <trait>` hides from them; the 31 gated screens are the warehouse, shipping,
+pipeline, formal purchasing, quote, kit, table, tips and on-account invoice screens. The build fails on a trait naming
+an unknown business. A screen card stores its gate (`gate`, `hide`) and the app string of the apps that use it
+ungated (`openStr`), and a business its traits, so a selected business lights only the screens it uses: the bagel
+bakery reaches 128 of its apps' 150.
 A model comes from an app's Models line: the backticked names before "missing" are library models, the italic ones
 after it new. A bare name takes the module of the dotted name before it, a dotted name the research writes without its
 scope (`manufacturing.productionRun.productionRun`) is matched to the one library model it ends, and a module named for
