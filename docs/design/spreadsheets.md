@@ -98,9 +98,11 @@ rows). Colours stay the theme's; conditional formats and merged cells are not bu
 toolbar too": a segmented control for vertical alignment and a select for text size. Then "Add all of the shorcuts rather than
 peice meal": the number formats take Ctrl+Shift+~, 1, 3, 4 and 5 and the borders Ctrl+Shift+7 and - as in other
 spreadsheets; alignment takes Ctrl+Alt+Shift and its initial (L, E, R, T, M, B, since Ctrl+Shift+L filters); Ctrl+.
-and Ctrl+, step the decimals and Ctrl+Shift+> and < the text size; Ctrl+O imports and Ctrl+S exports. Colours, fills,
-the other borders and the row and column sizes have no keys: no spreadsheet has a standard one for them. The segmented
-alignment controls show no keys, since segmented sits in the core bundle at its size gate.
+and Ctrl+, step the decimals and Ctrl+Shift+> and < the text size; Ctrl+O imports and Ctrl+S exports. Then "Add all the shortcuts": Ctrl+Alt+Shift with A, I, 7, U or an
+arrow draws all, inside, thick outline, thick bottom or one side's borders; with C or F it steps to the next text
+colour or fill (no spreadsheet has a key per colour, so one key steps through the list); with 1, 2, 3 and 9 it sizes
+rows and with 4, 5, 6 and 0 columns. The segmented alignment controls still show no keys: segmented sits in the core
+bundle at its size gate, which cannot be measured while the bundle does not build.
 
 ### Formulas
 A formula is an expression of `@punyts/expression`, the language every StateUI binding and logic rule uses. The sheet
