@@ -16,7 +16,7 @@ tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale b
 
 | id | business | NAICS | forms | apps | library subjects | missing models | level | US establishments | priority |
 |---|---|---|---|---|---|---|---|---|---|
-| cleaningService | house cleaning and janitorial (carpet and window variants) | 561720, 561740 | sole, LLC, S corp | FIN CRM PEOPLE BOOK FIELD WORK DOCS LOG | `business.customerRelationship`, `business.invoice`, `business.payment`, `business.workEffort`, `common.place`, `common.agreement` | fieldService (serviceLocation, recurringPlan, visit, crew, route), visitChecklist, tipPool, quote by home size | P0; P2 with in-house payroll | 83,174 + 6,954 | 1 |
+| cleaningService | house cleaning and janitorial (carpet and window variants) | 561720, 561740 | sole, LLC, S corp | FIN CRM PEOPLE BOOK FIELD WORK DOCS LOG INV +cleaningPlans +visitQuality +janitorialContracts +cleanerPay +specialtyCleans +cleaningSupplies | `business.customerRelationship`, `business.invoice`, `business.payment`, `business.workEffort`, `common.place`, `common.agreement` | fieldService (serviceLocation, recurringPlan, visit, crew, route), visitChecklist, tipPool, quote by home size | P0; P2 with in-house payroll | 83,174 + 6,954 | 1 |
 | landscaping | landscaping and lawn care | 561730 | sole, LLC, S corp | FIN CRM PEOPLE FIELD WORK INV ASSET DOCS SUBS +chemicalApplications +estimating +maintenanceContracts +designBuild +snowRemoval +crewCosting +irrigationCare +propertyMeasure | `business.workEffort`, `business.project`, `business.inventory`, `common.asset`, `common.place`, `business.subscription` | fieldService, chemicalApplication, seasonal contract, snow event | P0; P2 with payroll; state applicator licence | 123,133 | 1 |
 | pestControl | pest control | 561710 | sole, LLC, S corp | FIN CRM PEOPLE FIELD SUBS INV DOCS LOG +chemicalApplications | `business.subscription`, `business.inventory`, `common.agreement`, `common.place`, `business.workEffort` | fieldService, chemicalApplication, trap/bait station, termite bond (agreement subtype) | P0; P2 with payroll; FIFRA applicator records (40 CFR 171), state use records | 17,606 | 1 |
 | poolService | pool and spa cleaning | 561790 | sole, LLC | FIN CRM FIELD SUBS INV LOG +chemicalApplications | `business.subscription`, `common.place`, `business.inventory`, `common.asset` | fieldService, waterReading (common.compliance reading), equipment on site | P0 | 20,997 (561790, all other building services; pool share unverified) | 2 |
@@ -558,7 +558,82 @@ property managers and HOAs, enhancement proposals from site walks, and customer 
 
 Models: `common.place`; missing *propertyMeasurement*, *siteWalk*, *enhancementProposal*.
 
+### +cleaningPlans
+Homes cleaned on a plan: an instant quote by bedrooms, bathrooms and square feet, a first deep clean then a recurring
+price, weekly, biweekly or monthly plans with a regular cleaner, skipped and rescheduled visits, and home access notes.
+Users: `cleaningService`.
+- instant quote by home size — wizard — pattern: wizard
+- recurring plans and regular cleaners — list report — pattern: list report
+- skip or reschedule a visit — create and edit form — pattern: create and edit form
+- home access notes (keys, codes, pets) — object page — missing
+
+Models: `common.place`, `business.subscription`; missing *homeQuote*, *recurringPlan*, *visitSkip*, *homeAccess*
+(sensitive).
+
+### +visitQuality
+Each visit checked: room-by-room checklists, before and after photos, supervisor inspections with scores, re-clean
+requests and customer ratings. Users: `cleaningService`.
+- room-by-room checklist — mobile task — missing
+- before and after photos — gallery — pattern: gallery
+- supervisor inspections — checklist — pattern: checklist
+- re-clean requests — worklist — pattern: worklist
+- customer ratings — report — pattern: report
+
+Models: missing *visitChecklist*, *visitPhoto*, *qualityInspection*, *recleanRequest*, *visitRating*.
+
+### +janitorialContracts
+Commercial cleaning: the scope of work by area and frequency, bids priced from production rates, monthly contract
+billing, night crews with building access and alarm codes, and consumables restocked per building and billed. Users:
+`cleaningService`.
+- scope of work by area and frequency — master-detail — pattern: master-detail
+- bid from production rates — transaction entry — missing
+- monthly contract billing — list report — pattern: list report
+- buildings, access and alarm codes — object page — pattern: object page
+- night crew schedule — calendar — pattern: calendar
+- consumables restocked per building — list report — pattern: list report
+
+Models: `common.agreement`, `common.place`; missing *cleaningScope*, *productionRate*, *janitorialBid*,
+*buildingAccess* (sensitive), *consumableRestock*.
+
+### +cleanerPay
+Cleaners paid and placed: pay per job, percentage or hour, paid drive time between homes, the tip pool, availability
+and matching cleaners to clients, and background checks and bonding. Users: `cleaningService`.
+- pay rules by cleaner — list report — pattern: list report
+- drive time between visits — report — pattern: report
+- tip pool — report — pattern: report
+- availability and client matching — calendar — missing
+- background checks and bonding — list report — pattern: list report
+
+Models: `business.payroll`; missing *cleanerPayRule*, *driveTime*, *tipPool*, *cleanerAvailability*,
+*backgroundCheck*.
+
+### +specialtyCleans
+Work beyond the regular clean: carpet cleaning by area with stain treatments, window cleaning by pane count, height and
+lift, post-construction and move-out cleans, and vacation rental turnovers fed by the host's calendar with damage
+reports and linens. Users: `cleaningService`.
+- carpet job by room and area — transaction entry — pattern: transaction entry
+- window job by panes, height and lift — transaction entry — pattern: transaction entry
+- post-construction and move-out cleans — list report — pattern: list report
+- vacation rental turnovers from the host's calendar — calendar — missing
+- turnover damage reports and linens — mobile task — pattern: mobile task
+
+Models: missing *carpetJob*, *windowJob*, *calendarFeed*, *turnover*, *damageReport*, *linenCount*.
+
+### +cleaningSupplies
+Supplies and risk: supply kits per cleaner, chemical safety data sheets, breakage and damage claims from clients, and
+certificates of insurance sent to commercial clients. Users: `cleaningService`.
+- supply kits by cleaner — list report — pattern: list report
+- safety data sheets — library — has: `common.document.library`
+- breakage and damage claims — worklist — pattern: worklist
+- certificates of insurance sent — list report — pattern: list report
+
+Models: `business.inventory`, `common.document`; missing *supplyKit*, *damageClaim*, *insuranceCertificate*.
+
 ## Notes
+- A cleaning company (2026-12-13) sells home plans in `+cleaningPlans`, checks visits in `+visitQuality`, runs
+  commercial contracts in `+janitorialContracts`, pays and places cleaners in `+cleanerPay`, does carpet, window,
+  move-out and rental turnover work in `+specialtyCleans`, and keeps supplies, claims and insurance in
+  `+cleaningSupplies` with INV.
 - A landscaping company (2026-12-13) sells seasonal care in `+maintenanceContracts` with SUBS, designs and prices
   installs in `+designBuild` and `+estimating`, plows and salts in `+snowRemoval`, costs crews and keeps H-2B
   records in `+crewCosting`, services irrigation, plant warranties and trees in `+irrigationCare`, and measures
