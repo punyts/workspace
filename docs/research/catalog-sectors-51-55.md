@@ -60,8 +60,18 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `testingLab` | Research or testing lab: samples, protocols, runs, results and certificates of analysis | 541380, 541715 | small rg ent | FIN INV PEOPLE LOG DOCS CRM BUY ASSET +bench +samples +labTesting | `science.sample`, `science.assay`, `science.protocol`, `science.instrument`, `science.measurement`, `science.material`, `science.investigation` | testMethod, testOrder, resultRelease, coaReport, qcRun, proficiencyTest | P1 (ISO/IEC 17025, OSHA lab standard); P3 for GLP; P4 for clinical (CLIA) | 7,463 (541380); 12,929 (541715) | 2 |
 | `vetClinic` | Veterinary clinic: appointments, patient records, treatments, pharmacy and controlled drugs | 541940 | solo small ent | FIN INV POS CRM PEOPLE BOOK LOG DOCS MAIL SUBS +vetChart +vetPharmacy +vetHospital +vetDiagnostics +petPortal +petCare +vetReferrals | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `personal.pets`, `personal.health`, `business.inventory` | animalPatient, soapNote, prescription, controlledSubstanceEntry, vaccineCertificate, treatmentEstimate | P1 (DEA records and biennial inventory, state records retention; not HIPAA) | 34,296 | 2 |
 | `holdingCompany` | Holding company with subsidiaries: entities, ownership, intercompany and consolidated statements | 551112, 551114 | small ent | FIN PEOPLE DOCS +consolidation | `business.accounting`, `common.party` (partyRelationship, enterpriseParty), `universal.quantity` (exchangeRate), `business.budget` | legalEntity, ownershipStake, intercompanyTransaction, eliminationRule, consolidationRun, allocationRule | P1 | 6,582 (551112); 42,331 (551114) | 2 |
+| `gameStudio` | Video game studio: builds games for PC, console and mobile, ships them on platform stores and runs live operations after launch | 513210 (2017: 511210) | solo small ent | FIN CRM WORK DOCS PEOPLE DESK MKT MAIL ASSET +engineering +creativeLicences +gameMilestones +gameCertification +gamePlaytests +gameLiveOps | `business.project`, `business.support`, `business.pricing`, `common.agreement`, `common.media` | publishingDeal, gameMilestone, platformSubmission, ageRating, gameBuild, liveEvent, storeOffer, playerReport | P1 (player data under GDPR and CCPA; COPPA for games aimed at children; loot box odds disclosure on some platforms, unverified) | unverified (inside 513210) | 2 |
+| `recordLabel` | Independent record label and music publisher: signs artists and songwriters, releases recordings, licenses its catalog and pays royalties | 512250, 512230 (2017: 512220, 512230) | solo small ent | FIN CRM WORK DOCS PEOPLE MKT MAIL SHOP INV BUY +musicCatalog +musicReleases +artistDeals +musicRoyalties +syncLicensing | `common.media`, `common.agreement`, `business.payment`, `business.project`, `business.marketing` | masterRecording, composition, writerSplit, artistDeal, artistAdvance, incomeLine, royaltyRun, syncLicence | P1 (payee tax IDs on W-9 and W-8 forms; royalty audit rights by contract) | unverified | 2 |
+| `fundManager` | Private equity or venture capital fund manager: raises funds from limited partners, invests in companies, calls capital and reports to investors; records only, no advice features | 523940, 525990 (the funds; many managers report 523920, unverified) | small ent | FIN CRM DOCS MAIL LOG PEOPLE +fundInvestors +capitalCalls +dealPipeline +portfolioMonitoring +fundReporting +adviserCompliance +consolidation | `industry.finance.position`, `industry.finance.account`, `common.party`, `common.agreement`, `business.accounting` | limitedPartner, lpCommitment, capitalCall, fundDistribution, capitalAccount, deal, portfolioCompany, k1Package | P2 (SEC registration or exempt reporting adviser, Form ADV and Form PF, Reg D and accredited investor checks, AML, Reg S-P) | unverified | 3 |
+| `paymentsCompany` | Payment processor, ISO or fintech money transmitter: onboards merchants or senders, moves and settles money, works disputes and runs an AML program | 522320, 522390 | small ent | FIN CRM DESK DOCS LOG PEOPLE MAIL SUBS +accountAdmin +merchantUnderwriting +settlementRecon +paymentDisputes +amlMonitoring +transmitterLicensing +merchantResiduals | `business.payment`, `industry.finance.transaction`, `industry.finance.account`, `common.party`, `universal.rule` | merchantApplication, beneficialOwner, settlementBatch, paymentDispute, amlAlert, sarFiling, transmitterLicence | P2 (PCI DSS, BSA/AML and FinCEN MSB registration, state money transmitter licences, Reg E, card network rules, GLBA) | unverified | 3 |
+| `insuranceCarrier` | Small insurance carrier: a county or farm mutual, captive or specialty carrier that writes its own policies, adjusts claims, holds reserves and buys reinsurance | 524126, 524113 | small ent | FIN CRM DOCS DESK LOG PEOPLE MAIL MKT +carrierUnderwriting +claimsAdjusting +lossReserves +reinsurance +agencyAppointments +statutoryFilings | `industry.insurance.policy`, `industry.insurance.claim`, `industry.insurance.underwriting`, `business.accounting`, `common.agreement` | ratingTable, policyForm, claimReserve, claimPayment, ibnrEstimate, reinsuranceTreaty, agencyAppointment, statutoryStatement | P2 (state insurance department licence and exams, NAIC statutory accounting, rate and form filings, GLBA, state insurance data security laws; injury details in claims) | unverified | 3 |
+| `cybersecurityFirm` | Cybersecurity firm: penetration tests, incident response retainers, managed detection and audit readiness for clients | 541519, 541512 | solo small ent | CRM WORK DOCS FIN PEOPLE DESK SUBS MAIL ASSET +engagements +mspSecurity +socControls +penTests +incidentResponse +securityReadiness +securityAnalysts | `industry.professionalServices`, `business.support`, `business.subscription`, `common.agreement`, `universal.provenance` | testScope, rulesOfEngagement, securityFinding, securityIncident, evidenceItem, gapFinding | P2 (holds clients' vulnerabilities, credentials and breach evidence; clients ask for its own SOC 2; CMMC for defence clients, unverified) | unverified (inside 541519) | 2 |
+| `environmentalConsultancy` | Environmental consulting firm: site assessments for property deals, sampling, permits and reports for clients' facilities, and cleanup oversight | 541620 | solo small ent | CRM WORK DOCS FIN PEOPLE FIELD ASSET MAIL +engagements +siteAssessments +fieldSampling +clientEnvPermits +remediationProjects | `industry.professionalServices`, `science.sample`, `science.earth`, `common.place`, `industry.publicSector.license` | siteAssessment, recognizedCondition, samplingPlan, screeningLevel, facilityPermit, wasteManifest | P1 (ASTM E1527-21 and All Appropriate Inquiries for Phase I; geologist and engineer seals; HAZWOPER training) | unverified | 2 |
+| `marketResearchFirm` | Market research and polling firm: surveys, panels and focus groups run for clients, delivered as tables and reports | 541910 | solo small ent | CRM WORK DOCS FIN PEOPLE MAIL BOOK +engagements +surveyProjects +researchPanel +focusGroups +researchDeliverables | `industry.professionalServices`, `universal.collection`, `common.party`, `common.event`, `common.media` | questionnaire, surveyQuota, surveyResponse, panelist, incentivePayment, qualSession | P1 (respondent personal data and consent, TCPA for calls and texts, GDPR for panels abroad; incentives on 1099 above the threshold) | unverified | 2 |
+| `appraisalFirm` | Real estate appraisal firm: residential and commercial appraisals ordered by lenders and AMCs, site inspections, comparables and USPAP reports | 531320 | solo small | CRM FIELD DOCS FIN PEOPLE MAIL BOOK +appraisalOrders +appraisalInspections +appraisalComps +appraiserCompliance | `industry.realEstate.property`, `industry.realEstate.listing`, `business.order`, `common.media`, `industry.publicSector.license` | appraisalOrder, revisionRequest, floorPlanSketch, comparableSale, adjustmentLine, workfile | P1 (state appraiser licensing, USPAP workfile retention, appraiser independence rules; borrower data under GLBA through the lender) | unverified | 2 |
+| `realEstateDeveloper` | Commercial real estate developer: finds sites, entitles, finances and builds offices, retail, apartments or industrial through a general contractor, then leases or sells | 236220 (developer side), 531390 | small ent | FIN CRM WORK DOCS PEOPLE MAIL +devSites +devProforma +devCapital +devConstruction +devPreleasing +commercialLeasing +consolidation | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.construction.changeOrder`, `business.budget`, `common.place`, `common.agreement` | devSite, entitlement, proForma, constructionLoan, drawRequest, ownerPayApp, leaseLoi | P1 (securities rules when raising investor equity; lender reporting covenants) | unverified | 2 |
 
-40 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
+50 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
 already holds `industry.professionalServices` and `industry.realEstate`, and they run on P0 or P1 (the brokerage holding
 earnest money needs `+trust` and P2). The law firm, property manager, insurance agency and tax firms are common and well
@@ -91,7 +101,7 @@ Models: `business.project.milestone`, `business.support.feedback`, `industry.sof
 
 ### +engineering
 Builds the product: a backlog of stories and bugs, sprints on a board, bugs linked to the support cases that reported
-them, and what ships in each release. Users: `softwareCompany`, `webAgency`.
+them, and what ships in each release. Users: `softwareCompany`, `webAgency`, `gameStudio`.
 - backlog — list report — pattern: list report
 - sprint board — kanban — has: `business.workEffort.taskBoard`
 - sprint (goal, scope, burndown) — object page — pattern: object page
@@ -105,7 +115,7 @@ Models: `business.project.projectTask`, `business.support.supportCase`; missing 
 ### +accountAdmin
 Runs the customer accounts of a hosted product: accounts with their plan, seats and licence keys, API keys, feature
 flags by account and plan, and the privacy work GDPR and CCPA ask for: data subject requests, the subprocessor list and
-the DPAs signed with customers. Users: `softwareCompany`.
+the DPAs signed with customers. Users: `softwareCompany`, `paymentsCompany`.
 - customer accounts — list report — pattern: list report
 - account with plan, seats and licence keys — object page — pattern: object page
 - API keys — list report — pattern: list report
@@ -138,7 +148,8 @@ serviceContract, slaPolicy (also missing for DESK), credentialEntry.
 ### +engagements
 Sells and delivers client work: proposals, statements of work, rate cards, deliverables, staffing, utilization, budget
 against actual, change requests, retainers. Users: `webAgency`, `marketingAgency`, `managementConsultancy`,
-`freelanceDesigner`, `interiorDesigner`, `architectureFirm`, `engineeringFirm`, `cpaFirm`.
+`freelanceDesigner`, `interiorDesigner`, `architectureFirm`, `engineeringFirm`, `cpaFirm`, `cybersecurityFirm`,
+`environmentalConsultancy`, `marketResearchFirm`.
 - engagements — list report — has: `industry.professionalServices.engagement.engagementList`
 - engagement page — object page — has: `industry.professionalServices.engagement.engagementDetail`
 - proposal builder — transaction entry — pattern: transactionEntry
@@ -703,7 +714,7 @@ Models: `industry.realEstate.maintenance` (maintenanceRequest, workOrder, vendor
 
 ### +commercialLeasing
 Commercial tenants on gross and NNN leases: the lease abstract, rent escalations, CAM budgets and the year-end CAM
-reconciliation, percentage rent, and tenants' insurance certificates. Users: `propertyManager`.
+reconciliation, percentage rent, and tenants' insurance certificates. Users: `propertyManager`, `realEstateDeveloper`.
 - lease abstracts — list report — pattern: list report
 - rent escalations — calendar — pattern: calendar
 - CAM budget by property — transaction entry — pattern: transaction entry
@@ -985,7 +996,8 @@ vehicle (shared with the auto repair shop), driverVerification.
 
 ### +consolidation
 Runs a group of companies: the entity tree and ownership, intercompany transactions and their matching, eliminations,
-currency translation, consolidated statements, management fee allocations. Users: `holdingCompany`.
+currency translation, consolidated statements, management fee allocations. Users: `holdingCompany`, `fundManager`,
+`realEstateDeveloper`.
 - entity tree — hierarchy view — has: `common.party.orgChart`
 - ownership — hierarchy view — has: `universal.relationship.relationshipGraph`
 - intercompany transactions — list report — pattern: listReport
@@ -1151,7 +1163,8 @@ Models: `common.party`, `common.agreement`, `common.document`; missing *clientPr
 ### +adviserCompliance
 Runs an RIA's compliance program: the annual Form ADV amendment and state notice filings, code of ethics attestations,
 personal trading and holdings reports by access person, the gifts and entertainment log, marketing pieces reviewed under
-the marketing rule, complaints, the annual compliance review and regulators' exam requests. Users: `financialAdviser`.
+the marketing rule, complaints, the annual compliance review and regulators' exam requests. Users: `financialAdviser`,
+`fundManager`.
 - Form ADV and state notice filing dates — calendar — has: `industry.legal.filing.deadlineCalendar`
 - code of ethics attestations — checklist — pattern: checklist
 - personal trading and holdings reports — worklist — has: `universal.rule.approvalInbox`
@@ -1220,7 +1233,8 @@ Models: `common.asset`, `business.order`; missing *hostedServer*, *ipBlock*, *ip
 ### +socControls
 SOC 2 and ISO 27001 for a provider that holds customers' systems: the control list with owners, evidence collected each
 period, quarterly reviews of badge and system access, vendor reviews, the auditor's requests, and customer security
-questionnaires answered from a library of approved answers. Users: `dataCenterHost`, `itServicesMsp`.
+questionnaires answered from a library of approved answers. Users: `dataCenterHost`, `itServicesMsp`,
+`cybersecurityFirm`.
 - controls and owners — list report — pattern: list report
 - evidence due this period — checklist — pattern: checklist
 - quarterly access reviews — worklist — has: `universal.rule.approvalInbox`
@@ -1393,7 +1407,8 @@ Models: `common.media`, `common.agreement`; missing *proofRound*, *artworkCommen
 
 ### +creativeLicences
 Usage rights in creative work: fonts, stock images and music bought for a job, the licence granted to the client by
-medium, territory and term, usage expiries, and fees for extended use. Users: `freelanceDesigner`, `photoStudio`.
+medium, territory and term, usage expiries, and fees for extended use. Users: `freelanceDesigner`, `photoStudio`,
+`gameStudio`.
 - fonts and stock bought by job — list report — pattern: list report
 - usage granted to clients — list report — has: `common.agreement.agreementsList`
 - usage expiries — calendar — has: `common.agreement.renewalCalendar`
@@ -1486,7 +1501,7 @@ Models: `common.asset`; missing *patchPolicy*, *patchStatus*, *patchWindow*, *ba
 ### +mspSecurity
 Security services an MSP sells: endpoint detection alerts, MFA coverage by user, phishing simulations and training
 completion, security assessments with their findings, and incident response cases with a timeline. Users:
-`itServicesMsp`.
+`itServicesMsp`, `cybersecurityFirm`.
 - endpoint detection alerts — worklist — has: `business.support.caseQueue`
 - MFA coverage by client — analytical list — pattern: analytical list
 - phishing tests and training — list report — pattern: list report
@@ -1789,7 +1804,630 @@ register some cities require, and safety inspections of smoke and CO alarms and 
 Models: `industry.publicSector.license`; missing *strPermit*, *occupancyTaxFiling*, *guestRegisterEntry* (sensitive),
 *safetyInspection*.
 
+### +gameMilestones
+Publisher and funding deals of a game studio: the deal with its milestone schedule, each milestone's deliverables and
+acceptance, milestone payments, advances recouped against royalties, and royalty statements from the publisher. Users:
+`gameStudio`.
+- publisher and funding deals — list report — has: `common.agreement.agreementsList`
+- milestone schedule by game — gantt — has: `business.project.milestoneTimeline`
+- milestone deliverables and acceptance — checklist — pattern: checklist
+- milestone payments due — worklist — pattern: worklist
+- recoupment and publisher royalty statements — report — pattern: report
+
+Models: `common.agreement`, `business.project`; missing *publishingDeal*, *gameMilestone*, *milestoneAcceptance*,
+*recoupmentLedger*, *publisherRoyaltyStatement*.
+
+### +gameCertification
+Getting a build onto the platforms: console certification requirements checked for each submission, submissions and
+their results, age ratings from ESRB, PEGI and IARC, store pages by platform, and patches waiting on approval. Users:
+`gameStudio`.
+- platform requirements by submission — checklist — pattern: checklist
+- certification submissions and results — kanban — has: `universal.status.statusBoard`
+- age ratings by region — list report — pattern: list report
+- store page by platform — object page — pattern: object page
+- patches awaiting platform approval — worklist — pattern: worklist
+
+Models: `common.document`; missing *platformSubmission*, *certRequirement*, *ageRating*, *storeListing*.
+
+### +gamePlaytests
+Testing a game before and after launch: playtest sessions with recruited players and their survey answers, bugs triaged
+by build and severity, crash reports grouped by signature, and localisation strings by language with their review
+status. Users: `gameStudio`.
+- playtest sessions and recruits — calendar — has: `common.event.eventCalendar`
+- playtest survey answers — analytical list — pattern: analytical list
+- bug triage by build — worklist — has: `business.support.caseQueue`
+- crash reports by signature — analytical list — pattern: analytical list
+- localisation strings by language — list report — pattern: list report
+
+Models: `common.event`, `business.support`; missing *playtestSession*, *playtestResponse* (sensitive), *gameBuild*,
+*crashSignature*, *locString*.
+
+### +gameLiveOps
+Running a game after launch: the live events calendar, store offers and bundles, the virtual currency economy with its
+sinks and sources, player reports and bans, and daily players and revenue by platform. Users: `gameStudio`.
+- live events calendar — calendar — has: `business.marketing.campaignCalendar`
+- store offers and bundles — list report — has: `business.pricing.priceListGrid`
+- virtual currency sinks and sources — report — pattern: report
+- player reports and bans — worklist — pattern: worklist
+- daily players and revenue by platform — analytical list — pattern: analytical list
+
+Models: `business.pricing`, `business.marketing`; missing *liveEvent*, *storeOffer*, *currencyLedger*, *playerReport*
+(sensitive), *playerBan*.
+
+### +musicCatalog
+The masters and songs a label or publisher controls: recordings with their ISRCs, compositions with ISWCs and writer
+splits, ownership and administration share by territory, registrations with the PROs, the MLC and SoundExchange, and
+metadata delivered to distributors. Users: `recordLabel`.
+- recordings with ISRC — list report — pattern: list report
+- composition and writer splits — object page — pattern: object page
+- ownership and admin share by territory — list report — pattern: list report
+- registrations with PROs, MLC and SoundExchange — worklist — pattern: worklist
+- metadata feed to distributors — list report — has: `universal.collection.importExport`
+
+Models: `common.media`, `common.agreement`; missing *masterRecording*, *composition*, *writerSplit*,
+*catalogRegistration*.
+
+### +musicReleases
+Putting out a release: the release plan with its tracks, artwork and credits, delivery to the distributor with the
+street date, playlist pitches, vinyl and CD pressings ordered from the plant, and the marketing calendar. Users:
+`recordLabel`.
+- release plan — gantt — has: `business.project.milestoneTimeline`
+- tracks, artwork and credits — object page — pattern: object page
+- distributor delivery and street dates — calendar — pattern: calendar
+- pressing orders from the plant — list report — has: `business.procurement.requisitions`
+- marketing calendar by release — calendar — has: `business.marketing.campaignCalendar`
+
+Models: `common.media`, `business.project`, `business.procurement`; missing *musicRelease*, *releaseTrack*,
+*pressingOrder*, *playlistPitch*.
+
+### +artistDeals
+Signing artists and songwriters: deal terms with royalty rates, options and term, advances paid and their recoupment,
+recording budgets, and the delivery commitments of each album. Users: `recordLabel`.
+- artist and writer deals — list report — has: `common.agreement.agreementsList`
+- option and term dates — calendar — has: `common.agreement.renewalCalendar`
+- advances and recoupment by artist — report — pattern: report
+- recording budgets — report — has: `business.budget.varianceChart`
+- delivery commitments by album — checklist — pattern: checklist
+
+Models: `common.agreement`, `business.budget`; missing *artistDeal*, *royaltyRate*, *artistAdvance*,
+*recoupmentBalance*, *deliveryCommitment*.
+
+### +musicRoyalties
+Money in and money out: statements imported from distributors, PROs, the MLC and sub-publishers, matched to masters and
+songs, unmatched income worked down, royalty runs by period against each deal, statements to artists and writers, and
+their tax forms. Users: `recordLabel`.
+- income statements imported — list report — has: `universal.collection.importExport`
+- unmatched income — worklist — pattern: worklist
+- royalty run by period — wizard — has: `universal.composed.wizard`
+- artist and writer statements — document view — has: `business.invoice.statement`
+- payee tax forms — list report — pattern: list report
+
+Models: `business.payment`, `common.agreement`; missing *incomeLine*, *royaltyRun*, *payeeStatement*, *payeeTaxForm*
+(sensitive).
+
+### +syncLicensing
+Licensing songs and masters to film, TV, games and ads: requests with the use, media, term and territory, quotes for
+both sides of a song, licences issued and invoiced, and cue sheets received to check performance income. Users:
+`recordLabel`.
+- sync requests — kanban — has: `business.customerRelationship.pipelineBoard`
+- quote by use, media, term and territory — create and edit form — pattern: create and edit form
+- sync licences issued — list report — has: `common.agreement.agreementsList`
+- sync licence — document view — has: `universal.docs.letter`
+- cue sheets received — list report — pattern: list report
+
+Models: `common.agreement`, `business.invoice`; missing *syncRequest*, *syncQuote*, *syncLicence*, *cueSheet*.
+
+### +fundInvestors
+The limited partners of a fund: prospects in the raise, subscription documents with accredited investor or qualified
+purchaser checks, KYC and AML reviews, side letters and their obligations, and the investor portal where LPs read
+notices and reports. Users: `fundManager`.
+- fundraise pipeline — kanban — has: `business.customerRelationship.pipelineBoard`
+- subscription documents and accreditation — wizard — has: `universal.composed.wizard`
+- KYC and AML reviews — worklist — pattern: worklist
+- side letter obligations — list report — has: `common.agreement.agreementsList`
+- investor portal documents — library — has: `common.document.library`
+
+Models: `common.party`, `common.agreement`, `common.document`; missing *limitedPartner*, *lpSubscription*,
+*accreditationCheck* (sensitive), *kycReview* (sensitive), *sideLetter*.
+
+### +capitalCalls
+The money of a fund: commitments by LP, capital calls and distributions with each LP's share, management fees and their
+offsets, the distribution waterfall with carried interest, and the capital account of each partner. Users:
+`fundManager`.
+- commitments by LP — list report — pattern: list report
+- capital call or distribution — wizard — has: `universal.composed.wizard`
+- call and distribution notices — document view — has: `universal.docs.letter`
+- management fees, offsets and carry — report — pattern: report
+- partner capital account — document view — has: `business.invoice.statement`
+
+Models: `business.accounting`, `business.payment`; missing *lpCommitment*, *capitalCall*, *fundDistribution*,
+*waterfallTier*, *capitalAccount*.
+
+### +dealPipeline
+Finding and closing investments: deals sourced with their stage, diligence checklists and the data room, investment
+committee memos and votes, term sheets, and closings. Users: `fundManager`.
+- deal pipeline — kanban — has: `business.customerRelationship.pipelineBoard`
+- diligence checklist — checklist — pattern: checklist
+- deal data room — library — has: `common.document.library`
+- investment committee votes — worklist — has: `universal.rule.approvalInbox`
+- term sheets and closings — list report — pattern: list report
+
+Models: `business.customerRelationship`, `common.document`; missing *deal*, *diligenceItem*, *icMemo*, *termSheet*.
+
+### +portfolioMonitoring
+The companies a fund owns: KPIs reported each quarter by company, valuations with their method and the fund's mark, cap
+tables by round, board seats and meeting packs, and reserves held for follow-on rounds. Users: `fundManager`.
+- portfolio companies — list report — pattern: list report
+- KPIs by company and quarter — analytical list — pattern: analytical list
+- valuations and marks — report — has: `industry.finance.position.valuationHistory`
+- cap table by round — list report — pattern: list report
+- board meetings and packs — calendar — has: `common.event.eventCalendar`
+
+Models: `industry.finance.position`, `common.party`; missing *portfolioCompany*, *companyKpi*, *valuationMark*,
+*capTableEntry*, *boardSeat*.
+
+### +fundReporting
+What a fund owes its investors and the IRS: quarterly LP reports with performance (IRR, TVPI, DPI), ILPA fee templates,
+the annual audit's requests, K-1s by partner, and Form D and state notice filings. Users: `fundManager`.
+- quarterly LP report — document view — has: `universal.docs.report`
+- fund performance (IRR, TVPI, DPI) — report — pattern: report
+- fund audit requests — worklist — pattern: worklist
+- K-1s by partner — list report — pattern: list report
+- Form D and state notice filings — calendar — has: `industry.legal.filing.deadlineCalendar`
+
+Models: `business.accounting`, `common.document`; missing *lpReport*, *fundPerformance*, *k1Package* (sensitive),
+*formDFiling*.
+
+### +merchantUnderwriting
+Taking on merchants or business senders: applications with their beneficial owners, KYB and OFAC checks, risk rules by
+industry and volume, reserves and limits set, and merchants on the watch list. Users: `paymentsCompany`.
+- merchant applications — worklist — has: `universal.rule.approvalInbox`
+- beneficial owners and KYB checks — object page — pattern: object page
+- risk rules by industry and volume — create and edit form — has: `universal.rule.decisionTableEditor`
+- reserves and limits by merchant — list report — pattern: list report
+- merchant watch list — list report — pattern: list report
+
+Models: `common.party`, `universal.rule`; missing *merchantApplication*, *beneficialOwner* (sensitive), *kybCheck*
+(sensitive), *riskTier*, *merchantReserve*.
+
+### +settlementRecon
+Moving the money: settlement batches from the processor and the bank, funding to merchants or recipients, the three-way
+reconciliation of ledger, processor and bank, exceptions worked to zero, and interchange and fees billed. Users:
+`paymentsCompany`.
+- settlement batches — list report — pattern: list report
+- funding by merchant — list report — has: `business.payment.payoutSchedule`
+- three-way reconciliation — worklist — has: `business.accounting.bankReconciliation`
+- reconciliation exceptions — worklist — pattern: worklist
+- interchange and fee billing — report — pattern: report
+
+Models: `business.payment`, `business.accounting`; missing *settlementBatch*, *merchantFunding*, *reconException*,
+*processingFeeSchedule*.
+
+### +paymentDisputes
+Chargebacks and returns: disputes from the card networks and ACH returns, the merchant's evidence, representment before
+the deadline, losses written off, and merchants over the networks' chargeback thresholds. Users: `paymentsCompany`.
+- disputes by deadline — worklist — has: `business.support.caseQueue`
+- merchant evidence upload — create and edit form — has: `common.media.uploader`
+- representment — create and edit form — pattern: create and edit form
+- ACH returns — list report — pattern: list report
+- merchants over chargeback thresholds — analytical list — pattern: analytical list
+
+Models: `business.payment`, `business.support`; missing *paymentDispute*, *disputeEvidence*, *achReturn*,
+*thresholdProgram*.
+
+### +amlMonitoring
+The BSA and AML program: transactions flagged by rules, alerts investigated as cases, SARs and CTRs filed, OFAC
+screening hits, and the yearly independent test and training. Users: `paymentsCompany`.
+- transaction alerts — worklist — pattern: worklist
+- investigation case — object page — pattern: object page
+- SAR and CTR filings — list report — pattern: list report
+- OFAC screening hits — worklist — pattern: worklist
+- monitoring rules — create and edit form — has: `universal.rule.decisionTableEditor`
+- independent test and training — checklist — pattern: checklist
+
+Models: `industry.finance.transaction`, `universal.rule`; missing *amlAlert*, *amlCase* (sensitive), *sarFiling*
+(sensitive), *sanctionsHit* (sensitive).
+
+### +transmitterLicensing
+Money transmitter licences state by state: licences and their renewals, surety bonds, net worth and permissible
+investment tests, quarterly call reports to NMLS, and state exam requests. Users: `paymentsCompany`.
+- transmitter licences by state — list report — has: `industry.publicSector.license.licenseList`
+- licence renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+- surety bonds — list report — pattern: list report
+- permissible investments and net worth — report — pattern: report
+- state exam requests — worklist — pattern: worklist
+
+Models: `industry.publicSector.license`; missing *transmitterLicence*, *suretyBond*, *permissibleInvestment*,
+*nmlsCallReport*.
+
+### +merchantResiduals
+Residuals owed to sales agents and sub-ISOs: merchants by agent, residual splits on markup and fees, the monthly
+residual run, and statements to agents. Users: `paymentsCompany`.
+- merchant portfolio by agent — list report — pattern: list report
+- residual splits by agent — create and edit form — pattern: create and edit form
+- monthly residual run — wizard — has: `universal.composed.wizard`
+- agent residual statements — document view — has: `business.invoice.statement`
+
+Models: `business.payment`; missing *salesAgent*, *residualSplit*, *residualRun*.
+
+### +carrierUnderwriting
+Writing a carrier's own policies: rates and rating rules by line and territory, submissions and quotes, underwriting
+referrals above an underwriter's authority, policies issued with their forms and endorsements, and renewals with
+non-renewal notices. Users: `insuranceCarrier`.
+- rating tables by line and territory — create and edit form — has: `universal.rule.decisionTableEditor`
+- submissions and quotes — kanban — has: `industry.insurance.underwriting.submissionPipeline`
+- underwriting referrals — worklist — has: `universal.rule.approvalInbox`
+- policies in force — list report — has: `industry.insurance.policy.policyList`
+- policy, forms and endorsements — object page — has: `industry.insurance.policy.policyDetail`
+- renewals and non-renewal notices — calendar — pattern: calendar
+
+Models: `industry.insurance.underwriting`, `industry.insurance.policy`; missing *ratingTable*, *underwritingReferral*,
+*policyForm*, *nonRenewalNotice*.
+
+### +claimsAdjusting
+Claims from first notice to close: the first notice of loss, adjuster assignment, the claim file with photos and
+statements, reserve changes and payments within authority limits, and subrogation and salvage recovered. Users:
+`insuranceCarrier`.
+- first notice of loss — create and edit form — pattern: create and edit form
+- claims by adjuster — kanban — has: `industry.insurance.claim.claimBoard`
+- claim file — object page — has: `industry.insurance.claim.claimFile`
+- reserve changes and payments to approve — worklist — has: `universal.rule.approvalInbox`
+- subrogation and salvage — list report — pattern: list report
+
+Models: `industry.insurance.claim`; missing *firstNoticeOfLoss*, *claimReserve*, *claimPayment*, *injuryDetail*
+(sensitive), *subrogationRecovery*.
+
+### +lossReserves
+Reserves and the actuary: case reserves by line, IBNR set with the actuary, loss development triangles by accident year,
+loss and expense ratios, and the actuarial opinion. Users: `insuranceCarrier`.
+- case reserves by line — analytical list — pattern: analytical list
+- IBNR by line and accident year — list report — pattern: list report
+- loss development triangles — report — pattern: report
+- loss and expense ratios — analytical list — pattern: analytical list
+- actuarial opinion — document view — has: `common.document.reader`
+
+Models: `industry.insurance.claim`, `business.accounting`; missing *caseReserve*, *ibnrEstimate*, *lossTriangle*,
+*actuarialOpinion*.
+
+### +reinsurance
+What the carrier cedes: treaties and facultative certificates, premium ceded by treaty, recoverables on paid and open
+claims, and the reinsurers' statements and collateral. Users: `insuranceCarrier`.
+- treaties and facultative certificates — list report — has: `common.agreement.agreementsList`
+- treaty renewals — calendar — has: `common.agreement.renewalCalendar`
+- ceded premium by treaty — report — pattern: report
+- recoverables on claims — worklist — pattern: worklist
+- reinsurer statements and collateral — list report — pattern: list report
+
+Models: `common.agreement`, `industry.insurance.claim`; missing *reinsuranceTreaty*, *cededPremium*,
+*reinsuranceRecoverable*.
+
+### +agencyAppointments
+The agents who sell the carrier's policies: agency agreements and appointments by state, commission schedules,
+production and loss ratio by agency, contingent commissions, and appointment terminations filed with the state. Users:
+`insuranceCarrier`.
+- agencies and appointments by state — list report — has: `industry.publicSector.license.licenseList`
+- commission schedules — create and edit form — has: `universal.quantity.rateTable`
+- production and loss ratio by agency — analytical list — pattern: analytical list
+- contingent commissions — report — pattern: report
+- appointment terminations — worklist — pattern: worklist
+
+Models: `common.agreement`, `industry.publicSector.license`; missing *agencyAppointment*, *commissionSchedule*,
+*contingentCommission*.
+
+### +statutoryFilings
+What the state insurance department asks for: the NAIC annual and quarterly statements, rate and form filings with their
+status, premium tax returns, the risk-based capital test, and market conduct exams. Users: `insuranceCarrier`.
+- statement and premium tax due dates — calendar — has: `industry.legal.filing.deadlineCalendar`
+- rate and form filings — kanban — has: `industry.publicSector.permit.permitBoard`
+- premium tax by state — report — pattern: report
+- risk-based capital — report — pattern: report
+- market conduct exam requests — worklist — pattern: worklist
+
+Models: `industry.insurance.policy`, `business.accounting`; missing *statutoryStatement*, *rateFiling*,
+*premiumTaxReturn*, *rbcCalculation*.
+
+### +penTests
+Penetration tests for clients: the scope with its targets and exclusions, rules of engagement signed before testing,
+testing windows, findings with severity and evidence, the report, and retests that close findings. Users:
+`cybersecurityFirm`.
+- scope, targets and exclusions — object page — pattern: object page
+- rules of engagement — document view — has: `common.agreement.signaturePanel`
+- testing windows — calendar — has: `common.event.eventCalendar`
+- findings by severity — list report — pattern: list report
+- penetration test report — document view — has: `universal.docs.report`
+- retests and closed findings — worklist — pattern: worklist
+
+Models: `common.agreement`, `common.document`; missing *testScope*, *rulesOfEngagement*, *securityFinding* (sensitive),
+*findingRetest*.
+
+### +incidentResponse
+Breaches handled for clients: retainers with their hours and response times, incidents opened from the hotline, the
+timeline of what the attacker did, evidence with its chain of custody, indicators of compromise, and notification
+deadlines by state and regulator. Users: `cybersecurityFirm`.
+- retainer hours used — report — has: `business.subscription.usageChart`
+- incidents by stage — kanban — has: `universal.status.statusBoard`
+- attack timeline — document view — has: `universal.provenance.historyTimeline`
+- evidence and chain of custody — list report — pattern: list report
+- indicators of compromise — list report — pattern: list report
+- breach notification deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
+
+Models: `business.subscription`, `universal.provenance`; missing *irRetainer*, *securityIncident*, *evidenceItem*
+(sensitive), *indicatorOfCompromise*, *breachNotice*.
+
+### +securityReadiness
+Getting clients ready for an audit: the framework chosen (SOC 2, HIPAA, PCI DSS, CMMC), a gap assessment against its
+controls, policies written for the client, the remediation roadmap, and fractional CISO meetings. Users:
+`cybersecurityFirm`.
+- gap assessment by control — checklist — pattern: checklist
+- client policy library — library — has: `common.document.library`
+- policy draft — document view — has: `common.document.editor`
+- remediation roadmap — gantt — has: `business.workEffort.gantt`
+- fractional CISO meetings — calendar — pattern: calendar
+
+Models: `common.document`, `business.workEffort`; missing *frameworkControl*, *gapFinding*, *remediationItem*.
+
+### +securityAnalysts
+The firm's own testers and analysts: certifications such as OSCP, CISSP and GIAC with their CPE and expiry, background
+checks and clearances, the incident on-call rotation, and testing tool licences. Users: `cybersecurityFirm`.
+- analyst certifications and expiries — list report — pattern: list report
+- CPE credits by analyst — report — pattern: report
+- incident on-call rotation — calendar — pattern: calendar
+- clearances and background checks — list report — pattern: list report
+- testing tool licences — list report — has: `common.asset.register`
+
+Models: `business.humanResources`, `common.asset`; missing *securityCertification*, *cpeCredit*, *securityClearance*
+(sensitive), *onCallShift*.
+
+### +siteAssessments
+Phase I and Phase II environmental site assessments: the order with its user and lender, records searches and historical
+sources, the site reconnaissance with photos, interviews, recognized environmental conditions found, and the report with
+its viability date. Users: `environmentalConsultancy`.
+- assessment orders — list report — pattern: list report
+- records search and historical sources — checklist — pattern: checklist
+- site reconnaissance with photos — mobile task — pattern: mobile task
+- recognized environmental conditions — list report — pattern: list report
+- site assessment report — document view — has: `universal.docs.report`
+- report viability dates — calendar — pattern: calendar
+
+Models: `common.place`, `common.document`; missing *siteAssessment*, *recordsSource*, *recognizedCondition*,
+*reconPhoto*.
+
+### +fieldSampling
+Samples of soil, groundwater, air and building materials: sampling plans, borings and wells with their logs, field
+readings, samples sent to the lab under chain of custody, and results checked against screening levels. Users:
+`environmentalConsultancy`.
+- sampling locations — map — has: `common.place.placeMap`
+- boring and well logs — object page — has: `science.earth.borehole.boreholeDetail`
+- field readings — transaction entry — pattern: transaction entry
+- chain of custody to the lab — document view — pattern: document view
+- results against screening levels — analytical list — has: `science.assay.resultsTable`
+
+Models: `science.sample`, `science.earth`, `science.assay`; missing *samplingPlan*, *screeningLevel*,
+*labChainOfCustody*.
+
+### +clientEnvPermits
+Compliance work for clients' facilities: air, stormwater and wastewater permits with their conditions, monitoring and
+the reports due, SPCC and stormwater plans kept current, Tier II and TRI reports, and agency inspections with their
+findings. Users: `environmentalConsultancy`.
+- client permits and conditions — list report — has: `industry.publicSector.license.licenseList`
+- reports due by client — calendar — has: `industry.legal.filing.deadlineCalendar`
+- monitoring data — report — has: `science.earth.station.readingChart`
+- facility plans (SPCC, SWPPP) — library — has: `common.document.library`
+- agency inspection findings — list report — has: `industry.publicSector.inspection.violationList`
+
+Models: `industry.publicSector.license`, `common.document`; missing *facilityPermit*, *permitCondition*,
+*monitoringReport*, *facilityPlan*.
+
+### +remediationProjects
+Cleanups the firm designs or oversees: the regulator's case and its milestones, the remediation plan, daily field
+reports on the contractor's work, waste manifests, and closure with its no-further-action letter. Users:
+`environmentalConsultancy`.
+- regulator cases and milestones — gantt — has: `business.project.milestoneTimeline`
+- remediation plan — document view — has: `common.document.editor`
+- daily field reports — create and edit form — has: `industry.construction.site.dailyLogForm`
+- waste manifests — list report — pattern: list report
+- closure and no further action — checklist — pattern: checklist
+
+Models: `business.project`, `industry.construction.site`; missing *regulatoryCase*, *remediationPlan*, *wasteManifest*,
+*closureLetter*.
+
+### +surveyProjects
+Running a survey for a client: the questionnaire with its skip logic, sample and quotas by segment, fielding with
+completes against quota, cleaning out speeders and straight-liners, and crosstabs. Users: `marketResearchFirm`.
+- questionnaire with skip logic — create and edit form — missing
+- quotas by segment — list report — pattern: list report
+- completes against quota — analytical list — pattern: analytical list
+- response cleaning — worklist — pattern: worklist
+- crosstabs — report — pattern: report
+
+Models: `universal.collection`; missing *questionnaire*, *surveyQuota*, *surveyResponse* (sensitive), *crosstab*.
+
+### +researchPanel
+The people a research firm recruits: panelists with their profiles and consent, screeners for each study, recruits
+invited and qualified, incentives paid with their tax forms, and do-not-contact requests. Users: `marketResearchFirm`.
+- panelists and profiles — list report — has: `common.party.directory`
+- study screener — create and edit form — has: `universal.collection.form`
+- recruits by study — worklist — pattern: worklist
+- incentives paid — list report — has: `business.payment.paymentsList`
+- consent and do-not-contact — list report — pattern: list report
+
+Models: `common.party`, `business.payment`; missing *panelist* (sensitive), *screener*, *studyRecruit*,
+*incentivePayment*, *researchConsent*.
+
+### +focusGroups
+Qualitative work: focus groups and in-depth interviews at a facility or by video, the moderator guide, client viewers,
+recordings and transcripts, themes coded from them, and facility and recruiting costs. Users: `marketResearchFirm`.
+- sessions by facility and video — calendar — has: `common.event.eventCalendar`
+- moderator guide — document view — has: `common.document.editor`
+- session recordings — document view — has: `common.media.player`
+- coded themes — list report — pattern: list report
+- facility and recruiting costs — report — pattern: report
+
+Models: `common.event`, `common.media`; missing *qualSession*, *moderatorGuide*, *sessionRecording* (sensitive),
+*codedTheme*.
+
+### +researchDeliverables
+What the client receives: the topline, the report deck with charts from the crosstabs, tracking studies compared wave
+over wave, and data files delivered. Users: `marketResearchFirm`.
+- topline results — document view — has: `universal.docs.report`
+- research report deck — document view — has: `universal.slides.deck`
+- tracking study waves — analytical list — pattern: analytical list
+- data files delivered — list report — has: `universal.collection.importExport`
+
+Models: `common.document`; missing *topline*, *trackingWave*, *dataDelivery*.
+
+### +appraisalOrders
+Orders from lenders and appraisal management companies: intake with fee and due date, assignment to an appraiser by area
+and licence, status updates the client sees, revision requests, and fees owed by each AMC. Users: `appraisalFirm`.
+- appraisal order intake — worklist — pattern: worklist
+- assignment by area and licence — map — has: `industry.realEstate.property.propertyMap`
+- orders by status — kanban — has: `universal.status.statusBoard`
+- revision requests — worklist — pattern: worklist
+- fees owed by client — report — has: `business.invoice.agingChart`
+
+Models: `business.order`, `industry.realEstate.property`; missing *appraisalOrder*, *appraiserAssignment*,
+*revisionRequest*.
+
+### +appraisalInspections
+The site visit: inspection appointments with the occupant, the photo checklist room by room, the floor plan sketch with
+its gross living area, and condition and quality ratings. Users: `appraisalFirm`.
+- inspection appointments — calendar — has: `universal.screen.booking`
+- photo checklist by room — mobile task — pattern: mobile task
+- floor plan sketch and living area — drawing — missing
+- condition and quality ratings — create and edit form — pattern: create and edit form
+
+Models: `industry.realEstate.property`, `common.media`; missing *appraisalInspection*, *floorPlanSketch*,
+*conditionRating*.
+
+### +appraisalComps
+Comparables and value: sales pulled from the MLS and public records, comparables on a map, the adjustment grid, the
+reconciliation of value, and the report delivered as the form and its data file. Users: `appraisalFirm`.
+- sales pulled from MLS and records — list report — has: `universal.collection.importExport`
+- comparables on a map — map — has: `industry.realEstate.listing.listingMap`
+- adjustment grid — transaction entry — pattern: transaction entry
+- reconciliation of value — create and edit form — pattern: create and edit form
+- appraisal report — document view — has: `universal.docs.report`
+
+Models: `industry.realEstate.listing`, `industry.realEstate.property`; missing *comparableSale*, *adjustmentLine*,
+*valueReconciliation*, *appraisalReport*.
+
+### +appraiserCompliance
+Licences and workfiles: appraiser licences and AMC panel approvals by state, CE hours and the USPAP update course,
+trainee supervision logs, the workfile kept five years, and E&O insurance. Users: `appraisalFirm`.
+- licences and panel approvals — list report — has: `industry.publicSector.license.licenseList`
+- licence renewals and CE — calendar — has: `industry.publicSector.license.renewalCalendar`
+- trainee supervision log — list report — pattern: list report
+- workfiles by report — library — has: `common.document.library`
+- E&O insurance — list report — has: `common.agreement.agreementsList`
+
+Models: `industry.publicSector.license`, `common.document`; missing *appraiserLicence*, *panelApproval*,
+*traineeLogEntry*, *workfile*.
+
+### +devSites
+Sites a developer pursues: sites under LOI and contract, due diligence with its deadlines, entitlements and zoning
+approvals with their conditions, and the go or no-go decision. Users: `realEstateDeveloper`.
+- sites on a map — map — has: `common.place.placeMap`
+- site pipeline — kanban — has: `business.customerRelationship.pipelineBoard`
+- due diligence deadlines — checklist — pattern: checklist
+- entitlements and conditions — kanban — has: `industry.publicSector.permit.permitBoard`
+- go or no-go decisions — worklist — has: `universal.rule.approvalInbox`
+
+Models: `common.place`, `industry.publicSector.permit`; missing *devSite*, *sitePurchaseContract*, *diligenceDeadline*,
+*entitlement*.
+
+### +devProforma
+The numbers of a project: the development budget by line, the pro forma with rents, vacancy and exit cap rate, sources
+and uses, returns by scenario (IRR, equity multiple, yield on cost), and versions compared as the deal changes. Users:
+`realEstateDeveloper`.
+- development budget — report — has: `business.budget.varianceChart`
+- pro forma assumptions — create and edit form — pattern: create and edit form
+- sources and uses — report — pattern: report
+- returns by scenario — analytical list — pattern: analytical list
+- pro forma versions compared — document view — has: `common.document.compare`
+
+Models: `business.budget`; missing *proForma*, *sourcesAndUses*, *returnScenario*.
+
+### +devCapital
+The capital stack: equity investors and their commitments in the project entity, the construction loan with its
+covenants, monthly draw requests to the lender with their backup, distributions by the waterfall, and investor reports.
+Users: `realEstateDeveloper`.
+- project investors and commitments — list report — pattern: list report
+- construction loan and covenants — object page — pattern: object page
+- monthly draw request — wizard — has: `universal.composed.wizard`
+- distributions by waterfall — report — pattern: report
+- investor report — document view — has: `universal.docs.report`
+
+Models: `common.agreement`, `business.payment`; missing *projectInvestor*, *constructionLoan*, *drawRequest*,
+*loanCovenant*.
+
+### +devConstruction
+The owner's side of the build: the contract with the general contractor, pay applications reviewed and approved, change
+orders with their budget impact, the schedule to completion, and the certificate of occupancy and closeout. Users:
+`realEstateDeveloper`.
+- contractor agreement and budget — object page — pattern: object page
+- pay applications to approve — worklist — has: `universal.rule.approvalInbox`
+- owner change orders — kanban — has: `industry.construction.changeOrder.changeOrderBoard`
+- schedule to completion — gantt — has: `business.workEffort.gantt`
+- certificate of occupancy and closeout — checklist — pattern: checklist
+
+Models: `industry.construction.changeOrder`, `business.workEffort`; missing *ownerPayApp*, *ownerContingency*,
+*closeoutItem*.
+
+### +devPreleasing
+Leasing before and during construction: prospects and their LOIs, tenant improvement allowances and work letters, broker
+commissions, the stacking plan, and the pre-leased share against the lender's requirement. Once a building is stabilised
+its leases move to `+commercialLeasing`. Users: `realEstateDeveloper`.
+- prospects and LOIs — kanban — has: `business.customerRelationship.pipelineBoard`
+- stacking plan — drawing — has: `common.place.floorPlan`
+- tenant improvement allowances — list report — pattern: list report
+- broker commissions — list report — pattern: list report
+- pre-leased share against the loan — report — pattern: report
+
+Models: `industry.realEstate.lease`, `common.place`; missing *leaseLoi*, *tiAllowance*, *leasingBrokerCommission*.
+
 ## Notes
+- A video game studio (2026-12-13), new row `gameStudio`, builds in `+engineering`, licenses fonts, music and stock in
+  `+creativeLicences`, runs publisher deals and milestones in `+gameMilestones`, submits builds to the platforms with
+  age ratings in `+gameCertification`, runs playtests, bug triage and localisation in `+gamePlaytests`, and runs events,
+  offers and moderation in `+gameLiveOps`.
+- A record label and music publisher (2026-12-13), new row `recordLabel`, keeps masters, songs, splits and registrations
+  in `+musicCatalog`, plans releases and pressings in `+musicReleases`, signs artists and writers with advances in
+  `+artistDeals`, imports income and pays royalties in `+musicRoyalties`, and licenses sync uses in `+syncLicensing`. A
+  recording studio was not added: `mediaProducer` already covers 512240.
+- A private equity or venture capital fund manager (2026-12-13), new row `fundManager`, onboards LPs in
+  `+fundInvestors`, calls capital and runs the waterfall in `+capitalCalls`, sources and closes deals in
+  `+dealPipeline`, tracks portfolio KPIs and marks in `+portfolioMonitoring`, reports to LPs with K-1s in
+  `+fundReporting`, keeps Form ADV and the code of ethics in `+adviserCompliance`, and runs fund and SPV entities in
+  `+consolidation`.
+- A payment processor or money transmitter (2026-12-13), new row `paymentsCompany`, underwrites merchants in
+  `+merchantUnderwriting`, settles and reconciles in `+settlementRecon`, works chargebacks and ACH returns in
+  `+paymentDisputes`, runs BSA/AML in `+amlMonitoring`, keeps state licences and bonds in `+transmitterLicensing`, pays
+  agent residuals in `+merchantResiduals`, and runs API keys and DPAs in `+accountAdmin`.
+- A small insurance carrier (2026-12-13), new row `insuranceCarrier`, rates and issues its own policies in
+  `+carrierUnderwriting`, adjusts claims in `+claimsAdjusting`, sets case reserves and IBNR in `+lossReserves`, cedes
+  risk in `+reinsurance`, appoints and pays agencies in `+agencyAppointments`, and files statutory statements and rates
+  in `+statutoryFilings`. Large carriers stay out of scope.
+- A cybersecurity firm (2026-12-13), new row `cybersecurityFirm`, sells work in `+engagements`, runs penetration tests
+  in `+penTests`, handles breaches under retainer in `+incidentResponse`, prepares clients for SOC 2, HIPAA, PCI and
+  CMMC in `+securityReadiness`, keeps analyst certifications and on-call in `+securityAnalysts`, and shares
+  `+mspSecurity` and `+socControls` with the MSP.
+- An environmental consulting firm (2026-12-13), new row `environmentalConsultancy`, sells work in `+engagements`, runs
+  Phase I and II assessments in `+siteAssessments`, samples and compares results to screening levels in
+  `+fieldSampling`, keeps clients' permits and reports in `+clientEnvPermits`, and oversees cleanups to closure in
+  `+remediationProjects`.
+- A market research firm (2026-12-13), new row `marketResearchFirm`, sells work in `+engagements`, fields surveys in
+  `+surveyProjects`, recruits and pays panelists in `+researchPanel`, runs focus groups and interviews in
+  `+focusGroups`, and delivers toplines, decks and data in `+researchDeliverables`.
+- A real estate appraisal firm (2026-12-13), new row `appraisalFirm`, takes AMC and lender orders in `+appraisalOrders`,
+  inspects and sketches in `+appraisalInspections`, picks and adjusts comparables in `+appraisalComps`, and keeps
+  licences, CE and USPAP workfiles in `+appraiserCompliance`.
+- A commercial real estate developer (2026-12-13), new row `realEstateDeveloper`, pursues and entitles sites in
+  `+devSites`, models projects in `+devProforma`, raises equity and draws the construction loan in `+devCapital`,
+  approves the contractor's pay applications and change orders in `+devConstruction`, pre-leases in `+devPreleasing`,
+  then runs stabilised leases in `+commercialLeasing` and project entities in `+consolidation`. `landDeveloper` covers
+  only finished lots.
+- Not added as new rows (2026-12-13): a recording studio (`mediaProducer`), a land surveying firm (`engineeringFirm`),
+  and a public relations firm (`marketingAgency`) already have rows.
 - A financial adviser (2026-12-13) onboards clients, delivers Form CRS and ADV and reviews them yearly in
   `+adviserOnboarding`, runs its compliance program (ADV filings, code of ethics, personal trading, marketing review) in
   `+adviserCompliance`, and gains PEOPLE and BOOK.

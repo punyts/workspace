@@ -70,6 +70,20 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | publicLibrary | Public library system | 519210 | government nonProfit | FIN BUY PEOPLE MAIL +circulation +classes +volunteers +fundraising +meetings +publicRecords | `common.media`, `universal.collection`, `common.event`, `common.membership` | bibliographicRecord (link to MARC source), itemCopy, patron, loan, hold, fine, programSession, roomBooking | P1 (patron records are confidential by state law) | about 9,000 systems and 17,000 outlets (IMLS; 9,290 in FY2013) | 3 |
 | parksDepartment | Parks and recreation department | 924120 (government; programs as 713990) | government | FIN POS PEOPLE BOOK DOCS ASSET MAIL +registration +classes +leagues +ticketing | `common.place`, `common.asset`, `common.event`, `industry.education.enrolment`, `industry.realEstate.maintenance` | facilityRental (pavilion, field), activitySession, waitlistEntry, scholarship, fieldClosure | P1 (minors) | unverified | 3 |
 | volunteerFireDepartment | Volunteer or combination fire department | 922160 | government nonProfit | FIN PEOPLE ASSET LOG DOCS +incidents +volunteers +fundraising +grants +meetings | `common.asset` (apparatus, gear), `business.humanResources`, `common.event`, `business.fundraising` | incident, incidentUnit, responderAttendance, trainingRecord, credential, apparatusCheck, scbaTest, hydrant | P2 (P4 if EMS patient care reports are kept) | 27,126 registered departments, 69.8% volunteer and 15.5% mostly volunteer (USFA registry) | 3 |
+| amusementPark | Amusement park, theme park or water park | 713110 | smallBusiness enterprise | FIN INV BUY POS SHOP CRM PEOPLE ASSET DOCS LOG MKT SUBS +ticketing +kitchenDisplay +gameCards +partyBookings +seasonPasses +rideOps +lifeguards +parkGuestServices +seasonalStaff | `industry.retail.pointOfSale`, `business.subscription` (season passes), `common.asset`, `common.event`, `industry.hospitality.dining` | seasonPass, datedTicket, ride, rideInspection, lifeguardRotation, rescueReport, lostChild, seasonalHire | P1 (state amusement ride inspection laws; injury reports; minors among seasonal staff) | unverified (713110) | 2 |
+| skiResort | Ski area or ski resort with lifts, ski school and rentals | 713920 | smallBusiness enterprise | FIN INV BUY POS SHOP CRM PEOPLE ASSET DOCS LOG MKT SUBS +seasonPasses +rentalCounter +kitchenDisplay +frontDesk +liftOps +slopeOps +skiPatrol +skiSchool +seasonalStaff | `business.subscription` (season passes), `industry.retail.pointOfSale`, `common.asset`, `common.place` (trail map), `industry.hospitality.room` | liftTicket, lift, liftInspection, trailStatus, groomingPlan, snowmakingRun, patrolIncident, skiLesson, seasonalHire | P1 (ropeway inspections under ANSI B77 and state tramway boards; injury reports; minors in ski school) | unverified (713920) | 3 |
+| casino | Casino or card room (casino hotels add +frontDesk) | 713210 721120 | smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE ASSET DOCS LOG MKT +kitchenDisplay +casinoCage +gamingFloor +playerClub +casinoCompliance | `industry.retail.pointOfSale`, `common.asset` (slot machines, tables), `business.payment`, `business.customerRelationship`, `industry.hospitality.dining` | cageTransaction, fill, credit, dropCount, slotMeterRead, jackpotPayout, playerAccount, comp, selfExclusion, currencyTransactionReport | P2 (Title 31 CTR and SAR, W-2G with SSN, state gaming commission licences and surveillance records) | unverified (713210) | 3 |
+| movieTheater | Movie theater or drive-in | 512131 512132 | smallBusiness enterprise | FIN INV BUY POS SHOP CRM PEOPLE ASSET LOG MKT SUBS +ticketing +kitchenDisplay +partyBookings +filmBooking +showtimes +projectionBooth | `industry.retail.pointOfSale`, `common.event`, `business.subscription` (movie clubs), `business.inventory`, `common.agreement` | filmBooking, filmTerms, filmRentSettlement, showtime, screen, contentKey, projectionCheck | P0 | unverified (512131) | 2 |
+| zooAquarium | Zoo, aquarium or wildlife park | 712130 712190 | nonProfit government smallBusiness | FIN INV BUY POS SHOP CRM PEOPLE ASSET DOCS LOG MKT SUBS MAIL +ticketing +fundraising +volunteers +grants +classes +partyBookings +kitchenDisplay +zooHusbandry +animalCollection +aquariumLifeSupport +keeperSafety | `business.fundraising`, `business.subscription` (members), `common.membership`, `industry.retail.pointOfSale`, `industry.agriculture.livestock` (as a start for animal records), `science.taxon` | specimen, animalTransaction, wildlifePermit, keeperReport, diet, enrichmentRecord, lifeSupportSystem, waterTest, dangerousAnimalDrill | P1 (USDA Animal Welfare Act licence, CITES and USFWS permits, donors) | unverified (712130) | 3 |
+| summerCamp | Summer camp, day or overnight | 721214 | nonProfit smallBusiness | FIN POS CRM PEOPLE BOOK DOCS LOG MKT MAIL +registration +studentHealth +fundraising +seasonalStaff +camperBunks +campDays +campParentPortal +campSafety | `industry.education.student` (with guardian), `industry.education.enrolment`, `common.event`, `business.payment` | camperSession, bunkAssignment, buddyRequest, activityPeriod, campStoreAccount, swimTest, campIncident, seasonalHire | P1 (minors, health forms and medications, staff background checks) | unverified (721214) | 2 |
+| parkingOperator | Parking lot, garage and valet operator | 812930 | smallBusiness enterprise | FIN POS CRM PEOPLE ASSET FIELD LOG SUBS MKT +parkingFacilities +parkingPermits +parkingEnforcement +valetStand +parkingOwnerReports | `common.place`, `common.asset` (gates, pay stations), `business.subscription` (monthly parkers), `industry.retail.pointOfSale`, `common.agreement` | parkingFacility, parkingRate, parkingSession, monthlyPermit, accessCredential, citation, valetTicket, damageClaim, managementAgreement | P1 (licence plate reads are personal data in some states) | unverified (812930) | 2 |
+| animalShelter | Animal shelter, humane society or rescue | 813312 812910 | nonProfit government | FIN INV POS CRM PEOPLE DOCS LOG MKT MAIL +fundraising +volunteers +grants +shelterIntake +shelterAnimals +petAdoptions +fosterNetwork +shelterMedical | `business.fundraising`, `personal.pets` (as a start), `common.agreement` (adoption contract), `business.inventory` | shelterAnimal, intakeRecord, strayHold, kennelAssignment, behaviorNote, adoptionApplication, adoptionContract, fosterPlacement, shelterTreatment | P1 (adopter and finder data; controlled drugs under DEA registration) | unverified (part of 813312) | 2 |
+| cemetery | Cemetery, mausoleum or columbarium | 812220 | nonProfit smallBusiness government | FIN INV CRM PEOPLE DOCS ASSET LOG MKT +preneedTrust +funeralMemorials +cemeteryPlots +interments +perpetualCare +cemeteryMonuments | `common.place` (sections and plots), `common.agreement`, `common.document`, `business.accounting` (fund), `business.invoice` | plot, intermentRight, deed, interment, burialPermit, perpetualCareDeposit, foundationOrder, monumentPermit | P1 (perpetual care trust under state law, burial permits, decedent records) | unverified (812220) | 3 |
+| laborUnion | Labor union local | 813930 | nonProfit | FIN CRM PEOPLE DOCS MAIL MKT +meetings +unionMembers +unionGrievances +contractBargaining +unionReporting | `common.membership`, `business.subscription` (dues), `common.agreement` (collective agreement), `common.event`, `business.accounting` | unionMember, duesCheckoff, initiationFee, grievance, grievanceStep, arbitration, bargainingProposal, officerElection, laborReport | P2 (union membership is special-category data in the EU; LMRDA reports; SSN on dues records) | unverified (813930) | 3 |
+| politicalCampaign | Political campaign, PAC or party committee | 813940 | nonProfit | FIN CRM PEOPLE DOCS MKT MAIL +volunteers +campaignContributions +campaignFinanceReports +voterContact +gotvOps | `business.fundraising` (as a start), `business.marketing`, `common.event`, `common.party` | contribution, contributionLimit, contributorEmployer, expenditure, financeReport, voterRecord, walkList, contactAttempt, pollWatcher | P2 (FEC and state campaign finance law; voter file use limits; political opinions are special-category data in the EU) | unverified (813940) | 3 |
+| talentAgency | Talent agency or artist management | 711410 | soleProprietor smallBusiness | FIN CRM PEOPLE DOCS MAIL MKT +talentRoster +castingSubmissions +talentBookings +talentTrust | `common.party`, `common.media` (headshots, reels), `common.agreement`, `business.payment` (payouts), `common.event` | talentClient, castingBreakdown, submission, audition, booking, dealMemo, commission, clientTrustLedger, workPermit | P1 (state talent agency licences, client trust funds, minors' work permits and Coogan accounts) | unverified (711410) | 3 |
+| climbingGym | Climbing or bouldering gym | 713940 | smallBusiness | FIN POS CRM PEOPLE BOOK DOCS SUBS MKT INV LOG +gymMembers +classes +instructorPay +playWaivers +partyBookings +rentalCounter +routeSetting +belayChecks +wallSafety | as gym, plus `common.consent` (waivers) | wall, route, routeGrade, settingSession, belayCertification, autoBelayInspection, ropeLog, injuryReport | P1 (waivers with minors) | in 713940 | 3 |
+| shoeWatchRepair | Shoe, leather goods and watch repair shop | 811430 811490 | soleProprietor smallBusiness | FIN INV BUY POS CRM +repairTicket +shoeRepairBench +watchService +unclaimedItems | `business.product`, `business.inventory`, `business.workEffort`, `business.order` | shoeRepairJob, watchServiceJob, movementCaliber, waterTest, unclaimedItem | P0 | unverified (811430) | 3 |
 
 ## Industry apps
 
@@ -109,7 +123,7 @@ Models: uses `common.agreement.agreement`, `business.invoice.invoice`, `business
 ### +kitchenDisplay
 Routes fired order lines to kitchen and bar stations, times them, bumps them when done, and keeps the 86 list.
 Users: fullServiceRestaurant, quickServiceRestaurant, cafeCoffeeShop, foodTruck, hotel, golfCourse, bowlingCenter,
-musicVenue, familyEntertainmentCenter.
+musicVenue, familyEntertainmentCenter, `amusementPark`, `skiResort`, `casino`, `movieTheater`, `zooAquarium`.
 
 Screens:
 - station tickets — kanban — missing
@@ -228,7 +242,7 @@ Models: uses `common.place`, `common.event.event`; missing `stop`, `commissaryVi
 ### +frontDesk
 A property management system for rooms and beds: reservations by night, rate plans, check-in and out, folios, night
 audit, housekeeping, and channel bookings from online travel agencies.
-Users: hotel, bedAndBreakfast.
+Users: hotel, bedAndBreakfast, `skiResort`.
 
 Screens:
 - room grid (rooms by night) — gantt — missing
@@ -266,7 +280,7 @@ Models: uses `industry.realEstate.property` (`unit` as a site or slip), `industr
 ### +classes
 Scheduled group classes with capacity, waitlists, packs and check-in, plus private lessons through BOOK.
 Users: fitnessStudio, gym, martialArtsSchool, danceStudio, golfCourse, museum, publicLibrary, parksDepartment,
-tutoringCenter, sportsInstruction.
+tutoringCenter, sportsInstruction, `zooAquarium`, `climbingGym`.
 
 Screens:
 - class schedule — calendar — has: industry.education.course.weeklySchedule
@@ -285,7 +299,7 @@ Models: uses `industry.education.course` (`classSection`, `classMeeting`), `indu
 ### +registration
 Enrolls people in seasons, camps and programs through forms: eligibility, guardians, waivers, fees with discounts and
 scholarships, placement on rosters, and waitlists.
-Users: martialArtsSchool, danceStudio, eventOrganizer, sportsClub, membershipAssociation, parksDepartment, `sportsInstruction`, `eventPlanner`.
+Users: martialArtsSchool, danceStudio, eventOrganizer, sportsClub, membershipAssociation, parksDepartment, `sportsInstruction`, `eventPlanner`, `summerCamp`.
 
 Screens:
 - program catalog — card list — has: industry.education.course.courseCatalog
@@ -317,7 +331,7 @@ Models: uses `common.event`, `common.place`, `common.party`; missing `league`, `
 Sells admissions to dated performances, sessions or timed entry: seat maps or general admission, price levels, holds,
 scanning at the door, and season or member benefits.
 Users: barNightclub, danceStudio, familyEntertainmentCenter, theaterCompany, musicVenue, eventOrganizer, museum,
-sportsClub, parksDepartment.
+sportsClub, parksDepartment, `amusementPark`, `movieTheater`, `zooAquarium`.
 
 Screens:
 - performances — calendar — has: common.event.eventCalendar
@@ -378,7 +392,7 @@ Models: uses `business.pricing`, `common.membership`; missing `teeTime`, `teeTim
 ### +fundraising
 Donors and households, gifts, pledges, campaigns, acknowledgements and year-end statements; posts gifts to funds.
 Users: theaterCompany, museum, sportsClub, religiousCongregation, smallCharity, membershipAssociation, publicLibrary,
-volunteerFireDepartment, foodBank, homelessShelter, socialServices, `privateSchool`. The same app as the nonprofit's in businesses.md.
+volunteerFireDepartment, foodBank, homelessShelter, socialServices, `privateSchool`, `zooAquarium`, `summerCamp`, `animalShelter`. The same app as the nonprofit's in businesses.md.
 
 Screens:
 - donor — object page — has: business.fundraising.donorOverview
@@ -395,7 +409,7 @@ missing `inKindGift`, `acknowledgement`, `givingStatement`, `recurringGift`, `gr
 ### +volunteers
 Opportunities, shifts, sign-up, hours, waivers and screening status.
 Users: theaterCompany, eventOrganizer, museum, sportsClub, religiousCongregation, smallCharity, publicLibrary,
-volunteerFireDepartment, foodBank, homelessShelter, socialServices, hospice.
+volunteerFireDepartment, foodBank, homelessShelter, socialServices, hospice, `zooAquarium`, `politicalCampaign`, `animalShelter`.
 
 Screens:
 - opportunities — card list — has: universal.collection.cardList
@@ -412,7 +426,7 @@ Models: missing `business.volunteer` (`volunteer`, `volunteerOpportunity`, `volu
 Grants applied for and awarded: pipeline, requirements and reports due, restricted funds; a grantmaker variant reviews
 and pays applications.
 Users: theaterCompany, museum, smallCharity, regenAgNonprofit, smallMunicipality, publicLibrary,
-volunteerFireDepartment.
+volunteerFireDepartment, `zooAquarium`, `animalShelter`.
 
 Screens:
 - grant pipeline — kanban — has: business.customerRelationship.pipelineBoard
@@ -817,7 +831,7 @@ Models: uses `common.document`, `industry.publicSector.caseManagement` (a reques
 ### +meetings
 Board and council meetings: notice deadlines, agendas, packets, minutes, motions and votes, published to the public.
 Users: religiousCongregation, membershipAssociation, communityAssociation, smallMunicipality, specialDistrict,
-publicLibrary, volunteerFireDepartment, `waterUtility`.
+publicLibrary, volunteerFireDepartment, `waterUtility`, `laborUnion`.
 
 Screens:
 - meetings — calendar — has: common.event.eventCalendar
@@ -1236,7 +1250,7 @@ Models: `common.agreement`; missing *cremationAuthorization*, *retortRun*, *crem
 ### +preneedTrust
 Funerals sold ahead of need: preneed contracts with the goods and services chosen, funded by trust or insurance, the
 share deposited in trust within the state's deadline, the annual trust report, cancellations with refunds, and
-contracts converted at need. Users: `funeralHome`.
+contracts converted at need. Users: `funeralHome`, `cemetery`.
 - preneed contracts — list report — has: `common.agreement.agreementsList`
 - contract with funding (trust or insurance) — object page — pattern: object page
 - trust deposits due — worklist — pattern: worklist
@@ -1249,7 +1263,7 @@ Models: `common.agreement`, `business.trust`; missing *preneedContract*, *trustD
 ### +funeralMemorials
 The family's public side: the obituary written with the family and sent to papers, the online memorial with a
 guestbook and the service's livestream, printed programs and prayer cards, flowers received, and aftercare letters in
-the year after. Users: `funeralHome`.
+the year after. Users: `funeralHome`, `cemetery`.
 - obituary — document view — has: `common.document.editor`
 - online memorial and guestbook — object page — pattern: object page
 - printed programs and prayer cards — document view — pattern: document view
@@ -1261,7 +1275,7 @@ Models: `common.document`, `common.media`; missing *obituary*, *memorialPage*, *
 ### +gymMembers
 Members at the door and on the books: check-in by card, key fob or phone with the access log, freezes, guest passes,
 cancellations by the rules of the contract and state law, members not seen in three weeks, and trials that convert.
-Users: `fitnessStudio`, `gym`.
+Users: `fitnessStudio`, `gym`, `climbingGym`.
 - front desk check-in — mobile task — pattern: mobile task
 - access log by door — list report — pattern: list report
 - freezes and cancellations — worklist — pattern: worklist
@@ -1298,7 +1312,7 @@ Models: `common.agreement`; missing *readinessQuestionnaire* (sensitive), *healt
 ### +instructorPay
 Instructors and trainers paid: a base rate per class with a bonus by headcount, a trainer's share of each session,
 substitutes paid instead of the scheduled instructor, certifications such as CPR and group fitness with expiry, and the
-pay period's totals. Users: `fitnessStudio`, `gym`.
+pay period's totals. Users: `fitnessStudio`, `gym`, `climbingGym`.
 - pay rates by instructor and class — list report — pattern: list report
 - classes taught and headcount — report — pattern: report
 - substitutes paid — list report — pattern: list report
@@ -1321,7 +1335,7 @@ Models: `common.asset`; missing *equipmentIssue*, *cleaningRound*, *lockerRental
 ### +partyBookings
 Birthday and group parties: party packages with guest counts, room and lane or attraction time, food and cake, the
 deposit and the balance, the party host assigned, add-ons on the day, and field trips and corporate groups. Users:
-`familyEntertainmentCenter`, `bowlingCenter`.
+`familyEntertainmentCenter`, `bowlingCenter`, `amusementPark`, `movieTheater`, `zooAquarium`, `climbingGym`.
 - party packages — list report — has: `business.pricing.priceListGrid`
 - book a party (public) — wizard — has: `universal.screen.booking`
 - party rooms by hour — calendar — pattern: calendar
@@ -1335,7 +1349,7 @@ Models: `business.appointment`, `business.order`; missing *partyPackage*, *party
 ### +playWaivers
 Waivers for play at your own risk: signed online or at a kiosk before arrival, adults signing for their minors, the
 waiver found at check-in by name or phone, renewals each year, and the waivers kept for the limitation period. Users:
-`familyEntertainmentCenter`.
+`familyEntertainmentCenter`, `climbingGym`.
 - sign a waiver (kiosk or online) — wizard — has: `universal.composed.wizard`
 - adult and minors on one waiver — object page — pattern: object page
 - waiver lookup at check-in — mobile task — pattern: mobile task
@@ -1347,7 +1361,7 @@ Models: `common.agreement`; missing *playWaiver*, *waiverMinor* (sensitive), *wa
 ### +gameCards
 The game card and prize counter: cards loaded with credits and bonus value, play by game, redemption tickets on the
 card, prizes at the counter with ticket prices and stock, game meter reads and service, and payout percentage by game.
-Users: `familyEntertainmentCenter`, `bowlingCenter`.
+Users: `familyEntertainmentCenter`, `bowlingCenter`, `amusementPark`.
 - card load and balance — transaction entry — pattern: transaction entry
 - prize counter redemption — transaction entry — pattern: transaction entry
 - prizes and ticket prices — list report — has: `business.inventory.stockList`
@@ -1414,7 +1428,712 @@ work, and balls ready for pickup. Users: `bowlingCenter`.
 
 Models: `business.order`; missing *handMeasurement*, *drillLayout*, *ballService*.
 
+### +seasonPasses
+Season passes and dated tickets for a park or a mountain: pass products by tier with blackout dates, the pass holder's
+photo taken at first visit, dated tickets with capacity per day, scans at the gate or lift, and pass renewals with
+an early price. Users: `amusementPark`, `skiResort`.
+- pass products, tiers and blackout dates — list report — has: `business.pricing.priceListGrid`
+- pass holder with photo and visits — object page — pattern: object page
+- dated ticket capacity by day — calendar — pattern: calendar
+- gate and lift scans — mobile task — missing
+- renewals with the early price — worklist — has: `business.subscription.subscriptionsList`
+
+Models: `business.subscription`, `business.pricing`, `common.media`; missing *seasonPass*, *datedTicket*,
+*passScan*, *blackoutDate*.
+
+### +rideOps
+Rides and slides from opening to close: the daily opening inspection by ride, operator sign-off, the state inspector's
+annual permit, rider limits by height, hourly throughput and wait times, ride downtime with the cause, and the
+manufacturer's service bulletins. Users: `amusementPark`.
+- daily opening inspection by ride — checklist — pattern: checklist
+- rides with permits and rider limits — list report — has: `common.asset.register`
+- throughput and wait times by hour — analytical list — pattern: analytical list
+- ride downtime and causes — worklist — pattern: worklist
+- manufacturer service bulletins — list report — has: `common.asset.assetHistory`
+
+Models: `common.asset`, `common.compliance.credential`; missing *ride*, *rideInspection*, *rideDowntime*,
+*serviceBulletin*.
+
+### +lifeguards
+Lifeguards at pools, wave pools and slides: stand rotations by the quarter hour, certifications and in-service
+training hours, the audits by a supervisor or an outside service, rescues and first aid reports, and water quality
+readings logged through the day. Users: `amusementPark`.
+- stand rotation board — overview — pattern: overview
+- certifications and in-service hours — list report — has: `business.humanResources.staffDirectory`
+- guard audits — checklist — pattern: checklist
+- rescue and first aid reports — worklist — pattern: worklist
+- water readings by pool — list report — has: `science.measurement.seriesTable`
+
+Models: `business.humanResources`, `common.compliance.credential`, `science.measurement`; missing
+*lifeguardRotation*, *guardAudit*, *rescueReport* (sensitive), *waterReading*.
+
+### +parkGuestServices
+The guest services window: lost children found and reunited, lost and found items, first aid visits, accessibility
+passes with return times, and guest complaints with refunds or return tickets. Users: `amusementPark`.
+- lost child reports and reunions — worklist — pattern: worklist
+- lost and found — list report — pattern: list report
+- first aid visits — create and edit form — pattern: create and edit form
+- accessibility passes and return times — list report — pattern: list report
+- complaints with refunds and return tickets — worklist — has: `business.support.caseQueue`
+
+Models: `business.support`, `business.payment`; missing *lostChild* (sensitive), *lostItem*, *firstAidVisit*
+(sensitive), *accessPass*.
+
+### +seasonalStaff
+Hiring for a season: job postings and applications, offers, returning staff invited back, J-1 visa sponsors, staff
+housing by bed, training days before opening, and the end-of-season bonus for those who stay. Users: `amusementPark`,
+`skiResort`, `summerCamp`.
+- applications by position — kanban — has: `business.customerRelationship.pipelineBoard`
+- returning staff to invite back — worklist — pattern: worklist
+- J-1 visa and sponsor paperwork — list report — pattern: list report
+- staff housing by bed — overview — has: `industry.hospitality.room.housekeepingBoard`
+- training days before opening — calendar — has: `common.event.eventCalendar`
+- end-of-season bonus — report — pattern: report
+
+Models: `business.humanResources`, `common.event`; missing *seasonalHire*, *staffBed*, *visaSponsorship*
+(sensitive), *seasonBonus*.
+
+### +liftOps
+Chairlifts, gondolas and surface lifts: the daily pre-opening check, the annual state tramway inspection, evacuation
+drills, operator certifications, lift hours and ridership, and holds and stops with their cause. Users:
+`skiResort`.
+- daily pre-opening lift check — checklist — pattern: checklist
+- lifts with inspections and certificates — list report — has: `common.asset.register`
+- evacuation drills — list report — pattern: list report
+- ridership by lift and hour — analytical list — pattern: analytical list
+- holds and stops — worklist — pattern: worklist
+
+Models: `common.asset`, `common.compliance.credential`; missing *lift*, *liftInspection*, *liftStop*,
+*evacuationDrill*.
+
+### +slopeOps
+The mountain each night and morning: the grooming plan by trail, snowmaking runs with water and hours, trail and
+terrain park openings, the snow report published to guests, and avalanche control work. Users: `skiResort`.
+- trail status map — map — has: `common.place.placeMap`
+- grooming plan by trail — worklist — pattern: worklist
+- snowmaking runs with water and hours — transaction entry — pattern: transaction entry
+- morning snow report — document view — has: `common.document.editor`
+- avalanche control log — list report — pattern: list report
+
+Models: `common.place`, `science.measurement`; missing *trailStatus*, *groomingPlan*, *snowmakingRun*,
+*snowReport*, *avalancheControl*.
+
+### +skiPatrol
+Ski patrol: the patrol roster by day, accident reports with the location on the mountain, transports to the clinic,
+the end-of-day sweep by trail, closures and hazards marked, and patrol certifications. Users: `skiResort`.
+- patrol roster by day — calendar — pattern: calendar
+- accident report with location — create and edit form — missing
+- transports to the clinic — list report — pattern: list report
+- end-of-day sweep by trail — checklist — pattern: checklist
+- patrol certifications — list report — has: `business.humanResources.staffDirectory`
+
+Models: `business.humanResources`, `common.place`, `common.compliance.credential`; missing *patrolIncident*
+(sensitive), *sweepRun*, *hazardMarker*.
+
+### +skiSchool
+The ski and snowboard school: group lessons by level, private lessons booked to an instructor, children's programs
+with check-in and out, the student's level card, and instructor hours and requests for pay. Users: `skiResort`.
+- lessons by level and time — calendar — has: `industry.education.course.weeklySchedule`
+- private lesson booking — calendar — has: `universal.screen.booking`
+- children's program check-in and out — mobile task — pattern: mobile task
+- student level card — object page — pattern: object page
+- instructor hours and requests — report — pattern: report
+
+Models: `industry.education.enrolment`, `business.appointment`; missing *skiLesson*, *skillLevel*,
+*instructorRequest*.
+
+### +casinoCage
+The cage and the count room: the cage's bank by window, fills and credits to the tables, the drop from tables and
+machines, the soft and hard count with variances, markers issued and repaid, and the daily cage balance. Users:
+`casino`.
+- cage bank by window — overview — pattern: overview
+- fills and credits to tables — transaction entry — pattern: transaction entry
+- soft count and hard count — transaction entry — pattern: transaction entry
+- count variances — worklist — pattern: worklist
+- markers issued and repaid — list report — pattern: list report
+- daily cage balance — report — pattern: report
+
+Models: `business.payment`, `business.accounting`; missing *cageTransaction*, *fill*, *credit*, *dropCount*,
+*marker* (sensitive).
+
+### +gamingFloor
+The gaming floor: slot machines with meter reads and hold percentage, tables with their limits and games, the pit's
+open tables by shift, jackpots paid with the W-2G above the threshold, and machine moves approved by the regulator.
+Users: `casino`.
+- floor map of machines and tables — map — has: `common.place.floorPlan`
+- slot meter reads and hold — analytical list — pattern: analytical list
+- open tables by shift — overview — pattern: overview
+- jackpot payouts with W-2G — worklist — pattern: worklist
+- machine moves and approvals — list report — has: `common.asset.assetHistory`
+
+Models: `common.asset`, `common.place`; missing *slotMeterRead*, *gamingTable*, *jackpotPayout* (sensitive),
+*machineMove*.
+
+### +playerClub
+The players' club: player accounts with tiers, points earned by play, comps given and redeemed, hosts and their
+players, offers by mail, and the self-exclusion list checked before any offer. Users: `casino`.
+- player account with play and tier — object page — has: `business.customerRelationship.customerOverview`
+- comps given and redeemed — list report — pattern: list report
+- host's players — worklist — pattern: worklist
+- mailed offers — list report — has: `business.marketing.campaignsList`
+- self-exclusion list — list report — pattern: list report
+
+Models: `business.customerRelationship`, `business.marketing`; missing *playerAccount*, *comp*, *pointLedger*,
+*selfExclusion* (sensitive).
+
+### +casinoCompliance
+The casino's regulated records: currency transaction reports over 10,000 dollars, the multiple transaction log, the
+suspicious activity review, employee gaming licences by renewal, surveillance logs, and the reports owed to the state
+gaming commission. Users: `casino`.
+- multiple transaction log — transaction entry — pattern: transaction entry
+- currency transaction reports — list report — pattern: list report
+- suspicious activity reviews — worklist — has: `universal.rule.approvalInbox`
+- employee gaming licences — list report — has: `industry.publicSector.license.renewalCalendar`
+- surveillance log — list report — pattern: list report
+- commission reports — report — has: `universal.docs.report`
+
+Models: `common.compliance`, `common.compliance.credential`; missing *currencyTransactionReport* (sensitive),
+*multipleTransactionLog* (sensitive), *suspiciousActivityReview* (sensitive), *surveillanceEntry*.
+
+### +filmBooking
+Booking films from distributors: titles on offer with release dates, the booking with its terms (a percentage by
+week, a floor, or a flat fee), holdovers, box office by title reported each week, and the film rent settlement paid
+to the distributor. Users: `movieTheater`.
+- titles on offer with release dates — list report — pattern: list report
+- booking with terms by week — object page — pattern: object page
+- weekly box office by title — report — pattern: report
+- film rent settlements — worklist — pattern: worklist
+- distributors — list report — has: `business.procurement.supplierCard`
+
+Models: `common.agreement`, `business.procurement`, `business.payment`; missing *filmBooking*, *filmTerms*,
+*filmRentSettlement*.
+
+### +showtimes
+Programming the screens: showtimes by screen for the week, the formats (3D, large screen, captioned), run times with
+trailers and cleaning gaps, showtimes published to the site and ticket partners, and seats sold by show. Users:
+`movieTheater`.
+- showtimes by screen and day — gantt — has: `business.workEffort.gantt`
+- screens with seats and formats — list report — pattern: list report
+- publish to the site and partners — list report — pattern: list report
+- seats sold by show — analytical list — pattern: analytical list
+
+Models: `common.event`, `common.place`; missing *showtime*, *screen*, *showFormat*.
+
+### +projectionBooth
+The booth and the auditoriums: content packages ingested to the server, decryption keys with their valid windows,
+the daily projector and sound check, lamp or laser hours, assistive listening and caption devices handed out, and
+cleaning turns between shows. Users: `movieTheater`.
+- content packages and keys by window — list report — pattern: list report
+- daily projector and sound check — checklist — pattern: checklist
+- projector hours and service — list report — has: `common.asset.assetHistory`
+- assistive devices handed out — mobile task — pattern: mobile task
+- cleaning turns between shows — worklist — pattern: worklist
+
+Models: `common.asset`; missing *contentPackage*, *contentKey*, *projectionCheck*, *assistiveDevice*.
+
+### +zooHusbandry
+The keepers' daily work: the keeper report by area, diets prepared by animal, enrichment given and its response,
+weights and behaviour notes, and animals moved between enclosures. Users: `zooAquarium`.
+- keeper report by area — mobile task — pattern: mobile task
+- diets by animal — list report — pattern: list report
+- enrichment schedule and response — calendar — pattern: calendar
+- weights and behaviour — list report — has: `science.measurement.seriesTable`
+- enclosure moves — list report — pattern: list report
+
+Models: `industry.agriculture.livestock`, `science.measurement`; missing *keeperReport*, *diet*,
+*enrichmentRecord*, *enclosure*.
+
+### +animalCollection
+The collection register: each specimen with its taxon, identifiers and parents, births, deaths and necropsies,
+acquisitions and transfers between institutions, loans for breeding programs, and the permits each move needs (USDA,
+CITES, USFWS). Users: `zooAquarium`.
+- specimen register — list report — has: `industry.agriculture.livestock.animalList`
+- specimen record with lineage — object page — has: `industry.agriculture.livestock.animalDetail`
+- acquisitions, transfers and loans — worklist — pattern: worklist
+- permits by move — list report — has: `industry.publicSector.license.licenseList`
+- births and deaths by year — report — pattern: report
+
+Models: `industry.agriculture.livestock`, `science.taxon`, `common.compliance.credential`; missing *specimen*,
+*animalTransaction*, *wildlifePermit*, *necropsy*.
+
+### +aquariumLifeSupport
+Life support for tanks and pools: systems with pumps, filters and chillers, water tests by tank (temperature,
+salinity, ammonia, nitrite), alarms with the response, water changes, and the service on each pump. Users:
+`zooAquarium`.
+- systems and tanks — hierarchy view — has: `universal.hierarchy.tree`
+- water tests by tank — transaction entry — pattern: transaction entry
+- trends by tank — analytical list — has: `science.measurement.liveChart`
+- alarms and responses — worklist — pattern: worklist
+- pump and filter service — list report — has: `common.asset.assetHistory`
+
+Models: `common.asset`, `science.measurement`; missing *lifeSupportSystem*, *tank*, *waterTest*, *systemAlarm*.
+
+### +keeperSafety
+Safety around dangerous animals: the dangerous animal list with the protocols for each, lock checks before entering,
+escape and code drills, incident reports with keepers or visitors, and keeper sign-off on training. Users:
+`zooAquarium`.
+- dangerous animals and protocols — list report — pattern: list report
+- lock check before entry — checklist — pattern: checklist
+- drills and their results — list report — pattern: list report
+- incident reports — worklist — pattern: worklist
+- training sign-off by keeper — list report — has: `business.humanResources.staffDirectory`
+
+Models: `business.humanResources`; missing *animalProtocol*, *lockCheck*, *dangerousAnimalDrill*, *zooIncident*
+(sensitive).
+
+### +camperBunks
+Placing campers: sessions with their capacity by age and gender, bunk and cabin assignments, buddy requests honoured
+where possible, counselors assigned to cabins, and cabin lists printed for opening day. Users: `summerCamp`.
+- sessions with capacity — list report — pattern: list report
+- cabin assignment board — kanban — pattern: kanban
+- buddy requests — worklist — pattern: worklist
+- counselors by cabin — list report — has: `industry.education.enrolment.roster`
+- opening day cabin lists — document view — has: `common.document.reader`
+
+Models: `industry.education.enrolment`, `industry.education.student`; missing *camperSession*, *bunkAssignment*,
+*buddyRequest*.
+
+### +campDays
+The day at camp: activity periods, electives chosen by campers, staff on each activity area, attendance taken by
+period, rainy-day plans, and the trip schedule with buses and counts. Users: `summerCamp`.
+- daily schedule by period — calendar — has: `industry.education.course.weeklySchedule`
+- electives chosen by campers — list report — pattern: list report
+- attendance by period — mobile task — has: `industry.education.enrolment.takeAttendance`
+- trips with buses and counts — list report — pattern: list report
+- rainy-day plan — document view — has: `common.document.editor`
+
+Models: `industry.education.enrolment`, `common.event`; missing *activityPeriod*, *electiveChoice*, *campTrip*.
+
+### +campParentPortal
+What parents see: forms due before camp, the packing list, daily photos, letters and emails to their camper, the
+camp store account with a balance, and the bus or pickup plan. Users: `summerCamp`.
+- forms due before camp — task list — pattern: task list
+- daily photos — gallery — has: `common.media.gallery`
+- letters to a camper — create and edit form — has: `common.communication.composer`
+- camp store account — list report — pattern: list report
+- pickup and bus plan — create and edit form — pattern: create and edit form
+
+Models: `common.media`, `common.communication`, `business.payment`; missing *campStoreAccount*, *camperLetter*,
+*pickupPlan*.
+
+### +campSafety
+Safety at camp: swim tests with the band each camper earns, buddy checks at the waterfront, staff background checks
+and certifications, incidents and injuries sent home, emergency drills, and the American Camp Association standards
+checklist. Users: `summerCamp`.
+- swim tests and bands — mobile task — pattern: mobile task
+- waterfront buddy checks — checklist — pattern: checklist
+- staff checks and certifications — list report — has: `business.humanResources.staffDirectory`
+- incidents and injuries — worklist — pattern: worklist
+- accreditation standards checklist — checklist — pattern: checklist
+
+Models: `business.humanResources`, `common.compliance.credential`; missing *swimTest*, *buddyCheck*, *campIncident*
+(sensitive), *backgroundCheck* (sensitive).
+
+### +parkingFacilities
+Lots and garages: the facilities with spaces by level, rates by hour, day, event and early bird, gates and pay
+stations with their faults, occupancy through the day, and event parking set up ahead. Users: `parkingOperator`.
+- facilities with spaces and levels — list report — has: `industry.realEstate.property.propertyList`
+- rates by facility — list report — has: `business.pricing.priceListGrid`
+- occupancy through the day — analytical list — pattern: analytical list
+- gate and pay station faults — worklist — has: `common.asset.assetHistory`
+- event parking plans — calendar — has: `common.event.eventCalendar`
+
+Models: `common.place`, `common.asset`, `business.pricing`; missing *parkingFacility*, *parkingRate*,
+*parkingSession*, *equipmentFault*.
+
+### +parkingPermits
+Monthly parkers and permits: accounts with vehicles and plates, access cards and tags issued and returned, the waitlist
+for a full garage, monthly billing, and validations sold to merchants. Users: `parkingOperator`.
+- monthly parker accounts — list report — has: `business.subscription.subscriptionsList`
+- vehicles and plates — list report — pattern: list report
+- access cards issued and returned — transaction entry — pattern: transaction entry
+- garage waitlist — worklist — pattern: worklist
+- merchant validations — list report — pattern: list report
+
+Models: `business.subscription`, `business.invoice`; missing *monthlyPermit*, *accessCredential*, *parkingWaitlist*,
+*validation*.
+
+### +parkingEnforcement
+Enforcing private lots: patrol rounds, plates checked against permits and paid sessions, notices and citations with
+photos, boots and tows ordered, and appeals with their decision. Users: `parkingOperator`.
+- patrol round with plate checks — mobile task — missing
+- citations with photos — list report — pattern: list report
+- boots and tows ordered — worklist — pattern: worklist
+- appeals and decisions — worklist — has: `universal.rule.approvalInbox`
+
+Models: `common.media`; missing *patrolRound*, *plateCheck* (sensitive), *citation*, *citationAppeal*.
+
+### +valetStand
+Valet parking: tickets with the car's condition and photos, keys tracked on the board, cars requested by text, the
+runner's moves, tips pooled, and damage claims with the photos from drop-off. Users: `parkingOperator`.
+- valet ticket with condition photos — mobile task — pattern: mobile task
+- key board — overview — pattern: overview
+- cars requested and runner queue — worklist — pattern: worklist
+- tip pool by shift — report — pattern: report
+- damage claims — worklist — has: `industry.insurance.claim.claimList`
+
+Models: `common.media`, `business.payment`; missing *valetTicket*, *keyTag*, *valetTipPool*, *damageClaim*.
+
+### +parkingOwnerReports
+Parking run for property owners: management agreements with fees and revenue shares, monthly revenue and expense
+statements by facility, deposits reconciled to tickets issued, audits of ticket counts, and the owner's share paid.
+Users: `parkingOperator`.
+- management agreements — list report — has: `common.agreement.agreementsList`
+- monthly statement by facility — report — has: `business.accounting.incomeStatement`
+- deposits against tickets issued — transaction entry — pattern: transaction entry
+- ticket audits — worklist — pattern: worklist
+- owner payouts — list report — has: `business.payment.payoutSchedule`
+
+Models: `common.agreement`, `business.accounting`, `business.payment`; missing *managementAgreement*,
+*ownerStatement*, *ticketAudit*.
+
+### +shelterIntake
+Animals coming in: strays brought by finders or animal control, owner surrenders with the reason, transfers from
+other shelters, the stray hold period before an animal can be adopted, and owners reclaiming lost pets. Users:
+`animalShelter`.
+- intake (stray, surrender or transfer) — wizard — has: `universal.composed.wizard`
+- stray holds ending — worklist — pattern: worklist
+- lost and found reports matched — list report — pattern: list report
+- owner reclaims with fees — transaction entry — pattern: transaction entry
+- intake and outcome counts — report — pattern: report
+
+Models: `personal.pets`, `common.party`; missing *intakeRecord*, *strayHold*, *lostFoundReport*, *shelterOutcome*.
+
+### +shelterAnimals
+The animals in care: kennel assignments, behaviour assessments and notes, daily care rounds, length of stay, and the
+animals ready for adoption, transfer or a rescue partner. Users: `animalShelter`.
+- kennel board — overview — has: `industry.hospitality.room.housekeepingBoard`
+- animal with photos and notes — object page — pattern: object page
+- behaviour assessments — create and edit form — pattern: create and edit form
+- daily care rounds — checklist — pattern: checklist
+- length of stay — analytical list — pattern: analytical list
+
+Models: `personal.pets`, `common.media`; missing *shelterAnimal*, *kennelAssignment*, *behaviorNote*.
+
+### +petAdoptions
+Adopting out: animals listed on the site with photos, applications with references, meet-and-greets booked, the
+adoption contract and fee, spay or neuter agreements followed up, and returns. Users: `animalShelter`.
+- adoptable animals — gallery — has: `universal.collection.cardList`
+- applications to review — worklist — has: `universal.rule.approvalInbox`
+- meet-and-greet booking — calendar — has: `universal.screen.booking`
+- adoption contract and fee — document view — has: `common.agreement.signaturePanel`
+- returns and follow-ups — list report — pattern: list report
+
+Models: `common.agreement`, `business.payment`; missing *adoptionApplication*, *adoptionContract*, *adoptionReturn*.
+
+### +fosterNetwork
+Foster homes: applications and home checks, animals placed with a foster, supplies and food handed out, vet
+appointments the foster brings the animal to, and updates and photos from the foster. Users: `animalShelter`.
+- foster homes — list report — has: `common.party.directory`
+- placements — kanban — pattern: kanban
+- supplies handed out — transaction entry — pattern: transaction entry
+- foster updates and photos — list report — has: `common.media.gallery`
+
+Models: `common.party`, `business.inventory`; missing *fosterHome*, *fosterPlacement*, *fosterUpdate*.
+
+### +shelterMedical
+Shelter medicine: vaccines and deworming at intake, the spay and neuter schedule, treatments by day, rabies
+certificates, and the controlled drug log kept for the DEA registration. Users: `animalShelter`.
+- intake vaccines and tests — checklist — pattern: checklist
+- surgery schedule — calendar — pattern: calendar
+- treatments due today — worklist — has: `industry.healthcare.carePlan.activityBoard`
+- rabies certificates — list report — pattern: list report
+- controlled drug log — transaction entry — pattern: transaction entry
+
+Models: `personal.pets`, `business.inventory`; missing *shelterTreatment*, *surgeryAppointment*,
+*controlledDrugEntry* (sensitive).
+
+### +cemeteryPlots
+The grounds: sections and plots on a map, plot owners and the rights of interment they hold, deeds issued and
+transferred, niches and crypts, and plots available by price. Users: `cemetery`.
+- plot map by section — map — missing
+- plot with owner and rights — object page — pattern: object page
+- deeds issued and transferred — list report — has: `common.agreement.agreementsList`
+- niches and crypts — list report — pattern: list report
+- available plots by price — list report — has: `business.pricing.priceListGrid`
+
+Models: `common.place`, `common.agreement`, `business.pricing`; missing *plot*, *intermentRight*, *deed*.
+
+### +interments
+Burials and inurnments: the order from the funeral home, the burial permit checked, the opening and closing
+scheduled with the crew, the grave located and marked, the vault delivered, and the interment record kept for good.
+Users: `cemetery`.
+- interment orders — list report — pattern: list report
+- burial permit check — checklist — pattern: checklist
+- openings and closings by day — calendar — pattern: calendar
+- grave location and marking — mobile task — pattern: mobile task
+- interment register — list report — pattern: list report
+
+Models: `common.document`, `common.place`; missing *interment*, *burialPermit*, *intermentOrder*.
+
+### +perpetualCare
+The endowment care fund the state requires: the share of each plot sale deposited, income used for upkeep, the fund's
+investments and balance, and the annual report to the state. Users: `cemetery`.
+- deposits due from sales — worklist — pattern: worklist
+- fund balance and income — overview — has: `industry.finance.position.valuationHistory`
+- upkeep paid from income — list report — pattern: list report
+- annual state report — report — has: `universal.docs.report`
+
+Models: `business.accounting` (fund), `industry.finance.position`; missing *perpetualCareDeposit*,
+*careFundReport*.
+
+### +cemeteryMonuments
+Markers and monuments: orders from families or monument dealers, the cemetery's rules on size and material, the
+foundation poured, installation scheduled, and the dealer's permit fee. Users: `cemetery`.
+- monument orders — list report — pattern: list report
+- size and material rules by section — list report — pattern: list report
+- foundations to pour — worklist — pattern: worklist
+- installations — calendar — pattern: calendar
+- dealer permits and fees — list report — pattern: list report
+
+Models: `business.order`, `business.invoice`; missing *foundationOrder*, *monumentPermit*, *monumentRule*.
+
+### +unionMembers
+The local's members: members with their employer, classification and standing, dues by payroll checkoff or direct
+payment, initiation fees, arrears and suspensions, and the shop stewards by workplace. Users: `laborUnion`.
+- members with standing — list report — has: `common.party.directory`
+- dues checkoff by employer — transaction entry — pattern: transaction entry
+- arrears and suspensions — worklist — pattern: worklist
+- stewards by workplace — list report — pattern: list report
+- membership card — object page — pattern: object page
+
+Models: `common.membership`, `business.subscription`, `business.payment`; missing *unionMember* (sensitive),
+*duesCheckoff*, *initiationFee*, *steward*.
+
+### +unionGrievances
+Grievances under the contract: the grievance filed with the article it cites, each step with its deadline,
+meetings with management, settlements, and cases taken to arbitration with the arbitrator's award. Users:
+`laborUnion`.
+- grievances by step — kanban — pattern: kanban
+- grievance with steps and deadlines — object page — has: `universal.status.stepper`
+- step deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
+- arbitration cases and awards — list report — pattern: list report
+
+Models: `common.agreement`, `common.document`; missing *grievance* (sensitive), *grievanceStep*, *arbitration*.
+
+### +contractBargaining
+Bargaining the next contract: the current agreement by article, the bargaining survey of members, proposals and
+counterproposals by article, the cost of each proposal, tentative agreements, and the ratification vote. Users:
+`laborUnion`.
+- agreement by article — document view — has: `common.document.outline`
+- member survey results — report — pattern: report
+- proposals and counters by article — list report — has: `common.document.compare`
+- proposal costing — analytical list — has: `business.pricing.priceSimulator`
+- tentative agreements and ratification — worklist — pattern: worklist
+
+Models: `common.agreement`, `common.document`; missing *bargainingProposal*, *tentativeAgreement*,
+*ratificationVote*.
+
+### +unionReporting
+The union's legal records: the annual LM-2, LM-3 or LM-4 report to the Department of Labor, officer elections run
+under the LMRDA with notice and secret ballot, officer bonds, the constitution and bylaws, and per-capita tax sent to
+the international. Users: `laborUnion`.
+- annual labor organization report — report — has: `universal.docs.report`
+- officer elections with notice and ballots — wizard — has: `universal.composed.wizard`
+- officer bonds — list report — pattern: list report
+- per-capita tax to the international — transaction entry — pattern: transaction entry
+
+Models: `business.accounting`, `common.document`; missing *laborReport*, *officerElection*, *officerBond*,
+*perCapitaTax*.
+
+### +campaignContributions
+Contributions under campaign finance law: each gift with the donor's employer and occupation, the limit per election
+checked before deposit, refunds and redesignations of excess gifts, in-kind gifts, and earmarked gifts through
+conduits. Users: `politicalCampaign`.
+- contributions — list report — has: `business.fundraising.donationsList`
+- contribution entry with limit check — transaction entry — pattern: transaction entry
+- over-limit and missing employer — worklist — pattern: worklist
+- refunds and redesignations — list report — pattern: list report
+- donor with giving by election — object page — has: `business.fundraising.donorOverview`
+
+Models: `business.fundraising`, `common.party`; missing *contribution* (sensitive), *contributionLimit*,
+*contributionRefund*.
+
+### +campaignFinanceReports
+The reports owed to the FEC or the state: report periods and due dates, receipts and expenditures itemized above the
+threshold, debts and loans, 48-hour notices before an election, and the filed report. Users: `politicalCampaign`.
+- report calendar — calendar — has: `industry.legal.filing.deadlineCalendar`
+- expenditures with purpose — list report — pattern: list report
+- itemized receipts for the period — report — pattern: report
+- 48-hour notices — worklist — pattern: worklist
+- filed report — document view — has: `common.document.reader`
+
+Models: `business.accounting`, `common.document`; missing *expenditure*, *financeReport*, *campaignDebt*.
+
+### +voterContact
+Talking to voters: the voter file by district, walk lists cut by turf, phone and text banks, each contact's result and
+support score, and contacts by volunteer and day. Users: `politicalCampaign`.
+- turf map — map — missing
+- walk list for a canvasser — mobile task — pattern: mobile task
+- phone bank script and results — transaction entry — pattern: transaction entry
+- voter with contact history — object page — pattern: object page
+- contacts by volunteer and day — analytical list — pattern: analytical list
+
+Models: `common.party`, `common.place`; missing *voterRecord* (sensitive), *walkList*, *contactAttempt*.
+
+### +gotvOps
+Getting out the vote: supporters who have not yet voted, early and absentee ballots tracked, rides to the polls, poll
+watchers by precinct, and election night results by precinct. Users: `politicalCampaign`.
+- supporters not yet voted — worklist — pattern: worklist
+- ballot tracking — list report — pattern: list report
+- rides to the polls — worklist — pattern: worklist
+- poll watchers by precinct — list report — pattern: list report
+- results by precinct — analytical list — pattern: analytical list
+
+Models: `common.party`; missing *ballotStatus*, *pollWatcher*, *precinctResult*.
+
+### +talentRoster
+The agency's clients: actors, models, musicians or speakers with headshots, reels and measurements, union status,
+availability and conflicts, and minors with their work permits. Users: `talentAgency`.
+- roster with photos — gallery — has: `common.media.gallery`
+- client with reels and measurements — object page — has: `common.party.personProfile`
+- availability and conflicts — calendar — pattern: calendar
+- minors' work permits — list report — pattern: list report
+
+Models: `common.party`, `common.media`; missing *talentClient*, *workPermit* (sensitive), *availabilityHold*.
+
+### +castingSubmissions
+Casting work: breakdowns from casting directors, clients submitted with their materials, auditions and callbacks
+scheduled, holds and avails, and the results by client. Users: `talentAgency`.
+- breakdowns — list report — pattern: list report
+- submissions — kanban — pattern: kanban
+- auditions and callbacks — calendar — has: `common.event.eventCalendar`
+- holds and avails — worklist — pattern: worklist
+
+Models: `common.event`; missing *castingBreakdown*, *submission*, *audition*.
+
+### +talentBookings
+Bookings and deals: the booking with dates, rate and usage, the deal memo or contract, tour dates for managed artists,
+the commission due, and invoices to the client or production. Users: `talentAgency`.
+- bookings — list report — pattern: list report
+- booking with deal memo — object page — has: `common.agreement.signaturePanel`
+- tour dates — calendar — has: `common.event.eventCalendar`
+- commissions due — report — pattern: report
+- invoices to productions — list report — has: `business.invoice.invoicesList`
+
+Models: `common.agreement`, `business.invoice`; missing *booking*, *dealMemo*, *commission*.
+
+### +talentTrust
+The client trust account state law requires: client earnings received, the commission taken, the client's share paid
+within the deadline, set-asides for minors' Coogan accounts, and the 1099 per client at year end. Users:
+`talentAgency`.
+- trust receipts — transaction entry — pattern: transaction entry
+- client ledger — list report — has: `industry.finance.transaction.transactionList`
+- payouts due — worklist — has: `business.payment.payoutSchedule`
+- trust reconciliation — report — has: `business.accounting.bankReconciliation`
+
+Models: `business.payment`, `business.accounting`; missing *clientTrustLedger*, *cooganSetAside* (sensitive).
+
+### +routeSetting
+Routes on the walls: walls and their sections, routes and problems with grade, colour and setter, the setting
+schedule that resets a section each week, routes stripped, and members' grades and comments. Users: `climbingGym`.
+- walls and sections — hierarchy view — has: `universal.hierarchy.tree`
+- routes with grade and setter — list report — pattern: list report
+- setting schedule by section — calendar — pattern: calendar
+- grade spread by wall — analytical list — pattern: analytical list
+- members' grades and comments — list report — has: `business.support.feedbackBoard`
+
+Models: `common.place`; missing *wall*, *route*, *routeGrade*, *settingSession*, *routeFeedback*.
+
+### +belayChecks
+Belay and lead checks: the belay test given at the desk, the tag or card earned, lead certifications, retests after
+an unsafe catch, and staff who may give tests. Users: `climbingGym`.
+- belay test — checklist — pattern: checklist
+- belay and lead certifications — list report — pattern: list report
+- retests due — worklist — pattern: worklist
+- testers by staff member — list report — has: `business.humanResources.staffDirectory`
+
+Models: `common.compliance.credential`, `business.humanResources`; missing *belayCertification*, *belayTest*.
+
+### +wallSafety
+Safety on the walls: auto-belay inspections and their service dates, ropes and harnesses with their use and
+retirement, hold cleaning and bolt checks, the mats checked each day, and injury reports. Users: `climbingGym`.
+- auto-belay inspections — list report — has: `common.asset.assetHistory`
+- ropes and harnesses with retirement dates — list report — has: `common.asset.register`
+- daily floor and mat check — checklist — pattern: checklist
+- hold cleaning and bolt checks — worklist — pattern: worklist
+- injury reports — worklist — pattern: worklist
+
+Models: `common.asset`; missing *autoBelayInspection*, *ropeLog*, *boltCheck*, *injuryReport* (sensitive).
+
+### +shoeRepairBench
+The shoe and leather bench: jobs ticketed by type (resole, heels, stretching, stitching, zippers, bag and belt
+repair), materials used, jobs by bench and due date, and pairs on the ready shelf for pickup. Users:
+`shoeWatchRepair`.
+- repair menu with prices — list report — has: `business.pricing.priceListGrid`
+- jobs by due date — kanban — has: `business.workEffort.taskBoard`
+- materials used — transaction entry — pattern: transaction entry
+- ready shelf — worklist — pattern: worklist
+
+Models: `business.workEffort`, `business.inventory`; missing *shoeRepairJob*, *repairMaterial*.
+
+### +watchService
+Watch service: the watch taken in with its brand, caliber and condition, the estimate approved, movement service and
+parts by caliber, timing and water resistance results, and the service warranty. Users: `shoeWatchRepair`.
+- watch intake with photos — create and edit form — pattern: create and edit form
+- parts by caliber — list report — has: `business.inventory.stockList`
+- timing and water test results — transaction entry — pattern: transaction entry
+- service warranties — list report — pattern: list report
+
+Models: `business.inventory`, `common.media`; missing *watchServiceJob*, *movementCaliber*, *waterTest*.
+
+### +unclaimedItems
+Items never picked up: reminders sent at set intervals, the notice the state requires before disposal, items sold
+or donated after the holding period, and the record of each. Users: `shoeWatchRepair`.
+- items past due for pickup — worklist — pattern: worklist
+- reminders and notices sent — list report — pattern: list report
+- disposal after the holding period — transaction entry — pattern: transaction entry
+- unclaimed items register — list report — pattern: list report
+
+Models: `common.communication`; missing *unclaimedItem*, *disposalNotice*.
+
 ## Notes
+- An amusement or water park (2026-12-13), new row `amusementPark`, sells season passes and dated tickets in
+  `+seasonPasses`, inspects rides and tracks downtime in `+rideOps`, rotates and audits lifeguards in `+lifeguards`,
+  handles lost children, first aid and complaints in `+parkGuestServices`, and hires and houses its season in
+  `+seasonalStaff`, with `+ticketing`, `+gameCards`, `+partyBookings` and `+kitchenDisplay` reused.
+- A ski resort (2026-12-13), new row `skiResort`, inspects and runs lifts in `+liftOps`, grooms, makes snow and
+  publishes the snow report in `+slopeOps`, records accidents and sweeps in `+skiPatrol`, teaches in `+skiSchool`,
+  and shares `+seasonPasses` and `+seasonalStaff` with the park, with rentals in `+rentalCounter` and lodging in
+  `+frontDesk`.
+- A casino (2026-12-13), new row `casino`, runs the cage and count room in `+casinoCage`, slots, tables and jackpots
+  in `+gamingFloor`, player tracking, comps and self-exclusion in `+playerClub`, and Title 31 and commission records
+  in `+casinoCompliance`.
+- A movie theater (2026-12-13), new row `movieTheater`, books films and settles film rent in `+filmBooking`,
+  programs screens in `+showtimes`, keeps content keys, projector checks and assistive devices in
+  `+projectionBooth`, and sells tickets and concessions through `+ticketing`, `+kitchenDisplay` and POS.
+- A zoo or aquarium (2026-12-13), new row `zooAquarium`, records keeper reports, diets and enrichment in
+  `+zooHusbandry`, keeps specimens, transfers and permits in `+animalCollection`, monitors tanks in
+  `+aquariumLifeSupport`, and drills dangerous animal protocols in `+keeperSafety`, with the museum's ticketing,
+  fundraising, volunteers, grants and classes.
+- A summer camp (2026-12-13), new row `summerCamp`, places campers in cabins in `+camperBunks`, runs activity periods
+  and trips in `+campDays`, serves parents in `+campParentPortal`, keeps swim tests, incidents and staff checks in
+  `+campSafety`, and reuses `+registration`, `+studentHealth` and `+seasonalStaff`.
+- A parking operator (2026-12-13), new row `parkingOperator`, runs lots, rates and occupancy in `+parkingFacilities`,
+  monthly parkers in `+parkingPermits`, citations and appeals in `+parkingEnforcement`, valet in `+valetStand`, and
+  owner statements and audits in `+parkingOwnerReports`.
+- An animal shelter or rescue (2026-12-13), new row `animalShelter`, takes in animals in `+shelterIntake`, keeps
+  kennels and behaviour in `+shelterAnimals`, adopts out in `+petAdoptions`, places fosters in `+fosterNetwork`, and
+  keeps shelter medicine and the controlled drug log in `+shelterMedical`, with the charity's fundraising, volunteers
+  and grants.
+- A cemetery (2026-12-13), new row `cemetery`, maps plots and deeds in `+cemeteryPlots`, schedules burials in
+  `+interments`, keeps the endowment care fund in `+perpetualCare`, and installs markers in `+cemeteryMonuments`,
+  sharing `+preneedTrust` and `+funeralMemorials` with the funeral home.
+- A labor union local (2026-12-13), new row `laborUnion`, keeps members and dues checkoff in `+unionMembers`,
+  grievances and arbitration in `+unionGrievances`, bargaining in `+contractBargaining`, and LM reports and officer
+  elections in `+unionReporting`, with meetings in `+meetings`.
+- A political campaign or committee (2026-12-13), new row `politicalCampaign`, takes contributions within limits in
+  `+campaignContributions`, files with the FEC or state in `+campaignFinanceReports`, canvasses and phone banks in
+  `+voterContact`, and runs election day in `+gotvOps`, with `+volunteers`.
+- A talent agency or artist manager (2026-12-13), new row `talentAgency`, keeps clients and work permits in
+  `+talentRoster`, submits to casting in `+castingSubmissions`, books and invoices in `+talentBookings`, and keeps
+  the client trust account in `+talentTrust`.
+- A climbing gym (2026-12-13), new row `climbingGym` (the gym row does not cover route setting or belay checks), sets
+  routes in `+routeSetting`, tests belayers in `+belayChecks`, and inspects auto-belays, ropes and holds in
+  `+wallSafety`, sharing the gym's members, classes and instructor pay and the play center's waivers and parties.
+- A shoe, leather and watch repair shop (2026-12-13), new row `shoeWatchRepair` (deviceRepair covers electronics
+  only), works the bench in `+shoeRepairBench`, services watches in `+watchService`, and disposes of items never
+  picked up in `+unclaimedItems`, with intake and pickup in `+repairTicket`.
 - A campground or RV park (2026-12-13) checks guests, rigs, pets and rules in `+campGate`, turns over cabins in
   `+campCabins`, keeps seasonal campers, carts, winter storage and electric billing in `+seasonalSites`, runs the
   activity calendar in `+campActivities`, trades sites for hours in `+workampers`, and rents kayaks, bikes and carts

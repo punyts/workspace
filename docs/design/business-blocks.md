@@ -150,16 +150,28 @@ billing, variants and pay: 205 new apps and the shared codes each lacked, with a
 (`+storeReceiving`, `+shrinkControl`, `+cashierShifts` and `+storeLoyalty` for the shops; `+gymMembers` for gym
 and studio; `+studioShows` and `+studentProgress` for the teaching studios; `+petStays` for the pet businesses).
 The lab's `+bench`, `+samples` and `+labTesting`, written as one section the parser could not read, are three
-sections again. Each sector file's Notes name what each business gained. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
+sections again. Each sector file's Notes name what each business gained. A second pass added 55 kinds of company the
+catalog lacked, each with its own apps (232 more): in making, an aquaculture farm, a metal mine, a power producer, a
+gas utility, supplement, beverage and coffee makers, a restoration contractor and a pool builder; in trade, music,
+bridal, firearms, tire and art shops, beer and wine and chemical distributors, a vending operator and an EV charging
+operator; in services, a game studio, a record label, a fund manager, a payments company, an insurance carrier,
+cybersecurity, environmental, market research and appraisal firms, a real estate developer, surgery, imaging, dialysis,
+hearing and plasma centers, a private college, a flight school, a private investigator, a locksmith, a PEO, a scrap
+yard, an auction house and a tree service; and in recreation and civic life, an amusement park, a ski resort, a casino,
+a movie theater, a zoo, a summer camp, a parking operator, an animal shelter, a cemetery, a labor union, a political
+campaign, a talent agency, a climbing gym and a shoe and watch repair shop. Six verticals are new (vending and
+charging, funds and payments, recycling, auctions, parks and resorts, parking). Rows that already covered a requested
+kind (bookstore, bike shop, boat dealer, sign shop, recording studio, surveying, PR, language school) were kept.
+Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
 business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 63 verticals, 222 businesses, 502 apps (17 shared, 485 industry), 2254 screens (354 in the library, 1584 from a new pattern, 316
+name 20 industries, 69 verticals, 277 businesses, 734 apps (17 shared, 717 industry), 2919 screens (354 in the library, 2231 from a new pattern, 334
 new) and 105 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
-Models lines and the businesses' new-model columns name 2635 models: 269 in the library (`statenet/seed/4/model`)
-and 2366 new. A retail bakery
+Models lines and the businesses' new-model columns name 3464 models: 269 in the library (`statenet/seed/4/model`)
+and 3195 new. A retail bakery
 (`retailBakery`, 311811 and 722515: bagel, bread and donut shops) takes the cafe's apps plus `+bakePlan` (pars, the
 bake sheet, pre-orders, standing wholesale orders, day-old and allergen labels). A mobile mechanic (`mobileMechanic`,
 811111) takes FIELD, BOOK and the repair shop's `+repairOrders` (renamed from the clashing `+shopFloor`), which now

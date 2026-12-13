@@ -67,6 +67,15 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | aviationServices | Airport services operator (fixed-base operator): fuel, hangars and tie-downs, ramp services and a crew lounge | 488119, 488190 | LLC, S corp, district | FIN POS CRM PEOPLE ASSET INV LOG DOCS +fboDesk +fuelFarm +fboBilling +lineTraining +aircraftShop | `common.asset`, `business.inventory`, `retail.pointOfSale`, `realEstate.lease`, `common.place` | *aircraft* (tail number), *fuelOrder*, *hangarLease*, *rampService*, *arrival* | P0; P2 payroll. FAA fuel quality checks and airport sponsor rules (unverified detail) | 6,610 (2,373 + 4,237, CBP 2023 via aggregator) | 3 |
 | nemtProvider | Non-emergency medical transport: wheelchair and ambulatory rides to appointments, mostly booked by Medicaid trip brokers | 485991 | LLC, S corp | FIN PEOPLE ASSET LOG DESK +rideDispatch +fleetCompliance +brokerTrips | `travel.carrier`, `common.asset`, `common.place`, `business.invoice` | *brokerTrip*, *eligibility*, *tripLog*, *riderSignature*, *brokerInvoice* | P3 (rider health details; HIPAA as a broker's business associate, unverified). State Medicaid provider enrolment (unverified detail) | 3,920 (485991, all special needs transport) | 2 |
 | marina | Marina with slips, dry storage, fuel dock, rentals and boat service | 713930 | sole, LLC, S corp | FIN POS CRM PEOPLE ASSET BOOK DOCS +slipRentals +rentalCounter +repairTicket | `retail.pointOfSale`, `realEstate.lease`, `common.place`, `common.asset`, `software.betaProgram` (waitlist) | *slip*, *vessel*, *slipContract*, *launchRequest*, *utilityReading* | P0; P2 payroll. Fuel dock spill rules, marina lien laws (unverified detail) | 4,035 | 3 |
+| musicStore | Music store selling instruments and gear, with school band and orchestra rentals, a repair shop and lesson rooms | 459140 (611610 lessons, 811490 repair) | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE BOOK SUBS +storeReceiving +shrinkControl +storeLoyalty +specialOrders +cashierShifts +storeEvents +repairTicket +usedGoods +lessons +instrumentRentals +schoolBandPrograms +rentalInstrumentPool | `retail`, `business.product`, `business.inventory`, `business.subscription`, `common.asset`, `common.agreement` | *rentToOwnContract*, *rentalEquity*, *schoolAccount*, *bandInstrumentList*, *rentalInstrument* | P0; P1 rental contracts with cards and bank accounts on file; P2 payroll. PCI DSS, state rent-to-own disclosure laws (unverified which reach instrument rentals) | unverified | 2 |
+| firearmsDealer | Gun shop under a federal firearms licence: new and used guns, ammunition, transfers for guns bought online, NFA items, gunsmithing, an indoor range and carry classes | 459110 (713990 range, 811490 gunsmithing) | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE BOOK DOCS SUBS +storeReceiving +shrinkControl +storeLoyalty +specialOrders +cashierShifts +restrictedSales +firearmsBook +usedGoods +repairTicket +classes +fflCompliance +nfaTransfers +gunRange | `retail`, `business.product`, `business.inventory`, `common.agreement`, `common.asset`, `industry.publicSector.license` | *firearm*, *firearmTransfer*, *nfaApplication*, *taxStamp*, *rangeLane*, *rangeWaiver*, *theftLossReport*, *traceRequest* | P2. ATF Form 4473 and acquisition and disposition records (27 CFR 478), NFA transfers and special occupational tax (27 CFR 479), state waiting periods and permits, OSHA lead standard for ranges | unverified | 2 |
+| beerWineDistributor | Beer and wine wholesaler in the three-tier system: brand rights from brewers, wineries and importers, presell reps, route delivery to licensed retailers and bars, kegs and state reports | 424810, 424820 | LLC, S corp, family | FIN INV BUY CRM PEOPLE SHOP LOG ASSET +wholesaleOrders +warehouseOps +dispatch +fleetCompliance +supplierBrands +wholesalePricePostings +presellRoutes +kegFleet +distributorExcise | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.shipment`, `business.tax`, `common.agreement`, `common.asset` | *brandFranchise*, *territory*, *pricePosting*, *retailerLicence*, *depletionReport*, *keg*, *kegDeposit*, *exciseReturn* | P0; P2 payroll and CDL drivers. TTB wholesaler basic permit, state wholesaler licences, tied-house and credit laws, price posting states, beer franchise laws | unverified | 2 |
+| tireShop | Tire dealer: tires sold and mounted, alignments and quick service, seasonal tire storage, and fleet and commercial truck tire service | 441340 (2017: 441320) | sole, LLC, S corp, franchise | FIN INV BUY POS SHOP CRM PEOPLE BOOK LOG FIELD +storeReceiving +cashierShifts +repairOrders +vehicleData +shopCompliance +fleetAccounts +tireQuotes +tireRegistrations +tireWarranties +tireHotel +scrapTires | `retail.pointOfSale`, `business.product`, `business.inventory`, `business.workEffort`, `business.invoice`, `business.tax` | *tireSize*, *tireFitment*, *tireIdentificationNumber*, *roadHazardPlan*, *storedTireSet*, *scrapTireManifest* | P0; P2 payroll. NHTSA tire registration (49 CFR 574.8), state scrap tire fees and manifests, state repair act records | unverified | 2 |
+| chemicalDistributor | Chemical distributor: industrial and specialty chemicals bought in bulk, repacked into drums, totes and pails, blended to order and delivered as hazardous materials | 424690 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP LOG DOCS ASSET +wholesaleOrders +warehouseOps +dispatch +fleetCompliance +traceability +sdsLibrary +hazmatShipping +chemicalRepack +chemicalRegulatory +containerReturns | `business.order`, `business.inventory`, `business.procurement`, `business.shipment`, `common.document`, `common.asset` | *safetyDataSheet*, *hazmatShippingPaper*, *repackBatch*, *certificateOfAnalysis*, *endUseStatement*, *returnableContainer*, *tierTwoReport* | P0; P2 payroll and CDL hazmat drivers. OSHA Hazard Communication (29 CFR 1910.1200), DOT hazardous materials (49 CFR 171–180), EPA TSCA and EPCRA Tier II, DEA List I chemicals | unverified | 2 |
+| vendingOperator | Vending machine operator: snack, drink and coffee machines and micro markets placed at host locations and serviced on routes | 445132 (2017: 454210) | sole, LLC, S corp | FIN INV BUY CRM PEOPLE LOG ASSET +vendingMachines +vendingRoutes +vendingLocations +vendingCollections +microMarkets | `business.inventory`, `business.product`, `business.payment`, `common.asset`, `common.place`, `common.agreement` | *vendingMachine*, *machineColumn*, *dexRead*, *routeVisit*, *locationCommission*, *cashCollection*, *microMarket* | P0; P2 payroll. FDA vending calorie disclosure for operators of 20 or more machines (21 CFR 101.8), sales tax on vended food by state, PCI for cashless readers | unverified | 2 |
+| bridalShop | Bridal salon: wedding gowns ordered from designers by appointment, bridesmaid and mother-of-the-bride orders, accessories, alterations and trunk shows | 458110 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE BOOK MKT +storeReceiving +cashierShifts +storeEvents +clienteling +alterations +bridalAppointments +gownOrders +bridalParties +designerLines | `retail`, `business.product` (variant), `business.order`, `business.payment`, `common.event`, `common.agreement` | *bridalAppointment*, *gownOrder*, *measurementSet*, *bridalParty*, *partyMemberOrder*, *designerAccount*, *sampleGown* | P0; P2 payroll. PCI DSS, deposit and no-cancellation terms under state consumer law (unverified detail) | unverified | 3 |
+| artGallery | Art gallery or dealer: artworks consigned by artists or owned, exhibitions and openings, sales to collectors, art fairs and the secondary market | 459920 (2017: 453920) | sole, LLC, S corp | FIN INV CRM PEOPLE SHOP MKT MAIL DOCS +artInventory +artistConsignments +galleryExhibitions +collectorSales +artFairs | `business.product`, `business.inventory`, `business.customerRelationship`, `common.media`, `common.agreement`, `common.event` | *artwork*, *edition*, *provenanceEntry*, *artistConsignment*, *artistPayout*, *exhibition*, *collector*, *artHold*, *fairBooth* | P0; P2 payroll. State artist consignment laws (proceeds held in trust for the artist), sales tax and resale certificates, IRS Form 8300 for cash over $10,000 | unverified | 3 |
+| evChargingOperator | Electric vehicle charging operator: public and fleet chargers at host sites, sessions sold by the kWh or the minute, uptime held to grant terms, roaming with other networks | 457120 (unverified: the NAICS index may place charging stations in 811198; a store or garage that adds chargers stays under its own code) | LLC, C corp | FIN CRM PEOPLE ASSET FIELD SUBS DESK +chargerSites +chargerNetwork +chargingSessions +chargingIncentives +siteEnergy | `common.asset`, `common.place`, `common.agreement`, `business.subscription`, `business.invoice`, `business.payment` | *charger*, *chargerPort*, *chargingSession*, *siteHostAgreement*, *roamingSettlement*, *uptimeReport*, *utilityAccount*, *gridIncentive* | P0; P1 payment cards and driver accounts; P2 payroll. NEVI minimum standards (23 CFR 680: 97% port uptime, data reporting), NIST Handbook 44 and 130 for selling electricity by the kWh, PCI DSS | unverified | 3 |
 
 ## Industry apps
 
@@ -205,7 +214,8 @@ Models: `business.shipment`; missing *refillRequest*, *autoRefill*, *rxDelivery*
 ### +repairTicket
 A customer's item taken in for repair: intake with serial, condition and photos; estimate and authorisation; parts;
 bench work and time; status messages; pickup with payment; warranty. Users: jewelryStore, electronicsStore,
-sportingGoods, vehicleDealer (service), marina, hardwareStore (small engines, screens, sharpening). It is the small
+sportingGoods, vehicleDealer (service), marina, hardwareStore (small engines, screens, sharpening), musicStore (band instruments),
+firearmsDealer (gunsmithing). It is the small
 form of `+repairOrders` (catalog-sectors-71-92.md) and the auto repair "shop floor" of businesses.md; a merge should
 decide whether auto repair's repair order is a subtype.
 
@@ -224,7 +234,7 @@ Models: `business.workEffort.workEffort`, `timeEntry`, `business.invoice.invoice
 ### +usedGoods
 Goods bought from the public and goods taken on consignment: seller identity and hold periods for secondhand dealer
 laws, police report exports, consignment intake with splits, aging markdown schedules, consignor payouts and statements.
-Users: thriftConsignment, jewelryStore, electronicsStore, sportingGoods. Pawn lending is sector 52.
+Users: thriftConsignment, jewelryStore, electronicsStore, sportingGoods, musicStore, firearmsDealer. Pawn lending is sector 52.
 
 Screens:
 - buy counter — transaction entry — pattern: transaction entry
@@ -276,7 +286,7 @@ Models: `business.product.product`, `business.procurement.supplierProduct`; miss
 ### +firearmsBook
 The acquisition and disposition record, tracking of each transfer's ATF Form 4473 and background check result,
 multiple-sale reports, holds and inventory reconciliation. It tracks the process; the form itself stays the
-regulator's (whether an electronic 4473 needs approval is unverified). Users: sportingGoods.
+regulator's (whether an electronic 4473 needs approval is unverified). Users: sportingGoods, firearmsDealer.
 
 Screens:
 - acquisition and disposition book — list report — pattern: list report
@@ -444,7 +454,7 @@ Models: `business.shipment`; missing *flatbedLoad*, *bundleTag*, *billOfLading*,
 The B2B order desk: customer price lists and contracts, credit limits and holds, orders by phone, rep or portal,
 standing orders, backorders and substitutions, quotes, rebates, a customer reorder portal and statements. Users:
 foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, consumerGoodsWholesaler, importExportTrader,
-steelServiceCenter, productManufacturer, buildingMaterialsDistributor, `apparelMaker`.
+steelServiceCenter, productManufacturer, buildingMaterialsDistributor, `apparelMaker`, `beerWineDistributor`, `chemicalDistributor`.
 
 Screens:
 - order entry — transaction entry — pattern: transaction entry
@@ -466,7 +476,7 @@ Receiving against orders and advance ship notices, putaway to bins, replenishmen
 cycle counts, lots and serials on scanner screens; for a 3PL, client accounts with storage and handling charges.
 Users: foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, steelServiceCenter, productManufacturer,
 buildingMaterialsDistributor, warehouse3pl,
-onlineStore (larger).
+onlineStore (larger), beerWineDistributor, chemicalDistributor.
 
 Screens:
 - receiving — mobile task — pattern: mobile task
@@ -525,7 +535,7 @@ Models: `business.shipment.shipment`, `shipmentItem`, `business.invoice.invoice`
 Ad hoc jobs (deliveries, pickups, tows, service runs) assigned to drivers and vehicles on a board and a map, ETAs, a
 driver's phone screen with status, photos and signature proof of delivery, customer notices. Users: florist,
 gardenCenter, furnitureStore, autoPartsStore, fuelDealer, foodDistributor, durableGoodsDistributor, truckingCompany,
-courierDelivery, movingCompany, towingCompany, `junkRemoval`. `+routeService` (catalog-sectors-56-62.md) covers recurring stops on
+courierDelivery, movingCompany, towingCompany, `junkRemoval`, `beerWineDistributor`, `chemicalDistributor`. `+routeService` (catalog-sectors-56-62.md) covers recurring stops on
 fixed routes; `+emsRun` reuses the same board.
 
 Screens:
@@ -661,7 +671,8 @@ Models: `business.humanResources`; missing *driverApplication*, *employmentVerif
 Motor carrier compliance: driver qualification files, licence and medical certificate expiry, drug and alcohol testing
 and Clearinghouse queries, hours of service imported from ELD providers with violations, vehicle inspection reports
 and defects, roadside inspections, IFTA mileage and fuel by jurisdiction, IRP and UCR. It builds on LOG's credentials.
-Users: truckingCompany, movingCompany, towingCompany, fuelDealer, foodDistributor, limoAndCharter, schoolBusContractor, `wasteHauler`.
+Users: truckingCompany, movingCompany, towingCompany, fuelDealer, foodDistributor, limoAndCharter, schoolBusContractor, `wasteHauler`,
+`beerWineDistributor`, `chemicalDistributor`.
 Air charter uses `+flightOps`.
 
 Screens:
@@ -961,7 +972,7 @@ Goods coming into a store and going back to vendors: purchase orders and direct 
 case against the invoice, short, damaged and wrong items noted for credit, vendor credits chased until paid, returns to
 vendor under an authorisation number, and invoice cost changes that move the retail price. Users: `retailShop`,
 `clothingBoutique`, `hardwareStore`, `liquorStore`, `convenienceStore`, `furnitureStore`, `groceryStore`,
-`gardenCenter`, `petStore`.
+`gardenCenter`, `petStore`, `musicStore`, `firearmsDealer`, `bridalShop`, `tireShop`.
 - deliveries due today by vendor — worklist — pattern: worklist
 - check-in case by case against the invoice — mobile task — missing
 - shorts, damages and credits owed — list report — pattern: list report
@@ -976,7 +987,7 @@ Models: `business.procurement`, `business.inventory.movement`, `business.product
 Where stock goes missing: cycle counts by section, the annual physical count, damage, spoilage, theft and internal-use
 write-offs with a reason, shrink by department against its target, theft incident reports with photos, and high-shrink
 items to lock up or move. Users: `retailShop`, `clothingBoutique`, `hardwareStore`, `liquorStore`, `convenienceStore`,
-`furnitureStore`, `groceryStore`, `gardenCenter`, `petStore`.
+`furnitureStore`, `groceryStore`, `gardenCenter`, `petStore`, `musicStore`, `firearmsDealer`.
 - cycle count by section — mobile task — has: `business.inventory.countSheet`
 - write-off with a reason — transaction entry — pattern: transaction entry
 - shrink by department against target — analytical list — pattern: analytical list
@@ -991,7 +1002,7 @@ Models: `business.inventory`, `business.inventory.movement`; missing *countSessi
 A store's own loyalty and stored value: members found by phone number, points and punch cards (buy twelve bags, get one
 free), tiers and rewards, birthday offers, gift cards sold and redeemed, store credit from returns, and the liability of
 unredeemed balances. Users: `retailShop`, `clothingBoutique`, `hardwareStore`, `liquorStore`, `convenienceStore`,
-`groceryStore`, `gardenCenter`, `petStore`.
+`groceryStore`, `gardenCenter`, `petStore`, `musicStore`, `firearmsDealer`.
 - members and their points — list report — pattern: list report
 - member with purchases and rewards — object page — has: `business.customerRelationship.customerOverview`
 - frequent buyer programs by vendor — create and edit form — pattern: create and edit form
@@ -1006,7 +1017,7 @@ Models: `retail.loyalty`, `business.customerRelationship`, `business.pricing.pro
 Items a customer orders that the store does not stock: the request with vendor and part, style or ISBN, a deposit, the
 order placed with the vendor, the arrival and the customer told, pickup or delivery against the balance, and orders left
 uncollected. Custom upholstery takes fabric and finish choices. Users: `retailShop` (books and preorders),
-`clothingBoutique`, `hardwareStore`, `liquorStore`, `furnitureStore`, `gardenCenter`, `petStore`.
+`clothingBoutique`, `hardwareStore`, `liquorStore`, `furnitureStore`, `gardenCenter`, `petStore`, `musicStore`, `firearmsDealer`.
 - special order with a deposit — create and edit form — pattern: create and edit form
 - special orders by status — kanban — has: `business.order.ordersBoard`
 - to order from vendors — worklist — pattern: worklist
@@ -1021,7 +1032,7 @@ Models: `business.order.order`, `business.payment.payment`, `business.procuremen
 Cash at the registers: opening floats, safe drops during a shift, the closing count by denomination, over and short by
 cashier, the safe count and the bank deposit, and voids, no-sales and refunds by cashier for review. Users:
 `retailShop`, `clothingBoutique`, `hardwareStore`, `liquorStore`, `convenienceStore`, `furnitureStore`, `groceryStore`,
-`gardenCenter`, `petStore`.
+`gardenCenter`, `petStore`, `musicStore`, `firearmsDealer`, `bridalShop`, `tireShop`.
 - open and close a till — mobile task — pattern: mobile task
 - safe drops in a shift — transaction entry — pattern: transaction entry
 - over and short by cashier — analytical list — pattern: analytical list
@@ -1047,7 +1058,8 @@ Models: `business.product`, `common.place`; missing *planogram*, *fixture*, *res
 ### +storeEvents
 Events that bring people into a store: author signings, game nights and tournaments, wine tastings, trunk shows,
 gardening workshops, adoption days and puppy classes, with tickets or RSVPs, capacity, vendor partners, and the sales
-made at each event. Users: `retailShop`, `clothingBoutique`, `liquorStore`, `gardenCenter`, `petStore`.
+made at each event. Users: `retailShop`, `clothingBoutique`, `liquorStore`, `gardenCenter`, `petStore`, `musicStore` (clinics and
+recitals), `bridalShop` (trunk shows).
 - in-store events — calendar — has: `common.event.eventCalendar`
 - event with tickets or RSVPs — object page — pattern: object page
 - attendees and check-in — list report — pattern: list report
@@ -1090,7 +1102,7 @@ Models: `business.customerRelationship`, `business.invoice`, `business.pricing`;
 Products the law limits by age or licence: the restricted item list with its rule (tobacco and vapes at 21, alcohol,
 spray paint, butane and knives by state, restricted-use pesticides to licensed applicators), ID scans with the result
 kept and the image not, refusals and manager overrides, seller training and its expiry, and compliance checks by police
-or the state. Users: `liquorStore`, `convenienceStore`, `groceryStore`, `hardwareStore`, `gardenCenter`.
+or the state. Users: `liquorStore`, `convenienceStore`, `groceryStore`, `hardwareStore`, `gardenCenter`, `firearmsDealer` (ammunition and handgun ages).
 - restricted items and their rules — list report — has: `universal.rule.decisionTableEditor`
 - ID check at the register — mobile task — missing
 - refusals and overrides — list report — pattern: list report
@@ -1142,7 +1154,7 @@ Models: `business.product` (variant), `business.procurement`, `business.pricing.
 ### +clienteling
 The salesperson's book of customers: sizes, styles, rooms and past purchases, wish lists, notes from fittings and design
 visits, follow-ups after a sale, new arrivals sent to the clients they suit, and styling and design appointments. Users:
-`clothingBoutique`, `furnitureStore`.
+`clothingBoutique`, `furnitureStore`, `bridalShop`.
 - my clients — list report — pattern: list report
 - client with sizes and purchases — object page — has: `business.customerRelationship.customerOverview`
 - follow-ups due — worklist — pattern: worklist
@@ -1413,7 +1425,564 @@ line review decks, and each principal's history with the agency. Users: `manufac
 
 Models: `business.order`, `common.agreement`; missing *salesReport*, *posReport*, *salesForecast*, *lineReview*.
 
+### +instrumentRentals
+Band and orchestra instruments rented by the month, mostly to students: the rent-to-own contract with its monthly rate,
+equity credited toward purchase, the optional maintenance and damage plan, card or bank autopay, buyouts and early
+purchase discounts, returns and exchanges for a size up, and past-due accounts recovered or sent to collection. Users:
+`musicStore`.
+- rental contract signed by a parent — wizard — has: `universal.composed.wizard`
+- rental accounts with equity to date — list report — pattern: list report
+- autopay failures and past due — worklist — pattern: worklist
+- buyout quote and early purchase — create and edit form — has: `business.pricing.priceSimulator`
+- returns, exchanges and size-ups — transaction entry — pattern: transaction entry
+- rental revenue and equity owed — report — pattern: report
+
+Models: `common.agreement.agreement`, `business.subscription`, `business.payment.payment`; missing *rentToOwnContract*,
+*rentalEquity*, *maintenancePlan*, *rentalReturn*, *buyoutQuote*.
+
+### +schoolBandPrograms
+Selling to school music programs: schools and their band and orchestra directors, the instrument and book list per
+school and grade, rental nights at the start of the year, the educational rep's weekly school route that delivers
+rentals, picks up repairs and takes orders, and school purchase orders and bids. Users: `musicStore`.
+- schools and directors — list report — has: `common.party.directory`
+- instrument and book list by school and grade — object page — pattern: object page
+- rental night sign-ups — calendar — has: `common.event.eventCalendar`
+- the rep's school route this week — map — has: `business.shipment.deliveryMap`
+- school purchase orders and bids — list report — pattern: list report
+
+Models: `common.party`, `business.order.order`, `common.event.event`; missing *schoolAccount*, *bandDirector*,
+*bandInstrumentList*, *schoolRouteStop*, *schoolBid*.
+
+### +rentalInstrumentPool
+The instruments kept for rental: each by serial with its make and grade (new, rerent, second rerent), times rented,
+refurbishment between renters (pads, cleaning, sanitising) and its cost, the pool needed by instrument before rental
+season, and instruments retired or sold used. Users: `musicStore`.
+- rental pool by instrument and grade — list report — has: `common.asset.register`
+- instrument with rental and repair history — object page — has: `common.asset.assetHistory`
+- refurbishment queue before re-rent — kanban — has: `business.workEffort.taskBoard`
+- pool needed for rental season — analytical list — pattern: analytical list
+- instruments retired and sold used — list report — pattern: list report
+
+Models: `common.asset.asset`, `assetEvent`, `business.inventory`; missing *rentalInstrument*, *rentalGrade*,
+*refurbishment*, *poolForecast*.
+
+### +fflCompliance
+The licence's duties beyond the bound book: the federal firearms licence and any special occupational tax renewed, the
+ATF compliance inspection with its findings and the answers sent, theft and loss reports, trace requests answered by
+their deadline, transfers in for guns bought online with the selling licensee's copy of the licence kept, and the
+records sent to ATF when the business closes. `+firearmsBook` keeps the acquisition and disposition record and each
+Form 4473. Users: `firearmsDealer`.
+- licences and renewals — list report — has: `industry.publicSector.license.licenseList`
+- inspection findings and answers — worklist — pattern: worklist
+- theft and loss report — create and edit form — pattern: create and edit form
+- trace requests due — worklist — pattern: worklist
+- transfers in for online sales — list report — pattern: list report
+- licensee copies on file — library — has: `common.document.library`
+
+Models: `industry.publicSector.license`, `common.document`; missing *fflLicence*, *complianceInspection*,
+*theftLossReport*, *traceRequest*, *transferIn*.
+
+### +nfaTransfers
+Suppressors, short-barreled rifles and machine guns under the National Firearms Act: dealer-to-dealer transfers in,
+Form 4 applications for customers with fingerprints and photos, trusts and their responsible persons, the months-long
+wait tracked by application, the item held until the tax stamp is approved, and the customer told. Users:
+`firearmsDealer`.
+- NFA items in stock — list report — pattern: list report
+- Form 4 application — wizard — has: `universal.composed.wizard`
+- applications waiting by days pending — worklist — pattern: worklist
+- trust with responsible persons — object page — pattern: object page
+- approved stamps ready for pickup — worklist — pattern: worklist
+
+Models: `business.inventory`, `common.party`; missing *nfaItem*, *nfaApplication* (sensitive), *gunTrust*,
+*responsiblePerson* (sensitive), *taxStamp*.
+
+### +gunRange
+The indoor range: lanes booked by the hour or walked in, waivers and range rules signed before shooting, memberships
+with lane time, rental guns with ammunition bought at the range, range safety officers on each shift, and lead
+exposure: air and blood lead monitoring for staff, cleaning logs and ventilation checks. Users: `firearmsDealer`.
+- lanes now and booked — calendar — has: `universal.screen.booking`
+- check-in with waiver and range rules — mobile task — pattern: mobile task
+- rental guns out on lanes — list report — has: `common.asset.register`
+- range safety officers by shift — calendar — pattern: calendar
+- lead monitoring and cleaning log — list report — has: `science.measurement.seriesTable`
+- ventilation checks — checklist — pattern: checklist
+
+Models: `common.asset`, `business.subscription`, `common.agreement`; missing *rangeLane*, *laneBooking*, *rangeWaiver*,
+*bloodLeadResult* (sensitive), *ventilationCheck*.
+
+### +supplierBrands
+The brands a distributor holds: the distribution agreement with each brewer, winery and importer, the territory and
+accounts each covers, state franchise law protections and terminations, state brand and label registrations before a
+product ships, supplier-funded programs and their claims, and depletion reports sent to suppliers each month. Users:
+`beerWineDistributor`.
+- suppliers and distribution agreements — list report — has: `common.agreement.agreementsList`
+- territory by brand — map — has: `common.place.placeMap`
+- brand registrations by state — list report — has: `industry.publicSector.license.licenseList`
+- supplier programs and claims — worklist — pattern: worklist
+- depletion report to a supplier — report — has: `universal.docs.report`
+
+Models: `common.agreement`, `business.product`; missing *brandFranchise*, *territory*, *brandRegistration*,
+*supplierProgram*, *depletionReport*.
+
+### +wholesalePricePostings
+Prices to retailers under state rules: the monthly price posting filed with the state and held for its period, the
+quantity discounts the posting allows, retailer licences checked before a sale, the credit law that puts a retailer on
+cash only when an invoice runs past its days, and the cash-only list shared with the state. `+liquorBuying` is the
+retailer's side of the same postings. Users: `beerWineDistributor`.
+- price posting for next month — transaction entry — has: `business.pricing.priceListGrid`
+- postings filed and in force — list report — pattern: list report
+- retailer licences and expiry — list report — has: `industry.publicSector.license.licenseList`
+- retailers past their credit days — worklist — pattern: worklist
+- cash-only list — list report — pattern: list report
+
+Models: `business.pricing.priceList`, `business.invoice`; missing *pricePosting*, *postingPeriod*, *retailerLicence*,
+*creditLawStatus*.
+
+### +presellRoutes
+Reps who sell ahead of the truck: each rep's accounts by day, the visit with the order taken on a handheld, shelf and
+cooler checks, displays and cold box placements, chain resets and features, and what each account bought against last
+year. Users: `beerWineDistributor`.
+- my accounts today — mobile task — pattern: mobile task
+- order at the account — transaction entry — pattern: transaction entry
+- displays and placements with photos — gallery — has: `common.media.gallery`
+- chain resets and features — calendar — pattern: calendar
+- account sales against last year — analytical list — pattern: analytical list
+
+Models: `business.customerRelationship`, `business.order.order`; missing *repRoute*, *accountVisit*,
+*displayPlacement*, *chainReset*.
+
+### +kegFleet
+Kegs as returnable assets: kegs out by account, deposits charged and credited, empties picked up against full ones
+delivered, kegs lost or held too long, keg ownership by brewer, and draft line cleaning for accounts where the state
+lets the distributor do it. Users: `beerWineDistributor`.
+- kegs out by account — list report — pattern: list report
+- keg deposit ledger — transaction entry — pattern: transaction entry
+- empty kegs to pick up — worklist — pattern: worklist
+- kegs missing and aged — analytical list — pattern: analytical list
+- draft line cleanings — calendar — pattern: calendar
+
+Models: `common.asset`, `business.payment`; missing *keg*, *kegDeposit*, *kegMovement*, *lineCleaning*.
+
+### +distributorExcise
+The state's reports: excise tax returns by month from gallons sold by product class, sales to retailers and to other
+wholesalers, out-of-state and exempt sales, the state's monthly wholesaler report, and the records the TTB wholesaler
+permit requires. `+excise` (catalog-sectors-11-33.md) is the producer's federal return. Users:
+`beerWineDistributor`.
+- excise return for a month — wizard — has: `universal.composed.wizard`
+- gallons by class and state — analytical list — pattern: analytical list
+- exempt and out-of-state sales — list report — pattern: list report
+- filings and due dates — calendar — has: `industry.legal.filing.deadlineCalendar`
+- permit and licence records — library — has: `common.document.library`
+
+Models: `business.tax`, `common.document`; missing *exciseReturn*, *gallonageByClass*, *exemptSale*.
+
+### +tireQuotes
+Selling tires: the size from the plate or the sidewall, load and speed ratings, good, better and best options across
+brands with mounting, balancing, valve stems, TPMS service and disposal fees in the price, the quote texted to the
+customer, and stock across the shop and the distributor's warehouse with same-day delivery. Users: `tireShop`.
+- tire size and vehicle lookup — create and edit form — has: `universal.collection.form`
+- good, better and best options — card list — has: `business.product.catalogGrid`
+- tire quote with fees — document view — has: `business.invoice.printableInvoice`
+- stock here and at the distributor — list report — has: `business.inventory.stockList`
+- tire quotes not yet sold — worklist — pattern: worklist
+
+Models: `business.product.product`, `business.pricing.priceQuote`, `business.inventory`; missing *tireSize*,
+*tireFitment*, *tireFeeLine*.
+
+### +tireRegistrations
+The tire identification number of each tire sold, registered with the maker as federal rules require of independent
+dealers (the registration form given or the number sent electronically), recall lookups by number, customers to contact
+under a recall, and tires too old by their DOT date to sell. Users: `tireShop`.
+- tire numbers captured at mounting — mobile task — missing
+- registrations to send — worklist — pattern: worklist
+- recall lookup by tire number — list report — pattern: list report
+- customers under a recall — list report — has: `common.party.directory`
+- aged tires by DOT date — analytical list — pattern: analytical list
+
+Models: `business.product`, `business.inventory`; missing *tireIdentificationNumber*, *tireRegistration*, *tireRecall*.
+
+### +tireWarranties
+Road hazard plans sold with tires and the claims against them, maker mileage warranties prorated by tread left,
+adjustment claims sent to the maker with the tire held for inspection, and credits received. Users: `tireShop`.
+- road hazard plans sold — list report — pattern: list report
+- adjustment with tread depth — create and edit form — pattern: create and edit form
+- adjustment claims to makers — worklist — pattern: worklist
+- tires held for the maker's inspection — list report — pattern: list report
+- credits received against claims — report — pattern: report
+
+Models: `common.agreement`, `business.invoice`; missing *roadHazardPlan*, *tireAdjustment*, *treadDepthReading*,
+*makerCredit*.
+
+### +tireHotel
+Seasonal tire storage: winter and summer sets stored for customers, each set tagged with its rack, tread depth and
+condition, the changeovers booked each spring and autumn, storage fees billed per season, and sets left unclaimed.
+Users: `tireShop`.
+- stored sets by rack — hierarchy view — has: `common.place.placeTree`
+- set with tread and photos — object page — pattern: object page
+- changeover season bookings — calendar — has: `universal.screen.booking`
+- storage fees by season — list report — has: `business.invoice.invoicesList`
+- unclaimed sets — worklist — pattern: worklist
+
+Models: `common.place`, `business.invoice`; missing *storedTireSet*, *rackLocation*, *changeoverBooking*.
+
+### +scrapTires
+Used tires leaving the shop: the state tire fee collected on each new tire and remitted, scrap tires counted into the
+trailer, the registered hauler's manifest signed at each pickup, casings sold for retreading, and the annual report to
+the state. `+shopCompliance` keeps the shop's other waste manifests. Users: `tireShop`.
+- tire fees collected and remitted — report — pattern: report
+- scrap pickup with the hauler's manifest — create and edit form — has: `common.agreement.signaturePanel`
+- manifests by hauler — list report — pattern: list report
+- casings sold for retreading — list report — pattern: list report
+- annual scrap tire report — document view — has: `universal.docs.report`
+
+Models: `business.tax`, `business.shipment`; missing *tireFee*, *scrapTireManifest*, *casingSale*.
+
+### +sdsLibrary
+Safety data sheets: an SDS for each product in the GHS format, from the maker or written for the distributor's own
+blends and repacks, sent to each customer with the first shipment and again when revised, the record of what was sent
+to whom, and GHS labels printed for drums, totes and pails. Users: `chemicalDistributor`.
+- safety data sheets by product — library — has: `common.document.library`
+- SDS for a blend — create and edit form — has: `common.document.editor`
+- revisions to send to customers — worklist — pattern: worklist
+- SDS sent by customer — list report — pattern: list report
+- GHS container labels — document view — has: `common.asset.labelPrint`
+
+Models: `common.document`, `business.product`; missing *safetyDataSheet*, *sdsRevision*, *sdsDistribution*, *ghsLabel*.
+
+### +hazmatShipping
+Hazardous materials on the road: each product's UN number, hazard class and packing group, shipping papers with
+emergency response information, placards for the load, segregation of mixed loads, hazmat training for each employee
+every three years, and the PHMSA registration. Users: `chemicalDistributor`.
+- hazmat data by product — list report — pattern: list report
+- shipping papers for a load — document view — pattern: document view
+- load segregation and placards — checklist — pattern: checklist
+- hazmat training by employee — list report — has: `industry.publicSector.license.licenseList`
+- PHMSA registration and renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+
+Models: `business.shipment`, `business.product`; missing *hazmatClassification*, *hazmatShippingPaper*,
+*placardRequirement*, *hazmatTraining*.
+
+### +chemicalRepack
+Repackaging and blending: bulk chemicals from railcars and tankers drawn into drums, totes and pails, blends made to a
+formula, each batch with its lot, the quality checks and the certificate of analysis sent with it, and yields and
+losses. Users: `chemicalDistributor`.
+- repack and blend orders — kanban — has: `industry.manufacturing.productionRun.runBoard`
+- batch record with lot — object page — has: `industry.manufacturing.productionRun.runDetail`
+- quality checks by batch — list report — has: `industry.manufacturing.qualityInspection.resultList`
+- certificate of analysis — document view — pattern: document view
+- yields and losses by product — analytical list — pattern: analytical list
+
+Models: `business.inventory`, `business.product`; missing *repackBatch*, *blendFormula*, *certificateOfAnalysis*,
+*batchYield*.
+
+### +chemicalRegulatory
+Rules that follow chemicals: DEA List I chemicals with buyer checks, suspicious order reports and records; end-use
+statements for regulated and export-controlled products; TSCA import certifications; the EPCRA Tier II report of what
+was stored on site each year; and customer licences and permits checked before a sale. Users: `chemicalDistributor`.
+- regulated products and their rules — list report — has: `universal.rule.decisionTableEditor`
+- orders held for review — worklist — has: `universal.rule.approvalInbox`
+- end-use statements on file — library — has: `common.document.library`
+- suspicious order reports — list report — pattern: list report
+- Tier II report for the year — wizard — has: `universal.composed.wizard`
+
+Models: `common.document`, `business.order`; missing *regulatedChemicalRule*, *endUseStatement*,
+*suspiciousOrderReport*, *tierTwoReport*, *customerPermit*.
+
+### +containerReturns
+Returnable containers: totes, drums and cylinders out at customers by serial, deposits charged and refunded, pickups of
+empties, cleaning and inspection before refill with each container's retest date, and containers lost or overdue billed
+to the customer. Users: `chemicalDistributor`.
+- containers out by customer — list report — has: `common.asset.register`
+- container with fills and retests — object page — has: `common.asset.assetHistory`
+- empty totes and drums to pick up — worklist — pattern: worklist
+- cleaning and inspection before refill — checklist — pattern: checklist
+- overdue and lost containers — analytical list — pattern: analytical list
+
+Models: `common.asset`, `business.payment`; missing *returnableContainer*, *containerDeposit*, *containerRetest*.
+
+### +vendingMachines
+Each machine and what is in it: machines by type and serial with their location, coils and columns with the product
+and price in each, the cashless reader and its telemetry, DEX reads of sales and errors, faults and service calls,
+calorie disclosures for the products shown, and machines refurbished or moved. Users: `vendingOperator`.
+- machines by location — list report — has: `common.asset.register`
+- machine with coils and prices — object page — pattern: object page
+- telemetry faults and sold-out coils — worklist — pattern: worklist
+- machine service and move history — list report — has: `common.asset.assetHistory`
+- price change across machines — transaction entry — has: `business.pricing.priceListGrid`
+- calorie signs by machine — document view — has: `common.asset.labelPrint`
+
+Models: `common.asset.asset`, `business.product`; missing *vendingMachine*, *machineColumn*, *dexRead*, *cashlessReader*.
+
+### +vendingRoutes
+Servicing machines on routes: routes by driver and day, the pre-kit picked in the warehouse from what telemetry says
+each machine needs, the stop with fill counts, products pulled past their date, cleaning, and the van's stock. Users:
+`vendingOperator`.
+- routes by driver and day — calendar — pattern: calendar
+- pre-kit by machine — worklist — has: `business.shipment.pickPackList`
+- the stop: fill, pull and clean — mobile task — pattern: mobile task
+- route map for today — map — has: `business.shipment.deliveryMap`
+- van stock — list report — has: `business.inventory.stockList`
+
+Models: `business.inventory`, `business.shipment`; missing *vendingRoute*, *routeVisit*, *preKit*, *productPull*.
+
+### +vendingLocations
+The places that host machines: location accounts with their contacts, the placement agreement and its commission rate,
+commission statements and payments each month, new locations from lead to install, and locations that lose money.
+Users: `vendingOperator`.
+- host locations — list report — has: `common.party.directory`
+- placement agreement — document view — has: `common.agreement.signaturePanel`
+- commission statements — list report — has: `business.payment.payoutSchedule`
+- new locations to install — kanban — has: `business.customerRelationship.pipelineBoard`
+- profit by location — analytical list — pattern: analytical list
+
+Models: `common.agreement`, `business.payment.payout`, `common.place`; missing *hostLocation*, *placementAgreement*,
+*locationCommission*.
+
+### +vendingCollections
+The cash in the machines: coin and bill collections by machine, counted in the count room against DEX sales, cashless
+settlements from the processor, variances by machine and driver, and the bank deposit. `+laundryCollections`
+(catalog-sectors-71-92.md) does the same for a laundromat; a merge should decide whether one app serves both. Users:
+`vendingOperator`.
+- collections by machine — transaction entry — pattern: transaction entry
+- count room against DEX sales — reconciliation — pattern: reconciliation
+- cashless settlements — list report — has: `business.payment.paymentsList`
+- variances by machine and driver — analytical list — pattern: analytical list
+- deposits against the bank — report — has: `business.accounting.bankReconciliation`
+
+Models: `business.payment`, `business.accounting`; missing *cashCollection*, *countRoomCount*, *cashlessSettlement*,
+*collectionVariance*.
+
+### +microMarkets
+Unattended markets in break rooms: the self-checkout kiosk, the market's layout and fixtures, fresh food with use-by
+dates, shrink found at each visit's count, and theft reports from the cameras. Users: `vendingOperator`.
+- markets and kiosks — list report — pattern: list report
+- market layout with fixtures — drawing — missing
+- fresh food by use-by date — worklist — pattern: worklist
+- count and shrink at a visit — mobile task — has: `business.inventory.countSheet`
+- sales and shrink by market — analytical list — pattern: analytical list
+
+Models: `business.inventory`, `retail.pointOfSale`; missing *microMarket*, *marketKiosk*, *freshItemDate*,
+*marketShrink*.
+
+### +bridalAppointments
+The bride's appointment: booked online with the wedding date, budget, party size and the styles she likes, the stylist
+assigned, gowns pulled before she arrives, gowns tried and favourites noted, the outcome (said yes, coming back, lost),
+and the close rate by stylist. Users: `bridalShop`.
+- bridal appointments by stylist — calendar — has: `universal.screen.booking`
+- bride with wedding date and favourites — object page — has: `business.customerRelationship.customerOverview`
+- gowns to pull before she arrives — worklist — pattern: worklist
+- try-on photos — gallery — has: `common.media.gallery`
+- close rate by stylist — analytical list — pattern: analytical list
+
+Models: `business.customerRelationship`, `common.event`; missing *bridalAppointment*, *gownTryOn*, *appointmentOutcome*.
+
+### +gownOrders
+The gown ordered from the designer: measurements taken and the size chosen from the designer's chart, the order signed
+with its no-cancellation terms and the deposit, the ship date checked against the wedding date with rush fees, the
+arrival inspected, the balance due before alterations, and pickup. Users: `bridalShop`.
+- gown order with size and deposit — create and edit form — pattern: create and edit form
+- signed order terms — document view — has: `common.agreement.signaturePanel`
+- orders by ship date against wedding date — gantt — has: `business.workEffort.gantt`
+- arrived gowns to inspect — worklist — pattern: worklist
+- balances due before alterations — list report — pattern: list report
+
+Models: `business.order.order`, `common.agreement`, `business.payment.payment`; missing *gownOrder*, *measurementSet*,
+*designerSizeChart*, *rushFee*.
+
+### +bridalParties
+Bridesmaids and the wedding party: a party linked to the bride, the dress style and colour chosen, each member's size
+and payment, the order placed when everyone has paid or the deadline passes, members far away ordering by phone, and
+pickups by member. Users: `bridalShop`.
+- wedding parties by order deadline — list report — pattern: list report
+- party with members, sizes and payments — master-detail — pattern: master-detail
+- members not yet paid — worklist — pattern: worklist
+- party order to the designer — transaction entry — pattern: transaction entry
+- pickups by member — checklist — pattern: checklist
+
+Models: `business.order`, `business.payment`; missing *bridalParty*, *partyMemberOrder*.
+
+### +designerLines
+The designers a salon carries: its account with each, sample gowns bought and their cost, minimums to keep a line,
+exclusivity by radius, discontinued styles, trunk shows booked with a designer, and the sample sale that clears old
+samples. Users: `bridalShop`.
+- designers and their terms — list report — has: `common.agreement.agreementsList`
+- sample gowns on the floor — gallery — has: `business.product.catalogGrid`
+- purchases against line minimums — analytical list — pattern: analytical list
+- trunk shows by designer — calendar — has: `common.event.eventCalendar`
+- samples for the sample sale — worklist — pattern: worklist
+
+Models: `common.agreement`, `business.product`, `business.procurement`; missing *designerAccount*, *sampleGown*,
+*lineMinimum*.
+
+### +artInventory
+The works a gallery holds: each artwork with images, title, date, medium, dimensions and edition, owned or consigned,
+its location in the gallery, storage, on loan or out on approval, condition reports, provenance, framing and crating,
+and the price history. `+collections` (catalog-sectors-71-92.md) is a museum's permanent collection. Users:
+`artGallery`.
+- artworks by artist — gallery — has: `common.media.gallery`
+- artwork with provenance and condition — object page — pattern: object page
+- where each work is — map — has: `common.place.placeMap`
+- out on approval and on loan — worklist — pattern: worklist
+- provenance history — report — has: `universal.provenance.historyTimeline`
+
+Models: `business.product`, `business.inventory`, `common.media`; missing *artwork*, *edition*, *provenanceEntry*,
+*conditionReport*, *artworkLocation*.
+
+### +artistConsignments
+The artists a gallery represents: the consignment agreement with its split, term and exclusivity, works received and
+returned with a receipt, sale proceeds held in trust for the artist as state consignment laws require, artist payouts
+within the days the law or the agreement sets, statements, and production costs advanced against sales. Users:
+`artGallery`.
+- represented artists — list report — has: `common.party.directory`
+- consignment agreement — document view — has: `common.agreement.signaturePanel`
+- works received and returned — transaction entry — pattern: transaction entry
+- artist payouts due — worklist — has: `business.payment.payoutSchedule`
+- artist statement — document view — has: `business.invoice.statement`
+
+Models: `common.agreement`, `business.payment.payout`, `common.party`; missing *artistConsignment*, *consignmentReceipt*,
+*artistPayout*, *trustBalance*, *artistAdvance*.
+
+### +galleryExhibitions
+Shows on the walls: the exhibition calendar, the checklist of works with prices, installation and lighting tasks,
+the opening with invitations and RSVPs, the press release and price list, works lent by collectors for the show, and
+sales by exhibition. Users: `artGallery`.
+- exhibition calendar — calendar — has: `common.event.eventCalendar`
+- exhibition checklist with prices — object page — pattern: object page
+- installation tasks — task list — has: `business.workEffort.taskBoard`
+- opening invitations and RSVPs — list report — pattern: list report
+- sales by exhibition — report — pattern: report
+
+Models: `common.event.event`, `participation`, `business.workEffort`; missing *exhibition*, *exhibitionChecklist*,
+*exhibitionLoan*.
+
+### +collectorSales
+Selling to collectors: collectors with their interests and what they own, holds and reserves on works, invoices with
+discounts, sales tax or a resale certificate, payment by installments, shipping and crating, the certificate of
+authenticity, and the resale royalty owed where a law or agreement requires one. Users: `artGallery`.
+- collectors and their interests — list report — has: `common.party.directory`
+- collector with purchases and holds — object page — has: `business.customerRelationship.customerOverview`
+- holds and reserves expiring — worklist — pattern: worklist
+- artwork invoice with installments — create and edit form — has: `business.invoice.printableInvoice`
+- shipping and crating — list report — has: `business.shipment.tracking`
+- certificate of authenticity — document view — pattern: document view
+
+Models: `business.customerRelationship`, `business.invoice`, `business.shipment`; missing *collector*, *artHold*,
+*installmentPlan*, *certificateOfAuthenticity*, *resaleCertificate*.
+
+### +artFairs
+Art fairs: applications with their deadlines and fees, the booth plan and the works chosen for it, shipping, crating and
+insurance to and from the fair, staff and travel, sales and holds made at the fair, and each fair's cost against its
+sales. Users: `artGallery`.
+- fairs and application deadlines — calendar — has: `common.event.eventCalendar`
+- booth plan with works — drawing — has: `common.place.floorPlan`
+- fair shipping and insurance — list report — pattern: list report
+- sales and holds at the fair — transaction entry — pattern: transaction entry
+- fair cost against sales — report — pattern: report
+
+Models: `common.event`, `business.shipment`, `business.budget`; missing *fairApplication*, *fairBooth*, *fairCost*.
+
+### +chargerSites
+Where chargers go: sites from lead to energised, the site host agreement with its revenue share or rent, utility
+service and make-ready work, permits, the installation project, and sites by status on a map. Users:
+`evChargingOperator`.
+- sites by status — map — has: `common.place.placeMap`
+- site from lead to energised — kanban — has: `business.customerRelationship.pipelineBoard`
+- site host agreement — document view — has: `common.agreement.signaturePanel`
+- permits and utility applications — list report — has: `industry.publicSector.permit.permitBoard`
+- installation schedule — gantt — has: `business.workEffort.gantt`
+
+Models: `common.place`, `common.agreement`, `business.project`; missing *chargingSite*, *siteHostAgreement*,
+*makeReadyProject*, *utilityApplication*.
+
+### +chargerNetwork
+The chargers as a fleet: each charger and port with its model, firmware and status from the network over OCPP, faults
+and remote resets, uptime by port against the 97% that grant rules require, technician dispatch and repairs, and the
+uptime report filed with the state. Users: `evChargingOperator`.
+- chargers and ports by status — list report — has: `universal.status.statusBoard`
+- charger with faults and repairs — object page — has: `common.asset.assetHistory`
+- faults to reset or dispatch — worklist — pattern: worklist
+- uptime by port against target — analytical list — pattern: analytical list
+- quarterly uptime report — document view — has: `universal.docs.report`
+
+Models: `common.asset.asset`, `assetEvent`; missing *charger*, *chargerPort*, *chargerFault*, *uptimeReport*.
+
+### +chargingSessions
+Selling the charge: price plans by the kWh, the minute or the session with idle fees, sessions with energy delivered
+and the receipt, members and fleet accounts billed monthly, roaming partners whose drivers charge on the network and
+the settlement with each, and refunds for failed sessions. Users: `evChargingOperator`.
+- sessions today — list report — pattern: list report
+- price plans and idle fees — create and edit form — has: `universal.quantity.rateTable`
+- fleet accounts and monthly bills — list report — has: `business.invoice.invoicesList`
+- roaming settlement by partner — reconciliation — pattern: reconciliation
+- failed sessions to refund — worklist — pattern: worklist
+
+Models: `business.subscription`, `business.invoice`, `business.payment`; missing *chargingSession*, *chargingPricePlan*,
+*roamingPartner*, *roamingSettlement*.
+
+### +chargingIncentives
+Money that pays for chargers: federal and state grants with their milestones and reimbursement claims, utility make-ready
+rebates, low carbon fuel credits earned from the energy dispensed and sold, tax credits by site, and the data each
+program requires reported on time. Users: `evChargingOperator`.
+- grants and programs — list report — has: `common.agreement.agreementsList`
+- reimbursement claim for a milestone — wizard — has: `universal.composed.wizard`
+- fuel credits earned and sold — analytical list — pattern: analytical list
+- program reports due — calendar — has: `industry.legal.filing.deadlineCalendar`
+- incentives by site — report — pattern: report
+
+Models: `common.agreement`, `business.invoice`; missing *gridIncentive*, *grantMilestone*, *fuelCredit*,
+*programReport*.
+
+### +siteEnergy
+Electricity behind the chargers: the utility account and rate for each site, monthly bills with demand charges, load
+management that caps power at peak, solar and batteries where a site has them, and energy cost against session revenue
+by site. Users: `evChargingOperator`.
+- utility accounts and rates — list report — has: `universal.quantity.rateTable`
+- utility bills with demand charges — list report — pattern: list report
+- site load today — report — has: `science.measurement.liveChart`
+- load limits by site — create and edit form — pattern: create and edit form
+- energy cost against revenue — analytical list — pattern: analytical list
+
+Models: `common.place`, `business.invoice`; missing *utilityAccount*, *utilityBill*, *demandCharge*, *loadLimit*.
+
 ## Notes
+- A music store with instrument rentals and repairs (2026-12-13), new row `musicStore`, rents band instruments
+  rent-to-own in `+instrumentRentals`, sells to schools on the rep's route in `+schoolBandPrograms`, keeps the rental
+  fleet in `+rentalInstrumentPool`, repairs in `+repairTicket`, teaches in `+lessons` (catalog-sectors-56-62.md) and
+  takes trade-ins in `+usedGoods`, with the shared retail apps. `retailShop` still lists 459140 for a gear-only shop.
+- A firearms dealer (2026-12-13), new row `firearmsDealer`, keeps its book and 4473s in `+firearmsBook`, its licence,
+  inspections, traces and online-sale transfers in `+fflCompliance`, suppressors and Form 4s in `+nfaTransfers`, its
+  range in `+gunRange`, carry classes in `+classes` (catalog-sectors-71-92.md), gunsmithing in `+repairTicket` and
+  ammunition age checks in `+restrictedSales`, with the shared retail apps. `sportingGoods` stays the general shop
+  that sells some guns.
+- A beer and wine distributor (2026-12-13), new row `beerWineDistributor`, holds brand rights and territories in
+  `+supplierBrands`, files price postings and enforces credit laws in `+wholesalePricePostings`, presells on routes in
+  `+presellRoutes`, tracks kegs in `+kegFleet` and files state excise in `+distributorExcise`, on the shared
+  distributor apps. `foodDistributor` keeps beer and wine as a line of a broadline house.
+- A tire shop (2026-12-13), new row `tireShop`, quotes tires in `+tireQuotes`, registers tire numbers and checks
+  recalls in `+tireRegistrations`, sells road hazard plans and files adjustments in `+tireWarranties`, stores seasonal
+  sets in `+tireHotel` and remits tire fees in `+scrapTires`, with the auto repair apps of catalog-sectors-71-92.md
+  for its service bays.
+- A chemical distributor (2026-12-13), new row `chemicalDistributor`, sends safety data sheets in `+sdsLibrary`,
+  ships under DOT rules in `+hazmatShipping`, repacks and blends in `+chemicalRepack`, screens regulated orders and
+  files Tier II in `+chemicalRegulatory` and tracks totes and drums in `+containerReturns`, on the shared distributor
+  apps and `+traceability` (catalog-sectors-11-33.md).
+- A vending machine operator (2026-12-13), new row `vendingOperator`, keeps machines and telemetry in
+  `+vendingMachines`, services them in `+vendingRoutes`, pays host commissions in `+vendingLocations`, counts cash in
+  `+vendingCollections` and runs break room markets in `+microMarkets`.
+- A bridal shop (2026-12-13), new row `bridalShop`, books brides in `+bridalAppointments`, orders gowns in
+  `+gownOrders`, orders for bridesmaids in `+bridalParties`, manages designers and samples in `+designerLines`, and
+  alters in `+alterations` (catalog-sectors-71-92.md), with `+clienteling`, trunk shows in `+storeEvents` and the
+  shared retail apps.
+- An art gallery or dealer (2026-12-13), new row `artGallery`, keeps works in `+artInventory`, artists and their trust
+  money in `+artistConsignments`, shows in `+galleryExhibitions`, collectors and invoices in `+collectorSales` and
+  fairs in `+artFairs`.
+- An EV charging network operator (2026-12-13), new row `evChargingOperator` under 457120 (the index entry is
+  unverified), builds sites in `+chargerSites`, runs chargers and uptime in `+chargerNetwork`, sells sessions and
+  settles roaming in `+chargingSessions`, claims grants and fuel credits in `+chargingIncentives` and manages power
+  cost in `+siteEnergy`.
+- Not added (2026-12-13), already covered: a bookstore is `retailShop` (459210), a bike shop with service is
+  `sportingGoods`, a boat or RV dealer is `vehicleDealer` (441222, 441210), a propane dealer is `fuelDealer` and a
+  small airport or FBO is `aviationServices`.
 - A gift, book or hobby shop (2026-12-13) is `retailShop`: it receives and returns to vendors in `+storeReceiving`,
   counts and writes off in `+shrinkControl`, runs points and gift cards in `+storeLoyalty`, takes preorders in
   `+specialOrders`, closes tills in `+cashierShifts`, holds signings and game nights in `+storeEvents`, and sells

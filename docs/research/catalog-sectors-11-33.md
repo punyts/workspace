@@ -71,6 +71,15 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | sawmill | Sawmill and planing mill: logs bought by scale, sawn, dried and sold as graded lumber | 321113, 321912 | family, LLC, S corp | FIN INV CRM PEOPLE ASSET LOG SHOP +scaleTickets +productionPlanning +lumberTally +safety +plantMaintenance | `business.inventory`, `business.order`, `business.shipment`, `manufacturing.productionRun`, `common.asset` | *logDeck*, *scaleTicket*, *kilnCharge*, *lumberTally*, *grade*, *timberTract* | P0; P2 payroll. OSHA sawmill standard, grading agency stamps (unverified detail) | 3,399 (2,691 + 708) | 2 |
 | printShop | Commercial print, sign and screen-print shop | 323111, 323113, 339950 | sole, LLC, S corp | FIN INV BUY CRM SHOP PEOPLE +jobQuoting +productionPlanning +proofing | `business.product`, `business.pricing`, `business.order`, `business.inventory`, `manufacturing.workCenter`, `manufacturing.productionRun`, `common.media` | *printSpec* (stock, size, colours, finishing), *proof*, *artFile*, *pressRun*, *installVisit* | P0; P2 payroll. Few: state sign permits for installers, copyright on artwork (warnings) | unverified | 2 |
 | smallBatchMaker | Small-batch consumer goods maker: soap, cosmetics, candles | 325611, 325620, 339999 | sole, LLC | FIN INV BUY SHOP POS CRM +formulation +traceability | `business.product`, `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun`, `science.chemistry.compound` | *formula*, *formulaLine*, *batchTicket*, *ingredientDeclaration*, *adverseEventReport*, *`business.inventory.inventoryLot`* | P0. MoCRA registration, product listing and adverse event records for cosmetics; true soap exempt; candle labelling (unverified) | unverified | 2 |
+| aquacultureFarm | Aquaculture farm: finfish in ponds, raceways or recirculating tanks (catfish, trout, tilapia, baitfish) or shellfish on leased beds (oysters, clams, mussels) | 112511, 112512, 112519 | sole, family farm, LLC | FIN INV PEOPLE LOG ASSET CRM SHOP POS +traceability +wholesaleOrders +fishStock +pondWater +aquaHealth +shellfishBeds | `agriculture.livestock` (`herd` as a lot of fish), `science.taxon` (species), `science.measurement`, `business.inventory`, `business.order`, `common.place`, `common.asset` | *fishLot*, *stockingEvent*, *growthSample*, *feedingRecord*, *waterReading*, *fishTreatment*, *shellfishLease*, *harvestTag* | P0; P2 payroll. State aquaculture and fish health permits, NPDES for larger concentrated aquatic animal production facilities, drugs limited to approved, INAD and extra-label use with withdrawal times, NSSP harvest tags and Vibrio time and temperature controls for shellfish | about 2,900 farms (2018 Census of Aquaculture; unverified) | 2 |
+| metalMine | Small metal or industrial mineral mine with its mill: gold, silver or copper ore, or clay, gypsum, lime, talc and dimension stone (the aggregate quarry is its own row) | 212220, 212230, 212290, 212311, 212323, 212390 | LLC, S corp, C corp | FIN INV BUY PEOPLE ASSET LOG DOCS CRM +safety +scaleTickets +plantMaintenance +mineClaims +mineProduction +millRecovery +mineReclamation +mineTraining | `common.asset`, `common.place`, `common.agreement` (claims and leases), `science.sample`, `science.earth.borehole`, `science.measurement`, `business.inventory`, `business.invoice` | *miningClaim*, *mineShift*, *blastRecord*, *haulCycle*, *oreBlock*, *assay*, *millShift*, *concentrateShipment*, *smelterSettlement*, *reclamationBond*, *mineTrainingRecord* | P0; P2 payroll. MSHA Parts 46, 48 and 50 (training, accident reports, quarterly employment), BLM claim maintenance fees and Plan of Operations on federal land, state reclamation bonds, NPDES and tailings dam inspections, SEC S-K 1300 if public | unverified | 3 |
+| powerProducer | Independent power producer owning and running solar, wind and battery farms, selling power under PPAs, to community solar subscribers or into the wholesale market | 221114, 221115 | LLC (project companies), partner, C corp | FIN ASSET LOG DOCS PEOPLE FIELD BUY CRM SUBS +safety +generationFleet +powerOfftake +renewableSiteOM +projectLandLeases +gridCompliance | `common.asset`, `common.place`, `common.agreement`, `science.measurement`, `business.invoice`, `business.subscription`, `business.workEffort` | *generationSite*, *generatingUnit* (inverter, turbine, battery), *meterInterval*, *curtailmentEvent*, *ppaContract*, *settlementStatement*, *recTransfer*, *subscriberCredit*, *landLease*, *decommissioningBond* | P1 (community solar subscribers); P2 payroll. FERC QF or market-based rate filings and Electric Quarterly Reports, NERC registration above size thresholds, ISO or RTO market rules, interconnection agreement duties, eagle take and wildlife monitoring for wind, decommissioning bonds | unverified | 3 |
+| gasUtility | Natural gas distribution utility: a municipal, district or small private system with mains, services, meters, odorization, leak surveys and customer billing | 221210 | district, coop, LLC, C corp | FIN CRM FIELD ASSET LOG MAIL DESK PEOPLE INV +meterBilling +meetings +safety +gasLeakSurvey +gasIntegrity +gasQualification +gasEmergency +gasSupply | `common.asset`, `common.place`, `business.invoice`, `business.payment`, `business.customerRelationship`, `business.workEffort`, `science.measurement` | *serviceLocation*, *meter*, *gasMain*, *gasService*, *leakReport*, *odorantReading*, *cathodicReading*, *dimpThreat*, *coveredTask*, *operatorQualification*, *odorCall*, *gasPurchase*, *cityGateVolume* | P1 (customer accounts); P2 payroll. PHMSA 49 CFR 191 and 192 (leak surveys, DIMP, operator qualification, annual and incident reports, public awareness), Part 199 drug and alcohol testing, state commission rates and purchased gas adjustments if private | unverified | 3 |
+| supplementMaker | Dietary supplement or small pharmaceutical manufacturer under GMP: capsules, tablets, powders and liquids for its own brand or as a contract manufacturer | 325412, 325411, 311999 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE LOG DOCS ASSET +formulation +productionPlanning +traceability +quality +qualitySystem +plantMaintenance +mfgCosting +materialFlow +wholesaleOrders +batchRecords +specTesting +gmpRooms +gmpRegulatory | `business.product`, `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `science.chemistry.compound`, `science.sample`, `common.document` | *masterRecord*, *batchRecord*, *batchStep*, *specification*, *identityTest*, *stabilityPull*, *retainSample*, *cleaningLog*, *envMonitoringResult*, *adverseEventReport* (sensitive), *facilityRegistration* | P1 (adverse event reports carry consumer health data); P2 payroll. 21 CFR 111 for supplements or 21 CFR 210 and 211 for drugs, FDA facility registration and drug listing, serious adverse event reports within 15 business days, structure-function claim notices | unverified | 2 |
+| beverageBottler | Soft drink and bottled water plant: sodas, waters, juices and energy drinks bottled or canned for its own brands and as a co-packer, often with route delivery | 312111, 312112 | LLC, S corp, family | FIN INV BUY CRM PEOPLE LOG ASSET +formulation +productionPlanning +foodSafety +traceability +qualitySystem +plantMaintenance +mfgCosting +wholesaleOrders +warehouseOps +bottlingLines +sourceWater +syrupRoom +beverageRoutes | `business.product`, `business.inventory`, `business.order`, `business.shipment`, `manufacturing.productionRun`, `manufacturing.workCenter`, `science.sample`, `science.measurement` | *lineRun*, *fillCheck*, *changeover*, *waterSource*, *sourceWaterTest*, *syrupBatch*, *brixReading*, *deliveryRoute*, *routeSettlement*, *containerDeposit*, *coolerPlacement* | P0; P2 payroll. FDA food facility registration and FSMA preventive controls, bottled water rules (21 CFR 129 and 165.110) with source and finished water testing, state bottle deposit reports, DOT rules for route trucks | unverified | 2 |
+| coffeeRoaster | Coffee roaster: buys green coffee, roasts and packs it for cafes, grocers and offices on wholesale accounts, online and by subscription, often with its own cafe | 311920 | sole, LLC, S corp | FIN INV BUY CRM SHOP SUBS POS PEOPLE LOG +foodSafety +traceability +productionPlanning +mfgCosting +wholesaleOrders +greenCoffee +roastProfiles +roastSchedule +cafeAccounts | `business.product`, `business.inventory`, `business.procurement`, `business.order`, `business.subscription`, `manufacturing.productionRun`, `science.measurement` | *greenLot*, *greenContract*, *cuppingScore*, *roastProfile*, *roastBatch*, *packRun*, *cafeEquipmentLoan*, *equipmentServiceVisit* | P0; P2 payroll. FDA food facility registration (many roasters are small or qualified facilities), labelling, organic and fair trade certification records | unverified | 2 |
+| restorationContractor | Water, fire and mold damage restoration contractor: emergency mitigation and drying, smoke and mold cleanup, contents packout and the rebuild, mostly paid by property insurers | 238990, 562910 | sole, LLC, S corp, franchise | FIN CRM FIELD WORK INV DOCS PEOPLE ASSET LOG +estimating +jobCosting +tradePermits +safety +renovationCompliance +lossIntake +dryingLogs +restorationClaims +contentsPackout +moldRemediation | `business.workEffort`, `business.invoice`, `business.customerRelationship`, `business.project`, `common.asset` (drying equipment), `common.media`, `industry.insurance.claim`, `science.measurement` | *lossAssignment*, *dryingChamber*, *moistureReading*, *equipmentPlacement*, *claimEstimate*, *claimSupplement*, *contentsItem*, *packoutBox*, *moldProtocol*, *clearanceTest* | P1 (claim and policy numbers, homeowner details); P2 payroll. State mold assessor and remediator licences where they exist, EPA RRP for pre-1978 homes, asbestos survey before demolition, IICRC S500 and S520 as the trade's standard of care, assignment of benefits rules by state | unverified | 2 |
+| poolBuilder | Swimming pool builder: concrete, fibreglass and vinyl in-ground pools and spas designed, permitted, built in phases with subs, started up and handed to service | 238990 | sole, LLC, S corp | FIN CRM WORK FIELD DOCS PEOPLE INV +estimating +jobCosting +progressBilling +tradePermits +selections +subcontractors +closeout +safety +poolEquipment +poolDesigns +poolBuilds +poolStartups | `business.customerRelationship`, `business.project`, `business.pricing`, `construction.site`, `construction.changeOrder`, `construction.inspection`, `common.agreement`, `common.media` | *poolDesign*, *poolOption*, *buildPhase*, *phaseInspection*, *startupVisit*, *poolWarranty* | P0; P2 payroll. State contractor licence, building permits with barrier, bonding and electrical inspections, Virginia Graeme Baker Act drain covers, HOA approvals | unverified | 2 |
 
 ## Industry apps
 
@@ -134,7 +143,8 @@ Models: `common.agreement.agreement`, `business.inventory.movement`, `industry.a
 
 ### +traceability
 Lots from receipt through production to shipment, with one-step-back and one-step-forward trace, recall lists and the
-FSMA 204 key data elements. Users: produceFarm, poultryFarm, greenhouseNursery, foodManufacturer, smallBatchMaker.
+FSMA 204 key data elements. Users: produceFarm, poultryFarm, greenhouseNursery, foodManufacturer, smallBatchMaker,
+`aquacultureFarm`, `supplementMaker`, `beverageBottler`, `coffeeRoaster`.
 
 Screens:
 - lots — list report — pattern: list report
@@ -184,8 +194,8 @@ whether TTB publishes them in a machine-readable form).
 
 ### +formulation
 Formulas and recipes with ingredient lines, scaling to a batch size, cost per unit, allergens and nutrition or
-ingredient declarations, and printed batch tickets. Users: foodManufacturer, brewery, craftDistillery,
-smallBatchMaker.
+ingredient declarations, and printed batch tickets. Users: foodManufacturer, brewery, craftDistillery, smallBatchMaker,
+`supplementMaker`, `beverageBottler`.
 
 Screens:
 - formulas — list report — has: `universal.collection.tableList`
@@ -201,7 +211,7 @@ Models: `business.product.product`, `business.product.component`, `science.chemi
 ### +foodSafety
 The food safety plan (hazards, preventive controls, critical limits), monitoring logs against limits, corrective
 actions, sanitation and supplier approval. It builds on LOG's checklists and readings with the plan structure on top.
-Users: foodManufacturer, dairyFarm (milk house), brewery (optional).
+Users: foodManufacturer, dairyFarm (milk house), brewery (optional), `beverageBottler`, `coffeeRoaster`.
 
 Screens:
 - plan — document view — has: `common.document.editor`
@@ -216,9 +226,9 @@ Models: `manufacturing.qualityInspection.inspectionPlan`, `inspectionResult`, `n
 with LOG).
 
 ### +estimating
-Takeoffs and estimates by cost code or assembly, markup, alternates and proposals that become contracts and job
-budgets. Users: homeBuilder, remodeler, specialtyTrade, siteContractor, commercialBuilder, roofer, solarInstaller,
-electrician, plumbingHvac (larger jobs), landscaping (design and build).
+Takeoffs and estimates by cost code or assembly, markup, alternates and proposals that become contracts and job budgets.
+Users: homeBuilder, remodeler, specialtyTrade, siteContractor, commercialBuilder, roofer, solarInstaller, electrician,
+plumbingHvac (larger jobs), landscaping (design and build), `restorationContractor`, `poolBuilder`.
 
 Screens:
 - bid packages — list report — has: `industry.construction.bid.bidPackageList`
@@ -234,7 +244,7 @@ Models: `industry.construction.bid.bidPackage`, `bidLine`, `bidSummary`, `busine
 
 ### +jobCosting
 Job budgets by cost code against commitments and actual costs, with forecasts and work-in-progress. Users: homeBuilder,
-remodeler, siteContractor, commercialBuilder, specialtyTrade.
+remodeler, siteContractor, commercialBuilder, specialtyTrade, `restorationContractor`, `poolBuilder`.
 
 Screens:
 - jobs — list report — has: `industry.construction.site.siteList`
@@ -274,7 +284,7 @@ Models: `industry.construction.site.jobSite`, `dailyLog`, `industry.construction
 ### +subcontractors
 The subs a general contractor builds with: prequalified, insured, invited to bid and levelled, held to a subcontract,
 and paid on their own pay applications with retainage held. Users: commercialBuilder, homeBuilder, remodeler,
-siteContractor.
+siteContractor, `poolBuilder`.
 
 Screens:
 - subcontractors (trade, status, rating) — list report — pattern: list report
@@ -307,9 +317,9 @@ Models: `business.humanResources.employee`, `business.payroll.payRun`; missing *
 *`wageDetermination`*, *`wageClassification`*, *`bond`*.
 
 ### +closeout
-Handing the building over and standing behind it: the closeout checklist, O&M manuals and as-built drawings given to
-the owner, warranties by building system, and the warranty claims that follow. Users: commercialBuilder, homeBuilder,
-remodeler.
+Handing the building over and standing behind it: the closeout checklist, O&M manuals and as-built drawings given to the
+owner, warranties by building system, and the warranty claims that follow. Users: commercialBuilder, homeBuilder,
+remodeler, `poolBuilder`.
 
 Screens:
 - closeout checklist — task list — pattern: task list
@@ -323,7 +333,7 @@ Models: `common.document.document`, `industry.construction.inspection.punchItem`
 
 ### +progressBilling
 Payment schedules, draws and pay applications by schedule of values with retainage, and lien waivers collected before
-paying subs. Users: homeBuilder, remodeler, siteContractor, commercialBuilder, specialtyTrade.
+paying subs. Users: homeBuilder, remodeler, siteContractor, commercialBuilder, specialtyTrade, `poolBuilder`.
 
 Screens:
 - draws — list report — pattern: list report
@@ -338,7 +348,7 @@ Models: `business.invoice.invoice`, `business.payment.payment`, `common.agreemen
 
 ### +selections
 Client choices by room and category against allowances, with overages turned into change orders and a client portal.
-Users: homeBuilder, remodeler.
+Users: homeBuilder, remodeler, `poolBuilder`.
 
 Screens:
 - selections by room — card list — has: `business.product.catalogGrid`
@@ -366,7 +376,7 @@ Models: `business.pricing.priceList`, `priceComponent`, `business.product.produc
 ### +tradePermits
 The contractor's side of a permit: the permits a job needs, applied for in each jurisdiction with its fee, and the
 inspections booked and passed before the job closes. Users: plumbingHvac, electrician, roofer, specialtyTrade,
-fireProtection, solarInstaller.
+fireProtection, solarInstaller, `restorationContractor`, `poolBuilder`.
 
 Screens:
 - permits by status — kanban — has: `industry.publicSector.permit.permitBoard`
@@ -396,8 +406,8 @@ Models: `common.asset.asset`, `common.place.place`; missing *`refrigerantLog`*, 
 ### +safety
 Toolbox talks, job hazard analyses, inspections, incidents and the injury logs regulators require (OSHA 300, 300A, 301;
 MSHA Part 50). It builds on LOG. Users: logging, aggregateQuarry, solarInstaller, roofer, siteContractor,
-commercialBuilder, machineShop, electronicsMaker, machineryBuilder, plasticsMolder, productManufacturer,
-specialtyTrade, oilGasOperator, `wasteHauler`.
+commercialBuilder, machineShop, electronicsMaker, machineryBuilder, plasticsMolder, productManufacturer, specialtyTrade,
+oilGasOperator, `wasteHauler`, `metalMine`, `powerProducer`, `gasUtility`, `restorationContractor`, `poolBuilder`.
 
 Screens:
 - incidents — list report — pattern: list report
@@ -462,7 +472,8 @@ Models: `manufacturing.workCenter.downtimeEvent`, `manufacturing.productionRun.p
 
 ### +quality
 Inspection plans and results, nonconformances and corrective actions, gauge calibration, first article inspection and
-certificates of conformance. Users: machineShop, foodManufacturer (with +foodSafety), furnitureMaker (optional).
+certificates of conformance. Users: machineShop, foodManufacturer (with +foodSafety), furnitureMaker (optional),
+`supplementMaker`.
 
 Screens:
 - inspection plans — card list — has: `industry.manufacturing.qualityInspection.planCards`
@@ -505,7 +516,7 @@ Models: `common.media.mediaItem`, `common.document.document`, `universal.note`; 
 
 ### +scaleTickets
 The scale house: weigh trucks in and out, ticket each load with material, customer or supplier, hauler and price, and
-send tickets to invoices or settlements. Users: aggregateQuarry, logging, grainFarm (at its own scale).
+send tickets to invoices or settlements. Users: aggregateQuarry, logging, grainFarm (at its own scale), `metalMine`.
 
 Screens:
 - weigh in and out — transaction entry — missing
@@ -574,7 +585,8 @@ Models: `common.party.party`, `business.payment.payout`, `business.accounting.jo
 *`ownerInterest`*, *`revenueRun`*, *`jointInterestBill`*. Owner tax IDs are sensitive: P1 at least.
 
 ### +meterBilling
-Service locations, meters and read routes, tiered rates, bills, payments, late notices and shutoffs. Users: waterUtility.
+Service locations, meters and read routes, tiered rates, bills, payments, late notices and shutoffs. Users:
+waterUtility, `gasUtility`.
 
 Screens:
 - accounts — list report — pattern: list report
@@ -673,9 +685,10 @@ Models: `business.product`, `business.order`, `common.asset`; missing *buildShee
 *originCertificate*, *dealer*, *warrantyRegistration*.
 
 ### +plantMaintenance
-Keeping the machines running: preventive maintenance by machine on hours or dates, work requests from the floor,
-spare parts for maintenance, and overall equipment effectiveness from availability, performance and quality. Users:
-`machineShop`, `electronicsMaker`, `machineryBuilder`, `plasticsMolder`, `foundry`, `sawmill`, `foodManufacturer`, `productManufacturer`.
+Keeping the machines running: preventive maintenance by machine on hours or dates, work requests from the floor, spare
+parts for maintenance, and overall equipment effectiveness from availability, performance and quality. Users:
+`machineShop`, `electronicsMaker`, `machineryBuilder`, `plasticsMolder`, `foundry`, `sawmill`, `foodManufacturer`,
+`productManufacturer`, `metalMine`, `supplementMaker`, `beverageBottler`.
 - preventive maintenance schedule — calendar — pattern: calendar
 - maintenance work requests — kanban — pattern: kanban
 - maintenance work order — mobile task — pattern: mobile task
@@ -688,7 +701,9 @@ Models: `common.asset`, `manufacturing.workCenter` (downtimeEvent); missing *mai
 ### +mfgCosting
 What a product costs to make: standard costs rolled up from the bill and routing, actual against standard variances by
 work order, work in progress value, overhead absorbed by machine or labour hour, and the cost of scrap. Users:
-`machineShop`, `foodManufacturer`, `electronicsMaker`, `machineryBuilder`, `panelBuilder`, `specialtyVehicleBuilder`, `furnitureMaker`, `plasticsMolder`, `foundry`, `productManufacturer`.
+`machineShop`, `foodManufacturer`, `electronicsMaker`, `machineryBuilder`, `panelBuilder`, `specialtyVehicleBuilder`,
+`furnitureMaker`, `plasticsMolder`, `foundry`, `productManufacturer`, `supplementMaker`, `beverageBottler`,
+`coffeeRoaster`.
 - standard cost roll-up — hierarchy — missing
 - variances by work order — analytical list — pattern: analytical list
 - work in progress value — report — pattern: report
@@ -701,7 +716,8 @@ Models: `business.accounting`, `manufacturing.productionRun`; missing *standardC
 ### +qualitySystem
 Quality beyond the plant's own checks: corrective and preventive actions, incoming inspection, supplier corrective
 action requests and ratings, customer complaints and returns, ISO 9001 document control and internal audits, and the
-training matrix. Users: `machineShop`, `foodManufacturer`, `electronicsMaker`, `dentalLab`, `panelBuilder`, `plasticsMolder`, `foundry`, `productManufacturer`.
+training matrix. Users: `machineShop`, `foodManufacturer`, `electronicsMaker`, `dentalLab`, `panelBuilder`,
+`plasticsMolder`, `foundry`, `productManufacturer`, `supplementMaker`, `beverageBottler`.
 - corrective and preventive actions — kanban — pattern: kanban
 - incoming inspection — worklist — pattern: worklist
 - supplier corrective action requests — list report — pattern: list report
@@ -715,9 +731,10 @@ Models: `manufacturing.qualityInspection`, `common.document`; missing *correctiv
 *supplierCorrectiveAction*, *customerComplaint*, *internalAudit*, *trainingRequirement*.
 
 ### +materialFlow
-Material where it is needed: the MRP run with suggested orders, outside processing sent out and tracked back,
-kanban bins replenished on the floor, consignment stock at customers, and supplier delivery schedules. Users:
-`machineShop`, `foodManufacturer`, `electronicsMaker`, `machineryBuilder`, `panelBuilder`, `specialtyVehicleBuilder`, `furnitureMaker`, `plasticsMolder`, `foundry`, `productManufacturer`.
+Material where it is needed: the MRP run with suggested orders, outside processing sent out and tracked back, kanban
+bins replenished on the floor, consignment stock at customers, and supplier delivery schedules. Users: `machineShop`,
+`foodManufacturer`, `electronicsMaker`, `machineryBuilder`, `panelBuilder`, `specialtyVehicleBuilder`, `furnitureMaker`,
+`plasticsMolder`, `foundry`, `productManufacturer`, `supplementMaker`.
 - MRP run and suggested orders — worklist — missing
 - outside processing out and back — kanban — pattern: kanban
 - kanban bins — card list — pattern: card list
@@ -955,7 +972,7 @@ Models: `common.asset`, `business.inventory`, `common.place`; missing *gearSet*,
 The records specialty trades keep for lead and silica: the EPA RRP firm certificate and certified renovators, the
 Renovate Right pamphlet signed before work in pre-1978 homes, lead test results, containment and cleaning verification
 with photos, and for concrete, masonry and drywall the silica exposure control plan with its Table 1 tasks and
-respirator fit tests. Users: `specialtyTrade`.
+respirator fit tests. Users: `specialtyTrade`, `restorationContractor`.
 - firm certificate and certified renovators — list report — has: `industry.publicSector.license.licenseList`
 - pre-renovation pamphlet acknowledgement — document view — has: `common.agreement.signaturePanel`
 - lead test results by job — list report — pattern: list report
@@ -1129,7 +1146,551 @@ continuing education, and the sanitary survey with its deficiencies. Users: `wat
 Models: `science.measurement`, `business.inventory`, `common.compliance.credential`; missing *plantLog*, *chemicalFeed*,
 *operatingReport*, *waterOperatorCertificate*, *sanitarySurvey*.
 
+### +fishStock
+Fish on the farm by lot: lots stocked into ponds, raceways and tanks with species, count and size, daily feed by unit,
+mortality picked, growth samples that update the biomass estimate, feed conversion, grading and splits between units,
+and harvests out to buyers or the processor. Users: `aquacultureFarm`.
+- ponds, raceways and tanks with their lots — overview — pattern: overview
+- stock or split a lot of fish — create and edit form — pattern: create and edit form
+- daily feed and mortality by unit — transaction entry — has: `science.measurement.seriesTable`
+- growth samples and biomass by lot — analytical list — has: `science.measurement.liveChart`
+- harvests to buyers and the processor — list report — pattern: list report
+
+Models: `agriculture.livestock`, `science.taxon`, `science.measurement`, `business.inventory`; missing *fishLot*,
+*stockingEvent*, *feedingRecord*, *mortalityRecord*, *growthSample*, *fishHarvest*.
+
+### +pondWater
+Water quality where the fish live: dissolved oxygen, temperature, pH, ammonia and nitrite by pond or tank, read from
+probes or by hand on night rounds, low oxygen alarms with the aerators run, water exchanges, and the discharge
+monitoring a permit requires. Users: `aquacultureFarm`.
+- night oxygen round by pond — mobile task — pattern: mobile task
+- readings by pond against limits — analytical list — has: `science.measurement.liveChart`
+- low oxygen alarms and aerator runs — worklist — pattern: worklist
+- ponds and aerators on the farm map — map — has: `common.place.placeMap`
+- discharge monitoring report — report — has: `universal.docs.report`
+
+Models: `science.measurement`, `common.place`, `common.asset`; missing *waterReading*, *waterLimit*, *oxygenAlarm*,
+*aeratorRun*, *dischargeSample*.
+
+### +aquaHealth
+Fish and shellfish health: disease cases by lot, vet and lab diagnoses, treatments with the drug, its status (approved,
+INAD or extra-label) and the withdrawal date that holds the lot from harvest, fish health certificates for moving live
+fish, and the farm's biosecurity checks. Users: `aquacultureFarm`.
+- disease cases by lot — worklist — pattern: worklist
+- fish treatment with its withdrawal hold — create and edit form — pattern: create and edit form
+- lots on withdrawal hold — list report — pattern: list report
+- fish health certificates for live shipments — list report — has: `industry.publicSector.license.licenseList`
+- farm biosecurity checklist — checklist — pattern: checklist
+
+Models: `agriculture.livestock`, `science.sample`, `common.compliance.credential`; missing *fishCase*, *fishTreatment*,
+*withdrawalHold*, *fishHealthCertificate*, *biosecurityCheck*.
+
+### +shellfishBeds
+Shellfish on leased beds: lease sites with their state terms and rent, seed planted by bed and gear, the harvest area's
+open or closed status after rain, harvest tags with the area, date and dealer number, and the time from harvest to
+cooling that Vibrio rules limit. Users: `aquacultureFarm`.
+- leases and beds on a map — map — has: `common.place.placeMap`
+- seed and gear by bed — list report — pattern: list report
+- harvest area open or closed — worklist — pattern: worklist
+- print harvest tags for a lot — document view — has: `common.asset.labelPrint`
+- harvest to cooling time — checklist — pattern: checklist
+- lease renewals and rent due — calendar — has: `common.agreement.renewalCalendar`
+
+Models: `common.place`, `common.agreement`, `business.inventory`; missing *shellfishLease*, *shellfishBed*,
+*seedPlanting*, *harvestAreaStatus*, *harvestTag*, *coolingRecord*.
+
+### +mineClaims
+The ground a mine holds: unpatented claims with their annual BLM maintenance fees, patented and private land, mineral
+leases with royalties owed to owners, and the permits to mine (Plan of Operations, state mining permit, air and water)
+with their conditions and renewals. Users: `metalMine`.
+- claims and leases on a map — map — has: `common.place.placeMap`
+- claim maintenance fees due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- mineral leases and royalties owed — list report — has: `common.agreement.agreementsList`
+- royalty statement to an owner — document view — has: `business.invoice.statement`
+- mining permits and their conditions — worklist — pattern: worklist
+
+Models: `common.place`, `common.agreement`, `industry.publicSector.permit`; missing *miningClaim*, *mineralLease*,
+*royaltyPayment*, *permitCondition*.
+
+### +mineProduction
+The mine by shift: the shift report of crews, equipment hours and delays, drill and blast records with the pattern and
+explosives used, haul cycles from each face or bench, ore and waste tonnes, grade control that sends each load to the
+mill, a stockpile or the waste dump, and the explosives magazine record. Users: `metalMine`.
+- mine shift report — transaction entry — pattern: transaction entry
+- drill and blast record — create and edit form — pattern: create and edit form
+- ore and waste tonnes by face — analytical list — pattern: analytical list
+- grade control blocks on the pit plan — drawing — missing
+- explosives magazine daily record — list report — pattern: list report
+
+Models: `common.asset`, `science.sample`, `science.earth.borehole`, `business.inventory`; missing *mineShift*,
+*blastRecord*, *haulCycle*, *oreBlock*, *magazineRecord*.
+
+### +millRecovery
+The mill or process plant: tonnes milled per shift, head grade from the assay lab, recovery and reagent use, the lab's
+samples and results, concentrate or doré shipped, and the smelter or refiner settlement priced against metal prices with
+penalties and deductions. Users: `metalMine`.
+- mill shift with tonnes and grade — transaction entry — has: `science.measurement.seriesTable`
+- recovery and reagents by day — analytical list — has: `science.measurement.liveChart`
+- assay lab samples and results — list report — has: `science.assay.resultsTable`
+- concentrate and doré shipments — list report — pattern: list report
+- smelter settlement against a shipment — object page — pattern: object page
+
+Models: `science.measurement`, `science.sample`, `science.assay`, `business.shipment`, `business.invoice`; missing
+*millShift*, *assay*, *reagentUse*, *concentrateShipment*, *smelterSettlement*.
+
+### +mineReclamation
+Putting the land back: disturbed acres by area against the reclamation plan, the bond posted and its release stages,
+concurrent reclamation work, discharge and groundwater sampling, and tailings and water dam inspections with their
+findings. Users: `metalMine`.
+- disturbed and reclaimed acres on a map — map — has: `common.place.placeMap`
+- reclamation bond and its release stages — object page — pattern: object page
+- discharge and groundwater samples — list report — has: `science.assay.resultsTable`
+- tailings dam inspection — mobile task — pattern: mobile task
+- reclamation work plan — gantt — has: `business.workEffort.gantt`
+
+Models: `common.place`, `science.sample`, `business.workEffort`; missing *disturbedArea*, *reclamationBond*,
+*bondRelease*, *damInspection*.
+
+### +mineTraining
+MSHA training and the inspector: new miner, experienced miner, annual refresher and task training under Part 48 or Part
+46 with a 5000-23 certificate for each, the training plan the district approves, contractors' training checked at the
+gate, and inspector visits with citations, abatement deadlines and contested penalties. Users: `metalMine`.
+- miner training due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- record a training session with certificates — create and edit form — pattern: create and edit form
+- contractor training check at the gate — mobile task — pattern: mobile task
+- citations and abatement deadlines — worklist — has: `industry.publicSector.inspection.violationList`
+- mine training plan — document view — has: `common.document.editor`
+
+Models: `common.compliance.credential`, `industry.publicSector.inspection`; missing *mineTrainingRecord*,
+*trainingPlan*, *mshaCitation*, *abatement*.
+
+### +generationFleet
+Every site and what it makes: solar, wind and battery sites with their units, live output against expected from
+irradiance or wind speed, availability and lost energy by cause, curtailment ordered by the grid operator, and monthly
+performance reports to owners and lenders. Users: `powerProducer`.
+- generation sites with live output — map — has: `common.asset.assetMap`
+- output against expected by site — analytical list — has: `science.measurement.liveChart`
+- inverters, turbines and batteries with availability — list report — has: `common.asset.register`
+- lost energy and curtailment by cause — report — pattern: report
+- monthly performance report for owners and lenders — document view — has: `universal.docs.report`
+
+Models: `common.asset`, `common.place`, `science.measurement`; missing *generationSite*, *generatingUnit*,
+*meterInterval*, *lostEnergy*, *curtailmentEvent*.
+
+### +powerOfftake
+Selling the power: power purchase agreements with their price, escalator and delivery terms, monthly invoices from
+revenue meter data, ISO or RTO settlement statements reconciled to the meter, renewable energy certificates issued and
+transferred in the registry, and community solar subscribers with their bill credits. Users: `powerProducer`.
+- power purchase agreements — list report — has: `common.agreement.agreementsList`
+- offtaker invoice from meter data — object page — has: `business.invoice.printableInvoice`
+- market settlement against the meter — analytical list — pattern: analytical list
+- energy certificates issued and transferred — list report — pattern: list report
+- community solar subscribers and credits — list report — has: `business.subscription.subscriptionsList`
+
+Models: `common.agreement`, `business.invoice`, `business.subscription`, `science.measurement`; missing *ppaContract*,
+*settlementStatement*, *recBatch*, *recTransfer*, *subscriberCredit*.
+
+### +renewableSiteOM
+Keeping the farms running: corrective work orders from alarms on inverters, trackers and turbines, scheduled maintenance
+by unit, vegetation management and module washing, spare parts by site, and warranty claims to equipment makers against
+their availability guarantees. Users: `powerProducer`.
+- unit alarms turned into work orders — worklist — pattern: worklist
+- technician work order at the unit — mobile task — pattern: mobile task
+- scheduled maintenance and mowing by site — calendar — has: `common.event.eventCalendar`
+- spares by site — list report — has: `business.inventory.stockList`
+- warranty claims to equipment makers — worklist — has: `business.support.caseQueue`
+- unit maintenance history — object page — has: `common.asset.assetHistory`
+
+Models: `common.asset`, `business.workEffort`, `business.inventory`; missing *unitAlarm*, *siteWorkOrder*,
+*vegetationVisit*, *equipmentWarrantyClaim*.
+
+### +projectLandLeases
+The land under the farms: landowner leases and easements with rent by acre or by megawatt-hour and its escalation,
+payments to each landowner, crop damage paid during work, setbacks and neighbour agreements, and the decommissioning
+plan with its bond. Users: `powerProducer`.
+- leases on a map by landowner — map — has: `common.place.placeMap`
+- leases, easements and escalations — list report — has: `common.agreement.agreementsList`
+- landowner payment run — report — has: `business.payment.payoutSchedule`
+- crop damage and neighbour payments — list report — pattern: list report
+- decommissioning plan and bond — object page — pattern: object page
+
+Models: `common.agreement`, `common.place`, `business.payment`; missing *landLease*, *landownerPayment*,
+*cropDamageClaim*, *decommissioningBond*.
+
+### +gridCompliance
+What the grid and regulators require of a generator: the interconnection agreement's obligations, FERC filings (QF
+self-certification or market-based rate and quarterly reports), NERC registration and standards where size requires it,
+wildlife and eagle monitoring at wind farms with fatality surveys, and the filing calendar. Users: `powerProducer`.
+- generator filing calendar — calendar — has: `industry.legal.filing.deadlineCalendar`
+- interconnection obligations by site — checklist — pattern: checklist
+- reliability standards and their evidence — list report — pattern: list report
+- wildlife fatality survey at a turbine — mobile task — pattern: mobile task
+- electric quarterly report — document view — has: `universal.docs.report`
+
+Models: `common.document`, `common.place`; missing *regulatoryFiling*, *interconnectionObligation*,
+*complianceEvidence*, *fatalitySurvey*.
+
+### +gasLeakSurvey
+Finding and fixing leaks: leak surveys by area on their required cycles (business districts yearly, other areas every
+few years), leaks found and graded 1 to 3 with their repair or recheck deadlines, odorant level checks across the
+system, and the leak record kept for the life of the pipe. Users: `gasUtility`.
+- leak survey areas due — calendar — pattern: calendar
+- walk a leak survey with detector readings — mobile task — missing
+- graded leaks by repair deadline — worklist — pattern: worklist
+- leaks on the system map — map — has: `common.asset.assetMap`
+- odorant level checks — list report — has: `science.measurement.seriesTable`
+
+Models: `common.asset`, `common.place`, `science.measurement`; missing *leakSurveyArea*, *leakSurvey*, *leakReport*,
+*leakRepair*, *odorantReading*.
+
+### +gasIntegrity
+The distribution integrity management plan: the pipe inventory by material, age and pressure, threats ranked by risk
+with their measures, cathodic protection reads on test stations and rectifiers, pipe of known concern, excavation
+damages counted, and the PHMSA annual report built from the records. Users: `gasUtility`.
+- gas pipe by material and age — analytical list — pattern: analytical list
+- integrity threats ranked by risk — list report — pattern: list report
+- cathodic protection read round — mobile task — pattern: mobile task
+- test stations and rectifiers on a map — map — has: `common.asset.assetMap`
+- annual report to PHMSA — document view — has: `universal.docs.report`
+
+Models: `common.asset`, `science.measurement`; missing *gasMain*, *gasService*, *dimpThreat*, *riskMeasure*,
+*cathodicReading*, *phmsaAnnualReport*.
+
+### +gasQualification
+The people allowed to work on the pipe: covered tasks under the operator qualification plan, each worker's and
+contractor's evaluations with requalification dates, abnormal operating conditions training, and drug and alcohol
+testing under Part 199 with random selection. Users: `gasUtility`.
+- covered tasks and who is qualified — list report — pattern: list report
+- requalifications due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- record a qualification evaluation — create and edit form — pattern: create and edit form
+- random test selection and results — worklist — pattern: worklist
+- contractor qualification check — object page — pattern: object page
+
+Models: `common.compliance.credential`, `business.humanResources`; missing *coveredTask*, *operatorQualification*,
+*qualificationEvaluation*, *drugTestSelection* (sensitive), *drugTestResult* (sensitive).
+
+### +gasEmergency
+Gas emergencies and damage prevention: odor and emergency calls with response times, the crew sent and what it found,
+locate tickets marked before digging, excavation damages with their cause, incident reports to PHMSA and the state, and
+the public awareness program's mailings to customers, excavators and officials. Users: `gasUtility`.
+- odor and emergency calls — worklist — has: `business.support.caseQueue`
+- emergency response times by month — report — pattern: report
+- locate tickets before digging — worklist — pattern: worklist
+- excavation damages and incidents — list report — pattern: list report
+- public awareness mailings — list report — pattern: list report
+
+Models: `business.support`, `common.place`, `business.workEffort`; missing *odorCall*, *locateTicket*,
+*excavationDamage*, *pipelineIncident*, *awarenessMailing*.
+
+### +gasSupply
+Buying the gas: supply contracts with the marketer and the pipeline it comes through, monthly nominations and city gate
+volumes, gas bought against gas sold with lost and unaccounted-for gas, storage, and the purchased gas adjustment that
+passes cost into rates. Users: `gasUtility`.
+- gas supply contracts — list report — has: `common.agreement.agreementsList`
+- nominations by month — transaction entry — pattern: transaction entry
+- city gate volumes against sales — analytical list — has: `science.measurement.liveChart`
+- lost and unaccounted-for gas — report — pattern: report
+- purchased gas adjustment — create and edit form — has: `business.pricing.priceSimulator`
+
+Models: `common.agreement`, `science.measurement`, `business.pricing`; missing *gasPurchase*, *nomination*,
+*cityGateVolume*, *gasAdjustment*.
+
+### +batchRecords
+Batch records under GMP: the master manufacturing record for each product and size, the batch record issued from it with
+each step, weighing checked by a second person, in-process checks, yield reconciliation, deviations, and quality's
+review and release. Users: `supplementMaker`.
+- master manufacturing records — library — has: `common.document.library`
+- batch step with weigh and verify — mobile task — pattern: mobile task
+- batches awaiting quality release — worklist — has: `universal.rule.approvalInbox`
+- batch yield reconciliation — report — pattern: report
+- batch deviations — kanban — has: `industry.manufacturing.qualityInspection.nonconformanceBoard`
+- completed batch record — document view — pattern: document view
+
+Models: `manufacturing.productionRun`, `manufacturing.qualityInspection`, `common.document`; missing *masterRecord*,
+*batchRecord*, *batchStep*, *weighVerification*, *yieldReconciliation*, *deviation*.
+
+### +specTesting
+Specifications and the tests against them: a specification for each component and finished product, identity testing of
+every incoming dietary ingredient, supplier certificates of analysis checked against the specification, finished product
+tests at outside labs, stability pulls on schedule, and retained samples kept past expiry. Users: `supplementMaker`.
+- specifications by material and product — list report — pattern: list report
+- incoming identity test — create and edit form — pattern: create and edit form
+- results against specification — list report — has: `science.assay.resultsTable`
+- stability pulls due — calendar — has: `common.event.eventCalendar`
+- retained samples by lot — list report — pattern: list report
+
+Models: `science.sample`, `science.assay`, `business.procurement`; missing *specification*, *identityTest*,
+*supplierCoa*, *stabilityStudy*, *stabilityPull*, *retainSample*.
+
+### +gmpRooms
+Rooms and equipment fit for production: room and equipment status (clean, in use, dirty), cleaning logs with the next
+allowed use, line clearance before each batch, environmental monitoring of air and surfaces, temperature and humidity by
+room, and excursions investigated. Users: `supplementMaker`.
+- rooms and equipment by status — overview — has: `common.place.floorPlan`
+- cleaning log and line clearance — checklist — pattern: checklist
+- environmental monitoring results — analytical list — has: `science.measurement.liveChart`
+- temperature and humidity by room — list report — has: `science.measurement.seriesTable`
+- room excursions to investigate — worklist — pattern: worklist
+
+Models: `common.place`, `common.asset`, `science.measurement`; missing *roomStatus*, *cleaningLog*, *lineClearance*,
+*envMonitoringResult*, *excursion*.
+
+### +gmpRegulatory
+What FDA expects beyond the plant floor: facility registration and its renewal, drug listings and labels,
+structure-function claim notifications, consumer complaints that may be adverse events with the serious ones reported
+within 15 business days, FDA inspections with 483 observations and responses, and recalls. Users: `supplementMaker`.
+- registrations and listings due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- label and claim review — worklist — has: `universal.rule.approvalInbox`
+- adverse event reports — worklist — pattern: worklist
+- inspection observations and responses — list report — has: `industry.publicSector.inspection.violationList`
+- recall with its affected lots — object page — pattern: object page
+
+Models: `common.document`, `industry.publicSector.inspection`; missing *facilityRegistration*, *drugListing*,
+*claimNotification*, *adverseEventReport* (sensitive), *inspectionObservation*, *recall*.
+
+### +bottlingLines
+The filling line by run: the run against its work order, fill level, cap torque, carbonation and seal checks on their
+intervals, date codes, rejects and downtime by cause, changeovers between flavours and sizes with their rinse steps, and
+line efficiency by shift. Users: `beverageBottler`.
+- filling lines and runs today — overview — has: `industry.manufacturing.productionRun.runBoard`
+- in-line fill and carbonation checks — transaction entry — has: `science.measurement.seriesTable`
+- downtime and rejects by cause — analytical list — pattern: analytical list
+- flavour changeover checklist — checklist — pattern: checklist
+- line efficiency by shift — report — pattern: report
+
+Models: `manufacturing.productionRun`, `manufacturing.workCenter`, `science.measurement`; missing *lineRun*,
+*fillCheck*, *downtimeEvent*, *changeover*.
+
+### +sourceWater
+The water itself: springs and wells with their source protection, source water tests on the schedule bottled water rules
+set, treatment steps (filtration, reverse osmosis, ozone, UV) with their readings, finished water tests, and the annual
+chemical, radiological and microbial testing. Users: `beverageBottler`.
+- springs and wells with protection areas — map — has: `common.place.placeMap`
+- source and finished water tests — list report — has: `science.assay.resultsTable`
+- treatment readings by step — analytical list — has: `science.measurement.liveChart`
+- water testing schedule — calendar — pattern: calendar
+- bottled water quality report — document view — has: `universal.docs.report`
+
+Models: `common.place`, `science.sample`, `science.assay`, `science.measurement`; missing *waterSource*,
+*sourceWaterTest*, *treatmentReading*, *testingSchedule*.
+
+### +syrupRoom
+Syrups and blends before the line: sugar and concentrate received by lot, syrup batches made from the formula and scaled
+to the tank, Brix and acidity checked against the target, blend tanks and their cleaning, and each syrup lot handed to a
+run. Users: `beverageBottler`.
+- syrup batch ticket — transaction entry — pattern: transaction entry
+- brix and acidity against target — analytical list — has: `science.measurement.liveChart`
+- blend tanks and their status — overview — pattern: overview
+- blend tank cleaning log — checklist — pattern: checklist
+- syrup lots by filling run — list report — pattern: list report
+
+Models: `manufacturing.productionRun`, `business.inventory`, `science.measurement`; missing *syrupBatch*, *brixReading*,
+*blendTank*, *tankCleaning*.
+
+### +beverageRoutes
+Direct store delivery: routes to stores, offices and homes, presell orders taken by the rep, the driver's handheld for
+delivery, returns and credits, empties and deposits on returnable bottles and jugs, coolers and dispensers placed at
+accounts, route settlement at day end, and state deposit reports. Users: `beverageBottler`.
+- delivery routes and stops — map — has: `business.shipment.deliveryMap`
+- presell order at the store — mobile task — pattern: mobile task
+- driver delivery with returns and empties — mobile task — pattern: mobile task
+- route settlement at day end — transaction entry — pattern: transaction entry
+- coolers and dispensers at accounts — list report — has: `common.asset.register`
+- container deposit report by state — report — pattern: report
+
+Models: `business.order`, `business.shipment`, `common.asset`, `business.payment`; missing *deliveryRoute*,
+*presellOrder*, *routeSettlement*, *containerDeposit*, *coolerPlacement*.
+
+### +greenCoffee
+Green coffee bought and held: contracts with importers by origin, lot and price, offer and pre-shipment samples cupped
+and scored, lots arriving at the warehouse and released by the bag, moisture and density on arrival, and the landed cost
+per pound. Users: `coffeeRoaster`.
+- green lots by origin and warehouse — list report — has: `business.inventory.stockList`
+- importer contracts and positions — list report — has: `common.agreement.agreementsList`
+- cupping session with scores — transaction entry — pattern: transaction entry
+- green coffee warehouse releases — worklist — pattern: worklist
+- landed cost per pound by lot — report — pattern: report
+
+Models: `business.inventory`, `business.procurement`, `common.agreement`; missing *greenLot*, *greenContract*,
+*coffeeSample*, *cuppingScore*, *warehouseRelease*.
+
+### +roastProfiles
+Roasting by the profile: a profile per coffee and roast level, each batch logged with green weight in, roasted weight
+out, charge and drop temperatures and development time, roast curves imported from the roaster's logging software, and
+production cupping that approves or rejects the batch. Users: `coffeeRoaster`.
+- roast profiles by coffee — library — pattern: library
+- roast curve against its profile — analytical list — missing
+- batch log at the roaster — transaction entry — pattern: transaction entry
+- production cupping and approval — worklist — has: `universal.rule.approvalInbox`
+- weight loss by coffee — report — pattern: report
+
+Models: `manufacturing.productionRun`, `science.measurement`; missing *roastProfile*, *roastBatch*, *roastCurve*,
+*productionCupping*.
+
+### +roastSchedule
+What to roast today: the roast plan from wholesale orders, subscriptions and web orders against roasted stock, batches
+sized to the roaster, blends, bagging by size with roast date labels, and packed stock by freshness. Users:
+`coffeeRoaster`.
+- roast plan from orders and subscriptions — worklist — pattern: worklist
+- roast day by roaster — calendar — pattern: calendar
+- bagging run with roast date labels — mobile task — has: `common.asset.labelPrint`
+- packed coffee by roast date — list report — has: `business.inventory.stockList`
+- blends and their components — object page — has: `business.product.billOfMaterials`
+
+Models: `manufacturing.productionRun`, `business.order`, `business.subscription`, `business.inventory`; missing
+*roastPlan*, *packRun*, *roastDateLabel*.
+
+### +cafeAccounts
+The cafes a roaster supplies: accounts with their standing orders and pricing, espresso machines and grinders loaned or
+leased to them, barista training sessions, service visits for the equipment, and volume by account against the equipment
+agreement. Users: `coffeeRoaster`.
+- cafe account with volume and orders — object page — has: `business.customerRelationship.customerOverview`
+- espresso equipment loaned to accounts — list report — has: `common.asset.register`
+- service visit for an espresso machine — mobile task — pattern: mobile task
+- barista training sessions — calendar — has: `common.event.eventCalendar`
+- volume against equipment agreements — analytical list — pattern: analytical list
+
+Models: `business.customerRelationship`, `common.asset`, `common.agreement`; missing *cafeEquipmentLoan*,
+*equipmentServiceVisit*, *baristaTraining*.
+
+### +lossIntake
+The emergency line: first notice of loss taken around the clock with the cause, affected rooms, policy and carrier,
+assignments from insurer and third-party administrator programs with their response time rules, the on-call crew
+dispatched, and the work authorization signed at the door. Users: `restorationContractor`.
+- first notice of loss call — wizard — has: `universal.composed.wizard`
+- new losses by response deadline — worklist — pattern: worklist
+- on-call crew rotation — calendar — has: `common.event.eventCalendar`
+- crews dispatched to losses — map — pattern: map
+- work authorization at the door — mobile task — has: `common.agreement.signaturePanel`
+
+Models: `business.customerRelationship`, `industry.insurance.claim`, `common.agreement`; missing *lossAssignment*,
+*programRule*, *workAuthorization*, *onCallShift*.
+
+### +dryingLogs
+Drying a structure to standard: drying chambers by room, moisture readings on each mapped point every day until it
+reaches the dry standard, temperature and humidity inside and out, dehumidifiers and air movers placed and removed with
+the days each ran for billing, and the drying report for the adjuster. Users: `restorationContractor`.
+- moisture map of the affected rooms — drawing — missing
+- daily readings by drying chamber — transaction entry — has: `science.measurement.seriesTable`
+- drying progress against the dry standard — analytical list — has: `science.measurement.liveChart`
+- drying equipment placed by job — list report — has: `common.asset.register`
+- drying report for the adjuster — document view — has: `universal.docs.report`
+
+Models: `science.measurement`, `common.asset`, `common.place`; missing *dryingChamber*, *moisturePoint*,
+*moistureReading*, *equipmentPlacement*.
+
+### +restorationClaims
+Getting paid by the insurer: the estimate in the carrier's line item format, photos and the drying report attached,
+supplements for hidden damage, the adjuster's approvals and reductions, the deductible collected from the owner,
+certificates of completion, and payment checks with mortgage company endorsements. Users: `restorationContractor`.
+- claims by carrier and stage — kanban — has: `business.customerRelationship.pipelineBoard`
+- claim with estimate and photos — object page — pattern: object page
+- supplements awaiting the adjuster — worklist — has: `universal.rule.approvalInbox`
+- certificate of completion — document view — has: `common.agreement.signaturePanel`
+- claim receivables by carrier — analytical list — has: `business.invoice.agingChart`
+
+Models: `industry.insurance.claim`, `business.invoice`, `common.media`; missing *claimEstimate*, *claimSupplement*,
+*deductibleCollection*, *completionCertificate*, *mortgageEndorsement*.
+
+### +contentsPackout
+Contents moved out and back: every item inventoried with photos by room, packed in numbered boxes, cleaned or restored,
+stored at the warehouse, the total loss list priced for the adjuster, and the pack-back to the owner. Users:
+`restorationContractor`.
+- inventory contents by room with photos — mobile task — pattern: mobile task
+- packout boxes and storage locations — list report — pattern: list report
+- contents being cleaned — kanban — has: `business.workEffort.taskBoard`
+- priced total loss list — report — pattern: report
+- pack-back checklist — checklist — pattern: checklist
+
+Models: `business.inventory`, `common.media`, `common.place`; missing *contentsItem*, *packoutBox*, *contentsCleaning*,
+*totalLossItem*.
+
+### +moldRemediation
+Mold work by protocol: the assessor's protocol, containment and negative air set up and checked, removal by area, the
+daily log, and the clearance testing or post-remediation verification that closes the job, with the assessor and
+remediator licences a state requires kept apart. Users: `restorationContractor`.
+- remediation protocol by area — object page — pattern: object page
+- containment setup and checks — checklist — pattern: checklist
+- daily remediation log — transaction entry — pattern: transaction entry
+- clearance test results — list report — has: `science.assay.resultsTable`
+- mold assessor and remediator licences — list report — has: `industry.publicSector.license.licenseList`
+
+Models: `science.sample`, `science.assay`, `common.compliance.credential`; missing *moldProtocol*, *containmentCheck*,
+*remediationLog*, *clearanceTest*.
+
+### +poolDesigns
+Selling a pool by its design: the site measured with setbacks, easements and access, the pool's shape, depths and
+features drawn on the plan, options priced from the builder's list (spa, water features, lighting, decking, automation),
+the proposal with financing, and the signed contract. Users: `poolBuilder`.
+- pool drawn on the site plan — drawing — missing
+- site visit with measurements and photos — mobile task — pattern: mobile task
+- pool options priced — create and edit form — has: `business.pricing.priceListGrid`
+- pool proposal with financing — document view — pattern: document view
+- signed pool contract — document view — has: `common.agreement.signaturePanel`
+
+Models: `business.pricing`, `common.agreement`, `common.media`, `construction.site`; missing *poolDesign*, *poolOption*,
+*siteMeasurement*, *poolProposal*.
+
+### +poolBuilds
+Building the pool by phase: layout, excavation, steel, plumbing and electrical, shotcrete or shell set, tile and coping,
+decking, equipment set, and plaster or liner, each phase scheduled with its sub or crew, the inspections that gate the
+next phase, phase photos shared with the owner, and the draw billed when a phase is done. Users: `poolBuilder`.
+- pool builds by phase — kanban — has: `business.workEffort.taskBoard`
+- phase schedule across builds — gantt — has: `business.workEffort.gantt`
+- phase completion with photos — mobile task — has: `common.media.uploader`
+- inspections that gate the next phase — worklist — pattern: worklist
+- owner's pool build page — object page — pattern: object page
+
+Models: `business.project`, `construction.site`, `construction.inspection`, `common.media`; missing *buildPhase*,
+*phaseInspection*, *phasePhoto*.
+
+### +poolStartups
+Handing the pool over: the startup with fill, brushing and chemistry over the first weeks, the owner's orientation on
+equipment and safety, barrier, drain cover and alarm checks, warranty registration for the shell and equipment, warranty
+claims, and the hand-off to a service plan. Users: `poolBuilder`.
+- startup visits over the first weeks — calendar — pattern: calendar
+- startup chemistry by visit — transaction entry — has: `science.measurement.seriesTable`
+- barrier and drain cover checks — checklist — pattern: checklist
+- shell and equipment warranties and claims — list report — pattern: list report
+- hand-off to a service plan — create and edit form — pattern: create and edit form
+
+Models: `science.measurement`, `common.agreement`, `business.subscription`; missing *startupVisit*, *barrierCheck*,
+*poolWarranty*, *poolWarrantyClaim*.
+
 ## Notes
+- An aquaculture farm (2026-12-13), new row `aquacultureFarm`, keeps lots, feed and biomass in `+fishStock`, water
+  quality and oxygen alarms in `+pondWater`, treatments and withdrawal holds in `+aquaHealth`, shellfish leases and
+  harvest tags in `+shellfishBeds`, and sells through `+traceability` and `+wholesaleOrders`.
+- A metal or mineral mine (2026-12-13), new row `metalMine`, holds its ground in `+mineClaims`, runs shifts, blasts and
+  haulage in `+mineProduction`, the mill and smelter settlements in `+millRecovery`, its bond and dams in
+  `+mineReclamation`, and MSHA training and citations in `+mineTraining`, with `+safety`, `+scaleTickets` and
+  `+plantMaintenance`.
+- An independent power producer (2026-12-13), new row `powerProducer`, watches its solar, wind and battery sites in
+  `+generationFleet`, sells under PPAs, markets and community solar in `+powerOfftake` with SUBS, maintains the units in
+  `+renewableSiteOM`, pays landowners in `+projectLandLeases`, and files with FERC, NERC and wildlife agencies in
+  `+gridCompliance`.
+- A natural gas utility (2026-12-13), new row `gasUtility`, bills through `+meterBilling`, surveys and grades leaks in
+  `+gasLeakSurvey`, keeps its DIMP plan and cathodic reads in `+gasIntegrity`, qualifies and tests workers in
+  `+gasQualification`, answers odor calls and locates in `+gasEmergency`, and buys gas in `+gasSupply`.
+- A supplement or pharmaceutical maker under GMP (2026-12-13), new row `supplementMaker`, runs batch records in
+  `+batchRecords`, specifications, identity and stability testing in `+specTesting`, room status and environmental
+  monitoring in `+gmpRooms`, and registrations, claims, adverse events and recalls in `+gmpRegulatory`, on the
+  manufacturing apps.
+- A beverage bottler (2026-12-13), new row `beverageBottler`, runs its filling lines in `+bottlingLines`, tests its
+  springs and wells in `+sourceWater`, makes syrups in `+syrupRoom`, and delivers, settles routes and reports deposits
+  in `+beverageRoutes`, with `+foodSafety`, `+traceability` and `+warehouseOps`.
+- A coffee roaster (2026-12-13), new row `coffeeRoaster`, buys and cups green coffee in `+greenCoffee`, roasts by
+  profile in `+roastProfiles`, plans roasts and bagging in `+roastSchedule`, and supplies cafes with equipment and
+  training in `+cafeAccounts`, selling through `+wholesaleOrders`, SHOP and SUBS.
+- A restoration contractor (2026-12-13), new row `restorationContractor`, takes losses around the clock in
+  `+lossIntake`, dries to standard in `+dryingLogs`, bills insurers in `+restorationClaims`, packs out contents in
+  `+contentsPackout`, and works mold by protocol in `+moldRemediation`, with `+estimating`, `+jobCosting` and
+  `+renovationCompliance` for the rebuild.
+- A pool builder (2026-12-13), new row `poolBuilder`, sells by design in `+poolDesigns`, builds by phase in
+  `+poolBuilds`, starts up and hands over in `+poolStartups`, and takes the builder apps (`+estimating`,
+  `+progressBilling`, `+subcontractors`, `+closeout`) and `+poolEquipment`.
+- A sign shop (2026-12-13) gets no new row: `printShop` covers 339950. A sheet metal and HVAC duct fabricator gets no
+  new row: `machineShop` covers 3323, and duct installation is `plumbingHvac`.
 - A custom farming business (2026-12-13) takes jobs and bills by the acre in `+customHire`, records applications in
   `+chemicalApplications`, flies under Part 137 in `+aerialApplication`, follows the crop with crews in
   `+harvestRuns`, and pays its operators through PEOPLE.

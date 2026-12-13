@@ -10,7 +10,7 @@ it uses, the models still missing, its regulated level from [business-blocks.md]
 ("Regulated data") and a US establishment count. Counts are the 2024 annual average of private employer
 establishments from the BLS Quarterly Census of Employment and Wages (QCEW) open data API, US total, ownership code 5;
 they count worksites with payroll, not firms, and leave out nonemployer sole proprietors, which dominate lessons,
-tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale businesses are out of scope.
+tutoring, cleaning and courses. Hospitals, universities and other enterprise-scale businesses are out of scope.
 
 ## Businesses
 
@@ -61,13 +61,28 @@ tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale b
 | foodBank | food bank and food pantry | 624210 | nonprofit | FIN INV CRM DOCS MAIL +foodDistribution +volunteers +fundraising | `business.inventory`, `business.fundraising`, `business.accounting` (fund), `common.party` | donationReceipt by weight, partnerAgency, agencyOrder, clientVisit, TEFAP record | P1: client records, USDA TEFAP rules | 4,113 | 2 |
 | homelessShelter | homeless and domestic violence shelter | 624221 | nonprofit | FIN PEOPLE DOCS LOG +caseManagement +volunteers +fundraising | `industry.publicSector.caseManagement`, `industry.healthcare.carePlan`, `business.fundraising`, `common.place` | bed, stay, intake assessment, HMIS export, grant | P2: HUD HMIS privacy standards, VAWA confidentiality (comparable database for DV) | 4,279 | 2 |
 | socialServices | family and individual social services nonprofit | 624190, 624110 | nonprofit | FIN PEOPLE DOCS MAIL +caseManagement +volunteers +fundraising | `industry.publicSector.caseManagement`, `industry.healthcare.carePlan`, `business.fundraising`, `business.budget` | intake, eligibility, referral, service record, outcome, grant | P2: special-category data, minors; P4 if clinical services or Part 2 | 44,932 + 14,156 | 2 |
+| ambulatorySurgery | ambulatory surgery center: same-day surgery, endoscopy and pain procedures | 621493 | LLC, physician partnership, hospital joint venture | FIN CRM PEOPLE BOOK INV BUY LOG DOCS ASSET +patientChart +claimsBilling +ordersReferrals +practiceCompliance +surgeryCases +periopRecords +sterileProcessing +ascAccreditation | `industry.healthcare.*`, `business.inventory`, `business.procurement`, `common.asset`, `common.compliance` | surgicalCase, blockTime, periopRecord, implantLog, sterilizerLoad, privilegeGrant | P4: HIPAA, Medicare Conditions for Coverage (42 CFR 416), state ASC licence, AAAHC or Joint Commission accreditation | in 621493 with urgent care (about 6,000 Medicare-certified ASCs, unverified) | 3 |
+| imagingCenter | outpatient imaging center: MRI, CT, X-ray, ultrasound and mammography | 621512 | LLC, radiology group, joint venture | FIN CRM PEOPLE BOOK LOG DOCS ASSET +patientChart +claimsBilling +ordersReferrals +patientPortal +practiceCompliance +imagingOrders +readingWorklist +modalityQuality +breastImaging | `industry.healthcare.*`, `common.asset`, `science.instrument`, `common.compliance` | imagingOrder, priorAuthorization, imagingStudy, radiologyReport, doseRecord, mammographyResult | P4: HIPAA, MQSA for mammography, ACR accreditation to bill advanced imaging, state radiation control | unverified (621512) | 3 |
+| dialysisCenter | outpatient dialysis center: in-center hemodialysis and home dialysis training | 621492 | LLC, corp, nonprofit | FIN PEOPLE BOOK INV BUY LOG DOCS ASSET +patientChart +claimsBilling +practiceCompliance +dialysisTreatments +dialysisWater +esrdReporting +dialysisCareTeam | `industry.healthcare.*`, `business.inventory`, `common.asset`, `science.measurement` | chairShift, treatmentRunSheet, waterTest, machineDisinfection, adequacyResult, esrdSubmission | P4: HIPAA, Medicare ESRD Conditions for Coverage (42 CFR 494), EQRS reporting, ESRD quality incentive program | unverified (621492; about 7,500 Medicare-certified facilities, unverified) | 3 |
+| hearingClinic | audiology and hearing aid clinic: hearing tests, hearing aid fitting, sales and repair | 621340, 456199 | sole, LLC, PC | FIN CRM BOOK POS INV DOCS MAIL SUBS +patientChart +claimsBilling +patientPortal +practiceCompliance +audiograms +hearingAidFittings +hearingAidCare | `industry.healthcare.*`, `business.inventory`, `industry.retail.pointOfSale`, `business.appointment`, `common.asset` | audiogram, hearingAidOrder, fittingSession, trialPeriod, hearingDevice, deviceRepair | P4: HIPAA, state audiologist and hearing aid dispenser licences, FDA over-the-counter hearing aid rule, state trial-period refund laws | unverified (audiologists in 621340, dispensers in 456199) | 2 |
+| plasmaCenter | plasma and blood donation center: paid source plasma or volunteer blood collection | 621991 | corp, nonprofit (blood) | FIN PEOPLE BOOK INV LOG DOCS ASSET MKT +donorScreening +donationFloor +donorCompensation +plasmaUnits | `industry.healthcare.patient` (donor), `business.inventory`, `common.asset`, `common.compliance`, `science.sample` | donor, donorEligibility, deferral, donation, adverseReaction, plasmaUnit, donorPayment | P4: FDA 21 CFR 600–640 and 606 records, CLIA for donor testing, PPTA standards; HIPAA coverage unverified | unverified (621991, blood and organ banks; about 1,200 plasma centers, unverified) | 3 |
+| privateCollege | small private college: liberal arts, religious or career college granting degrees | 611310 | nonprofit, for-profit corp | FIN CRM PEOPLE SUBS MAIL DOCS LOG INV +studentRecords +fundraising +courses +collegeAdmissions +financialAidPackaging +courseRegistration +campusHousing +collegeCompliance | `industry.education.*` (all four), `business.fundraising`, `business.subscription`, `industry.hospitality.room`, `common.agreement` | collegeApplication, isirRecord, aidPackage, courseSection, degreeAudit, housingAssignment, cleryIncident | P2: FERPA, Title IV aid rules with GLBA safeguards, Clery Act, Title IX, state authorization and accreditation | unverified (611310 includes universities) | 3 |
+| flightSchool | flight school: private, instrument and commercial pilot training under Part 61 or Part 141 | 611512 | LLC, S corp | FIN CRM BOOK ASSET PEOPLE DOCS LOG SUBS +aircraftShop +flightTraining +aircraftScheduling +pilotRecords | `industry.education.*`, `common.asset`, `common.compliance`, `business.appointment` | trainingSyllabus, lessonGrade, stageCheck, endorsement, aircraftBooking, hobbsReading, studentPilotFile | P2: TSA flight training security program (citizenship checks), FAA Part 61 and 141 records, pilot medicals | unverified (611512) | 2 |
+| privateInvestigator | private investigator: surveillance, background, insurance and legal investigations | 561611 | sole, LLC | FIN CRM DOCS MAIL PEOPLE ASSET +investigationCases +surveillanceLogs +investigatorReports +investigatorLicensing | `common.document`, `common.media`, `common.agreement`, `business.workEffort`, `common.compliance` | investigationCase, investigationSubject, surveillanceLog, evidenceItem, dataSearch, piLicence | P2: subject records, GLBA and DPPA permissible purpose for data searches, FCRA for employment checks, state PI licences | 5,780 | 2 |
+| locksmith | locksmith: lockouts, rekeying, master key systems, safes and car keys | 561622 | sole, LLC | FIN CRM BOOK FIELD POS INV PEOPLE ASSET +dispatch +lockoutCalls +keySystems +autoKeys | `business.fieldService`, `business.inventory`, `industry.retail.pointOfSale`, `common.place` | lockoutCall, ownershipCheck, keySystem, keyIssue, transponderJob | P1: proof of ownership before entry; key codes and master key records sensitive; state locksmith licences in some states (list unverified) | 4,274 | 2 |
+| peoProvider | professional employer organization and payroll provider: co-employs client staff and runs their payroll, benefits and workers' compensation | 561330, 541214 | corp, LLC | FIN CRM PEOPLE DOCS MAIL DESK +clientPayroll +coEmployment +peoBenefits +workersCompPrograms +peoInvoicing +peoCompliance | `business.payroll`, `business.humanResources`, `business.invoice`, `industry.insurance.policy`, `common.agreement`, `common.compliance` | clientServiceAgreement, worksiteEmployee, benefitEnrolment, wcClassCode, peoInvoice, peoRegistration | P2: SSNs, bank accounts, benefit enrolments (HIPAA for the health plan), IRS certified PEO status, state PEO licences | unverified (561330; payroll bureaus in 541214 also sit with bookkeepingTaxFirm) | 2 |
+| scrapYard | recycling center and scrap metal yard: buys scrap and recyclables by weight, sorts, bales and sells to mills | 423930, 562920 | sole, LLC, S corp | FIN CRM PEOPLE INV POS ASSET LOG +scaleTickets +scrapPurchases +scrapPricing +scrapSales +recyclingCompliance | `business.inventory`, `industry.retail.pointOfSale`, `common.asset`, `business.order`, `business.pricing`, `common.compliance` | scrapTicket, sellerIdentity, gradePrice, outboundLoad, millSettlement, redemptionClaim | P2: seller ID, photos and thumbprints under state scrap metal laws, catalytic converter rules; stormwater permits | unverified (423930 and 562920) | 2 |
+| auctionHouse | auction house and auctioneer: estate, equipment, art and online auctions on consignment | 561990 | sole, LLC | FIN CRM POS SHOP MAIL DOCS PEOPLE INV +auctionConsignments +auctionCatalog +auctionBidding +auctionSettlement | `business.order`, `business.product`, `common.agreement`, `common.media`, `business.payment` | consignment, auctionLot, auctionSale, bidderRegistration, bid, consignorSettlement | P1: auctioneer licences in many states, consignor proceeds in escrow, sales tax on buyer's premium, card data through POS | in 561990 (auction share unverified) | 2 |
+| treeService | tree service and arborist: pruning, removals, stump grinding and plant health care | 561730 | sole, LLC, S corp | FIN CRM PEOPLE FIELD WORK ASSET DOCS INV SUBS +estimating +crewCosting +chemicalApplications +treeAssessments +treeRemovals +plantHealthCare | `business.fieldService`, `common.place`, `common.asset`, `business.workEffort`, `common.compliance` | treeRecord, riskAssessment, removalPlan, craneLift, utilityClearance, phcProgram | P1: OSHA tree care and crane rules, ISA arborist certification, state applicator licence for plant health care, town removal permits | in 561730 with landscaping (tree share unverified) | 2 |
 
 ## Industry apps
 
 ### +patientChart
 The clinical record of a practice: registration, problems, allergies, medications, immunizations, vitals, visit notes,
-orders, results and care plans; a specialty's own charting is its own app (`+dentalChart`, `+eyeCare`). Users: doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice,
-mentalHealthPractice, substanceUseTreatment, urgentCare, homeHealth, hospice, nursingHome, medSpa.
+orders, results and care plans; a specialty's own charting is its own app (`+dentalChart`, `+eyeCare`). Users:
+doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHealthPractice,
+substanceUseTreatment, urgentCare, homeHealth, hospice, nursingHome, medSpa, `ambulatorySurgery`, `imagingCenter`,
+`dialysisCenter`, `hearingClinic`.
 - patient list — list report — has: industry.healthcare.patient.patientList
 - patient chart — object page — has: industry.healthcare.patient.patientChart
 - patient banner — card — has: industry.healthcare.patient.patientBannerCard
@@ -93,7 +108,8 @@ diagnosticReport, observation, clinicalNote, psychotherapyNote), `common.consent
 ### +claimsBilling
 Charge capture to cash: charges with codes, claims, eligibility, clearinghouse hand-off, remittance posting, denials,
 patient statements. Users: doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice,
-mentalHealthPractice, substanceUseTreatment, urgentCare, medicalLab, ambulance, homeHealth, hospice, nursingHome.
+mentalHealthPractice, substanceUseTreatment, urgentCare, medicalLab, ambulance, homeHealth, hospice, nursingHome,
+`ambulatorySurgery`, `imagingCenter`, `dialysisCenter`, `hearingClinic`.
 - claims overview — overview — has: industry.healthcare.claim.claimsOverview
 - claim list — list report — has: industry.healthcare.claim.claimList
 - claim — object page — has: industry.healthcare.claim.claimDetail
@@ -114,7 +130,8 @@ costEstimate).
 
 ### +patientPortal
 The patient's side: appointments, forms and consents, messages, results, statements and payments. Users: doctorOffice,
-dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHealthPractice, urgentCare.
+dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHealthPractice, urgentCare,
+`imagingCenter`, `hearingClinic`.
 - portal home — overview — has: personal.health.dashboard
 - book a visit — booking — has: universal.screen.booking
 - intake forms — wizard — has: universal.composed.wizard
@@ -139,9 +156,9 @@ Models: `industry.healthcare.patient.patient`; missing *medicationRequest*, *all
 *pdmpCheck*, *interactionAlert*.
 
 ### +ordersReferrals
-Orders out and back: lab and imaging orders, open orders until their results arrive, referrals to specialists
-tracked until the consult note returns, and referrals received. Users: doctorOffice, urgentCare, optometrist,
-chiropractor, therapyPractice.
+Orders out and back: lab and imaging orders, open orders until their results arrive, referrals to specialists tracked
+until the consult note returns, and referrals received. Users: doctorOffice, urgentCare, optometrist, chiropractor,
+therapyPractice, `ambulatorySurgery`, `imagingCenter`.
 - order a lab or imaging test — transaction entry — pattern: transaction entry
 - open orders awaiting results — worklist — pattern: worklist
 - refer a patient — wizard — pattern: wizard
@@ -178,7 +195,7 @@ Models: `industry.healthcare.encounter.encounter`; missing *videoSession*, *tele
 A practice's HIPAA and payer duties: who opened which chart, patient requests for their records, business associate
 agreements, breaches and privacy incidents, and each provider's licences, credentialing and payer enrollment. Users:
 doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHealthPractice,
-substanceUseTreatment, urgentCare.
+substanceUseTreatment, urgentCare, `ambulatorySurgery`, `imagingCenter`, `dialysisCenter`, `hearingClinic`.
 - chart access audit — list report — missing
 - records requests (right of access) — worklist — pattern: worklist
 - business associate agreements — list report — has: `common.agreement.agreementsList`
@@ -297,7 +314,8 @@ chainOfCustody, certificateOfDestruction.
 
 ### +chemicalApplications
 Records of each pesticide, fertilizer or pool chemical applied: product and its EPA registration number, rate, area,
-target, weather, applicator and licence, re-entry interval, customer notice. Users: pestControl, landscaping, poolService, `customAgServices`.
+target, weather, applicator and licence, re-entry interval, customer notice. Users: pestControl, landscaping,
+poolService, `customAgServices`, `treeService`.
 - application log — list report — pattern: list report
 - record application — mobile task — pattern: mobile task
 - product labels — list report — has: business.product.productList
@@ -369,7 +387,7 @@ vendorBooking, runOfShowItem, seatingTable.
 
 ### +studentRecords
 A school's records: admissions, enrolment, classes, attendance, grades, report cards, transcripts, guardians. Users:
-privateSchool, vocationalSchool.
+privateSchool, vocationalSchool, `privateCollege`.
 - admissions — kanban — has: industry.education.enrolment.enrolmentBoard
 - students — list report — has: industry.education.student.studentList
 - student — object page — has: industry.education.student.studentProfile
@@ -523,7 +541,8 @@ Models: missing *snowEvent*, *snowSite*, *snowService*, *saltUsage*, *snowRate*.
 
 ### +crewCosting
 What each property costs to keep: budgeted against actual hours per property and visit, the daily crew sheet with
-equipment and truck loadouts, and H-2B seasonal worker petitions, dates and housing. Users: `landscaping`.
+equipment and truck loadouts, and H-2B seasonal worker petitions, dates and housing. Users: `landscaping`,
+`treeService`.
 - budget against actual hours by property — analytical list — missing
 - daily crew sheet — transaction entry — pattern: transaction entry
 - truck and trailer loadouts — task list — pattern: task list
@@ -1415,7 +1434,678 @@ and disposal at the treatment plant, pumping reports to the county, and portable
 Models: `common.asset`, `common.place`; missing *pumpOut*, *septicTank*, *wasteManifest*, *countyPumpReport*,
 *portableUnit*.
 
+### +surgeryCases
+A surgery center's case board: cases booked by surgeons into block time and open time by room, the day's board from
+pre-op to discharge, case cards with the procedure, laterality, implants and equipment the case needs, cancellations and
+delays with reasons, and room turnover times. Users: `ambulatorySurgery`.
+- surgeon block time by room and week — calendar — has: `industry.healthcare.encounter.clinicCalendar`
+- case booking with procedure, side and implants — create and edit form — pattern: create and edit form
+- the day's board from pre-op to discharge — kanban — pattern: kanban
+- case card with equipment and preference list — object page — pattern: object page
+- cancellations, delays and turnover times — analytical list — pattern: analytical list
+
+Models: `industry.healthcare.encounter`, `industry.healthcare.patient`, `business.appointment`; missing *surgicalCase*,
+*blockTime*, *preferenceCard*, *caseDelay*.
+
+### +periopRecords
+The patient through the day of surgery: the pre-op call and history, consents and site marking, the surgical safety
+checklist and time-out, the intra-op record with anesthesia, counts and implants, PACU recovery scores, discharge
+criteria with a responsible adult, and the next-day phone call. Users: `ambulatorySurgery`.
+- pre-op call, history and instructions — mobile task — pattern: mobile task
+- consents and site marking — document view — has: `common.agreement.signaturePanel`
+- surgical safety checklist and time-out — checklist — pattern: checklist
+- intra-op record with counts and implants — transaction entry — missing
+- PACU recovery and discharge criteria — object page — has: `personal.health.vitalsChart`
+- next-day follow-up calls — worklist — pattern: worklist
+
+Models: `industry.healthcare.patient`, `industry.healthcare.encounter`, `common.consent`; missing *periopRecord*
+(sensitive), *surgicalCount*, *implantLog*, *recoveryScore*, *dischargeCall*.
+
+### +sterileProcessing
+Instruments from dirty to sterile: instrument trays and their count sheets, decontamination and the sterilizer loads
+with biological and chemical indicators, immediate-use sterilization logged with its reason, loaner trays from vendors
+due in and out, and recalls of a load that failed its indicator. Users: `ambulatorySurgery`.
+- instrument trays and count sheets — list report — has: `common.asset.register`
+- sterilizer load with indicators — transaction entry — pattern: transaction entry
+- sterilizer tests and maintenance — report — has: `science.measurement.calibrationLog`
+- loaner trays due in and out — worklist — pattern: worklist
+- failed load recall to the cases it served — object page — has: `universal.provenance.historyTimeline`
+
+Models: `common.asset`, `science.measurement`; missing *instrumentTray*, *sterilizerLoad*, *biologicalIndicator*,
+*loanerTray*, *loadRecall*.
+
+### +ascAccreditation
+The surgery center's Medicare and accreditation duties: the Conditions for Coverage checklist, medical staff
+credentialing and privileges by procedure, the quality assessment program with its indicators, infection control
+surveillance, adverse events and transfers to a hospital, and survey readiness. Users: `ambulatorySurgery`.
+- Conditions for Coverage and accreditation checklist — checklist — pattern: checklist
+- surgeon credentials and privileges by procedure — list report — has: `industry.publicSector.license.licenseList`
+- quality indicators (falls, burns, wrong site, transfers) — analytical list — pattern: analytical list
+- infection surveillance and surgical site infections — worklist — pattern: worklist
+- adverse events and hospital transfers — object page — pattern: object page
+
+Models: `common.compliance`, `industry.healthcare.encounter`; missing *privilegeGrant*, *qualityIndicator*,
+*infectionCase* (sensitive), *adverseEvent* (sensitive), *surveyFinding*.
+
+### +imagingOrders
+Orders in, exams booked: orders from referring physicians with their reason and codes, prior authorizations by payer,
+exams booked by modality and room with prep instructions, the protocol a radiologist assigns, screening for MRI safety
+and contrast allergies, and the exam's arrival and completion. Users: `imagingCenter`.
+- incoming orders with reason and codes — worklist — pattern: worklist
+- prior authorizations by payer — kanban — pattern: kanban
+- exams by modality and room — calendar — has: `science.instrument.bookingCalendar`
+- MRI safety and contrast screening — create and edit form — pattern: create and edit form
+- protocol assigned by the radiologist — object page — pattern: object page
+
+Models: `industry.healthcare.encounter`, `industry.healthcare.claim`, `science.instrument`; missing *imagingOrder*,
+*priorAuthorization*, *imagingExam*, *safetyScreening* (sensitive).
+
+### +readingWorklist
+The radiologist's reads: the worklist of finished studies by priority and subspecialty, the report built from templates
+with dictated findings, critical results called to the ordering physician and logged, addenda and corrected reports,
+comparison with prior studies, and turnaround time by reader. Users: `imagingCenter`.
+- studies waiting to be read by priority — worklist — pattern: worklist
+- report from a template with findings — document view — has: `common.document.editor`
+- critical results called and logged — task list — pattern: task list
+- addenda and corrected reports — list report — pattern: list report
+- turnaround time by radiologist — report — pattern: report
+
+Models: `industry.healthcare.encounter`, `common.document`; missing *imagingStudy*, *radiologyReport* (sensitive),
+*criticalResultCall*, *reportAddendum*.
+
+### +modalityQuality
+The machines and their safety: each scanner with its service history, daily and weekly quality control by technologist,
+the medical physicist's annual survey, radiation dose by exam against reference levels, ACR accreditation by modality
+with its renewal, and technologist certificates. Users: `imagingCenter`.
+- scanners with service history — object page — has: `common.asset.assetHistory`
+- daily quality control by technologist — checklist — pattern: checklist
+- radiation dose by exam against reference levels — analytical list — has: `science.measurement.liveChart`
+- physicist surveys and accreditation renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+- technologist certificates and continuing education — list report — pattern: list report
+
+Models: `common.asset`, `science.instrument`, `common.compliance`; missing *qcTest*, *doseRecord* (sensitive),
+*physicistSurvey*, *modalityAccreditation*.
+
+### +breastImaging
+Mammography's own rules: screening and diagnostic exams with their BI-RADS category, recalls for more imaging, the lay
+letter every patient gets within 30 days, biopsy referrals tracked to pathology, the audit of recall and cancer
+detection rates the MQSA requires, and annual reminders. Users: `imagingCenter`.
+- BI-RADS results and recalls — worklist — pattern: worklist
+- lay letters sent within 30 days — task list — has: `universal.docs.letter`
+- biopsy referrals and pathology outcomes — object page — pattern: object page
+- MQSA medical audit (recall and detection rates) — report — pattern: report
+- annual screening reminders — list report — pattern: list report
+
+Models: `industry.healthcare.encounter`, `industry.healthcare.patient`; missing *mammographyResult* (sensitive),
+*layLetter*, *biopsyOutcome* (sensitive), *mqsaAudit*.
+
+### +dialysisTreatments
+The treatment floor: chairs by shift on Monday-Wednesday-Friday and Tuesday-Thursday-Saturday, the run sheet for each
+treatment with weights, access, machine settings and vitals every half hour, missed and shortened treatments, transient
+patients from other units, and home dialysis patients' logs. Users: `dialysisCenter`.
+- chairs by shift and day — calendar — pattern: calendar
+- treatment run sheet with vitals — transaction entry — has: `personal.health.vitalsChart`
+- pre and post weights and fluid removed — analytical list — pattern: analytical list
+- missed and shortened treatments — worklist — pattern: worklist
+- home dialysis patient logs — list report — pattern: list report
+
+Models: `industry.healthcare.encounter`, `industry.healthcare.patient`, `business.appointment`; missing *chairShift*,
+*treatmentRunSheet* (sensitive), *missedTreatment*, *homeDialysisLog*.
+
+### +dialysisWater
+Water and machines: the water treatment room's daily checks (chlorine, hardness, pressures), monthly cultures and
+endotoxin tests against the standard, machine disinfection and preventive maintenance, dialyzer and supply lots, and
+actions when a result fails. Users: `dialysisCenter`.
+- daily water room checks — checklist — pattern: checklist
+- cultures and endotoxin results — analytical list — has: `science.measurement.liveChart`
+- machine disinfection and maintenance — list report — has: `common.asset.assetHistory`
+- failed results and corrective actions — worklist — pattern: worklist
+- dialyzer and supply lots — list report — has: `business.inventory.stockList`
+
+Models: `common.asset`, `science.measurement`, `business.inventory`; missing *waterTest*, *machineDisinfection*,
+*correctiveAction*.
+
+### +esrdReporting
+Medicare's reports for kidney care: monthly labs with adequacy (Kt/V), hemoglobin and phosphorus, vascular access type,
+the EQRS submissions with their deadlines, the quality incentive program's measures and payment reduction, and the
+new-patient form for each start. Users: `dialysisCenter`.
+- monthly labs and adequacy by patient — analytical list — pattern: analytical list
+- vascular access type and catheter rate — report — pattern: report
+- EQRS submissions due — task list — pattern: task list
+- quality incentive measures and score — overview — pattern: overview
+- new patient forms (ESRD starts) — create and edit form — pattern: create and edit form
+
+Models: `industry.healthcare.patient`, `personal.health`; missing *adequacyResult* (sensitive), *accessRecord*,
+*esrdSubmission*, *qipMeasure*.
+
+### +dialysisCareTeam
+The care team's plans: the interdisciplinary assessment by nurse, dietitian and social worker, the care plan reviewed
+monthly or yearly, transplant referral and waitlist status, modality education for home dialysis, and patient grievances
+and involuntary discharge steps. Users: `dialysisCenter`.
+- interdisciplinary assessments due — worklist — pattern: worklist
+- patient care plan — object page — has: `industry.healthcare.carePlan.carePlanList`
+- transplant referral and waitlist status — kanban — pattern: kanban
+- home modality education — checklist — pattern: checklist
+- grievances and discharge steps — list report — pattern: list report
+
+Models: `industry.healthcare.carePlan`, `industry.healthcare.patient`; missing *interdisciplinaryAssessment*
+(sensitive), *transplantReferral*, *patientGrievance*.
+
+### +audiograms
+Hearing tests: pure-tone and speech audiometry drawn as the audiogram, tympanometry, hearing screenings for employers
+and schools, results compared with earlier tests, and referrals to an ear doctor when a result needs it. Users:
+`hearingClinic`.
+- audiogram entry and chart — drawing — missing
+- tympanometry and speech scores — transaction entry — pattern: transaction entry
+- results against earlier tests — analytical list — pattern: analytical list
+- employer and school screenings — list report — pattern: list report
+- medical referrals (red flags) — worklist — pattern: worklist
+
+Models: `industry.healthcare.encounter`, `personal.health`; missing *audiogram* (sensitive), *tympanogram*,
+*hearingScreening*.
+
+### +hearingAidFittings
+Selling and fitting hearing aids: the recommendation with styles and prices, the order to the manufacturer with ear
+impressions, the fitting with programming and real-ear measures, the trial period with its return deadline and
+restocking fee, follow-up adjustments, and insurance or benefit plan allowances. Users: `hearingClinic`.
+- recommendation with options and prices — document view — pattern: document view
+- manufacturer orders and ear impressions — list report — has: `business.order.ordersBoard`
+- fitting session with programming notes — object page — pattern: object page
+- trial periods and return deadlines — worklist — pattern: worklist
+- benefit plan allowances — list report — pattern: list report
+
+Models: `business.order`, `industry.healthcare.claim`, `industry.retail.pointOfSale`; missing *hearingAidOrder*,
+*fittingSession*, *trialPeriod*, *benefitAllowance*.
+
+### +hearingAidCare
+Aids after the sale: each patient's devices with serial numbers and warranty, clean and checks, in-office and
+manufacturer repairs, loss and damage claims, battery and supply plans, and upgrade reminders when warranties end.
+Users: `hearingClinic`.
+- devices by patient with warranty — object page — has: `common.asset.assetHistory`
+- repairs sent to manufacturers — kanban — pattern: kanban
+- loss and damage claims — list report — pattern: list report
+- battery and supply plans — list report — has: `business.subscription.subscriptionsList`
+- warranty end and upgrade reminders — worklist — pattern: worklist
+
+Models: `common.asset`, `business.subscription`; missing *hearingDevice*, *deviceRepair*, *lossDamageClaim*.
+
+### +donorScreening
+Who may donate today: donor check-in with photo ID, the health history questionnaire, the physical with vitals,
+hematocrit and total protein, deferrals and the national donor deferral registry check, and the yearly physical and
+consent. Users: `plasmaCenter`.
+- donor check-in with photo ID — mobile task — pattern: mobile task
+- health history questionnaire — wizard — has: `universal.composed.wizard`
+- vitals, hematocrit and protein — transaction entry — has: `personal.health.vitalsChart`
+- deferrals and registry checks — worklist — pattern: worklist
+- annual physicals and consents due — task list — pattern: task list
+
+Models: `industry.healthcare.patient`, `common.consent`; missing *donor* (sensitive), *donorEligibility* (sensitive),
+*deferral* (sensitive), *donorPhysical*.
+
+### +donationFloor
+The collection floor: donors assigned to beds and machines, each collection with its volume by weight nomogram, adverse
+reactions and their follow-up, machine status and maintenance, and the floor's flow by hour. Users: `plasmaCenter`.
+- beds and machines with donors on them — overview — has: `common.place.floorPlan`
+- collection with volume by weight — transaction entry — pattern: transaction entry
+- adverse reactions and follow-up — list report — pattern: list report
+- machines and maintenance — list report — has: `common.asset.register`
+- donor flow by hour — report — pattern: report
+
+Models: `common.asset`, `common.place`; missing *donation*, *adverseReaction* (sensitive), *collectionMachine*.
+
+### +donorCompensation
+Paying donors: fees by visit and donor frequency, new-donor and monthly promotions, loading the prepaid card after each
+donation, card disputes and replacements, and the year's payments for tax reporting. Users: `plasmaCenter`.
+- fee schedule and promotions — list report — has: `business.pricing.priceListGrid`
+- payment after each donation — transaction entry — pattern: transaction entry
+- prepaid card disputes and replacements — worklist — pattern: worklist
+- payments by donor for the year — report — pattern: report
+
+Models: `business.payment`, `business.pricing`; missing *donorPayment*, *donorPromotion*, *prepaidCard* (sensitive).
+
+### +plasmaUnits
+From bottle to fractionator: unit labels with ISBT barcodes, freezing and freezer temperatures, test results from the
+testing lab, quarantine and lookback when a donor later tests positive, and cases and pallets shipped to the
+fractionator with their manifest. Users: `plasmaCenter`.
+- unit labels — document view — has: `science.sample.labelPrint`
+- freezer storage and temperatures — overview — has: `science.sample.freezerBox`
+- test results and released units — list report — pattern: list report
+- quarantine and lookback — worklist — pattern: worklist
+- shipments to the fractionator — list report — pattern: list report
+
+Models: `science.sample`, `business.inventory`, `business.shipment`; missing *plasmaUnit*, *unitTestResult*, *lookback*,
+*fractionatorShipment*.
+
+### +collegeAdmissions
+Applicants to enrolled students: inquiries and campus visits, applications with transcripts and test scores, readers'
+ratings and committee decisions, merit scholarships offered with the admit, deposits by the May deadline, and the melt
+between deposit and the first day. Users: `privateCollege`.
+- inquiries and campus visits — list report — has: `business.customerRelationship.pipelineBoard`
+- application with documents — object page — pattern: object page
+- reader ratings and committee decisions — worklist — pattern: worklist
+- admits, scholarships and deposits — analytical list — pattern: analytical list
+- enrolment funnel and melt — report — pattern: report
+
+Models: `industry.education.enrolment`, `business.customerRelationship`; missing *collegeApplication* (sensitive),
+*readerRating*, *admissionDecision*, *enrolmentDeposit*.
+
+### +financialAidPackaging
+Aid from FAFSA to disbursement: ISIR records imported from the Department of Education, verification documents, the
+package of grants, loans, work-study and institutional aid against the cost of attendance, award letters, disbursements
+to the student account, and return of Title IV funds when a student withdraws. Users: `privateCollege`.
+- ISIR imports and verification — worklist — has: `universal.collection.importExport`
+- aid package against cost of attendance — object page — pattern: object page
+- award letters — document view — has: `universal.docs.letter`
+- disbursements to student accounts — list report — pattern: list report
+- return of Title IV funds — wizard — has: `universal.composed.wizard`
+
+Models: `business.payment`, `industry.education.student`; missing *isirRecord* (sensitive), *aidPackage*,
+*aidDisbursement*, *titleIvReturn*.
+
+### +courseRegistration
+The term's courses: the catalogue and its sections with times, rooms and instructors, registration windows by class
+year, prerequisites and seat limits, adds and drops, the degree audit against a program's requirements, and the student
+account charged by credit hour. Users: `privateCollege`.
+- catalogue and sections by term — list report — pattern: list report
+- registration with prerequisites and seats — transaction entry — pattern: transaction entry
+- class rosters — list report — has: `industry.education.enrolment.roster`
+- degree audit — hierarchy view — has: `universal.hierarchy.tree`
+- student account charges by credit hour — document view — has: `business.invoice.statement`
+
+Models: `industry.education.course`, `industry.education.enrolment`, `industry.education.grade`; missing
+*courseSection*, *registrationWindow*, *degreeAudit*, *studentAccount*.
+
+### +campusHousing
+Halls and meals: residence halls and rooms, the housing application with roommate preferences, room assignments and
+changes, meal plans and their charges, check-in and check-out with room condition, and resident advisors' incident
+reports. Users: `privateCollege`.
+- halls and rooms — list report — has: `industry.hospitality.room.roomList`
+- housing applications and preferences — worklist — pattern: worklist
+- room assignments — kanban — pattern: kanban
+- meal plans and charges — list report — pattern: list report
+- check-in and room condition — mobile task — pattern: mobile task
+
+Models: `industry.hospitality.room`, `business.subscription`; missing *housingAssignment*, *roommatePreference*,
+*mealPlan*, *roomCondition*.
+
+### +collegeCompliance
+A college's reports and rules: IPEDS surveys by season, the accreditor's self-study and evidence, the Clery crime log
+and annual security report, Title IX cases, state authorization for online students in other states, and faculty
+credentials by course taught. Users: `privateCollege`.
+- IPEDS surveys and deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
+- accreditation evidence by standard — library — has: `common.document.library`
+- Clery crime log and annual report — list report — pattern: list report
+- Title IX cases — worklist — pattern: worklist
+- faculty credentials by course — list report — pattern: list report
+
+Models: `common.compliance`, `common.document`; missing *ipedsSurvey*, *accreditationStandard*, *cleryIncident*
+(sensitive), *titleIxCase* (sensitive).
+
+### +flightTraining
+Training to the checkride: the syllabus by stage with lessons and their completion standards, the lesson grade sheet the
+instructor signs, stage checks by the chief instructor, endorsements for solo, cross-country and the practical test, the
+student's hours against the minimums, and checkride results. Users: `flightSchool`.
+- syllabus by stage and lesson — hierarchy view — has: `universal.hierarchy.tree`
+- lesson grade sheet — create and edit form — pattern: create and edit form
+- endorsements given — list report — pattern: list report
+- hours against Part 61 or 141 minimums — analytical list — pattern: analytical list
+- stage checks and checkride results — worklist — pattern: worklist
+
+Models: `industry.education.course`, `industry.education.grade`; missing *trainingSyllabus*, *lessonGrade*,
+*stageCheck*, *endorsement*, *flightHours*.
+
+### +aircraftScheduling
+Aircraft and instructors booked: the schedule by aircraft and instructor, dispatch with the weather and the squawk
+check, Hobbs and tach readings in and out, block time accounts billed per hour wet, groundings for maintenance due, and
+cancellations for weather. Users: `flightSchool`.
+- schedule by aircraft and instructor — calendar — has: `science.instrument.bookingCalendar`
+- dispatch and return with Hobbs and tach — mobile task — pattern: mobile task
+- block time accounts and hourly billing — list report — pattern: list report
+- aircraft grounded for maintenance due — worklist — pattern: worklist
+- utilization by aircraft — report — pattern: report
+
+Models: `common.asset`, `business.appointment`, `business.invoice`; missing *aircraftBooking*, *hobbsReading*,
+*blockTimeAccount*.
+
+### +pilotRecords
+Who may fly: the student pilot certificate and medical with their expiry, citizenship proof or the TSA approval before
+training a foreign student, instructor certificates, flight reviews and currency, renter checkouts, and the school's
+Part 141 records kept for the inspector. Users: `flightSchool`.
+- student pilot files — object page — pattern: object page
+- citizenship proof and TSA approvals — worklist — pattern: worklist
+- medicals and certificates expiring — calendar — has: `industry.publicSector.license.renewalCalendar`
+- instructor currency and flight reviews — list report — has: `industry.publicSector.license.licenseList`
+- renter checkouts by aircraft — list report — pattern: list report
+
+Models: `common.compliance`, `common.party`; missing *studentPilotFile* (sensitive), *tsaApproval* (sensitive),
+*pilotMedical* (sensitive), *renterCheckout*.
+
+### +investigationCases
+A PI's cases: intake with the client's goal and a conflict check, the retainer agreement and deposit, the case file with
+subjects, addresses and vehicles, tasks for investigators, hours and mileage billed against the retainer, and closed
+cases kept for the licence's retention period. Users: `privateInvestigator`.
+- case intake and conflict check — create and edit form — has: `industry.legal.conflictCheck.newCheck`
+- retainer agreement and deposit — document view — has: `common.agreement.signaturePanel`
+- case file with subjects and vehicles — object page — pattern: object page
+- cases by status — kanban — has: `industry.legal.matter.matterBoard`
+- hours, mileage and expenses against the retainer — list report — has: `business.workEffort.timesheet`
+
+Models: `common.agreement`, `business.workEffort`, `common.party`; missing *investigationCase*, *investigationSubject*
+(sensitive), *retainer*.
+
+### +surveillanceLogs
+Evidence from the field: the surveillance log with times, places and observations, photos and video uploaded with their
+time and place, the chain of custody for each item, mileage and expenses on the road, and the day's activity summary.
+Users: `privateInvestigator`.
+- timed surveillance log — mobile task — pattern: mobile task
+- photos and video with time and place — gallery — has: `common.media.gallery`
+- evidence items and chain of custody — object page — has: `universal.provenance.historyTimeline`
+- places watched on a map — map — has: `common.place.placeMap`
+- daily activity summaries — list report — pattern: list report
+
+Models: `common.media`, `common.place`; missing *surveillanceLog* (sensitive), *evidenceItem*, *custodyTransfer*.
+
+### +investigatorReports
+Reports and searches: database searches with the permissible purpose recorded for each, records requests to courts and
+agencies, the written report with its exhibits, court-ready affidavits, and reports delivered to the client and logged.
+Users: `privateInvestigator`.
+- database searches with permissible purpose — transaction entry — pattern: transaction entry
+- court and agency records requests — worklist — pattern: worklist
+- investigation report with exhibits — document view — has: `universal.docs.report`
+- affidavits for court — document view — pattern: document view
+- reports delivered by client — list report — pattern: list report
+
+Models: `common.document`, `common.compliance`; missing *dataSearch* (sensitive), *recordsRequest*,
+*investigationReport* (sensitive).
+
+### +investigatorLicensing
+The agency's licences: the agency licence and each investigator's licence by state, continuing education hours, firearm
+permits for armed work, insurance and bond certificates, and data vendor agreements with their audits. Users:
+`privateInvestigator`.
+- agency and investigator licences by state — list report — has: `industry.publicSector.license.licenseList`
+- renewals and continuing education — calendar — has: `industry.publicSector.license.renewalCalendar`
+- firearm permits — list report — pattern: list report
+- insurance and bond certificates — library — has: `common.document.library`
+- data vendor agreements and audits — list report — has: `common.agreement.agreementsList`
+
+Models: `common.compliance`, `common.agreement`; missing *piLicence*, *firearmPermit* (sensitive), *dataVendorAudit*.
+
+### +lockoutCalls
+Emergency calls: the call with the price quoted up front, the locksmith sent with an ETA, proof of ownership or
+residency checked before opening a door or car, photos of the ID and the signed authorization kept, and after-hours
+rates. Users: `locksmith`.
+- incoming call with price quoted — create and edit form — pattern: create and edit form
+- ownership check before entry — checklist — pattern: checklist
+- signed authorization with ID photo — document view — has: `common.agreement.signaturePanel`
+- after-hours rates and trip charges — list report — has: `business.pricing.priceListGrid`
+- calls by outcome and response time — report — pattern: report
+
+Models: `business.fieldService`, `common.consent`; missing *lockoutCall*, *ownershipCheck* (sensitive),
+*entryAuthorization*.
+
+### +keySystems
+Master key systems for buildings: the key hierarchy from grand master to change keys, doors and cylinders by building,
+keys issued to people with signatures, restricted keyways and who may order copies, and rekeys when a key is lost.
+Users: `locksmith`.
+- master key hierarchy — hierarchy view — has: `universal.hierarchy.tree`
+- doors and cylinders by building — list report — pattern: list report
+- keys issued with signatures — list report — pattern: list report
+- authorized signers for restricted keys — object page — pattern: object page
+- rekey jobs after lost keys — worklist — pattern: worklist
+
+Models: `common.place`, `common.party`; missing *keySystem* (sensitive), *cylinder*, *keyIssue*, *keySigner*.
+
+### +autoKeys
+Car keys and fobs: the job by year, make and model, key codes looked up by VIN with the owner's proof, transponder and
+fob programming with the tool used, blanks and fobs in stock, and dealer price comparison on the quote. Users:
+`locksmith`.
+- vehicle key job by year, make and model — create and edit form — pattern: create and edit form
+- VIN key code lookups with proof of ownership — worklist — pattern: worklist
+- transponder and fob programming record — object page — pattern: object page
+- blanks and fobs in stock — list report — has: `business.inventory.stockList`
+
+Models: `business.inventory`; missing *transponderJob*, *keyCodeLookup* (sensitive), *keyBlank*.
+
+### +coEmployment
+Clients and worksite employees: the client service agreement and who is the employer for what, client onboarding with
+its payroll, tax and benefit setup, worksite employees hired through the client's portal with I-9 and tax forms,
+terminations, and the client's employee handbook and policies. Users: `peoProvider`.
+- client service agreements — list report — has: `common.agreement.agreementsList`
+- client onboarding steps — checklist — pattern: checklist
+- worksite employee hiring with I-9 and tax forms — wizard — has: `universal.composed.wizard`
+- worksite employees by client — list report — has: `business.humanResources.staffDirectory`
+- terminations and final pay — worklist — pattern: worklist
+
+Models: `business.humanResources`, `common.agreement`; missing *clientServiceAgreement*, *worksiteEmployee* (sensitive),
+*clientOnboarding*.
+
+### +peoBenefits
+Benefits under the master plans: the health, dental and retirement plans the PEO sponsors, open enrolment and life
+events, carrier enrolment files, COBRA notices and premiums, and ACA forms 1095-C for every employee. Users:
+`peoProvider`.
+- master plans and rates by client — list report — has: `business.pricing.priceListGrid`
+- open enrolment and life events — wizard — has: `universal.composed.wizard`
+- carrier enrolment files — list report — has: `universal.collection.importExport`
+- COBRA notices and premiums — worklist — pattern: worklist
+- ACA 1095-C forms — report — pattern: report
+
+Models: `business.humanResources`, `business.payroll`; missing *benefitPlan*, *benefitEnrolment* (sensitive),
+*cobraEvent*, *acaForm*.
+
+### +workersCompPrograms
+Workers' compensation for all clients: the master policy and its premium by class code per payroll, employees mapped to
+class codes, injury claims with return-to-work, safety reviews of client worksites, and the experience modification and
+premium audit. Users: `peoProvider`.
+- class codes and rates — list report — has: `universal.quantity.rateTable`
+- employees mapped to class codes — worklist — pattern: worklist
+- injury claims and return to work — list report — has: `industry.insurance.claim.claimList`
+- client worksite safety reviews — checklist — pattern: checklist
+- premium audit and experience mod — report — pattern: report
+
+Models: `industry.insurance.policy`, `industry.insurance.claim`, `business.payroll`; missing *wcClassCode*,
+*injuryClaim* (sensitive), *worksiteSafetyReview*.
+
+### +peoInvoicing
+Billing each payroll: the invoice for gross wages, employer taxes, benefits, workers' compensation and the admin fee,
+funding collected by ACH before pay is released, payrolls held when funding fails, credit limits by client, and margin
+by client. Users: `peoProvider`.
+- invoice per payroll — document view — has: `business.invoice.printableInvoice`
+- funding received before release — worklist — pattern: worklist
+- held payrolls and failed debits — task list — pattern: task list
+- client credit limits — list report — pattern: list report
+- margin by client — analytical list — pattern: analytical list
+
+Models: `business.invoice`, `business.payment`, `business.payroll`; missing *peoInvoice*, *payrollFunding*,
+*clientCreditLimit*.
+
+### +peoCompliance
+A PEO's own licences and filings: state PEO registrations and renewals, the IRS certified PEO status with its bond and
+audited statements, state unemployment accounts by client or under the PEO, multi-state tax registrations, and the
+financial assurance some states require. Users: `peoProvider`.
+- state PEO registrations and renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+- CPEO bond and audited statements — library — has: `common.document.library`
+- unemployment accounts by state and client — list report — pattern: list report
+- multi-state tax registrations — list report — pattern: list report
+
+Models: `common.compliance`, `business.payroll`; missing *peoRegistration*, *unemploymentAccount*, *taxRegistration*.
+
+### +scrapPurchases
+Buying from the public: the seller's ID scanned with a photo of them and the load, thumbprints and vehicle plates where
+the state requires them, catalytic converters and copper held for the waiting period, cash limits and check-only rules,
+and daily transaction reports to police. Users: `scrapYard`.
+- seller check-in with ID and photos — mobile task — pattern: mobile task
+- restricted items and hold periods — worklist — pattern: worklist
+- payment by cash, check or kiosk — transaction entry — pattern: transaction entry
+- daily police transaction reports — report — has: `universal.collection.importExport`
+- seller history and do-not-buy list — object page — pattern: object page
+
+Models: `industry.retail.pointOfSale`, `common.party`; missing *scrapTicket*, *sellerIdentity* (sensitive),
+*restrictedHold*, *policeReport*.
+
+### +scrapPricing
+What to pay today: the price list by grade (copper, brass, aluminum, steel, catalytic converters, cardboard), prices
+moved with the market indexes, yard signs and the price board, contract prices for industrial accounts, and margin by
+grade from buy to sell. Users: `scrapYard`.
+- price list by grade — list report — has: `business.pricing.priceListGrid`
+- market index moves — analytical list — pattern: analytical list
+- contract prices for industrial accounts — list report — pattern: list report
+- margin by grade from buy to sell — report — pattern: report
+
+Models: `business.pricing`, `business.product`; missing *gradePrice*, *marketIndex*, *accountContract*.
+
+### +scrapSales
+Selling to mills and brokers: material in the yard by grade and pile, bales and boxes made, outbound loads with weights
+and photos, mill grading and deductions on the settlement, roll-off containers at industrial accounts, and payments
+received. Users: `scrapYard`.
+- yard stock by grade and pile — list report — has: `business.inventory.stockList`
+- outbound loads with weights — list report — pattern: list report
+- mill settlements and deductions — object page — pattern: object page
+- roll-off containers at accounts — map — has: `common.asset.assetMap`
+- payments received by buyer — report — pattern: report
+
+Models: `business.inventory`, `business.order`, `common.asset`; missing *outboundLoad*, *millSettlement*, *yardPile*.
+
+### +recyclingCompliance
+The yard's permits and programs: the stormwater permit with its sampling, beverage container redemption claims to the
+state, scale certification by the weights inspector, e-scrap and R2 certification records, and mercury switch and
+refrigerant removal from cars and appliances. Users: `scrapYard`.
+- stormwater sampling and inspections — checklist — pattern: checklist
+- container redemption claims — list report — pattern: list report
+- scale certifications — calendar — has: `industry.publicSector.license.renewalCalendar`
+- refrigerant and mercury removal records — list report — pattern: list report
+- e-scrap certification records — library — has: `common.document.library`
+
+Models: `common.compliance`, `common.document`; missing *stormwaterSample*, *redemptionClaim*, *scaleCertification*,
+*removalRecord*.
+
+### +auctionConsignments
+Goods taken to sell: consignor intake with the contract, commission rate and reserve, items received and tagged,
+condition reports and appraisals, estate sales and on-site pickups, and goods returned unsold. Users: `auctionHouse`.
+- consignor contract with commission and reserve — document view — has: `common.agreement.signaturePanel`
+- items received and tagged — list report — has: `common.asset.labelPrint`
+- condition reports and appraisals — object page — pattern: object page
+- estate pickups — calendar — pattern: calendar
+- unsold goods returned — worklist — pattern: worklist
+
+Models: `common.agreement`, `business.product`; missing *consignment*, *consignedItem*, *conditionReport*.
+
+### +auctionCatalog
+The sale's catalogue: lots numbered and described with photos, estimates and reserves, the sale's order and sessions,
+the online catalogue published to bidding platforms, and preview days. Users: `auctionHouse`.
+- lots with photos and estimates — gallery — has: `business.product.catalogGrid`
+- lot description and photos — create and edit form — has: `common.media.uploader`
+- sale order and sessions — list report — pattern: list report
+- catalogue export to bidding platforms — list report — has: `universal.collection.importExport`
+- preview days and appointments — calendar — has: `common.event.eventCalendar`
+
+Models: `business.product`, `common.media`, `common.event`; missing *auctionLot*, *auctionSale*, *saleSession*.
+
+### +auctionBidding
+Sale day: bidder registration with ID and a card on file, paddle numbers, absentee and phone bids, the clerk's sheet
+recording each hammer price and buyer, online bids merged from the platform, and passed lots. Users: `auctionHouse`.
+- bidder registration and paddles — create and edit form — pattern: create and edit form
+- absentee and phone bids — list report — pattern: list report
+- clerking sheet with hammer prices — transaction entry — missing
+- online bids merged from the platform — worklist — pattern: worklist
+- passed and unsold lots — list report — pattern: list report
+
+Models: `common.party`, `business.order`; missing *bidderRegistration* (sensitive), *bid*, *hammerResult*.
+
+### +auctionSettlement
+After the sale: buyer invoices with the buyer's premium and sales tax, payments and pickups, shipping for remote buyers,
+consignor settlements with commission and charges deducted, proceeds held in the escrow account, and the sale's results.
+Users: `auctionHouse`.
+- buyer invoices with premium and tax — document view — has: `business.invoice.printableInvoice`
+- payments and pickups — worklist — pattern: worklist
+- consignor settlements — document view — has: `business.invoice.statement`
+- escrow account balance by sale — report — pattern: report
+- sale results by lot and consignor — analytical list — pattern: analytical list
+
+Models: `business.invoice`, `business.payment`; missing *buyerInvoice*, *consignorSettlement*, *escrowBalance*.
+
+### +treeAssessments
+The arborist's look at the trees: trees on a property mapped with species, trunk diameter and condition, risk
+assessments by the ISA method with the likelihood and consequence, recommendations priced into a proposal, and municipal
+or HOA tree inventories. Users: `treeService`.
+- trees on a property map — map — has: `common.place.placeMap`
+- tree record with species, diameter and condition — object page — pattern: object page
+- risk assessment form — create and edit form — pattern: create and edit form
+- recommendations priced into a proposal — document view — pattern: document view
+- tree inventories for towns and HOAs — list report — pattern: list report
+
+Models: `common.place`, `common.asset`; missing *treeRecord*, *riskAssessment*, *treeRecommendation*.
+
+### +treeRemovals
+Removal and pruning jobs: the job plan with the rigging, crane lift and drop zone, hazards such as power lines with
+utility clearance requests, removal permits from the town, the crew's job briefing, stump grinding after, and wood and
+chips hauled or sold. Users: `treeService`.
+- job plan with rigging and drop zone — drawing — missing
+- crane lifts and utility clearances — worklist — pattern: worklist
+- removal permits by town — list report — has: `industry.publicSector.permit.applicationList`
+- crew job briefing and hazards — checklist — pattern: checklist
+- stump grinding follow-ups — worklist — pattern: worklist
+- wood and chip loads — list report — pattern: list report
+
+Models: `business.fieldService`, `common.place`, `common.compliance`; missing *removalPlan*, *craneLift*,
+*utilityClearance*, *jobBriefing*, *woodLoad*.
+
+### +plantHealthCare
+Programs for living trees: plant health care programs by property with injections, deep-root feeding and pest treatments
+on a calendar, cabling and bracing installed and inspected, lightning protection, and yearly program renewals. Users:
+`treeService`.
+- programs by property — list report — has: `business.subscription.subscriptionsList`
+- treatments on a calendar — calendar — pattern: calendar
+- cabling and bracing with inspection dates — list report — has: `common.asset.register`
+- yearly program renewals — worklist — pattern: worklist
+
+Models: `business.subscription`, `common.asset`; missing *phcProgram*, *cablingInstall*.
+
 ## Notes
+- An ambulatory surgery center (2026-12-13), new row `ambulatorySurgery`, books surgeons' block time and runs the day's
+  board in `+surgeryCases`, keeps pre-op, time-out, intra-op and recovery records in `+periopRecords`, tracks trays and
+  sterilizer loads in `+sterileProcessing`, and keeps the Conditions for Coverage, privileges and quality indicators in
+  `+ascAccreditation`; it shares the chart, claims, orders and HIPAA apps with the practices.
+- An imaging center (2026-12-13), new row `imagingCenter`, takes orders, prior authorizations and MRI screening in
+  `+imagingOrders`, reads and reports studies in `+readingWorklist`, keeps scanner QC, dose and ACR accreditation in
+  `+modalityQuality`, and follows mammography's MQSA rules in `+breastImaging`.
+- A dialysis center (2026-12-13), new row `dialysisCenter`, runs chairs by shift and run sheets in
+  `+dialysisTreatments`, keeps water room and machine records in `+dialysisWater`, reports labs and EQRS data in
+  `+esrdReporting`, and keeps care plans and transplant referrals in `+dialysisCareTeam`.
+- A hearing aid and audiology clinic (2026-12-13), new row `hearingClinic`, tests hearing in `+audiograms`, sells and
+  fits aids with their trial periods in `+hearingAidFittings`, and keeps devices, repairs and battery plans in
+  `+hearingAidCare`; POS and INV take the counter sales.
+- A plasma or blood donation center (2026-12-13), new row `plasmaCenter`, screens and defers donors in
+  `+donorScreening`, runs collections and adverse reactions in `+donationFloor`, pays donors on prepaid cards in
+  `+donorCompensation`, and labels, stores, tests and ships units in `+plasmaUnits`.
+- A small private college (2026-12-13), new row `privateCollege`, keeps records in `+studentRecords`, admits in
+  `+collegeAdmissions`, packages and returns Title IV aid in `+financialAidPackaging`, registers students and audits
+  degrees in `+courseRegistration`, houses and feeds them in `+campusHousing`, and files IPEDS, Clery and accreditation
+  in `+collegeCompliance`; `+fundraising` takes its donors. The intro's scope line now keeps universities out, not small
+  colleges.
+- A flight school (2026-12-13), new row `flightSchool`, trains to the checkride in `+flightTraining`, books aircraft and
+  instructors and bills block time in `+aircraftScheduling`, keeps medicals, TSA approvals and instructor currency in
+  `+pilotRecords`, and maintains its fleet in the FBO's `+aircraftShop`.
+- A private investigator (2026-12-13), new row `privateInvestigator`, takes cases and retainers in
+  `+investigationCases`, logs surveillance and evidence custody in `+surveillanceLogs`, records searches with their
+  permissible purpose and writes reports in `+investigatorReports`, and keeps licences and vendor audits in
+  `+investigatorLicensing`.
+- A locksmith (2026-12-13), new row `locksmith`, quotes lockouts and checks ownership in `+lockoutCalls`, keeps master
+  key systems in `+keySystems`, programs car keys in `+autoKeys`, and sends techs in `+dispatch`.
+- A professional employer organization (2026-12-13), new row `peoProvider`, signs clients and hires worksite employees
+  in `+coEmployment`, runs payroll in `+clientPayroll`, sponsors benefits in `+peoBenefits`, carries workers'
+  compensation in `+workersCompPrograms`, bills and funds each payroll in `+peoInvoicing`, and keeps state and CPEO
+  filings in `+peoCompliance`. Payroll-only bureaus fit this row or bookkeepingTaxFirm.
+- A recycling center and scrap metal yard (2026-12-13), new row `scrapYard`, weighs in `+scaleTickets`, buys from the
+  public under scrap metal laws in `+scrapPurchases`, prices by grade in `+scrapPricing`, sells loads to mills in
+  `+scrapSales`, and keeps stormwater, redemption and scale records in `+recyclingCompliance`. wasteHauler stays the
+  collection business.
+- An auction house (2026-12-13), new row `auctionHouse`, takes consignments in `+auctionConsignments`, builds the
+  catalogue in `+auctionCatalog`, clerks sale day in `+auctionBidding`, and invoices buyers and settles consignors in
+  `+auctionSettlement`.
+- A tree service (2026-12-13), new row `treeService`, assesses trees in `+treeAssessments`, plans removals, crane lifts
+  and permits in `+treeRemovals`, and sells plant health care programs in `+plantHealthCare`; it shares `+estimating`,
+  `+crewCosting` and `+chemicalApplications` with landscaping, whose row has no tree work.
+- Not added (2026-12-13): language schools, which tutoringCenter covers (611630 is in its row).
 - A dance studio (2026-12-13) enrols and signs waivers in `+registration`, sells recital tickets in `+ticketing`, stages
   recitals and competitions with costumes in `+studioShows`, tracks levels and promotions in `+studentProgress`, bills
   monthly tuition with family discounts in `+studioTuition`, and pays instructors in `+studioStaff` with PEOPLE; BOOK
