@@ -22,20 +22,20 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 |---|---|---|---|---|---|---|---|---|---|
 | `softwareCompany` | Software or SaaS company: sells software by subscription, supports customers, ships releases | 511210 (2022: 513210) | solo small ent | FIN CRM SUBS DESK WORK PEOPLE MKT MAIL DOCS +releases +engineering +accountAdmin | `business.subscription`, `business.support`, `business.project`, `business.customerRelationship`, `industry.software.betaProgram`, `industry.software.connection` | release, incident, statusComponent, featureFlag, apiKey, dpaAgreement | P1 (GDPR or CCPA on customer data, DPA to customers; P2 when customers ask for SOC 2) | 18,425 (511210) | 1 |
 | `itServicesMsp` | IT services and managed service provider: supports client devices and networks on contract | 541512, 541513, 541519 | solo small ent | DESK FIELD ASSET SUBS FIN CRM WORK PEOPLE DOCS INV +managedServices +renewals +rmmPatching +mspSecurity +clientRoadmaps +socControls | `business.support`, `common.asset`, `business.subscription`, `business.workEffort`, `common.agreement` | managedDevice, monitoringAlert, serviceContract (block hours), slaPolicy, credentialEntry | P2 (holds client admin credentials; clients' own Safeguards Rule vendor oversight) | 58,113 (541512) | 2 |
-| `webAgency` | Web and digital agency or dev shop: builds sites and apps for clients by project or retainer | 541511, 541430 | solo small | CRM WORK DOCS FIN PEOPLE DESK SUBS +engagements +engineering | `industry.professionalServices` (engagement, rateCard, utilization), `business.project`, `business.workEffort`, `business.invoice` | proposal (salesQuote), changeRequest, retainer, hostingPlan | P0 | 68,051 (541511) | 1 |
+| `webAgency` | Web and digital agency or dev shop: builds sites and apps for clients by project or retainer | 541511, 541430 | solo small | CRM WORK DOCS FIN PEOPLE DESK SUBS +engagements +engineering +designProofs +creativeLicences +siteCare +siteLaunches | `industry.professionalServices` (engagement, rateCard, utilization), `business.project`, `business.workEffort`, `business.invoice` | proposal (salesQuote), changeRequest, retainer, hostingPlan | P0 | 68,051 (541511) | 1 |
 | `publisher` | Publisher of a newspaper, magazine, newsletter or books, print or online | 511110, 511120, 511130, 519130 (2022: 513110–513130, 516210) | solo small np ent | FIN CRM SUBS SHOP MKT MAIL DOCS WORK PEOPLE BUY INV +editorial +subscriberFulfilment +publicationAds +bookTitles | `science.publication`, `common.document`, `business.subscription`, `business.marketing`, `common.media` | issue, contentItem, contributorPayment, rightsGrant, adInsertion, royaltyStatement | P1 (subscriber data, automatic renewal laws, CAN-SPAM; COPPA if aimed at children) | 21,830 (four codes) | 2 |
 | `radioStation` | Small radio station: local programming paid for by advertising, with on-air ad logs and an FCC public file | 515112 | small ent | FIN CRM PEOPLE DOCS MKT MAIL +adTraffic +programLog +stationCompliance +stationPromotions | `business.customerRelationship`, `business.order`, `business.invoice`, `common.document`, `industry.media` | adOrder, spotSchedule, airLog, makeGood, affidavit, publicFileItem | P1 (advertiser accounts). FCC licence, online public inspection file, political ad rules, EAS tests (unverified detail) | 3,944 (CBP 2023 via aggregator) | 3 |
 | `mediaProducer` | Podcast, video or film producer and recording studio: makes shows for clients or its own channel | 512110, 512240 (2022 podcasting: 516210, unverified) | solo small | FIN CRM WORK DOCS PEOPLE MKT BOOK BUY ASSET +production +productionBudget +crewDeals +mediaClearances +postProduction | `common.media`, `common.event`, `business.project`, `common.agreement` | show, episode, shoot, callSheet, talentRelease, sponsorship, distributionTarget | P0 (talent releases; P1 with real data) | 17,366 (512110); 2,131 (512240) | 2 |
 | `photoStudio` | Photographer or videographer studio: sessions, contracts, proofing galleries and print sales | 541921, 541922 | solo small | BOOK CRM DOCS FIN SHOP MKT PEOPLE MAIL WORK +clientGallery +creativeLicences +sessionPlanning +photoEditing +printLab +volumePhotos | `common.media`, `common.agreement`, `business.order`, `business.product` | sessionPackage, proofSelection, galleryAccess, modelRelease | P0 (model releases; minors flag on images) | 16,504 (two codes) | 2 |
 | `internetServiceProvider` | Small or rural internet service provider (fiber, cable or fixed wireless) | 517311, 517919 (2022: 517111, 517112, 517810) | small ent | FIN CRM SUBS DESK FIELD ASSET INV PEOPLE MAIL WORK +network +fiberBuild +broadbandCompliance | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.shipment` | serviceAddress, coverageArea, cpeDevice, ipAssignment, outage | P1 (FCC broadband labels and data collection filings; CPNI rules only if it sells voice, see Notes; CALEA, unverified) | small ISPs unverified; 28,618 (517311, all wired carriers) | 3 |
 | `dataCenterHost` | Hosting or colocation provider: cabinets, power and bandwidth sold to customers, servers it runs for them, remote hands | 518210 | small ent | FIN CRM SUBS DESK ASSET INV FIELD PEOPLE DOCS +hosting +facilityCapacity +serverFleet +socControls | `common.asset`, `business.subscription`, `business.support`, `common.agreement`, `common.place` | cabinet, powerCircuit, crossConnect, accessEntry, maintenanceWindow, slaPolicy | P1 (customer data on its servers; P2 when customers ask for SOC 2 or ISO 27001) | 18,544 (518210, all data processing and hosting; hosting alone unverified) | 2 |
-| `regionalCarrier` | Regional telecom carrier: fibre, business circuits and voice for homes, businesses and other carriers | 517311, 517312 (2022: 517111, 517112) | small ent | FIN CRM SUBS DESK FIELD ASSET INV WORK +network +circuits | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.order`, `common.agreement` | circuit, circuitPath, telephoneNumber, portRequest, cpniAccess | P2 (CPNI records for voice, see Notes; FCC filings; CALEA, unverified) | 28,618 (517311) and 24,269 (517312), all carriers; regional carriers alone unverified | 3 |
+| `regionalCarrier` | Regional telecom carrier: fibre, business circuits and voice for homes, businesses and other carriers | 517311, 517312 (2022: 517111, 517112) | small ent | FIN CRM SUBS DESK FIELD ASSET INV WORK PEOPLE +network +circuits +fiberBuild +broadbandCompliance +carrierAccessBilling | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.order`, `common.agreement` | circuit, circuitPath, telephoneNumber, portRequest, cpniAccess | P2 (CPNI records for voice, see Notes; FCC filings; CALEA, unverified) | 28,618 (517311) and 24,269 (517312), all carriers; regional carriers alone unverified | 3 |
 | `insuranceAgency` | Independent insurance agency or broker: places policies with carriers, renews, earns commission | 524210, 524291 | solo small ent | FIN CRM DOCS MAIL MKT DESK LOG +policyAdmin +carriers +quoting +policyService +agencyBilling +retention +agencyCompliance | `industry.insurance.policy`, `industry.insurance.claim`, `industry.insurance.underwriting`, `business.customerRelationship`, `common.agreement` | carrier, carrierAppointment, commissionStatement, certificateOfInsurance, producerLicense | P2 (GLBA privacy, state insurance data security laws, producer licensing and CE, E&O) | 133,728 (524210) | 2 |
 | `financialAdviser` | Independent financial adviser (RIA): client households, accounts and fee billing; records only, no advice features | 523930, 523920 | solo small | FIN CRM DOCS MAIL LOG PEOPLE BOOK +clientPortfolios +adviserOnboarding +adviserCompliance | `industry.finance.account`, `industry.finance.position`, `industry.finance.transaction`, `common.party` (householdMembership) | custodian, feeSchedule, advisoryFeeBill, complianceReview, personalTradeReport | P2 (SEC books and records rule 204-2, Reg S-P, GLBA; state RIA rules) | 23,359 (523930); 44,443 (523920, includes funds) | 2 |
 | `bookkeepingTaxFirm` | Bookkeeping, payroll and tax preparation firm: monthly books and yearly returns for clients | 541213, 541219, 541214 | solo small | FIN CRM DOCS DESK SUBS WORK MAIL PEOPLE +practice +clientBooks +taxReturns +clientPayroll +accountingCompliance +clientPortal | `industry.professionalServices.engagement`, `business.workEffort`, `common.document`, `common.agreement`, `business.subscription` | recurringJob, documentRequest, taxReturnJob, efileSubmission, disclosureConsent | P2 (FTC Safeguards Rule written security plan, IRC 7216 consent, PTIN) | 76,461 (541213, 541219); 5,556 (541214) | 2 |
 | `cpaFirm` | Accounting (CPA) firm: audits, reviews, tax and advisory work | 541211 | solo small ent | FIN CRM DOCS WORK PEOPLE MAIL SUBS +practice +engagements +clientBooks +taxReturns +audit +accountingCompliance +clientPortal | `industry.professionalServices`, `business.workEffort`, `common.document`, `business.accounting` (client trial balances) | workpaper, pbcRequest, independenceConfirmation, reviewSignOff, cpeCredit | P2 (AICPA independence, state board licensing, peer review and CPE, Safeguards Rule, IRC 7216) | 55,052 | 2 |
-| `communityLender` | Credit union or community lender (records): member accounts, loan applications and servicing | 522130, 522291 | small np ent | FIN CRM DOCS DESK LOG MKT +loanOrigination +loanServicing | `industry.finance.account`, `industry.finance.transaction`, `business.payment` | loanApplication, loan, amortizationLine, collateral, adverseActionNotice, delinquencyEvent | P2 (GLBA, FCRA, ECOA and Reg B, TILA, BSA/AML, NCUA or state exams) | 19,605 (522130); 12,106 (522291) | 3 |
-| `pawnShop` | Pawn shop: loans secured by goods, forfeited items sold over the counter and online | 522298, 459510 | small ent | FIN INV POS CRM PEOPLE +usedGoods +firearmsBook +pawnLoans | `business.inventory`, `retail.pointOfSale`, `business.customerRelationship`, `business.payment` | pawnLoan, pledgedItem, loanExtension, forfeiture, policeHold, customerIdRecord | P2 (customer identity records; state pawn lending law, police reporting, ATF for firearms, unverified detail) | unverified (part of 522298, no count found) | 2 |
+| `communityLender` | Credit union or community lender (records): member accounts, loan applications and servicing | 522130, 522291 | small np ent | FIN CRM DOCS DESK LOG MKT PEOPLE +loanOrigination +loanServicing +amlMonitoring +creditReporting +shareAccounts +creditUnionCompliance | `industry.finance.account`, `industry.finance.transaction`, `business.payment` | loanApplication, loan, amortizationLine, collateral, adverseActionNotice, delinquencyEvent | P2 (GLBA, FCRA, ECOA and Reg B, TILA, BSA/AML, NCUA or state exams) | 19,605 (522130); 12,106 (522291) | 3 |
+| `pawnShop` | Pawn shop: loans secured by goods, forfeited items sold over the counter and online | 522298, 459510 | small ent | FIN INV POS CRM PEOPLE SHOP +usedGoods +firearmsBook +pawnLoans +channelListings +cashierShifts +fflCompliance +amlMonitoring +goldBuying +pawnCompliance | `business.inventory`, `retail.pointOfSale`, `business.customerRelationship`, `business.payment` | pawnLoan, pledgedItem, loanExtension, forfeiture, policeHold, customerIdRecord | P2 (customer identity records; state pawn lending law, police reporting, ATF for firearms, unverified detail) | unverified (part of 522298, no count found) | 2 |
 | `mortgageBroker` | Mortgage broker: takes applications, shops lenders, manages conditions to closing | 522310 | solo small | CRM DOCS MAIL LOG FIN MKT PEOPLE +loanOrigination +lenderPanel +mortgageCompliance | `business.customerRelationship`, `common.agreement`, `common.document` | loanApplication, loanCondition, rateLock, lenderSubmission, disclosureEvent, compensationPlan | P2 (SAFE Act NMLS licensing, TRID timing, FCRA, ECOA, Safeguards Rule; HMDA by volume) | 9,792 | 2 |
 | `realEstateBrokerage` | Real estate brokerage: agents list and sell property, the broker supervises deals and splits commission | 531210 | solo small ent | CRM MKT DOCS FIN MAIL LOG BOOK +listings +trust +transactions +buyerAgency +agentAccounting +leadRouting +agentRoster | `industry.realEstate.listing`, `industry.realEstate.property`, `business.customerRelationship`, `common.agreement` | realEstateTransaction, offer, commissionSplit, earnestMoneyDeposit, agentLicense | P2 if it holds earnest money (state trust rules); otherwise P1 (fair housing advertising, RESPA section 8, TCPA) | 163,894 | 1 |
 | `propertyManager` | Property manager for owners: leases, rent, maintenance and owner statements | 531311, 531312 | small ent | FIN CRM WORK DOCS FIELD DESK +leasing +owners +trust +tenantPortal +rentCollection +propertyMaintenance +commercialLeasing +rentalCompliance | `industry.realEstate` (all four), `business.invoice`, `business.payment`, `business.procurement` (supplier), `business.accounting` | rentalApplication, screeningResult, securityDeposit, managementAgreement, ownerStatement, ownerDistribution, unitInspection, leaseNotice | P2 (FCRA adverse action, deposits by state, fair housing, trust accounts) | 60,818 (531311, unverified secondary) | 2 |
@@ -52,14 +52,14 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `engineeringFirm` | Engineering or surveying firm: civil, structural or MEP design, field surveys, stamped deliverables | 541330, 541370 | solo small ent | FIN CRM WORK DOCS PEOPLE FIELD +engagements +designProjects | `industry.professionalServices`, `business.project`, `industry.construction`, `common.place` | projectPhase, drawingSheet, rfi, submittal, surveyPoint, plat | P0 (PE and surveyor licensure, seals) | 63,233 (541330); 7,288 (541370) | 2 |
 | `chipDesignFirm` | Fabless chip design firm: designs chips and IP blocks and has them made by a foundry | 541330, 541512 (design-only firms; many report 334413, unverified) | small ent | FIN CRM WORK DOCS PEOPLE SUBS +engagements +designProjects +tapeouts | `industry.professionalServices`, `business.project`, `common.agreement`, `common.document`, `science.measurement` | tapeout, shuttleBooking, ipLicence, waferLot, bringUpResult | P2 (EAR export controls on design data and tools; ITAR for defence parts, unverified detail) | unverified (a small part of 541330's 63,233) | 3 |
 | `homeInspector` | Home or building inspector: books inspections, inspects on site, delivers a photo report | 541350 | solo small | BOOK FIELD DOCS FIN CRM PEOPLE MKT +inspectionReports +ancillaryTests +agentReferrals +inspectorTeam | `industry.construction.inspection`, `industry.publicSector.inspection`, `common.media`, `common.agreement` | inspectionFinding, reportTemplate, preInspectionAgreement | P0 (state licensing in many states, unverified) | 7,496 | 2 |
-| `marketingAgency` | Marketing, advertising or PR agency: client campaigns, content, approvals, reports | 541810, 541820, 541613 | solo small ent | CRM WORK DOCS FIN PEOPLE MKT MAIL +engagements +clientCampaigns | `business.marketing`, `industry.professionalServices`, `business.project`, `common.media` | brief, creativeAsset, mediaPlan, insertionOrder, clientReport | P1 (processes clients' contact lists: CAN-SPAM, TCPA, GDPR processor terms) | 76,416 (three codes) | 1 |
+| `marketingAgency` | Marketing, advertising or PR agency: client campaigns, content, approvals, reports | 541810, 541820, 541613 | solo small ent | CRM WORK DOCS FIN PEOPLE MKT MAIL +engagements +clientCampaigns +designProofs +creativeLicences +billableExpenses +mediaBuying +pressRelations | `business.marketing`, `industry.professionalServices`, `business.project`, `common.media` | brief, creativeAsset, mediaPlan, insertionOrder, clientReport | P1 (processes clients' contact lists: CAN-SPAM, TCPA, GDPR processor terms) | 76,416 (three codes) | 1 |
 | `managementConsultancy` | Management or HR consultancy: proposals, engagements, staffing, deliverables | 541611, 541612, 541618 | solo small ent | CRM WORK DOCS FIN PEOPLE MAIL MKT +engagements +consultingPursuits +billableExpenses +consultingResearch | `industry.professionalServices` (all three), `business.project`, `business.workEffort`, `business.invoice` | proposal, changeRequest, engagementBudget | P0 | 104,494 (541611) | 1 |
 | `translationAgency` | Translation and interpreting agency: quotes by word count, linguist assignments, interpreting bookings | 541930 | solo small | CRM WORK FIN DOCS PEOPLE BOOK BUY MAIL +translationJobs +linguistVendors +certifiedTranslations +interpretingOps +translationPortal | `business.humanResources` (partySkill), `business.workEffort`, `business.procurement` (supplier) | translationJob, languagePair, wordCountAnalysis, termEntry, interpretingAssignment | P1 (confidential client documents; P4 when medical interpreting under a BAA) | 2,801 | 3 |
 | `freelanceDesigner` | Freelance graphic designer or creative: proposals, projects, time, invoices | 541430, 541490 | solo | CRM WORK DOCS FIN MAIL MKT +engagements +designProofs +creativeLicences +billableExpenses | `industry.professionalServices.engagement`, `business.workEffort`, `business.invoice`, `common.media` | proposal, retainer | P0 | 15,828 (541430, employer only) | 1 |
 | `interiorDesigner` | Interior designer: design fees plus purchasing furniture and finishes for clients | 541410 | solo small | CRM WORK DOCS FIN BUY INV +engagements +designProjects | `industry.professionalServices`, `business.procurement`, `business.product`, `business.order` | specificationItem, clientSelectionApproval, markupRule | P0 (sales tax on resold goods; licensing in a few states, unverified) | 16,797 | 2 |
 | `testingLab` | Research or testing lab: samples, protocols, runs, results and certificates of analysis | 541380, 541715 | small rg ent | FIN INV PEOPLE LOG DOCS CRM BUY ASSET +bench +samples +labTesting | `science.sample`, `science.assay`, `science.protocol`, `science.instrument`, `science.measurement`, `science.material`, `science.investigation` | testMethod, testOrder, resultRelease, coaReport, qcRun, proficiencyTest | P1 (ISO/IEC 17025, OSHA lab standard); P3 for GLP; P4 for clinical (CLIA) | 7,463 (541380); 12,929 (541715) | 2 |
 | `vetClinic` | Veterinary clinic: appointments, patient records, treatments, pharmacy and controlled drugs | 541940 | solo small ent | FIN INV POS CRM PEOPLE BOOK LOG DOCS MAIL SUBS +vetChart +vetPharmacy +vetHospital +vetDiagnostics +petPortal +petCare +vetReferrals | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `personal.pets`, `personal.health`, `business.inventory` | animalPatient, soapNote, prescription, controlledSubstanceEntry, vaccineCertificate, treatmentEstimate | P1 (DEA records and biennial inventory, state records retention; not HIPAA) | 34,296 | 2 |
-| `holdingCompany` | Holding company with subsidiaries: entities, ownership, intercompany and consolidated statements | 551112, 551114 | small ent | FIN PEOPLE DOCS +consolidation | `business.accounting`, `common.party` (partyRelationship, enterpriseParty), `universal.quantity` (exchangeRate), `business.budget` | legalEntity, ownershipStake, intercompanyTransaction, eliminationRule, consolidationRun, allocationRule | P1 | 6,582 (551112); 42,331 (551114) | 2 |
+| `holdingCompany` | Holding company with subsidiaries: entities, ownership, intercompany and consolidated statements | 551112, 551114 | small ent | FIN PEOPLE DOCS +consolidation +entityGovernance +groupTreasury | `business.accounting`, `common.party` (partyRelationship, enterpriseParty), `universal.quantity` (exchangeRate), `business.budget` | legalEntity, ownershipStake, intercompanyTransaction, eliminationRule, consolidationRun, allocationRule | P1 | 6,582 (551112); 42,331 (551114) | 2 |
 | `gameStudio` | Video game studio: builds games for PC, console and mobile, ships them on platform stores and runs live operations after launch | 513210 (2017: 511210) | solo small ent | FIN CRM WORK DOCS PEOPLE DESK MKT MAIL ASSET +engineering +creativeLicences +gameMilestones +gameCertification +gamePlaytests +gameLiveOps | `business.project`, `business.support`, `business.pricing`, `common.agreement`, `common.media` | publishingDeal, gameMilestone, platformSubmission, ageRating, gameBuild, liveEvent, storeOffer, playerReport | P1 (player data under GDPR and CCPA; COPPA for games aimed at children; loot box odds disclosure on some platforms, unverified) | unverified (inside 513210) | 2 |
 | `recordLabel` | Independent record label and music publisher: signs artists and songwriters, releases recordings, licenses its catalog and pays royalties | 512250, 512230 (2017: 512220, 512230) | solo small ent | FIN CRM WORK DOCS PEOPLE MKT MAIL SHOP INV BUY +musicCatalog +musicReleases +artistDeals +musicRoyalties +syncLicensing | `common.media`, `common.agreement`, `business.payment`, `business.project`, `business.marketing` | masterRecording, composition, writerSplit, artistDeal, artistAdvance, incomeLine, royaltyRun, syncLicence | P1 (payee tax IDs on W-9 and W-8 forms; royalty audit rights by contract) | unverified | 2 |
 | `fundManager` | Private equity or venture capital fund manager: raises funds from limited partners, invests in companies, calls capital and reports to investors; records only, no advice features | 523940, 525990 (the funds; many managers report 523920, unverified) | small ent | FIN CRM DOCS MAIL LOG PEOPLE +fundInvestors +capitalCalls +dealPipeline +portfolioMonitoring +fundReporting +adviserCompliance +consolidation | `industry.finance.position`, `industry.finance.account`, `common.party`, `common.agreement`, `business.accounting` | limitedPartner, lpCommitment, capitalCall, fundDistribution, capitalAccount, deal, portfolioCompany, k1Package | P2 (SEC registration or exempt reporting adviser, Form ADV and Form PF, Reg D and accredited investor checks, AML, Reg S-P) | unverified | 3 |
@@ -149,7 +149,7 @@ serviceContract, slaPolicy (also missing for DESK), credentialEntry.
 Sells and delivers client work: proposals, statements of work, rate cards, deliverables, staffing, utilization, budget
 against actual, change requests, retainers. Users: `webAgency`, `marketingAgency`, `managementConsultancy`,
 `freelanceDesigner`, `interiorDesigner`, `architectureFirm`, `engineeringFirm`, `cpaFirm`, `cybersecurityFirm`,
-`environmentalConsultancy`, `marketResearchFirm`.
+`environmentalConsultancy`, `marketResearchFirm`, `chipDesignFirm`.
 - engagements — list report — has: `industry.professionalServices.engagement.engagementList`
 - engagement page — object page — has: `industry.professionalServices.engagement.engagementDetail`
 - proposal builder — transaction entry — pattern: transactionEntry
@@ -215,7 +215,7 @@ proofSelection, galleryAccess, modelRelease.
 
 ### +network
 Runs a small ISP's service: coverage and serviceability, subscribers at service addresses, customer equipment,
-provisioning, installs, outages and usage. Users: `internetServiceProvider`.
+provisioning, installs, outages and usage. Users: `internetServiceProvider`, `regionalCarrier`.
 - coverage map — map — has: `common.place.placeMap`
 - serviceability check — wizard — has: `universal.composed.wizard`
 - subscribers — list report — has: `business.subscription.subscriptionsList`
@@ -480,7 +480,7 @@ Models: missing taxReturnJob, efileSubmission, *extension*, *estimatedPayment*, 
 
 ### +clientPayroll
 Payroll run for clients: pay runs by client, tax deposits on their schedule, quarterly and annual filings (941, 940,
-state, W-2 and W-3) and new hire reports. Users: `bookkeepingTaxFirm`.
+state, W-2 and W-3) and new hire reports. Users: `bookkeepingTaxFirm`, `peoProvider`.
 - pay runs by client — list report — has: `business.payroll.payRunsList`
 - run a client's payroll — wizard — has: `business.payroll.payRunWizard`
 - payroll tax deposits due — calendar — pattern: calendar
@@ -561,7 +561,7 @@ collateral, delinquencyEvent, collectionActivity.
 ### +listings
 A brokerage's listings: the listing agreement, listing input with photos sent to the MLS, price changes, the
 comparative market analysis, showings with feedback and open houses with visitor sign-in. Users:
-`realEstateBrokerage`.
+`realEstateBrokerage`, `landDeveloper`.
 - listings — card list — has: `industry.realEstate.listing.listingCards`
 - listing map — map — has: `industry.realEstate.listing.listingMap`
 - listing agreement (price, term, expiration) — document view — has: `common.agreement.signaturePanel`
@@ -741,7 +741,7 @@ Models: `industry.realEstate.property`; missing *rentalRegistration*, *hapContra
 
 ### +owners
 Serves the owners a manager works for: management agreements, management fees, budgets and the P&L against them,
-reserves, monthly owner statements, distributions, 1099s and the owner portal. Users: `propertyManager`.
+reserves, monthly owner statements, distributions, 1099s and the owner portal. Users: `propertyManager`, `vacationRentalHost`.
 - owners — list report — has: `common.party.directory`
 - management agreements — list report — has: `common.agreement.agreementsList`
 - owner statement — document view — has: `business.invoice.statement`
@@ -877,7 +877,7 @@ titleCommitment, curativeItem, settlementStatement, settlementLine, wireInstruct
 ### +designProjects
 Delivers design work by phase: phases with fees and percent complete, the drawing register with revisions, RFIs,
 submittals, transmittals, site observations; specifications and client approvals for interiors. Users:
-`architectureFirm`, `engineeringFirm`, `interiorDesigner`.
+`architectureFirm`, `engineeringFirm`, `interiorDesigner`, `chipDesignFirm`.
 - project schedule — gantt — has: `business.workEffort.gantt`
 - fees by phase — report — pattern: report
 - drawing register — list report — pattern: listReport
@@ -1335,7 +1335,7 @@ Models: `business.product`, `business.procurement`, `business.inventory`; missin
 ### +fiberBuild
 Builds an ISP's network: build areas with homes passed, the build schedule, pole attachment and make-ready applications
 to pole owners, permits and locates, splice and strand records, and take rate by area once service is lit. Users:
-`internetServiceProvider`.
+`internetServiceProvider`, `regionalCarrier`.
 - build areas and homes passed — map — has: `common.place.placeMap`
 - build schedule — gantt — has: `business.workEffort.gantt`
 - pole attachment and make-ready applications — kanban — has: `industry.publicSector.permit.permitBoard`
@@ -1348,7 +1348,7 @@ Models: `business.project`, `common.place`, `industry.publicSector.permit`; miss
 ### +broadbandCompliance
 The filings of a small ISP: the FCC Broadband Data Collection twice a year, the broadband consumer label of each plan,
 universal service contributions (Form 499), grant milestones and reports for subsidy programs, and lawful intercept
-requests under CALEA. Users: `internetServiceProvider`.
+requests under CALEA. Users: `internetServiceProvider`, `regionalCarrier`.
 - filing dates — calendar — has: `industry.legal.filing.deadlineCalendar`
 - broadband data collection by location — list report — pattern: list report
 - broadband labels by plan — document view — pattern: document view
@@ -1396,7 +1396,7 @@ Models: `business.inventory`, `common.event`; missing *radioContest*, *contestWi
 ### +designProofs
 Rounds of proofs to a client: each concept and revision posted, comments pinned on the artwork, the approval of a round,
 rounds counted against those the contract includes, and final files and brand assets handed over. Users:
-`freelanceDesigner`.
+`freelanceDesigner`, `marketingAgency`, `webAgency`.
 - proofs by project and round — gallery — has: `common.media.gallery`
 - comments pinned on artwork — document view — missing
 - round approval — worklist — has: `universal.rule.approvalInbox`
@@ -1408,7 +1408,7 @@ Models: `common.media`, `common.agreement`; missing *proofRound*, *artworkCommen
 ### +creativeLicences
 Usage rights in creative work: fonts, stock images and music bought for a job, the licence granted to the client by
 medium, territory and term, usage expiries, and fees for extended use. Users: `freelanceDesigner`, `photoStudio`,
-`gameStudio`.
+`gameStudio`, `marketingAgency`, `webAgency`.
 - fonts and stock bought by job — list report — pattern: list report
 - usage granted to clients — list report — has: `common.agreement.agreementsList`
 - usage expiries — calendar — has: `common.agreement.renewalCalendar`
@@ -1430,7 +1430,8 @@ Models: `business.customerRelationship`, `common.document`; missing *pursuit*, *
 
 ### +billableExpenses
 Expenses incurred for clients: receipts captured on the road, expense reports approved, expenses by engagement, and
-expenses rebilled at cost or with a markup on the next invoice. Users: `managementConsultancy`, `freelanceDesigner`.
+expenses rebilled at cost or with a markup on the next invoice. Users: `managementConsultancy`, `freelanceDesigner`,
+`marketingAgency`.
 - receipt capture — mobile task — missing
 - expense reports for approval — worklist — has: `universal.rule.approvalInbox`
 - expenses by engagement — list report — pattern: list report
@@ -2017,7 +2018,7 @@ Models: `business.payment`, `business.support`; missing *paymentDispute*, *dispu
 
 ### +amlMonitoring
 The BSA and AML program: transactions flagged by rules, alerts investigated as cases, SARs and CTRs filed, OFAC
-screening hits, and the yearly independent test and training. Users: `paymentsCompany`.
+screening hits, and the yearly independent test and training. Users: `paymentsCompany`, `communityLender`, `pawnShop`, `jewelryStore`.
 - transaction alerts — worklist — pattern: worklist
 - investigation case — object page — pattern: object page
 - SAR and CTR filings — list report — pattern: list report
@@ -2385,7 +2386,172 @@ its leases move to `+commercialLeasing`. Users: `realEstateDeveloper`.
 
 Models: `industry.realEstate.lease`, `common.place`; missing *leaseLoi*, *tiAllowance*, *leasingBrokerCommission*.
 
+### +goldBuying
+Buying gold, silver and jewellery outright for scrap: the day's spot price and the shop's buy rate by karat and
+fineness, each buy weighed and tested with the seller's identity kept, items held for the state's waiting period, scrap
+lots sent to a refiner, and the refiner's assay and settlement against what was paid. Users: `pawnShop`, `jewelryStore`.
+- spot price and buy rates by karat — list report — has: `business.pricing.priceListGrid`
+- buy offer by weight and karat — transaction entry — pattern: transaction entry
+- buys on hold for the waiting period — worklist — pattern: worklist
+- scrap lots to the refiner — list report — pattern: list report
+- refiner assay and settlement against cost — report — pattern: report
+
+Models: `business.inventory`, `business.payment`, `business.customerRelationship`; missing *metalBuy*, *buyRate*,
+*scrapLot*, *refinerSettlement*.
+
+### +pawnCompliance
+Lending under a state pawnbroker licence: the licence and bond renewed by location, the rate and fee caps of each state
+checked on every loan, covered borrowers checked under the Military Lending Act, the disclosures each loan prints, the
+annual report to the regulator, and examination findings with their answers. Users: `pawnShop`.
+- licences and bonds by location — list report — has: `industry.publicSector.license.licenseList`
+- renewal dates — calendar — has: `industry.publicSector.license.renewalCalendar`
+- rate and fee caps by state — create and edit form — has: `universal.rule.decisionTableEditor`
+- military lending checks — worklist — pattern: worklist
+- loan disclosure — document view — has: `universal.docs.letter`
+- examination findings and answers — task list — pattern: task list
+
+Models: `industry.publicSector.license`, `universal.rule`; missing *pawnRateCap*, *mlaCheck* (sensitive),
+*pawnExamFinding*, *regulatorReport*.
+
+### +shareAccounts
+A credit union's deposits: members joined with their par share and identity checked, share savings, share drafts and
+certificates opened, the dividend rate set by the board and posted each period, holds and stop payments, dormant
+accounts reported as unclaimed property, and members' disputes of electronic transfers worked to their deadlines.
+Users: `communityLender`.
+- member joining with identity check — wizard — has: `universal.composed.wizard`
+- share accounts by member — list report — has: `industry.finance.account.accountList`
+- certificate maturities — calendar — has: `common.event.eventCalendar`
+- dividend rates and posting — create and edit form — has: `universal.quantity.rateTable`
+- holds and stop payments — worklist — pattern: worklist
+- transfer disputes by deadline — worklist — has: `business.support.caseQueue`
+- dormant accounts and unclaimed property — list report — pattern: list report
+
+Models: `industry.finance.account`, `industry.finance.transaction`, `common.party`; missing *membership*,
+*shareCertificate*, *dividendRate*, *accountHold*, *transferDispute*, *memberIdentity* (sensitive).
+
+### +creditUnionCompliance
+What the examiners and the board see: the quarterly 5300 call report, examination findings and the document of
+resolution, HMDA and CRA data where they apply, board and supervisory committee meetings with their minutes, the
+supervisory committee's audit, and policies due for yearly approval. Users: `communityLender`.
+- call report by quarter — report — pattern: report
+- examination findings to resolve — task list — pattern: task list
+- HMDA register — list report — pattern: list report
+- board and committee meetings — calendar — has: `common.event.eventCalendar`
+- meeting minutes — document view — has: `common.document.editor`
+- policies due for approval — worklist — has: `universal.rule.approvalInbox`
+
+Models: `common.event`, `common.document`; missing *callReport*, *examFinding*, *hmdaRecord*, *boardMeeting*,
+*policyApproval*.
+
+### +entityGovernance
+Keeps every company in a group in good standing: the register of legal entities with their jurisdictions and
+identifiers, officers and directors, registered agents, annual reports and franchise taxes due by state, board meetings
+and written consents, and the minute book with each entity's charter and bylaws. Users: `holdingCompany`.
+- legal entities — list report — pattern: list report
+- entity page (officers, directors, agent, filings) — object page — pattern: object page
+- annual reports and franchise taxes due — calendar — has: `industry.legal.filing.deadlineCalendar`
+- board meetings and written consents — worklist — has: `universal.rule.approvalInbox`
+- minute book — library — has: `common.document.library`
+
+Models: `common.party` (enterpriseParty, partyRelationship), `common.document`, `industry.legal.filing`; missing
+*legalEntity*, *entityOfficer*, *registeredAgent*, *stateFiling*, *writtenConsent*.
+
+### +groupTreasury
+Cash across a group: bank accounts by entity and their signers, the daily cash position, intercompany loans with their
+interest and repayment, management fees and dividends up to the parent, guarantees one entity gives for another, and
+loan covenants tested each quarter. Users: `holdingCompany`.
+- bank accounts and signers by entity — list report — pattern: list report
+- cash position by entity — overview — pattern: overview
+- intercompany loans and interest — list report — pattern: list report
+- dividends and fees to the parent — transaction entry — has: `business.accounting.entryForm`
+- guarantees between entities — hierarchy view — has: `universal.relationship.relationshipGraph`
+- covenant tests by quarter — report — pattern: report
+
+Models: `business.accounting`, `common.party`, `common.agreement`; missing *entityBankAccount*, *cashPosition*,
+*intercompanyLoan*, *guarantee*, *covenantTest*.
+
+### +carrierAccessBilling
+The money between carriers: access charges billed to long-distance carriers by minute and facility, bills received from
+other carriers checked against the interconnection agreement, disputes in both directions, universal service support
+received, and 911 and other surcharges collected from subscribers and remitted. Users: `regionalCarrier`.
+- interconnection agreements — list report — has: `common.agreement.agreementsList`
+- access bills by carrier — list report — has: `business.invoice.invoicesList`
+- usage and minutes by carrier — analytical list — has: `business.subscription.usageChart`
+- bills received to verify — worklist — pattern: worklist
+- billing disputes — kanban — pattern: kanban
+- support received and surcharges remitted — report — pattern: report
+
+Models: `common.agreement`, `business.invoice`, `business.subscription`; missing *accessBill*, *carrierUsage*,
+*carrierDispute*, *surchargeRemittance*.
+
+### +mediaBuying
+Buys media for clients: insertion orders placed with publishers and platforms, delivery against each order, vendor
+invoices matched to what ran, media billed to the client with the agency's commission or fee, and make-goods for what
+did not run. Users: `marketingAgency`.
+- insertion orders by vendor — list report — has: `business.order.ordersBoard`
+- delivery against order — analytical list — pattern: analytical list
+- vendor invoices to match — worklist — pattern: worklist
+- client media billing with commission — transaction entry — pattern: transaction entry
+- make-goods owed — task list — pattern: task list
+
+Models: `business.order`, `business.invoice`, `business.marketing`; missing *insertionOrder*, *mediaDelivery*,
+*vendorInvoiceMatch*, *mediaCommission*.
+
+### +pressRelations
+A public relations firm's media work: media lists of outlets and journalists, pitches and who answered, press releases
+through client approval to distribution, coverage clipped with its reach and tone, and the coverage report for each
+client. Users: `marketingAgency`.
+- media lists — list report — has: `common.party.directory`
+- pitches and replies — kanban — pattern: kanban
+- press release through approval — document view — has: `common.document.editor`
+- coverage clippings — list report — pattern: list report
+- coverage report — report — has: `universal.slides.deck`
+
+Models: `common.party`, `common.document`, `business.marketing`; missing *mediaContact*, *pitch*, *pressRelease*,
+*coverageClip*.
+
+### +siteCare
+Looks after client sites once they are live: each site with its hosting, domain and certificate renewals, CMS and plugin
+updates applied, uptime and backups checked, hours used against the care plan, and the monthly care report sent to
+the client. Users: `webAgency`.
+- sites under care — list report — has: `common.asset.register`
+- domain and certificate renewals — calendar — has: `common.agreement.renewalCalendar`
+- updates to apply — worklist — pattern: worklist
+- uptime and backups — overview — has: `universal.status.statusBoard`
+- hours against the care plan — analytical list — has: `business.subscription.usageChart`
+- monthly care report — document view — has: `universal.docs.report`
+
+Models: `common.asset`, `business.subscription`, `common.agreement`; missing *clientSite*, *domainRenewal*,
+*siteUpdate*, *uptimeCheck*, *careReport*.
+
+### +siteLaunches
+Takes a site from build to live: content migrated page by page, the redirect map from old addresses to new,
+accessibility and performance checks with their findings, the launch checklist, and client sign-off. Users: `webAgency`.
+- content migration by page — list report — pattern: list report
+- redirect map — list report — missing
+- accessibility and performance findings — worklist — pattern: worklist
+- launch checklist — checklist — pattern: checklist
+- client sign-off — document view — has: `common.agreement.signaturePanel`
+
+Models: `business.project`, `common.agreement`; missing *pageMigration*, *redirectRule*, *launchFinding*.
+
 ## Notes
+- A pawn shop (2026-12-13) sells forfeits online in SHOP and `+channelListings`, counts its cash in `+cashierShifts`,
+  keeps its licence duties for firearms in `+fflCompliance` and its BSA program in `+amlMonitoring`, buys scrap gold
+  in `+goldBuying`, and keeps its state lending licence, rate caps and MLA checks in `+pawnCompliance`.
+- A credit union or community lender (2026-12-13) takes PEOPLE, runs BSA and OFAC in `+amlMonitoring`, reports loans
+  to the bureaus in `+creditReporting`, keeps members' shares, certificates and dividends in `+shareAccounts`, and
+  keeps its call report, exams and board minutes in `+creditUnionCompliance`.
+- A holding company (2026-12-13) keeps its entities in good standing in `+entityGovernance` and runs cash,
+  intercompany loans, guarantees and covenants in `+groupTreasury`.
+- A regional carrier (2026-12-13) takes PEOPLE, builds fibre in `+fiberBuild`, files with the FCC in
+  `+broadbandCompliance`, and bills and pays other carriers in `+carrierAccessBilling`. Its row already listed
+  `+network`; it is now on that app's Users line.
+- A marketing agency (2026-12-13) runs proof rounds in `+designProofs`, licenses stock, music and talent in
+  `+creativeLicences`, rebills costs in `+billableExpenses`, buys and bills media in `+mediaBuying`, and runs PR in
+  `+pressRelations`.
+- A web agency (2026-12-13) runs proof rounds in `+designProofs`, licenses fonts and stock in `+creativeLicences`,
+  looks after live sites on care plans in `+siteCare`, and launches sites in `+siteLaunches`.
 - A video game studio (2026-12-13), new row `gameStudio`, builds in `+engineering`, licenses fonts, music and stock in
   `+creativeLicences`, runs publisher deals and milestones in `+gameMilestones`, submits builds to the platforms with
   age ratings in `+gameCertification`, runs playtests, bug triage and localisation in `+gamePlaytests`, and runs events,
