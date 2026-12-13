@@ -1,6 +1,7 @@
 # Spreadsheets
 
-Status: built (2026-12-12; sort, filter, frozen panes, import and export, and the context menu 2026-12-13).
+Status: built (2026-12-12; sort, filter, frozen panes, import and export, the context menu, borders by side and the
+Format menu 2026-12-13).
 
 Asked for on 2026-12-12:
 
@@ -25,7 +26,8 @@ formula bar are ordinary StateUI nodes, composed, linked to the sheet by node re
 panel (column)
 ├─ toolbar: panel row
 │    toggleButton "<-pressed": "#sheet.style.bold" · … italic, underline, strike, wrap
-│    segmented "<-value": "#sheet.style.align" · select "<-value": "#sheet.style.color" · … fill, format, border
+│    segmented "<-value": "#sheet.style.align" · select "<-value": "#sheet.style.color" · … fill, format
+│    menu "Borders" (a button trigger) of items press → { command: border, target: #sheet, value: outline } · …
 │    button press → { command: format, target: #sheet, value: { decimals: less } } · … more
 ├─ formula bar: panel row
 │    text "<-text": "#sheet.range" · input "<-value": "#sheet.input", on change → { command: enter, target: #sheet }
@@ -75,11 +77,24 @@ Every key is a closed list, drawn from theme tokens:
 | `fill` | `none`, `accent`, `danger`, `success`, `warning`, `info`, `neutral`, `data1`–`data8` (each a soft tint) |
 | `format` | `general`, `number`, `currency`, `percent`, `date`, `text` |
 | `decimals` | 0–6 |
-| `border` | `none`, `box`, `top`, `bottom` |
+| `borderTop`, `borderRight`, `borderBottom`, `borderLeft` | `thin`, `thick` |
 
 A cell's effective style is its column's, then its row's, then its own. Formatting whole columns or rows writes the
 column or row style and takes those keys off the cells inside, so the newer format shows; formatting cells writes each
 cell's style.
+
+Asked for on 2026-12-13: "let's see if we can add cell, row, column formatting, borders, colors, etc". A border is
+four sides, each drawn inside its cell. The `border` command takes `all`, `outline`, `inside`, `top`, `bottom`,
+`left`, `right`, `thickOutline`, `thickBottom` or `none` and draws those lines of the selection
+(`src/shared/sheet/border.ts`): a line between two cells is drawn by one of them, and the facing side of the other is
+removed, so an outline of A1:C3 is one box and no line is drawn twice. Whole rows take their horizontal lines as row
+styles and whole columns (and the whole sheet) their vertical lines as column styles; only the outline across them is
+written to the edge cells. `none` on whole rows or columns also removes the lines their cells draw. Ctrl+Shift+7 draws
+the outline and Ctrl+Shift+- removes the borders, as in other spreadsheets. `rowHeight` and `columnWidth` set the
+selection's rows or columns to a size in pixels, or remove it with `reset`. The pattern's toolbar has a Borders menu,
+and its context menu a Format submenu: the text styles, wrap, alignment, vertical alignment and text size, the number
+format, text colour, fill and borders, and preset row heights and column widths (hidden for whole columns and whole
+rows). Colours stay the theme's; conditional formats and merged cells are not built.
 
 ### Formulas
 A formula is an expression of `@punyts/expression`, the language every StateUI binding and logic rule uses. The sheet
@@ -206,6 +221,8 @@ context menu (`menu`, `anchor: pointer`, slot `menu`). The
   `test/composites/sheet.browser.test.ts`; the catalog and bundle size tests count it (measure 426,428 bytes).
 - stateui-components: `components/composites/menu/` (a pointer menu's trigger fills it; submenus). Test:
   `test/composites/menu.browser.test.ts`.
+- stateui-components: `src/shared/sheet/border.ts` (`borderWrites`). Test: `src/shared/sheet/sheet.test.ts` ("sheet
+  borders"), `test/composites/sheet.browser.test.ts` ("should draw one outline around a range …").
 - stateui-folio: `src/spreadsheet.ts` (`writeSpreadsheet`, `FolioSheet`). Test: `src/spreadsheet.test.ts`.
 - stateui-mcp: `scripts/library/sheets/editor.pattern.json` and the `sheets` bundle in `scripts/library/screens.mjs`; the
   showcase example in `showcase/examples/data.json`.
