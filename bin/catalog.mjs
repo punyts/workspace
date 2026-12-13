@@ -78,7 +78,7 @@ const VERTICALS = {
     'Passenger transport': ['limoAndCharter', 'ferryOperator', 'nemtProvider', 'aviationServices', 'airCharter', 'schoolBusContractor', 'taxiFleet'],
     'Moving and towing': ['movingCompany', 'towingCompany'],
     'Delivery and fulfilment': ['courierDelivery', 'warehouse3pl'],
-    'Distribution': ['foodDistributor', 'durableGoodsDistributor', 'medicalSupplyDistributor', 'itReseller'],
+    'Distribution': ['foodDistributor', 'durableGoodsDistributor', 'steelServiceCenter', 'medicalSupplyDistributor', 'itReseller'],
     'Trade and sales agents': ['consumerGoodsWholesaler', 'manufacturersRep', 'importExportTrader'],
     'Advice and insurance': ['financialAdviser', 'insuranceAgency'],
     'Lending': ['mortgageBroker', 'communityLender', 'pawnShop'],

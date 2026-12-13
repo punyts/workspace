@@ -46,6 +46,7 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | onlineStore | Online-only brand or reseller selling on its own site and marketplaces | 44–45 by what it sells (NAICS 2022 classes online sellers with stores; was 454110) | sole, LLC, S corp | FIN INV BUY SHOP CRM MKT MAIL DESK SUBS +channelListings | `retail.cart`, `business.product`, `business.pricing`, `business.order`, `business.shipment`, `business.subscription`, `business.support`, `business.marketing` | *channelListing*, *settlement*, *settlementLine*, *inventoryReservation*, *returnLabel* | P0; P2 payroll. PCI, nexus and marketplace facilitator laws, FTC Mail Order Rule, automatic renewal laws | unverified | 1 |
 | foodDistributor | Food and beverage distributor to restaurants, grocers and institutions (broadline, produce, meat, beer, wine) | 4244, 424810, 424820 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP LOG +wholesaleOrders +warehouseOps +dispatch +routeService +traceability +fleetCompliance | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment` | *creditLimit*, *customerContract*, *`business.inventory.inventoryLot`*, *catchWeight*, *traceEvent*, *kegDeposit* | P0; P2 payroll and CDL drivers. FSMA sanitary transportation (21 CFR 1 subpart O), FSMA 204 traceability, PACA licence for produce, state three-tier alcohol rules | 58,375 | 1 |
 | durableGoodsDistributor | Industrial, MRO, electrical, plumbing, HVAC and machinery distributor | 423840, 423830, 423710, 423720, 423610, 423690 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP WORK +wholesaleOrders +warehouseOps +dispatch | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment`, `common.asset` | *creditLimit*, *customerContract*, *serialItem*, *backorder*, *rentalUnit* | P0; P2 payroll. EPA refrigerant sales restrictions for HVAC (unverified detail) | 102,558 | 1 |
+| steelServiceCenter | Steel and metals service center: stocks bar, plate, sheet, tube and structurals, cuts to size and delivers by flatbed | 423510 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE +wholesaleOrders +warehouseOps +metalsPricing +metalProcessing +heatTrace +millBuying +flatbedLoads | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment`, `manufacturing.workCenter` | *metalItem*, *surcharge*, *processingOrder*, *remnant*, *heat*, *millTestReport*, *millOrder*, *flatbedLoad* | P0; P2 payroll. Buy America and DFARS specialty metals rules for public and defense jobs, Section 232 tariffs | unverified | 2 |
 | medicalSupplyDistributor | Drug, medical device and supply distributor | 424210, 423450 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE LOG DOCS +wholesaleOrders +warehouseOps +traceability | `business.order`, `business.inventory`, `business.procurement`, `business.shipment`, `business.customerRelationship` | *transactionInformation* (DSCSA), *serialNumber*, *licenceVerification*, *controlledOrder*, *suspectProduct* | P2. DSCSA, DEA registration and suspicious order reporting, state wholesale licences | 57,206 | 3 |
 | consumerGoodsWholesaler | Brand or wholesaler selling apparel, gifts, toys and goods to retailers | 424310, 424340, 423920, 423990, 424990 | sole, LLC, S corp | FIN INV BUY CRM SHOP MKT +wholesaleOrders +channelListings +repCommissions +tradeDocs | `business.product`, `business.pricing`, `business.order`, `business.inventory`, `business.shipment`, `business.marketing` | *lineSheet*, *prepack*, *ediDocument*, *chargeback*, *retailerAccount* | P0; P2 payroll. CPSIA for children's products, California Prop 65 (unverified scope) | 39,146 | 2 |
 | manufacturersRep | Independent sales agency selling for manufacturers on commission | 425120 | sole, LLC, S corp | FIN CRM WORK DOCS MAIL +repCommissions | `business.customerRelationship`, `business.order`, `common.agreement` | *principal* (a party role), *commissionRate*, *commissionStatement*, *commissionLine*, *territory* | P0 | 122,460 (all wholesale agents and brokers) | 2 |
@@ -302,10 +303,75 @@ Models: `business.product.product`, `variant`, `business.order.order`, `business
 `industry.retail.storefront.storeChannel`; missing *channelListing*, *channelOrderRef*, *settlement*, *settlementLine*
 (fee), *stockBuffer*.
 
+### +metalsPricing
+Selling steel by weight: items stocked in pieces and bundles and sold by the foot, pound or hundredweight, with
+theoretical and actual weights, prices built from base plus extras for grade, size, finish and cutting, the monthly
+mill and alloy surcharges, and quotes that hold for days. Users: steelServiceCenter.
+- metal items (grade, shape, size, weight per foot) — list report — pattern: list report
+- order line in pieces, feet and weight — transaction entry — missing
+- base prices and extras — list report — has: `business.pricing.priceListGrid`
+- monthly mill and alloy surcharges — list report — pattern: list report
+- quotes with a hold date — list report — pattern: list report
+- theoretical against actual weight — report — pattern: report
+
+Models: `business.pricing` (priceList, priceComponent); missing *metalItem*, *unitConversion*, *priceExtra*,
+*surcharge*, *quoteHold*.
+
+### +metalProcessing
+Cutting to size: processing work orders for saw cutting, shearing, burning, slitting and cut-to-length, the machine
+schedule, nesting parts on plate, remnants with their sizes so drops get sold, and processing charges on the order.
+Users: steelServiceCenter.
+- processing work orders — kanban — pattern: kanban
+- machine schedule — gantt — missing
+- nest parts on plate — drawing — missing
+- remnants by size — list report — pattern: list report
+- processing charges — list report — pattern: list report
+- cut list at the saw — mobile task — pattern: mobile task
+
+Models: `manufacturing.workCenter`; missing *processingOrder*, *machineSchedule*, *nest*, *remnant*,
+*processingCharge*.
+
+### +heatTrace
+Where the metal came from: heat numbers from the mill receipt through cutting to the shipment, the mill test report
+for each heat sent with the order, cert packets, and country of melt for Buy America and DFARS jobs. Users:
+steelServiceCenter.
+- heats — list report — pattern: list report
+- heat trace from receipt to shipment — tree — missing
+- mill test reports — library — has: `common.document.library`
+- cert packet for an order — document view — pattern: document view
+- country of melt by heat — report — pattern: report
+
+Models: `common.document`; missing *heat*, *millTestReport*, *certPacket*.
+
+### +millBuying
+Buying from mills and selling scrap: mill orders with their rolling schedule, import tonnage with Section 232 and
+tariff costs, price escalation clauses, and offcuts weighed and sold to scrap dealers. Users: steelServiceCenter.
+- mill orders — list report — pattern: list report
+- mill rolling schedule — calendar — pattern: calendar
+- import tonnage and tariff costs — report — pattern: report
+- price escalation clauses — list report — pattern: list report
+- scrap sales by weight — transaction entry — pattern: transaction entry
+
+Models: `business.procurement`; missing *millOrder*, *rollingSchedule*, *importTonnage*, *escalationClause*,
+*scrapSale*.
+
+### +flatbedLoads
+Shipping steel: loads built by weight to the truck's capacity, bundle tags, the bill of lading with weights, scale
+tickets, will-call pickups from the yard, and how a load is unloaded at the jobsite. Users: steelServiceCenter.
+- build loads by weight — kanban — pattern: kanban
+- bundle tags — document view — pattern: document view
+- bill of lading with weights — document view — pattern: document view
+- scale tickets — list report — pattern: list report
+- will-call pickups — worklist — pattern: worklist
+- deliveries on a map — map — has: `business.shipment.deliveryMap`
+
+Models: `business.shipment`; missing *flatbedLoad*, *bundleTag*, *billOfLading*, *scaleTicket*, *unloadMethod*.
+
 ### +wholesaleOrders
 The B2B order desk: customer price lists and contracts, credit limits and holds, orders by phone, rep or portal,
 standing orders, backorders and substitutions, quotes, rebates, a customer reorder portal and statements. Users:
-foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, consumerGoodsWholesaler, importExportTrader.
+foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, consumerGoodsWholesaler, importExportTrader,
+steelServiceCenter.
 
 Screens:
 - order entry — transaction entry — pattern: transaction entry
@@ -325,7 +391,8 @@ Models: `business.order.order`, `orderLine`, `business.pricing.priceList`, `pric
 ### +warehouseOps
 Receiving against orders and advance ship notices, putaway to bins, replenishment, pick waves, packing and shipping,
 cycle counts, lots and serials on scanner screens; for a 3PL, client accounts with storage and handling charges.
-Users: foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, warehouse3pl, onlineStore (larger).
+Users: foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, steelServiceCenter, warehouse3pl,
+onlineStore (larger).
 
 Screens:
 - receiving — mobile task — pattern: mobile task
@@ -675,10 +742,14 @@ Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTri
 *riderSignature*, *brokerInvoice*.
 
 ## Notes
+- A steel supply company (2026-12-13) is `steelServiceCenter` (423510): it takes orders in `+wholesaleOrders`,
+  prices by weight with extras and surcharges in `+metalsPricing`, cuts in `+metalProcessing`, traces heats and
+  mill test reports in `+heatTrace`, buys from mills and sells scrap in `+millBuying`, and ships flatbed loads in
+  `+flatbedLoads`.
 - A pharmacy (2026-12-13) checks and fills in `+pharmacyDispensing`, keeps DEA and board records in `+rxControlled`,
   reconciles PBM payments in `+rxReconciliation`, orders and tracks drugs in `+drugSupply`, gives shots, MTM, med
   sync and compounds in `+pharmacyServices`, and takes refills, delivers and serves care homes in `+rxPortal`.
-- Counts: 36 businesses, 25 industry apps. The table merges 6-digit industries where the software is the same:
+- Counts: 43 businesses, 41 industry apps. The table merges 6-digit industries where the software is the same:
   specialty food markets into groceryStore, gas stations into convenienceStore, beer and wine distributors into
   foodDistributor, sightseeing transport (487) into limoAndCharter, powersports, RV and boat dealers into
   vehicleDealer.
