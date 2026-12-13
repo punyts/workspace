@@ -55,9 +55,9 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | petGroomingBoarding | Pet grooming, daycare and boarding | 812910 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK SUBS LOG +petCare | `personal.pets` (pet model as a start), `industry.retail.pointOfSale`, `business.subscription`, `business.customerRelationship` | pet (owned by a customer), vaccinationRecord, kennel, boardingStay, feedingPlan, medicationDose, reportCard | P0 | 25,822 (pet care, shared) | 2 |
 | dogWalkerPetSitter | Dog walker or pet sitter | 812910 | soleProprietor | FIN CRM BOOK FIELD SUBS +petCare | `personal.pets`, `business.subscription`, `business.invoice` | pet, visit, route, homeAccess (sensitive: keys, codes), visitReport | P1 (home access codes) | in 812910 | 2 |
 | funeralHome | Funeral home, cremation provider | 812210 | soleProprietor smallBusiness | FIN INV CRM PEOPLE DOCS LOG +arrangements | `common.agreement`, `common.document`, `business.product` (merchandise), `business.invoice`, `business.pricing` (price lists) | decedentCase, informant, generalPriceList, goodsAndServicesStatement, vitalRecord, dispositionPermit, preneedContract, trustDeposit | P2 (decedent SSN, preneed trust) | 13,892 | 3 |
-| autoRepair | General auto repair shop | 811111 | soleProprietor smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE BOOK +repairOrders | `business.product`, `business.inventory`, `business.procurement`, `business.pricing`, `business.workEffort`, `business.invoice`, `common.asset` | vehicle, repairOrder, jobLine, vehicleInspection, inspectionItem, authorization, cannedJob, core | P0 | 86,018 | 2 |
-| mobileMechanic | Mobile mechanic: maintenance and repairs at the customer's home or workplace, from a van | 811111 | soleProprietor smallBusiness | FIN INV BUY CRM BOOK FIELD +repairOrders | as autoRepair | as autoRepair | P0 | US count unverified: shares 811111 with repair shops | 2 |
-| autoBody | Collision and body shop | 811121 | smallBusiness | FIN INV BUY CRM PEOPLE DOCS +repairOrders | as autoRepair, plus `industry.insurance.claim` (the shop's view of a claim) | as autoRepair, plus estimateSupplement, insurerProgram, rentalCarHandoff, photoSet | P0 | 35,584 | 3 |
+| autoRepair | General auto repair shop | 811111 | soleProprietor smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE BOOK LOG +repairOrders +vehicleData +shopCompliance +fleetAccounts | `business.product`, `business.inventory`, `business.procurement`, `business.pricing`, `business.workEffort`, `business.invoice`, `common.asset` | vehicle, repairOrder, jobLine, vehicleInspection, inspectionItem, authorization, cannedJob, core | P0 | 86,018 | 2 |
+| mobileMechanic | Mobile mechanic: maintenance and repairs at the customer's home or workplace, from a van | 811111 | soleProprietor smallBusiness | FIN INV BUY CRM BOOK FIELD LOG +repairOrders +vehicleData +shopCompliance +fleetAccounts | as autoRepair | as autoRepair | P0 | US count unverified: shares 811111 with repair shops | 2 |
+| autoBody | Collision and body shop | 811121 | smallBusiness | FIN INV BUY CRM PEOPLE DOCS LOG +repairOrders +vehicleData +shopCompliance | as autoRepair, plus `industry.insurance.claim` (the shop's view of a claim) | as autoRepair, plus estimateSupplement, insurerProgram, rentalCarHandoff, photoSet | P0 | 35,584 | 3 |
 | carWash | Car wash with wash club | 811192 | smallBusiness | FIN POS CRM PEOPLE ASSET SUBS LOG MKT | `business.subscription`, `industry.retail.pointOfSale`, `common.asset` | washPackage, plateRead (link to club member), tunnelEvent, damageClaim, waterReading | P1 (plate reads are personal data in some states) | 19,151 | 2 |
 | deviceRepair | Phone, computer and appliance repair | 811210 811412 | soleProprietor smallBusiness | FIN INV BUY POS CRM FIELD BOOK +repairOrders | `business.product`, `business.inventory`, `business.workEffort`, `common.asset` | serviceItem (device with serial), repairOrder, jobLine, authorization, warrantyClaim, passcodeHandling | P1 (customer data on devices) | 16,464 (electronic equipment); 811412 unverified | 2 |
 | religiousCongregation | Church, synagogue, mosque or temple | 813110 | nonProfit | FIN CRM DOCS MAIL MKT +congregation +fundraising +volunteers +meetings | `business.fundraising`, `business.accounting` (fund), `common.membership.householdMembership`, `common.event`, `common.communication` | memberRecord (stage, sacraments), attendance, childCheckIn, smallGroup, serviceRota, pledgeCampaign, givingStatement | P1 (religion is special-category data in the EU) | 356,642 congregations (US Religion Census 2020); 25,826 employer establishments (QCEW) | 2 |
@@ -550,10 +550,58 @@ Screens:
 - declined work follow-up — worklist — pattern: worklist
 - customer vehicles — list report — pattern: list report
 - vehicle with service history — object page — pattern: object page
+- parts on the repair order (quoted, ordered, received) — worklist — pattern: worklist
+- parts quotes from suppliers for a job — transaction entry — missing
+- cores owed and returned — list report — pattern: list report
+- parts returns and warranty parts claims — list report — pattern: list report
+- sublet work sent out — list report — pattern: list report
+- flagged against clocked hours by technician — analytical list — pattern: analytical list
+- send the inspection and estimate to the customer — wizard — missing
+- customer approval by text or link — result — pattern: result
+- status updates and pickup notice — list report — has: `common.communication.threadView`
+- pay by link — checkout — pattern: checkout
+- service reminders by date and mileage — worklist — pattern: worklist
+- comebacks (back for the same fault) — worklist — pattern: worklist
+- repair warranties and network warranty claims — list report — pattern: list report
 
 Models: uses `business.workEffort` (`timeEntry`), `business.inventory`, `business.invoice`, `business.pricing`;
 missing `repairOrder`, `jobLine`, `inspectionItem`, `authorization`, `cannedJob`, `core`, `serviceItem`, and
-`vehicle` in the new `industry.automotive`.
+`vehicle` in the new `industry.automotive`; also *partsQuote*, *partsReturn*, *subletOrder*, *serviceReminder*,
+*comeback*, *repairWarranty*, *warrantyClaim*.
+
+### +vehicleData
+What a vehicle shop looks up instead of typing: the VIN decoded at check-in, the plate looked up, labor times from a
+guide, parts from a catalog by vehicle, and the maker's maintenance schedule by mileage. Users: autoRepair,
+mobileMechanic, autoBody.
+- decode a VIN or plate at check-in — create and edit form — missing
+- labor times by vehicle and job — list report — missing
+- parts catalog by vehicle — list report — missing
+- maintenance schedule by mileage — report — pattern: report
+
+Models: missing *vinDecode*, *laborGuideEntry*, *catalogPart*, *maintenanceSchedule* (from licensed data sources).
+
+### +shopCompliance
+A repair shop's legal records: the state repair act record of each job (the written estimate, the authorization with
+its time and method, replaced parts offered back), refrigerant recovered under EPA Section 609, waste oil, filter,
+coolant and tire manifests, and state safety and emissions inspections where the shop is licensed for them.
+Technician certifications (ASE, EPA 609) are LOG credentials. Users: autoRepair, mobileMechanic, autoBody.
+- repair act record by repair order — register — missing
+- refrigerant recovered and recycled — register — pattern: register
+- waste manifests (oil, filters, coolant, tires) — list report — pattern: list report
+- state safety and emissions inspections — transaction entry — pattern: transaction entry
+
+Models: missing *repairAuthorizationRecord*, *refrigerantRecovery*, *wasteManifest*, *stateInspection*.
+
+### +fleetAccounts
+Fleet customers: their vehicles, purchase orders and approval limits, preventive maintenance by vehicle, and one
+statement a month. Users: autoRepair, mobileMechanic.
+- fleet accounts — list report — has: `common.party.directory`
+- fleet vehicles and maintenance due — list report — pattern: list report
+- work over the approval limit — worklist — has: `universal.rule.approvalInbox`
+- purchase orders by fleet — list report — pattern: list report
+- monthly fleet statement — document view — has: `business.invoice.statement`
+
+Models: `common.party`, `business.invoice`; missing *fleetAccount*, *fleetApprovalLimit*.
 
 ### +communityAssociation
 An association's owners and units, assessments and their ledger, violations with notices and hearings, architectural
@@ -678,6 +726,10 @@ Models: missing `incident` (business scope; `common.compliance.incident` is a wo
 `responderAttendance`, `incidentExport` to the national system (NERIS replacing NFIRS; unverified dates).
 
 ## Notes
+- An auto repair shop (2026-12-13) decodes VINs and looks up labor and parts in `+vehicleData`, tracks parts, cores,
+  sublets, flagged hours, customer approvals by text, service reminders and comebacks in `+repairOrders`, pays
+  technicians flat rate in PEOPLE (the `flatRate` trait), keeps the state repair act record and waste manifests in
+  `+shopCompliance` with certifications in LOG, and bills fleets monthly in `+fleetAccounts`.
 - A restaurant (2026-12-12) books tables in `+reservations` instead of BOOK, orders by seat and course and splits
   checks in POS (the `tables` trait), sets modifiers and runs food and bar costing in `+recipes`, pools tips and
   reads labour and the flash in `+restaurantOps`, and takes online and delivery-app orders in `+offPremise`.

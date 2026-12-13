@@ -213,6 +213,7 @@ Screens:
 - pay run — wizard — has: `business.payroll.payRunWizard`
 - payslip — document view — has: `business.payroll.payslipView`
 - tips and commission — report — pattern: report — for: tips
+- flat-rate pay from flagged hours — transaction entry — pattern: transaction entry — for: flatRate
 - performance review — form — has: `business.humanResources.reviewForm`
 - applicants — kanban — has: `universal.screen.lanes`
 - pay, leave and work week settings — settings — has: `universal.composed.settingsPanel`
@@ -530,6 +531,7 @@ is used by every business that takes the app.
 - `office`: works office hours, without shifts or a time clock: the shift roster, staff availability and clock in and out are hidden. Businesses: `lawFirm`, `softwareCompany`, `itServicesMsp`, `webAgency`, `publisher`, `mediaProducer`, `cpaFirm`, `franchisor`, `architectureFirm`, `engineeringFirm`, `chipDesignFirm`, `marketingAgency`, `managementConsultancy`, `translationAgency`, `holdingCompany`, `staffingAgency`, `collectionAgency`.
 - `recall`: brings patients back on an interval: the recall list in BOOK. Businesses: `dentalOffice`, `orthodontist`, `optometrist`, `doctorOffice`, `vetClinic`, `chiropractor`.
 - `vaccinates`: gives vaccines: immunizations and registry reporting in `+patientChart`. Businesses: `doctorOffice`, `urgentCare`, `nursingHome`, `homeHealth`.
+- `flatRate`: pays technicians by flagged hours: flat-rate pay in PEOPLE. Businesses: `autoRepair`, `autoBody`, `vehicleDealer`.
 - `serviceTrade`: services customers' equipment from stocked vans: call booking, customer equipment and its history, parts used, callbacks and on-call in FIELD, and van stock and restock in INV. Businesses: `plumbingHvac`, `electrician`, `fireProtection`, `alarmCompany`, `poolService`, `specialtyTrade`.
 - `salon`: books services in steps by staff level: processing time, prices by level, add-ons and rebooking in BOOK. Businesses: `hairSalon`, `barbershop`, `nailSalon`, `daySpa`.
 - `walkIns`: takes walk-ins: the walk-in queue in BOOK. Businesses: `barbershop`, `nailSalon`.
