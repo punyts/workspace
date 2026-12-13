@@ -52,10 +52,10 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | manufacturersRep | Independent sales agency selling for manufacturers on commission | 425120 | sole, LLC, S corp | FIN CRM WORK DOCS MAIL +repCommissions | `business.customerRelationship`, `business.order`, `common.agreement` | *principal* (a party role), *commissionRate*, *commissionStatement*, *commissionLine*, *territory* | P0 | 122,460 (all wholesale agents and brokers) | 2 |
 | importExportTrader | Trading company importing or exporting goods for resale | by product in 423, 424; 425120 | sole, LLC, S corp | FIN INV BUY CRM DOCS +tradeDocs +wholesaleOrders | `business.order`, `business.procurement`, `business.shipment`, `common.agreement`, `universal.quantity`, `universal.classification` | *tradeShipment*, *landedCostLine*, *customsEntry*, *letterOfCredit*, *screeningResult* | P1. CBP entry and record keeping, EAR and OFAC screening | unverified | 2 |
 | itReseller | Computer and network equipment reseller or value-added reseller: hardware, software licences, warranties and installs | 423430 | LLC, S corp | FIN INV BUY CRM PEOPLE SHOP DESK WORK +wholesaleOrders +warehouseOps +renewals | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `common.agreement`, `common.asset` | *dealRegistration*, *vendorProgram*, *serialEntitlement*, *creditLimit* | P0; P2 payroll. Export controls on some network and encryption equipment (unverified detail) | 6,677 (CBP 2023 via aggregator, not QCEW) | 2 |
-| truckingCompany | Truckload, LTL, local or specialized freight carrier, from owner-operator to mid-size fleet | 484110, 484121, 484122, 484220, 484230 | sole, LLC, S corp, C corp | FIN CRM PEOPLE ASSET LOG DOCS +loadManagement +dispatch +fleetCompliance | `business.shipment`, `business.invoice`, `business.payment`, `business.payroll`, `common.asset`, `travel.carrier` | *load*, *stop*, *rateConfirmation*, *billOfLading*, *proofOfDelivery*, *settlement*, *fuelPurchase*, *iftaReturn*, *driverQualificationFile*, *dvir* | P2. FMCSA hours of service and ELDs (49 CFR 395), driver qualification (391), drug and alcohol testing and Clearinghouse (382), IFTA, IRP, UCR | 171,026 employer; 787,189 active FMCSA carriers | 2 |
+| truckingCompany | Truckload, LTL, local or specialized freight carrier, from owner-operator to mid-size fleet | 484110, 484121, 484122, 484220, 484230 | sole, LLC, S corp, C corp | FIN CRM PEOPLE ASSET LOG DOCS +loadManagement +dispatch +fleetCompliance +tripPlanning +driverPay +fuelCosts +carrierSafety +freightSales +driverRecruiting | `business.shipment`, `business.invoice`, `business.payment`, `business.payroll`, `common.asset`, `travel.carrier` | *load*, *stop*, *rateConfirmation*, *billOfLading*, *proofOfDelivery*, *settlement*, *fuelPurchase*, *iftaReturn*, *driverQualificationFile*, *dvir* | P2. FMCSA hours of service and ELDs (49 CFR 395), driver qualification (391), drug and alcohol testing and Clearinghouse (382), IFTA, IRP, UCR | 171,026 employer; 787,189 active FMCSA carriers | 2 |
 | courierDelivery | Courier, same-day and last-mile delivery | 492110, 492210 | sole, LLC, S corp | FIN CRM PEOPLE ASSET SHOP +dispatch +routeService | `business.shipment`, `business.pricing`, `business.invoice`, `common.asset` | *deliveryJob*, *stop*, *proofOfDelivery*, *zoneRate*, *driverPay* | P0; P2 payroll. Worker classification of contract drivers; FMCSA rules only for commercial vehicles | 23,290 | 1 |
 | movingCompany | Local and interstate household and office mover with storage | 484210 | sole, LLC, S corp | FIN CRM PEOPLE ASSET FIELD DOCS +moveEstimating +dispatch +fleetCompliance | `business.shipment`, `business.invoice`, `common.agreement`, `common.asset`, `common.place`, `business.support` | *moveSurvey*, *moveInventoryItem*, *estimate* (binding or not), *billOfLading*, *valuationOption*, *storageLot* | P1; P2 payroll and CDL drivers. FMCSA household goods rules (49 CFR 375), state tariffs | 10,130 | 2 |
-| freightBroker | Freight broker, forwarder or non-asset 3PL | 488510 | sole, LLC, S corp | FIN CRM PEOPLE DOCS +loadManagement +tradeDocs | `business.shipment`, `business.customerRelationship`, `business.invoice`, `business.payment`, `business.procurement` | *load*, *carrierProfile*, *carrierVetting*, *rateConfirmation*, *customerQuote*, *cargoClaim* | P1; P2 payroll. FMCSA broker authority, $75,000 financial security (49 CFR 387.307), transaction records (49 CFR 371.3) | 24,206 (includes forwarders and customs brokers) | 2 |
+| freightBroker | Freight broker, forwarder or non-asset 3PL | 488510 | sole, LLC, S corp | FIN CRM PEOPLE DOCS +loadManagement +tradeDocs +freightSales | `business.shipment`, `business.customerRelationship`, `business.invoice`, `business.payment`, `business.procurement` | *load*, *carrierProfile*, *carrierVetting*, *rateConfirmation*, *customerQuote*, *cargoClaim* | P1; P2 payroll. FMCSA broker authority, $75,000 financial security (49 CFR 387.307), transaction records (49 CFR 371.3) | 24,206 (includes forwarders and customs brokers) | 2 |
 | warehouse3pl | Public warehouse, cold storage and 3PL fulfilment | 493110, 493120, 493130, 493190 | LLC, S corp, C corp | FIN INV CRM PEOPLE ASSET LOG +warehouseOps +channelListings | `business.inventory`, `business.shipment`, `business.invoice`, `common.place` | *client*, *advanceShipNotice*, *putawayTask*, *pickWave*, *storageCharge*, *handlingCharge* | P0; P2 payroll. FDA food facility registration and FSMA where food is stored (unverified per site) | 22,049 | 2 |
 | towingCompany | Towing and roadside service with an impound lot | 488410 | sole, LLC, S corp | FIN CRM PEOPLE ASSET LOG +dispatch +impoundLot +fleetCompliance | `business.shipment`, `common.asset`, `common.place`, `travel.carrier` | *towJob*, *motorClubCall*, *impoundRecord*, *storageFee*, *lienNotice* | P1; P2 with CDL drivers. State towing and storage rate rules, lien sale procedures | 10,667 | 2 |
 | taxiFleet | Taxi or car service fleet that dispatches or leases vehicles to drivers | 485310 | LLC, S corp, coop | FIN CRM PEOPLE ASSET LOG +rideDispatch | `travel.carrier`, `travel.fare`, `travel.reservation`, `common.asset` | *ride*, *driverShift*, *driverLease*, *fareMeterReading*, *permit* | P1; P2 with background checks (FCRA). Local medallions and permits, ADA | 3,092 | 3 |
@@ -579,6 +579,82 @@ Models: `business.shipment.shipment`, `shipmentItem`, `routeSegment`, `business.
 *rateConfirmation*, *billOfLading*, *proofOfDelivery*, *accessorialCharge*, *settlement*, *settlementLine*,
 *carrierProfile* (DOT and MC numbers, insurance expiry), *factoringAssignment*.
 
+### +tripPlanning
+Loads made into trips: a truck, trailer and driver assigned across several stops, drivers available with hours of
+service left, empty miles, the trailer pool, dock appointments, detention time from arrival and departure, and check
+calls with ETAs to customers. Users: truckingCompany.
+- plan a trip (truck, trailer, driver, stops) — gantt — missing
+- drivers available with hours left — list report — pattern: list report
+- trailer pool and locations — map — has: `business.shipment.deliveryMap`
+- dock appointments — calendar — pattern: calendar
+- detention time by stop — worklist — pattern: worklist
+- check calls and ETAs — activity view — pattern: activity view
+
+Models: `business.shipment` (routeSegment), `common.asset`; missing *trip*, *tripAssignment*, *hosAvailability*,
+*trailer*, *dockAppointment*, *detentionEvent*, *checkCall*.
+
+### +driverPay
+Paying drivers and owner-operators: pay rules per mile, percentage, hour, stop and detention, owner-operator lease
+agreements (49 CFR 376), deductions and escrow, cash advances, and 1099s. Users: truckingCompany.
+- pay rules by driver — list report — pattern: list report
+- owner-operator lease — document view — has: `common.agreement.signaturePanel`
+- deductions and escrow — list report — pattern: list report
+- cash advances — list report — pattern: list report
+- settlement run — wizard — pattern: wizard
+- 1099s for owner-operators — list report — pattern: list report
+
+Models: `business.payroll`, `common.agreement`; missing *payRule*, *ownerOperatorLease*, *settlementDeduction*,
+*escrowBalance*, *cashAdvance*.
+
+### +fuelCosts
+What the miles cost: fuel card transactions, the fuel surcharge table against the DOE diesel index, tolls, cost and
+revenue per mile by truck, and the empty mile percentage. Users: truckingCompany.
+- fuel card transactions — list report — pattern: list report
+- fuel surcharge table (DOE index) — list report — pattern: list report
+- tolls — list report — pattern: list report
+- cost and revenue per mile by truck — analytical list — missing
+- empty miles — report — pattern: report
+
+Models: `common.asset`; missing *fuelPurchase*, *fuelSurchargeTable*, *tollCharge*, *mileCost*.
+
+### +carrierSafety
+The safety program: CSA BASIC scores, the accident register (390.15), DataQs challenges, camera and telematics events
+with coaching, and cargo and insurance claims. Users: truckingCompany.
+- CSA BASIC scores — dashboard — missing
+- accident register — list report — pattern: list report
+- DataQs challenges — worklist — pattern: worklist
+- safety events and coaching — worklist — pattern: worklist
+- cargo claims (over, short, damaged) — kanban — pattern: kanban
+- insurance claims — list report — pattern: list report
+
+Models: missing *csaScore*, *accident*, *dataQsChallenge*, *safetyEvent*, *coachingSession*, *cargoClaim*,
+*insuranceClaim*.
+
+### +freightSales
+Winning freight: contract rates by customer and lane, bid responses to shipper RFPs, trucks posted and loads searched
+on load boards, EDI tenders and status messages (204, 214, 210), and a customer portal for tracking and documents.
+Users: truckingCompany, freightBroker.
+- contract rates by lane — list report — has: `business.pricing.priceListGrid`
+- RFP bid responses — list report — pattern: list report
+- load board posts and searches — worklist — pattern: worklist
+- EDI tenders to accept — worklist — has: `universal.rule.approvalInbox`
+- EDI messages — list report — pattern: list report
+- customer portal (tracking, documents) — overview — pattern: overview
+
+Models: `business.pricing`; missing *laneRate*, *rfpBid*, *loadBoardPost*, *ediTender*, *ediMessage*.
+
+### +driverRecruiting
+Finding and keeping drivers: applications to the 391.21 standard, previous employer safety history checks, road tests,
+orientation, and turnover with the reasons drivers leave. Users: truckingCompany.
+- driver applications — kanban — has: `business.customerRelationship.pipelineBoard`
+- previous employer checks — worklist — pattern: worklist
+- road test — mobile task — pattern: mobile task
+- orientation — task list — pattern: task list
+- turnover and exit reasons — report — pattern: report
+
+Models: `business.humanResources`; missing *driverApplication*, *employmentVerification*, *roadTest*,
+*orientationPlan*, *exitReason*.
+
 ### +fleetCompliance
 Motor carrier compliance: driver qualification files, licence and medical certificate expiry, drug and alcohol testing
 and Clearinghouse queries, hours of service imported from ELD providers with violations, vehicle inspection reports
@@ -814,6 +890,9 @@ Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTri
 *riderSignature*, *brokerInvoice*.
 
 ## Notes
+- A trucking company (2026-12-13) plans trips in `+tripPlanning`, pays drivers and owner-operators in `+driverPay`,
+  knows fuel and cost per mile in `+fuelCosts`, runs its safety program in `+carrierSafety`, wins freight in
+  `+freightSales` (shared with the broker), and recruits drivers in `+driverRecruiting`.
 - An online retailer (2026-12-13) is `onlineStore`: it now uses `+warehouseOps`, ships parcels and stocks outside
   warehouses in `+parcelShipping`, handles returns, fraud and chargebacks in `+returnsDisputes`, runs the
   marketplaces in `+channelListings`, knows its profit, landed cost and tax nexus in `+ecomProfit`, keeps product
@@ -825,7 +904,7 @@ Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTri
 - A pharmacy (2026-12-13) checks and fills in `+pharmacyDispensing`, keeps DEA and board records in `+rxControlled`,
   reconciles PBM payments in `+rxReconciliation`, orders and tracks drugs in `+drugSupply`, gives shots, MTM, med
   sync and compounds in `+pharmacyServices`, and takes refills, delivers and serves care homes in `+rxPortal`.
-- Counts: 43 businesses, 46 industry apps. The table merges 6-digit industries where the software is the same:
+- Counts: 43 businesses, 52 industry apps. The table merges 6-digit industries where the software is the same:
   specialty food markets into groceryStore, gas stations into convenienceStore, beer and wine distributors into
   foodDistributor, sightseeing transport (487) into limoAndCharter, powersports, RV and boat dealers into
   vehicleDealer.
