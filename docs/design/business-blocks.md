@@ -170,17 +170,22 @@ added 24 kinds of company the catalog lacked, among them an agritourism farm, an
 marketplace operator, a subscription box company, a home warranty company, a podcast network, a fertility clinic, a
 creator business, a wedding venue, a ghost kitchen and a minor league team, with 109 apps, and gave the software company
 `+saasBilling` for metered plans, trials and churn. A cidery is a winery without the vineyard and an escape room is a
-family entertainment center, so neither got a row.
+family entertainment center, so neither got a row. A fifth
+pass added 16 more with 75 apps: a water and ice company, a millwork shop, a janitorial and packaging distributor, a
+grocery co-op, a notary signing agency, a court reporting firm, an immigration practice, a patent and trademark firm, a
+drone services company, an executive search firm, a credit counseling agency, a bail bond agency, a records storage
+company, a pet crematory, a working band and a vacation club. It found existing rows already serving a sawmill, a sign
+shop, a shoe store, a moving company, a talent agency, a hostel, a translation agency and a vacation rental manager.
 Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
 business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 69 verticals, 301 businesses, 937 apps (17 shared, 920 industry), 3509 screens (354 in the library, 2800 from a new pattern, 355
+name 20 industries, 69 verticals, 317 businesses, 1012 apps (17 shared, 995 industry), 3714 screens (354 in the library, 2994 from a new pattern, 366
 new) and 105 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
-Models lines and the businesses' new-model columns name 4163 models: 269 in the library (`statenet/seed/4/model`)
-and 3894 new. A retail bakery
+Models lines and the businesses' new-model columns name 4411 models: 269 in the library (`statenet/seed/4/model`)
+and 4142 new. A retail bakery
 (`retailBakery`, 311811 and 722515: bagel, bread and donut shops) takes the cafe's apps plus `+bakePlan` (pars, the
 bake sheet, pre-orders, standing wholesale orders, day-old and allergen labels). A mobile mechanic (`mobileMechanic`,
 811111) takes FIELD, BOOK and the repair shop's `+repairOrders` (renamed from the clashing `+shopFloor`), which now

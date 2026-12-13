@@ -80,6 +80,10 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | birthCenter | birth center and midwifery practice: prenatal care, births at the center or at home, and newborn and postpartum care by certified and licensed midwives | 621498, 621399 | LLC, nonprofit, PC/PLLC, sole (home birth midwife) | FIN CRM PEOPLE BOOK INV LOG DOCS ASSET +patientChart +claimsBilling +patientPortal +practiceCompliance +ordersReferrals +prescribing +prenatalCare +laborBirth +newbornCare +birthTransfers +maternityPackages | `industry.healthcare.*`, `business.inventory`, `common.asset`, `common.agreement` | prenatalVisit, riskScreen, laborRecord, birthRecord, newbornExam, transferOfCare, globalPackage | P4: HIPAA, state birth center licensing and midwifery boards, birth registration with vital records, CABC accreditation | unverified (621498 counts all other outpatient centers; AABC cites about 400 birth centers, unverified) | 3 |
 | fertilityClinic | fertility clinic: IUI and IVF cycles, an embryology and andrology lab, cryostorage of eggs, sperm and embryos, egg and sperm donors and gestational carriers | 621410, 621111 | PC/PLLC, LLC, clinic network | FIN CRM PEOPLE BOOK INV BUY LOG DOCS ASSET +patientChart +claimsBilling +patientPortal +practiceCompliance +ordersReferrals +prescribing +telehealth +labAccreditation +ivfCycles +embryologyLab +cryoStorage +thirdPartyReproduction +fertilityFinancing +artReporting | `industry.healthcare.*`, `science.sample`, `science.instrument`, `common.asset`, `common.agreement`, `business.inventory` | treatmentCycle, follicleScan, oocyte, embryo, cryoSpecimen, tankPosition, donorEligibility, carrierAgreement, cycleReport | P4 (sensitive): HIPAA, FDA 21 CFR 1271 donor eligibility, CDC and SART cycle reporting, CLIA and CAP lab accreditation | unverified (about 450 clinics report cycles to CDC, unverified; 621410 is mostly family planning) | 3 |
 | homeOrganizer | home organizer and home stager: decluttering and organizing by the hour or project, moves and downsizing, and furnished staging of homes for sale | 812990, 561990 | sole, LLC | FIN CRM BOOK WORK INV ASSET DOCS PEOPLE MKT +organizingProjects +declutterOutflow +stagingInventory +stagingContracts | `business.workEffort`, `business.customerRelationship`, `business.invoice`, `common.asset`, `common.media`, `common.agreement` | organizingAssessment, roomPlan, outflowItem, stagingPiece, stagingContract, destage | P0 | unverified (812990 and 561990 count many other services) | 2 |
+| executiveSearch | executive search firm: retained searches for senior hires, a position specification, research into target companies, a candidate slate presented to the client, and the fee paid as retainers in thirds | 561312 | sole, LLC, partnership, S corp | FIN CRM PEOPLE DOCS MAIL +billableExpenses +searchMandates +searchResearch +candidateSlates +offLimitsLists +searchFees | `business.customerRelationship`, `industry.professionalServices.engagement`, `common.party`, `common.agreement`, `business.invoice` | searchMandate, positionSpec, targetCompany, prospect, slateCandidate, offLimitsEntry, retainerInstallment | P1: candidate records, FCRA for background and reference checks run by a third party, state employment agency licences in a few states (list unverified) | unverified (561312) | 2 |
+| creditCounseling | credit counseling and debt management agency: budget and credit counseling, debt management plans with creditor concessions, monthly disbursements to creditors, bankruptcy counseling certificates and HUD housing counseling | 812990, 541990 | nonprofit, LLC (in states that allow it) | FIN CRM PEOPLE BOOK DOCS MAIL +grants +fundraising +budgetCounseling +debtManagementPlans +dmpDisbursements +housingCounseling +counselorCertification | `business.customerRelationship`, `business.payment`, `industry.finance.account`, `common.agreement`, `common.consent`, `common.compliance` | counselingSession, clientBudget, debtManagementPlan, creditorProposal, clientDeposit, creditorDisbursement, housingCounselingCase, counselorCertificate | P2: client financial records and credit reports (GLBA, FCRA permissible purpose); state debt management licences and trust account rules, EOUST approval for bankruptcy certificates, HUD housing counseling program rules and 9902 reporting (detail unverified) | unverified (812990 counts many other services) | 2 |
+| bailBonds | bail bond agency: bonds written for defendants for a premium, collateral and indemnitors, check-ins and court dates, forfeitures with recovery agents, under a surety's powers and a state bail licence | 812990 | sole, LLC, S corp | FIN CRM PEOPLE DOCS MAIL ASSET +bondWriting +bondCollateral +defendantCheckIns +bondForfeitures +suretyPowers | `business.customerRelationship`, `business.payment`, `common.agreement`, `common.asset`, `common.event`, `common.compliance` | bailBond, defendant, indemnitor, collateralItem, checkIn, courtDate, forfeiture, recoveryAssignment, suretyPower | P2: defendant and indemnitor identity and financial records; state bail agent licences and premium rules, recovery agent rules by state, some states ban commercial bail (list unverified) | unverified (812990 counts many other services) | 3 |
+| recordsStorage | records storage center: client boxes stored by barcode and shelf, retrievals and refiles with delivery, scanning on demand, retention schedules, and destruction at the end of retention | 493190, 561990 | LLC, corp | FIN CRM SUBS FIELD DOCS LOG PEOPLE ASSET +routeService +shredCustody +shredCompliance +recordsBoxes +boxRetrievals +recordsRetention +recordsBilling | `common.asset`, `common.place`, `common.document`, `business.subscription`, `business.invoice`, `common.agreement` | recordsBox, shelfLocation, boxIndex, retrievalRequest, retentionSeries, legalHold, destructionAuthorization, activityFee | P1: client records held in custody, HIPAA BAAs with medical clients (unverified scope), NAID AAA certification for destruction | unverified (493190 counts other warehousing; records share unverified) | 2 |
 
 ## Industry apps
 
@@ -311,7 +315,8 @@ missing run, patientCareReport, crewAssignment, pcs.
 ### +routeService
 Recurring stops on fixed routes: containers placed at customer sites, stop-level service confirmation with photo,
 missed-stop handling, weight tickets, disposal or destruction records, certificates. Differs from FIELD, which books
-visits; here the route is the unit of work. Users: wasteHauler, documentShredding, `foodDistributor`, `courierDelivery`.
+visits; here the route is the unit of work. Users: wasteHauler, documentShredding, `foodDistributor`, `courierDelivery`,
+`recordsStorage`.
 - route map — map — has: industry.travel.route.routeMap
 - driver's route — mobile task — pattern: mobile task
 - dispatch — kanban — has: business.shipment.dispatchBoard
@@ -1229,7 +1234,7 @@ Models: `business.payroll`, `business.payment`; missing *collectorGoal*, *paymen
 ### +shredCustody
 Custody from pickup to destruction: bins and boxes scanned at pickup, on-site shred jobs with a witness, the chain of
 custody of each container, hard drives and media by serial number, one-time purges and drop-offs, and certificates of
-destruction. Users: `documentShredding`.
+destruction. Users: `documentShredding`, `recordsStorage`.
 - bin and box scans at pickup — mobile task — missing
 - on-site shred job with a witness — mobile task — pattern: mobile task
 - chain of custody by container — object page — has: `universal.provenance.historyTimeline`
@@ -1242,7 +1247,8 @@ Models: `common.asset`, `common.document`; missing *custodyScan*, *shredJob*, *m
 
 ### +shredCompliance
 The security a certified shredder keeps: NAID AAA audit readiness, employee screening and drug tests, camera footage
-retention, client agreements and business associate agreements, and security incidents. Users: `documentShredding`.
+retention, client agreements and business associate agreements, and security incidents. Users: `documentShredding`,
+`recordsStorage`.
 - NAID AAA audit readiness — checklist — pattern: checklist
 - employee screening and drug tests — list report — pattern: list report
 - camera footage retention — list report — pattern: list report
@@ -2663,7 +2669,257 @@ and agents who send repeat work. Users: `homeOrganizer`.
 Models: `common.agreement`, `business.subscription`, `common.party`; missing *stagingContract*, *stagingProposal*,
 *destage*.
 
+### +searchMandates
+A retained search signed and run: the mandate with its fee terms and guarantee, the position specification written with
+the hiring committee, the search plan and weekly status calls, and searches by stage across the partners. Users:
+`executiveSearch`.
+- mandates by partner and stage — kanban — has: `business.customerRelationship.pipelineBoard`
+- search agreement with fee and guarantee terms — document view — has: `common.agreement.signaturePanel`
+- position specification — create and edit form — has: `common.document.editor`
+- search plan and milestones — gantt — has: `business.project.milestoneTimeline`
+- weekly status report to the client — report — pattern: report
+
+Models: `industry.professionalServices.engagement`, `common.agreement`, `common.document`; missing *searchMandate*,
+*positionSpec*, *searchGuarantee*.
+
+### +searchResearch
+The research behind a search: the target company map, prospects found in each target with their titles, sourcing calls
+and their outcomes, sources who refer others, and the longlist narrowed for the partner. Users: `executiveSearch`.
+- target companies by sector and size — list report — pattern: list report
+- prospects in a target company — hierarchy view — has: `common.party.orgChart`
+- sourcing calls and outcomes — worklist — pattern: worklist
+- sources and referrals — list report — has: `common.party.directory`
+- longlist for partner review — worklist — pattern: worklist
+
+Models: `common.party`, `business.customerRelationship`; missing *targetCompany*, *prospect*, *sourcingCall*,
+*longlistEntry*.
+
+### +candidateSlates
+Candidates from first interview to accepted offer: the candidate report written after the firm's interview, the slate
+presented to the client, client interviews and feedback, referencing, and the offer with its compensation. Users:
+`executiveSearch`.
+- candidate report after the firm's interview — document view — has: `universal.docs.report`
+- slate presented to the client — list report — pattern: list report
+- client interview schedule and feedback — calendar — has: `common.event.eventCalendar`
+- references taken with consent — checklist — pattern: checklist
+- offer and compensation package — object page — pattern: object page
+
+Models: `common.party`, `common.consent`, `common.event`; missing *slateCandidate*, *candidateReport*, *referenceCheck*
+(sensitive), *offerPackage* (sensitive).
+
+### +offLimitsLists
+Who the firm may not recruit: the off-limits list for each client and how long it lasts, placed candidates protected
+from approach, a check of every prospect against the lists before a call, and the exceptions a client has waived.
+Users: `executiveSearch`.
+- off-limits companies by client and end date — list report — has: `common.agreement.renewalCalendar`
+- placed candidates protected from approach — list report — pattern: list report
+- prospect check against off-limits lists — create and edit form — has: `industry.legal.conflictCheck.newCheck`
+- matches to review — worklist — has: `industry.legal.conflictCheck.hitReview`
+
+Models: `common.agreement`, `common.party`; missing *offLimitsEntry*, *protectedPlacement*, *offLimitsWaiver*.
+
+### +searchFees
+The retained fee: a third of expected first-year cash compensation billed in three retainers, on signing and at 30 and
+60 days, an indirect expense charge, the true-up when the hire's real compensation is known, and origination and
+execution credit split among the partners. Users: `executiveSearch`.
+- retainer schedule by search — list report — has: `industry.insurance.policy.premiumSchedule`
+- retainer and true-up invoices — list report — has: `business.invoice.invoicesList`
+- fee true-up on the hire's compensation — create and edit form — pattern: create and edit form
+- unpaid retainers — analytical list — has: `business.invoice.agingChart`
+- origination and execution credit by partner — analytical list — pattern: analytical list
+
+Models: `business.invoice`, `business.payment`; missing *retainerInstallment*, *feeTrueUp*, *partnerCredit*.
+
+### +budgetCounseling
+The counseling session: intake with consent to pull a credit report, income and expenses in a budget, debts listed from
+the report, the action plan the client leaves with, and the certificates for pre-filing bankruptcy counseling and
+debtor education. Users: `creditCounseling`.
+- intake with credit report consent — wizard — has: `universal.composed.wizard`
+- client budget of income and expenses — transaction entry — has: `business.budget.budgetGrid`
+- debts from the credit report — list report — has: `industry.finance.account.accountList`
+- action plan and session notes — object page — has: `universal.note.notesThread`
+- bankruptcy counseling and debtor education certificates — document view — has: `universal.docs.letter`
+
+Models: `common.consent`, `industry.finance.account`, `business.budget`; missing *counselingSession*, *clientBudget*
+(sensitive), *creditReportPull* (sensitive), *bankruptcyCertificate*.
+
+### +debtManagementPlans
+Debts brought into one monthly payment: plan enrollment with the client agreement, the proposal sent to each creditor,
+the concessions each creditor grants (lower rate, fees waived, reaging), accounts accepted or refused, and plans by
+status to completion. Users: `creditCounseling`.
+- plan enrollment and client agreement — wizard — has: `common.agreement.signaturePanel`
+- creditor proposals sent and answered — worklist — pattern: worklist
+- concessions by creditor — list report — has: `universal.quantity.rateTable`
+- plans by status — kanban — has: `universal.status.statusBoard`
+- plan payoff schedule — report — pattern: report
+
+Models: `common.agreement`, `industry.finance.account`; missing *debtManagementPlan* (sensitive), *creditorProposal*,
+*creditorConcession*.
+
+### +dmpDisbursements
+Client money held in trust and paid on to creditors: monthly deposits by ACH, the disbursement run to each creditor,
+fair share contributions creditors pay back, returned and missed deposits, and the trust account reconciliation the
+state examiner reads. Users: `creditCounseling`.
+- client deposits by ACH — list report — has: `business.payment.paymentsList`
+- monthly disbursement run to creditors — wizard — pattern: wizard
+- fair share contributions from creditors — list report — pattern: list report
+- returned and missed deposits — worklist — pattern: worklist
+- trust account reconciliation — transaction entry — has: `business.accounting.bankReconciliation`
+
+Models: `business.payment`, `business.accounting`; missing *clientDeposit* (sensitive), *creditorDisbursement*,
+*fairShareContribution*, *trustReconciliation*.
+
+### +housingCounseling
+HUD-approved housing counseling: pre-purchase, rental and foreclosure prevention cases, homebuyer education classes,
+loss mitigation packages sent to servicers, and the quarterly HUD 9902 activity report. Users: `creditCounseling`.
+- housing counseling cases by type — list report — has: `industry.publicSector.caseManagement.caseList`
+- foreclosure case with the servicer — object page — has: `industry.publicSector.caseManagement.caseDetail`
+- homebuyer education classes and attendance — list report — has: `industry.education.enrolment.takeAttendance`
+- loss mitigation package — checklist — pattern: checklist
+- HUD 9902 quarterly report — report — pattern: report
+
+Models: `industry.publicSector.caseManagement`, `industry.education.enrolment`; missing *housingCounselingCase*
+(sensitive), *lossMitigationPackage* (sensitive), *hud9902Report*.
+
+### +counselorCertification
+Who may counsel: each counselor's certification and its renewal, HUD housing counselor certification, continuing
+education hours, state debt management licences and bonds, EOUST approval for bankruptcy courses, and the agency's
+accreditation reviews. Users: `creditCounseling`.
+- counselor certifications and renewals — list report — has: `industry.publicSector.license.renewalCalendar`
+- continuing education hours — list report — pattern: list report
+- state licences and surety bonds — list report — has: `industry.publicSector.license.licenseList`
+- EOUST approval and annual renewal — checklist — pattern: checklist
+- accreditation review — checklist — pattern: checklist
+
+Models: `common.compliance`, `industry.publicSector.license`; missing *counselorCertificate*, *ceCredit*,
+*stateDmpLicence*, *accreditationReview*.
+
+### +bondWriting
+A bond from the call to release: the inquiry with the charge and bail amount, defendant and indemnitor applications,
+the premium and its payment plan, the surety power used, and the bond posted at the jail. Users: `bailBonds`.
+- inquiries with charge and bail amount — worklist — pattern: worklist
+- defendant and indemnitor applications — wizard — has: `universal.composed.wizard`
+- premium and payment plan — object page — has: `business.payment.payoutSchedule`
+- bond posted at the jail — object page — pattern: object page
+- open bonds by court — list report — pattern: list report
+
+Models: `common.party`, `common.agreement`, `business.payment`; missing *bailBond*, *defendant* (sensitive),
+*indemnitor* (sensitive), *premiumPlan*.
+
+### +bondCollateral
+Security for the bond: cash, deeds of trust and vehicle titles taken from indemnitors, receipts for each item, liens
+recorded and released, and collateral returned when the court exonerates the bond. Users: `bailBonds`.
+- collateral received by bond — list report — has: `common.asset.register`
+- collateral receipt — document view — has: `universal.docs.letter`
+- liens recorded and released — list report — pattern: list report
+- indemnity agreement — document view — has: `common.agreement.signaturePanel`
+- collateral to return on exoneration — worklist — pattern: worklist
+
+Models: `common.asset`, `common.agreement`; missing *collateralItem* (sensitive), *collateralReceipt*, *lienRecord*.
+
+### +defendantCheckIns
+Keeping the defendant in court: the check-in schedule set at release, check-ins by phone with a photo and location,
+court dates on a calendar with reminders, missed check-ins worked the same day, and changes of address and employment.
+Users: `bailBonds`.
+- check-in schedule by defendant — calendar — has: `common.event.eventCalendar`
+- check-in by phone with photo and location — mobile task — missing
+- court dates and reminders — calendar — has: `industry.legal.filing.deadlineCalendar`
+- missed check-ins — worklist — pattern: worklist
+- address and employment changes — list report — pattern: list report
+
+Models: `common.event`, `common.place`; missing *checkIn* (sensitive), *courtDate*, *defendantContactChange*.
+
+### +bondForfeitures
+When the defendant fails to appear: the forfeiture notice and the days left to surrender, the recovery agent assigned
+with the case file, the surrender to custody, the motion to set aside or exonerate, and the judgment paid when the time
+runs out. Users: `bailBonds`.
+- forfeitures and days left to surrender — worklist — has: `industry.legal.filing.deadlineCalendar`
+- recovery agent assignment and case file — object page — pattern: object page
+- recovery agents and their licences — list report — has: `common.party.directory`
+- surrender, set aside or exoneration — list report — pattern: list report
+- forfeiture judgments paid — list report — pattern: list report
+
+Models: `industry.legal.filing`, `common.party`; missing *forfeiture*, *recoveryAssignment* (sensitive),
+*forfeitureJudgment*.
+
+### +suretyPowers
+The agency's standing with its surety and the state: powers of attorney issued by the surety and used on bonds, the
+build-up fund held against losses, the monthly report and premium remitted to the surety, and agent licences with
+continuing education. Users: `bailBonds`.
+- powers of attorney on hand and used — list report — has: `business.inventory.stockList`
+- build-up fund by agent — analytical list — pattern: analytical list
+- monthly surety report and remittance — report — pattern: report
+- bail agent licences and continuing education — list report — has: `industry.publicSector.license.licenseList`
+
+Models: `business.inventory`, `common.compliance`; missing *suretyPower*, *buildUpFund*, *suretyReport*,
+*bailAgentLicence*.
+
+### +recordsBoxes
+Client boxes in the warehouse: boxes received and barcoded, the aisle, shelf and position of each, the index of what
+each box holds, the client's own inventory view, and boxes withdrawn permanently. Users: `recordsStorage`.
+- boxes received and barcoded — mobile task — missing
+- box locations by aisle and shelf — hierarchy view — has: `common.place.placeTree`
+- box contents index — list report — has: `common.asset.register`
+- client inventory by department — list report — pattern: list report
+- permanent withdrawals — list report — has: `common.asset.assetHistory`
+
+Models: `common.asset`, `common.place`; missing *recordsBox*, *shelfLocation*, *boxIndex*, *permanentWithdrawal*.
+
+### +boxRetrievals
+Getting a box or a file back to the client: requests by portal or phone, standard and rush service, the pull list for
+the warehouse, delivery and pickup on the route, refiles, and pages scanned on demand and sent by link. Users:
+`recordsStorage`.
+- retrieval requests by client — worklist — pattern: worklist
+- pull list for the warehouse — checklist — pattern: checklist
+- deliveries and pickups by route — map — has: `industry.travel.route.routeMap`
+- refiles to their shelf — worklist — pattern: worklist
+- scan on demand — list report — pattern: list report
+
+Models: `common.asset`, `business.shipment`; missing *retrievalRequest*, *pullList*, *refile*, *scanRequest*.
+
+### +recordsRetention
+How long records are kept: retention schedules by record series for each client, boxes eligible for destruction,
+the client's signed authorization to destroy, legal holds that stop it, and the boxes sent to shredding. Users:
+`recordsStorage`.
+- retention schedule by record series — list report — has: `universal.rule.decisionTableEditor`
+- boxes eligible for destruction — worklist — pattern: worklist
+- client authorization to destroy — document view — has: `common.agreement.signaturePanel`
+- legal holds — list report — pattern: list report
+
+Models: `common.document`, `common.agreement`; missing *retentionSeries*, *destructionAuthorization*, *legalHold*.
+
+### +recordsBilling
+What a records client pays: monthly storage by cubic foot, activity fees for each retrieval, refile, delivery and
+permanent withdrawal, new box and intake charges, and the monthly invoice with its activity detail. Users:
+`recordsStorage`.
+- storage and activity rates by client — list report — has: `business.pricing.priceListGrid`
+- cubic feet stored by client by month — analytical list — has: `business.subscription.usageChart`
+- activity fees to bill — list report — pattern: list report
+- monthly invoice with activity detail — document view — has: `business.invoice.printableInvoice`
+
+Models: `business.pricing`, `business.subscription`, `business.invoice`; missing *storageRate*, *activityFee*.
+
 ## Notes
+- An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders
+  with timesheets, not retained searches), signs mandates with a position specification in `+searchMandates`, maps
+  target companies and sources prospects in `+searchResearch`, presents slates and runs interviews to an offer in
+  `+candidateSlates`, keeps off-limits lists by client in `+offLimitsLists`, bills retainers in thirds with a true-up in
+  `+searchFees`, and reuses `+billableExpenses` for candidate travel.
+- A credit counseling and debt management agency (2026-12-13), new row `creditCounseling`, counsels on budgets and
+  credit reports and issues bankruptcy certificates in `+budgetCounseling`, enrolls clients and sends creditor proposals
+  in `+debtManagementPlans`, takes deposits and pays creditors from a trust account in `+dmpDisbursements`, runs HUD
+  housing counseling with its 9902 report in `+housingCounseling`, tracks counselor certification and state licences in
+  `+counselorCertification`, and reuses `+grants` and `+fundraising` as a nonprofit.
+- A bail bond agency (2026-12-13), new row `bailBonds`, writes bonds with defendant and indemnitor applications and
+  premium plans in `+bondWriting`, holds collateral to exoneration in `+bondCollateral`, schedules check-ins and court
+  dates in `+defendantCheckIns`, works failures to appear with recovery agents in `+bondForfeitures`, and accounts for
+  the surety's powers, build-up fund and agent licences in `+suretyPowers`.
+- A records storage center (2026-12-13), new row `recordsStorage` (documentShredding destroys paper but stores no
+  boxes), indexes boxes by barcode and shelf in `+recordsBoxes`, pulls, delivers, refiles and scans on demand in
+  `+boxRetrievals`, applies retention schedules and legal holds in `+recordsRetention`, bills storage by cubic foot and
+  activity fees in `+recordsBilling`, and reuses `+routeService`, `+shredCustody` and `+shredCompliance` for delivery
+  routes and destruction at the end of retention.
+- No translation agency row (2026-12-13): `translationAgency` in catalog-sectors-51-55.md already covers it.
 - A handyman service (2026-12-13), new row `handymanService`, books jobs in hour blocks and logs supply runs in
   `+handymanJobs`, finishes inspection and move-out lists in `+punchListJobs`, bills hourly time with a minimum, trip
   charge and marked-up materials in `+handymanBilling`, checks each quote against the state licence limit and refers out

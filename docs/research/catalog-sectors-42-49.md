@@ -80,6 +80,8 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | subscriptionBox | Subscription box company: a curated box of products shipped each cycle to subscribers, with sourced and sampled items, recurring billing, kitting each cycle's boxes, and churn managed by cohort | 44–45 by what the box holds (NAICS 2022 classes online sellers with stores; was 454110) | sole, LLC, S corp | FIN INV BUY SHOP CRM MKT MAIL DESK SUBS PEOPLE LOG +warehouseOps +parcelShipping +returnsDisputes +demandPlanning +boxCuration +boxBillingCycles +boxKitting +boxChurn +boxPreferences | `business.subscription`, `business.product`, `business.inventory`, `business.order`, `business.shipment`, `business.payment`, `business.marketing` | *boxCycle*, *boxVariant*, *curatedItem*, *brandSampleDeal*, *billingCycle*, *subscriptionSkip*, *kitBuildPlan*, *cancellationReason*, *saveOffer*, *subscriberProfile* | P0; P1 card on file; P2 payroll. Automatic renewal laws and the FTC negative option rule (clear terms, consent, online cancellation), FTC Mail Order Rule, PCI DSS, sales tax nexus | unverified | 2 |
 | farmersMarketOrganizer | Farmers market organizer: recruits and vets producer vendors, assigns stalls and collects stall fees, runs market days through the season, and runs a SNAP token and incentive program at the market booth | 711320, 813910 (nonprofit market associations; unverified) | nonprofit, LLC, coop | FIN CRM PEOPLE MKT MAIL DOCS +volunteers +grants +marketVendors +stallFees +marketDays +marketTokens | `common.party`, `common.place`, `common.event`, `common.agreement`, `business.invoice`, `business.payment` | *marketVendor*, *producerVerification*, *vendorPermit*, *stall*, *stallAssignment*, *stallFee*, *marketDay*, *marketTokenIssue*, *tokenRedemption*, *incentiveMatch* | P0; P2 payroll. USDA FNS authorisation of the market as a SNAP retailer and EBT settlement, GusNIP incentive grant reporting, vendors' health department and cottage food permits, certified scales, local event and street-use permits | unverified | 3 |
 | boatCharter | Boat rental and fishing charter: licensed captains run private and shared fishing and sightseeing trips, and a rental fleet goes out by the hour or day to renters who carry a boater card | 487210, 532284 | sole, LLC, S corp | FIN CRM PEOPLE ASSET BOOK DOCS POS MKT +vesselSafety +rentalCounter +fishingTrips +charterCaptains +charterFuel +boatLivery +charterCatch | `common.asset`, `common.agreement`, `common.event`, `industry.travel.reservation`, `retail.pointOfSale`, `common.compliance.credential` | *charterVessel*, *fishingTrip*, *tripSeat*, *weatherCall*, *captainLicence*, *drugTestRecord*, *fuelLog*, *liveryCheckout*, *boaterCard*, *catchReport*, *forHireLogbookEntry* | P0; P2 payroll. USCG captain's licences (OUPV six-pack or Master) and the 46 CFR 16 drug testing program, USCG inspection for vessels carrying more than six passengers, state livery and boater education laws, federal and state for-hire logbooks and charter permits, passenger fishing licences | unverified | 3 |
+| jansanDistributor | Packaging and janitorial supply distributor: paper, can liners, cleaning chemicals, dispensers and floor machines plus stock and custom printed packaging, sold on rep routes and standing orders to facilities, restaurants and plants, with stock kept at customer sites | 424130, 423850 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP LOG ASSET +wholesaleOrders +warehouseOps +dispatch +presellRoutes +sdsLibrary +vmiAccounts +customPackaging +dispenserPlacements +shipDebitClaims | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment`, `common.agreement`, `common.asset` | *creditLimit*, *customerContract*, *vmiLocation*, *printJob*, *dispenserPlacement*, *shipDebitClaim* | P0; P2 payroll and CDL drivers. OSHA hazard communication (SDS sent with cleaning chemicals), EPA FIFRA registered disinfectants and state pesticide dealer licences (unverified by state), DOT limited quantity hazmat | unverified | 2 |
+| groceryCoop | Cooperative grocery owned by its members: shoppers buy equity shares, get member discounts and patronage dividends, elect the board and lend to the co-op for expansions | 445110 | coop | FIN INV BUY POS SHOP CRM PEOPLE LOG MKT MAIL DOCS +freshDepartment +storeReceiving +shrinkControl +storeLoyalty +cashierShifts +shelfPlanograms +storePickDelivery +restrictedSales +vendorRebates +benefitTenders +coopMembers +patronageDividends +coopMemberPerks +memberLoans +associationElections +meetings | `retail`, `business.product`, `business.pricing`, `business.inventory`, `business.procurement`, `business.tax`, `common.membership` | *memberOwner* (sensitive), *equityShare*, *patronageAllocation*, *memberLoan* (sensitive), *scaleItem*, *ebtTender* | P1; P2 payroll. State cooperative statute and bylaws, IRS Subchapter T patronage and Form 1099-PATR, state securities exemptions for member loans and preferred shares (unverified), food code, SNAP and WIC authorisation, PCI | unverified (about 300 retail food co-ops, sector estimate) | 3 |
 
 ## Industry apps
 
@@ -89,7 +91,7 @@ universal pattern from screens.md would build; `missing` means neither fits.
 ### +freshDepartment
 Perishables: receiving with lot and use-by date, scale items (PLU) and labels, production plans for deli and bakery
 from recipe yields, shrink and waste entries, markdowns near expiry, temperature readings through LOG. Users:
-groceryStore, florist, convenienceStore (food service).
+groceryStore, florist, convenienceStore (food service), `groceryCoop`.
 
 Screens:
 - department overview — overview — pattern: overview
@@ -459,7 +461,7 @@ Models: `business.shipment`; missing *flatbedLoad*, *bundleTag*, *billOfLading*,
 The B2B order desk: customer price lists and contracts, credit limits and holds, orders by phone, rep or portal,
 standing orders, backorders and substitutions, quotes, rebates, a customer reorder portal and statements. Users:
 foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, consumerGoodsWholesaler, importExportTrader,
-steelServiceCenter, productManufacturer, buildingMaterialsDistributor, `apparelMaker`, `beerWineDistributor`, `chemicalDistributor`, `produceFarm`, `poultryFarm`, `greenhouseNursery`, `smallBatchMaker`, `aquacultureFarm`, `supplementMaker`, `beverageBottler`, `coffeeRoaster`, `itReseller`, `mapleHoneyProducer`.
+steelServiceCenter, productManufacturer, buildingMaterialsDistributor, `apparelMaker`, `beerWineDistributor`, `chemicalDistributor`, `produceFarm`, `poultryFarm`, `greenhouseNursery`, `smallBatchMaker`, `aquacultureFarm`, `supplementMaker`, `beverageBottler`, `coffeeRoaster`, `itReseller`, `mapleHoneyProducer`, `jansanDistributor`.
 
 Screens:
 - order entry — transaction entry — pattern: transaction entry
@@ -481,7 +483,7 @@ Receiving against orders and advance ship notices, putaway to bins, replenishmen
 cycle counts, lots and serials on scanner screens; for a 3PL, client accounts with storage and handling charges.
 Users: foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, steelServiceCenter, productManufacturer,
 buildingMaterialsDistributor, warehouse3pl,
-onlineStore (larger), beerWineDistributor, chemicalDistributor, `importExportTrader`, `beverageBottler`, `itReseller`, `contractPackager`, `subscriptionBox`.
+onlineStore (larger), beerWineDistributor, chemicalDistributor, `importExportTrader`, `beverageBottler`, `itReseller`, `contractPackager`, `subscriptionBox`, `jansanDistributor`.
 
 Screens:
 - receiving — mobile task — pattern: mobile task
@@ -540,7 +542,7 @@ Models: `business.shipment.shipment`, `shipmentItem`, `business.invoice.invoice`
 Ad hoc jobs (deliveries, pickups, tows, service runs) assigned to drivers and vehicles on a board and a map, ETAs, a
 driver's phone screen with status, photos and signature proof of delivery, customer notices. Users: florist,
 gardenCenter, furnitureStore, autoPartsStore, fuelDealer, foodDistributor, durableGoodsDistributor, truckingCompany,
-courierDelivery, movingCompany, towingCompany, `junkRemoval`, `beerWineDistributor`, `chemicalDistributor`, `lumberYard`, `locksmith`. `+routeService` (catalog-sectors-56-62.md) covers recurring stops on
+courierDelivery, movingCompany, towingCompany, `junkRemoval`, `beerWineDistributor`, `chemicalDistributor`, `lumberYard`, `locksmith`, `jansanDistributor`. `+routeService` (catalog-sectors-56-62.md) covers recurring stops on
 fixed routes; `+emsRun` reuses the same board.
 
 Screens:
@@ -613,7 +615,7 @@ Models: `business.shipment` (routeSegment), `common.asset`; missing *trip*, *tri
 ### +driverPay
 Paying drivers and owner-operators: pay rules per mile, percentage, hour, stop and detention, owner-operator lease
 agreements (49 CFR 376), deductions and escrow, cash advances, and 1099s. Users: truckingCompany, `courierDelivery`,
-`limoAndCharter`, `logging`.
+`limoAndCharter`, `logging`, `waterIceCompany`.
 - pay rules by driver — list report — pattern: list report
 - owner-operator lease — document view — has: `common.agreement.signaturePanel`
 - deductions and escrow — list report — pattern: list report
@@ -679,7 +681,7 @@ Motor carrier compliance: driver qualification files, licence and medical certif
 and Clearinghouse queries, hours of service imported from ELD providers with violations, vehicle inspection reports
 and defects, roadside inspections, IFTA mileage and fuel by jurisdiction, IRP and UCR. It builds on LOG's credentials.
 Users: truckingCompany, movingCompany, towingCompany, fuelDealer, foodDistributor, limoAndCharter, schoolBusContractor, `wasteHauler`,
-`beerWineDistributor`, `chemicalDistributor`, `logging`, `aggregateQuarry`, `ferryOperator`, `nemtProvider`, `linenSupply`.
+`beerWineDistributor`, `chemicalDistributor`, `logging`, `aggregateQuarry`, `ferryOperator`, `nemtProvider`, `linenSupply`, `waterIceCompany`.
 Air charter uses `+flightOps`.
 
 Screens:
@@ -981,7 +983,7 @@ against the invoice, short, damaged and wrong items noted for credit, vendor cre
 vendor under an authorisation number, and invoice cost changes that move the retail price. Users: `retailShop`,
 `clothingBoutique`, `hardwareStore`, `liquorStore`, `convenienceStore`, `furnitureStore`, `groceryStore`,
 `gardenCenter`, `petStore`, `musicStore`, `firearmsDealer`, `bridalShop`, `tireShop`, `autoPartsStore`,
-`electronicsStore`, `jewelryStore`, `sportingGoods`.
+`electronicsStore`, `jewelryStore`, `sportingGoods`, `groceryCoop`.
 - deliveries due today by vendor — worklist — pattern: worklist
 - check-in case by case against the invoice — mobile task — missing
 - shorts, damages and credits owed — list report — pattern: list report
@@ -997,7 +999,7 @@ Where stock goes missing: cycle counts by section, the annual physical count, da
 write-offs with a reason, shrink by department against its target, theft incident reports with photos, and high-shrink
 items to lock up or move. Users: `retailShop`, `clothingBoutique`, `hardwareStore`, `liquorStore`, `convenienceStore`,
 `furnitureStore`, `groceryStore`, `gardenCenter`, `petStore`, `musicStore`, `firearmsDealer`, `autoPartsStore`,
-`electronicsStore`, `jewelryStore`, `sportingGoods`.
+`electronicsStore`, `jewelryStore`, `sportingGoods`, `groceryCoop`.
 - cycle count by section — mobile task — has: `business.inventory.countSheet`
 - write-off with a reason — transaction entry — pattern: transaction entry
 - shrink by department against target — analytical list — pattern: analytical list
@@ -1013,7 +1015,7 @@ A store's own loyalty and stored value: members found by phone number, points an
 free), tiers and rewards, birthday offers, gift cards sold and redeemed, store credit from returns, and the liability of
 unredeemed balances. Users: `retailShop`, `clothingBoutique`, `hardwareStore`, `liquorStore`, `convenienceStore`,
 `groceryStore`, `gardenCenter`, `petStore`, `musicStore`, `firearmsDealer`, `autoPartsStore`, `electronicsStore`,
-`sportingGoods`, `thriftConsignment`.
+`sportingGoods`, `thriftConsignment`, `groceryCoop`.
 - members and their points — list report — pattern: list report
 - member with purchases and rewards — object page — has: `business.customerRelationship.customerOverview`
 - frequent buyer programs by vendor — create and edit form — pattern: create and edit form
@@ -1045,7 +1047,7 @@ Cash at the registers: opening floats, safe drops during a shift, the closing co
 cashier, the safe count and the bank deposit, and voids, no-sales and refunds by cashier for review. Users:
 `retailShop`, `clothingBoutique`, `hardwareStore`, `liquorStore`, `convenienceStore`, `furnitureStore`, `groceryStore`,
 `gardenCenter`, `petStore`, `musicStore`, `firearmsDealer`, `bridalShop`, `tireShop`, `autoPartsStore`,
-`electronicsStore`, `florist`, `jewelryStore`, `sportingGoods`, `thriftConsignment`, `pawnShop`.
+`electronicsStore`, `florist`, `jewelryStore`, `sportingGoods`, `thriftConsignment`, `pawnShop`, `groceryCoop`.
 - open and close a till — mobile task — pattern: mobile task
 - safe drops in a shift — transaction entry — pattern: transaction entry
 - over and short by cashier — analytical list — pattern: analytical list
@@ -1057,7 +1059,7 @@ Models: `retail.pointOfSale`, `business.payment`; missing *tillCount*, *safeDrop
 ### +shelfPlanograms
 What goes where on the shelves: planograms by section and fixture, resets with the tasks that do them, shelf tags
 printed for each change, holes and facings found on a store walk, end caps and displays sold to vendors, and new and
-discontinued items. Users: `hardwareStore`, `liquorStore`, `convenienceStore`, `groceryStore`, `petStore`.
+discontinued items. Users: `hardwareStore`, `liquorStore`, `convenienceStore`, `groceryStore`, `petStore`, `groceryCoop`.
 - planogram by fixture — drawing — missing
 - resets and their tasks — task list — has: `business.workEffort.taskBoard`
 - shelf tags to print — document view — has: `common.asset.labelPrint`
@@ -1086,7 +1088,7 @@ Models: `common.event.event`, `participation`, `retail.pointOfSale`; missing *st
 ### +storePickDelivery
 Online and phone orders filled from the store's shelves: pick lists by aisle, substitutions the customer approves, bags
 staged by temperature, curbside handoff when the customer arrives, local delivery windows, and an ID check at the door
-for alcohol and tobacco. Users: `groceryStore`, `liquorStore`, `convenienceStore`, `hardwareStore`, `petStore`.
+for alcohol and tobacco. Users: `groceryStore`, `liquorStore`, `convenienceStore`, `hardwareStore`, `petStore`, `groceryCoop`.
 - orders to pick by window — worklist — pattern: worklist
 - pick by aisle — mobile task — has: `business.shipment.pickPackList`
 - substitutions to approve — worklist — pattern: worklist
@@ -1117,7 +1119,7 @@ Products the law limits by age or licence: the restricted item list with its rul
 spray paint, butane and knives by state, restricted-use pesticides to licensed applicators), ID scans with the result
 kept and the image not, refusals and manager overrides, seller training and its expiry, and compliance checks by police
 or the state. Users: `liquorStore`, `convenienceStore`, `groceryStore`, `hardwareStore`, `gardenCenter`,
-`firearmsDealer` (ammunition and handgun ages), `sportingGoods`, `musicVenue`, `weddingVenue`, `foodHall`, `minorLeagueTeam`.
+`firearmsDealer` (ammunition and handgun ages), `sportingGoods`, `musicVenue`, `weddingVenue`, `foodHall`, `minorLeagueTeam`, `groceryCoop`.
 - restricted items and their rules — list report — has: `universal.rule.decisionTableEditor`
 - ID check at the register — mobile task — missing
 - refusals and overrides — list report — pattern: list report
@@ -1131,7 +1133,7 @@ Models: `retail.pointOfSale`, `business.product`; missing *restrictedRule*, *age
 ### +vendorRebates
 Money vendors pay a store back: manufacturer scan data programs for tobacco and drinks, buy-downs and temporary price
 reductions, co-op and warehouse rebates, frequent buyer reimbursements and display allowances, each claimed and tracked
-until paid. Users: `convenienceStore`, `groceryStore`, `liquorStore`, `hardwareStore`, `petStore`.
+until paid. Users: `convenienceStore`, `groceryStore`, `liquorStore`, `hardwareStore`, `petStore`, `groceryCoop`.
 - rebate programs — list report — has: `common.agreement.agreementsList`
 - scan data file for a week — create and edit form — has: `universal.collection.importExport`
 - claims due — worklist — pattern: worklist
@@ -1260,7 +1262,7 @@ Models: `business.inventory`, `business.payment`; missing *lotteryPack*, *binCou
 ### +benefitTenders
 Government food benefits at the register: SNAP and WIC eligible items flagged, the state's approved WIC product list
 loaded, split tenders, EBT settlement against the processor, SNAP and WIC authorisations and their renewals, and benefit
-sales by day. Users: `groceryStore`, `convenienceStore`.
+sales by day. Users: `groceryStore`, `convenienceStore`, `groceryCoop`.
 - benefit-eligible items — list report — has: `business.product.productList`
 - WIC approved product list load — create and edit form — has: `universal.collection.importExport`
 - EBT settlement against the processor — report — pattern: report
@@ -1557,7 +1559,7 @@ Models: `business.pricing.priceList`, `business.invoice`; missing *pricePosting*
 ### +presellRoutes
 Reps who sell ahead of the truck: each rep's accounts by day, the visit with the order taken on a handheld, shelf and
 cooler checks, displays and cold box placements, chain resets and features, and what each account bought against last
-year. Users: `beerWineDistributor`.
+year. Users: `beerWineDistributor`, `jansanDistributor`.
 - my accounts today — mobile task — pattern: mobile task
 - order at the account — transaction entry — pattern: transaction entry
 - displays and placements with photos — gallery — has: `common.media.gallery`
@@ -1656,7 +1658,7 @@ Models: `business.tax`, `business.shipment`; missing *tireFee*, *scrapTireManife
 ### +sdsLibrary
 Safety data sheets: an SDS for each product in the GHS format, from the maker or written for the distributor's own
 blends and repacks, sent to each customer with the first shipment and again when revised, the record of what was sent
-to whom, and GHS labels printed for drums, totes and pails. Users: `chemicalDistributor`.
+to whom, and GHS labels printed for drums, totes and pails. Users: `chemicalDistributor`, `jansanDistributor`.
 - safety data sheets by product — library — has: `common.document.library`
 - SDS for a blend — create and edit form — has: `common.document.editor`
 - revisions to send to customers — worklist — pattern: worklist
@@ -2657,7 +2659,130 @@ Users: `boatCharter`.
 
 Models: `common.media`, `common.compliance.credential`; missing *catchReport*, *speciesLimit*, *forHireLogbookEntry*.
 
+### +vmiAccounts
+Stock the distributor keeps at a customer's site: each closet, kitchen or line with its par levels by item, the rep's
+count on a handheld, the replenishment order made from count against par, what each site used by month, and usage
+reports the facility manager reviews against budget. Users: `jansanDistributor`.
+- customer sites with their par levels — master-detail — pattern: master-detail
+- count a supply closet against par — mobile task — has: `business.inventory.countSheet`
+- replenishment orders from counts — worklist — pattern: worklist
+- usage by site and month — analytical list — pattern: analytical list
+- usage against budget for the facility manager — report — pattern: report
+
+Models: `business.inventory`, `business.order.order`, `common.place`; missing *vmiLocation*, *parLevel*,
+*siteCount*, *usageBudget*.
+
+### +customPackaging
+Printed boxes, bags, labels and cups made for one customer: the spec with size, board and print colors, artwork and
+proofs approved by the customer, plates and dies charged once and kept on file, the run placed with a converter with its
+minimum and overrun allowance, and the finished stock held for the customer and released against a blanket order.
+Users: `jansanDistributor`.
+- packaging specs by customer — list report — pattern: list report
+- artwork proof for approval — document view — has: `common.document.compare`
+- plates and dies on file — list report — has: `common.asset.register`
+- print runs at converters — kanban — pattern: kanban
+- customer-owned stock and blanket releases — object page — has: `business.inventory.stockList`
+
+Models: `business.product`, `business.procurement`, `common.document`, `common.asset`; missing *packagingSpec*,
+*artworkProof*, *printJob*, *plateOrDie*, *blanketOrder*.
+
+### +dispenserPlacements
+Towel, tissue and soap dispensers and floor machines placed at customers: each unit installed by location, the
+agreement that loans it against refill purchases, refills bought against the commitment, units pulled when a customer
+leaves, and floor machine repairs and loaners. Users: `jansanDistributor`.
+- dispensers placed by customer and location — list report — has: `common.asset.register`
+- loan agreement with refill commitment — object page — has: `common.agreement.signaturePanel`
+- refills bought against commitment — report — pattern: report
+- units to pull back — worklist — pattern: worklist
+- floor machine repairs and loaners — kanban — pattern: kanban
+
+Models: `common.asset`, `common.agreement`, `business.order`; missing *dispenserPlacement*, *refillCommitment*,
+*equipmentRepair*.
+
+### +shipDebitClaims
+Manufacturer special pricing for a customer contract: the agreement with contract cost by item and customer, sales
+billed below list cost, the ship-and-debit claim filed with the manufacturer for the difference, claims paid or
+rejected, and contracts that end. Users: `jansanDistributor`.
+- special pricing agreements by manufacturer — list report — has: `common.agreement.agreementsList`
+- contract cost by item and customer — create and edit form — has: `business.pricing.priceListGrid`
+- claims to file from contract sales — worklist — pattern: worklist
+- claims paid and rejected — report — pattern: report
+- contract end dates — calendar — has: `common.agreement.renewalCalendar`
+
+Models: `common.agreement`, `business.pricing`, `business.order.order`; missing *specialPricingAgreement*,
+*shipDebitClaim*, *claimRejection*.
+
+### +coopMembers
+The member-owners of a cooperative grocery: joining with the equity share paid at once or in installments, the
+household on one membership, the member number looked up at the register, equity paid to date, members gone inactive,
+and equity refunded when a member withdraws as the bylaws allow. Users: `groceryCoop`.
+- member-owners and equity paid — list report — pattern: list report
+- join the co-op with an installment plan — wizard — has: `universal.composed.wizard`
+- member with household and purchases — object page — has: `business.customerRelationship.customerOverview`
+- installments due and overdue — worklist — pattern: worklist
+- withdrawals and equity refunds — worklist — pattern: worklist
+- equity by class and year — report — pattern: report
+
+Models: `common.membership`, `business.payment`; missing *memberOwner* (sensitive), *equityShare*,
+*equityInstallment*, *memberWithdrawal*.
+
+### +patronageDividends
+Profit returned to members by what they bought: purchases by member for the year from the register, the patronage
+dividend the board declares, each member's allocation split into the cash part and the part retained as equity, the
+written notices of allocation, Form 1099-PATR, and retained patronage revolved out in later years. Users: `groceryCoop`.
+- member purchases for the year — analytical list — pattern: analytical list
+- declare the dividend and allocate — wizard — has: `universal.composed.wizard`
+- allocations by member — list report — pattern: list report
+- notices of allocation and 1099-PATR — document view — has: `business.invoice.printableInvoice`
+- retained patronage to revolve — report — pattern: report
+- dividend checks and store credit paid — list report — has: `business.payment.paymentsList`
+
+Models: `business.tax`, `business.payment`, `retail.pointOfSale`; missing *patronageAllocation*,
+*patronageNotice* (sensitive), *retainedPatronage*.
+
+### +coopMemberPerks
+What membership earns at the register: the member discount and member sale days, member-only prices on items, the
+income-qualified food access program with its larger discount and equity help, and working members' hours that earn a
+discount. Users: `groceryCoop`.
+- member discounts and sale days — create and edit form — has: `business.pricing.promotionEditor`
+- member-only prices — list report — has: `business.pricing.priceListGrid`
+- food access enrolment and renewal — worklist — pattern: worklist
+- working member hours — calendar — pattern: calendar
+- discounts given by program — report — pattern: report
+
+Models: `business.pricing`, `common.membership`, `retail.pointOfSale`; missing *memberDiscount*,
+*foodAccessEnrolment* (sensitive), *workingMemberShift*.
+
+### +memberLoans
+Money members lend for a new store or a remodel: the campaign with its goal and terms, member loans and preferred
+shares by term and rate, notes signed, interest paid each year, and principal repaid when due. The campaign stays inside
+the state securities exemption the co-op relies on. Users: `groceryCoop`.
+- campaign with goal and pledges — overview — pattern: overview
+- member loans and preferred shares — list report — pattern: list report
+- sign a member loan note — wizard — has: `common.agreement.signaturePanel`
+- interest due by year — report — pattern: report
+- principal repayments due — calendar — pattern: calendar
+
+Models: `common.agreement`, `business.payment`, `business.accounting`; missing *loanCampaign*, *memberLoan* (sensitive),
+*preferredShare*, *loanRepayment*.
+
 ## Notes
+- A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer
+  sites in `+vmiAccounts`, makes custom printed packaging in `+customPackaging`, loans dispensers and services floor
+  machines in `+dispenserPlacements`, claims manufacturer contract pricing in `+shipDebitClaims`, sells on rep routes
+  in `+presellRoutes`, sends SDS for its chemicals in `+sdsLibrary`, and takes standing orders in `+wholesaleOrders`
+  with `+warehouseOps` and `+dispatch`. durableGoodsDistributor lists no janitorial or packaging line.
+- A cooperative grocery (2026-12-13), new row `groceryCoop`, keeps member-owners and equity in `+coopMembers`, returns
+  profit in `+patronageDividends`, gives member discounts and food access in `+coopMemberPerks`, raises member loans in
+  `+memberLoans`, elects its board in `+associationElections` and holds board and annual meetings in `+meetings` (both
+  catalog-sectors-71-92.md, whose Users lines do not list it yet), and takes groceryStore's store apps. groceryStore
+  lists coop as a form but has no member ownership.
+- A shoe store (2026-12-13) gets no row: clothingBoutique covers 458210 with size runs in `+apparelBuying`, special
+  orders in `+specialOrders` and customers' sizes and fittings in `+clienteling`.
+- A moving and storage company (2026-12-13) gets no row: `movingCompany` (484210) has storage lots, and `warehouse3pl`
+  covers 493190.
+- A food truck commissary or vending route (2026-12-13) gets no row: `ghostKitchen` rents commissary kitchen time to
+  food trucks, `foodTruck` logs commissary visits in `+truckStops`, and `vendingOperator` runs vending routes.
 - A two-sided online marketplace operator (2026-12-13), new row `marketplaceOperator`, verifies sellers in
   `+sellerOnboarding`, reviews listings in `+marketListings`, keeps its take rate and pays sellers in `+sellerPayouts`,
   enforces in `+trustSafety`, settles buyer claims in `+buyerProtection`, reads GMV and liquidity in

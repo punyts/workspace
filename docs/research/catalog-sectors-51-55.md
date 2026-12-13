@@ -72,6 +72,11 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `realEstateDeveloper` | Commercial real estate developer: finds sites, entitles, finances and builds offices, retail, apartments or industrial through a general contractor, then leases or sells | 236220 (developer side), 531390 | small ent | FIN CRM WORK DOCS PEOPLE MAIL +devSites +devProforma +devCapital +devConstruction +devPreleasing +commercialLeasing +consolidation | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.construction.changeOrder`, `business.budget`, `common.place`, `common.agreement` | devSite, entitlement, proForma, constructionLoan, drawRequest, ownerPayApp, leaseLoi | P1 (securities rules when raising investor equity; lender reporting covenants) | unverified | 2 |
 | `homeWarrantyCompany` | Home warranty company: sells yearly service plans on a home's systems and appliances, takes claims for a service fee and sends the repairs to a contractor network | 524128 | small ent | FIN CRM SUBS DESK FIELD DOCS PEOPLE MAIL MKT LOG +lossReserves +warrantyPlans +warrantyClaims +warrantyContractors +warrantyLicensing | `business.subscription`, `business.support`, `industry.insurance.claim`, `common.agreement`, `common.place`, `business.procurement` | warrantyPlan, coverageItem, warrantyContract, serviceRequest, serviceFee, cashOutOffer, networkContractor, contractorInvoice, providerRegistration | P1 (state home warranty or service contract laws: registration, a reserve or reimbursement insurance, contract forms filed; the insurance department regulates it in some states; RESPA section 8 on sales through real estate closings; PCI) | unverified (inside 524128) | 2 |
 | `podcastNetwork` | Podcast network: owns, licenses or represents a slate of shows, sells their ad inventory, measures downloads and pays hosts under show deals | 516210 (2017: 515111, 519130, unverified) | small ent | FIN CRM WORK DOCS PEOPLE MKT MAIL SUBS +production +postProduction +mediaClearances +podcastAdInventory +podcastAudience +hostDeals +podcastFeeds | `common.media`, `business.order`, `business.invoice`, `business.marketing`, `common.agreement`, `business.subscription` | adAvail, adCampaign, hostRead, podcastMakeGood, downloadReport, showDeal, hostAdvance, hostStatement, premiumFeed | P1 (FTC endorsement rules on host reads; payee tax forms for hosts; listener data under CCPA and GDPR) | unverified (inside 516210) | 3 |
+| `notarySigningAgency` | Notary and loan signing agency: commissioned notaries perform notarial acts, sign loan packages for title and escrow companies at borrowers' homes and online, and keep the journal of notarial acts | 541120, 541199 | solo small | BOOK CRM FIN DOCS MAIL MKT PEOPLE LOG +notaryCommissions +notaryJournal +loanSignings +remoteNotarization +signingAgents | `common.party`, `common.event`, `common.document`, `business.order`, `business.payment`, `industry.publicSector.license` | notaryCommission, suretyBond, notarialAct, signerIdentity, signingOrder, loanPackage, ronSession, signingFee | P2 (state notary laws: commission, bond and E&O, journal entries with signer ID and in some states a thumbprint, fee caps by act; remote online notarization rules on identity proofing, credential analysis and recording retention; GLBA on borrower data through the title company) | unverified (inside 541120; most notaries are nonemployers) | 2 |
+| `courtReportingFirm` | Court reporting firm: books stenographic and digital reporters for depositions, hearings and arbitrations, produces certified transcripts with exhibits, streams realtime and bills attorneys per page | 561492, 541199 (placed here) | solo small | BOOK CRM FIN DOCS MAIL PEOPLE WORK +depositionScheduling +transcriptProduction +depositionExhibits +realtimeFeeds +reporterRoster | `common.event`, `common.document`, `common.party`, `business.invoice`, `business.payment`, `industry.publicSector.license` | depositionJob, reporterAssignment, transcript, transcriptOrder, errataSheet, exhibit, realtimeSession, reporterCertificate, pageRate | P2 (state court reporter certification and continuing education; transcript certification and retention rules; protective orders and confidential designations; some states bar contracting with a party to the case) | unverified (inside 561492) | 2 |
+| `immigrationPractice` | Immigration law practice or accredited representative: family, employment and humanitarian petitions and applications before USCIS, the State Department and immigration court, with RFEs, priority dates and client document collection | 541110, 541199 | solo small | FIN CRM WORK DOCS MAIL PEOPLE BOOK +matters +trust +firmCompliance +immigrationPetitions +uscisRequests +priorityDates +immigrationDocuments +employerImmigration | `industry.legal` (all four), `common.document`, `common.party`, `business.invoice`, `industry.publicSector.permit` | immigrationCase, beneficiary, petitionForm, uscisReceipt, rfeNotice, priorityDate, visaBulletin, immigrantDocument, laborCertification, publicAccessFile | P2 (identity documents, A-numbers, passports and criminal history of beneficiaries; Rule 1.15 trust accounting; DOJ rules on recognized organizations and accredited representatives; state notario fraud laws; DOL public access files for H-1B LCAs) | unverified (inside 541110) | 2 |
+| `droneServices` | Drone services company: Part 107 pilots fly mapping, survey, inspection, real estate and media jobs, with waivers and airspace authorisations, flight logs and processed deliverables | 541370, 481219 (media work also 541922, unverified) | solo small | BOOK CRM FIN WORK FIELD ASSET DOCS PEOPLE MAIL +dronePilots +flightAuthorizations +droneFlightLogs +droneMapping +droneInspections | `common.asset`, `common.place`, `common.media`, `business.workEffort`, `business.invoice`, `industry.publicSector.license` | remotePilot, part107Certificate, droneAircraft, airspaceAuthorization, part107Waiver, flightLog, missionPlan, groundControlPoint, mapDeliverable, droneFinding | P1 (FAA Part 107: remote pilot certificate and recurrent training, aircraft registration and Remote ID, LAANC or DroneZone authorisations, waivers; accident reports to the FAA within 10 days; state privacy and trespass laws on imagery) | unverified | 2 |
+| `ipLawFirm` | Patent and trademark firm: prosecutes patent and trademark applications before the USPTO and foreign offices, dockets office actions and statutory bars, pays maintenance fees and annuities, and watches marks | 541110, 541199 (patent agents) | solo small ent | FIN CRM WORK DOCS MAIL PEOPLE +matters +trust +firmCompliance +patentProsecution +trademarkPortfolio +ipDocketing +ipAnnuities +foreignAssociates | `industry.legal` (all four), `common.document`, `common.party`, `business.invoice`, `business.payment`, `business.procurement` | patentApplication, patentFamily, officeAction, priorityClaim, trademarkApplication, trademarkRegistration, ipDeadline, maintenanceFee, foreignAssociate, inventionDisclosure | P2 (USPTO practitioner registration and conduct rules; the duty of disclosure; export control on unfiled technical data sent abroad; confidentiality of unpublished applications; Rule 1.15 trust accounting) | unverified (inside 541110) | 2 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -761,7 +766,7 @@ ownerDistribution, *managementFee*, *ownerReserve*.
 ### +trust
 Holds money for others: trust accounts, a ledger per client (or owner, or file), deposits and disbursements, a
 three-way reconciliation of bank, trust journal and the sum of client ledgers, approvals before any disbursement.
-Users: `lawFirm`, `titleCompany`, `propertyManager`, `realEstateBrokerage`.
+Users: `lawFirm`, `titleCompany`, `propertyManager`, `realEstateBrokerage`, `immigrationPractice`, `ipLawFirm`.
 - trust accounts — list report — pattern: listReport
 - client ledger — register — has: `business.accounting.ledger`
 - trust entry — transaction entry — has: `business.accounting.entryForm`
@@ -778,9 +783,9 @@ Models: `business.accounting` (ledgerAccount, journalEntry, journalLine, bankSta
 trustAccount, trustEntry, trustReconciliation (the *`business.accounting.trustLedger`* of businesses.md).
 
 ### +matters
-The law firm's work: intake and engagement, matters and parties, conflict checks, docket and deadlines, legal time
-and costs, rates and fee arrangements, pre-bills, write-downs, invoices paid from trust, retainers and collections.
-Named "matters" in [businesses.md](businesses.md). Users: `lawFirm`.
+The law firm's work: intake and engagement, matters and parties, conflict checks, docket and deadlines, legal time and
+costs, rates and fee arrangements, pre-bills, write-downs, invoices paid from trust, retainers and collections. Named
+"matters" in [businesses.md](businesses.md). Users: `lawFirm`, `immigrationPractice`, `ipLawFirm`.
 - client intake — wizard — pattern: wizard
 - conflict searches — list report — has: `industry.legal.conflictCheck.searchList`
 - matters awaiting conflict clearance — worklist — has: `universal.rule.approvalInbox`
@@ -847,7 +852,8 @@ Models: `industry.legal.matter` (matter, matterParty), `common.document`; missin
 
 ### +firmCompliance
 The firm's professional duties: bar admissions, CLE credits and deadlines, ethical walls that screen a lawyer from a
-matter, malpractice cover and claims, and file retention and destruction. Users: `lawFirm`.
+matter, malpractice cover and claims, and file retention and destruction. Users: `lawFirm`, `immigrationPractice`,
+`ipLawFirm`.
 - bar admissions by lawyer — list report — pattern: list report
 - CLE credits by lawyer and category — analytical list — pattern: analytical list
 - CLE reporting deadlines — calendar — pattern: calendar
@@ -1433,7 +1439,7 @@ Models: `business.customerRelationship`, `common.document`; missing *pursuit*, *
 ### +billableExpenses
 Expenses incurred for clients: receipts captured on the road, expense reports approved, expenses by engagement, and
 expenses rebilled at cost or with a markup on the next invoice. Users: `managementConsultancy`, `freelanceDesigner`,
-`marketingAgency`.
+`marketingAgency`, `executiveSearch`.
 - receipt capture — mobile task — missing
 - expense reports for approval — worklist — has: `universal.rule.approvalInbox`
 - expenses by engagement — list report — pattern: list report
@@ -2669,7 +2675,367 @@ episodes) with their subscribers and platform payouts, and cross-promotion swaps
 Models: `common.media`, `business.subscription`, `common.event`; missing *showFeed*, *episodeMetadata*, *premiumFeed*,
 *platformPayout*, *crossPromo*.
 
+### +notaryCommissions
+Each notary's commission: the state, commission number and expiry, the surety bond and E&O policy, the official seal and
+electronic certificate, training and exam renewals, and the loan signing certification and background check that title
+companies ask for. Users: `notarySigningAgency`.
+- notary commissions by state with expiry — list report — has: `industry.publicSector.license.licenseList`
+- commission, bond and E&O renewals due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- surety bond and E&O policy certificates — library — has: `common.document.library`
+- seal, stamp and electronic certificate by notary — list report — pattern: list report
+- signing agent certification and background check by notary — worklist — pattern: worklist
+
+Models: `industry.publicSector.license`, `common.document`, `personal.learning.certificate`; missing *notaryCommission*,
+*suretyBond*, *eoPolicy*, *notarySeal*, *backgroundCheck* (sensitive).
+
+### +notaryJournal
+The journal of notarial acts: one entry per act with date and time, the kind of act (acknowledgment, jurat, oath, copy
+certification), the document, each signer's name and address and how they were identified, the ID's number and expiry, a
+signature and, where the state requires one, a thumbprint, the fee charged against the state's cap, and the journal's
+retention and copy requests. Users: `notarySigningAgency`.
+- journal entry for a notarial act at the signing table — mobile task — missing
+- journal of notarial acts by notary — list report — pattern: list report
+- signer identification and credible witnesses — create and edit form — pattern: create and edit form
+- fees charged against the state cap by kind of act — report — pattern: report
+- journal copy requests from the public and courts — worklist — pattern: worklist
+- full journals kept and due for deposit with the state — checklist — pattern: checklist
+
+Models: `common.party`, `common.document`; missing *notarialAct*, *signerIdentity* (sensitive), *journalThumbprint*
+(sensitive), *notaryFeeCap*, *journalCopyRequest*.
+
+### +loanSignings
+Loan signing orders from title companies, escrow officers and signing services: the order with borrowers, address, loan
+type and time, assignment to a notary near the borrower, the package downloaded and printed, the signing with a check of
+every page, scanbacks and courier tracking for the return, and the fee per signing with print and travel charges. Users:
+`notarySigningAgency`.
+- signing orders from title and escrow companies — kanban — has: `business.order.ordersBoard`
+- assign a notary near the borrower — map — has: `common.place.placeMap`
+- signing appointments by notary — calendar — has: `common.event.eventCalendar`
+- page-by-page signing checklist for a loan package — checklist — pattern: checklist
+- scanbacks and courier tracking of returned packages — list report — has: `business.shipment.tracking`
+- signing fees, print and travel charges by client — create and edit form — has: `business.pricing.priceListGrid`
+
+Models: `business.order`, `common.event`, `common.place`, `business.shipment`, `business.pricing`; missing
+*signingOrder*, *loanPackage*, *signingChecklist*, *scanback*, *signingFee*.
+
+### +remoteNotarization
+Remote online notarization: the session with the signer on video, identity proofing by knowledge questions and
+credential analysis of the ID, the electronic seal and certificate on the document, the recording kept for the years the
+state sets, the platform each title company uses, and the states that allow remote acts and their rules. Users:
+`notarySigningAgency`.
+- remote notarization sessions — list report — pattern: list report
+- identity proofing and credential analysis results — worklist — pattern: worklist
+- electronic seal and certificate on a document — document view — has: `common.agreement.signaturePanel`
+- session recordings and retention dates — list report — pattern: list report
+- states that allow remote acts and their rules — list report — pattern: list report
+
+Models: `common.document`, `common.agreement`, `common.media`; missing *ronSession*, *identityProofing* (sensitive),
+*sessionRecording* (sensitive), *ronStateRule*.
+
+### +signingAgents
+The agency's notary network: notaries by coverage area and language, their availability, scorecards from title clients
+on errors, re-signs and on-time returns, re-signs by cause, and the contractors paid per signing with their tax forms.
+Users: `notarySigningAgency`.
+- notaries by coverage area and language — map — has: `common.place.placeMap`
+- notary availability this week — calendar — pattern: calendar
+- notary scorecards from title clients (errors, re-signs, on time) — analytical list — has: `business.procurement.supplierScorecard`
+- re-signs and errors by cause — worklist — pattern: worklist
+- notary pay per signing — list report — has: `business.payment.payoutSchedule`
+- contractor tax forms by notary — list report — pattern: list report
+
+Models: `common.party`, `business.payment`, `business.procurement`; missing *signingAgent*, *coverageArea*,
+*notaryScore*, *resign*, *contractorTaxForm* (sensitive).
+
+### +depositionScheduling
+Taking the job: a law firm books a deposition, hearing or arbitration with the case caption, witness, location or video
+link, start time and the services it needs (realtime, videographer, interpreter, rough draft, expedite); the firm
+assigns a reporter, books the conference room, confirms, and charges late cancellations. Users: `courtReportingFirm`.
+- deposition bookings with case caption and witness — list report — pattern: list report
+- jobs by reporter — calendar — has: `common.event.eventCalendar`
+- assign a reporter, videographer and interpreter — worklist — pattern: worklist
+- conference rooms and remote video links — calendar — has: `universal.screen.booking`
+- confirmations and late cancellations — worklist — pattern: worklist
+
+Models: `common.event`, `common.party`, `common.place`; missing *depositionJob*, *caseCaption*, *jobService*,
+*reporterAssignment*, *cancellationFee*.
+
+### +transcriptProduction
+From steno notes to the certified transcript: the job's notes and audio, the scopist and proofreader assigned, rough
+drafts and expedited orders by due date, the reporter's certificate, the witness's read-and-sign and errata sheet, the
+original to the noticing attorney and copies ordered by other parties, and invoices per page at each client's rates.
+Users: `courtReportingFirm`.
+- transcripts due by delivery (regular, expedite, daily) — worklist — pattern: worklist
+- transcripts by stage (edit, scope, proof, certify) — kanban — pattern: kanban
+- read-and-sign and errata sheets — worklist — pattern: worklist
+- transcript orders for originals and copies by party — list report — pattern: list report
+- page rates and services by client — create and edit form — has: `business.pricing.priceListGrid`
+- transcript invoices per page — list report — has: `business.invoice.invoicesList`
+
+Models: `common.document`, `business.invoice`, `business.pricing`; missing *transcript*, *transcriptOrder*,
+*errataSheet*, *scopistAssignment*, *pageRate*.
+
+### +depositionExhibits
+Exhibits marked at a deposition: each exhibit's number, description and witness, scans linked to the transcript pages
+where they were marked and cited, confidential designations under a protective order, originals held or returned, and
+the case repository of transcripts and exhibits the attorneys search. Users: `courtReportingFirm`.
+- exhibits by deposition with marking number — list report — pattern: list report
+- exhibit scan with the transcript pages that cite it — document view — has: `common.document.reader`
+- confidential and attorneys' eyes only designations — worklist — pattern: worklist
+- case repository of transcripts and exhibits — library — has: `common.document.library`
+- originals held and returned — checklist — pattern: checklist
+
+Models: `common.document`; missing *exhibit*, *exhibitCitation*, *confidentialityDesignation*, *caseRepository*.
+
+### +realtimeFeeds
+Realtime and remote depositions: the realtime text feed to attorneys' devices during testimony, connections by session,
+the remote deposition room and its tech host, video synced to the transcript, and realtime fees billed per page per
+connection. Users: `courtReportingFirm`.
+- realtime sessions and connections by attorney — list report — pattern: list report
+- live realtime feed during testimony — document view — missing
+- remote deposition rooms and tech hosts — calendar — pattern: calendar
+- video synced to the transcript — document view — has: `common.media.player`
+- realtime connection fees by job — report — pattern: report
+
+Models: `common.event`, `common.media`; missing *realtimeSession*, *realtimeConnection*, *videoSync*, *remoteRoom*.
+
+### +reporterRoster
+The firm's reporters, most of them contractors: certifications (CSR, RPR, RMR, CRR) by state with renewals and
+continuing education credits, the notary commission some states require to swear witnesses, coverage areas and
+specialties (medical, technical, realtime), pay per page and appearance fee, and page counts and turnaround. Users:
+`courtReportingFirm`.
+- reporter certifications by state — list report — has: `industry.publicSector.license.licenseList`
+- certification renewals and CE credits due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- reporters by coverage area and specialty — map — has: `common.place.placeMap`
+- reporter pay per page and appearance — list report — has: `business.payment.payoutSchedule`
+- page counts and turnaround by reporter — analytical list — pattern: analytical list
+
+Models: `industry.publicSector.license`, `personal.learning.certificate`, `business.payment`; missing
+*reporterCertificate*, *ceCredit*, *reporterPayRate*, *contractorTaxForm* (sensitive).
+
+### +immigrationPetitions
+The case forms: each case with its beneficiary and petitioner, the forms it needs (I-130, I-485, I-765, I-129, I-140,
+N-400, I-589), the filing fees, the questions answered once and reused across forms, the signed packet, receipt numbers
+and case status from USCIS, biometrics and interview notices, and the decision. Users: `immigrationPractice`.
+- immigration cases by stage — kanban — has: `industry.legal.matter.matterBoard`
+- the forms a case needs filled from one questionnaire — wizard — missing
+- filing packet with fees and signatures — checklist — pattern: checklist
+- receipt numbers and USCIS case status — list report — pattern: list report
+- biometrics appointments, interviews and hearings — calendar — has: `industry.legal.filing.deadlineCalendar`
+- approvals and denials — list report — pattern: list report
+
+Models: `industry.legal.matter`, `industry.legal.filing`, `common.party`; missing *immigrationCase*, *beneficiary*
+(sensitive), *petitionForm*, *formAnswer* (sensitive), *uscisReceipt*, *caseDecision*.
+
+### +uscisRequests
+Requests for evidence, notices of intent to deny and denials: the notice with its response deadline counted from its
+date, the evidence it asks for, the response drafted and sent, and motions to reopen and appeals to the AAO or BIA with
+their own deadlines. Users: `immigrationPractice`.
+- RFEs and NOIDs by response deadline — worklist — pattern: worklist
+- evidence asked for and gathered — checklist — pattern: checklist
+- RFE response letter — document view — has: `universal.docs.letter`
+- motions and appeals with filing deadlines — list report — has: `industry.legal.filing.filingList`
+- response deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
+
+Models: `industry.legal.filing`, `common.document`; missing *rfeNotice*, *evidenceItem*, *rfeResponse*,
+*immigrationAppeal*.
+
+### +priorityDates
+Waiting in line for a visa: each beneficiary's priority date, category and country of chargeability, the monthly visa
+bulletin's final action and filing dates, cases that became current, age-out dates under the Child Status Protection
+Act, and status expiry dates (I-94, the H-1B six-year limit, work permits) that must not lapse. Users:
+`immigrationPractice`.
+- priority dates by category and country — list report — pattern: list report
+- visa bulletin by month — report — pattern: report
+- cases that became current this month — worklist — pattern: worklist
+- age-out dates for derivative children — worklist — pattern: worklist
+- status and work permit expiries — calendar — has: `industry.publicSector.license.renewalCalendar`
+
+Models: `industry.legal.matter`; missing *priorityDate*, *visaBulletin*, *visaCategory*, *ageOutDate* (sensitive),
+*statusExpiry* (sensitive).
+
+### +immigrationDocuments
+Collecting what a case needs from the client: a checklist by form (passports, birth and marriage certificates, tax
+returns, police records, photos), uploads through a portal in the client's language, certified translations, documents
+that expire, and the client's history of addresses, jobs and trips reused on every form. Users: `immigrationPractice`.
+- document checklist by case — checklist — pattern: checklist
+- client uploads — gallery — has: `common.media.uploader`
+- documents awaiting review or translation — worklist — has: `universal.rule.approvalInbox`
+- addresses, employment and travel history — create and edit form — pattern: create and edit form
+- passports and documents that expire — calendar — pattern: calendar
+- case file — library — has: `common.document.library`
+
+Models: `common.document`, `common.party`, `common.media`; missing *immigrantDocument* (sensitive), *documentRequest*,
+*personalHistory* (sensitive), *translationRequest*.
+
+### +employerImmigration
+Sponsoring workers for an employer: PERM labor certification with the prevailing wage, recruitment and the audit file,
+LCAs for H-1B with their public access files, H-1B cap registrations, and each employer's sponsored workers with their
+status and extension dates. Users: `immigrationPractice`.
+- sponsored workers by employer with status and expiry — list report — has: `common.party.directory`
+- PERM steps (prevailing wage, recruitment, filing) — gantt — has: `business.workEffort.gantt`
+- recruitment ads and applicant results for PERM — list report — pattern: list report
+- LCA public access files — library — has: `common.document.library`
+- H-1B cap registrations — worklist — pattern: worklist
+
+Models: `common.party`, `business.workEffort`, `common.document`; missing *laborCertification*, *prevailingWage*,
+*permRecruitment*, *lcaFiling*, *publicAccessFile*, *capRegistration*.
+
+### +dronePilots
+The remote pilots: Part 107 certificate number, recurrent training due every 24 months, the aircraft each is current on,
+flight hours, assignments to jobs, and pay per job for contract pilots. Users: `droneServices`.
+- remote pilots with Part 107 certificates — list report — has: `industry.publicSector.license.licenseList`
+- recurrent training due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- flight hours and currency by aircraft type — analytical list — pattern: analytical list
+- pilot assignments to jobs — calendar — pattern: calendar
+- contract pilot pay per job — list report — has: `business.payment.payoutSchedule`
+
+Models: `industry.publicSector.license`, `personal.learning.certificate`, `business.payment`; missing *remotePilot*,
+*part107Certificate*, *pilotCurrency*.
+
+### +flightAuthorizations
+Permission to fly: LAANC authorisations in controlled airspace, DroneZone airspace requests and Part 107 waivers (over
+people, over moving vehicles, beyond visual line of sight) with their conditions and expiry, TFRs and NOTAMs on the job
+date, landowner and site permissions, and the insurance certificates clients ask for. Users: `droneServices`.
+- airspace over a job site with TFRs and NOTAMs — map — missing
+- LAANC and DroneZone authorisations by job — list report — pattern: list report
+- Part 107 waivers with conditions and expiry — list report — has: `industry.publicSector.permit.applicationList`
+- landowner and site permissions — worklist — pattern: worklist
+- insurance certificates for clients — library — has: `common.document.library`
+
+Models: `common.place`, `industry.publicSector.permit`, `common.document`; missing *airspaceAuthorization*,
+*part107Waiver*, *sitePermission*, *insuranceCertificate*.
+
+### +droneFlightLogs
+Every flight logged: pilot, aircraft, battery, site, takeoff and landing times, the preflight checklist, weather,
+incidents and the accidents reported to the FAA within 10 days, and the aircraft and batteries with their registration,
+Remote ID, cycles and maintenance. Users: `droneServices`.
+- preflight checklist at the site — mobile task — pattern: mobile task
+- flight log by pilot, aircraft and site — list report — pattern: list report
+- aircraft with FAA registration and Remote ID — list report — has: `common.asset.register`
+- battery cycles and aircraft maintenance — list report — has: `common.asset.assetHistory`
+- incidents and FAA accident reports — worklist — pattern: worklist
+
+Models: `common.asset`, `common.place`; missing *flightLog*, *droneAircraft*, *droneBattery*, *preflightCheck*,
+*flightIncident*.
+
+### +droneMapping
+Mapping and survey jobs: the mission plan with the area, altitude, overlap and ground sample distance, ground control
+points and checkpoints with their surveyed coordinates, processing into orthomosaics, point clouds and surface models,
+the accuracy report, stockpile volumes by date, and the deliverables shared with the client. Users: `droneServices`.
+- mission plan over the area with altitude and overlap — map — missing
+- ground control points and checkpoints — map — has: `common.place.placeMap`
+- processing jobs by stage — kanban — pattern: kanban
+- accuracy report against checkpoints — report — has: `universal.docs.report`
+- stockpile volumes by date — analytical list — pattern: analytical list
+- deliverables shared with the client — library — has: `common.document.library`
+
+Models: `common.place`, `common.media`, `common.document`; missing *missionPlan*, *groundControlPoint*, *processingJob*,
+*mapDeliverable*, *stockpileVolume*.
+
+### +droneInspections
+Inspection and media jobs: roofs, towers, solar farms, bridges and wind turbines with the components to fly, photos and
+thermal images tagged to each component, findings by severity, the report to the client, findings compared with the last
+inspection, and real estate and media shoots delivered as galleries. Users: `droneServices`.
+- inspection jobs by client and asset — list report — pattern: list report
+- photos and thermal images by component — gallery — has: `common.media.gallery`
+- findings by severity — worklist — pattern: worklist
+- inspection report to the client — document view — has: `universal.docs.report`
+- findings compared with the last inspection — report — pattern: report
+- real estate and media shoots delivered as galleries — gallery — pattern: gallery
+
+Models: `common.media`, `common.asset`; missing *inspectionJob*, *inspectedComponent*, *droneFinding*, *thermalImage*.
+
+### +patentProsecution
+Patent applications from disclosure to grant: invention disclosures, provisional and nonprovisional applications, PCT
+and national stage entries, the family of continuations and divisionals with their priority claims, office actions and
+responses with claim amendments, information disclosure statements, examiner interviews, and allowances with the issue
+fee. Users: `ipLawFirm`.
+- invention disclosures from clients — worklist — pattern: worklist
+- patent applications by status — list report — pattern: list report
+- patent family with priority claims and continuations — hierarchy view — has: `universal.hierarchy.tree`
+- office action response with claim amendments — document view — has: `common.document.compare`
+- information disclosure statements and cited references — list report — pattern: list report
+- allowances and issue fees due — worklist — pattern: worklist
+
+Models: `industry.legal.matter`, `industry.legal.filing`, `common.document`; missing *inventionDisclosure* (sensitive),
+*patentApplication*, *patentFamily*, *priorityClaim*, *officeAction*, *citedReference*.
+
+### +trademarkPortfolio
+Trademark work: clearance searches, applications by class with their goods and services, office actions and publication,
+oppositions, registrations with their declarations of use and renewals, Madrid filings abroad, specimens of use, and
+watch notices of confusing marks. Users: `ipLawFirm`.
+- marks by client, class and country — list report — pattern: list report
+- clearance search results — report — pattern: report
+- trademark applications by stage — kanban — pattern: kanban
+- section 8 and 9 declarations and renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+- watch notices and oppositions — worklist — pattern: worklist
+- specimens of use — gallery — has: `common.media.gallery`
+
+Models: `industry.legal.matter`, `common.media`; missing *trademarkApplication*, *trademarkRegistration*,
+*goodsServicesClass*, *watchNotice*, *opposition*, *useSpecimen*.
+
+### +ipDocketing
+The IP docket: every deadline from a USPTO or foreign office paper (office action responses with extension months and
+fees, statutory bars, PCT 30-month dates, appeals), entered from the notice and checked by a second docketer, reminders
+to the attorney, and the docket report each client gets. Users: `ipLawFirm`.
+- deadlines from an office paper with extensions — wizard — missing
+- IP docket by attorney and due date — list report — has: `industry.legal.filing.docket`
+- IP deadline calendar — calendar — has: `industry.legal.filing.deadlineCalendar`
+- docket entries awaiting a second check — worklist — has: `universal.rule.approvalInbox`
+- docket report by client — report — has: `universal.docs.report`
+
+Models: `industry.legal.filing`; missing *ipDeadline*, *officePaper*, *extensionFee*, *docketCheck*.
+
+### +ipAnnuities
+Keeping patents alive: US maintenance fees at 3.5, 7.5 and 11.5 years with the grace period, foreign annuities by
+country, the client's instruction to pay or let a right lapse, payments made through an annuity service or directly, and
+the fees billed back to the client. Users: `ipLawFirm`.
+- maintenance fees and annuities due — calendar — pattern: calendar
+- client instructions to pay or abandon — worklist — has: `universal.rule.approvalInbox`
+- fee schedule by office and entity size — create and edit form — has: `universal.quantity.rateTable`
+- payments made with office receipts — list report — has: `business.payment.paymentsList`
+- lapsed and abandoned rights — list report — pattern: list report
+
+Models: `business.payment`, `industry.legal.filing`; missing *maintenanceFee*, *annuity*, *payInstruction*,
+*officeFeeSchedule*.
+
+### +foreignAssociates
+Filing abroad through local firms: associates by country, instructions sent with their deadlines and acknowledged, the
+associates' reports and invoices in foreign currency passed through to the client, and how each associate performs.
+Users: `ipLawFirm`.
+- foreign associates by country — list report — has: `common.party.directory`
+- instructions sent and acknowledged — worklist — pattern: worklist
+- associate invoices in foreign currency — list report — has: `business.invoice.invoicesList`
+- associate scorecards — analytical list — has: `business.procurement.supplierScorecard`
+- foreign filings by country — map — pattern: map
+
+Models: `common.party`, `business.invoice`, `business.procurement`; missing *foreignAssociate*, *foreignInstruction*,
+*associateInvoice*.
+
 ## Notes
+- A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in
+  `+notaryCommissions`, records each notarial act in `+notaryJournal`, takes signing orders from title companies in
+  `+loanSignings`, runs remote online notarization in `+remoteNotarization`, and pays and scores its notaries in
+  `+signingAgents`. `titleCompany` names notaries, but only as one notary journal screen in `+closings`; a signing
+  agency is not a title company.
+- A court reporting firm (2026-12-13), new row `courtReportingFirm` (561492 placed in this file), books jobs in
+  `+depositionScheduling`, produces and bills certified transcripts in `+transcriptProduction`, handles exhibits in
+  `+depositionExhibits`, streams realtime and remote depositions in `+realtimeFeeds`, and keeps its reporters'
+  certifications and pay in `+reporterRoster`.
+- An immigration practice (2026-12-13), new row `immigrationPractice`, reuses `+matters`, `+trust` and
+  `+firmCompliance`, since `lawFirm`'s docket counts court deadlines but not USCIS forms, receipts or RFEs; it files
+  case forms in `+immigrationPetitions`, answers RFEs and appeals in `+uscisRequests`, tracks the visa bulletin and
+  expiries in `+priorityDates`, collects client documents in `+immigrationDocuments`, and runs PERM, LCAs and the H-1B
+  cap in `+employerImmigration`.
+- A drone services company (2026-12-13), new row `droneServices`, keeps Part 107 pilots in `+dronePilots`, airspace
+  authorisations and waivers in `+flightAuthorizations`, flights, aircraft and accident reports in `+droneFlightLogs`,
+  mapping deliverables in `+droneMapping`, and inspection and media jobs in `+droneInspections`. `customAgServices`'
+  `+aerialApplication` covers Part 137 spraying, not this work.
+- A patent and trademark firm (2026-12-13), new row `ipLawFirm`, reuses `+matters`, `+trust` and `+firmCompliance`,
+  since `lawFirm` has no office action docketing or maintenance fees; it prosecutes patents in `+patentProsecution`,
+  marks in `+trademarkPortfolio`, dockets office papers in `+ipDocketing`, pays maintenance fees and annuities in
+  `+ipAnnuities`, and instructs local firms abroad in `+foreignAssociates`.
+- A translation and interpreting agency (2026-12-13) gets no new row: `translationAgency` (541930) already exists.
 - A home warranty company (2026-12-13), new row `homeWarrantyCompany`, sells plans and renewals in `+warrantyPlans`,
   takes service requests for a fee and decides repair, replace or cash in `+warrantyClaims`, runs its contractor
   network in `+warrantyContractors`, keeps its state registrations, reserve and form filings in `+warrantyLicensing`,

@@ -92,6 +92,9 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | minorLeagueTeam | Minor league or semi-pro sports team: home games in a leased ballpark or arena, tickets, sponsors, player contracts and game day | 711211 | smallBusiness | FIN INV BUY POS SHOP CRM PEOPLE ASSET DOCS LOG MKT SUBS +ticketing +kitchenDisplay +partyBookings +seasonalStaff +restrictedSales +teamSponsors +groupTicketSales +playerRoster +gameDayOps | `common.event`, `common.agreement`, `business.customerRelationship`, `business.subscription`, `industry.retail.pointOfSale` | sponsorAgreement, sponsorAsset, proofOfPerformance, groupOuting, ticketRep, playerContract, perDiem, hostFamily, gameDayScript, promotionNight | P1 (league rules on contracts and rosters; liquor licence at the ballpark; minors among game-day staff) | unverified (711211) | 3 |
 | linenSupply | Linen and uniform supply: rented uniforms, mats, towels and restaurant and healthcare linens picked up soiled and delivered clean on weekly routes | 812332 | smallBusiness enterprise | FIN CRM PEOPLE ASSET FIELD LOG INV BUY DOCS +fleetCompliance +linenRoutes +garmentTracking +linenContracts +linenPlant | `common.asset`, `common.agreement`, `business.inventory`, `business.invoice`, `business.shipment` | routeStop, parLevel, soilPickup, cleanDelivery, trackedGarment, wearer, linenContract, lostGarmentCharge, washFormula, plantPoundage | P1 (OSHA bloodborne pathogens for healthcare linen; wastewater discharge permit; DOT rules for route trucks) | unverified (812332) | 3 |
 | dogTrainer | Dog trainer: private lessons, group classes, board-and-train and behaviour cases | 812910 | soleProprietor smallBusiness | FIN CRM BOOK SUBS DOCS MKT PEOPLE +petCare +classes +petStays +petIncidents +petStaffPay +petOwnerApp +playWaivers +trainingPrograms +boardAndTrain +behaviorCases | `personal.pets`, `business.subscription`, `business.appointment`, `common.consent` | trainingPackage, behaviorIntake, trainingPlan, sessionNote, trainingVideo, boardTrainLog, behaviorCase, biteHistory | P0 (no licence in most states; bite records shared with vets) | in 812910 | 3 |
+| petCrematory | Crematory and pet cremation service: a trade crematory cremating for partner funeral homes, and communal, partitioned and private pet cremation for vet clinics and owners, with urns and remains returned | 812220 | soleProprietor smallBusiness | FIN CRM PEOPLE DOCS LOG ASSET FIELD INV SHOP MKT +crematory +cremationCustody +petCremationOrders +vetPartnerPickups +remainsReturn | `common.agreement`, `common.party`, `personal.pets`, `business.order`, `business.invoice` | custodyEvent, cremationTag, coolerBay, petCremationCase, cremationBatch, partnerAccount, partnerPickup, keepsakeOrder, remainsReturn | P1 (state crematory licence and operator certification; next-of-kin authorization and waiting periods for human cases; air permit for each retort; a few states set pet cremation disclosure rules) | unverified (812220) | 3 |
+| workingBand | Working band, DJ or entertainment act: wedding, corporate and club gigs, set lists, riders, members' splits and gear | 711130 711190 | soleProprietor smallBusiness | FIN CRM BOOK DOCS MKT MAIL ASSET INV +gigBookings +setLists +stageRiders +bandSplits +bandGear +merchDrops | `common.event`, `common.agreement`, `common.asset`, `business.payment`, `common.document` | gigInquiry, gigQuote, gigContract, song, setList, clientSongRequest, stagePlot, inputChannel, rider, gigSettlement, memberSplit, subPlayer, gearItem, loadList | P0 (no licence; venues pay performance rights; 1099s to members and subs paid as contractors) | unverified (711130, 711190) | 3 |
+| vacationClub | Timeshare or vacation club: deeded weeks or points sold to owners, owner reservations at its resorts, annual maintenance fees and exchanges | 721110 531390 | smallBusiness enterprise | FIN CRM PEOPLE DOCS MAIL MKT ASSET LOG POS INV +frontDesk +associationCollections +timeshareSales +clubPoints +ownerReservations +maintenanceFees +clubExchanges | `industry.hospitality.reservation`, `industry.hospitality.room`, `common.agreement`, `business.invoice`, `business.subscription` | salesTour, timesharePurchase, rescissionPeriod, ownerContract, pointAllotment, useYear, pointChart, pointBanking, ownerReservation, guestCertificate, resortBudget, maintenanceFee, specialAssessment, exchangeDeposit, exchangeRequest | P2 (state timeshare acts: public offering statement, rescission period and licensed sales agents; telemarketing rules for tour marketing; owners' association assessments and liens) | unverified (721110, 531390) | 3 |
 
 ## Industry apps
 
@@ -253,7 +256,7 @@ Models: uses `common.place`, `common.event.event`; missing `stop`, `commissaryVi
 ### +frontDesk
 A property management system for rooms and beds: reservations by night, rate plans, check-in and out, folios, night
 audit, housekeeping, and channel bookings from online travel agencies.
-Users: hotel, bedAndBreakfast, `skiResort`.
+Users: hotel, bedAndBreakfast, `skiResort`, `vacationClub`.
 
 Screens:
 - room grid (rooms by night) — gantt — missing
@@ -403,7 +406,7 @@ Models: uses `business.pricing`, `common.membership`; missing `teeTime`, `teeTim
 ### +fundraising
 Donors and households, gifts, pledges, campaigns, acknowledgements and year-end statements; posts gifts to funds.
 Users: theaterCompany, museum, sportsClub, religiousCongregation, smallCharity, membershipAssociation, publicLibrary,
-volunteerFireDepartment, foodBank, homelessShelter, socialServices, `privateSchool`, `zooAquarium`, `summerCamp`, `animalShelter`, `privateCollege`, `regenAgNonprofit`. The same app as the nonprofit's in businesses.md.
+volunteerFireDepartment, foodBank, homelessShelter, socialServices, `privateSchool`, `zooAquarium`, `summerCamp`, `animalShelter`, `privateCollege`, `regenAgNonprofit`, `creditCounseling`. The same app as the nonprofit's in businesses.md.
 
 Screens:
 - donor — object page — has: business.fundraising.donorOverview
@@ -437,7 +440,7 @@ Models: missing `business.volunteer` (`volunteer`, `volunteerOpportunity`, `volu
 Grants applied for and awarded: pipeline, requirements and reports due, restricted funds; a grantmaker variant reviews
 and pays applications.
 Users: theaterCompany, museum, smallCharity, regenAgNonprofit, smallMunicipality, publicLibrary,
-volunteerFireDepartment, `zooAquarium`, `animalShelter`, `specialDistrict`, `foodBank`, `farmersMarketOrganizer`.
+volunteerFireDepartment, `zooAquarium`, `animalShelter`, `specialDistrict`, `foodBank`, `farmersMarketOrganizer`, `creditCounseling`.
 
 Screens:
 - grant pipeline — kanban — has: business.customerRelationship.pipelineBoard
@@ -842,7 +845,7 @@ Models: uses `common.document`, `industry.publicSector.caseManagement` (a reques
 ### +meetings
 Board and council meetings: notice deadlines, agendas, packets, minutes, motions and votes, published to the public.
 Users: religiousCongregation, membershipAssociation, communityAssociation, smallMunicipality, specialDistrict,
-publicLibrary, volunteerFireDepartment, `waterUtility`, `laborUnion`, `electricCoop`, `gasUtility`.
+publicLibrary, volunteerFireDepartment, `waterUtility`, `laborUnion`, `electricCoop`, `gasUtility`, `groceryCoop`.
 
 Screens:
 - meetings — calendar — has: common.event.eventCalendar
@@ -1249,7 +1252,7 @@ Models: `common.agreement`; missing *embalmingReport* (sensitive), *embalmingAut
 ### +crematory
 Cremations from authorization to the urn: the cremation authorization signed by the legal next of kin, the state's
 waiting period and the medical examiner's clearance, the retort schedule, the crematory log with the metal ID disc,
-and the cremated remains released or held. Users: `funeralHome`.
+and the cremated remains released or held. Users: `funeralHome`, `petCrematory`.
 - cremation authorizations and waiting periods — worklist — pattern: worklist
 - retort schedule — calendar — pattern: calendar
 - crematory log with ID disc — transaction entry — pattern: transaction entry
@@ -2147,7 +2150,7 @@ Models: `business.humanResources.employee`, `common.event.event`; missing *event
 Owners behind on assessments, collected the way state law sets out: late fees and interest by the governing
 documents, the notice letters in their required order and waiting periods, payment plans, notice of intent to lien and
 the lien recorded and released, accounts turned over to the attorney, and the board's approval at each step. Users:
-`communityAssociation`.
+`communityAssociation`, `vacationClub`.
 - delinquent owners by age and stage — worklist — pattern: worklist
 - owner collection case (letters, plan, lien, attorney) — object page — pattern: object page
 - payment plans and their instalments — list report — pattern: list report
@@ -2176,7 +2179,7 @@ Models: `industry.realEstate.property`, `common.document`, `business.invoice`; m
 Elections of the board and votes of the membership: nominations and candidate statements, who may vote and with what
 weight (one per member, or per unit by share), ballots by mail or online with secrecy where the bylaws or state law
 require it, proxies, quorum counted as votes arrive, inspectors of election, and results certified and kept. Users:
-`communityAssociation`, `membershipAssociation`.
+`communityAssociation`, `membershipAssociation`, `groceryCoop`.
 - elections and votes with their dates — list report — pattern: list report
 - nominations and candidate statements — kanban — pattern: kanban
 - voters and their weight — list report — pattern: list report
@@ -2289,7 +2292,7 @@ Models: `business.payment`, `business.accounting`; missing *platformPayout*, *af
 ### +merchDrops
 Merch sold to the audience: limited drops with a launch date and countdown, designs and mockups, print-on-demand items
 with the supplier's base cost, preorders produced in one run, fulfilment by a partner warehouse, and profit per drop.
-Users: `creatorBusiness`.
+Users: `creatorBusiness`, `workingBand`.
 - drops with launch dates — calendar — pattern: calendar
 - designs and mockups — gallery — has: `common.media.gallery`
 - items with supplier base cost and margin — list report — has: `business.pricing.priceListGrid`
@@ -2657,7 +2660,192 @@ behaviourist. Users: `dogTrainer`.
 
 Models: `personal.pets`, `common.document`; missing *behaviorCase*, *biteHistory* (sensitive), *behaviorReferral*.
 
+### +cremationCustody
+The chain of custody for every body and pet from pickup to return: a numbered tag or ID disc assigned at intake and
+scanned at each handoff, the cooler bay it rests in, the retort and processor it passed through, the packaging of the
+remains, and any break in the chain worked as an exception. Users: `petCrematory`.
+- custody timeline for one case — object page — has: `universal.provenance.historyTimeline`
+- tag scan at each handoff — mobile task — missing
+- cooler bays with cases waiting — list report — pattern: list report
+- custody exceptions and missing scans — worklist — pattern: worklist
+- custody certificate for the family or partner — document view — has: `universal.docs.letter`
+
+Models: `common.document`; missing *custodyEvent*, *cremationTag*, *coolerBay*, *custodyException*.
+
+### +petCremationOrders
+Pet cremation cases: the pet with its species and weight, the cremation chosen (communal, partitioned or private),
+the price by weight band and type, the owner's signed authorization for a private cremation, and communal cremations
+run as batches with no remains returned. Users: `petCrematory`.
+- pet cases by stage — kanban — pattern: kanban
+- pet case with weight and cremation type — object page — pattern: object page
+- prices by weight band and cremation type — list report — has: `business.pricing.priceListGrid`
+- owner authorization for a private cremation — document view — has: `common.agreement.signaturePanel`
+- communal cremation batches — list report — pattern: list report
+
+Models: `personal.pets`, `business.order`, `common.agreement`; missing *petCremationCase*, *cremationBatch*,
+*weightBand*.
+
+### +vetPartnerPickups
+The partners that send cases: vet clinics with freezer pickups on a weekly route, funeral homes that send trade
+cremations, each partner's account and price terms, requests they enter themselves, and the monthly statement billed
+to each. Users: `petCrematory`.
+- clinic pickup route — map — has: `business.shipment.deliveryMap`
+- freezer pickup logged at the clinic — mobile task — pattern: mobile task
+- partner clinics and funeral homes with terms — list report — has: `common.party.directory`
+- pickup requests from partners — worklist — pattern: worklist
+- monthly partner statements — document view — has: `business.invoice.statement`
+
+Models: `common.party`, `business.invoice`; missing *partnerAccount*, *partnerPickup*, *partnerTerms*.
+
+### +remainsReturn
+Remains on their way home: urns and keepsakes chosen from the catalog, paw prints, fur clippings and engraving
+ordered, remains ready for return to the clinic, funeral home or owner, the signature at handover, and the cremation
+certificate. Users: `petCrematory`.
+- urns and keepsakes — gallery — has: `business.product.catalogGrid`
+- keepsake orders (paw print, fur clipping, engraving) — list report — pattern: list report
+- remains ready for return — worklist — pattern: worklist
+- return handed over with a signature — mobile task — pattern: mobile task
+- certificate of cremation — document view — has: `universal.docs.letter`
+
+Models: `business.order`, `business.product`; missing *keepsakeOrder*, *remainsReturn*.
+
+### +gigBookings
+Gigs from inquiry to the date: inquiries from planners and couples, quotes by package (hours, players, ceremony and
+cocktail sets, DJ between sets), the contract with its deposit, holds on dates, and the balance chased before the
+gig. Users: `workingBand`.
+- inquiries pipeline — kanban — has: `business.customerRelationship.pipelineBoard`
+- quote by package, hours and players — create and edit form — has: `business.pricing.priceSimulator`
+- gig contract with deposit — document view — has: `common.agreement.signaturePanel`
+- gig calendar with holds — calendar — has: `common.event.eventCalendar`
+- balances due before the date — worklist — pattern: worklist
+
+Models: `common.event`, `common.agreement`, `business.invoice`; missing *gigInquiry*, *gigQuote*, *gigContract*.
+
+### +setLists
+The music for each gig: the song library with key, tempo and lead singer, set lists built set by set, the client's
+must-play and do-not-play lists and special dances, charts and lyric sheets, and the night's run of show.
+Users: `workingBand`.
+- song library with key, tempo and singer — list report — pattern: list report
+- set list built set by set — master-detail — pattern: master-detail
+- client must-play, do-not-play and special dances — create and edit form — pattern: create and edit form
+- charts and lyric sheets — library — has: `common.document.library`
+- run of show for the night — task list — pattern: task list
+
+Models: `common.event`, `common.document`; missing *song*, *setList*, *clientSongRequest*, *runOfShow*.
+
+### +stageRiders
+What the act needs at the venue: the stage plot, the input list for the sound engineer, the hospitality rider, load-in
+and parking details, and the advance done with the venue or planner before each gig. Users: `workingBand`.
+- stage plot — drawing — missing
+- input list by channel — list report — pattern: list report
+- hospitality rider — document view — has: `common.document.editor`
+- advance checklist per gig — checklist — pattern: checklist
+- load-in, parking and contacts — object page — pattern: object page
+
+Models: `common.event`, `common.document`; missing *stagePlot*, *inputChannel*, *rider*, *gigAdvance*.
+
+### +bandSplits
+The money after each gig: the fee settled against expenses (sound, travel, agent), subs paid at their rates, the rest
+split among members by the band's agreement, payouts sent, and the year's totals for each member's 1099.
+Users: `workingBand`.
+- gig settlement — transaction entry — pattern: transaction entry
+- split rules by member — create and edit form — has: `universal.rule.decisionTableEditor`
+- sub players and their rates — list report — has: `common.party.directory`
+- member payouts — list report — has: `business.payment.payoutSchedule`
+- year-end totals by member — report — pattern: report
+
+Models: `business.payment`, `common.party`, `common.agreement`; missing *gigSettlement*, *memberSplit*, *subPlayer*.
+
+### +bandGear
+The gear the act carries: each piece with its serial and value for the insurance schedule, who owns it (the band or a
+member), the load list packed for each gig, and repairs and replacements. Users: `workingBand`.
+- gear register with serials — list report — has: `common.asset.register`
+- gear by owner (band or member) — list report — pattern: list report
+- load list for a gig — checklist — pattern: checklist
+- repairs and replacements — object page — has: `common.asset.assetHistory`
+- insurance schedule — document view — has: `universal.docs.report`
+
+Models: `common.asset`; missing *gearItem*, *loadList*, *gearOwner*.
+
+### +timeshareSales
+Selling ownership: tours booked from marketing offers, the tour taken to a sale or a no, the purchase contract with
+the state's public offering statement, the rescission period watched before the sale closes, financing, and the
+sales agents' commissions. Users: `vacationClub`.
+- tours booked from marketing offers — calendar — has: `common.event.eventCalendar`
+- tour to sale pipeline — kanban — has: `business.customerRelationship.pipelineBoard`
+- purchase contract with offering statement — document view — has: `common.agreement.signaturePanel`
+- sales in the rescission period — worklist — pattern: worklist
+- agent commissions by period — report — pattern: report
+
+Models: `common.agreement`, `business.customerRelationship`; missing *salesTour*, *timesharePurchase*,
+*rescissionPeriod*, *salesCommission*.
+
+### +clubPoints
+Each owner's holding: deeded weeks or a points allotment by use year, the point chart that prices each resort,
+season and unit size, points banked into the next year or borrowed from it, and points about to expire.
+Users: `vacationClub`.
+- owner contracts with weeks or points — list report — pattern: list report
+- owner account by use year — object page — pattern: object page
+- point chart by resort, season and unit size — report — has: `universal.quantity.rateTable`
+- banking and borrowing requests — worklist — pattern: worklist
+- points expiring this use year — report — pattern: report
+
+Models: `common.agreement`, `common.party`; missing *ownerContract*, *pointAllotment*, *useYear*, *pointChart*,
+*pointBanking*.
+
+### +ownerReservations
+Owners booking their stays: availability by resort and unit type, the home resort's priority window before the club
+opens, the points charged on each reservation, a waitlist for full weeks, and guest certificates for friends who use
+an owner's week. Users: `vacationClub`.
+- availability by resort and unit type — calendar — has: `universal.screen.booking`
+- reservation with points charged — object page — pattern: object page
+- home resort priority windows — calendar — pattern: calendar
+- waitlist for full weeks — worklist — pattern: worklist
+- guest certificates — list report — pattern: list report
+
+Models: `industry.hospitality.reservation`, `industry.hospitality.room`; missing *ownerReservation*,
+*bookingWindow*, *guestCertificate*.
+
+### +maintenanceFees
+The yearly cost of ownership: each resort's budget and reserves set by the owners' association, the fee per week or
+per thousand points, the annual billing run, autopay, owner statements and special assessments.
+Users: `vacationClub`.
+- resort budgets against actual — report — has: `business.budget.varianceChart`
+- annual fee billing run — wizard — has: `universal.composed.wizard`
+- owner statements — document view — has: `business.invoice.statement`
+- autopay enrolments — list report — has: `business.subscription.subscriptionsList`
+- special assessments — list report — pattern: list report
+
+Models: `business.invoice`, `business.subscription`; missing *resortBudget*, *maintenanceFee*, *specialAssessment*.
+
+### +clubExchanges
+Trading a week for somewhere else: weeks deposited with an outside exchange company, exchange requests inside the club
+between resorts, the exchange fee charged, and the confirmation sent to the owner. Users: `vacationClub`.
+- weeks deposited with the exchange company — list report — pattern: list report
+- exchange requests between resorts — kanban — pattern: kanban
+- exchange fees — list report — has: `business.pricing.priceListGrid`
+- exchange confirmations — document view — has: `universal.docs.letter`
+
+Models: `industry.hospitality.reservation`; missing *exchangeDeposit*, *exchangeRequest*, *exchangeFee*.
+
 ## Notes
+- A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in
+  `+cremationCustody`, takes communal, partitioned and private pet cases in `+petCremationOrders`, serves partner vet
+  clinics and funeral homes in `+vetPartnerPickups` and returns urns, keepsakes and remains in `+remainsReturn`, and
+  reuses `+crematory` for authorizations, the retort schedule and the log.
+- A working band, DJ or entertainment act (2026-12-13), new row `workingBand`, books gigs in `+gigBookings`, plans the
+  music in `+setLists`, advances venues with its plot and riders in `+stageRiders`, splits each gig's money among
+  members and subs in `+bandSplits`, tracks its gear in `+bandGear`, and reuses `+merchDrops`.
+- A timeshare or vacation club (2026-12-13), new row `vacationClub`, sells ownership in `+timeshareSales`, keeps weeks
+  and points in `+clubPoints`, books owners in `+ownerReservations`, bills fees in `+maintenanceFees` and trades weeks
+  in `+clubExchanges`, and reuses `+frontDesk` for stays and `+associationCollections` for unpaid fees. `hotel` and
+  `vacationRentalHost` cover none of points, owner bookings or fees.
+- A modeling and talent agency (2026-12-13) was not added: `talentAgency` already covers it, with models in its roster,
+  minors' work permits in `+talentRoster`, castings in `+castingSubmissions` and commission in `+talentBookings`.
+- A hostel or small inn (2026-12-13) was not added: `bedAndBreakfast` already covers inns, guesthouses and hostels, and
+  `hotel` covers small inns under 721110; beds by dorm are rooms with beds in `+frontDesk`.
+- A short-term vacation rental manager (2026-12-13) was not added: `vacationRentalHost` in catalog-sectors-51-55.md
+  covers it.
 - A creator or influencer business (2026-12-13), new row `creatorBusiness`, sells sponsorships in `+brandDeals`, plans
   and measures content in `+creatorCalendar`, reconciles platform and affiliate income in `+creatorPayouts`, sells merch
   in `+merchDrops` and paying fans in `+fanMemberships`, and reuses `+mediaClearances` for licensed music and footage.

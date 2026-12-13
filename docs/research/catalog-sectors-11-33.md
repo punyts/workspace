@@ -84,6 +84,8 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | equestrianCenter | Equestrian center: horse boarding, riding lessons and camps, lesson and lease horses, horses in training and for sale, and hosted horse shows and clinics | 112920, 713990 | sole, LLC, S corp, family | FIN CRM BOOK SUBS PEOPLE INV LOG ASSET POS DOCS +lessons +studentProgress +playWaivers +registration +horseBoarding +horseCare +lessonHorses +horseTraining +horseShows | `agriculture.livestock` (horses as animals), `business.subscription`, `business.invoice`, `common.event`, `common.agreement`, `common.media`, `common.place`, `business.inventory` | *horse*, *stall*, *boardContract*, *boardExtra*, *feedChart*, *farrierVisit*, *vaccination*, *cogginsTest*, *lessonHorseLoad*, *horseLease*, *trainingHorse*, *saleHorse*, *horseShow*, *showClass*, *showEntry*, *showResult* | P0; P2 payroll. State equine activity liability acts with posted warnings and signed releases, negative Coggins tests and health certificates for horses arriving and travelling, state stable or boarding licences in some states, USEF and breed association show rules and results reporting, care, custody and control insurance for boarded horses | unverified | 2 |
 | wellDriller | Water well driller and pump service: drills, cases and develops domestic, farm and irrigation wells, sets pumps and pressure tanks and services them, tests well water and plugs old wells | 237110, 238910 | sole, LLC, S corp, family | FIN CRM FIELD WORK INV DOCS PEOPLE ASSET LOG +estimating +jobCosting +tradePermits +safety +pricebook +wellLogs +pumpService +wellWaterTests +drillRigs | `business.workEffort`, `business.invoice`, `business.customerRelationship`, `business.inventory`, `common.asset`, `common.place`, `industry.publicSector.permit`, `science.sample`, `science.assay`, `science.measurement` | *drillingLog*, *wellCompletionReport*, *casingRecord*, *yieldTest*, *wellPlugging*, *pumpInstall*, *pumpServiceCall*, *pumpWarrantyClaim*, *waterTestOrder*, *chlorinationVisit*, *rigHours*, *bitWear*, *rigReport* | P0; P2 payroll. State water well contractor and pump installer licences, well construction permits and completion reports (well logs) filed with the state, state well construction codes (setbacks, casing, grouting), plugging reports for abandoned wells, groundwater district rules for high-capacity wells, FMCSA for rig trucks | unverified | 2 |
 | mapleHoneyProducer | Maple syrup and honey producer: a sugarbush with its tubing and sugarhouse, or an apiary with its honey house and hives rented to growers for pollination, selling syrup, honey and wax in bulk, wholesale, at markets and online | 111998, 112910 | sole, family farm, LLC | FIN INV CRM SHOP POS PEOPLE LOG ASSET +traceability +wholesaleOrders +craftMarkets +channelListings +sugarbush +sugarhouseBoils +apiaryHives +pollinationContracts +honeyExtraction | `agriculture.field` (sugarbush stands, apiary yards), `agriculture.livestock` (colonies as groups), `manufacturing.productionRun`, `business.inventory`, `business.order`, `common.agreement`, `common.place`, `science.measurement` | *tapSeason*, *tubingLine*, *sapRun*, *boilBatch*, *syrupGrade*, *syrupDrum*, *apiaryYard*, *colony*, *hiveInspection*, *miteCount*, *varroaTreatment*, *pollinationContract*, *hiveDrop*, *strengthCheck*, *honeySuper*, *extractionLot*, *bottlingRun* | P0; P2 payroll. State apiary registration and hive inspections, varroa treatments by their EPA pesticide labels, FDA food facility registration where it applies, honey and maple labelling and grade standards (USDA and state maple grading laws) | unverified | 3 |
+| waterIceCompany | Bottled water and packaged ice company: spring or purified water bottled into jugs and cases under its source permits, five-gallon jugs delivered to homes and offices on standing orders with coolers rented by the month, and an ice plant bagging ice for stores' freezers on route delivery | 312112, 312113 | family, LLC, S corp | FIN INV BUY CRM SUBS PEOPLE LOG ASSET +foodSafety +traceability +qualitySystem +plantMaintenance +sourceWater +bottlingLines +fleetCompliance +driverPay +waterDelivery +coolerRentals +icePlant +iceMerchandisers | `business.product`, `business.inventory`, `business.subscription`, `business.shipment`, `manufacturing.productionRun`, `common.asset`, `common.agreement`, `science.sample`, `science.measurement` | *waterSource*, *sourceWaterTest*, *standingDelivery*, *bottleBalance*, *jugDeposit*, *coolerRental*, *coolerSanitizing*, *iceRun*, *iceBagLot*, *merchandiserPlacement*, *storeRestock* | P0; P2 payroll. FDA bottled water rules (21 CFR 129 and 165.110) with source and finished water testing, state bottled water and source permits, packaged ice under FDA current good manufacturing practice and state ice plant licences, the trade's packaged ice quality standard (voluntary), DOT rules for route trucks | unverified | 2 |
+| millworkShop | Custom cabinet and architectural millwork shop: kitchen and bath cabinets for homeowners and builders, and casework, paneling and trim packages bid to general contractors, drawn as shop drawings for approval, cut on CNC, finished in its spray booth and installed by its own crews | 337110, 337212 | sole, LLC, S corp | FIN INV BUY CRM FIELD WORK PEOPLE DOCS +estimating +selections +submittals +progressBilling +jobCosting +productionPlanning +mfgCosting +safety +cabinetDesign +shopDrawings +cabinetProduction +finishRoom +millworkInstalls | `business.product` (`component` as BOM), `business.inventory`, `business.project`, `business.workEffort`, `manufacturing.productionRun`, `common.document`, `common.media`, `construction.changeOrder` | *roomMeasure*, *cabinetLayout*, *shopDrawingSet*, *drawingRevision*, *cutList*, *sheetNest*, *partLabel*, *finishSchedule*, *finishSample*, *vocUsage*, *installVisit*, *installPunchItem* | P0; P2 payroll. OSHA wood dust and machine guarding, spray booth fire code and air permits with VOC records (wood furniture NESHAP at larger shops), TSCA Title VI formaldehyde for composite panels, state contractor licence where installs need one, AWI or AWS quality grades named in commercial specs | unverified | 2 |
 
 ## Industry apps
 
@@ -148,7 +150,7 @@ Models: `common.agreement.agreement`, `business.inventory.movement`, `industry.a
 ### +traceability
 Lots from receipt through production to shipment, with one-step-back and one-step-forward trace, recall lists and the
 FSMA 204 key data elements. Users: produceFarm, poultryFarm, greenhouseNursery, foodManufacturer, smallBatchMaker,
-`aquacultureFarm`, `supplementMaker`, `beverageBottler`, `coffeeRoaster`, `foodDistributor`, `medicalSupplyDistributor`, `chemicalDistributor`, `contractPackager`, `mapleHoneyProducer`.
+`aquacultureFarm`, `supplementMaker`, `beverageBottler`, `coffeeRoaster`, `foodDistributor`, `medicalSupplyDistributor`, `chemicalDistributor`, `contractPackager`, `mapleHoneyProducer`, `waterIceCompany`.
 
 Screens:
 - lots — list report — pattern: list report
@@ -215,7 +217,7 @@ Models: `business.product.product`, `business.product.component`, `science.chemi
 ### +foodSafety
 The food safety plan (hazards, preventive controls, critical limits), monitoring logs against limits, corrective
 actions, sanitation and supplier approval. It builds on LOG's checklists and readings with the plan structure on top.
-Users: foodManufacturer, dairyFarm (milk house), brewery (optional), `beverageBottler`, `coffeeRoaster`, `ghostKitchen`.
+Users: foodManufacturer, dairyFarm (milk house), brewery (optional), `beverageBottler`, `coffeeRoaster`, `ghostKitchen`, `waterIceCompany`.
 
 Screens:
 - plan — document view — has: `common.document.editor`
@@ -232,7 +234,7 @@ with LOG).
 ### +estimating
 Takeoffs and estimates by cost code or assembly, markup, alternates and proposals that become contracts and job budgets.
 Users: homeBuilder, remodeler, specialtyTrade, siteContractor, commercialBuilder, roofer, solarInstaller, electrician,
-plumbingHvac (larger jobs), landscaping (design and build), `restorationContractor`, `poolBuilder`, `cablingContractor`, `fireProtection`, `countertopFabricator`, `treeService`, `wellDriller`.
+plumbingHvac (larger jobs), landscaping (design and build), `restorationContractor`, `poolBuilder`, `cablingContractor`, `fireProtection`, `countertopFabricator`, `treeService`, `wellDriller`, `millworkShop`.
 
 Screens:
 - bid packages — list report — has: `industry.construction.bid.bidPackageList`
@@ -249,7 +251,7 @@ Models: `industry.construction.bid.bidPackage`, `bidLine`, `bidSummary`, `busine
 ### +jobCosting
 Job budgets by cost code against commitments and actual costs, with forecasts and work-in-progress. Users: homeBuilder,
 remodeler, siteContractor, commercialBuilder, specialtyTrade, `restorationContractor`, `poolBuilder`, `electrician`,
-`fireProtection`, `roofer`, `cablingContractor`, `landDeveloper`, `wellDriller`.
+`fireProtection`, `roofer`, `cablingContractor`, `landDeveloper`, `wellDriller`, `millworkShop`.
 
 Screens:
 - jobs — list report — has: `industry.construction.site.siteList`
@@ -339,7 +341,7 @@ Models: `common.document.document`, `industry.construction.inspection.punchItem`
 ### +progressBilling
 Payment schedules, draws and pay applications by schedule of values with retainage, and lien waivers collected before
 paying subs. Users: homeBuilder, remodeler, siteContractor, commercialBuilder, specialtyTrade, `poolBuilder`,
-`electrician`, `fireProtection`.
+`electrician`, `fireProtection`, `millworkShop`.
 
 Screens:
 - draws — list report — pattern: list report
@@ -354,7 +356,7 @@ Models: `business.invoice.invoice`, `business.payment.payment`, `common.agreemen
 
 ### +selections
 Client choices by room and category against allowances, with overages turned into change orders and a client portal.
-Users: homeBuilder, remodeler, `poolBuilder`.
+Users: homeBuilder, remodeler, `poolBuilder`, `millworkShop`.
 
 Screens:
 - selections by room — card list — has: `business.product.catalogGrid`
@@ -414,7 +416,7 @@ Toolbox talks, job hazard analyses, inspections, incidents and the injury logs r
 MSHA Part 50). It builds on LOG. Users: logging, aggregateQuarry, solarInstaller, roofer, siteContractor,
 commercialBuilder, machineShop, electronicsMaker, machineryBuilder, plasticsMolder, productManufacturer, specialtyTrade,
 oilGasOperator, `wasteHauler`, `metalMine`, `powerProducer`, `gasUtility`, `restorationContractor`, `poolBuilder`,
-`electrician`, `fireProtection`, `countertopFabricator`, `foundry`, `sawmill`, `wellDriller`.
+`electrician`, `fireProtection`, `countertopFabricator`, `foundry`, `sawmill`, `wellDriller`, `millworkShop`.
 
 Screens:
 - incidents — list report — pattern: list report
@@ -447,7 +449,7 @@ missing *`siteSurvey`*, *`systemDesign`*, *`interconnectionApplication`*, *`ince
 
 ### +productionPlanning
 Work orders from sales orders or stock targets, material requirements from bills of materials, routings and a capacity
-schedule by work center. Users: machineShop, foodManufacturer, apparelMaker, furnitureMaker, printShop,
+schedule by work center. Users: machineShop, foodManufacturer, apparelMaker, furnitureMaker, printShop, `millworkShop`,
 productManufacturer and the other manufacturing rows that list it.
 
 Screens:
@@ -610,7 +612,7 @@ Models: `business.invoice.invoice`, `business.payment.payment`, `common.asset.as
 
 ### +submittals
 RFIs, submittals and drawings for commercial work: logs, ball-in-court, due dates and responses. Users:
-commercialBuilder, siteContractor (public work), `electrician`, `fireProtection`.
+commercialBuilder, siteContractor (public work), `electrician`, `fireProtection`, `millworkShop`.
 
 Screens:
 - RFIs — list report — pattern: list report
@@ -695,7 +697,7 @@ Models: `business.product`, `business.order`, `common.asset`; missing *buildShee
 Keeping the machines running: preventive maintenance by machine on hours or dates, work requests from the floor, spare
 parts for maintenance, and overall equipment effectiveness from availability, performance and quality. Users:
 `machineShop`, `electronicsMaker`, `machineryBuilder`, `plasticsMolder`, `foundry`, `sawmill`, `foodManufacturer`,
-`productManufacturer`, `metalMine`, `supplementMaker`, `beverageBottler`, `aggregateQuarry`.
+`productManufacturer`, `metalMine`, `supplementMaker`, `beverageBottler`, `aggregateQuarry`, `waterIceCompany`.
 - preventive maintenance schedule — calendar — pattern: calendar
 - maintenance work requests — kanban — pattern: kanban
 - maintenance work order — mobile task — pattern: mobile task
@@ -710,7 +712,7 @@ What a product costs to make: standard costs rolled up from the bill and routing
 work order, work in progress value, overhead absorbed by machine or labour hour, and the cost of scrap. Users:
 `machineShop`, `foodManufacturer`, `electronicsMaker`, `machineryBuilder`, `panelBuilder`, `specialtyVehicleBuilder`,
 `furnitureMaker`, `plasticsMolder`, `foundry`, `productManufacturer`, `supplementMaker`, `beverageBottler`,
-`coffeeRoaster`.
+`coffeeRoaster`, `millworkShop`.
 - standard cost roll-up — hierarchy — missing
 - variances by work order — analytical list — pattern: analytical list
 - work in progress value — report — pattern: report
@@ -724,7 +726,7 @@ Models: `business.accounting`, `manufacturing.productionRun`; missing *standardC
 Quality beyond the plant's own checks: corrective and preventive actions, incoming inspection, supplier corrective
 action requests and ratings, customer complaints and returns, ISO 9001 document control and internal audits, and the
 training matrix. Users: `machineShop`, `foodManufacturer`, `electronicsMaker`, `dentalLab`, `panelBuilder`,
-`plasticsMolder`, `foundry`, `productManufacturer`, `supplementMaker`, `beverageBottler`.
+`plasticsMolder`, `foundry`, `productManufacturer`, `supplementMaker`, `beverageBottler`, `waterIceCompany`.
 - corrective and preventive actions — kanban — pattern: kanban
 - incoming inspection — worklist — pattern: worklist
 - supplier corrective action requests — list report — pattern: list report
@@ -1460,7 +1462,7 @@ Models: `common.document`, `industry.publicSector.inspection`; missing *facility
 ### +bottlingLines
 The filling line by run: the run against its work order, fill level, cap torque, carbonation and seal checks on their
 intervals, date codes, rejects and downtime by cause, changeovers between flavours and sizes with their rinse steps, and
-line efficiency by shift. Users: `beverageBottler`.
+line efficiency by shift. Users: `beverageBottler`, `waterIceCompany`.
 - filling lines and runs today — overview — has: `industry.manufacturing.productionRun.runBoard`
 - in-line fill and carbonation checks — transaction entry — has: `science.measurement.seriesTable`
 - downtime and rejects by cause — analytical list — pattern: analytical list
@@ -1473,7 +1475,7 @@ Models: `manufacturing.productionRun`, `manufacturing.workCenter`, `science.meas
 ### +sourceWater
 The water itself: springs and wells with their source protection, source water tests on the schedule bottled water rules
 set, treatment steps (filtration, reverse osmosis, ozone, UV) with their readings, finished water tests, and the annual
-chemical, radiological and microbial testing. Users: `beverageBottler`.
+chemical, radiological and microbial testing. Users: `beverageBottler`, `waterIceCompany`.
 - springs and wells with protection areas — map — has: `common.place.placeMap`
 - source and finished water tests — list report — has: `science.assay.resultsTable`
 - treatment readings by step — analytical list — has: `science.measurement.liveChart`
@@ -2210,7 +2212,138 @@ source, bottling runs with their lot codes and labels, wax rendered and sold, an
 Models: `manufacturing.productionRun`, `business.inventory`, `science.measurement`; missing *honeySuper*,
 *extractionLot*, *bottlingRun*.
 
+### +waterDelivery
+Home and office water: accounts on standing orders by frequency and route day, the jugs each account holds and the
+deposits behind them, skips, extras and vacation holds, the driver's handheld with jugs in and out at each stop, and
+returned jugs inspected, washed and retired after their trips. Users: `waterIceCompany`.
+- home and office accounts on standing orders — list report — has: `business.subscription.subscriptionsList`
+- route day stops with jugs due — map — has: `business.shipment.deliveryMap`
+- driver stop with jugs in and out — mobile task — pattern: mobile task
+- jug balance and deposits by account — analytical list — pattern: analytical list
+- skips, extras and vacation holds — worklist — pattern: worklist
+- returned jugs washed and retired — checklist — pattern: checklist
+
+Models: `business.subscription`, `business.shipment`, `business.invoice`; missing *standingDelivery*, *bottleBalance*,
+*jugDeposit*, *jugRetirement*.
+
+### +coolerRentals
+Water coolers and dispensers rented to homes and offices: each unit by serial with its account, the rental agreement
+and monthly fee, sanitizing visits on their interval, swaps and repairs, and units picked up when an account cancels.
+Users: `waterIceCompany`.
+- coolers and dispensers by account — list report — has: `common.asset.register`
+- cooler with sanitizing and repairs — object page — has: `common.asset.assetHistory`
+- cooler rental agreement — document view — has: `common.agreement.signaturePanel`
+- sanitizing visits due — calendar — pattern: calendar
+- swaps and pickups on cancellation — worklist — pattern: worklist
+
+Models: `common.asset`, `common.agreement`, `business.subscription`; missing *coolerRental*, *coolerSanitizing*,
+*coolerSwap*.
+
+### +icePlant
+The ice plant: ice machines and baggers by run, bags made by size, the freezer warehouse and its temperatures, machine
+cleaning and sanitizing on schedule, water tests for the ice, and lot codes on each pallet for a recall. Users:
+`waterIceCompany`.
+- ice machines and baggers today — overview — has: `industry.manufacturing.productionRun.runBoard`
+- bags made by size and lot — transaction entry — pattern: transaction entry
+- freezer warehouse temperatures — analytical list — has: `science.measurement.seriesTable`
+- ice machine cleaning and sanitizing — checklist — pattern: checklist
+- ice water tests — list report — has: `science.assay.resultsTable`
+- bagged ice in the freezer — list report — has: `business.inventory.stockList`
+
+Models: `manufacturing.productionRun`, `business.inventory`, `science.measurement`, `science.sample`; missing
+*iceRun*, *iceBagLot*, *freezerReading*.
+
+### +iceMerchandisers
+Ice in stores: freezer merchandisers placed at grocers, gas stations and liquor stores, each store's par by bag size,
+the driver's restock with bags counted in, hot-weather and holiday surges planned ahead, out-of-ice calls, and
+merchandisers serviced or pulled. Users: `waterIceCompany`.
+- merchandisers at stores — map — has: `common.asset.assetMap`
+- store pars by bag size — list report — pattern: list report
+- driver restock with bags counted — mobile task — pattern: mobile task
+- hot-weather and holiday surge plan — calendar — pattern: calendar
+- out-of-ice calls — worklist — pattern: worklist
+- sales by store and week — report — pattern: report
+
+Models: `common.asset`, `business.order`, `business.shipment`; missing *merchandiserPlacement*, *storePar*,
+*storeRestock*.
+
+### +cabinetDesign
+Kitchen and bath design: the room measured on site, the cabinet layout drawn in plan and elevation, door style, wood,
+finish and hardware chosen, design revisions with their prices, and the client's sign-off before shop drawings.
+Users: `millworkShop`.
+- field measure of the room — mobile task — pattern: mobile task
+- cabinet layout in plan and elevation — drawing — missing
+- door style, wood and finish choices — gallery — has: `business.product.catalogGrid`
+- design revisions with prices — list report — pattern: list report
+- client sign-off on the design — document view — has: `common.agreement.signaturePanel`
+
+Models: `business.product`, `common.media`, `common.agreement`; missing *roomMeasure*, *cabinetLayout*,
+*designRevision*.
+
+### +shopDrawings
+Shop drawings for millwork packages: the sheet set for each job, revisions and clouds, submittal to the architect
+or builder, approval stamps and comments, field dimensions confirmed before release, and the release to the shop.
+Users: `millworkShop`.
+- drawing sets by job — list report — pattern: list report
+- drawing sheet with revisions — document view — has: `common.document.compare`
+- submitted, approved and returned — kanban — has: `universal.status.statusBoard`
+- field dimensions to confirm — worklist — pattern: worklist
+- release to the shop — checklist — pattern: checklist
+
+Models: `common.document`, `business.project`; missing *shopDrawingSet*, *drawingRevision*, *fieldDimension*.
+
+### +cabinetProduction
+From approved drawings to boxes: cut lists and sheet nests for the CNC, edgebanding and parts labels, parts tracked
+by cabinet through machining, assembly and hardware, remakes for damaged parts, and boxes ready to ship by job.
+Users: `millworkShop`.
+- cut lists and sheet nests by job — list report — pattern: list report
+- parts labels for the CNC run — document view — has: `common.asset.labelPrint`
+- cabinets through machining and assembly — kanban — has: `business.workEffort.taskBoard`
+- remakes for damaged parts — worklist — pattern: worklist
+- sheet goods and hardware on hand — list report — has: `business.inventory.stockList`
+
+Models: `manufacturing.productionRun`, `business.inventory`, `business.product`; missing *cutList*, *sheetNest*,
+*partLabel*, *remake*.
+
+### +finishRoom
+The finish room: the finish schedule by job and colour, finish samples approved by the client or architect, spray
+booth runs, coatings used with their VOC content for the air permit, and booth filter changes and cleaning.
+Users: `millworkShop`.
+- finish schedule by job — calendar — pattern: calendar
+- finish samples for approval — gallery — has: `common.media.gallery`
+- coatings used and VOC by month — analytical list — pattern: analytical list
+- spray booth filters and cleaning — checklist — pattern: checklist
+- air permit VOC report — document view — has: `universal.docs.report`
+
+Models: `common.media`, `business.inventory`, `science.measurement`; missing *finishSchedule*, *finishSample*,
+*vocUsage*.
+
+### +millworkInstalls
+Installs: deliveries staged at the house or jobsite, install crews scheduled by job, the installer's checklist with
+photos, punch items and damage found at walkthrough, and the sign-off that closes the job for final billing.
+Users: `millworkShop`.
+- installs by crew and week — calendar — pattern: calendar
+- delivery and staging at the jobsite — mobile task — pattern: mobile task
+- installer checklist with photos — checklist — has: `common.media.uploader`
+- punch items and damage — worklist — pattern: worklist
+- install sign-off — document view — has: `common.agreement.signaturePanel`
+
+Models: `business.workEffort`, `common.media`, `common.agreement`; missing *installVisit*, *installPunchItem*.
+
 ## Notes
+- A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices
+  on standing orders in `+waterDelivery`, rents and sanitizes coolers in `+coolerRentals`, bags ice in `+icePlant`
+  and restocks stores' freezers in `+iceMerchandisers`, and reuses `+sourceWater`, `+bottlingLines`,
+  `+fleetCompliance` and `+driverPay` with the plant apps. `beverageBottler` covers 312112 as a soda and co-pack
+  plant with store presell routes; it has no home delivery subscriptions, cooler rentals or ice (312113).
+- A custom cabinet and millwork shop (2026-12-13), new row `millworkShop`, designs kitchens in `+cabinetDesign`, draws
+  and submits millwork packages in `+shopDrawings`, cuts and assembles in `+cabinetProduction`, sprays and logs VOC
+  in `+finishRoom`, installs in `+millworkInstalls`, and reuses `+estimating`, `+selections`, `+submittals`,
+  `+progressBilling` and `+jobCosting`. `furnitureMaker` stays the furniture and small-batch row; neither it,
+  `countertopFabricator` nor `smallBatchMaker` covered shop drawings sent for approval, finishing or installs.
+- A sawmill and lumber producer (2026-12-13) gets no new row: `sawmill` already covers 321113 with
+  `+scaleTickets` and `+lumberTally`. A sign maker gets no new row: `printShop` covers 339950, fabricates channel
+  letters through `+shopFloor` and `+productionPlanning`, and installs with FIELD and `+tradePermits`.
 - An agritourism farm (2026-12-13), new row `agritourismFarm`, opens rows to pickers in `+pickYourOwn`, runs its corn
   maze, hayrides and petting barn in `+farmAttractions`, books weddings and farm dinners in `+farmEvents` and fall
   weekends in `+farmFestivals`, and reuses `+fieldBook`, `+produceSafety`, `+seasonPasses`, `+playWaivers`,
