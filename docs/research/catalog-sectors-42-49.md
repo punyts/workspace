@@ -28,7 +28,7 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | groceryStore | Independent supermarket or specialty food market (butcher, fish, produce, bakery, deli, coffee) | 445110, 445230, 445240, 445250, 445291, 445298 | LLC, S corp, coop | FIN INV BUY POS SHOP CRM PEOPLE LOG +freshDepartment | `retail`, `business.product`, `business.pricing`, `business.inventory`, `business.procurement`, `hospitality.dining` (deli menu) | *`business.inventory.inventoryLot`*, *scaleItem*, *shrinkEntry*, *recipe*, *ebtTender* | P0; P2 payroll. Food code, SNAP and WIC authorisation, weights and measures, age-restricted sales, PCI | 84,085 | 2 |
 | convenienceStore | Convenience store with or without fuel pumps | 445131, 457110, 457120 | sole, LLC, S corp | FIN INV BUY POS CRM PEOPLE LOG +fuelSite | `retail.pointOfSale`, `retail.loyalty`, `business.product`, `business.inventory`, `business.procurement`, `common.asset` | *fuelTank*, *tankReading*, *fuelDelivery*, *pumpPrice*, *ageCheck*, *lotteryPack* | P0; P2 payroll. Tobacco 21, alcohol licence, EPA underground tank rules (40 CFR 280), lottery | 145,703 | 2 |
 | liquorStore | Beer, wine and spirits shop | 445320 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE LOG | `retail`, `business.product`, `business.inventory`, `business.procurement`, `business.pricing` | *ageCheck*, *caseDiscount*, *allocation* (limited bottles) | P0; P2 payroll. State licensing and three-tier rules, age checks at sale and delivery | 33,956 | 2 |
-| pharmacy | Independent community pharmacy with a front store | 456110 | LLC, S corp | FIN INV BUY POS CRM PEOPLE LOG DOCS +pharmacyDispensing | `retail.pointOfSale`, `healthcare.patient`, `healthcare.claim`, `business.inventory`, `business.procurement` | *prescription*, *fill*, *drugProduct* (NDC), *controlledSubstanceEntry*, *payerPlan*, *remittance* | P4. HIPAA, DEA records (21 CFR 1304), state PDMP, DSCSA, state board of pharmacy | 64,369 | 3 |
+| pharmacy | Independent community pharmacy with a front store | 456110 | LLC, S corp | FIN INV BUY POS CRM PEOPLE LOG DOCS +pharmacyDispensing +rxControlled +rxReconciliation +drugSupply +pharmacyServices +rxPortal | `retail.pointOfSale`, `healthcare.patient`, `healthcare.claim`, `business.inventory`, `business.procurement` | *prescription*, *fill*, *drugProduct* (NDC), *controlledSubstanceEntry*, *payerPlan*, *remittance* | P4. HIPAA, DEA records (21 CFR 1304), state PDMP, DSCSA, state board of pharmacy | 64,369 | 3 |
 | dmeSupplier | Home medical equipment supplier: wheelchairs, beds, oxygen and supplies sold or rented to patients and billed to insurers | 456199 (2017: 446199), 532283 | LLC, S corp | FIN INV CRM PEOPLE DESK FIELD +claimsBilling +medicalRentals | `business.inventory`, `common.asset`, `business.invoice`, `business.customerRelationship`, `industry.healthcare` | *patientRental*, *prescriptionOrder*, *certificateOfNeed*, *rentalBilling*, *deliverySetup*, *equipmentService* | P3 (patient health records; HIPAA). Medicare supplier standards and accreditation (unverified detail) | 1,998 (532283) and a part of 446199's 10,170 (CBP 2023 via aggregator) | 2 |
 | florist | Florist with walk-in sales, deliveries and event work | 459310 | sole, LLC | FIN INV BUY POS SHOP CRM PEOPLE WORK +dispatch +freshDepartment | `retail`, `business.product`, `business.inventory`, `business.shipment`, `business.project` | *`business.inventory.inventoryLot`* (stems), *recipe* (arrangement), *stop*, *wireOrder*, *occasionReminder* | P0; P2 payroll | 12,476 | 2 |
 | jewelryStore | Jewelry and watch shop with repairs, custom work and gold buying | 458310 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE +repairTicket +usedGoods | `retail`, `business.product`, `business.inventory`, `business.workEffort` | *serialItem*, *appraisal*, *layaway*, *metalPurchase*, *sellerIdRecord* | P1; P2 payroll. FinCEN AML programme for dealers in precious metals (31 CFR 1027), secondhand dealer laws, PCI | 20,163 | 2 |
@@ -106,8 +106,9 @@ Models: `common.asset.asset` (tank), `business.inventory.movement`; missing *fue
 *pumpPrice*, *wetstockDay*.
 
 ### +pharmacyDispensing
-Prescription intake (e-prescription or paper), data entry, fill, pharmacist verification, claim adjudication, pickup
-with counselling and signature, refills and reminders, controlled substance records. Users: pharmacy. Overlaps
+Prescription intake (e-prescription or paper), data entry, drug utilization review, PDMP and prescriber checks, fill,
+pharmacist verification, claim adjudication with prior authorizations and rejections, transfers, pickup with
+counselling and signature, refills and reminders. Users: pharmacy. Overlaps
 `+claimsBilling` and `+patientChart` in catalog-sectors-56-62.md.
 
 Screens:
@@ -116,12 +117,88 @@ Screens:
 - fill entry — transaction entry — pattern: transaction entry
 - pharmacist verification — worklist — has: `universal.rule.approvalInbox`
 - will-call pickup — point of sale register — pattern: register
-- controlled substance log — list report — has: `business.inventory.movementLedger`
 - claims — list report — has: `industry.healthcare.claim.claimList`
 - refill due — calendar — pattern: calendar
+- drug utilization review (interactions, allergies, duplicates, dose) — worklist — missing
+- PDMP lookup before a controlled fill — object page — pattern: object page
+- prescriber check (DEA, NPI) — object page — pattern: object page
+- prior authorizations — worklist — pattern: worklist
+- rejected claims to resolve — worklist — pattern: worklist
+- prescription transfers in and out — create and edit form — pattern: create and edit form
+- counselling record — create and edit form — pattern: create and edit form
 
 Models: `industry.healthcare.patient.patient`, `industry.healthcare.claim.claim`, `claimLine`; missing *prescription*,
-*fill*, *drugProduct* (NDC), *controlledSubstanceEntry*, *payerPlan*, *remittance*, *counsellingRecord*.
+*fill*, *drugProduct* (NDC), *counsellingRecord*, *drugReview*, *pdmpQuery*, *prescriber*, *priorAuthorization*,
+*claimRejection*, *rxTransfer*.
+
+### +rxControlled
+The DEA records and the board of pharmacy: the Schedule II perpetual inventory, CSOS and Form 222 orders, the
+biennial inventory, theft and loss reports, destruction through a reverse distributor, the pseudoephedrine logbook at
+the counter, licences of pharmacists and technicians, and the board's inspection self-assessment. Users: pharmacy.
+- Schedule II perpetual inventory — register — missing
+- CSOS and Form 222 orders — list report — pattern: list report
+- biennial inventory — transaction entry — pattern: transaction entry
+- theft or loss report (DEA 106) — wizard — pattern: wizard
+- destruction through a reverse distributor — list report — pattern: list report
+- pseudoephedrine logbook (CMEA) — register — missing
+- pharmacist and technician licences — list report — pattern: list report
+- board inspection self-assessment — checklist — pattern: checklist
+
+Models: `business.inventory`; missing *controlledSubstanceEntry*, *deaOrderForm*, *controlledInventory*,
+*lossReport*, *destructionRecord*, *pseLogEntry*, *staffLicence*, *selfAssessment*.
+
+### +rxReconciliation
+Getting paid by the benefit managers: remittances (835) checked against claims, DIR fees, MAC underpayment appeals,
+PBM audits and the payer contracts with their rates. Users: pharmacy.
+- remittances against claims (835) — reconciliation — missing
+- DIR fees by payer — report — pattern: report
+- underpaid claims and MAC appeals — worklist — pattern: worklist
+- PBM audits — worklist — pattern: worklist
+- payer contracts and rates — list report — pattern: list report
+
+Models: `industry.healthcare.claim`; missing *payerPlan*, *remittance*, *dirFee*, *macAppeal*, *pbmAudit*,
+*payerContract*.
+
+### +drugSupply
+Drugs from the wholesaler to the shelf: the daily order with cost and AWP from the price file, DSCSA transaction
+records, suspect product quarantine, recalls, expired stock pulls and returns for credit. Users: pharmacy.
+- daily wholesaler order — transaction entry — pattern: transaction entry
+- drug price file (cost, AWP) — list report — pattern: list report
+- DSCSA transaction records (T3) — list report — missing
+- suspect product quarantine — worklist — pattern: worklist
+- recalls — worklist — pattern: worklist
+- expired stock pulls and returns for credit — list report — pattern: list report
+
+Models: `business.procurement`, `business.inventory`; missing *drugPrice*, *dscsaTransaction*, *quarantineCase*,
+*drugRecall*, *returnCredit*.
+
+### +pharmacyServices
+Care beyond the fill: immunizations with consent and state registry reports, medication therapy management,
+medication synchronization, compounding with master formulas and batch records, and point-of-care tests. Users:
+pharmacy.
+- immunization with consent — transaction entry — pattern: transaction entry
+- state immunization registry reports — list report — pattern: list report
+- medication therapy management — object page — pattern: object page
+- medication synchronization — calendar — pattern: calendar
+- compounding master formulas — list report — pattern: list report
+- compounding batch record (USP 795, 797) — transaction entry — missing
+- point-of-care tests — list report — pattern: list report
+
+Models: `personal.health` (immunization); missing *immunizationConsent*, *registryReport*, *mtmReview*,
+*medSyncPlan*, *masterFormula*, *compoundBatch*, *pointOfCareTest*.
+
+### +rxPortal
+The patient's side and beyond the counter: refill requests online or by text, auto-refill enrolment, delivery with
+a signature on arrival, and blister packs and cycle fills for long-term care facilities with their billing. Users:
+pharmacy.
+- request a refill — create and edit form — pattern: create and edit form
+- auto-refill enrolment — settings — pattern: settings
+- deliveries on a route — map — has: `business.shipment.deliveryMap`
+- signature on delivery — mobile task — pattern: mobile task
+- care home cycle fills and blister packs — kanban — pattern: kanban
+- care home billing — list report — pattern: list report
+
+Models: `business.shipment`; missing *refillRequest*, *autoRefill*, *rxDelivery*, *facilityCycleFill*.
 
 ### +repairTicket
 A customer's item taken in for repair: intake with serial, condition and photos; estimate and authorisation; parts;
@@ -598,6 +675,9 @@ Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTri
 *riderSignature*, *brokerInvoice*.
 
 ## Notes
+- A pharmacy (2026-12-13) checks and fills in `+pharmacyDispensing`, keeps DEA and board records in `+rxControlled`,
+  reconciles PBM payments in `+rxReconciliation`, orders and tracks drugs in `+drugSupply`, gives shots, MTM, med
+  sync and compounds in `+pharmacyServices`, and takes refills, delivers and serves care homes in `+rxPortal`.
 - Counts: 36 businesses, 25 industry apps. The table merges 6-digit industries where the software is the same:
   specialty food markets into groceryStore, gas stations into convenienceStore, beer and wine distributors into
   foodDistributor, sightseeing transport (487) into limoAndCharter, powersports, RV and boat dealers into
