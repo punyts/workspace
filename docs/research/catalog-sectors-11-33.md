@@ -45,12 +45,12 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | plumbingHvac | Plumbing, heating and air-conditioning contractor | 238220 | sole, LLC, S corp | FIN CRM FIELD WORK INV BOOK DOCS SUBS PEOPLE ASSET LOG +pricebook +estimating +tradePermits +tradeRecords | `business.workEffort`, `business.invoice`, `business.inventory`, `business.subscription`, `common.asset` (customer equipment), `business.customerRelationship` | *serviceVisit*, *crew*, *route*, *pricebookTask*, *customerEquipment*, *refrigerantLog* | P0; P2 payroll. Licence, permits, EPA 608 refrigerant certification and records, backflow tests | about 190,800 entities (naics.com, undated) | 1 |
 | fireProtection | Fire protection contractor: sprinkler, alarm and extinguisher installation and the recurring inspections the fire code requires | 238220, 561621 | LLC, S corp | FIN CRM FIELD WORK INV DOCS PEOPLE +estimating +fireInspections +tradePermits | `business.workEffort`, `business.invoice`, `business.inventory`, `business.customerRelationship`, `common.place`, `common.asset`, `common.document` | *protectedSystem*, *inspectionSchedule*, *inspectionReport*, *deficiency*, *ahjSubmission*, *serviceVisit* (in *`business.fieldService`*) | P0; P2 payroll. NFPA 25 and NFPA 72 inspection intervals, state fire protection licences, reports to the local fire authority (unverified detail) | unverified (part of 238220's 111,207 and 561621's 7,151) | 2 |
 | roofer | Roofing contractor (replacement, repair, storm work) | 238160 | sole, LLC, S corp | FIN CRM WORK FIELD INV DOCS PEOPLE +estimating +safety +tradePermits | `business.customerRelationship`, `business.project`, `business.pricing`, `common.agreement`, `common.media`, `industry.construction.inspection` | *roofMeasurement*, *insuranceClaim* (carrier, adjuster, scope, supplement), *materialOrder* | P0; P2 payroll. Licence, OSHA fall protection, storm-chasing and assignment-of-benefits rules by state (unverified) | unverified | 2 |
-| homeBuilder | Custom and production home builder | 236115, 236117 | LLC, S corp | FIN CRM WORK DOCS INV PEOPLE +estimating +jobCosting +progressBilling +selections | `construction.site`, `construction.bid`, `construction.changeOrder`, `construction.inspection`, `business.project`, `business.procurement`, `industry.realEstate.listing` (spec homes) | *costCode*, *jobBudgetLine*, *commitment*, *costEntry*, *drawRequest*, *lienWaiver*, *selection*, *lot* (land), *warrantyClaim* | P0; P2 payroll. Liens, licence, warranty statutes, construction lender draws | 77,455 residential builders, single and multifamily (2022 EC via NAHB) | 1 |
+| homeBuilder | Custom and production home builder | 236115, 236117 | LLC, S corp | FIN CRM WORK DOCS INV PEOPLE +estimating +jobCosting +progressBilling +selections +jobsite +subcontractors +closeout | `construction.site`, `construction.bid`, `construction.changeOrder`, `construction.inspection`, `business.project`, `business.procurement`, `industry.realEstate.listing` (spec homes) | *costCode*, *jobBudgetLine*, *commitment*, *costEntry*, *drawRequest*, *lienWaiver*, *selection*, *lot* (land), *warrantyClaim* | P0; P2 payroll. Liens, licence, warranty statutes, construction lender draws | 77,455 residential builders, single and multifamily (2022 EC via NAHB) | 1 |
 | landDeveloper | Land developer: buys raw land, gets approvals, builds streets and utilities, and sells finished lots to builders | 237210 | LLC, partner | FIN CRM WORK DOCS PEOPLE +jobCosting +listings +lotDevelopment | `construction.site`, `business.project`, `common.place`, `common.document`, `common.agreement`, `realEstate.property` | *tract*, *lot*, *entitlement*, *developmentPhase*, *lotTakedown*, *bondRelease* | P0. Subdivision approval, impact fees, improvement bonds, stormwater permits (unverified detail) | 4,441 (CBP 2023 via aggregator) | 3 |
-| remodeler | Residential remodeler (the general contractor of businesses.md) | 236118 | sole, LLC, S corp | FIN CRM WORK DOCS INV PEOPLE +estimating +jobCosting +progressBilling +selections | `construction.site`, `construction.bid`, `construction.changeOrder`, `construction.inspection`, `business.project`, `business.workEffort`, `business.procurement` | as businesses.md: *costCode*, *jobBudgetLine*, *commitment*, *costEntry*, *paymentSchedule*, *drawRequest*, *lienWaiver*, *selection* | P0; P2 payroll. Liens, home improvement contracts, EPA lead RRP, licence | 128,187 (2022 EC via NAHB) | 1 |
+| remodeler | Residential remodeler (the general contractor of businesses.md) | 236118 | sole, LLC, S corp | FIN CRM WORK DOCS INV PEOPLE +estimating +jobCosting +progressBilling +selections +jobsite +subcontractors +closeout | `construction.site`, `construction.bid`, `construction.changeOrder`, `construction.inspection`, `business.project`, `business.workEffort`, `business.procurement` | as businesses.md: *costCode*, *jobBudgetLine*, *commitment*, *costEntry*, *paymentSchedule*, *drawRequest*, *lienWaiver*, *selection* | P0; P2 payroll. Liens, home improvement contracts, EPA lead RRP, licence | 128,187 (2022 EC via NAHB) | 1 |
 | specialtyTrade | Specialty trade contractor: painting, flooring, drywall, concrete, masonry, carpentry | 2381, 2383 | sole, LLC, S corp | FIN CRM WORK FIELD DOCS PEOPLE +estimating +tradePermits | `business.project`, `business.workEffort`, `business.pricing`, `business.invoice`, `construction.site`, `construction.inspection` | *costCode*, *lienWaiver*, *crew*, *takeoffLine* | P0; P2 payroll. Licence, liens, EPA lead RRP for painters, silica rule for concrete | unverified | 2 |
-| siteContractor | Excavation, site work and small civil contractor | 238910, 237310, 237110 | LLC, S corp | FIN WORK FIELD ASSET PEOPLE DOCS LOG +estimating +jobCosting +progressBilling +safety | `construction.site`, `construction.bid`, `construction.changeOrder`, `business.project`, `common.asset`, `industry.publicSector.permit` | *costCode*, *jobBudgetLine*, *equipmentHours*, *truckTicket*, *certifiedPayroll*, *locateTicket* | P2 (certified payroll). Davis-Bacon and state prevailing wage, 811 locates, stormwater SWPPP, FMCSA for trucks | unverified | 3 |
-| commercialBuilder | Commercial general contractor (small and mid-size) | 236220 | LLC, S corp, C corp | FIN WORK DOCS PEOPLE INV LOG +estimating +jobCosting +progressBilling +submittals +safety | `construction.site`, `construction.bid`, `construction.changeOrder`, `construction.inspection`, `business.project`, `business.procurement`, `common.document` | *costCode*, *commitment*, *payApplication* (schedule of values), *lienWaiver*, *rfi*, *submittal*, *drawingSheet*, *subcontractorCompliance* | P2. Certified payroll on public jobs, bonds, retainage law, liens, OSHA | unverified | 3 |
+| siteContractor | Excavation, site work and small civil contractor | 238910, 237310, 237110 | LLC, S corp | FIN WORK FIELD ASSET PEOPLE DOCS LOG +estimating +jobCosting +progressBilling +safety +jobsite +subcontractors +publicWorks | `construction.site`, `construction.bid`, `construction.changeOrder`, `business.project`, `common.asset`, `industry.publicSector.permit` | *costCode*, *jobBudgetLine*, *equipmentHours*, *truckTicket*, *certifiedPayroll*, *locateTicket* | P2 (certified payroll). Davis-Bacon and state prevailing wage, 811 locates, stormwater SWPPP, FMCSA for trucks | unverified | 3 |
+| commercialBuilder | Commercial general contractor (small and mid-size) | 236220 | LLC, S corp, C corp | FIN WORK DOCS PEOPLE INV LOG +estimating +jobCosting +progressBilling +submittals +safety +jobsite +subcontractors +publicWorks +closeout | `construction.site`, `construction.bid`, `construction.changeOrder`, `construction.inspection`, `business.project`, `business.procurement`, `common.document` | *costCode*, *commitment*, *payApplication* (schedule of values), *lienWaiver*, *rfi*, *submittal*, *drawingSheet*, *subcontractorCompliance* | P2. Certified payroll on public jobs, bonds, retainage law, liens, OSHA | unverified | 3 |
 | machineShop | Machine and fabrication shop (job shop, contract machining, welding) | 332710, 3323 | sole, LLC, S corp | FIN INV BUY CRM PEOPLE ASSET LOG +jobQuoting +productionPlanning +shopFloor +quality | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `science.measurement` (calibration) | *partQuote*, *jobTraveler*, *operationTime*, *materialCert*, *gauge*, *firstArticle*, *`business.inventory.inventoryLot`* | P0; P2 payroll. ITAR and CUI work needs controls beyond P4 (CMMC, unverified); ISO 9001 or AS9100 as customer demand | 17,156 machine shops (CBP 2023 via aggregator, unconfirmed) | 1 |
 | foodManufacturer | Small food maker: wholesale bakery, sauces, snacks, co-packer | 311 (311812, 311421, 311919) | sole, LLC, S corp | FIN INV BUY CRM SHOP PEOPLE LOG +formulation +productionPlanning +foodSafety +traceability | `business.product`, `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.shipment` | *formula*, *formulaLine*, *batchTicket*, *allergen*, *nutritionPanel*, *ccpReading*, *traceLot*, *`business.inventory.inventoryLot`* | P0; P2 payroll. FDA registration, FSMA preventive controls, FSMA 204 lots, allergen labelling, USDA FSIS if meat | 42,708 food and beverage plants (2022 CBP via USDA ERS) | 1 |
 | retailBakery | Retail bakery: bagel, bread, pastry or donut shop baking on site, selling over the counter, by pre-order and wholesale to cafes and offices | 311811, 722515 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE LOG +recipes +kitchenDisplay +bakePlan | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `business.product`, `business.order`, `business.inventory` | *parLevel*, *bakeSheet*, *standingOrder*, *preOrder*, *allergen*, *dayOldMarkdown* | P0; P2 payroll. Retail food permit, allergen labels on packaged goods (FALCPA), sales tax on prepared food | US count unverified: 311811 counts bakeries selling to take home; bagel shops serving on site are 722515 | 1 |
@@ -243,9 +243,82 @@ Screens:
 - code a bill — transaction entry — pattern: transaction entry
 - WIP report — report — pattern: report
 - change impact — report — has: `industry.construction.changeOrder.changeImpact`
+- change order log — list report — has: `industry.construction.changeOrder.changeOrderList`
+- change orders by status — kanban — has: `industry.construction.changeOrder.changeOrderBoard`
+- potential change orders (priced before the owner agrees) — worklist — pattern: worklist
+- owner change orders against subcontractor change orders — analytical list — pattern: analytical list
 
-Models: `business.project.project`, `industry.construction.changeOrder.changeOrder`, `business.procurement.requisition`;
-missing *`costCode`*, *`jobBudgetLine`*, *`commitment`*, *`costEntry`*, *`equipmentHours`*.
+Models: `business.project.project`, `industry.construction.changeOrder.changeOrder`, `approval`,
+`business.procurement.requisition`; missing *`costCode`*, *`jobBudgetLine`*, *`commitment`*, *`costEntry`*,
+*`equipmentHours`*, *`potentialChangeOrder`*, *`subcontractChangeOrder`*.
+
+### +jobsite
+The superintendent's record of the site: the daily log (weather, crews and headcount by subcontractor, deliveries,
+work done, delays), site photos, inspections, the punch list, the three-week lookahead and meeting minutes. Users:
+commercialBuilder, homeBuilder, remodeler, siteContractor.
+
+Screens:
+- daily log — create and edit form — has: `industry.construction.site.dailyLogForm`
+- sites on a map — map — has: `industry.construction.site.siteMap`
+- site photos by date and area — gallery — pattern: gallery
+- site inspections — list report — has: `industry.construction.inspection.inspectionList`
+- inspection — object page — has: `industry.construction.inspection.inspectionDetail`
+- punch list — worklist — has: `industry.construction.inspection.punchList`
+- three-week lookahead — calendar — pattern: calendar
+- meeting minutes and action items — document view — pattern: document view
+
+Models: `industry.construction.site.jobSite`, `dailyLog`, `industry.construction.inspection.siteInspection`,
+`punchItem`; missing *`sitePhoto`*, *`lookaheadTask`*, *`meetingMinute`*.
+
+### +subcontractors
+The subs a general contractor builds with: prequalified, insured, invited to bid and levelled, held to a subcontract,
+and paid on their own pay applications with retainage held. Users: commercialBuilder, homeBuilder, remodeler,
+siteContractor.
+
+Screens:
+- subcontractors (trade, status, rating) — list report — pattern: list report
+- prequalification — worklist — pattern: worklist
+- certificates of insurance expiring — worklist — pattern: worklist
+- bid invitations to subs — list report — pattern: list report
+- bid leveling (sub bids line by line) — analytical list — pattern: analytical list
+- subcontract (scope, value, retainage) — object page — pattern: object page
+- sub pay applications in — transaction entry — pattern: transaction entry
+- retainage held by sub — analytical list — pattern: analytical list
+
+Models: `business.procurement.supplier`, `industry.construction.bid.bidPackage`, `bidLine`,
+`common.agreement.agreement`; missing *`subcontractorCompliance`*, *`insuranceCertificate`*, *`prequalification`*,
+*`subBid`*, *`subcontract`*, *`subPayApplication`*.
+
+### +publicWorks
+What public jobs require: weekly certified payroll (WH-347) at prevailing wage rates by trade classification, fringe
+benefits and apprentice ratios, and the bid, performance and payment bonds within the bonding capacity. Users:
+commercialBuilder, siteContractor.
+
+Screens:
+- certified payroll for a week (WH-347) — document view — pattern: document view
+- certified payrolls by job and week — list report — pattern: list report
+- prevailing wage rates by classification — list report — pattern: list report
+- apprentice ratios and fringe benefits — analytical list — pattern: analytical list
+- bonds (bid, performance, payment) — list report — pattern: list report
+- bonding capacity and backlog — overview — pattern: overview
+
+Models: `business.humanResources.employee`, `business.payroll.payRun`; missing *`certifiedPayroll`*,
+*`wageDetermination`*, *`wageClassification`*, *`bond`*.
+
+### +closeout
+Handing the building over and standing behind it: the closeout checklist, O&M manuals and as-built drawings given to
+the owner, warranties by building system, and the warranty claims that follow. Users: commercialBuilder, homeBuilder,
+remodeler.
+
+Screens:
+- closeout checklist — task list — pattern: task list
+- O&M manuals and as-builts — list report — pattern: list report
+- warranties by system — list report — pattern: list report
+- warranty claims — worklist — pattern: worklist
+- warranty claim (item, visit, sub responsible) — object page — pattern: object page
+
+Models: `common.document.document`, `industry.construction.inspection.punchItem`; missing *`closeoutItem`*,
+*`warranty`*, *`warrantyClaim`*.
 
 ### +progressBilling
 Payment schedules, draws and pay applications by schedule of values with retainage, and lien waivers collected before
@@ -708,6 +781,9 @@ Models: `business.order.order`, `business.order.orderLine`, `business.product.pr
 *dayOldMarkdown*.
 
 ## Notes
+- A construction company (2026-12-12) keeps the site record in `+jobsite` (daily log, photos, inspections, punch
+  list, lookahead, minutes), logs change orders in `+jobCosting`, manages subs in `+subcontractors`, files certified
+  payroll and bonds in `+publicWorks`, and hands over in `+closeout`.
 - A plumbing business (2026-12-12) pulls permits and books inspections in `+tradePermits`, keeps refrigerant,
   backflow and gas test records in `+tradeRecords`, and as a `serviceTrade` business gets customer equipment, van
   stock, parts used, callbacks, on-call and call booking in FIELD and INV; financing is offered from `+pricebook`

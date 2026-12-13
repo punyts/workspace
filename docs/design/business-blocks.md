@@ -59,16 +59,19 @@ stopped at the recipe, plus a regression from the salon fix: rebook at checkout 
 online booking, so it took that screen's name and hid it. Fixed on "Fix all six" with `+reservations`,
 `+restaurantOps`, `+offPremise`, POS screens, the costing screens in `+recipes`, and a build check that fails when one
 app names one screen twice; that check also folded the duplicate `+volunteers`, `+classes` and `+fundraising` sections
-of sectors 56–62 into those of 71–92. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
+of sectors 56–62 into those of 71–92. A ninth, "A construction company", found no jobsite record, change orders only
+as an impact screen, no subcontractor management, no certified payroll or bonds for public work, and no closeout or
+warranty; fixed on "Fix all five" with `+jobsite`, `+subcontractors`, `+publicWorks`, `+closeout` and the change
+order log in `+jobCosting`, most of them on the library's unused construction site, inspection and change order parts. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
 business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 63 verticals, 218 businesses, 192 apps (17 shared, 175 industry), 972 screens (329 in the library, 450 from a new pattern, 193
+name 20 industries, 63 verticals, 218 businesses, 196 apps (17 shared, 179 industry), 1000 screens (333 in the library, 474 from a new pattern, 193
 new) and 104 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
-Models lines and the businesses' new-model columns name 1387 models: 253 in the library (`statenet/seed/4/model`)
-and 1134 new. A retail bakery
+Models lines and the businesses' new-model columns name 1404 models: 256 in the library (`statenet/seed/4/model`)
+and 1148 new. A retail bakery
 (`retailBakery`, 311811 and 722515: bagel, bread and donut shops) takes the cafe's apps plus `+bakePlan` (pars, the
 bake sheet, pre-orders, standing wholesale orders, day-old and allergen labels). A mobile mechanic (`mobileMechanic`,
 811111) takes FIELD, BOOK and the repair shop's `+repairOrders` (renamed from the clashing `+shopFloor`), which now
