@@ -127,7 +127,8 @@ columns rewrites the references of every formula.
   separator between menu groups": `divider` children set off the groups. Then "Add keyboard shortcuts to the
   sheet's context menu": the sheet takes Ctrl++ and Ctrl+- (insert and delete rows, or columns when whole columns
   are selected), Ctrl+Shift+L (filter by the active value, again to remove it) and Ctrl+\ (clear formatting), and
-  the menu items show them in `shortcut`. A right press first selects what it is
+  the menu items show them in `shortcut`. Then "Add shortcuts for the column menu items too": a cell shows the row
+  and column items together, so columns get their own keys, Ctrl+Alt+= and Ctrl+Alt+-, on any selection. A right press first selects what it is
   on (a cell, a row or a column header), unless that is inside the selection. Runtime `wholeRows` and `wholeColumns`
   hide the column items on a row's menu and the row items on a column's (`"<-hidden": "#sheet.wholeColumns"`).
   The menu's `copy`, `cut` and `paste` use the system clipboard, and paste falls back to the sheet's own copy when
