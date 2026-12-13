@@ -124,7 +124,10 @@ columns rewrites the references of every formula.
   `menu` with `anchor: pointer`, whose `menuItem`s send commands to `#sheet`. Asked for the same day: "Maybe we
   should have menu sub groups so the context menu isn't so tall": cut, copy, paste and freeze stay at the top, and
   Insert, Delete, Sort and filter and Clear are submenus (a `menu` child of a menu, `anchor: end`). Then "Add a
-  separator between menu groups": `divider` children set off the groups. A right press first selects what it is
+  separator between menu groups": `divider` children set off the groups. Then "Add keyboard shortcuts to the
+  sheet's context menu": the sheet takes Ctrl++ and Ctrl+- (insert and delete rows, or columns when whole columns
+  are selected), Ctrl+Shift+L (filter by the active value, again to remove it) and Ctrl+\ (clear formatting), and
+  the menu items show them in `shortcut`. A right press first selects what it is
   on (a cell, a row or a column header), unless that is inside the selection. Runtime `wholeRows` and `wholeColumns`
   hide the column items on a row's menu and the row items on a column's (`"<-hidden": "#sheet.wholeColumns"`).
   The menu's `copy`, `cut` and `paste` use the system clipboard, and paste falls back to the sheet's own copy when
