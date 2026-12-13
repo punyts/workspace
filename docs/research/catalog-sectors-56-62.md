@@ -23,6 +23,7 @@ tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale b
 | securityGuard | security guard and patrol company | 561612 | LLC, corp | FIN CRM PEOPLE FIELD DOCS LOG +guardTour | `business.humanResources`, `business.payroll`, `common.place`, `common.agreement`, `business.invoice` | shift, post, postOrder, checkpoint, tourScan, incidentReport, credential | P2: guard licences, background checks, I-9 | 17,262 | 2 |
 | staffingAgency | temporary staffing and placement | 561320, 561311 | LLC, corp | FIN CRM PEOPLE DOCS MAIL +staffing | `business.customerRelationship`, `business.humanResources`, `business.payroll`, `business.workEffort`, `industry.professionalServices.rateCard` | jobOrder, candidate, submission, placement, assignment timesheet, bill/pay rate | P2: SSNs, I-9, FCRA background checks, E-Verify | 97,214 + 27,264 | 2 |
 | callCenter | call center and telephone answering service | 561422, 561421 | LLC, corp | FIN CRM PEOPLE DESK MAIL +contactCenter | `business.support`, `common.communication`, `business.customerRelationship`, `business.subscription` | callRecord, campaign, script, disposition, qaScore, clientAccount | P1: TCPA, call recording consent; P4 for medical answering | 12,350 + 3,270 | 2 |
+| contractPackager | Contract packager and kitter: packs, labels and assembles kits and displays for brands, with their materials | 561910 | LLC, S corp | FIN INV BUY CRM PEOPLE LOG +warehouseOps +productionPlanning +traceability +kitting | `business.inventory`, `business.product`, `business.order`, `business.shipment`, `manufacturing.productionRun` | client, clientMaterial, kitBom, packJob, unitCharge, labourStandard | P0; P2 payroll. FDA registration and lot records for food, drug and cosmetic packing (unverified per client) | 1,972 (CBP 2023 via aggregator) | 2 |
 | travelAgency | travel agency and tour operator | 561510, 561520 | sole, LLC | FIN CRM DOCS MAIL MKT +travelBooking | `industry.travel.reservation`, `industry.travel.fare`, `business.customerRelationship`, `business.invoice` | trip itinerary, supplierBooking, commission, traveller documents | P1: passport numbers sensitive, PCI, seller of travel registration (CA, FL, WA, HI) | 13,523 + 3,480 | 2 |
 | eventPlanner | event and wedding planner | 561920 | sole, LLC | FIN CRM WORK DOCS BOOK MAIL +eventPlanning | `common.event`, `business.project`, `business.budget`, `common.agreement`, `business.procurement` | vendorBooking, runOfShow, guest, seatingTable | P0 | 8,006 (561920; planners also coded 812990, unverified) | 2 |
 | wasteHauler | waste and recycling hauler (septic and portable toilet variant) | 562111, 562991 | LLC, corp | FIN CRM PEOPLE SUBS FIELD ASSET LOG +routeService | `business.subscription`, `common.asset`, `common.place`, `business.invoice`, `industry.travel.carrier` | container, stop, serviceEvent, weightTicket, disposalSite, driver file | P2: DOT driver files, drug and alcohol testing; state hauler permits | 10,929 + 4,547 | 2 |
@@ -367,6 +368,19 @@ reused by foodBank, homelessShelter, socialServices.
 - acknowledgements — worklist — has: business.fundraising.acknowledgements
 Models: existing `business.fundraising.*`; missing grant, inKindGift.
 
+### +kitting
+Runs a contract packager's jobs: each client's kits and their bills of materials, the client's materials on hand,
+pack jobs on the lines, labour against standards and the per-unit charges billed. Users: `contractPackager`.
+- clients — list report — missing
+- kit bills of materials — master-detail — has: `business.product.billOfMaterials`
+- client materials — list report — has: `business.inventory.stockList`
+- pack jobs — kanban — has: `industry.manufacturing.productionRun.runBoard`
+- labour against standard — analytical list — missing
+- unit charges — list report — missing
+
+Models: `business.product`, `business.inventory`, `manufacturing.productionRun`; missing client, clientMaterial,
+kitBom, packJob, unitCharge, labourStandard.
+
 ## Notes
 - Placed elsewhere: pharmacy (456110, 62,507 establishments, sector 44-45; P4 with DEA and state board rules) belongs to
   the retail sector's catalog and would reuse +patientChart and +claimsBilling; summer camps are 721214 (sector 72) and
@@ -397,6 +411,8 @@ Models: existing `business.fundraising.*`; missing grant, inKindGift.
   never keys.
 
 ## Sources
+- VantaInsights, 561910 page citing Census County Business Patterns 2023 (secondary, for `contractPackager` only), fetched
+  2026-12-12: https://vantainsights.com/industry/561910.md
 - BLS QCEW open data API, 2024 annual averages by industry, US private: `https://data.bls.gov/cew/data/api/2024/a/industry/<naics>.csv` (queried 2026-12-12 for every code above).
 - HIPAA and 42 CFR Part 2: [compliance.md](compliance.md); <https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-2>.
 - FERPA: <https://studentprivacy.ed.gov/ferpa>. COPPA: [compliance.md](compliance.md).

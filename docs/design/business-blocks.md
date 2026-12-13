@@ -29,11 +29,14 @@ Asked for on 2026-12-12: "I would like this to be comprehensive. That means more
 then a diagram "that shows the businesses, each as a card with some detail. Do the same for the apps, screens and
 components ... when you hover over a card, related cards, in any section are highlighted." Later: "Let's also stop
 selection on hover, only when you click to select", and "add the vertical layer" between industry and business; the industries were then made exactly the NAICS sectors, and technology businesses were added where NAICS places them
-(a hosting provider, a regional carrier, a cabling contractor, an electronics maker and an IT reseller).
+(a hosting provider, a regional carrier, a cabling contractor, an electronics maker and an IT reseller), then the
+manufacturing subsectors that had none, an electric co-op, a ferry operator, a fabless chip design firm and a contract
+packager. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
+business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 59 verticals, 191 businesses, 154 apps (17 shared, 137 industry), 796 screens (330 in the library, 348 from a new pattern, 118
+name 20 industries, 62 verticals, 203 businesses, 164 apps (17 shared, 147 industry), 823 screens (330 in the library, 349 from a new pattern, 144
 new) and 104 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker).
 
@@ -51,7 +54,8 @@ business in one by hand, from the industry apps it takes, and the build fails on
 scope a business part is named in (`industry.<vertical>.business.<name>`); NAICS subsectors were not used, since they
 group businesses by what they sell, which rarely changes the apps.
 `load` writes the six record maps into the local StateUI server's datasets (`catalog-industries`, `catalog-verticals`, `catalog-businesses`, `catalog-apps`,
-`catalog-screens`, `catalog-components`, model `catalog-card`). `app` writes the `catalog-diagram` app: one drawing in a `viewport`, as in the Magnetic editor, with the six layers side by side from industries to components; it pans by dragging and zooms by wheel, pinch or the toolbar. A press copies the card's record to `$.data.sel.current` (dataset `catalog-selection`, ephemeral); hovering does nothing. The drawer is a form linked to that record: a kind badge, the full name and detail line (`name` and `info`; `title` and `line1` are shortened to fit a card; screens and components store them only where shortened, and the `drawer` table writes the one to show to `$.data.sel.view`) and details, and the related lists; a `drawer` table hides the empty state or the selection, and the list of the record's own kind. One lookup table per section, run in the browser, sets each card's opacity and outline from the selection and marks the industries, verticals, businesses and apps the selection involves (`picked`), which the side panel lists; the panel closes from its header and reopens from the toolbar, and selecting a card opens it. Those fields are ephemeral paths of the app, so they are shared and never stored. Escape or Clear selection clears it. Each card holds only its direct links: the industries it serves (`inds`), a business's vertical (`vert`), a business's or vertical's apps, a screen's apps and
+`catalog-screens`, `catalog-components`, model `catalog-card`). `app` writes the `catalog-diagram` app: one drawing in a `viewport`, as in the Magnetic editor, with the six layers side by side from industries to components; it pans by dragging and zooms by wheel, pinch or the toolbar. A press copies the card's record to `$.data.sel.current` (dataset `catalog-selection`, ephemeral); hovering does nothing. The drawer is a form linked to that record: a kind badge, the full name and detail line (`name` and `info`; `title` and `line1` are shortened to fit a card; screens and components store them only where shortened and store no kind label, and the `drawer` table writes the
+name, detail and kind label to show to `$.data.sel.view`, which keeps the data under the 512 KB limit) and details, and the related lists; a `drawer` table hides the empty state or the selection, and the list of the record's own kind. One lookup table per section, run in the browser, sets each card's opacity and outline from the selection and marks the industries, verticals, businesses and apps the selection involves (`picked`), which the side panel lists; the panel closes from its header and reopens from the toolbar, and selecting a card opens it. Those fields are ephemeral paths of the app, so they are shared and never stored. Escape or Clear selection clears it. Each card holds only its direct links: the industries it serves (`inds`), a business's vertical (`vert`), a business's or vertical's apps, a screen's apps and
 components, a component's apps. Links through a business or a vertical compare its apps with `matches` against a pattern of short
 app refs, since the expression language has no list intersection.
 

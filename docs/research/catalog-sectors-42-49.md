@@ -57,6 +57,7 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | towingCompany | Towing and roadside service with an impound lot | 488410 | sole, LLC, S corp | FIN CRM PEOPLE ASSET LOG +dispatch +impoundLot +fleetCompliance | `business.shipment`, `common.asset`, `common.place`, `travel.carrier` | *towJob*, *motorClubCall*, *impoundRecord*, *storageFee*, *lienNotice* | P1; P2 with CDL drivers. State towing and storage rate rules, lien sale procedures | 10,667 | 2 |
 | taxiFleet | Taxi or car service fleet that dispatches or leases vehicles to drivers | 485310 | LLC, S corp, coop | FIN CRM PEOPLE ASSET LOG +rideDispatch | `travel.carrier`, `travel.fare`, `travel.reservation`, `common.asset` | *ride*, *driverShift*, *driverLease*, *fareMeterReading*, *permit* | P1; P2 with background checks (FCRA). Local medallions and permits, ADA | 3,092 | 3 |
 | limoAndCharter | Limousine, charter bus and sightseeing operator | 485320, 485510, 487110, 487210 | sole, LLC, S corp | FIN CRM PEOPLE ASSET LOG DOCS +charterBooking +fleetCompliance | `travel.carrier`, `travel.reservation`, `travel.fare`, `business.invoice`, `common.asset` | *tripQuote*, *charterTrip*, *farmOut*, *chauffeurAssignment*, *gratuity* | P2 for buses (passenger carrier rules, CDL drug testing); P1 for limousines | 9,312 | 2 |
+| ferryOperator | Small ferry or water taxi: scheduled sailings for passengers and vehicles | 483114, 483212 | LLC, S corp, district | FIN POS CRM PEOPLE ASSET LOG DOCS +sailings +fleetCompliance | `travel.carrier`, `travel.reservation`, `travel.fare`, `common.asset`, `business.invoice` | *sailing*, *vesselDeck*, *passengerManifest*, *crewCredential*, *vesselInspection* | P1 (passenger names on manifests); USCG inspection, crew credentials and drug testing (unverified detail) | 496 (197 + 299, CBP 2023 via aggregator, not QCEW) | 3 |
 | schoolBusContractor | School bus and student transport contractor | 485410 | LLC, S corp, C corp | FIN PEOPLE ASSET LOG +busRoutes +fleetCompliance | `travel.route`, `education.student`, `education.enrolment`, `common.asset` | *routeStop*, *rider*, *routeRun*, *districtContract*, *preTripInspection* | P2. Student records under the district's FERPA terms (minors), CDL drug testing, state school bus rules | 4,214 (includes employee buses) | 3 |
 | airCharter | Air charter and air taxi operator, with FBO services | 481211, 481219 (488119 FBO) | LLC, S corp | FIN CRM PEOPLE ASSET LOG DOCS +flightOps +charterBooking | `travel.carrier`, `travel.reservation`, `common.asset` | *aircraft*, *flightLeg*, *crewDutyPeriod*, *maintenanceItem*, *squawk*, *flightRelease* | P2. FAA Part 135 duty and maintenance records, 14 CFR 120 drug testing, pilot medicals | 4,042 | 3 |
 | marina | Marina with slips, dry storage, fuel dock, rentals and boat service | 713930 | sole, LLC, S corp | FIN POS CRM PEOPLE ASSET BOOK DOCS +slipRentals +rentalCounter +repairTicket | `retail.pointOfSale`, `realEstate.lease`, `common.place`, `common.asset`, `software.betaProgram` (waitlist) | *slip*, *vessel*, *slipContract*, *launchRequest*, *utilityReading* | P0; P2 payroll. Fuel dock spill rules, marina lien laws (unverified detail) | 4,035 | 3 |
@@ -532,6 +533,19 @@ customer's equipment, their renewal dates and quotes, and the deal registrations
 Models: `common.agreement`, `common.asset`, `business.subscription`; missing *dealRegistration*, *vendorProgram*,
 *serialEntitlement*.
 
+### +sailings
+Sells and runs a ferry's scheduled sailings: the timetable, tickets by sailing against passenger and vehicle deck
+space, the passenger manifest, crew on each sailing and vessel inspections. Users: `ferryOperator`.
+- timetable — calendar — missing
+- book a sailing — booking — missing
+- sailing load — overview — missing
+- passenger manifest — list report — missing
+- crew assignments — list report — missing
+- vessels and inspections — list report — has: `common.asset.register`
+
+Models: `travel.carrier`, `travel.reservation`, `travel.fare`, `common.asset`; missing *sailing*, *vesselDeck*,
+*passengerManifest*, *crewCredential*, *vesselInspection*.
+
 ## Notes
 - Counts: 36 businesses, 25 industry apps. The table merges 6-digit industries where the software is the same:
   specialty food markets into groceryStore, gas stations into convenienceStore, beer and wine distributors into
@@ -564,6 +578,8 @@ Models: `common.agreement`, `common.asset`, `business.subscription`; missing *de
 - FSMA 204 traceability compliance dates were extended after January 2026 (unverified final date).
 
 ## Sources
+- VantaInsights, 483114 and 483212 pages citing Census County Business Patterns 2023 (secondary), fetched 2026-12-12:
+  https://vantainsights.com/industry/483114.md, https://vantainsights.com/industry/483212.md
 - VantaInsights, 423430 page citing Census County Business Patterns 2023 (secondary), fetched 2026-12-12:
   https://vantainsights.com/industry/423430.md
 - BLS QCEW open data, 2023 annual averages by NAICS industry, US private ownership:

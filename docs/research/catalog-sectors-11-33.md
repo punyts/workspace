@@ -37,6 +37,7 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | aggregateQuarry | Sand, gravel and crushed stone quarry with scale house | 212321, 212319 | LLC, S corp, family | FIN INV PEOPLE ASSET LOG CRM +scaleTickets +safety | `business.inventory`, `business.product`, `business.pricing`, `business.invoice`, `common.asset`, `science.sample`, `science.earth.borehole` | *loadTicket*, *truck*, *hauler*, *stockpile*, *stockpileSurvey*, *gradationTest* | P0; P2 payroll. MSHA Part 46 training and Part 50 reports, scale certification, reclamation and stormwater permits | 3,500 crushed stone quarries, 1,400 companies (2025); 6,324 sand and gravel pits, 3,100 companies (2023) | 2 |
 | oilGasOperator | Small independent oil and gas operator | 211120, 213112 | LLC, partner, S corp | FIN ASSET LOG DOCS FIELD +wellBook +revenueDistribution | `common.asset` (wells, equipment), `common.agreement` (leases), `common.place`, `business.accounting`, `business.payment`, `science.measurement` | *well*, *lease*, *divisionOrder*, *ownerInterest*, *productionReading*, *runTicket*, *jointInterestBill*, *revenueRun* | P1 (royalty owner tax IDs); P2 payroll. State production reports, severance tax, owner payment statutes, 1099s | about 9,000 independents (IPAA); about 12,000 producers (EIA 2025) | 3 |
 | waterUtility | Small water or sewer system (district, mutual or private) | 221310, 221320 | district, mutual, coop, LLC | FIN CRM FIELD ASSET LOG MAIL DESK +meterBilling | `common.asset`, `common.place`, `business.invoice`, `business.payment`, `business.customerRelationship`, `science.sample`, `science.measurement` | *serviceLocation*, *meter*, *meterRead*, *readRoute*, *rateSchedule*, *utilityBill*, *shutoffNotice*, *serviceLine* | P1 (customer accounts). SDWA monitoring, annual Consumer Confidence Report, operator certification, lead service line inventory, PUC rates if private | about 52,000 community water systems (older EPA count), about 83% serve 3,300 or fewer | 3 |
+| electricCoop | Electric cooperative or small municipal power utility: distribution lines, meters, outages and member billing | 221122 | coop, district | FIN CRM FIELD ASSET LOG MAIL DESK +meterBilling +outageManagement +meetings | `common.asset`, `common.place`, `business.invoice`, `business.payment`, `business.customerRelationship`, `business.workEffort` | *serviceLocation*, *meter*, *meterRead*, *rateSchedule*, *utilityBill*, *outage*, *outageCall*, *restorationJob*, *feeder*, *capitalCredit* | P1 (member accounts; P2 with payroll). State commission or board rate rules, NERC only for bulk systems, OSHA line work (unverified detail) | 8,183 (221122, all distribution establishments; co-ops and municipal systems alone unverified) | 3 |
 | solarInstaller | Residential and small commercial solar and battery installer | 238210, 238220 | LLC, S corp | FIN CRM WORK FIELD INV DOCS PEOPLE +estimating +interconnection +safety | `business.customerRelationship`, `business.pricing`, `business.project`, `business.inventory`, `common.agreement`, `industry.publicSector.permit`, `industry.construction.inspection` | *siteSurvey*, *systemDesign*, *interconnectionApplication*, *incentiveClaim*, *serialRegister* (panels, inverters) | P0; P2 payroll. Electrical licence, permits and inspections, utility interconnection, consumer financing disclosures (unverified) | about 11,000 installer businesses (IBISWorld 2026, unverified) | 2 |
 | electrician | Electrical contractor (service and new work) | 238210 | sole, LLC, S corp | FIN CRM FIELD WORK INV BOOK DOCS SUBS PEOPLE +pricebook +estimating | `business.workEffort`, `business.invoice`, `business.inventory`, `business.customerRelationship`, `business.subscription`, `industry.publicSector.permit` | *serviceVisit*, *crew*, *route* (in *`business.fieldService`*), *pricebookTask*, *maintenancePlanVisit* | P0; P2 payroll. State licence, permits, OSHA electrical safety | about 115,600 entities (naics.com, undated) | 1 |
 | cablingContractor | Low-voltage and network cabling contractor: data, fibre, security and AV wiring | 238210 | sole, LLC, S corp | FIN CRM FIELD WORK INV DOCS PEOPLE +estimating +jobCosting +cablePlant | `business.workEffort`, `business.invoice`, `business.inventory`, `business.customerRelationship`, `common.place`, `common.document` | *cableRun*, *testResult*, *termination*, *labelScheme*, *serviceVisit* (in *`business.fieldService`*) | P0; P2 payroll. State low-voltage licence where one is required (unverified by state) | 83,342 (238210, all electrical contractors, CBP 2023 via aggregator; the cabling share is unknown) | 2 |
@@ -53,7 +54,15 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | craftDistillery | Craft distillery with tasting room | 312140 | LLC, S corp | FIN INV BUY POS CRM SHOP PEOPLE LOG BOOK +formulation +cellar +excise | `business.inventory`, `business.procurement`, `industry.retail.pointOfSale`, `manufacturing.productionRun` | *vessel*, *barrel*, *gauge* (proof gallons), *spiritLot*, *bottlingRun*, *exciseReport* | P0; P2 payroll. TTB DSP permit, monthly production, storage and processing reports, excise, labels, three-tier | about 2,700 (ACSA 2022); fell about 25% to Aug 2025 (total unverified) | 2 |
 | apparelMaker | Small apparel and textile maker (cut and sew, private label, print on demand) | 315, 3149 | sole, LLC | FIN INV BUY SHOP CRM PEOPLE +productionPlanning +proofing | `business.product` (`variant` for size and colour), `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun` | *techPack*, *cutTicket*, *sizeRun*, *contractorBundle*, *fabricRoll* | P0; P2 payroll. FTC textile and care labels, CPSIA for children's wear, California garment piece-rate law | unverified | 2 |
 | electronicsMaker | Small electronics maker: circuit boards, devices and instruments, built to order or as its own products | 334418, 334419, 334290, 334513 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP DESK ASSET +productionPlanning +shopFloor +quality +deviceRegistry | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset` | *serialUnit*, *firmwareRelease*, *testRecord*, *rma*, *productCertification*, *componentLifecycle* | P0; P2 payroll. FCC equipment authorization for radio and digital devices (unverified detail); defence work as for machineShop | 3,163 (861 + 1,081 + 332 + 889 across the four codes, CBP 2023 via aggregator) | 2 |
+| contractAssembler | Contract manufacturer: box build, cable harnesses and electromechanical assembly for other companies' products | by product (333, 334418, 335) | LLC, S corp | FIN INV BUY CRM PEOPLE ASSET DESK +jobQuoting +productionPlanning +shopFloor +quality +engineeringChanges +deviceRegistry | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset` | *customerConsignment*, *engineeringChange*, *serialUnit*, *workInstruction* | P0; P2 payroll. ISO 9001, ISO 13485 for medical work, IPC/WHMA-A-620 for harnesses (customer demand); defence work as for machineShop | unverified: classified by product, so no code counts it | 2 |
+| machineryBuilder | Custom machinery builder or automation integrator: special machines, conveyors, robot cells, installed and commissioned at the customer | 333249, 333999 | LLC, S corp | FIN INV BUY CRM PEOPLE DOCS WORK ASSET DESK +jobQuoting +productionPlanning +shopFloor +engineeringChanges | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `business.workEffort`, `common.document` | *engineeringChange*, *drawingRevision*, *acceptanceTest*, *punchItem*, *commissioning* | P0; P2 payroll. Machinery safety (OSHA, ANSI B11, RIA R15.06 for robot cells, unverified detail) | 2,942 (1,516 + 1,426) | 2 |
+| panelBuilder | Control panel builder: industrial control and switchgear panels built to drawings, often with a UL 508A label | 335313, 335314 | LLC, S corp | FIN INV BUY CRM PEOPLE DOCS +jobQuoting +productionPlanning +quality +engineeringChanges | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.document` | *engineeringChange*, *drawingRevision*, *ul508aLabel*, *sccrCalculation* | P0; P2 payroll. UL 508A shop listing and label control (unverified detail) | 1,153 (449 + 704) | 2 |
+| specialtyVehicleBuilder | Builder of boats, trailers, truck bodies and vehicle upfits, built to order and sold direct or through dealers | 336612, 336212, 336214, 336211 | LLC, S corp | FIN INV BUY CRM PEOPLE SHOP DOCS WORK +productionPlanning +shopFloor +engineeringChanges +buildToOrder | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `business.order`, `common.asset` | *buildSheet*, *optionRule*, *hullOrVin*, *originCertificate*, *dealer*, *warrantyRegistration* | P0; P2 payroll. NHTSA manufacturer rules, VINs and recalls for trailers and bodies; USCG hull numbers and capacity labels for boats (unverified detail) | 3,058 (930 + 569 + 704 + 855) | 2 |
 | furnitureMaker | Furniture and cabinet maker (custom and small batch) | 337110, 337122 | sole, LLC, S corp | FIN INV BUY CRM SHOP WORK PEOPLE DOCS +jobQuoting +productionPlanning +proofing | `business.product` (`component` as BOM), `business.inventory`, `manufacturing.routing`, `manufacturing.productionRun`, `business.project`, `business.order` | *cutList*, *sheetNest*, *finishSpec*, *installVisit* | P0; P2 payroll. TSCA Title VI formaldehyde, CPSC tip-over rule for clothing storage, CPSIA for children's furniture | unverified | 2 |
+| plasticsMolder | Plastics molder or fabricator: injection, extrusion, thermoforming and machined plastic parts to customer order | 326199, 326121 | LLC, S corp | FIN INV BUY CRM PEOPLE ASSET LOG +jobQuoting +productionPlanning +shopFloor +quality +toolingRegister | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset`, `science.measurement` | *tool* (mold), *toolOwner*, *cycleCount*, *resinLot*, *processSheet*, *firstArticle* | P0; P2 payroll. ISO 9001 or IATF 16949 as customer demand; FDA for medical and food-contact parts (unverified detail) | 5,881 (5,546 + 335) | 2 |
+| foundry | Small metal foundry: iron, aluminium and bronze castings from customer patterns | 331511, 331524, 331529 | LLC, S corp, family | FIN INV BUY CRM PEOPLE ASSET LOG +jobQuoting +productionPlanning +shopFloor +quality +toolingRegister +meltLog +safety | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset`, `science.measurement`, `science.sample` | *tool* (pattern, core box), *heat*, *chargeLine*, *chemistryResult*, *testBar*, *materialCert* | P0; P2 payroll. OSHA silica and metal fume rules, air permits (unverified detail) | 770 (269 + 261 + 240) | 3 |
+| countertopFabricator | Stone and quartz countertop fabricator: slab yard, templating, cutting and install | 327991 | sole, LLC, S corp | FIN CRM BOOK FIELD INV DOCS PEOPLE +estimating +slabYard | `business.inventory`, `business.workEffort`, `business.customerRelationship`, `common.place`, `common.document` | *slab*, *slabHold*, *remnant*, *templateVisit*, *layout*, *serviceVisit* (in *`business.fieldService`*) | P0; P2 payroll. OSHA respirable crystalline silica rule for engineered stone (unverified detail) | 2,163 (327991, all cut stone) | 2 |
+| sawmill | Sawmill and planing mill: logs bought by scale, sawn, dried and sold as graded lumber | 321113, 321912 | family, LLC, S corp | FIN INV CRM PEOPLE ASSET LOG SHOP +scaleTickets +productionPlanning +lumberTally +safety | `business.inventory`, `business.order`, `business.shipment`, `manufacturing.productionRun`, `common.asset` | *logDeck*, *scaleTicket*, *kilnCharge*, *lumberTally*, *grade*, *timberTract* | P0; P2 payroll. OSHA sawmill standard, grading agency stamps (unverified detail) | 3,399 (2,691 + 708) | 2 |
 | printShop | Commercial print, sign and screen-print shop | 323111, 323113, 339950 | sole, LLC, S corp | FIN INV BUY CRM SHOP PEOPLE +jobQuoting +productionPlanning +proofing | `business.product`, `business.pricing`, `business.order`, `business.inventory`, `manufacturing.workCenter`, `manufacturing.productionRun`, `common.media` | *printSpec* (stock, size, colours, finishing), *proof*, *artFile*, *pressRun*, *installVisit* | P0; P2 payroll. Few: state sign permits for installers, copyright on artwork (warnings) | unverified | 2 |
 | smallBatchMaker | Small-batch consumer goods maker: soap, cosmetics, candles | 325611, 325620, 339999 | sole, LLC | FIN INV BUY SHOP POS CRM +formulation +traceability | `business.product`, `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun`, `science.chemistry.compound` | *formula*, *formulaLine*, *batchTicket*, *ingredientDeclaration*, *adverseEventReport*, *`business.inventory.inventoryLot`* | P0. MoCRA registration, product listing and adverse event records for cosmetics; true soap exempt; candle labelling (unverified) | unverified | 2 |
 
@@ -505,6 +514,96 @@ returns and repairs, and the certifications each product holds. Users: `electron
 Models: `common.asset`, `business.product` (component as BOM), `business.support`; missing *serialUnit*,
 *firmwareRelease*, *testRecord*, *rma*, *productCertification*, *componentLifecycle*.
 
+### +outageManagement
+Runs outages on a power distribution system: outage calls by meter, the outage map, crews and restoration jobs, and
+the reliability measures reported to the board or commission. Users: `electricCoop`.
+- outage map — map — has: `common.place.placeMap`
+- outage calls — worklist — has: `business.support.caseQueue`
+- restoration jobs — kanban — has: `business.workEffort.taskBoard`
+- crews on call — calendar — missing
+- feeders and devices — hierarchy view — has: `universal.relationship.relationshipGraph`
+- reliability (SAIDI, SAIFI) — overview — missing
+
+Models: `common.place`, `common.asset`, `business.workEffort`, `business.support`; missing *outage*, *outageCall*,
+*restorationJob*, *feeder*.
+
+### +engineeringChanges
+Keeps a build-to-print shop's engineering: drawings and their revisions, engineering changes against a bill of
+materials, factory and site acceptance tests, and the punch list at commissioning. Users: `machineryBuilder`,
+`panelBuilder`, `specialtyVehicleBuilder`, `contractAssembler`.
+- drawings — document view — has: `common.document.library`
+- revision compare — document view — has: `common.document.compare`
+- engineering changes — kanban — missing
+- bill of materials — master-detail — has: `business.product.billOfMaterials`
+- acceptance tests — task list — missing
+- commissioning punch list — task list — has: `business.workEffort.taskBoard`
+
+Models: `common.document`, `business.product` (component as BOM), `business.workEffort`; missing *engineeringChange*,
+*drawingRevision*, *acceptanceTest*, *punchItem*.
+
+### +buildToOrder
+Sells and builds configured vehicles and boats: the options and rules a build may take, the build sheet sent to the
+floor, serial or hull numbers and certificates of origin, dealer orders and warranty registrations. Users:
+`specialtyVehicleBuilder`.
+- configure a build — wizard — has: `universal.composed.wizard`
+- options and rules — master-detail — has: `business.product.variantMatrix`
+- build orders — kanban — has: `business.order.ordersBoard`
+- build sheet — document view — missing
+- units and certificates — list report — has: `common.asset.register`
+- dealer orders — list report — missing
+- warranty registrations — list report — missing
+
+Models: `business.product`, `business.order`, `common.asset`; missing *buildSheet*, *optionRule*, *hullOrVin*,
+*originCertificate*, *dealer*, *warrantyRegistration*.
+
+### +toolingRegister
+Keeps the tools a molder or foundry runs: molds, dies, patterns and core boxes, who owns each, where it is, its cycle
+or shot count against its life, and its maintenance. Users: `plasticsMolder`, `foundry`.
+- tools — list report — has: `common.asset.register`
+- tool page — object page — pattern: objectPage (history from `common.asset.assetHistory`)
+- tool locations — list report — has: `common.place.floorPlan`
+- maintenance due — worklist — missing
+- cycle counts — analytical list — missing
+
+Models: `common.asset`, `common.place`; missing *tool*, *toolOwner*, *cycleCount*, *toolMaintenance*.
+
+### +meltLog
+Records a foundry's heats: the charge, the chemistry before the pour, pour temperatures, test bars and the material
+certificates sent with castings. Users: `foundry`.
+- heats — list report — has: `industry.manufacturing.productionRun.runList`
+- heat entry — transaction entry — missing
+- chemistry trend — analytical list — has: `industry.manufacturing.qualityInspection.controlChart`
+- test bars — list report — has: `industry.manufacturing.qualityInspection.resultList`
+- material certificates — document view — missing
+
+Models: `manufacturing.productionRun`, `manufacturing.qualityInspection`, `science.sample`; missing *heat*,
+*chargeLine*, *chemistryResult*, *testBar*, *materialCert*.
+
+### +slabYard
+Runs a countertop fabricator's yard and jobs: slabs by lot with photos, slabs held for customers, remnants, templating
+visits, layouts and the install schedule. Users: `countertopFabricator`.
+- slabs — card list — has: `business.product.catalogGrid`
+- slab holds — list report — missing
+- remnants — list report — has: `business.inventory.stockList`
+- templating and installs — calendar — missing
+- jobs — kanban — has: `business.workEffort.taskBoard`
+- layout — document view — has: `common.document.library`
+
+Models: `business.inventory`, `business.workEffort`, `common.document`; missing *slab*, *slabHold*, *remnant*,
+*templateVisit*, *layout*.
+
+### +lumberTally
+Follows lumber through a sawmill: log decks by species, yield per run, kiln charges, grade tallies and the tally sheet
+sent with each order. Users: `sawmill`.
+- log decks — list report — has: `business.inventory.stockList`
+- sawing runs — list report — has: `industry.manufacturing.productionRun.runList`
+- kiln charges — kanban — has: `industry.manufacturing.productionRun.runBoard`
+- grade tally — transaction entry — missing
+- tally sheet — document view — missing
+- yield by species — analytical list — missing
+
+Models: `business.inventory`, `manufacturing.productionRun`; missing *logDeck*, *kilnCharge*, *lumberTally*, *grade*.
+
 ## Notes
 - Overlaps with businesses.md: `remodeler` is its general contractor and `mixedFarm` its farm; this catalog keeps their
   apps and missing models. Its WORK-plus-estimating "job costing" and "billing" apps are named here `+jobCosting` and
@@ -529,10 +628,20 @@ Models: `common.asset`, `business.product` (component as BOM), `business.support
 - Technology here (added 2026-12-12): `cablingContractor` shares 238210 with `electrician` and its count includes
   every electrical contractor; `electronicsMaker` reuses the machine shop's production apps and adds
   `+deviceRegistry` for units in the field.
+- Manufacturing coverage (added 2026-12-12): each of the 21 manufacturing subsectors has a business except 313
+  (textile mills), 316 (leather), 322 (paper), 324 (petroleum) and 331's mills, which are mostly large plants, and
+  334413 (semiconductor fabs), whose production systems no canned business replaces. Chip design without a fab is
+  `chipDesignFirm` in sector 54. Precast concrete (327390, 1,821) is a variant of `plasticsMolder` with forms as tools
+  and site deliveries as in `aggregateQuarry`. `contractAssembler` has no count: NAICS classes contract
+  manufacturers by what they make.
+- `electricCoop` shares `+meterBilling` with `waterUtility` and takes `+meetings` for the annual meeting and board
+  elections; capital credits are its missing model.
 
 ## Sources
 - VantaInsights industry pages citing Census County Business Patterns 2023 (secondary), fetched 2026-12-12 at
-  `https://vantainsights.com/industry/<code>.md` for 238210, 334418, 334419, 334290, 334513.
+  `https://vantainsights.com/industry/<code>.md` for 238210, 334418, 334419, 334290, 334513, 221122, 321113,
+  321912, 326121, 326199, 327390, 327991, 331511, 331524, 331529, 333249, 333999, 335313, 335314, 336211, 336212,
+  336214, 336612, 334413.
 - USDA NASS, 2022 Census of Agriculture, US tables: https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Volume_1,_Chapter_1_US/
 - USDA NASS, 2022 Census dairy highlights: https://data-origin.nass.usda.gov/Publications/Highlights/2024/Census22_HL_Dairy.pdf
 - Agri-Pulse, dairy farms 2017 to 2022: https://agri-pulse.com/articles/20653-nearly-four-of-ten-dairy-farms-disappeared-in-five-years

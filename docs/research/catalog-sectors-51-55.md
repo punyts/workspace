@@ -47,6 +47,7 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `titleCompany` | Title, escrow and settlement company, including notaries: title search, closing, escrow disbursement | 541191, 541120 | solo small ent | FIN CRM DOCS LOG MAIL +closings +trust | `industry.realEstate.property`, `common.agreement`, `common.document`, `business.payment` | titleOrder, titleCommitment, curativeItem, settlementStatement, wireInstruction, recording, notarialAct | P2 (escrow trust reconciliation, GLBA, RESPA, wire fraud controls, notary journal rules by state) | 9,825 (541191); notaries unverified | 3 |
 | `architectureFirm` | Architecture firm: design projects by phase, fees by phase, drawings, RFIs and submittals | 541310, 541320 | solo small ent | FIN CRM WORK DOCS PEOPLE +engagements +designProjects | `industry.professionalServices`, `business.project`, `business.workEffort`, `industry.construction` (inspection, changeOrder) | projectPhase, drawingSheet, sheetRevision, rfi, submittal, transmittal | P0 (licensure as a credential) | 22,805 (541310) | 2 |
 | `engineeringFirm` | Engineering or surveying firm: civil, structural or MEP design, field surveys, stamped deliverables | 541330, 541370 | solo small ent | FIN CRM WORK DOCS PEOPLE FIELD +engagements +designProjects | `industry.professionalServices`, `business.project`, `industry.construction`, `common.place` | projectPhase, drawingSheet, rfi, submittal, surveyPoint, plat | P0 (PE and surveyor licensure, seals) | 63,233 (541330); 7,288 (541370) | 2 |
+| `chipDesignFirm` | Fabless chip design firm: designs chips and IP blocks and has them made by a foundry | 541330, 541512 (design-only firms; many report 334413, unverified) | small ent | FIN CRM WORK DOCS PEOPLE SUBS +engagements +designProjects +tapeouts | `industry.professionalServices`, `business.project`, `common.agreement`, `common.document`, `science.measurement` | tapeout, shuttleBooking, ipLicence, waferLot, bringUpResult | P2 (EAR export controls on design data and tools; ITAR for defence parts, unverified detail) | unverified (a small part of 541330's 63,233) | 3 |
 | `homeInspector` | Home or building inspector: books inspections, inspects on site, delivers a photo report | 541350 | solo small | BOOK FIELD DOCS FIN CRM +inspectionReports | `industry.construction.inspection`, `industry.publicSector.inspection`, `common.media`, `common.agreement` | inspectionFinding, reportTemplate, preInspectionAgreement | P0 (state licensing in many states, unverified) | 7,496 | 2 |
 | `marketingAgency` | Marketing, advertising or PR agency: client campaigns, content, approvals, reports | 541810, 541820, 541613 | solo small ent | CRM WORK DOCS FIN PEOPLE MKT MAIL +engagements +clientCampaigns | `business.marketing`, `industry.professionalServices`, `business.project`, `common.media` | brief, creativeAsset, mediaPlan, insertionOrder, clientReport | P1 (processes clients' contact lists: CAN-SPAM, TCPA, GDPR processor terms) | 76,416 (three codes) | 1 |
 | `managementConsultancy` | Management or HR consultancy: proposals, engagements, staffing, deliverables | 541611, 541612, 541618 | solo small ent | CRM WORK DOCS FIN PEOPLE MAIL +engagements | `industry.professionalServices` (all three), `business.project`, `business.workEffort`, `business.invoice` | proposal, changeRequest, engagementBudget | P0 | 104,494 (541611) | 1 |
@@ -57,7 +58,7 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `vetClinic` | Veterinary clinic: appointments, patient records, treatments, pharmacy and controlled drugs | 541940 | solo small ent | FIN INV POS CRM PEOPLE BOOK LOG DOCS MAIL +vetChart | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `personal.pets`, `personal.health`, `business.inventory` | animalPatient, soapNote, prescription, controlledSubstanceEntry, vaccineCertificate, treatmentEstimate | P1 (DEA records and biennial inventory, state records retention; not HIPAA) | 34,296 | 2 |
 | `holdingCompany` | Holding company with subsidiaries: entities, ownership, intercompany and consolidated statements | 551112, 551114 | small ent | FIN PEOPLE DOCS +consolidation | `business.accounting`, `common.party` (partyRelationship, enterpriseParty), `universal.quantity` (exchangeRate), `business.budget` | legalEntity, ownershipStake, intercompanyTransaction, eliminationRule, consolidationRun, allocationRule | P1 | 6,582 (551112); 42,331 (551114) | 2 |
 
-36 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
+37 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
 already holds `industry.professionalServices` and `industry.realEstate`, and they run on P0 or P1 (the brokerage holding
 earnest money needs `+trust` and P2). The law firm, property manager, insurance agency and tax firms are common and well
@@ -217,6 +218,19 @@ trouble tickets against a circuit. Users: `regionalCarrier`.
 
 Models: `common.asset`, `business.order`, `business.support`, `common.agreement`, `common.place`; missing circuit,
 circuitPath, telephoneNumber, portRequest, cpniAccess.
+
+### +tapeouts
+Takes a fabless firm's designs to silicon: the tape-out schedule, shuttle and wafer bookings with foundries, the IP it
+licenses in and out, wafer and die lots received, and bring-up and test results. Users: `chipDesignFirm`.
+- tape-out schedule — gantt — has: `business.workEffort.gantt`
+- shuttle and wafer bookings — list report — missing
+- IP licences — list report — has: `common.agreement.agreementsList`
+- wafer and die lots — list report — missing
+- bring-up results — analytical list — has: `science.measurement.seriesTable`
+- design files — document view — has: `common.document.library`
+
+Models: `business.project`, `common.agreement`, `common.document`, `science.measurement`; missing tapeout,
+shuttleBooking, ipLicence, waferLot, bringUpResult.
 
 ### +policyAdmin
 Agency management: clients and households, policies across carriers, quotes marketed to carriers, renewals,
@@ -640,7 +654,7 @@ microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate
 ## Sources
 - Establishment counts: VantaInsights industry pages, each citing US Census County Business Patterns 2023
   (secondary; one page is marked AI-drafted), fetched 2026-12-12 at `https://vantainsights.com/industry/<code>.md` for
-  511110, 511120, 511130, 511210, 512110, 512240, 517311, 517919, 518210, 519130, 517312, 522110, 522130, 522291, 522310,
+  511110, 511120, 511130, 511210, 512110, 512240, 517311, 517919, 518210, 519130, 517312, 541330, 522110, 522130, 522291, 522310,
   522390, 523120, 523920, 523930, 524210, 524291, 531110, 531120, 531130, 531210, 531390, 532111, 532289, 532310,
   532412, 532490, 541110, 541191, 541211, 541213, 541214, 541219, 541310, 541330, 541350, 541370, 541380, 541410,
   541430, 541511, 541512, 541611, 541613, 541715, 541810, 541820, 541921, 541922, 541930, 541940, 541990, 551112,

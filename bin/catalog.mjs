@@ -60,8 +60,10 @@ const VERTICALS = {
     'Commercial and civil': ['commercialBuilder', 'siteContractor'],
     'Food and drink makers': ['brewery', 'craftDistillery', 'foodManufacturer', 'smallBatchMaker'],
     'Job shops': ['machineShop', 'electronicsMaker', 'printShop', 'furnitureMaker', 'apparelMaker'],
+    'Materials plants': ['plasticsMolder', 'foundry', 'sawmill', 'countertopFabricator'],
+    'Equipment builders': ['machineryBuilder', 'panelBuilder', 'specialtyVehicleBuilder', 'contractAssembler'],
     'Extraction': ['aggregateQuarry', 'oilGasOperator'],
-    'Utilities': ['waterUtility'],
+    'Utilities': ['waterUtility', 'electricCoop'],
     'Online selling': ['onlineStore'],
     'Studios and gyms': ['fitnessStudio', 'gym'],
     'Venues and events': ['familyEntertainmentCenter', 'eventOrganizer', 'musicVenue', 'bowlingCenter'],
@@ -73,7 +75,7 @@ const VERTICALS = {
     'Vehicles and parts': ['vehicleDealer', 'autoPartsStore'],
     'Pharmacy': ['pharmacy'],
     'Freight': ['freightBroker', 'truckingCompany'],
-    'Passenger transport': ['limoAndCharter', 'airCharter', 'schoolBusContractor', 'taxiFleet'],
+    'Passenger transport': ['limoAndCharter', 'ferryOperator', 'airCharter', 'schoolBusContractor', 'taxiFleet'],
     'Moving and towing': ['movingCompany', 'towingCompany'],
     'Delivery and fulfilment': ['courierDelivery', 'warehouse3pl'],
     'Distribution': ['foodDistributor', 'durableGoodsDistributor', 'medicalSupplyDistributor', 'itReseller'],
@@ -86,7 +88,7 @@ const VERTICALS = {
     'Libraries': ['publicLibrary'],
     'Agencies and consultancies': ['freelanceDesigner', 'managementConsultancy', 'marketingAgency', 'webAgency', 'translationAgency', 'photoStudio', 'itServicesMsp'],
     'Accounting': ['cpaFirm', 'bookkeepingTaxFirm'],
-    'Design and engineering': ['architectureFirm', 'engineeringFirm', 'interiorDesigner', 'homeInspector'],
+    'Design and engineering': ['architectureFirm', 'engineeringFirm', 'chipDesignFirm', 'interiorDesigner', 'homeInspector'],
     'Legal and title': ['lawFirm', 'titleCompany'],
     'Labs and veterinary': ['testingLab', 'vetClinic'],
     'Property': ['landlord', 'propertyManager', 'realEstateBrokerage'],
@@ -107,6 +109,7 @@ const VERTICALS = {
     'Funeral': ['funeralHome'],
     'Route services': ['cleaningService', 'junkRemoval', 'landscaping', 'pestControl', 'poolService', 'documentShredding', 'wasteHauler'],
     'Staffing and security': ['securityGuard', 'staffingAgency', 'callCenter'],
+    'Contract packing': ['contractPackager'],
     'Planning and travel': ['eventPlanner', 'travelAgency'],
     'Restaurants and bars': ['cafeCoffeeShop', 'quickServiceRestaurant', 'fullServiceRestaurant', 'foodTruck', 'caterer', 'barNightclub'],
     'Lodging': ['bedAndBreakfast', 'hotel', 'campgroundRvPark'],
@@ -173,7 +176,7 @@ function readBusinesses(text, file) {
     const rows = [];
     for (let i = start + 2; i < lines.length && lines[i].startsWith('|'); i++) {
         const [id, name, naics, forms, apps, , missing, level, establishments, priority] = cells(lines[i]);
-        rows.push({ id, name: plain(name), naics: plain(naics), forms: plain(forms), apps: apps.split(/\s+/).filter(Boolean),
+        rows.push({ id: plain(id), name: plain(name), naics: plain(naics), forms: plain(forms), apps: apps.split(/\s+/).filter(Boolean),
             missing: plain(missing), level: (level.match(/P[0-4]/) ?? ['P0'])[0], establishments: plain(establishments),
             priority: Number((priority.match(/[123]/) ?? ['3'])[0]), file });
     }
@@ -380,9 +383,9 @@ function build() {
     // Verticals: each business in exactly one; the verticals each app serves through its businesses
     const vertNames = Object.keys(VERTICALS);
     const vertOfBusiness = new Map(Object.entries(VERTICALS).flatMap(([name, ids], i) => ids.map((id) => [id, `v${i + 1}`])));
-    const unplaced = uniqueBusinesses.filter((b) => !vertOfBusiness.has(b.id.replace(/`/g, '')));
+    const unplaced = uniqueBusinesses.filter((b) => !vertOfBusiness.has(b.id));
     if (unplaced.length) throw new Error(`businesses in no vertical: ${unplaced.map((b) => b.id).join(', ')}`);
-    const vertOf = (b) => vertOfBusiness.get(b.id.replace(/`/g, ''));
+    const vertOf = (b) => vertOfBusiness.get(b.id);
     const businessById = new Map(uniqueBusinesses.map((b) => [b.id, b]));
     for (const record of businessRecords) record.vert = [vertOf(businessById.get(record.ref.slice(2)))];
     const appByRef = new Map(appList.map((app) => [app.ref, app]));
@@ -484,8 +487,10 @@ async function load() {
         for (let i = 0; i < records.length; i += 50) {
             const operations = records.slice(i, i + 50).map(({ key, part, status, ...record }) => ({ op: 'set', path: key,
                 value: Object.fromEntries(Object.entries({ name: record.title, info: record.line1, ...record }).filter(([field, value]) => value !== ''
-                    // screens and components, which no related list shows, keep a full name only where the card shortens it
-                    && !(lean && field === 'name' && value === record.title) && !(lean && field === 'info' && value === record.line1))) }));
+                    // screens and components, which no related list shows, keep a full name only where the card shortens it,
+                    // and no kind label: the drawer's table derives it from the kind
+                    && !(lean && field === 'name' && value === record.title) && !(lean && field === 'info' && value === record.line1)
+                    && !(lean && field === 'kindLabel'))) }));
             await call('ui_data_write', { dataset: `catalog-${section}`, model: 'catalog-card', operations });
         }
         console.log(`${section}: ${records.length}`);
@@ -665,7 +670,7 @@ async function app() {
                         card: {
                             component: 'panel', bordered: true, padding: 'lg', layout: { type: 'column', gap: 'sm' },
                             children: {
-                                kind: { component: 'badge', tone: 'accent', size: 'sm', '<-_text': `${CURRENT}.kindLabel` },
+                                kind: { component: 'badge', tone: 'accent', size: 'sm', '<-_text': `${VIEW}.kindLabel` },
                                 name: { component: 'text', textRole: 'title', '<-_text': `${VIEW}.name` },
                                 detail: { component: 'text', '<-_text': `${VIEW}.info` },
                                 detail2: { component: 'text', textRole: 'caption', muted: true, '<-_text': `${CURRENT}.line2` },
@@ -712,9 +717,10 @@ async function app() {
     operations.push({ op: 'set', unit: 'tables.drawer', value: {
         runs: 'browser',
         inputs: { s: CURRENT },
-        outputs: { name: `${VIEW}.name`, info: `${VIEW}.info`, empty: '#emptyHint.hidden', selection: '#selection.hidden', inds: '#indsList.hidden', verts: '#vertsList.hidden', biz: '#bizList.hidden', apps: '#appsList.hidden' },
+        outputs: { name: `${VIEW}.name`, info: `${VIEW}.info`, kindLabel: `${VIEW}.kindLabel`, empty: '#emptyHint.hidden', selection: '#selection.hidden', inds: '#indsList.hidden', verts: '#vertsList.hidden', biz: '#bizList.hidden', apps: '#appsList.hidden' },
         rows: [{
             name: '{{ $s.name ? $s.name : $s.title }}', info: '{{ $s.info ? $s.info : $s.line1 }}',
+            kindLabel: "{{ $s.kindLabel ? $s.kindLabel : ($s.kind == 'screen' ? 'Screen' : 'Component') }}",
             empty: "{{ $s.kind != 'none' }}", selection: "{{ $s.kind == 'none' }}",
             inds: "{{ $s.kind == 'industry' }}", verts: "{{ $s.kind == 'vertical' }}", biz: "{{ $s.kind == 'business' }}", apps: "{{ $s.kind == 'app' }}",
         }],
