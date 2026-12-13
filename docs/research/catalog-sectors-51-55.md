@@ -32,8 +32,8 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `regionalCarrier` | Regional telecom carrier: fibre, business circuits and voice for homes, businesses and other carriers | 517311, 517312 (2022: 517111, 517112) | small ent | FIN CRM SUBS DESK FIELD ASSET INV WORK +network +circuits | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.order`, `common.agreement` | circuit, circuitPath, telephoneNumber, portRequest, cpniAccess | P2 (CPNI records for voice, see Notes; FCC filings; CALEA, unverified) | 28,618 (517311) and 24,269 (517312), all carriers; regional carriers alone unverified | 3 |
 | `insuranceAgency` | Independent insurance agency or broker: places policies with carriers, renews, earns commission | 524210, 524291 | solo small ent | FIN CRM DOCS MAIL MKT DESK LOG +policyAdmin | `industry.insurance.policy`, `industry.insurance.claim`, `industry.insurance.underwriting`, `business.customerRelationship`, `common.agreement` | carrier, carrierAppointment, commissionStatement, certificateOfInsurance, producerLicense | P2 (GLBA privacy, state insurance data security laws, producer licensing and CE, E&O) | 133,728 (524210) | 2 |
 | `financialAdviser` | Independent financial adviser (RIA): client households, accounts and fee billing; records only, no advice features | 523930, 523920 | solo small | FIN CRM DOCS MAIL LOG +clientPortfolios | `industry.finance.account`, `industry.finance.position`, `industry.finance.transaction`, `common.party` (householdMembership) | custodian, feeSchedule, advisoryFeeBill, complianceReview, personalTradeReport | P2 (SEC books and records rule 204-2, Reg S-P, GLBA; state RIA rules) | 23,359 (523930); 44,443 (523920, includes funds) | 2 |
-| `bookkeepingTaxFirm` | Bookkeeping, payroll and tax preparation firm: monthly books and yearly returns for clients | 541213, 541219, 541214 | solo small | FIN CRM DOCS DESK SUBS WORK MAIL +practice | `industry.professionalServices.engagement`, `business.workEffort`, `common.document`, `common.agreement`, `business.subscription` | recurringJob, documentRequest, taxReturnJob, efileSubmission, disclosureConsent | P2 (FTC Safeguards Rule written security plan, IRC 7216 consent, PTIN) | 76,461 (541213, 541219); 5,556 (541214) | 2 |
-| `cpaFirm` | Accounting (CPA) firm: audits, reviews, tax and advisory work | 541211 | solo small ent | FIN CRM DOCS WORK PEOPLE MAIL SUBS +practice +engagements | `industry.professionalServices`, `business.workEffort`, `common.document`, `business.accounting` (client trial balances) | workpaper, pbcRequest, independenceConfirmation, reviewSignOff, cpeCredit | P2 (AICPA independence, state board licensing, peer review and CPE, Safeguards Rule, IRC 7216) | 55,052 | 2 |
+| `bookkeepingTaxFirm` | Bookkeeping, payroll and tax preparation firm: monthly books and yearly returns for clients | 541213, 541219, 541214 | solo small | FIN CRM DOCS DESK SUBS WORK MAIL PEOPLE +practice +clientBooks +taxReturns +clientPayroll +accountingCompliance +clientPortal | `industry.professionalServices.engagement`, `business.workEffort`, `common.document`, `common.agreement`, `business.subscription` | recurringJob, documentRequest, taxReturnJob, efileSubmission, disclosureConsent | P2 (FTC Safeguards Rule written security plan, IRC 7216 consent, PTIN) | 76,461 (541213, 541219); 5,556 (541214) | 2 |
+| `cpaFirm` | Accounting (CPA) firm: audits, reviews, tax and advisory work | 541211 | solo small ent | FIN CRM DOCS WORK PEOPLE MAIL SUBS +practice +engagements +clientBooks +taxReturns +audit +accountingCompliance +clientPortal | `industry.professionalServices`, `business.workEffort`, `common.document`, `business.accounting` (client trial balances) | workpaper, pbcRequest, independenceConfirmation, reviewSignOff, cpeCredit | P2 (AICPA independence, state board licensing, peer review and CPE, Safeguards Rule, IRC 7216) | 55,052 | 2 |
 | `communityLender` | Credit union or community lender (records): member accounts, loan applications and servicing | 522130, 522291 | small np ent | FIN CRM DOCS DESK LOG MKT +loanOrigination +loanServicing | `industry.finance.account`, `industry.finance.transaction`, `business.payment` | loanApplication, loan, amortizationLine, collateral, adverseActionNotice, delinquencyEvent | P2 (GLBA, FCRA, ECOA and Reg B, TILA, BSA/AML, NCUA or state exams) | 19,605 (522130); 12,106 (522291) | 3 |
 | `pawnShop` | Pawn shop: loans secured by goods, forfeited items sold over the counter and online | 522298, 459510 | small ent | FIN INV POS CRM PEOPLE +usedGoods +firearmsBook +pawnLoans | `business.inventory`, `retail.pointOfSale`, `business.customerRelationship`, `business.payment` | pawnLoan, pledgedItem, loanExtension, forfeiture, policeHold, customerIdRecord | P2 (customer identity records; state pawn lending law, police reporting, ATF for firearms, unverified detail) | unverified (part of 522298, no count found) | 2 |
 | `mortgageBroker` | Mortgage broker: takes applications, shops lenders, manages conditions to closing | 522310 | solo small | CRM DOCS MAIL LOG FIN MKT +loanOrigination | `business.customerRelationship`, `common.agreement`, `common.document` | loanApplication, loanCondition, rateLock, lenderSubmission, disclosureEvent, compensationPlan | P2 (SAFE Act NMLS licensing, TRID timing, FCRA, ECOA, Safeguards Rule; HMDA by volume) | 9,792 | 2 |
@@ -344,8 +344,8 @@ personalTradeReport, clientProfile (sensitive).
 
 ### +practice
 Runs an accounting or tax practice's client work: recurring jobs per period, due dates, document requests and uploads,
-organizers, e-file status, signature authorizations, disclosure consents; for CPA firms, workpapers, review sign-off and
-independence. Users: `bookkeepingTaxFirm`, `cpaFirm`.
+organizers, signature authorizations, work in progress, realization and fixed fees; for CPA firms, workpapers, review
+sign-off and independence. Users: `bookkeepingTaxFirm`, `cpaFirm`.
 - clients — overview — has: `business.customerRelationship.customerOverview`
 - jobs by period — kanban — has: `business.workEffort.taskBoard`
 - due dates — calendar — has: `industry.legal.filing.deadlineCalendar` (through a lens)
@@ -354,14 +354,91 @@ independence. Users: `bookkeepingTaxFirm`, `cpaFirm`.
 - organizer — wizard — has: `universal.composed.wizard`
 - engagement letters — list report — has: `common.agreement.agreementsList`
 - e-file authorization signing — document view — has: `common.agreement.signaturePanel`
-- e-file status — list report — pattern: listReport
+- work in progress by client and job — analytical list — pattern: analytical list
+- realization by client and staff — analytical list — pattern: analytical list
+- fixed and value fees by engagement — settings — pattern: settings
 - workpapers — document view — has: `common.document.library`
 - review sign-off — worklist — has: `universal.rule.approvalInbox`
 - independence confirmations — task list — pattern: taskList
 
 Models: `industry.professionalServices.engagement`, `business.workEffort` (workEffort, assignment, timeEntry),
 `common.document`, `common.agreement`, `universal.timePeriod.recurrence`; missing recurringJob, documentRequest,
-taxReturnJob, efileSubmission, disclosureConsent (IRC 7216, on `common.consent`), workpaper, independenceConfirmation.
+workpaper, independenceConfirmation, *wipEntry*, *feeArrangement*.
+
+### +clientBooks
+Clients' books kept by the firm: the close across clients, bank feeds reviewed per client, client trial balances
+imported and mapped, adjusting entries and the client's financial statements. Users: `bookkeepingTaxFirm`, `cpaFirm`.
+- month-end close by client — worklist — pattern: worklist
+- bank feed review — reconciliation — has: `business.accounting.bankReconciliation`
+- import and map a client trial balance — wizard — missing
+- client trial balance — report — has: `business.accounting.trialBalance`
+- adjusting journal entries — transaction entry — has: `business.accounting.entryForm`
+- client financial statements — report — has: `business.accounting.incomeStatement`
+
+Models: `business.accounting` (ledgerAccount, journalEntry, journalLine, bankStatementLine); missing *clientEntity*,
+*accountMapping*, *closeChecklist*.
+
+### +taxReturns
+Returns from organizer to acceptance: each return by form and stage, extensions, estimated payment vouchers, e-file
+acknowledgments and rejections, IRS and state notices with their response deadlines, and powers of attorney. Users:
+`bookkeepingTaxFirm`, `cpaFirm`.
+- returns by stage (prepared, reviewed, sent, signed, filed, accepted) — kanban — pattern: kanban
+- extensions (4868, 7004) — list report — pattern: list report
+- estimated payment vouchers — list report — pattern: list report
+- e-file acknowledgments and rejections — list report — pattern: list report
+- notices and response deadlines — worklist — pattern: worklist
+- powers of attorney (2848, 8821) — list report — pattern: list report
+
+Models: missing taxReturnJob, efileSubmission, *extension*, *estimatedPayment*, *taxNotice*, *powerOfAttorney*.
+
+### +clientPayroll
+Payroll run for clients: pay runs by client, tax deposits on their schedule, quarterly and annual filings (941, 940,
+state, W-2 and W-3) and new hire reports. Users: `bookkeepingTaxFirm`.
+- pay runs by client — list report — has: `business.payroll.payRunsList`
+- run a client's payroll — wizard — has: `business.payroll.payRunWizard`
+- payroll tax deposits due — calendar — pattern: calendar
+- payroll filings (941, 940, state, W-2, W-3) — worklist — pattern: worklist
+- new hire reports — list report — pattern: list report
+
+Models: `business.payroll` (payRun, payslip); missing *clientEmployer*, *taxDeposit*, *payrollFiling*,
+*newHireReport*.
+
+### +audit
+Audits and reviews: planning with risk and materiality, the PBC list the client works through, lead schedules from the
+trial balance, sampling, review notes and their clearing, the report issued, engagement quality review and the firm's
+peer review. Users: `cpaFirm`.
+- planning (risks, materiality) — create and edit form — pattern: create and edit form
+- PBC list by client status — worklist — missing
+- lead schedules — report — missing
+- samples and their results — list report — pattern: list report
+- review notes — worklist — pattern: worklist
+- report issuance — wizard — pattern: wizard
+- engagement quality review — worklist — pattern: worklist
+- peer review — object page — pattern: object page
+
+Models: `common.document`; missing workpaper, pbcRequest, reviewSignOff, *auditPlan*, *materiality*, *leadSchedule*,
+*sample*, *reviewNote*, *auditReport*.
+
+### +accountingCompliance
+A firm's own duties: CPE credits and licence renewals, the written information security plan the FTC Safeguards Rule
+requires, IRC 7216 consents per client, and PTIN and EFIN records. Users: `bookkeepingTaxFirm`, `cpaFirm`.
+- CPE credits and licence renewals — analytical list — pattern: analytical list
+- written information security plan — document view — has: `common.document.editor`
+- IRC 7216 consents by client — list report — pattern: list report
+- PTIN and EFIN — list report — pattern: list report
+
+Models: missing cpeCredit, disclosureConsent (IRC 7216, on `common.consent`), *securityPlan*, *preparerId*.
+
+### +clientPortal
+One place for an accounting client: requests to answer, documents to upload and sign, messages, and invoices to pay.
+Users: `bookkeepingTaxFirm`, `cpaFirm`.
+- client home — overview — pattern: overview
+- requests to answer — task list — pattern: task list
+- messages — activity view — has: `common.communication.threadView`
+- documents to sign — document view — has: `common.agreement.signaturePanel`
+- pay an invoice — checkout — pattern: checkout
+
+Models: `common.communication` (thread, message), `business.payment`.
 
 ### +loanOrigination
 Takes a loan from application to closing: application, borrower file, conditions, disclosures and their dates, rate
@@ -892,6 +969,10 @@ Models: `industry.healthcare.patient` (patient, relatedPerson as the owner), `in
 microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate (rabies), treatmentEstimate.
 
 ## Notes
+- An accounting firm (2026-12-13) keeps clients' books in `+clientBooks`, tracks returns, extensions and notices in
+  `+taxReturns`, runs client payroll in `+clientPayroll` (the bookkeeping firm), audits in `+audit` (the CPA firm),
+  keeps CPE, the WISP and 7216 consents in `+accountingCompliance`, bills work in progress in `+practice`, and
+  serves clients in `+clientPortal`; the bookkeeping firm gains PEOPLE as an `office` business.
 - A property management company (2026-12-13) markets and shows vacant units, renews leases and keeps the deposit
   ledger in `+leasing`, collects rent through `+tenantPortal` and `+rentCollection`, runs preventive work, unit
   turns and vendor compliance in `+propertyMaintenance`, reconciles CAM in `+commercialLeasing`, accounts to owners
