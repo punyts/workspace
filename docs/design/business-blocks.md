@@ -40,15 +40,18 @@ components. Testing it with "What screens would a local bagel bakery business us
 the owner's "Fix all three": a library screen several apps use took the first app's name, the cafe had no bake plan or
 wholesale, and every business got every screen of its apps. A second test, "A mobile car mechanic business", found
 that two different apps shared the code `+shopFloor`, that no business paired repair orders with field service or
-kept a customer's vehicle, and that part-named cards lost what each app calls a screen; fixed on "Fix all three". Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
+kept a customer's vehicle, and that part-named cards lost what each app calls a screen; fixed on "Fix all three". A third, "A food truck business", found no stop schedule or commissary log, catering
+booked as appointments and never invoiced, no staff or payroll, and the businesses' own new-model columns unread;
+fixed on "Fix all four". Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
 business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 63 verticals, 218 businesses, 179 apps (17 shared, 162 industry), 884 screens (331 in the library, 362 from a new pattern, 191
+name 20 industries, 63 verticals, 218 businesses, 180 apps (17 shared, 163 industry), 890 screens (331 in the library, 368 from a new pattern, 191
 new) and 104 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
-Models lines name 774 models: 218 in the library (`statenet/seed/4/model`) and 556 new. A retail bakery
+Models lines and the businesses' new-model columns name 1228 models: 229 in the library (`statenet/seed/4/model`)
+and 999 new. A retail bakery
 (`retailBakery`, 311811 and 722515: bagel, bread and donut shops) takes the cafe's apps plus `+bakePlan` (pars, the
 bake sheet, pre-orders, standing wholesale orders, day-old and allergen labels). A mobile mechanic (`mobileMechanic`,
 811111) takes FIELD, BOOK and the repair shop's `+repairOrders` (renamed from the clashing `+shopFloor`), which now
@@ -77,7 +80,8 @@ A model comes from an app's Models line: the backticked names before "missing" a
 after it new. A bare name takes the module of the dotted name before it, a dotted name the research writes without its
 scope (`manufacturing.productionRun.productionRun`) is matched to the one library model it ends, and a module named for
 all its models (`business.invoice`, `industry.healthcare.billing`) is skipped. Missing models may be italic or
-backticked; a bare missing name the library has since gained counts as the library's. New models merge across apps by name.
+backticked; a bare missing name the library has since gained counts as the library's. New models merge across apps by name. A business row's new models (`stop (place, window), commissaryVisit`, notes in
+parentheses dropped) go to its industry apps, or to all its apps when it has none, unless one of its apps names them.
 A vertical is the businesses of one sector that take the same industry apps (restaurants and bars: kitchen display,
 recipes, catering; clinics: patient chart, claims billing, patient portal). `VERTICALS` in the script places each
 business in one by hand, from the industry apps it takes, and the build fails on a business in none. The vertical is the
@@ -87,6 +91,8 @@ group businesses by what they sell, which rarely changes the apps.
 `catalog-screens`, `catalog-components`, `catalog-models`, model `catalog-card`). `app` writes the `catalog-diagram` app: one drawing in a `viewport`, as in the Magnetic editor, with the seven layers side by side from industries to models; it pans by dragging and zooms by wheel, pinch or the toolbar. A press copies the card's record to `$.data.sel.current` (dataset `catalog-selection`, ephemeral); hovering does nothing. The drawer is a form linked to that record: a kind badge, the full name and detail line (`name` and `info`; `title` and `line1` are shortened to fit a card; screens, components and models store them only where shortened (a new model with no module has no first line) and store no third line, which their small cards do not
 draw; no record stores a kind label or its list of apps (its app string `|a1|a5|` says the same), apps, screens,
 components and models store no industries (an industry matches them through a pattern of its apps, as a vertical does),
+screens, components and models store no kind and models no fill, app count of one or library flag when false (each
+section's lighting table writes `kind`, and a model's `fill` from `lib`),
 and the `drawer` table writes the name, detail, third line and kind label to show to `$.data.sel.view`, which keeps the data under the 512 KB limit) and details, and the related lists; a `drawer` table hides the empty state or the selection, and the list of the record's own kind. One lookup table per section, run in the browser, sets each card's opacity and outline from the selection and marks the industries, verticals, businesses, apps and models the selection involves (`picked`), which the side panel lists; the panel closes from its header and reopens from the toolbar, and selecting a card opens it. Those fields are ephemeral paths of the app, so they are shared and never stored. Escape or Clear selection clears it. Each card holds only its direct links: a business's or vertical's industry (`inds`), a business's vertical (`vert`),
 the apps of every card as an app string, and a screen's components. Links through an industry, a vertical or a business
 compare app strings with `matches` against a pattern of short app refs, since the expression language has no list

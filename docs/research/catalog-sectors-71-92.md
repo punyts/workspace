@@ -27,7 +27,7 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | quickServiceRestaurant | Counter-service and fast-casual restaurant | 722513 | soleProprietor smallBusiness enterprise | FIN INV BUY POS SHOP PEOPLE LOG MKT +kitchenDisplay +recipes | as fullServiceRestaurant, plus `industry.retail.cart`, `business.order` | as above, plus orderAheadSlot, deliveryPlatformOrder | P0 | 263,503 | 1 |
 | cafeCoffeeShop | Cafe, coffee, juice or ice cream shop | 722515 | soleProprietor smallBusiness | FIN INV POS SHOP CRM PEOPLE LOG +kitchenDisplay +recipes | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `industry.retail.loyalty`, `business.product`, `business.inventory` | check, modifierGroup, recipe, giftCard, tipPool, shift | P0 | 80,027 | 1 |
 | barNightclub | Bar, tavern, brewpub taproom or nightclub | 722410 | soleProprietor smallBusiness | FIN INV BUY POS PEOPLE LOG MKT +recipes +ticketing +venueEvents | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `business.inventory`, `business.procurement`, `common.event` | tab (open check with card on file), pourSpec, idCheck, incident, shift, tipPool | P0 | 42,680 | 2 |
-| foodTruck | Mobile food vendor | 722330 | soleProprietor smallBusiness | FIN INV POS SHOP BOOK LOG MKT +recipes +kitchenDisplay | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `industry.retail.storefront` (opening hours), `common.place` | stop (place, window), commissaryVisit, permitHeld (credential), recipe | P0 | 10,918 (employers; most are nonemployers) | 2 |
+| foodTruck | Mobile food vendor | 722330 | soleProprietor smallBusiness | FIN INV POS SHOP LOG MKT PEOPLE +truckStops +catering +recipes +kitchenDisplay | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `industry.retail.storefront` (opening hours), `common.place` | stop (place, window), commissaryVisit, permitHeld (credential), recipe | P0 | 10,918 (employers; most are nonemployers) | 2 |
 | caterer | Off-site caterer and banquet kitchen | 722320 | soleProprietor smallBusiness | FIN INV BUY CRM PEOPLE DOCS LOG +catering +recipes | `common.event`, `business.pricing` (quotes), `business.invoice`, `business.inventory`, `common.agreement` | eventOrder (banquet event order), eventOrderLine, headcountChange, depositSchedule, staffingRequest | P0 | 13,639 | 2 |
 | hotel | Independent hotel or motel | 721110 | smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE ASSET LOG MAIL +frontDesk +kitchenDisplay +catering | `industry.hospitality.room`, `industry.hospitality.stay`, `industry.hospitality.reservation`, `business.pricing`, `common.asset` | ratePlan, rateCalendar (inventory by night), channelBooking, guestProfile, groupBlock, nightAudit, lostItem | P1 | 61,273 (hotels and motels) | 2 |
 | bedAndBreakfast | Bed and breakfast inn, guesthouse, hostel | 721191 | soleProprietor smallBusiness | FIN CRM BOOK MAIL MKT +frontDesk +recipes | `industry.hospitality.room`, `industry.hospitality.stay`, `industry.hospitality.reservation` | ratePlan, channelBooking, guestProfile, bed (for hostel dorms), dietaryNote | P1 | 2,454 | 2 |
@@ -107,7 +107,7 @@ Models: uses `industry.hospitality.dining.menu`, `menuItem`, `business.inventory
 ### +catering
 Event orders for off-site and private events: quote, menu per head, headcount changes, deposits, staffing and the
 banquet event order sheet.
-Users: caterer, fullServiceRestaurant, hotel, golfCourse.
+Users: caterer, foodTruck (private events and catering), fullServiceRestaurant, hotel, golfCourse.
 
 Screens:
 - event orders — calendar — has: common.event.eventCalendar
@@ -119,6 +119,23 @@ Screens:
 
 Models: uses `common.event.event`, `business.pricing.priceQuote`, `business.invoice.invoice`, `common.agreement`;
 missing `eventOrder`, `eventOrderLine`, `headcountChange`, `depositSchedule`, `staffingRequest`.
+
+### +truckStops
+Where a mobile vendor sells: the week's stops with their hours, the public "where we are today" page and map, planning
+stops by permit, fee and past sales, festival and market applications, and the commissary visits many cities require.
+Users: foodTruck.
+
+Screens:
+- stop schedule (the week, by day) — calendar — pattern: calendar
+- where we are today (map, hours, menu) — overview — pattern: map
+- stop planner (places, permits, fees, past sales) — list report — pattern: list report
+- stop with its sales — object page — pattern: object page
+- festival and market applications — kanban — has: business.customerRelationship.pipelineBoard
+- commissary visits — list report — pattern: list report
+- log a commissary visit — form — pattern: form
+
+Models: uses `common.place`, `common.event.event`; missing `stop`, `commissaryVisit`, `permitHeld`,
+`eventApplication`.
 
 ### +frontDesk
 A property management system for rooms and beds: reservations by night, rate plans, check-in and out, folios, night
@@ -572,6 +589,9 @@ Models: missing `incident` (business scope; `common.compliance.incident` is a wo
 `responderAttendance`, `incidentExport` to the national system (NERIS replacing NFIRS; unverified dates).
 
 ## Notes
+- A food truck (`foodTruck`) sells from stops (`+truckStops`), books private events and catering through
+  `+catering` rather than BOOK's appointments, bills those events on account (so it lacks the `counterSales` trait
+  and has `quotes`), and pays staff and tips through PEOPLE (2026-12-12).
 - A mobile mechanic (`mobileMechanic`, added 2026-12-12) is the repair shop without the building: FIELD for
   dispatch, routes and payment at the door, BOOK for online booking, and `+repairOrders` for the job; no POS, bays or
   technician board.

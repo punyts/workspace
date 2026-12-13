@@ -151,7 +151,7 @@ const TYPE_COMPONENTS = {
     import: ['fileField', 'importMapper*', 'table'],
     settings: ['universal.composed.settingsPanel', 'form', 'switchField'],
     'mobile task': ['barcodeField*', 'list', 'numberField'],
-    result: ['emptyState', 'alert'],
+    result: ['universal.composed.emptyState', 'alert'],
     worklist: ['table', 'approvalPanel*', 'badge'],
 };
 
@@ -367,6 +367,17 @@ function build() {
     for (const business of uniqueBusinesses) {
         business.apps = business.apps.filter((code) => /^\+?[A-Za-z]+$/.test(code));
         for (const code of business.apps) appOf(code).businesses.add(business.id);
+        // the row's own new models (`stop (place, window), commissaryVisit`) belong to its industry apps, or to all its
+        // apps when it has none, unless one of its apps already names them
+        const names = business.missing.replace(/\([^)]*\)/g, '').split(/[,;]|\band\b|\bplus\b/).map((t) => t.trim())
+            .filter((t) => /^[a-z][A-Za-z0-9]*$/.test(t));
+        const own = business.apps.filter((code) => code.startsWith('+'));
+        for (const name of names) {
+            const gained = [...known].filter((full) => full.endsWith(`.${name}`));
+            const full = gained.length === 1 ? gained[0] : name;
+            if (business.apps.some((code) => appOf(code).models.some((m) => m.name === full))) continue;
+            for (const code of own.length ? own : business.apps) appOf(code).models.push({ name: full, library: known.has(full) });
+        }
     }
 
     // Short refs keep the hover's patterns under the length matches() allows
@@ -609,7 +620,11 @@ async function load() {
         if (stale.length) console.log(`${section}: removed ${stale.join(', ')}`);
         for (let i = 0; i < records.length; i += 50) {
             const operations = records.slice(i, i + 50).map(({ key, part, status, ...record }) => ({ op: 'set', path: key,
-                value: Object.fromEntries(Object.entries({ name: record.title, info: record.line1, ...record }).filter(([field, value]) => value !== ''
+                value: Object.fromEntries(Object.entries({ name: record.title, info: record.line1, ...record,
+                    // a model stores only whether the library has it: its lookup table writes its kind and fill, and a model
+                    // of one app draws no second line
+                    ...(section === 'models' ? { lib: status === 'has', fill: '', line2: record.line2 === '1 app' ? '' : record.line2 } : {}),
+                }).filter(([field, value]) => value !== '' && value !== false && !(lean && field === 'kind')
                     // screens, components and models keep a full name only where the card shortens it, and no third line (their
                     // small cards draw none; the drawer derives it from the fill); no record stores its
                     // app list (the app string says the same) or its kind label (the drawer's table derives it from the kind)
@@ -637,14 +652,14 @@ const SECTIONS = [
     { name: 'apps', dataset: 'apps', kind: 'app', title: 'Apps', w: 190, h: 84, bar: true, columns: 8,
         legend: 'purple: shared apps · grey: industry apps · screens in the library, from a pattern, new',
         on: "$h.kind != 'app' && includes($h.appStr, $appStr)" },
-    { name: 'screens', dataset: 'screens', kind: 'screen', title: 'Screens', w: 150, h: 56, bar: false, columns: 16,
+    { name: 'screens', dataset: 'screens', kind: 'screen', lean: true, title: 'Screens', w: 150, h: 56, bar: false, columns: 16,
         legend: 'green: in the library · purple: from a new pattern · coral: new screen',
         // a business reaches a gated screen only when its traits say it uses it
         on: "($h.kind == 'business' && matches($appStr, $h.appRe) && (!$gate || matches($openStr, $h.appRe) || ($hide ? !includes($h.traits, $gate) : includes($h.traits, $gate)))) || ($h.kind == 'app' && includes($appStr, $h.appStr)) || ($h.kind == 'comp' && includes($comps, $h.ref)) || ($h.kind == 'industry' && matches($appStr, $h.appRe)) || ($h.kind == 'vertical' && matches($appStr, $h.appRe))" },
-    { name: 'comps', dataset: 'components', kind: 'comp', title: 'Components', w: 150, h: 56, bar: false, columns: 6,
+    { name: 'comps', dataset: 'components', kind: 'comp', lean: true, title: 'Components', w: 150, h: 56, bar: false, columns: 6,
         legend: 'green: library root · purple: composed · coral: still to build (panels, text, buttons left out)',
         on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($appStr, $h.appStr)) || ($h.kind == 'screen' && includes($h.comps, $ref)) || ($h.kind == 'industry' && matches($appStr, $h.appRe)) || ($h.kind == 'vertical' && matches($appStr, $h.appRe))" },
-    { name: 'models', dataset: 'models', kind: 'model', title: 'Models', w: 150, h: 56, bar: false, columns: 12,
+    { name: 'models', dataset: 'models', kind: 'model', lean: true, title: 'Models', w: 150, h: 56, bar: false, columns: 12,
         legend: 'green: in the library · coral: a new model, from the apps\' Models lines',
         // a model's app list can be too long for a pattern, so a focused model reaches the apps above it by its app string
         on: "(($h.kind == 'business' || $h.kind == 'vertical' || $h.kind == 'industry') && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($appStr, $h.appStr))" },
@@ -792,8 +807,13 @@ async function app() {
                             iconPosition: 'only', on: { press: { command: 'set', target: PANEL, value: true } } },
                     },
                 },
-                empty: { component: 'emptyState', '@id': 'emptyHint', hidden: false, icon: 'pointer', _title: 'Select a card',
-                    _text: 'Click any card to light up everything related to it and see the industries, verticals, businesses, apps and models it involves.' },
+                empty: { component: 'panel', '@id': 'emptyHint', hidden: false, padding: 'lg', layout: { type: 'column', align: 'center', gap: 'md' },
+                    children: {
+                        icon: { component: 'icon', name: 'pointer', size: 'lg', decorative: true },
+                        title: { component: 'text', element: 'p', textRole: 'heading', align: 'center', _text: 'Select a card' },
+                        text: { component: 'text', element: 'p', muted: true, align: 'center',
+                            _text: 'Click any card to light up everything related to it and see the industries, verticals, businesses, apps and models it involves.' },
+                    } },
                 selection: {
                     component: 'panel', '@id': 'selection', hidden: true, padding: 'none', layout: { type: 'column', gap: 'lg' },
                     children: {
@@ -835,13 +855,18 @@ async function app() {
         operations.push({ op: 'set', unit: `tables.light_${section.name}`, value: {
             runs: 'browser',
             inputs: { h: CURRENT, ...(picks ? { s: CURRENT } : {}),
+                ...(section.name === 'models' ? { lib: at('lib') } : {}),
                 ref: at('ref'), inds: at('inds'), vert: at('vert'), comps: at('comps'), gate: at('gate'), hide: at('hide'), openStr: at('openStr'), appStr: at('appStr'), appRe: at('appRe') },
-            outputs: { opacity: at('opacity'), stroke: at('stroke'), strokeWidth: at('strokeWidth'), ...(picks ? { picked: at('picked') } : {}) },
+            outputs: { opacity: at('opacity'), stroke: at('stroke'), strokeWidth: at('strokeWidth'), ...(picks ? { picked: at('picked') } : {}),
+                ...(section.lean ? { kind: at('kind') } : {}), ...(section.name === 'models' ? { fill: at('fill') } : {}) },
             rows: [{
                 opacity: `{{ ($h.kind == 'none' || $h.ref == $ref || ${on}) ? 1 : 0.18 }}`,
                 stroke: `{{ $h.ref == $ref ? '#1f1e1c' : ($h.kind != 'none' && ${on}) ? '#2f6fde' : '#d3d1c7' }}`,
                 strokeWidth: `{{ $h.ref == $ref ? 3 : ($h.kind != 'none' && ${on}) ? 2.5 : 1 }}`,
                 ...(picks ? { picked } : {}),
+                // screens, components and models store no kind (and models no fill): the table writes them
+                ...(section.lean ? { kind: `{{ '${section.kind}' }}` } : {}),
+                ...(section.name === 'models' ? { fill: `{{ $lib ? '${COLOURS.status.has}' : '${COLOURS.status.missing}' }}` } : {}),
             }],
         } });
     }
