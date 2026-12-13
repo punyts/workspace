@@ -33,7 +33,7 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | florist | Florist with walk-in sales, deliveries and event work | 459310 | sole, LLC | FIN INV BUY POS SHOP CRM PEOPLE WORK +dispatch +freshDepartment | `retail`, `business.product`, `business.inventory`, `business.shipment`, `business.project` | *`business.inventory.inventoryLot`* (stems), *recipe* (arrangement), *stop*, *wireOrder*, *occasionReminder* | P0; P2 payroll | 12,476 | 2 |
 | jewelryStore | Jewelry and watch shop with repairs, custom work and gold buying | 458310 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE +repairTicket +usedGoods | `retail`, `business.product`, `business.inventory`, `business.workEffort` | *serialItem*, *appraisal*, *layaway*, *metalPurchase*, *sellerIdRecord* | P1; P2 payroll. FinCEN AML programme for dealers in precious metals (31 CFR 1027), secondhand dealer laws, PCI | 20,163 | 2 |
 | hardwareStore | Hardware store or small home center with trade accounts, key cutting and tool rental | 444140, 444110 | sole, LLC, S corp, coop member | FIN INV BUY POS SHOP CRM PEOPLE +rentalCounter | `retail`, `business.product`, `business.pricing`, `business.inventory`, `business.procurement`, `business.invoice` | *houseAccount*, *giftCard*, *rentalItem*, *rentalContract*, *specialOrder* | P0; P2 payroll. PCI, nexus | 24,945 | 1 |
-| lumberYard | Lumber yard or building supply dealer selling to contractors on account, with yard deliveries | 444190, 444110 (2022: 444180, 444110) | LLC, S corp, family | FIN INV BUY POS CRM SHOP PEOPLE LOG +dispatch +materialTakeoff | `retail.pointOfSale`, `business.inventory`, `business.order`, `business.pricing`, `business.customerRelationship`, `business.shipment` | *jobAccount*, *takeoff*, *specialOrder*, *deliveryTicket*, *creditLimit*, *lienNotice* | P0; P2 payroll. Mechanics' lien notice rules for suppliers (unverified by state) | 32,567 (26,733 + 5,834, CBP 2023 via aggregator, not QCEW) | 2 |
+| lumberYard | Lumber yard or building supply dealer selling to contractors on account, with yard deliveries | 444190, 444110 (2022: 444180, 444110) | LLC, S corp, family | FIN INV BUY POS CRM SHOP PEOPLE LOG +dispatch +materialTakeoff +rentalCounter +lienRights +jobsiteDelivery +projectSales +commodityPricing +fabShops | `retail.pointOfSale`, `business.inventory`, `business.order`, `business.pricing`, `business.customerRelationship`, `business.shipment` | *jobAccount*, *takeoff*, *specialOrder*, *deliveryTicket*, *creditLimit*, *lienNotice* | P0; P2 payroll. Mechanics' lien notice rules for suppliers (unverified by state) | 32,567 (26,733 + 5,834, CBP 2023 via aggregator, not QCEW) | 2 |
 | gardenCenter | Nursery and garden center, often with delivery and planting | 444240 | sole, LLC | FIN INV BUY POS SHOP CRM PEOPLE +dispatch | `retail`, `business.product`, `business.inventory`, `business.shipment`, `agriculture.crop` | *`business.inventory.inventoryLot`* (plants), *plantLoss*, *seasonalBuy*, *stop* | P0; P2 payroll. State licence to sell restricted-use pesticides (unverified per state) | 13,832 | 2 |
 | furnitureStore | Furniture or mattress store with special orders and delivery | 449110 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE +dispatch | `retail`, `business.product`, `business.order`, `business.inventory`, `business.shipment`, `business.support` | *specialOrder*, *customerDeposit*, *stop*, *serviceClaim* | P0; P2 payroll. Financing is referred to a lender; holding credit applications would make it P2 | 23,161 | 2 |
 | electronicsStore | Electronics, phone and computer store with repair and trade-in | 449210 (811210 for repair only) | sole, LLC | FIN INV BUY POS SHOP CRM PEOPLE +repairTicket +usedGoods | `retail`, `business.product`, `business.inventory`, `business.workEffort` | *serialItem* (IMEI), *deviceTradeIn*, *sellerIdRecord*, *warranty* | P1; P2 payroll. Secondhand dealer laws for device buyback, customer data on repaired devices | 43,515 (includes appliance stores) | 2 |
@@ -46,7 +46,8 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | onlineStore | Online-only brand or reseller selling on its own site and marketplaces | 44–45 by what it sells (NAICS 2022 classes online sellers with stores; was 454110) | sole, LLC, S corp | FIN INV BUY SHOP CRM MKT MAIL DESK SUBS +channelListings +warehouseOps +parcelShipping +returnsDisputes +ecomProfit +productContent +demandPlanning | `retail.cart`, `business.product`, `business.pricing`, `business.order`, `business.shipment`, `business.subscription`, `business.support`, `business.marketing` | *channelListing*, *settlement*, *settlementLine*, *inventoryReservation*, *returnLabel* | P0; P2 payroll. PCI, nexus and marketplace facilitator laws, FTC Mail Order Rule, automatic renewal laws | unverified | 1 |
 | foodDistributor | Food and beverage distributor to restaurants, grocers and institutions (broadline, produce, meat, beer, wine) | 4244, 424810, 424820 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP LOG +wholesaleOrders +warehouseOps +dispatch +routeService +traceability +fleetCompliance | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment` | *creditLimit*, *customerContract*, *`business.inventory.inventoryLot`*, *catchWeight*, *traceEvent*, *kegDeposit* | P0; P2 payroll and CDL drivers. FSMA sanitary transportation (21 CFR 1 subpart O), FSMA 204 traceability, PACA licence for produce, state three-tier alcohol rules | 58,375 | 1 |
 | durableGoodsDistributor | Industrial, MRO, electrical, plumbing, HVAC and machinery distributor | 423840, 423830, 423710, 423720, 423610, 423690 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP WORK +wholesaleOrders +warehouseOps +dispatch | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment`, `common.asset` | *creditLimit*, *customerContract*, *serialItem*, *backorder*, *rentalUnit* | P0; P2 payroll. EPA refrigerant sales restrictions for HVAC (unverified detail) | 102,558 | 1 |
-| steelServiceCenter | Steel and metals service center: stocks bar, plate, sheet, tube and structurals, cuts to size and delivers by flatbed | 423510 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE +wholesaleOrders +warehouseOps +metalsPricing +metalProcessing +heatTrace +millBuying +flatbedLoads | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment`, `manufacturing.workCenter` | *metalItem*, *surcharge*, *processingOrder*, *remnant*, *heat*, *millTestReport*, *millOrder*, *flatbedLoad* | P0; P2 payroll. Buy America and DFARS specialty metals rules for public and defense jobs, Section 232 tariffs | unverified | 2 |
+| steelServiceCenter | Steel and metals service center: stocks bar, plate, sheet, tube and structurals, cuts to size and delivers by flatbed | 423510 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE +wholesaleOrders +warehouseOps +metalsPricing +metalProcessing +heatTrace +millBuying +flatbedLoads +lienRights | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment`, `manufacturing.workCenter` | *metalItem*, *surcharge*, *processingOrder*, *remnant*, *heat*, *millTestReport*, *millOrder*, *flatbedLoad* | P0; P2 payroll. Buy America and DFARS specialty metals rules for public and defense jobs, Section 232 tariffs | unverified | 2 |
+| buildingMaterialsDistributor | Building materials distributor selling to contractors only: lumber and panels, drywall, roofing, masonry, concrete products, rebar and insulation, delivered to jobsites | 423310, 423320, 423390 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE LOG DOCS +wholesaleOrders +warehouseOps +materialTakeoff +lienRights +jobsiteDelivery +projectSales +commodityPricing +fabShops | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment` | *jobAccount*, *preliminaryNotice*, *lienWaiver*, *deliveryWindow*, *projectBid*, *marketPrice*, *rebateClaim*, *fabOrder* | P0; P2 payroll. Mechanics' lien and preliminary notice rules by state, Miller Act and state bond claims on public jobs | unverified | 2 |
 | medicalSupplyDistributor | Drug, medical device and supply distributor | 424210, 423450 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE LOG DOCS +wholesaleOrders +warehouseOps +traceability | `business.order`, `business.inventory`, `business.procurement`, `business.shipment`, `business.customerRelationship` | *transactionInformation* (DSCSA), *serialNumber*, *licenceVerification*, *controlledOrder*, *suspectProduct* | P2. DSCSA, DEA registration and suspicious order reporting, state wholesale licences | 57,206 | 3 |
 | consumerGoodsWholesaler | Brand or wholesaler selling apparel, gifts, toys and goods to retailers | 424310, 424340, 423920, 423990, 424990 | sole, LLC, S corp | FIN INV BUY CRM SHOP MKT +wholesaleOrders +channelListings +repCommissions +tradeDocs | `business.product`, `business.pricing`, `business.order`, `business.inventory`, `business.shipment`, `business.marketing` | *lineSheet*, *prepack*, *ediDocument*, *chargeback*, *retailerAccount* | P0; P2 payroll. CPSIA for children's products, California Prop 65 (unverified scope) | 39,146 | 2 |
 | manufacturersRep | Independent sales agency selling for manufacturers on commission | 425120 | sole, LLC, S corp | FIN CRM WORK DOCS MAIL +repCommissions | `business.customerRelationship`, `business.order`, `common.agreement` | *principal* (a party role), *commissionRate*, *commissionStatement*, *commissionLine*, *territory* | P0 | 122,460 (all wholesale agents and brokers) | 2 |
@@ -442,7 +443,7 @@ Models: `business.shipment`; missing *flatbedLoad*, *bundleTag*, *billOfLading*,
 The B2B order desk: customer price lists and contracts, credit limits and holds, orders by phone, rep or portal,
 standing orders, backorders and substitutions, quotes, rebates, a customer reorder portal and statements. Users:
 foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, consumerGoodsWholesaler, importExportTrader,
-steelServiceCenter, productManufacturer.
+steelServiceCenter, productManufacturer, buildingMaterialsDistributor.
 
 Screens:
 - order entry — transaction entry — pattern: transaction entry
@@ -463,7 +464,7 @@ Models: `business.order.order`, `orderLine`, `business.pricing.priceList`, `pric
 Receiving against orders and advance ship notices, putaway to bins, replenishment, pick waves, packing and shipping,
 cycle counts, lots and serials on scanner screens; for a 3PL, client accounts with storage and handling charges.
 Users: foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, steelServiceCenter, productManufacturer,
-warehouse3pl,
+buildingMaterialsDistributor, warehouse3pl,
 onlineStore (larger).
 
 Screens:
@@ -801,7 +802,7 @@ Models: `common.asset.asset`, `business.subscription.subscription`, `business.sh
 ### +rentalCounter
 Items rented by the hour or day (tools, bikes, skis, boats, equipment): availability, reservations, check-out with
 deposit and contract, check-in with condition and damage, late fees, maintenance between rentals. Users:
-hardwareStore, sportingGoods, marina; equipment rental (sector 53) would reuse it.
+hardwareStore, lumberYard, sportingGoods, marina; equipment rental (sector 53) would reuse it.
 
 Screens:
 - availability — gantt — has: `business.workEffort.gantt`
@@ -843,16 +844,81 @@ Models: `travel.carrier`, `travel.reservation`, `travel.fare`, `common.asset`; m
 *passengerManifest*, *crewCredential*, *vesselInspection*.
 
 ### +materialTakeoff
-Sells to contractors on account: material lists priced from plans, job accounts with credit limits, special orders, and delivery tickets for the yard trucks. Users: `lumberYard`.
+Sells to contractors on account: material lists priced from plans, job accounts, special orders, and delivery tickets for the yard trucks. Users: `lumberYard`, `buildingMaterialsDistributor`.
 - takeoff quote — transaction entry — missing
 - job accounts — list report — missing
 - special orders — kanban — has: `business.order.ordersBoard`
 - delivery tickets — list report — has: `business.shipment.pickPackList`
 - yard deliveries — map — has: `business.shipment.deliveryMap`
-- lien notices — list report — missing
 
 Models: `business.order`, `business.pricing`, `business.shipment`; missing *jobAccount*, *takeoff*, *specialOrder*,
-*deliveryTicket*, *lienNotice*.
+*deliveryTicket*.
+
+### +lienRights
+Getting paid on construction jobs: credit applications with personal guarantees, credit limits by job, preliminary
+notice deadlines by state and job, lien waivers exchanged for payments, joint check agreements, bond claims on public
+jobs and lien filing deadlines. Users: `lumberYard`, `buildingMaterialsDistributor`, `steelServiceCenter`.
+- credit application with guarantee — wizard — pattern: wizard
+- credit limits by job — list report — pattern: list report
+- preliminary notices due — worklist — missing
+- lien waivers (conditional, unconditional) — document view — has: `common.agreement.signaturePanel`
+- joint check agreements — list report — pattern: list report
+- bond claims on public jobs — list report — pattern: list report
+- lien filing deadlines — calendar — pattern: calendar
+
+Models: `common.agreement`, `business.invoice`; missing *creditApplication*, *jobCreditLimit*, *preliminaryNotice*,
+*lienWaiver*, *jointCheckAgreement*, *bondClaim*, *lienDeadline*.
+
+### +jobsiteDelivery
+Material to the jobsite: deliveries by truck type (flatbed, boom, truck-mounted forklift, conveyor), stocking floors
+and loading roofs, delivery windows agreed with the superintendent, photos and a signature at the drop, pickups of
+returns and restocking charges. Users: `lumberYard`, `buildingMaterialsDistributor`.
+- deliveries by truck type — gantt — missing
+- delivery windows with the superintendent — calendar — pattern: calendar
+- stocking and roof loading instructions — document view — pattern: document view
+- photos and signature at the drop — mobile task — pattern: mobile task
+- jobsite return pickups — worklist — pattern: worklist
+- restocking charges — list report — pattern: list report
+
+Models: `business.shipment`, `common.asset`; missing *deliveryWindow*, *truckType*, *stockingInstruction*,
+*dropPhoto*, *returnPickup*, *restockingCharge*.
+
+### +projectSales
+Selling by project: the projects and the contractors bidding each, quotes with price protection and escalation,
+submittal packages for specified products, materials released against the job order in phases, and job-to-date
+shipped against the quote. Users: `lumberYard`, `buildingMaterialsDistributor`.
+- projects and bidders — list report — pattern: list report
+- project quote with price protection — transaction entry — pattern: transaction entry
+- submittal package — document view — has: `common.document.library`
+- phased releases against the job order — worklist — missing
+- shipped to date against the quote — report — pattern: report
+
+Models: `business.pricing.priceQuote`, `business.order`; missing *project*, *projectBid*, *priceProtection*,
+*submittalPackage*, *jobRelease*.
+
+### +commodityPricing
+Prices that move: weekly market price updates that reprice open quotes, prices by customer tier and job, margin
+erosion, vendor and manufacturer rebate claims, and buying group programs. Users: `lumberYard`,
+`buildingMaterialsDistributor`.
+- market price updates — transaction entry — pattern: transaction entry
+- open quotes to reprice — worklist — missing
+- prices by tier and job — list report — has: `business.pricing.priceListGrid`
+- margin erosion — report — pattern: report
+- rebate claims — list report — pattern: list report
+- buying group programs — list report — pattern: list report
+
+Models: `business.pricing`; missing *marketPrice*, *repriceTask*, *rebateProgram*, *rebateClaim*, *buyingGroup*.
+
+### +fabShops
+The yard's shops: truss and wall panel design and production, the door and millwork shop for prehung doors, and
+rebar cut and bend. Users: `lumberYard`, `buildingMaterialsDistributor`.
+- truss and wall panel queue — kanban — pattern: kanban
+- truss design and layout — drawing — missing
+- prehung doors and millwork orders — list report — pattern: list report
+- rebar cut and bend list — transaction entry — pattern: transaction entry
+- shop schedule — calendar — pattern: calendar
+
+Models: `manufacturing.productionRun`; missing *fabOrder*, *trussDesign*, *doorOrder*, *rebarBendList*.
 
 ### +medicalRentals
 Runs home medical equipment for patients: prescriptions and certificates of need, rentals billed month by month, deliveries and setup, equipment service and returns. Users: `dmeSupplier`.
@@ -890,6 +956,11 @@ Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTri
 *riderSignature*, *brokerInvoice*.
 
 ## Notes
+- A construction supply company (2026-12-13) is `lumberYard` for a yard with a counter, or the new
+  `buildingMaterialsDistributor` for a contractor-only wholesaler. Both keep lien rights in `+lienRights`, deliver
+  in `+jobsiteDelivery`, sell by project in `+projectSales`, price commodities and claim rebates in
+  `+commodityPricing`, and run truss, door and rebar shops in `+fabShops`; the yard also rents tools in
+  `+rentalCounter`.
 - A trucking company (2026-12-13) plans trips in `+tripPlanning`, pays drivers and owner-operators in `+driverPay`,
   knows fuel and cost per mile in `+fuelCosts`, runs its safety program in `+carrierSafety`, wins freight in
   `+freightSales` (shared with the broker), and recruits drivers in `+driverRecruiting`.
@@ -904,7 +975,7 @@ Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTri
 - A pharmacy (2026-12-13) checks and fills in `+pharmacyDispensing`, keeps DEA and board records in `+rxControlled`,
   reconciles PBM payments in `+rxReconciliation`, orders and tracks drugs in `+drugSupply`, gives shots, MTM, med
   sync and compounds in `+pharmacyServices`, and takes refills, delivers and serves care homes in `+rxPortal`.
-- Counts: 43 businesses, 52 industry apps. The table merges 6-digit industries where the software is the same:
+- Counts: 44 businesses, 57 industry apps. The table merges 6-digit industries where the software is the same:
   specialty food markets into groceryStore, gas stations into convenienceStore, beer and wine distributors into
   foodDistributor, sightseeing transport (487) into limoAndCharter, powersports, RV and boat dealers into
   vehicleDealer.
