@@ -218,7 +218,7 @@ with LOG).
 ### +estimating
 Takeoffs and estimates by cost code or assembly, markup, alternates and proposals that become contracts and job
 budgets. Users: homeBuilder, remodeler, specialtyTrade, siteContractor, commercialBuilder, roofer, solarInstaller,
-electrician, plumbingHvac (larger jobs).
+electrician, plumbingHvac (larger jobs), landscaping (design and build).
 
 Screens:
 - bid packages — list report — has: `industry.construction.bid.bidPackageList`

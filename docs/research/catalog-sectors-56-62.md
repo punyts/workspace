@@ -17,7 +17,7 @@ tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale b
 | id | business | NAICS | forms | apps | library subjects | missing models | level | US establishments | priority |
 |---|---|---|---|---|---|---|---|---|---|
 | cleaningService | house cleaning and janitorial (carpet and window variants) | 561720, 561740 | sole, LLC, S corp | FIN CRM PEOPLE BOOK FIELD WORK DOCS LOG | `business.customerRelationship`, `business.invoice`, `business.payment`, `business.workEffort`, `common.place`, `common.agreement` | fieldService (serviceLocation, recurringPlan, visit, crew, route), visitChecklist, tipPool, quote by home size | P0; P2 with in-house payroll | 83,174 + 6,954 | 1 |
-| landscaping | landscaping and lawn care | 561730 | sole, LLC, S corp | FIN CRM PEOPLE FIELD WORK INV ASSET DOCS +chemicalApplications | `business.workEffort`, `business.project`, `business.inventory`, `common.asset`, `common.place`, `business.subscription` | fieldService, chemicalApplication, seasonal contract, snow event | P0; P2 with payroll; state applicator licence | 123,133 | 1 |
+| landscaping | landscaping and lawn care | 561730 | sole, LLC, S corp | FIN CRM PEOPLE FIELD WORK INV ASSET DOCS SUBS +chemicalApplications +estimating +maintenanceContracts +designBuild +snowRemoval +crewCosting +irrigationCare +propertyMeasure | `business.workEffort`, `business.project`, `business.inventory`, `common.asset`, `common.place`, `business.subscription` | fieldService, chemicalApplication, seasonal contract, snow event | P0; P2 with payroll; state applicator licence | 123,133 | 1 |
 | pestControl | pest control | 561710 | sole, LLC, S corp | FIN CRM PEOPLE FIELD SUBS INV DOCS LOG +chemicalApplications | `business.subscription`, `business.inventory`, `common.agreement`, `common.place`, `business.workEffort` | fieldService, chemicalApplication, trap/bait station, termite bond (agreement subtype) | P0; P2 with payroll; FIFRA applicator records (40 CFR 171), state use records | 17,606 | 1 |
 | poolService | pool and spa cleaning | 561790 | sole, LLC | FIN CRM FIELD SUBS INV LOG +chemicalApplications | `business.subscription`, `common.place`, `business.inventory`, `common.asset` | fieldService, waterReading (common.compliance reading), equipment on site | P0 | 20,997 (561790, all other building services; pool share unverified) | 2 |
 | securityGuard | security guard and patrol company | 561612 | LLC, corp | FIN CRM PEOPLE FIELD DOCS LOG +guardTour | `business.humanResources`, `business.payroll`, `common.place`, `common.agreement`, `business.invoice` | shift, post, postOrder, checkpoint, tourScan, incidentReport, credential | P2: guard licences, background checks, I-9 | 17,262 | 2 |
@@ -486,7 +486,83 @@ Works a collection agency's placements: accounts placed by each creditor, contac
 Models: `business.customerRelationship`, `business.payment`, `common.agreement`; missing placement, debtorAccount,
 contactAttempt, dispute, paymentPlan, remittance.
 
+### +maintenanceContracts
+Seasonal care sold by contract: the visits a contract includes, billing in equal months or per visit, routes of
+properties by crew and day, weeks skipped for weather, and renewals for the next season. Users: `landscaping`.
+- seasonal contracts and their visits — list report — pattern: list report
+- contract — object page — pattern: object page
+- routes by crew and day — map — has: `business.shipment.deliveryMap`
+- skip a week for weather — worklist — pattern: worklist
+- equal-month or per-visit billing — report — pattern: report
+- renewals for next season — worklist — pattern: worklist
+
+Models: `business.subscription`, `common.agreement`; missing *seasonalContract*, *contractVisit*, *routeDay*,
+*weatherSkip*.
+
+### +designBuild
+Installs from design to handover: a site plan with a plant list, a proposal with good, better and best options, and
+install phases. Takeoffs and estimate lines are in `+estimating`. Users: `landscaping`.
+- site plan — drawing — missing
+- plant list — list report — pattern: list report
+- proposal with options — document view — pattern: document view
+- install phases — gantt — has: `industry.manufacturing.productionRun.runSchedule` (as a start)
+
+Models: `common.document`, `business.pricing.priceQuote`; missing *sitePlan*, *plantListLine*, *proposalOption*,
+*installPhase*.
+
+### +snowRemoval
+Winter work: snow events with the depth that triggers callouts, site priority lists, billing per push, inch or
+season, salt and ice melt by site, and time-stamped photos kept as evidence. Users: `landscaping`.
+- snow events and callouts — list report — pattern: list report
+- site priority list — list report — pattern: list report
+- service with time-stamped photos — mobile task — missing
+- salt and ice melt by site — report — pattern: report
+- snow billing (push, inch, season) — report — pattern: report
+
+Models: missing *snowEvent*, *snowSite*, *snowService*, *saltUsage*, *snowRate*.
+
+### +crewCosting
+What each property costs to keep: budgeted against actual hours per property and visit, the daily crew sheet with
+equipment and truck loadouts, and H-2B seasonal worker petitions, dates and housing. Users: `landscaping`.
+- budget against actual hours by property — analytical list — missing
+- daily crew sheet — transaction entry — pattern: transaction entry
+- truck and trailer loadouts — task list — pattern: task list
+- H-2B workers, petitions and dates — list report — pattern: list report
+- worker housing — list report — pattern: list report
+
+Models: `business.workEffort` (timeEntry), `common.asset`; missing *propertyBudget*, *crewSheet*, *loadout*,
+*h2bPetition*, *workerHousing*.
+
+### +irrigationCare
+Water, plants and trees: irrigation systems with zones and controllers, backflow test reports, spring start-ups and
+winterizations, plant warranty replacements, and a tree inventory with arborist notes and removal permits. Users:
+`landscaping`.
+- irrigation systems and zones — object page — pattern: object page
+- backflow test reports — document view — pattern: document view
+- start-ups and winterizations — calendar — pattern: calendar
+- plant warranty replacements — worklist — pattern: worklist
+- tree inventory — map — missing
+- tree removal permits — list report — pattern: list report
+
+Models: `common.asset`, `common.place`; missing *irrigationSystem*, *irrigationZone*, *backflowTest*,
+*plantWarranty*, *tree*, *treePermit*.
+
+### +propertyMeasure
+Properties priced from their measurements: turf area, bed area and edging length on a map, multi-site accounts for
+property managers and HOAs, enhancement proposals from site walks, and customer approvals in a portal. Users:
+`landscaping`.
+- measure a property on a map — map — missing
+- multi-site accounts — list report — has: `business.customerRelationship.customerOverview`
+- site walk and enhancements — mobile task — pattern: mobile task
+- approvals in the portal — worklist — has: `universal.rule.approvalInbox`
+
+Models: `common.place`; missing *propertyMeasurement*, *siteWalk*, *enhancementProposal*.
+
 ## Notes
+- A landscaping company (2026-12-13) sells seasonal care in `+maintenanceContracts` with SUBS, designs and prices
+  installs in `+designBuild` and `+estimating`, plows and salts in `+snowRemoval`, costs crews and keeps H-2B
+  records in `+crewCosting`, services irrigation, plant warranties and trees in `+irrigationCare`, and measures
+  properties and serves property managers in `+propertyMeasure`.
 - A medical practice (2026-12-13) keeps problems, allergies, medications, immunizations and signed notes in
   `+patientChart`, codes the visit in `+claimsBilling`, prescribes in `+prescribing` (EPCS, PDMP), orders and refers
   in `+ordersReferrals`, closes care gaps and reports MIPS in `+careQuality`, sees patients by video in
