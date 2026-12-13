@@ -40,6 +40,12 @@ of the free area the canvas fits in.
 - Both writes go through the shell's write queue at the revision the page holds. A stale revision gets 409.
 - Escape closes the modal before anything else (`shell.escape`). The page handles Escape itself and calls
   `preventDefault`, which stops the dialog's own cancel.
+- Asked for on 2026-12-13, after pressing blocks in an app the board could not draw: "What happens when we select a
+  block? Right now it looks like nothing happens." While a pressed component waits to be placed, a line over the board
+  (the stage's `placing`, above the chat bar and the zoom) says "Click where the <component> goes. Escape cancels."
+  with a Cancel button, and the layout sections are outlined. A click outside every layout keeps the component in hand
+  and the line says to point inside a layout; a drag let go there still drops it. Placing, Escape, Cancel or another
+  tool hides the line.
 
 ## Rules and Constraints
 - Only the library owner's releases are listed. An images org dataset or a shape is never a block.
@@ -65,9 +71,11 @@ of the free area the canvas fits in.
   - `src/edge/http/shell.ts` holds the modal's open state and adds `request` and `showBlocks`.
   - `src/edge/http/inspect.ts` holds the layers, groups, cards and presses.
   - `src/edge/http/text.ts` holds `blocks.*`.
-  - `src/edge/editor/EditorApp.ts` and `src/edge/pages/ownMaps.ts` hold the `blocks` records and `libraryPane.open`.
+  - `src/edge/editor/EditorApp.ts` and `src/edge/pages/ownMaps.ts` hold the `blocks` records, `libraryPane.open`,
+    the placing line's `placingHint` and `notPlacing` (`placingPart.hidden`) and the `placingCancel` hearing.
   - Tests: `src/edge/http/pageScripts.test.ts`, `src/edge/http/libraryRank.test.ts`.
-- magnetic: the modal in `scripts/system/editor/editor.mjs` and its texts in `texts.mjs`; the seed is rebuilt, with the
+- magnetic: the modal and the stage's `placing` line in `scripts/system/editor/editor.mjs` and their texts in
+  `texts.mjs`; the seed is rebuilt, with the
   new `seed/model/magnetic-editor-blocks.json`.
 - statenet-server tests:
   - `src/server/blocksRoutes.test.ts` covers the layers' blocks with their icons, a theme preset made the default,
@@ -75,5 +83,6 @@ of the free area the canvas fits in.
   - `src/server/inspectRoutes.test.ts` covers the modal's tree.
 - e2e: `e2e/editor.spec.ts` "The component library" opens and closes the modal, narrows by search and category,
   places and drags components, and checks a tab for each layer, the hint per layer, and a theme pressed made the app's
-  theme. The suite's server installs no library, so its screens, data and logic come from the route tests. Helpers are in
-  `e2e/fixtures.ts` (`blocks`, `openLibrary`, `closeLibrary`).
+  theme. The place test checks the placing line shows and goes, and another presses its Cancel. The suite's server
+  installs no library, so its screens, data and logic come from the route tests. Helpers are in `e2e/fixtures.ts`
+  (`blocks`, `placingLine`, `openLibrary`, `closeLibrary`).

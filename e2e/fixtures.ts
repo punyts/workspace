@@ -298,6 +298,10 @@ export class EditorPage {
     get blocks(): Locator {
         return this.editor.getByRole('dialog', { name: 'Blocks' });
     }
+    /** The line over the board while a component is being placed: what to do, and its Cancel */
+    get placingLine(): Locator {
+        return this.editor.locator('ui-panel[state="$.screens.home.children.stage.children.placing"]');
+    }
     /** A component's card in the library, by its name */
     card(name: string): Locator {
         return this.editor.getByText(name, { exact: true }).first();

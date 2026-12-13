@@ -243,6 +243,9 @@ test.describe('The component library', () => {
         // The modal closes on a press, and the placing goes on
         await expect(editor.librarySearch).toBeHidden();
         await expect.poll(() => editor.tool()).toBe('place');
+        // A line over the board says what to do with it
+        const placingLine = editor.placingLine;
+        await expect(placingLine).toContainText('Click where the button goes. Escape cancels.');
         // While it is placed, the screen's layout sections are outlined with their names, the screen's root first
         await expect(page.locator('.inspect-layer .overlay .box.section').first()).toBeVisible();
         await expect(page.locator('.inspect-layer .overlay .box.section .tag').first()).toContainText('home');
@@ -251,6 +254,17 @@ test.describe('The component library', () => {
         if (box !== null) await page.mouse.click(box.x + box.width / 2, box.y + box.height + 4);
         await expect(editor.app.getByRole('button')).toHaveCount(1);
         await expect(page.locator('.inspect-layer .overlay .box.section')).toHaveCount(0);
+        await expect(placingLine).toBeHidden();
+    });
+
+    test("the placing line's Cancel lets go of the component", async () => {
+        await editor.openLibrary();
+        await editor.librarySearch.fill('button');
+        await editor.card('button').click();
+        await expect(editor.placingLine).toContainText('Click where the button goes. Escape cancels.');
+        await editor.placingLine.getByRole('button', { name: 'Cancel' }).click();
+        await expect(editor.placingLine).toBeHidden();
+        await expect.poll(() => editor.tool()).not.toBe('place');
     });
 
     test('a component dragged from the library onto the app lands where it is dropped', async ({ page }) => {
