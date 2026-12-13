@@ -109,6 +109,9 @@ Screens:
 - receipts — list report — has: `industry.retail.pointOfSale.receiptList`
 - receipt — document view — missing
 - refund of receipt lines — transaction entry — pattern: transaction entry
+- voids, comps and discounts (reason, manager approval) — worklist — pattern: worklist
+- order by seat and course (hold and fire) — transaction entry — pattern: transaction entry — for: tables
+- split a check by seat or item — wizard — pattern: wizard — for: tables
 - till close — reconciliation — has: `industry.retail.pointOfSale.tillClose`
 - sales dashboard — overview — has: `industry.retail.pointOfSale.salesDashboard`
 - loyalty members — list report — has: `industry.retail.loyalty.memberList`
@@ -125,7 +128,7 @@ Models: `industry.retail.pointOfSale.register`, `industry.retail.pointOfSale.sal
 `business.pricing.priceList`, `business.pricing.promotion`, `business.payment.payment`, `business.tax.taxRate`; missing
 *`industry.retail.pointOfSale.receiptLine`*, *`industry.retail.pointOfSale.tender`*,
 *`industry.retail.pointOfSale.refundReceipt`*, *`industry.retail.pointOfSale.openTicket`*,
-*`business.giftCard.giftCard`*, *`business.giftCard.giftCardEntry`*.
+*`business.giftCard.giftCard`*, *`business.giftCard.giftCardEntry`*, *`voidEntry`*, *`seatCourse`*.
 
 ### SHOP
 Ecommerce: storefront, cart and checkout, orders, pickup or shipping, returns and discount codes, with stock shared with
@@ -242,7 +245,7 @@ Screens:
 - service steps with processing time (staff free while it processes) — form — pattern: object page — for: salon
 - prices by staff level (junior, senior, master) — list report — pattern: list report — for: salon
 - add-on services — list report — pattern: list report — for: salon
-- rebook at checkout — booking — has: `universal.screen.booking` — for: salon
+- rebook at checkout — wizard — pattern: wizard — for: salon
 - walk-in queue (wait time, next free staff) — worklist — pattern: worklist — for: walkIns
 - services (duration, buffer, price) — list report — pattern: list report
 - staff hours and exceptions — form — missing
@@ -521,7 +524,7 @@ is used by every business that takes the app.
 - `warehouse`: keeps stock in several places or bins: transfers, locations and bins, warehouse floor. Businesses: `foodDistributor`, `durableGoodsDistributor`, `consumerGoodsWholesaler`, `itReseller`, `importExportTrader`, `medicalSupplyDistributor`, `warehouse3pl`, `machineShop`, `foodManufacturer`, `specialtyVehicleBuilder`, `printShop`, `contractAssembler`, `panelBuilder`, `machineryBuilder`, `furnitureMaker`, `plasticsMolder`, `sawmill`, `apparelMaker`, `electronicsMaker`, `foundry`, `brewery`, `craftDistillery`, `onlineStore`, `autoPartsStore`, `lumberYard`, `hardwareStore`, `furnitureStore`, `equipmentRental`, `contractPackager`, `foodBank`, `aggregateQuarry`, `dmeSupplier`, `mobileMechanic`.
 - `lots`: tracks lots, batches or serial numbers: lot and serial trace. Businesses: `foodManufacturer`, `brewery`, `craftDistillery`, `vineyardWinery`, `smallBatchMaker`, `electronicsMaker`, `machineryBuilder`, `specialtyVehicleBuilder`, `contractAssembler`, `panelBuilder`, `plasticsMolder`, `foundry`, `dentalLab`, `foodDistributor`, `medicalSupplyDistributor`, `durableGoodsDistributor`, `itReseller`, `pharmacy`, `dmeSupplier`, `contractPackager`, `testingLab`, `medicalLab`, `vehicleDealer`, `electronicsStore`, `jewelryStore`, `pawnShop`, `poultryFarm`, `dairyFarm`, `produceFarm`, `commercialFishing`, `vetClinic`, `doctorOffice`, `urgentCare`, `dentalOffice`, `equipmentRental`, `deviceRepair`.
 - `assembles`: builds products, kits or bundles from parts: kits and assemblies. Businesses: `machineShop`, `foodManufacturer`, `specialtyVehicleBuilder`, `printShop`, `contractAssembler`, `panelBuilder`, `machineryBuilder`, `furnitureMaker`, `plasticsMolder`, `apparelMaker`, `electronicsMaker`, `smallBatchMaker`, `foundry`, `onlineStore`, `florist`, `contractPackager`, `itReseller`, `durableGoodsDistributor`, `consumerGoodsWholesaler`.
-- `tables`: serves at tables: the table map in POS. Businesses: `fullServiceRestaurant`, `barNightclub`, `hotel`, `golfCourse`, `brewery`, `craftDistillery`, `vineyardWinery`.
+- `tables`: serves at tables: the table map, ordering by seat and course, and splitting checks in POS. Businesses: `fullServiceRestaurant`, `barNightclub`, `hotel`, `golfCourse`, `brewery`, `craftDistillery`, `vineyardWinery`.
 - `procurement`: buys through requisitions, approvals and competing quotes: requisitions, approvals, requests for quotes, quote comparison, three-way match and approval thresholds. Businesses: `smallMunicipality`, `specialDistrict`, `publicLibrary`, `machineShop`, `machineryBuilder`, `contractAssembler`, `panelBuilder`, `electronicsMaker`, `foundry`, `plasticsMolder`, `hotel`, `itReseller`, `durableGoodsDistributor`, `medicalSupplyDistributor`, `foodDistributor`, `importExportTrader`, `testingLab`.
 - `tips`: pays tips or commission: the tips and commission report. Businesses: `cafeCoffeeShop`, `quickServiceRestaurant`, `fullServiceRestaurant`, `barNightclub`, `foodTruck`, `caterer`, `hotel`, `retailBakery`, `barbershop`, `hairSalon`, `nailSalon`, `daySpa`, `medSpa`, `tattooStudio`, `carWash`, `petGroomingBoarding`, `vehicleDealer`, `realEstateBrokerage`, `clothingBoutique`, `jewelryStore`, `furnitureStore`, `electronicsStore`, `insuranceAgency`, `limoAndCharter`, `taxiFleet`, `golfCourse`, `bowlingCenter`, `musicVenue`, `fitnessStudio`, `gym`, `plumbingHvac`, `electrician`.
 - `office`: works office hours, without shifts or a time clock: the shift roster, staff availability and clock in and out are hidden. Businesses: `softwareCompany`, `itServicesMsp`, `webAgency`, `publisher`, `mediaProducer`, `cpaFirm`, `franchisor`, `architectureFirm`, `engineeringFirm`, `chipDesignFirm`, `marketingAgency`, `managementConsultancy`, `translationAgency`, `holdingCompany`, `staffingAgency`, `collectionAgency`.

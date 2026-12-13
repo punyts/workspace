@@ -437,6 +437,10 @@ function build() {
                 screens.set(key, { key, name: screen.name, type: screen.type, status, part: used ? screen.part : '',
                     apps: new Set(), names: new Set(), uses: new Map(), gate: '', open: new Set(), components: names.map((name) => componentOf(name)) });
             }
+            // one app naming one screen twice would lose a name, and a gate would hide the other use
+            if (screens.get(key).uses.has(app.code)) {
+                throw new Error(`${app.code} names ${key} twice: "${screens.get(key).uses.get(app.code)}" and "${screen.name}"`);
+            }
             if (screen.gate) screens.get(key).gate ||= `${screen.gate.hide ? '!' : ''}${screen.gate.trait}`;
             else screens.get(key).open.add(app);
             screens.get(key).apps.add(app);

@@ -324,20 +324,6 @@ recitals. Users: tutoringCenter, drivingSchool, musicLessons.
 Models: existing `industry.education.student.student`, `guardian`, `business.subscription.*`, `common.event.event`;
 missing lessonSeries, makeupCredit, lessonPack, progressNote; `business.appointment`.
 
-### +classes
-Scheduled group classes (as in the fitness studio): sessions, rosters, passes and packs, check-in, waitlists, levels or
-ranks. Users: tutoringCenter (language and group classes), danceStudio, sportsInstruction. Also the fitness studio in
-[businesses.md](businesses.md).
-- class schedule — calendar — has: industry.education.course.termCalendar
-- sections — list report — has: industry.education.course.sectionList
-- check-in — mobile task — has: industry.education.enrolment.takeAttendance
-- roster — list report — has: industry.education.enrolment.roster
-- rank promotion — worklist — pattern: worklist
-- passes — list report — has: business.subscription.subscriptionsList
-Models: existing `industry.education.course.classSection`, `classMeeting`, `industry.education.enrolment.enrolment`,
-`attendance`, `business.subscription.*`; missing classPack, checkIn, waitlistEntry, rankPromotion, waiver
-(`common.consent`).
-
 ### +courses
 Self-paced and cohort courses: modules and lessons, progress, quizzes, certificates, drip schedule. Users: onlineCourse,
 vocationalSchool, drivingSchool (classroom hours).
@@ -389,24 +375,6 @@ for TEFAP. Users: foodBank.
 - pounds distributed — analytical list — pattern: analytical list
 Models: existing `business.inventory.*`, `business.order.order`, `business.procurement.supplier`; missing
 donationReceipt (in-kind by weight), partnerAgency, agencyOrder, clientVisit, tefapRecord.
-
-### +volunteers
-Volunteers and their shifts, hours and credentials. Named in the nonprofit business of [businesses.md](businesses.md);
-reused here by foodBank, homelessShelter, socialServices, hospice.
-- volunteer shifts — calendar — pattern: calendar
-- sign up — booking — has: universal.screen.booking
-- volunteers — list report — has: common.party.directory
-- hours — transaction entry — has: business.workEffort.timesheet
-Models: existing `common.party.party`, `business.workEffort.timeEntry`; missing volunteer, volunteerShift, credential.
-
-### +fundraising
-Donors, gifts, campaigns, pledges, acknowledgements. Named in the nonprofit business of [businesses.md](businesses.md);
-reused by foodBank, homelessShelter, socialServices.
-- donor — object page — has: business.fundraising.donorOverview
-- donations — list report — has: business.fundraising.donationsList
-- campaign — overview — has: business.fundraising.campaignThermometer
-- acknowledgements — worklist — has: business.fundraising.acknowledgements
-Models: existing `business.fundraising.*`; missing grant, inKindGift.
 
 ### +kitting
 Runs a contract packager's jobs: each client's kits and their bills of materials, the client's materials on hand,

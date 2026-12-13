@@ -23,11 +23,11 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 
 | id | business | NAICS | forms | apps | library subjects | missing models | level | US establishments | priority |
 |---|---|---|---|---|---|---|---|---|---|
-| fullServiceRestaurant | Table-service restaurant | 722511 | smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE BOOK LOG MKT +kitchenDisplay +recipes +catering | `industry.hospitality.dining`, `industry.hospitality.reservation`, `industry.retail.pointOfSale`, `industry.retail.loyalty`, `business.inventory`, `business.procurement`, `business.payroll` | check, checkLine, modifierGroup, kitchenTicket, recipe, recipeLine, shift, tipPool, giftCard, reading | P0 | 262,155 | 1 |
-| quickServiceRestaurant | Counter-service and fast-casual restaurant | 722513 | soleProprietor smallBusiness enterprise | FIN INV BUY POS SHOP PEOPLE LOG MKT +kitchenDisplay +recipes | as fullServiceRestaurant, plus `industry.retail.cart`, `business.order` | as above, plus orderAheadSlot, deliveryPlatformOrder | P0 | 263,503 | 1 |
-| cafeCoffeeShop | Cafe, coffee, juice or ice cream shop | 722515 | soleProprietor smallBusiness | FIN INV POS SHOP CRM PEOPLE LOG +kitchenDisplay +recipes | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `industry.retail.loyalty`, `business.product`, `business.inventory` | check, modifierGroup, recipe, giftCard, tipPool, shift | P0 | 80,027 | 1 |
-| barNightclub | Bar, tavern, brewpub taproom or nightclub | 722410 | soleProprietor smallBusiness | FIN INV BUY POS PEOPLE LOG MKT +recipes +ticketing +venueEvents | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `business.inventory`, `business.procurement`, `common.event` | tab (open check with card on file), pourSpec, idCheck, incident, shift, tipPool | P0 | 42,680 | 2 |
-| foodTruck | Mobile food vendor | 722330 | soleProprietor smallBusiness | FIN INV POS SHOP LOG MKT PEOPLE +truckStops +catering +recipes +kitchenDisplay | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `industry.retail.storefront` (opening hours), `common.place` | stop (place, window), commissaryVisit, permitHeld (credential), recipe | P0 | 10,918 (employers; most are nonemployers) | 2 |
+| fullServiceRestaurant | Table-service restaurant | 722511 | smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE LOG MKT +kitchenDisplay +recipes +catering +reservations +restaurantOps +offPremise | `industry.hospitality.dining`, `industry.hospitality.reservation`, `industry.retail.pointOfSale`, `industry.retail.loyalty`, `business.inventory`, `business.procurement`, `business.payroll` | check, checkLine, modifierGroup, kitchenTicket, recipe, recipeLine, shift, tipPool, giftCard, reading | P0 | 262,155 | 1 |
+| quickServiceRestaurant | Counter-service and fast-casual restaurant | 722513 | soleProprietor smallBusiness enterprise | FIN INV BUY POS SHOP PEOPLE LOG MKT +kitchenDisplay +recipes +restaurantOps +offPremise | as fullServiceRestaurant, plus `industry.retail.cart`, `business.order` | as above, plus orderAheadSlot, deliveryPlatformOrder | P0 | 263,503 | 1 |
+| cafeCoffeeShop | Cafe, coffee, juice or ice cream shop | 722515 | soleProprietor smallBusiness | FIN INV POS SHOP CRM PEOPLE LOG +kitchenDisplay +recipes +restaurantOps +offPremise | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `industry.retail.loyalty`, `business.product`, `business.inventory` | check, modifierGroup, recipe, giftCard, tipPool, shift | P0 | 80,027 | 1 |
+| barNightclub | Bar, tavern, brewpub taproom or nightclub | 722410 | soleProprietor smallBusiness | FIN INV BUY POS PEOPLE LOG MKT +recipes +ticketing +venueEvents +reservations +restaurantOps | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `business.inventory`, `business.procurement`, `common.event` | tab (open check with card on file), pourSpec, idCheck, incident, shift, tipPool | P0 | 42,680 | 2 |
+| foodTruck | Mobile food vendor | 722330 | soleProprietor smallBusiness | FIN INV POS SHOP LOG MKT PEOPLE +truckStops +catering +recipes +kitchenDisplay +offPremise | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `industry.retail.storefront` (opening hours), `common.place` | stop (place, window), commissaryVisit, permitHeld (credential), recipe | P0 | 10,918 (employers; most are nonemployers) | 2 |
 | caterer | Off-site caterer and banquet kitchen | 722320 | soleProprietor smallBusiness | FIN INV BUY CRM PEOPLE DOCS LOG +catering +recipes | `common.event`, `business.pricing` (quotes), `business.invoice`, `business.inventory`, `common.agreement` | eventOrder (banquet event order), eventOrderLine, headcountChange, depositSchedule, staffingRequest | P0 | 13,639 | 2 |
 | hotel | Independent hotel or motel | 721110 | smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE ASSET LOG MAIL +frontDesk +kitchenDisplay +catering | `industry.hospitality.room`, `industry.hospitality.stay`, `industry.hospitality.reservation`, `business.pricing`, `common.asset` | ratePlan, rateCalendar (inventory by night), channelBooking, guestProfile, groupBlock, nightAudit, lostItem | P1 | 61,273 (hotels and motels) | 2 |
 | bedAndBreakfast | Bed and breakfast inn, guesthouse, hostel | 721191 | soleProprietor smallBusiness | FIN CRM BOOK MAIL MKT +frontDesk +recipes | `industry.hospitality.room`, `industry.hospitality.stay`, `industry.hospitality.reservation` | ratePlan, channelBooking, guestProfile, bed (for hostel dorms), dietaryNote | P1 | 2,454 | 2 |
@@ -133,9 +133,63 @@ Screens:
 - prep list for a day — task list — pattern: task list
 - waste log — mobile task — pattern: mobile task
 - food cost by item — analytical list — pattern: analytical list
+- modifier groups (no onions, medium rare, add a side) — list report — pattern: list report
+- count by storage area (walk-in, dry, bar; cases and each) — mobile task — pattern: mobile task
+- actual against theoretical usage (variance by item) — analytical list — pattern: analytical list
+- bar inventory and pour cost — analytical list — pattern: analytical list
+- supplier invoice prices into recipe costs — reconciliation — pattern: reconciliation
 
 Models: uses `industry.hospitality.dining.menu`, `menuItem`, `business.inventory.inventoryItem`,
-`business.procurement.supplierProduct`; missing `recipe`, `recipeLine`, `prepList`, `wasteEntry`, `pourSpec`.
+`business.procurement.supplierProduct`; missing `recipe`, `recipeLine`, `prepList`, `wasteEntry`, `pourSpec`,
+`modifierGroup`, `modifier`, `storageArea`, `usageVariance`.
+
+### +reservations
+Tables booked by party size and time: covers per slot and pacing, the floor plan parties are seated on, the walk-in
+waitlist with quoted waits, and a guest book of allergies, occasions and regulars. Users: fullServiceRestaurant,
+barNightclub.
+
+Screens:
+- reservations — list report — has: industry.hospitality.reservation.reservationList
+- covers by slot — calendar — has: industry.hospitality.reservation.reservationCalendar
+- reservation (party, time, table, notes) — object page — has: industry.hospitality.reservation.reservationDetail
+- seat parties on the floor plan — map — has: industry.hospitality.dining.floorBoard
+- waitlist with quoted waits — worklist — pattern: worklist
+- guest book (allergies, occasions, visits) — object page — pattern: object page
+- book a table online — booking — has: universal.screen.booking
+- slots, turn times and pacing — settings — has: universal.composed.settingsPanel
+
+Models: uses `industry.hospitality.reservation.reservation`, `industry.hospitality.dining.restaurantTable`;
+missing `partyWaitlistEntry`, `guestProfile`, `seatingSlot`.
+
+### +restaurantOps
+How a restaurant runs its shifts and its numbers: tip pools and tip-outs, labour against sales, the schedule built
+against forecast covers, and the daily flash with prime cost. Users: fullServiceRestaurant, quickServiceRestaurant,
+cafeCoffeeShop, barNightclub.
+
+Screens:
+- tip pools and tip-outs (by role and hours) — transaction entry — pattern: transaction entry
+- tip credit and minimum wage check — analytical list — pattern: analytical list
+- labour against sales by hour — analytical list — pattern: analytical list
+- sales and covers forecast — analytical list — pattern: analytical list
+- schedule against forecast — calendar — pattern: calendar
+- daily flash (sales, prime cost, labour and food percent) — overview — pattern: overview
+
+Models: uses `industry.retail.pointOfSale.saleReceipt`, `business.humanResources.employee`; missing `tipPool`,
+`tipOut`, `salesForecast`, `flashReport`.
+
+### +offPremise
+Orders eaten elsewhere: online ordering with pickup slots, the orders delivery apps send in one queue, the menu each
+app shows, and the handoff shelf. Users: fullServiceRestaurant, quickServiceRestaurant, cafeCoffeeShop, foodTruck.
+
+Screens:
+- order online — checkout — has: universal.screen.bagAndCheckout
+- pickup slots and lead times — settings — pattern: settings
+- delivery app orders (one queue) — worklist — pattern: worklist
+- menus per delivery app (items, prices, availability) — list report — pattern: list report
+- pickup and handoff shelf — kanban — pattern: kanban
+
+Models: uses `industry.hospitality.dining.menuItem`, `business.order.order`; missing `orderAheadSlot`,
+`deliveryPlatformOrder`, `platformMenu`.
 
 ### +catering
 Event orders for off-site and private events: quote, menu per head, headcount changes, deposits, staffing and the
@@ -210,7 +264,8 @@ Models: uses `industry.realEstate.property` (`unit` as a site or slip), `industr
 
 ### +classes
 Scheduled group classes with capacity, waitlists, packs and check-in, plus private lessons through BOOK.
-Users: fitnessStudio, gym, martialArtsSchool, danceStudio, golfCourse, museum, publicLibrary, parksDepartment.
+Users: fitnessStudio, gym, martialArtsSchool, danceStudio, golfCourse, museum, publicLibrary, parksDepartment,
+tutoringCenter, sportsInstruction.
 
 Screens:
 - class schedule — calendar — has: industry.education.course.weeklySchedule
@@ -322,7 +377,7 @@ Models: uses `business.pricing`, `common.membership`; missing `teeTime`, `teeTim
 ### +fundraising
 Donors and households, gifts, pledges, campaigns, acknowledgements and year-end statements; posts gifts to funds.
 Users: theaterCompany, museum, sportsClub, religiousCongregation, smallCharity, membershipAssociation, publicLibrary,
-volunteerFireDepartment. The same app as the nonprofit's in businesses.md.
+volunteerFireDepartment, foodBank, homelessShelter, socialServices. The same app as the nonprofit's in businesses.md.
 
 Screens:
 - donor — object page — has: business.fundraising.donorOverview
@@ -334,15 +389,16 @@ Screens:
 - pledges due — list report — pattern: list report
 
 Models: uses `business.fundraising` (all), `business.accounting.fund`, `common.membership.householdMembership`;
-missing `inKindGift`, `acknowledgement`, `givingStatement`, `recurringGift`.
+missing `inKindGift`, `acknowledgement`, `givingStatement`, `recurringGift`, `grant`.
 
 ### +volunteers
 Opportunities, shifts, sign-up, hours, waivers and screening status.
 Users: theaterCompany, eventOrganizer, museum, sportsClub, religiousCongregation, smallCharity, publicLibrary,
-volunteerFireDepartment.
+volunteerFireDepartment, foodBank, homelessShelter, socialServices, hospice.
 
 Screens:
 - opportunities — card list — has: universal.collection.cardList
+- volunteers — list report — has: common.party.directory
 - shift sign-up — booking — has: universal.screen.booking
 - shift roster — calendar — missing (needs the `business.scheduling` resource calendar)
 - hours log and approval — worklist — has: universal.rule.approvalInbox
@@ -622,6 +678,9 @@ Models: missing `incident` (business scope; `common.compliance.incident` is a wo
 `responderAttendance`, `incidentExport` to the national system (NERIS replacing NFIRS; unverified dates).
 
 ## Notes
+- A restaurant (2026-12-12) books tables in `+reservations` instead of BOOK, orders by seat and course and splits
+  checks in POS (the `tables` trait), sets modifiers and runs food and bar costing in `+recipes`, pools tips and
+  reads labour and the flash in `+restaurantOps`, and takes online and delivery-app orders in `+offPremise`.
 - A hair salon (2026-12-12) keeps client cards, colour formulas, back bar, commission plans, tip sharing and stylist
   performance in `+salon`, rents chairs in `+boothRental`, books processing time, stylist levels, add-ons and
   rebooking through BOOK (the `salon` trait), and sells packages and memberships in SUBS; the barbershop and nail
