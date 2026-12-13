@@ -18,7 +18,7 @@ tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale b
 |---|---|---|---|---|---|---|---|---|---|
 | cleaningService | house cleaning and janitorial (carpet and window variants) | 561720, 561740 | sole, LLC, S corp | FIN CRM PEOPLE BOOK FIELD WORK DOCS LOG INV +cleaningPlans +visitQuality +janitorialContracts +cleanerPay +specialtyCleans +cleaningSupplies | `business.customerRelationship`, `business.invoice`, `business.payment`, `business.workEffort`, `common.place`, `common.agreement` | fieldService (serviceLocation, recurringPlan, visit, crew, route), visitChecklist, tipPool, quote by home size | P0; P2 with in-house payroll | 83,174 + 6,954 | 1 |
 | landscaping | landscaping and lawn care | 561730 | sole, LLC, S corp | FIN CRM PEOPLE FIELD WORK INV ASSET DOCS SUBS +chemicalApplications +estimating +maintenanceContracts +designBuild +snowRemoval +crewCosting +irrigationCare +propertyMeasure | `business.workEffort`, `business.project`, `business.inventory`, `common.asset`, `common.place`, `business.subscription` | fieldService, chemicalApplication, seasonal contract, snow event | P0; P2 with payroll; state applicator licence | 123,133 | 1 |
-| pestControl | pest control | 561710 | sole, LLC, S corp | FIN CRM PEOPLE FIELD SUBS INV DOCS LOG +chemicalApplications | `business.subscription`, `business.inventory`, `common.agreement`, `common.place`, `business.workEffort` | fieldService, chemicalApplication, trap/bait station, termite bond (agreement subtype) | P0; P2 with payroll; FIFRA applicator records (40 CFR 171), state use records | 17,606 | 1 |
+| pestControl | pest control | 561710 | sole, LLC, S corp | FIN CRM PEOPLE FIELD SUBS INV DOCS LOG +chemicalApplications +pestPrograms +termiteWork +ipmDevices +specialtyPest +pestSales +pestTechs | `business.subscription`, `business.inventory`, `common.agreement`, `common.place`, `business.workEffort` | fieldService, chemicalApplication, trap/bait station, termite bond (agreement subtype) | P0; P2 with payroll; FIFRA applicator records (40 CFR 171), state use records | 17,606 | 1 |
 | poolService | pool and spa cleaning | 561790 | sole, LLC | FIN CRM FIELD SUBS INV LOG +chemicalApplications | `business.subscription`, `common.place`, `business.inventory`, `common.asset` | fieldService, waterReading (common.compliance reading), equipment on site | P0 | 20,997 (561790, all other building services; pool share unverified) | 2 |
 | securityGuard | security guard and patrol company | 561612 | LLC, corp | FIN CRM PEOPLE FIELD DOCS LOG +guardTour | `business.humanResources`, `business.payroll`, `common.place`, `common.agreement`, `business.invoice` | shift, post, postOrder, checkpoint, tourScan, incidentReport, credential | P2: guard licences, background checks, I-9 | 17,262 | 2 |
 | alarmCompany | Alarm installer and monitoring company: intrusion, fire and camera systems installed and monitored for a monthly fee | 561621 | LLC, S corp | FIN CRM SUBS FIELD DESK INV PEOPLE +alarmMonitoring | `business.subscription`, `business.customerRelationship`, `common.asset`, `common.place`, `business.workEffort` | monitoredAccount, zone, signal, dispatchCall, alarmPermit, callList | P2 (premises access codes and call lists). State alarm licences, city false-alarm permits and fines (unverified detail) | 7,151 (CBP 2023 via aggregator) | 2 |
@@ -629,7 +629,80 @@ certificates of insurance sent to commercial clients. Users: `cleaningService`.
 
 Models: `business.inventory`, `common.document`; missing *supplyKit*, *damageClaim*, *insuranceCertificate*.
 
+### +pestPrograms
+Service sold as programs: general pest plans quarterly for homes and monthly for businesses, free re-services between
+visits, seasonal programs such as mosquito and lawn pests, routes by service type, and renewals. Users: `pestControl`.
+- programs and their visits — list report — pattern: list report
+- re-service requests between visits — worklist — pattern: worklist
+- seasonal programs (mosquito, lawn) — calendar — pattern: calendar
+- routes by service type — map — has: `business.shipment.deliveryMap`
+- program renewals — worklist — pattern: worklist
+
+Models: `business.subscription`; missing *pestProgram*, *programVisit*, *reservice*, *seasonalProgram*.
+
+### +termiteWork
+Termites from inspection to bond: the inspection with a graph of the structure, the wood-destroying insect report for
+home sales (NPMA-33), the termite bond with annual renewals and retreat or repair terms, treatment records and claims
+under the bond. Users: `pestControl`.
+- termite inspection with a graph — drawing — missing
+- wood-destroying insect report (NPMA-33) — document view — pattern: document view
+- termite bonds and renewals — list report — pattern: list report
+- treatment record (gallons, linear feet, stations) — transaction entry — pattern: transaction entry
+- claims under a bond — worklist — pattern: worklist
+
+Models: `common.agreement`; missing *termiteInspection*, *structureGraph*, *wdiReport*, *termiteBond*,
+*termiteTreatment*, *bondClaim*.
+
+### +ipmDevices
+Commercial integrated pest management: a device map per site, barcode scans of each device, activity by device over
+time, the client's pest sighting log, sanitation and exclusion recommendations, and audit-ready records for food plants
+and restaurants. Users: `pestControl`.
+- device map by site — drawing — missing
+- scan and check a device — mobile task — pattern: mobile task
+- activity by device — analytical list — pattern: analytical list
+- pest sighting log — list report — pattern: list report
+- sanitation and exclusion recommendations — worklist — pattern: worklist
+- audit binder (AIB, SQF) — library — has: `common.document.library`
+
+Models: `common.place`, `common.document`; missing *pestDevice*, *deviceCheck*, *pestSighting*, *recommendation*.
+
+### +specialtyPest
+Work beyond the routine: bed bug heat treatments with prep checklists and follow-ups, wildlife trapping with permits
+and exclusion repairs, and fumigation with its fumigant management plan and clearance. Users: `pestControl`.
+- bed bug prep checklist — checklist — pattern: checklist
+- heat treatment record and follow-ups — transaction entry — pattern: transaction entry
+- wildlife trapping and permits — list report — pattern: list report
+- exclusion repairs — worklist — pattern: worklist
+- fumigant management plan and clearance — document view — missing
+
+Models: missing *heatTreatment*, *wildlifeTrap*, *wildlifePermit*, *exclusionRepair*, *fumigationPlan*.
+
+### +pestSales
+Selling service: reps with territories and commissions, inspections measured in linear and square feet turned into
+proposals, and proposals with program options. Users: `pestControl`.
+- sales reps and territories — map — missing
+- rep commissions — report — pattern: report
+- measured inspection — mobile task — pattern: mobile task
+- proposal with program options — document view — pattern: document view
+
+Models: `business.customerRelationship`; missing *salesTerritory*, *repCommission*, *structureMeasurement*,
+*programProposal*.
+
+### +pestTechs
+Technicians and what they carry: continuing education credits by licence category, truck stock by technician, tank mix
+records and restricted-use pesticide purchases. Users: `pestControl`.
+- continuing education credits — list report — pattern: list report
+- truck stock by technician — list report — pattern: list report
+- tank mix records — transaction entry — pattern: transaction entry
+- restricted-use purchases — list report — pattern: list report
+
+Models: `business.inventory`; missing *ceCredit*, *truckStock*, *tankMix*, *rupPurchase*.
+
 ## Notes
+- A pest control company (2026-12-13) sells programs in `+pestPrograms`, inspects, treats and bonds termites in
+  `+termiteWork`, runs commercial IPM devices in `+ipmDevices`, does bed bugs, wildlife and fumigation in
+  `+specialtyPest`, sells through reps in `+pestSales`, and keeps technician credits, truck stock and mixes in
+  `+pestTechs`.
 - A cleaning company (2026-12-13) sells home plans in `+cleaningPlans`, checks visits in `+visitQuality`, runs
   commercial contracts in `+janitorialContracts`, pays and places cleaners in `+cleanerPay`, does carpet, window,
   move-out and rental turnover work in `+specialtyCleans`, and keeps supplies, claims and insurance in
