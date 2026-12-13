@@ -32,6 +32,18 @@ Clip art is a `symbol` (label below); figures that hold a title (pyramids, funne
 ribbons, the step marker) are `shape`s with the label inside. Each shape sets its details' layer in its own `layers`;
 the rest follow the kit's default (`layerOf`).
 
+**Text slots.** Asked for on 2026-12-13: "Add the named text slots, and we should be able to configure if they are top,
+bottom, left, right, center of the shape". A shape with parts that each carry words has named text slots beside its one
+label: a definition's `texts` (the kit's `text(title, box, place)`) become `drawText` nodes in the body
+(`children.body.children.texts.children.<key>`), so they move and scale with it. Each has a box, two corners the
+shape's author picks (a band the shape's width across a pyramid level, so side texts line up; a step's own rectangle),
+and a `place`: `center` on the box, or just outside its `top`, `bottom`, `left` or `right` edge. `drawText`
+itself takes `box` and `place` (stateui-2d `placeOnBox`), so a drawing can place any text that way. Each slot
+exposes its `_text` (empty by default) and its `place`. Eleven shapes have them: the three pyramids (`levelA`…),
+the funnel (`stageA`…), the bullseye (`ringA`, `ringB`, `ringC`, `centre`), the layer stack and onion, the
+staircase and bar chart (`top` by default), the puzzle pieces and the podium (`bottom`). The showcase numbers them in
+each tile and lists them in the details card.
+
 Two showcase apps hold them: `shape-showcase-clipart` ("Clip art": objects, nature, transport, buildings, food, games)
 and `shape-showcase-infographics` ("Infographics and subjects": infographic, pictogram, decorative, science, medical,
 devices, energy), installed as starters with the other four.
@@ -42,14 +54,19 @@ to look at shapes while drawing them: `node stateui-mcp/scripts/shapes/render.mj
 ## Rules and Constraints
 - Every drawing is original line work from the kit's primitives; nothing is traced from an icon set, and no shape
   carries a brand, a protected emblem (the first aid kit's plus is a plain plus) or a real product's features.
+- A text slot's box is in the outline's units and fixed by the shape; a drawing changes only its text and place.
 - A picture is two to four parts in back-to-front order, each part one tone layer; colours come only from the slot.
 - Clip art shapes and the icons org stay apart: icons are single-colour glyphs for controls, shapes are drawings.
 
 ## As built
 - `stateui-mcp/scripts/shapes/objects.mjs`, `nature.mjs`, `transport.mjs`, `buildings.mjs`, `food.mjs`, `games.mjs`,
   `infographic.mjs`, `pictogram.mjs`, `decorative.mjs`, `science.mjs`, `medical.mjs`, `devices.mjs`, `energy.mjs`;
-  `index.mjs` (the notations), `slots.mjs` (their default slots), `showcase.mjs` (the two apps), `render.mjs`.
+  `index.mjs` (the notations), `slots.mjs` (their default slots), `showcase.mjs` (the two apps, the text slots in tiles
+  and details), `render.mjs`; `kit.mjs` `text`, `PLACES` and the text slots of `shapePart`.
+- stateui-2d `src/drawing/geometry.ts` (`placeOnBox`, `placedTextOf`), `svgRenderer.ts`, `canvasRenderer.ts`, `tree.ts`;
+  stateui-components `draw-text.state.json` (`box`, `place`).
 - `stateui-2d/seed`: the shapes, their bundles and the two apps.
-- Tests: stateui-mcp `test/shapes.test.ts` (35 notations, the seed is the build), `test/showcase.test.ts` (the six apps
+- Tests: stateui-2d `src/drawing/geometry.test.ts` (placed text); stateui-mcp `test/shapes.test.ts` (35 notations, the
+  seed is the build, the text slots), `test/showcase.test.ts` (the six apps
   install and validate); statenet `src/stateui/config/seeds.test.ts` and statenet-server
   `src/server/startEdge.test.ts` (the six apps as starters).
