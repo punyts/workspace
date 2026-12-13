@@ -7,7 +7,9 @@ the shape colour slots". Then, on the theme's colours: "What number of colors do
 secondary only, or do we have tertiary and beyond?", "Should we go beyond tertiary?", and "Yes, update the design to that
 model": ranked colours stop at tertiary, and many-colour needs use categorical colours with fills. Then "Do we need
 to update our components to handle dualtone and what else", and "Add 1–3 to the design": colour by category, charts on
-the categorical leaves, and the tools and pages.
+the categorical leaves, and the tools and pages. Later: "When I say dual tone or tritone it's for each shape, not the
+collection. A lot of shapes won't be able to be two or three tone, but more complex shapes (with multiple parts /
+layers)": the schemes colour a shape's parts, not kinds of shape.
 
 ## Where it stands
 Every shape of the shapes org (`shapes-org.md`) paints with theme roles only: an outline is `{color.surface.raised}`
@@ -99,8 +101,9 @@ and `chart/drawingTree.ts`, and the `chart`, `deck-look`, `slide-deck` and `slid
 
 ### The slots
 A **slot** is a theme role for a kind of shape. Each shape names one slot and paints its main outline and label from
-it. A new top-level token group `diagram` holds one entry per slot with three leaves, `fill`, `stroke` and `text`
-(`diagram.decision.fill`). The slots are a closed list:
+it. A new top-level token group `diagram` holds one entry per slot with seven leaves (`diagram.decision.fill`): `fill`,
+`stroke` and `text` for the shape's body and label, `fill2` and `stroke2` for its second tone, `fill3` and `stroke3`
+for its third (token names are lower-case letters and digits). The slots are a closed list:
 
 | Slot | What it holds | Examples |
 |---|---|---|
@@ -115,7 +118,7 @@ it. A new top-level token group `diagram` holds one entry per slot with three le
 | `fixture` | an object placed on a plan | furniture, doors and windows, seats, tables, stage |
 | `line` | a line that is a shape | wire, pipe, signal line, busbar, timeline bar (`stroke` and `text` only matter) |
 
-The default tree's values give the mono look: every `fill` is `{color.surface.raised}` (`group` is
+The default tree's values give the mono look, with each tone the body's: every `fill` is `{color.surface.raised}` (`group` is
 `{color.surface.sunken}`), every `stroke` `{color.border.strong}` (`line` is `{color.text.base}`), every `text`
 `{color.text.base}`. A reference is a live `var()` (`toCssValue`), so a theme that never names `diagram` gets its own
 surface, border and text colours through the slots, and the mode overlays apply with no `diagram` entries of their own.
@@ -132,11 +135,15 @@ The theme org's schemes, hand-made beside the other facets (`stateui-mcp/scripts
 
 | Scheme | Slots |
 |---|---|
-| `mono` | the default tree's values |
-| `outline` | every fill `{color.surface.base}`; strokes and text ink |
-| `duotone` | accent: `step`, `system`, `decision`; secondary: `data`, `event`, `actor`; neutral: the rest |
-| `tritone` | accent: `step`, `system`; secondary: `decision`, `event`; tertiary: `data`, `actor`; neutral: the rest |
-| `spectrum` | categorical 1 to 8 for `step`, `decision`, `event`, `data`, `actor`, `system`, `note`, `fixture`; neutral `group` and `line` |
+| `mono` | the default tree's values, one tone |
+| `outline` | every fill `{color.surface.base}`; strokes and text ink; one tone |
+| `duotone` | every slot: the body in the accent, the second and third tones in the secondary |
+| `tritone` | every slot: the body in the accent, the second tone in the secondary, the third in the tertiary |
+| `spectrum` | categorical 1 to 8 for `step`, `decision`, `event`, `data`, `actor`, `system`, `note`, `fixture`; neutral `group` and `line`; one tone |
+
+In duotone and tritone a `group` keeps the plain sunken body, so a frame does not shout over what it holds, and its
+parts (a pool's header, a package's tab) take the accent and the secondary. Duotone and tritone are per shape (owner,
+2026-12-12): one shape shows two or three colours where it has parts to show them on, and a simple shape is one colour.
 
 The schemes use only role colours, so they need no colour arithmetic in token values. The build checks each scheme over
 every org palette and mode: a slot's `text` on its `fill` at 4.5:1, which the roles' own contrast rule already gives.
@@ -146,8 +153,18 @@ every org palette and mode: a slot's `text` on its `fill` at 4.5:1, which the ro
 from `slots.mjs`: a notation's default slot and the shapes that take another (a definition may also name `slot`); the
 build refuses a slot outside the list. The builder repaints each outline from its slot: a surface fill becomes the
 slot's `fill`, an ink, border or muted line and a solid ink fill its `stroke`, text and the label its `text`, and a
-tone's `soft` and `on` the `fill`, its `base` the `stroke`. So a shape's secondary marks (a cylinder's rim, a gateway's
-cross, a lane's header) take the slot's `stroke`, and the shape reads as one colour.
+tone's `soft` and `on` the `fill`, its `base` the `stroke`.
+
+### Tone layers
+Each part of a shape is in a tone layer: 1 the body, 2 its other parts, 3 its details. A layer 2 or 3 part paints from
+the slot's `fill2`/`stroke2` or `fill3`/`stroke3`; its text stays the slot's `text`. `kit.mjs` `layerOf` gives the
+default: the outline and the parts that are the body whatever their key (leads, pins, ports, lines, a fold, a back face,
+a rim) are 1, every other part 2. `scripts/shapes/layers.mjs` (`SHAPE_LAYERS`, by notation and shape) sets the parts
+where that default is not what the shape is made of: UML compartments and ER rows are body, a gear pair's pitch circle,
+a bearing's axis, an op-amp's signs, a valve's actuator and a truck's wheels are details. A definition may give its own
+`layers`, and the build refuses a layer outside 1 to 3 or a part the shape does not have. Shapes drawn as one path
+whose pieces are parts are split into parts: the cube's three faces, the banner's ends, the thought bubble's dots. 168
+of the 489 shapes have one part and stay one tone in every scheme.
 
 Tones stay where a notation's own standard gives colour a meaning: BPMN error and escalation events, the ISO 7010
 safety signs, genogram affected and carrier marks, a taken or accessible seat, SWOT quadrants, the coloured sticky notes,
@@ -180,7 +197,10 @@ rose to 262,000 bytes gzipped.
 - A value keeps its category while the field's closed list does; first-appearance order is used only for a field
   without one.
 - The slots are a closed list in one place (`DIAGRAM_SLOTS`, stateui-app `core/theme`), read by the token tree, the
-  facet check, the shape build and the token descriptions; a slot's leaves are always `fill`, `stroke` and `text`.
+  facet check, the shape build and the token descriptions; a slot's leaves are always `fill`, `stroke`, `text`,
+  `fill2`, `stroke2`, `fill3` and `stroke3` (`DIAGRAM_LEAVES`).
+- Duotone and tritone colour a shape's parts, never kinds of shape against each other; colour by kind is `spectrum`.
+- A part's tone layer is the kit's default or `layers.mjs`, never a colour in the shape's paints.
 - A `diagram` facet references `color.*` roles only and carries no overlays.
 - The default tree's `diagram` values give the mono look: a theme with no `diagram` facet draws shapes as before.
 - A shape paints its outline and label from its slot, never from a role or tone directly, except a shape listed as
@@ -197,18 +217,18 @@ rose to 262,000 bytes gzipped.
   mode overlays and `tokens.descriptions.json`; `src/core/theme/diagram.ts` (`DIAGRAM_SLOTS`, `isColorRoleReference`),
   `defaults.ts`, `facets.ts` (the `diagram` kind and `roleOnly`), `contrast.ts` (the new pairs);
   `src/core/articulation/lists.ts` (the tones and `category`), `src/dom/articulation/sharedSheet.ts` (the category
-  rules), `src/core/shape/table.ts` (a toned shape takes `category`); `runtime-bundle/build.ts` (the gate). Tests:
+  rules), `src/core/shape/table.ts` (a toned shape takes `category`), `diagram.ts` `DIAGRAM_LEAVES` (the tone leaves); `runtime-bundle/build.ts` (the gate). Tests:
   `theme/diagram.test.ts`, `theme/dataColors.test.ts`, `theme/facets.test.ts`, `sharedSheet.test.ts`,
   `articulation.test.ts`, `shape/shared.test.ts`, `build/theme.test.ts`, the build golden fixtures.
 - stateui-components: `src/shared/category/categoryOf.ts` and `watchCategories.ts`, `src/shared/records/slotPool.ts`,
   `src/shared/dates/events.ts`; `calendar`, `timeline`, `chip-list`, `record-list`, `record-grid`, `avatar`,
   `avatar-group`; the chart and slide CSS on `-base`. Tests: `categoryOf.test.ts` and each component's browser test.
 - stateui-2d: `chart/drawingTree.ts` (series on `.base`); the shapes seed at 1.1.0 and the showcase themes.
-- stateui-mcp: `scripts/shapes/slots.mjs`, `kit.mjs`, `showcase.mjs`, `scripts/buildShapeSeed.mjs`;
+- stateui-mcp: `scripts/shapes/slots.mjs`, `layers.mjs`, `kit.mjs` (`layerOf`), `geometry.mjs` (the split shapes), `showcase.mjs`, `scripts/buildShapeSeed.mjs`;
   `scripts/themes/themeParts.mjs` (ranked colours and categorical fills per palette) and `facets.mjs` (the five
   schemes). Tests: `test/shapes.test.ts`, `test/showcase.test.ts`, `test/libraryTake.test.ts`,
   `src/infrastructure/mcp/instructions.test.ts`.
 - statenet: `src/stateui/config/seeds.ts` (the showcase themes as starters), `src/stateui/infrastructure/mcp/guide.ts`
-  (the `colours` topic), `src/edge/http/text.ts`; the theme org seed (`seed/5`) and the Lumen theme's categorical
+  (the `colours` topic, with the tones), `src/edge/http/text.ts`; the theme org seed (`seed/5`) and the Lumen theme's categorical
   colour. Test: `src/stateui/config/seeds.test.ts`.
-- magnetic: `scripts/system/editor/theme.mjs` and `texts.mjs` (the Theme page), `scripts/system/magneticTheme.json`.
+- magnetic: `scripts/system/editor/theme.mjs` (the Theme page, its slot sample with each slot's three tones) and `texts.mjs`, `scripts/system/magneticTheme.json`.
