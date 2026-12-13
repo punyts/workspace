@@ -133,7 +133,7 @@ columns rewrites the references of every formula.
   Ctrl+Alt+Down sort, Ctrl+Alt+F freezes (arrows rather than letters for the sort, which AltGr layouts keep free). Then "Add a shortcut for Clear filter
   too": Ctrl+Alt+L clears the whole filter. Then "Show the shortcuts in the toolbar button tooltips too": `button` and
   `toggleButton` take `shortcut`, added to an icon-only tip as "Undo (Ctrl+Z)", and the toolbar buttons carry their
-  keys. Then "Add a shortcut for strikethrough too": Ctrl+5, as in other spreadsheets. A right press first selects what it is
+  keys. Then "Add a shortcut for strikethrough too": Ctrl+5, as in other spreadsheets. Then "Add a shortcut for wrap text too": Ctrl+Alt+W. A right press first selects what it is
   on (a cell, a row or a column header), unless that is inside the selection. Runtime `wholeRows` and `wholeColumns`
   hide the column items on a row's menu and the row items on a column's (`"<-hidden": "#sheet.wholeColumns"`).
   The menu's `copy`, `cut` and `paste` use the system clipboard, and paste falls back to the sheet's own copy when
