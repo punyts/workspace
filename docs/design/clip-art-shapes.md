@@ -5,6 +5,10 @@ Status: built (2026-12-13).
 Asked for on 2026-12-13: "Are there any other shapes that we can create? Multilayered, creative, clip art, etc". The
 owner chose all thirteen proposed families: "All thirteen".
 
+Asked for later on 2026-12-13: "Are there any other shapes we can add? In either existing or new sets"; the owner took
+the whole proposal: "All of them". Ten more notations, additions to ten of the existing ones and text slots on the
+shapes people write on.
+
 ## Design
 The shapes org drew diagram and engineering symbols. These sets add pictures: clip art, infographic figures and subject
 illustrations, each drawn as two to four parts in tone layers (`shape-colour-slots.md`), so duotone and tritone colour
@@ -39,17 +43,28 @@ label: a definition's `texts` (the kit's `text(title, box, place)`) become `draw
 shape's author picks (a band the shape's width across a pyramid level, so side texts line up; a step's own rectangle),
 and a `place`: `center` on the box, or just outside its `top`, `bottom`, `left` or `right` edge. `drawText`
 itself takes `box` and `place` (stateui-2d `placeOnBox`), so a drawing can place any text that way. Each slot
-exposes its `_text` (empty by default) and its `place`. Eleven shapes have them: the three pyramids (`levelA`…),
+exposes its `_text` (empty by default) and its `place`. 76 shapes have them. Among the first: the three pyramids (`levelA`…),
 the funnel (`stageA`…), the bullseye (`ringA`, `ringB`, `ringC`, `centre`), the layer stack and onion, the
 staircase and bar chart (`top` by default), the puzzle pieces and the podium (`bottom`). The showcase numbers them in
-each tile and lists them in the details card.
+each tile and lists them in the details card. The infographic layouts give every segment one (the Venn sets,
+cycles, hub, timeline, step arrows, matrices, scale, road and mind map); the documents, signs, boards, screens,
+tags and bubbles of the other sets have one where words go.
+
+The second round adds `layouts` (Infographic layouts), `people` (People and gestures), `business` (Business and
+finance), `office` (Office and communication), `education` (Education and school), `maps` (Maps and geography),
+`animals`, `construction` (Construction and tools), `sports` (Sports and fitness) and `music` (Music and media), and
+adds shapes to infographic, pictogram, medical, devices, transport, food, nature, buildings, geometry and safety:
+331 shapes in 23 notations here, 841 in the org.
 
 Two showcase apps hold them: `shape-showcase-clipart` ("Clip art": objects, nature, transport, buildings, food, games)
 and `shape-showcase-infographics` ("Infographics and subjects": infographic, pictogram, decorative, science, medical,
-devices, energy), installed as starters with the other four.
+devices, energy), and `shape-showcase-work` ("Layouts, people and work": layouts, people, business, office,
+education) and `shape-showcase-world` ("Maps, animals, tools and pastimes": maps, animals, construction, sports,
+music), installed as starters with the other four.
 
 `scripts/shapes/render.mjs` renders one notation to a PNG contact sheet in the tritone colours (Playwright's Chromium),
 to look at shapes while drawing them: `node stateui-mcp/scripts/shapes/render.mjs <notation.mjs> <out.png> [mono]`.
+It draws a text slot's box dashed and its key as the text.
 
 ## Rules and Constraints
 - Every drawing is original line work from the kit's primitives; nothing is traced from an icon set, and no shape
@@ -62,13 +77,15 @@ to look at shapes while drawing them: `node stateui-mcp/scripts/shapes/render.mj
 
 ## As built
 - `stateui-mcp/scripts/shapes/objects.mjs`, `nature.mjs`, `transport.mjs`, `buildings.mjs`, `food.mjs`, `games.mjs`,
-  `infographic.mjs`, `pictogram.mjs`, `decorative.mjs`, `science.mjs`, `medical.mjs`, `devices.mjs`, `energy.mjs`;
-  `index.mjs` (the notations), `slots.mjs` (their default slots), `showcase.mjs` (the two apps, the text slots in tiles
+  `infographic.mjs`, `pictogram.mjs`, `decorative.mjs`, `science.mjs`, `medical.mjs`, `devices.mjs`, `energy.mjs`,
+  `layouts.mjs`, `people.mjs`, `business.mjs`, `office.mjs`, `education.mjs`, `maps.mjs`, `animals.mjs`,
+  `construction.mjs`, `sports.mjs`, `music.mjs`;
+  `index.mjs` (the notations), `slots.mjs` (their default slots), `showcase.mjs` (the four apps, the text slots in tiles
   and details), `render.mjs`; `kit.mjs` `text`, `PLACES` and the text slots of `shapePart`.
 - stateui-2d `src/drawing/geometry.ts` (`placeOnBox`, `placedTextOf`), `svgRenderer.ts`, `canvasRenderer.ts`, `tree.ts`;
   stateui-components `draw-text.state.json` (`box`, `place`).
-- `stateui-2d/seed`: the shapes, their bundles and the two apps.
-- Tests: stateui-2d `src/drawing/geometry.test.ts` (placed text); stateui-mcp `test/shapes.test.ts` (35 notations, the
-  seed is the build, the text slots), `test/showcase.test.ts` (the six apps
+- `stateui-2d/seed`: the shapes, their bundles and the four apps.
+- Tests: stateui-2d `src/drawing/geometry.test.ts` (placed text); stateui-mcp `test/shapes.test.ts` (45 notations, the
+  seed is the build, the text slots), `test/showcase.test.ts` (the eight apps
   install and validate); statenet `src/stateui/config/seeds.test.ts` and statenet-server
-  `src/server/startEdge.test.ts` (the six apps as starters).
+  `src/server/startEdge.test.ts` (the eight apps as starters).
