@@ -80,6 +80,10 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | coffeeRoaster | Coffee roaster: buys green coffee, roasts and packs it for cafes, grocers and offices on wholesale accounts, online and by subscription, often with its own cafe | 311920 | sole, LLC, S corp | FIN INV BUY CRM SHOP SUBS POS PEOPLE LOG +foodSafety +traceability +productionPlanning +mfgCosting +wholesaleOrders +greenCoffee +roastProfiles +roastSchedule +cafeAccounts | `business.product`, `business.inventory`, `business.procurement`, `business.order`, `business.subscription`, `manufacturing.productionRun`, `science.measurement` | *greenLot*, *greenContract*, *cuppingScore*, *roastProfile*, *roastBatch*, *packRun*, *cafeEquipmentLoan*, *equipmentServiceVisit* | P0; P2 payroll. FDA food facility registration (many roasters are small or qualified facilities), labelling, organic and fair trade certification records | unverified | 2 |
 | restorationContractor | Water, fire and mold damage restoration contractor: emergency mitigation and drying, smoke and mold cleanup, contents packout and the rebuild, mostly paid by property insurers | 238990, 562910 | sole, LLC, S corp, franchise | FIN CRM FIELD WORK INV DOCS PEOPLE ASSET LOG +estimating +jobCosting +tradePermits +safety +renovationCompliance +lossIntake +dryingLogs +restorationClaims +contentsPackout +moldRemediation | `business.workEffort`, `business.invoice`, `business.customerRelationship`, `business.project`, `common.asset` (drying equipment), `common.media`, `industry.insurance.claim`, `science.measurement` | *lossAssignment*, *dryingChamber*, *moistureReading*, *equipmentPlacement*, *claimEstimate*, *claimSupplement*, *contentsItem*, *packoutBox*, *moldProtocol*, *clearanceTest* | P1 (claim and policy numbers, homeowner details); P2 payroll. State mold assessor and remediator licences where they exist, EPA RRP for pre-1978 homes, asbestos survey before demolition, IICRC S500 and S520 as the trade's standard of care, assignment of benefits rules by state | unverified | 2 |
 | poolBuilder | Swimming pool builder: concrete, fibreglass and vinyl in-ground pools and spas designed, permitted, built in phases with subs, started up and handed to service | 238990 | sole, LLC, S corp | FIN CRM WORK FIELD DOCS PEOPLE INV +estimating +jobCosting +progressBilling +tradePermits +selections +subcontractors +closeout +safety +poolEquipment +poolDesigns +poolBuilds +poolStartups | `business.customerRelationship`, `business.project`, `business.pricing`, `construction.site`, `construction.changeOrder`, `construction.inspection`, `common.agreement`, `common.media` | *poolDesign*, *poolOption*, *buildPhase*, *phaseInspection*, *startupVisit*, *poolWarranty* | P0; P2 payroll. State contractor licence, building permits with barrier, bonding and electrical inspections, Virginia Graeme Baker Act drain covers, HOA approvals | unverified | 2 |
+| agritourismFarm | Agritourism farm: pick-your-own fields and orchards, a pumpkin patch and corn maze, hayrides and a farm market, with school field trips, festival weekends and weddings or farm dinners in the barn | 111219, 111339, 111421, 713990 | sole, family farm, LLC | FIN POS SHOP CRM PEOPLE BOOK INV LOG WORK MKT +fieldBook +produceSafety +seasonPasses +playWaivers +partyBookings +seasonalStaff +pickYourOwn +farmAttractions +farmEvents +farmFestivals | `agriculture.field`, `agriculture.crop`, `agriculture.livestock`, `industry.retail.pointOfSale`, `common.event`, `common.agreement`, `common.place`, `business.inventory` | *upickField*, *pickingDay*, *weighOut*, *mazeDesign*, *attractionInspection*, *animalContactStation*, *farmEventBooking*, *eventPackage*, *festivalDay*, *parkingField*, *vendorBooth* | P0; P2 payroll. State agritourism liability acts with posted warning signs, state amusement ride rules for hayrides and wagons in some states, animal contact hygiene at petting barns, FSMA Produce Safety for picked produce, local zoning, assembly and tent permits for events | about 28,600 farms with agritourism income (2017 Census of Agriculture) | 2 |
+| equestrianCenter | Equestrian center: horse boarding, riding lessons and camps, lesson and lease horses, horses in training and for sale, and hosted horse shows and clinics | 112920, 713990 | sole, LLC, S corp, family | FIN CRM BOOK SUBS PEOPLE INV LOG ASSET POS DOCS +lessons +studentProgress +playWaivers +registration +horseBoarding +horseCare +lessonHorses +horseTraining +horseShows | `agriculture.livestock` (horses as animals), `business.subscription`, `business.invoice`, `common.event`, `common.agreement`, `common.media`, `common.place`, `business.inventory` | *horse*, *stall*, *boardContract*, *boardExtra*, *feedChart*, *farrierVisit*, *vaccination*, *cogginsTest*, *lessonHorseLoad*, *horseLease*, *trainingHorse*, *saleHorse*, *horseShow*, *showClass*, *showEntry*, *showResult* | P0; P2 payroll. State equine activity liability acts with posted warnings and signed releases, negative Coggins tests and health certificates for horses arriving and travelling, state stable or boarding licences in some states, USEF and breed association show rules and results reporting, care, custody and control insurance for boarded horses | unverified | 2 |
+| wellDriller | Water well driller and pump service: drills, cases and develops domestic, farm and irrigation wells, sets pumps and pressure tanks and services them, tests well water and plugs old wells | 237110, 238910 | sole, LLC, S corp, family | FIN CRM FIELD WORK INV DOCS PEOPLE ASSET LOG +estimating +jobCosting +tradePermits +safety +pricebook +wellLogs +pumpService +wellWaterTests +drillRigs | `business.workEffort`, `business.invoice`, `business.customerRelationship`, `business.inventory`, `common.asset`, `common.place`, `industry.publicSector.permit`, `science.sample`, `science.assay`, `science.measurement` | *drillingLog*, *wellCompletionReport*, *casingRecord*, *yieldTest*, *wellPlugging*, *pumpInstall*, *pumpServiceCall*, *pumpWarrantyClaim*, *waterTestOrder*, *chlorinationVisit*, *rigHours*, *bitWear*, *rigReport* | P0; P2 payroll. State water well contractor and pump installer licences, well construction permits and completion reports (well logs) filed with the state, state well construction codes (setbacks, casing, grouting), plugging reports for abandoned wells, groundwater district rules for high-capacity wells, FMCSA for rig trucks | unverified | 2 |
+| mapleHoneyProducer | Maple syrup and honey producer: a sugarbush with its tubing and sugarhouse, or an apiary with its honey house and hives rented to growers for pollination, selling syrup, honey and wax in bulk, wholesale, at markets and online | 111998, 112910 | sole, family farm, LLC | FIN INV CRM SHOP POS PEOPLE LOG ASSET +traceability +wholesaleOrders +craftMarkets +channelListings +sugarbush +sugarhouseBoils +apiaryHives +pollinationContracts +honeyExtraction | `agriculture.field` (sugarbush stands, apiary yards), `agriculture.livestock` (colonies as groups), `manufacturing.productionRun`, `business.inventory`, `business.order`, `common.agreement`, `common.place`, `science.measurement` | *tapSeason*, *tubingLine*, *sapRun*, *boilBatch*, *syrupGrade*, *syrupDrum*, *apiaryYard*, *colony*, *hiveInspection*, *miteCount*, *varroaTreatment*, *pollinationContract*, *hiveDrop*, *strengthCheck*, *honeySuper*, *extractionLot*, *bottlingRun* | P0; P2 payroll. State apiary registration and hive inspections, varroa treatments by their EPA pesticide labels, FDA food facility registration where it applies, honey and maple labelling and grade standards (USDA and state maple grading laws) | unverified | 3 |
 
 ## Industry apps
 
@@ -89,7 +93,7 @@ screens.md that a new universal pattern would build; `missing` needs a new indus
 ### +fieldBook
 Fields, crop plans, field operations and input applications: the record of what was done where, when and with what.
 Users: mixedFarm, grainFarm, produceFarm, dairyFarm, cattleRanch, vineyardWinery (blocks), greenhouseNursery (benches),
-customAgServices (customers' fields), regenAgNonprofit (its demonstration farm).
+customAgServices (customers' fields), regenAgNonprofit (its demonstration farm), `agritourismFarm`.
 
 Screens:
 - fields — map — has: `industry.agriculture.field.fieldMap`
@@ -144,7 +148,7 @@ Models: `common.agreement.agreement`, `business.inventory.movement`, `industry.a
 ### +traceability
 Lots from receipt through production to shipment, with one-step-back and one-step-forward trace, recall lists and the
 FSMA 204 key data elements. Users: produceFarm, poultryFarm, greenhouseNursery, foodManufacturer, smallBatchMaker,
-`aquacultureFarm`, `supplementMaker`, `beverageBottler`, `coffeeRoaster`, `foodDistributor`, `medicalSupplyDistributor`, `chemicalDistributor`, `contractPackager`.
+`aquacultureFarm`, `supplementMaker`, `beverageBottler`, `coffeeRoaster`, `foodDistributor`, `medicalSupplyDistributor`, `chemicalDistributor`, `contractPackager`, `mapleHoneyProducer`.
 
 Screens:
 - lots — list report — pattern: list report
@@ -211,7 +215,7 @@ Models: `business.product.product`, `business.product.component`, `science.chemi
 ### +foodSafety
 The food safety plan (hazards, preventive controls, critical limits), monitoring logs against limits, corrective
 actions, sanitation and supplier approval. It builds on LOG's checklists and readings with the plan structure on top.
-Users: foodManufacturer, dairyFarm (milk house), brewery (optional), `beverageBottler`, `coffeeRoaster`.
+Users: foodManufacturer, dairyFarm (milk house), brewery (optional), `beverageBottler`, `coffeeRoaster`, `ghostKitchen`.
 
 Screens:
 - plan — document view — has: `common.document.editor`
@@ -228,7 +232,7 @@ with LOG).
 ### +estimating
 Takeoffs and estimates by cost code or assembly, markup, alternates and proposals that become contracts and job budgets.
 Users: homeBuilder, remodeler, specialtyTrade, siteContractor, commercialBuilder, roofer, solarInstaller, electrician,
-plumbingHvac (larger jobs), landscaping (design and build), `restorationContractor`, `poolBuilder`, `cablingContractor`, `fireProtection`, `countertopFabricator`, `treeService`.
+plumbingHvac (larger jobs), landscaping (design and build), `restorationContractor`, `poolBuilder`, `cablingContractor`, `fireProtection`, `countertopFabricator`, `treeService`, `wellDriller`.
 
 Screens:
 - bid packages — list report — has: `industry.construction.bid.bidPackageList`
@@ -245,7 +249,7 @@ Models: `industry.construction.bid.bidPackage`, `bidLine`, `bidSummary`, `busine
 ### +jobCosting
 Job budgets by cost code against commitments and actual costs, with forecasts and work-in-progress. Users: homeBuilder,
 remodeler, siteContractor, commercialBuilder, specialtyTrade, `restorationContractor`, `poolBuilder`, `electrician`,
-`fireProtection`, `roofer`, `cablingContractor`, `landDeveloper`.
+`fireProtection`, `roofer`, `cablingContractor`, `landDeveloper`, `wellDriller`.
 
 Screens:
 - jobs — list report — has: `industry.construction.site.siteList`
@@ -363,7 +367,7 @@ Models: `business.product.product`, `industry.construction.changeOrder.changeOrd
 
 ### +pricebook
 Flat-rate tasks with parts and labour, tiered options (good, better, best) presented on site, and price updates from
-supplier costs. Users: electrician, plumbingHvac.
+supplier costs. Users: electrician, plumbingHvac, `wellDriller`, `handymanService`.
 
 Screens:
 - tasks by category — hierarchy — has: `universal.hierarchy.tree`
@@ -378,7 +382,7 @@ Models: `business.pricing.priceList`, `priceComponent`, `business.product.produc
 ### +tradePermits
 The contractor's side of a permit: the permits a job needs, applied for in each jurisdiction with its fee, and the
 inspections booked and passed before the job closes. Users: plumbingHvac, electrician, roofer, specialtyTrade,
-fireProtection, solarInstaller, `restorationContractor`, `poolBuilder`, `printShop`.
+fireProtection, solarInstaller, `restorationContractor`, `poolBuilder`, `printShop`, `wellDriller`.
 
 Screens:
 - permits by status — kanban — has: `industry.publicSector.permit.permitBoard`
@@ -410,7 +414,7 @@ Toolbox talks, job hazard analyses, inspections, incidents and the injury logs r
 MSHA Part 50). It builds on LOG. Users: logging, aggregateQuarry, solarInstaller, roofer, siteContractor,
 commercialBuilder, machineShop, electronicsMaker, machineryBuilder, plasticsMolder, productManufacturer, specialtyTrade,
 oilGasOperator, `wasteHauler`, `metalMine`, `powerProducer`, `gasUtility`, `restorationContractor`, `poolBuilder`,
-`electrician`, `fireProtection`, `countertopFabricator`, `foundry`, `sawmill`.
+`electrician`, `fireProtection`, `countertopFabricator`, `foundry`, `sawmill`, `wellDriller`.
 
 Screens:
 - incidents — list report — pattern: list report
@@ -936,7 +940,7 @@ Models: `common.asset`, `science.taxon`; missing *vesselTripReport*, *tripDeclar
 The vessel kept seaworthy and the crew trained: the Coast Guard dockside exam and its decal, safety gear with service
 dates (liferaft, EPIRB, immersion suits, flares, extinguishers), monthly drills with crew sign-in, crew credentials
 (merchant mariner credential, TWIC, drill conductor), haul-outs and engine hours, and the hull and P&I policies. Users:
-`commercialFishing`, `ferryOperator`.
+`commercialFishing`, `ferryOperator`, `boatCharter`.
 - safety gear with service dates — worklist — pattern: worklist
 - dockside exam and decal — checklist — pattern: checklist
 - drill with crew sign-in — mobile task — pattern: mobile task
@@ -976,7 +980,7 @@ Models: `common.asset`, `business.inventory`, `common.place`; missing *gearSet*,
 The records specialty trades keep for lead and silica: the EPA RRP firm certificate and certified renovators, the
 Renovate Right pamphlet signed before work in pre-1978 homes, lead test results, containment and cleaning verification
 with photos, and for concrete, masonry and drywall the silica exposure control plan with its Table 1 tasks and
-respirator fit tests. Users: `specialtyTrade`, `restorationContractor`.
+respirator fit tests. Users: `specialtyTrade`, `restorationContractor`, `handymanService`.
 - firm certificate and certified renovators — list report — has: `industry.publicSector.license.licenseList`
 - pre-renovation pamphlet acknowledgement — document view — has: `common.agreement.signaturePanel`
 - lead test results by job — list report — pattern: list report
@@ -1680,7 +1684,7 @@ Models: `business.subscription`, `business.pricing`, `agriculture.crop`; missing
 The FSMA Produce Safety Rule's records: agricultural water sources tested and assessed, worker hygiene and food safety
 training, toilets and handwash stations checked, harvest bins, tools and the pack shed cleaned and sanitized, animal
 intrusion seen in a field, biological soil amendments with their application intervals, and cooler temperatures, ready
-for the state inspector or a GAP audit. Users: `produceFarm`.
+for the state inspector or a GAP audit. Users: `produceFarm`, `agritourismFarm`.
 - agricultural water sources and test results — list report — has: `science.assay.resultsTable`
 - pack shed cleaning and sanitizing log — checklist — pattern: checklist
 - animal intrusion seen in a field — mobile task — pattern: mobile task
@@ -1936,7 +1940,7 @@ Models: `business.product`, `common.compliance.credential`, `science.chemistry.c
 
 ### +craftMarkets
 Selling at markets and craft fairs: applications with their deadlines and booth fees, the stock packed for each show,
-sales at the booth, and each market's fees and travel against its sales. Users: `smallBatchMaker`.
+sales at the booth, and each market's fees and travel against its sales. Users: `smallBatchMaker`, `mapleHoneyProducer`.
 - market and craft fair applications — list report — pattern: list report
 - shows on the calendar — calendar — pattern: calendar
 - stock packed for a show — checklist — pattern: checklist
@@ -1971,7 +1975,258 @@ on public jobs. Users: `aggregateQuarry`.
 Models: `science.sample`, `science.assay`, `business.inventory`; missing *gradationTest*, *stockpileSurvey*,
 *sourceApproval*.
 
+### +pickYourOwn
+Pick-your-own fields and orchards: which crops are ripe and which rows are open each day, the picking report posted for
+customers, containers handed out and weighed out at the stand with the price per pound or per container, and the
+pounds picked by row against what was left. Users: `agritourismFarm`.
+- open rows and ripe crops by day — calendar — pattern: calendar
+- picking report for the website — create and edit form — pattern: create and edit form
+- weigh-out at the picking stand — transaction entry — pattern: transaction entry
+- u-pick prices by crop and container — list report — has: `business.pricing.priceListGrid`
+- pounds picked by row and day — analytical list — pattern: analytical list
+
+Models: `agriculture.field`, `agriculture.crop`, `industry.retail.pointOfSale`; missing *upickField*, *pickingDay*,
+*weighOut*.
+
+### +farmAttractions
+The attractions on a farm: the corn maze, hayrides, petting barn, jumping pillow and slides, with the maze design, the
+opening inspection of wagons, hitches, tractors and play equipment each day, handwash checks at the animal contact
+areas, the agritourism warning signs posted where the law asks, and lost guests and weather closures logged. Users:
+`agritourismFarm`.
+- corn maze design and its paths — drawing — missing
+- attractions open today and their capacity — overview — pattern: overview
+- opening inspection of wagons and play equipment — checklist — pattern: checklist
+- animal contact areas and handwash checks — mobile task — pattern: mobile task
+- incidents, lost guests and weather closures — list report — pattern: list report
+- warning signs posted by location — map — has: `common.place.placeMap`
+
+Models: `common.asset`, `common.place`, `agriculture.livestock`; missing *mazeDesign*, *attractionInspection*,
+*animalContactStation*.
+
+### +farmEvents
+Weddings, farm dinners and private events in the barn or orchard: dates held and contracted, packages with guest
+counts, tables and tents, the approved caterers and vendors, deposits and the balance, the event's setup and timeline,
+and the assembly or tent permit an event needs. Users: `agritourismFarm`.
+- event dates held and booked — calendar — has: `common.event.eventCalendar`
+- event inquiries to contracts — kanban — has: `business.customerRelationship.pipelineBoard`
+- event contract and signature — document view — has: `common.agreement.signaturePanel`
+- approved caterers and vendors — list report — pattern: list report
+- deposits and balances due — worklist — pattern: worklist
+- event day setup and timeline — checklist — pattern: checklist
+
+Models: `common.event`, `common.agreement`, `business.invoice`; missing *farmEventBooking*, *eventPackage*.
+
+### +farmFestivals
+Festival weekends in the fall and spring: gate counts by hour, parking fields and their fill, shuttles, food and craft
+vendors with their booth fees, staff and volunteers per shift, and each day's takings against the weather. Users:
+`agritourismFarm`.
+- festival days with weather and gate counts — report — pattern: report
+- parking fields and their fill — map — has: `common.place.placeMap`
+- food and craft vendor booths and fees — list report — pattern: list report
+- shifts per festival day — calendar — pattern: calendar
+- takings by day against the weather — analytical list — pattern: analytical list
+
+Models: `common.event`, `common.place`, `industry.retail.pointOfSale`; missing *festivalDay*, *parkingField*,
+*vendorBooth*.
+
+### +horseBoarding
+Boarding horses for their owners: stalls and paddocks on a barn plan, board types (full, partial, pasture, self-care),
+the board contract with its release and care terms, monthly board billed with extras such as blanketing, holding for
+the vet or farrier, supplements and shavings, and the waitlist for stalls. Users: `equestrianCenter`.
+- stalls and paddocks on the barn plan — map — has: `common.place.floorPlan`
+- boarders and their horses — list report — pattern: list report
+- board contract and release — document view — has: `common.agreement.signaturePanel`
+- extras charged to a boarder this month — transaction entry — pattern: transaction entry
+- monthly board invoices — list report — has: `business.invoice.invoicesList`
+- stall waitlist — worklist — pattern: worklist
+
+Models: `common.place`, `common.agreement`, `business.invoice`, `business.subscription`; missing *stall*,
+*boardContract*, *boardExtra*.
+
+### +horseCare
+Each horse's care: the feed chart by stall posted in the feed room, turnout groups and paddock rotation, farrier and vet
+visits with their charges passed to owners, vaccines and deworming on schedule, negative Coggins tests and health
+certificates for horses arriving or travelling, and injuries and lameness noted by staff. Users: `equestrianCenter`.
+- horse record with owner, vet and farrier — object page — pattern: object page
+- feed chart by stall — report — pattern: report
+- turnout groups and paddocks — kanban — pattern: kanban
+- farrier and vet visits — calendar — has: `common.event.eventCalendar`
+- vaccines, deworming and Coggins due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- daily barn check and injuries — mobile task — pattern: mobile task
+
+Models: `agriculture.livestock`, `common.event`, `science.measurement`; missing *horse*, *feedChart*, *farrierVisit*,
+*vaccination*, *cogginsTest*.
+
+### +lessonHorses
+The school horses that carry the lessons: which horse each rider gets, rides and hours per horse per day and week
+against its limit, days off, soundness notes and retirement, and lease horses ridden by one student for a monthly fee.
+Users: `equestrianCenter`.
+- horse assignments for today's lessons — worklist — pattern: worklist
+- rides per horse against the weekly limit — analytical list — pattern: analytical list
+- riders matched to horses by level — master-detail — pattern: master-detail
+- soundness notes and days off — list report — pattern: list report
+- half and full leases — list report — has: `common.agreement.agreementsList`
+
+Models: `agriculture.livestock`, `business.workEffort`, `common.agreement`; missing *lessonHorseLoad*, *horseLease*.
+
+### +horseTraining
+Horses in training and for sale: training horses on a monthly fee with rides logged by the trainer, progress notes and
+videos sent to owners, sale horses listed with video and price, prepurchase exams, and the sale commission split with
+the owner. Users: `equestrianCenter`.
+- horses in training and their trainers — list report — pattern: list report
+- training ride logged at the barn — mobile task — pattern: mobile task
+- progress videos for owners — gallery — has: `common.media.gallery`
+- sale horses with price and video — gallery — pattern: gallery
+- sale offers, vet checks and commission — object page — pattern: object page
+
+Models: `agriculture.livestock`, `common.media`, `common.agreement`, `business.invoice`; missing *trainingHorse*,
+*trainingRide*, *saleHorse*, *saleCommission*.
+
+### +horseShows
+Hosting horse shows and clinics: the prize list with divisions and classes, entries with Coggins and membership numbers
+checked, stalls and shavings sold to riders who haul in, the ring schedule and order of go, results and points, prize
+money, and the results file sent to USEF or the breed association. Users: `equestrianCenter`.
+- prize list of divisions and classes — hierarchy view — has: `universal.hierarchy.tree`
+- show entries with the Coggins check — worklist — pattern: worklist
+- show stalls sold to haul-ins — list report — pattern: list report
+- ring schedule and order of go — gantt — has: `business.workEffort.gantt`
+- class results and points — list report — pattern: list report
+- prize money and the results file — report — pattern: report
+
+Models: `common.event`, `agriculture.livestock`, `business.invoice`, `business.payment`; missing *horseShow*,
+*showClass*, *showEntry*, *showResult*.
+
+### +wellLogs
+The record of each well drilled: the permit and its setbacks from septic systems and property lines, the drilling log of
+strata by depth, casing and screen set, grout and seal, the static water level and the yield test, the location, and
+the completion report filed with the state; old wells plugged with their plugging reports. Users: `wellDriller`.
+- wells drilled on a map — map — has: `common.place.placeMap`
+- drilling log of strata by depth — drawing — missing
+- casing, grout and yield test — create and edit form — pattern: create and edit form
+- completion reports due to the state — calendar — has: `industry.legal.filing.deadlineCalendar`
+- wells plugged and their reports — list report — pattern: list report
+
+Models: `common.place`, `industry.publicSector.permit`, `science.measurement`; missing *drillingLog*,
+*wellCompletionReport*, *casingRecord*, *yieldTest*, *wellPlugging*.
+
+### +pumpService
+Pumps and pressure tanks: the pump sized from the well's depth and yield and the house's demand against the pump curve,
+the pump and tank set, no-water calls dispatched as emergencies, pull jobs with the pump hoist truck, parts carried on
+the truck, and manufacturer warranties claimed. Users: `wellDriller`.
+- pump sizing from depth, yield and demand — create and edit form — pattern: create and edit form
+- no-water calls — worklist — has: `business.support.caseQueue`
+- pump pull job on site — mobile task — pattern: mobile task
+- pumps and tanks installed by well — list report — has: `common.asset.register`
+- pump warranty claims — list report — pattern: list report
+
+Models: `common.asset`, `business.workEffort`, `business.inventory`; missing *pumpInstall*, *pumpServiceCall*,
+*pumpWarrantyClaim*.
+
+### +wellWaterTests
+Water tests for a well: the samples a home sale, a lender or a new well needs (coliform bacteria, nitrate, arsenic,
+lead), bottles taken to a certified lab with chain of custody, results against the drinking water limits, shock
+chlorination and a retest when bacteria show, and treatment equipment quoted from the results. Users: `wellDriller`.
+- test orders by reason — list report — pattern: list report
+- sample collection and chain of custody — mobile task — pattern: mobile task
+- lab results against limits — report — has: `science.assay.resultsTable`
+- chlorination and retest follow-ups — worklist — pattern: worklist
+- results letter to the owner — document view — has: `universal.docs.letter`
+
+Models: `science.sample`, `science.assay`, `common.place`; missing *waterTestOrder*, *chlorinationVisit*.
+
+### +drillRigs
+The drill rigs and their crews: rig hours and feet drilled per day, bits and hammers with their wear, drilling mud,
+water and fuel used, rig moves between sites with the support truck, and the daily rig report the driller fills in.
+Users: `wellDriller`.
+- daily rig report — mobile task — pattern: mobile task
+- feet and hours by rig — analytical list — pattern: analytical list
+- bits and hammers with their wear — list report — has: `common.asset.register`
+- rig schedule across jobs — gantt — has: `business.workEffort.gantt`
+- rig service history — object page — has: `common.asset.assetHistory`
+
+Models: `common.asset`, `business.workEffort`, `science.measurement`; missing *rigHours*, *bitWear*, *rigReport*.
+
+### +sugarbush
+The sugarbush: stands of maple on a map, taps set by stand, the tubing lines and their vacuum readings, leaks walked and
+fixed, sap runs by day with the weather that made them, and the sugar content of the sap. Users: `mapleHoneyProducer`.
+- stands and tubing lines on a map — map — has: `common.place.placeMap`
+- taps set by stand this season — list report — pattern: list report
+- vacuum readings by mainline — report — has: `science.measurement.liveChart`
+- leak walk through a stand — mobile task — pattern: mobile task
+- sap runs by day with weather and sugar — analytical list — pattern: analytical list
+
+Models: `agriculture.field`, `science.measurement`, `common.place`; missing *tapSeason*, *tubingLine*, *sapRun*.
+
+### +sugarhouseBoils
+The sugarhouse: sap concentrated by reverse osmosis, each boil with its sap in and syrup out, density and grade by the
+grading kit, syrup filled into drums or bottles as a lot, drums sold to packers by weight and grade, and the season's
+yield per tap. Users: `mapleHoneyProducer`.
+- boils by day — list report — pattern: list report
+- record a boil with sap in, syrup out and density — transaction entry — pattern: transaction entry
+- syrup grade and colour by lot — report — pattern: report
+- drums in stock by grade — list report — has: `business.inventory.stockList`
+- yield per tap by season — analytical list — pattern: analytical list
+
+Models: `manufacturing.productionRun`, `business.inventory`, `science.measurement`; missing *boilBatch*, *syrupGrade*,
+*syrupDrum*.
+
+### +apiaryHives
+The hives: apiary yards on a map with their state registrations, colonies by yard, inspections of brood, queen and
+temperament, mite counts and the varroa treatments applied by label, feeding, splits and swarms caught, and winter
+losses. Users: `mapleHoneyProducer`.
+- apiary yards on a map — map — has: `common.place.placeMap`
+- colonies by yard — list report — pattern: list report
+- hive inspection in the yard — mobile task — pattern: mobile task
+- mite counts and treatments — report — has: `science.measurement.seriesTable`
+- winter losses by yard — analytical list — pattern: analytical list
+- apiary registrations — list report — has: `industry.publicSector.license.licenseList`
+
+Models: `agriculture.livestock`, `common.place`, `science.measurement`; missing *apiaryYard*, *colony*,
+*hiveInspection*, *miteCount*, *varroaTreatment*.
+
+### +pollinationContracts
+Hives rented to growers for pollination: contracts by crop with the hive count, the strength standard and the price
+per hive, the dates moved in and out, hive drops placed in the orchard, strength checks the grower can see, and the
+invoice per contract. Users: `mapleHoneyProducer`.
+- pollination contracts by crop — list report — has: `common.agreement.agreementsList`
+- moves in and out by date — calendar — pattern: calendar
+- hive drops in the grower's orchard — map — has: `common.place.placeMap`
+- strength checks for the grower — report — pattern: report
+- invoices per contract — list report — has: `business.invoice.invoicesList`
+
+Models: `common.agreement`, `business.invoice`, `common.place`; missing *pollinationContract*, *hiveDrop*,
+*strengthCheck*.
+
+### +honeyExtraction
+The honey house: supers pulled by yard, extraction runs with the weight and moisture of each lot, honey by floral
+source, bottling runs with their lot codes and labels, wax rendered and sold, and bulk drums sold to packers. Users:
+`mapleHoneyProducer`.
+- supers pulled by yard — list report — pattern: list report
+- extraction run with weight and moisture — transaction entry — pattern: transaction entry
+- honey lots by floral source — list report — pattern: list report
+- bottling run with lot codes — checklist — pattern: checklist
+- honey and wax in stock — list report — has: `business.inventory.stockList`
+
+Models: `manufacturing.productionRun`, `business.inventory`, `science.measurement`; missing *honeySuper*,
+*extractionLot*, *bottlingRun*.
+
 ## Notes
+- An agritourism farm (2026-12-13), new row `agritourismFarm`, opens rows to pickers in `+pickYourOwn`, runs its corn
+  maze, hayrides and petting barn in `+farmAttractions`, books weddings and farm dinners in `+farmEvents` and fall
+  weekends in `+farmFestivals`, and reuses `+fieldBook`, `+produceSafety`, `+seasonPasses`, `+playWaivers`,
+  `+partyBookings` (field trips) and `+seasonalStaff`.
+- An equestrian center (2026-12-13), new row `equestrianCenter`, boards horses in `+horseBoarding`, keeps feed charts,
+  farrier, vet and Coggins records in `+horseCare`, limits school horses' work in `+lessonHorses`, trains and sells
+  horses in `+horseTraining`, hosts shows in `+horseShows`, and reuses `+lessons`, `+studentProgress`, `+playWaivers`
+  and `+registration` (camps).
+- A water well driller (2026-12-13), new row `wellDriller`, records each well and its state completion report in
+  `+wellLogs`, sets and services pumps in `+pumpService`, tests well water in `+wellWaterTests`, runs its rigs in
+  `+drillRigs`, and reuses `+estimating`, `+jobCosting`, `+tradePermits`, `+safety` and `+pricebook`.
+- A maple syrup and honey producer (2026-12-13), new row `mapleHoneyProducer`, runs taps and tubing in `+sugarbush`,
+  boils and grades syrup in `+sugarhouseBoils`, keeps hives in `+apiaryHives`, rents them out in
+  `+pollinationContracts`, extracts and bottles honey in `+honeyExtraction`, and reuses `+traceability`,
+  `+wholesaleOrders`, `+craftMarkets` and `+channelListings`; neither `smallBatchMaker` nor `produceFarm` covered it.
+  Cideries and meaderies get no row: they stay `vineyardWinery` without the vineyard.
 - A produce farm (2026-12-13) sells CSA shares in `+csaShares`, keeps FSMA Produce Safety records in `+produceSafety`,
   sells to grocers and restaurants in `+wholesaleOrders`, and runs harvest crews in `+fieldCrews` with piece-rate pay in
   `+crewPayBill`.

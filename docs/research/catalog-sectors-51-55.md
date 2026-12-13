@@ -20,7 +20,7 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 
 | id | business | NAICS | forms | apps | library subjects | missing models | level | US establishments | priority |
 |---|---|---|---|---|---|---|---|---|---|
-| `softwareCompany` | Software or SaaS company: sells software by subscription, supports customers, ships releases | 511210 (2022: 513210) | solo small ent | FIN CRM SUBS DESK WORK PEOPLE MKT MAIL DOCS +releases +engineering +accountAdmin | `business.subscription`, `business.support`, `business.project`, `business.customerRelationship`, `industry.software.betaProgram`, `industry.software.connection` | release, incident, statusComponent, featureFlag, apiKey, dpaAgreement | P1 (GDPR or CCPA on customer data, DPA to customers; P2 when customers ask for SOC 2) | 18,425 (511210) | 1 |
+| `softwareCompany` | Software or SaaS company: sells software by subscription, supports customers, ships releases | 511210 (2022: 513210) | solo small ent | FIN CRM SUBS DESK WORK PEOPLE MKT MAIL DOCS +releases +engineering +accountAdmin +saasBilling | `business.subscription`, `business.support`, `business.project`, `business.customerRelationship`, `industry.software.betaProgram`, `industry.software.connection` | release, incident, statusComponent, featureFlag, apiKey, dpaAgreement, usageEvent, mrrMovement | P1 (GDPR or CCPA on customer data, DPA to customers; P2 when customers ask for SOC 2) | 18,425 (511210) | 1 |
 | `itServicesMsp` | IT services and managed service provider: supports client devices and networks on contract | 541512, 541513, 541519 | solo small ent | DESK FIELD ASSET SUBS FIN CRM WORK PEOPLE DOCS INV +managedServices +renewals +rmmPatching +mspSecurity +clientRoadmaps +socControls | `business.support`, `common.asset`, `business.subscription`, `business.workEffort`, `common.agreement` | managedDevice, monitoringAlert, serviceContract (block hours), slaPolicy, credentialEntry | P2 (holds client admin credentials; clients' own Safeguards Rule vendor oversight) | 58,113 (541512) | 2 |
 | `webAgency` | Web and digital agency or dev shop: builds sites and apps for clients by project or retainer | 541511, 541430 | solo small | CRM WORK DOCS FIN PEOPLE DESK SUBS +engagements +engineering +designProofs +creativeLicences +siteCare +siteLaunches | `industry.professionalServices` (engagement, rateCard, utilization), `business.project`, `business.workEffort`, `business.invoice` | proposal (salesQuote), changeRequest, retainer, hostingPlan | P0 | 68,051 (541511) | 1 |
 | `publisher` | Publisher of a newspaper, magazine, newsletter or books, print or online | 511110, 511120, 511130, 519130 (2022: 513110–513130, 516210) | solo small np ent | FIN CRM SUBS SHOP MKT MAIL DOCS WORK PEOPLE BUY INV +editorial +subscriberFulfilment +publicationAds +bookTitles | `science.publication`, `common.document`, `business.subscription`, `business.marketing`, `common.media` | issue, contentItem, contributorPayment, rightsGrant, adInsertion, royaltyStatement | P1 (subscriber data, automatic renewal laws, CAN-SPAM; COPPA if aimed at children) | 21,830 (four codes) | 2 |
@@ -70,8 +70,10 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `marketResearchFirm` | Market research and polling firm: surveys, panels and focus groups run for clients, delivered as tables and reports | 541910 | solo small ent | CRM WORK DOCS FIN PEOPLE MAIL BOOK +engagements +surveyProjects +researchPanel +focusGroups +researchDeliverables | `industry.professionalServices`, `universal.collection`, `common.party`, `common.event`, `common.media` | questionnaire, surveyQuota, surveyResponse, panelist, incentivePayment, qualSession | P1 (respondent personal data and consent, TCPA for calls and texts, GDPR for panels abroad; incentives on 1099 above the threshold) | unverified | 2 |
 | `appraisalFirm` | Real estate appraisal firm: residential and commercial appraisals ordered by lenders and AMCs, site inspections, comparables and USPAP reports | 531320 | solo small | CRM FIELD DOCS FIN PEOPLE MAIL BOOK +appraisalOrders +appraisalInspections +appraisalComps +appraiserCompliance | `industry.realEstate.property`, `industry.realEstate.listing`, `business.order`, `common.media`, `industry.publicSector.license` | appraisalOrder, revisionRequest, floorPlanSketch, comparableSale, adjustmentLine, workfile | P1 (state appraiser licensing, USPAP workfile retention, appraiser independence rules; borrower data under GLBA through the lender) | unverified | 2 |
 | `realEstateDeveloper` | Commercial real estate developer: finds sites, entitles, finances and builds offices, retail, apartments or industrial through a general contractor, then leases or sells | 236220 (developer side), 531390 | small ent | FIN CRM WORK DOCS PEOPLE MAIL +devSites +devProforma +devCapital +devConstruction +devPreleasing +commercialLeasing +consolidation | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.construction.changeOrder`, `business.budget`, `common.place`, `common.agreement` | devSite, entitlement, proForma, constructionLoan, drawRequest, ownerPayApp, leaseLoi | P1 (securities rules when raising investor equity; lender reporting covenants) | unverified | 2 |
+| `homeWarrantyCompany` | Home warranty company: sells yearly service plans on a home's systems and appliances, takes claims for a service fee and sends the repairs to a contractor network | 524128 | small ent | FIN CRM SUBS DESK FIELD DOCS PEOPLE MAIL MKT LOG +lossReserves +warrantyPlans +warrantyClaims +warrantyContractors +warrantyLicensing | `business.subscription`, `business.support`, `industry.insurance.claim`, `common.agreement`, `common.place`, `business.procurement` | warrantyPlan, coverageItem, warrantyContract, serviceRequest, serviceFee, cashOutOffer, networkContractor, contractorInvoice, providerRegistration | P1 (state home warranty or service contract laws: registration, a reserve or reimbursement insurance, contract forms filed; the insurance department regulates it in some states; RESPA section 8 on sales through real estate closings; PCI) | unverified (inside 524128) | 2 |
+| `podcastNetwork` | Podcast network: owns, licenses or represents a slate of shows, sells their ad inventory, measures downloads and pays hosts under show deals | 516210 (2017: 515111, 519130, unverified) | small ent | FIN CRM WORK DOCS PEOPLE MKT MAIL SUBS +production +postProduction +mediaClearances +podcastAdInventory +podcastAudience +hostDeals +podcastFeeds | `common.media`, `business.order`, `business.invoice`, `business.marketing`, `common.agreement`, `business.subscription` | adAvail, adCampaign, hostRead, podcastMakeGood, downloadReport, showDeal, hostAdvance, hostStatement, premiumFeed | P1 (FTC endorsement rules on host reads; payee tax forms for hosts; listener data under CCPA and GDPR) | unverified (inside 516210) | 3 |
 
-50 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
+52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
 already holds `industry.professionalServices` and `industry.realEstate`, and they run on P0 or P1 (the brokerage holding
 earnest money needs `+trust` and P2). The law firm, property manager, insurance agency and tax firms are common and well
@@ -185,7 +187,7 @@ contentItem, contributorPayment, rightsGrant, adInsertion, royaltyContract, roya
 
 ### +production
 Produces shows and shoots: shows and episodes, shoot schedule, call sheets, media assets and review, talent and
-location releases, sponsorships and ad reads, distribution. Users: `mediaProducer`.
+location releases, sponsorships and ad reads, distribution. Users: `mediaProducer`, `podcastNetwork`.
 - productions — kanban — has: `business.workEffort.taskBoard`
 - shoot schedule — calendar — has: `common.event.eventCalendar`
 - call sheet — document view — missing
@@ -714,7 +716,7 @@ Models: `industry.realEstate.maintenance` (maintenanceRequest, workOrder, vendor
 
 ### +commercialLeasing
 Commercial tenants on gross and NNN leases: the lease abstract, rent escalations, CAM budgets and the year-end CAM
-reconciliation, percentage rent, and tenants' insurance certificates. Users: `propertyManager`, `realEstateDeveloper`.
+reconciliation, percentage rent, and tenants' insurance certificates. Users: `propertyManager`, `realEstateDeveloper`, `foodHall`.
 - lease abstracts — list report — pattern: list report
 - rent escalations — calendar — pattern: calendar
 - CAM budget by property — transaction entry — pattern: transaction entry
@@ -1272,7 +1274,7 @@ Models: `common.party`, `common.agreement`, `business.workEffort.timeEntry`; mis
 ### +mediaClearances
 What a show needs before it airs: music licensed for sync and master use, archive footage and stills, filming permits
 for locations, the clearance log by episode, the music cue sheet sent to the performing rights organizations, and the
-errors and omissions insurance the distributor asks for. Users: `mediaProducer`.
+errors and omissions insurance the distributor asks for. Users: `mediaProducer`, `podcastNetwork`, `creatorBusiness`.
 - clearance log by episode — list report — pattern: list report
 - music cue sheet — transaction entry — missing
 - licences and filming permits — list report — has: `common.agreement.agreementsList`
@@ -1284,7 +1286,7 @@ Models: `common.agreement`, `common.document`; missing *clearanceItem*, *musicCu
 
 ### +postProduction
 The edit: cuts and versions, the client's notes pinned to timecode, the deliverables spec of each distributor, quality
-control reports, and the master files delivered. Users: `mediaProducer`.
+control reports, and the master files delivered. Users: `mediaProducer`, `podcastNetwork`.
 - cuts and versions — gallery — has: `common.media.gallery`
 - client notes at timecode — document view — missing
 - deliverables spec by distributor — checklist — pattern: checklist
@@ -2080,7 +2082,7 @@ Models: `industry.insurance.claim`; missing *firstNoticeOfLoss*, *claimReserve*,
 
 ### +lossReserves
 Reserves and the actuary: case reserves by line, IBNR set with the actuary, loss development triangles by accident year,
-loss and expense ratios, and the actuarial opinion. Users: `insuranceCarrier`.
+loss and expense ratios, and the actuarial opinion. Users: `insuranceCarrier`, `homeWarrantyCompany`.
 - case reserves by line — analytical list — pattern: analytical list
 - IBNR by line and accident year — list report — pattern: list report
 - loss development triangles — report — pattern: report
@@ -2535,7 +2537,151 @@ accessibility and performance checks with their findings, the launch checklist, 
 
 Models: `business.project`, `common.agreement`; missing *pageMigration*, *redirectRule*, *launchFinding*.
 
+### +saasBilling
+Billing a hosted product by plan and by use: plans with seat and metered prices, usage events rated into the invoice,
+free trials and their conversion, upgrades and downgrades with proration, failed card payments and dunning, and MRR
+movements (new, expansion, contraction, churn) with the reasons customers give for leaving. Users: `softwareCompany`.
+- plans with seat and metered prices — create and edit form — has: `business.subscription.planComparison`
+- usage by account and meter — analytical list — has: `business.subscription.usageChart`
+- free trials and their conversion — report — has: `business.customerRelationship.funnelChart`
+- failed card payments and dunning steps — worklist — pattern: worklist
+- MRR movements by month (new, expansion, contraction, churn) — analytical list — pattern: analytical list
+- cancellations with churn reasons — worklist — pattern: worklist
+
+Models: `business.subscription`, `business.invoice`, `business.payment`; missing *meteredPrice*, *usageEvent*,
+*trialPeriod*, *prorationLine*, *dunningAttempt*, *mrrMovement*, *churnReason*.
+
+### +warrantyPlans
+The plans a home warranty company sells: plan tiers and the systems and appliances each covers, optional coverage (pool,
+well pump, a second refrigerator), prices by state and home type, contracts sold direct or ordered through a real estate
+closing and paid from escrow, seller coverage while the home is listed, renewals, and cancellations with prorated
+refunds. Users: `homeWarrantyCompany`.
+- plan tiers with covered items and optional coverage — master-detail — pattern: master-detail
+- plan prices by state, home type and service fee — create and edit form — has: `business.pricing.priceListGrid`
+- real estate closing orders awaiting escrow payment — worklist — pattern: worklist
+- warranty contracts in force — list report — has: `business.subscription.subscriptionsList`
+- renewals due and renewal offers — calendar — has: `common.agreement.renewalCalendar`
+- cancellations with prorated refunds — worklist — pattern: worklist
+
+Models: `business.subscription`, `business.pricing`, `common.agreement`, `common.place`; missing *warrantyPlan*,
+*coverageItem*, *warrantyContract*, *closingOrder*, *prorationRefund*.
+
+### +warrantyClaims
+A homeowner's service request from intake to close: the request by phone or web with the failed item, the coverage check
+against the plan, its limits and exclusions (pre-existing conditions, code upgrades, improper installation), the service
+fee collected, the contractor sent, the diagnosis and the decision to repair, replace or offer cash instead, parts on
+back order, recalls within the workmanship period, and denials with their letters. Users: `homeWarrantyCompany`.
+- service request intake with the failed item — create and edit form — pattern: create and edit form
+- coverage check against plan limits and exclusions — object page — pattern: object page
+- open claims by stage — kanban — has: `industry.insurance.claim.claimBoard`
+- repair, replace or cash-out decisions above authority — worklist — has: `universal.rule.approvalInbox`
+- parts on back order and recalls — worklist — has: `business.support.caseQueue`
+- claim denial letters — document view — has: `universal.docs.letter`
+
+Models: `industry.insurance.claim`, `business.support`, `business.payment`; missing *serviceRequest*,
+*coverageDecision*, *serviceFee*, *cashOutOffer*, *claimDenial*, *partsBackorder*.
+
+### +warrantyContractors
+The contractor network that does the repairs: contractors by trade and service area, onboarding with licence and
+insurance certificates, agreed rates and the repair amount a contractor may approve without calling, dispatch by zip
+code and trade, scorecards on first-visit fixes, recalls and homeowner surveys, contractor invoices checked against the
+authorization, and reimbursement to the homeowner when no network contractor is near. Users: `homeWarrantyCompany`.
+- network contractors by trade and service area — map — has: `common.place.placeMap`
+- contractor onboarding with licence and insurance — worklist — has: `industry.publicSector.license.licenseList`
+- rates and authorization limits by trade — create and edit form — has: `universal.quantity.rateTable`
+- dispatch by zip code and trade — kanban — has: `business.shipment.dispatchBoard`
+- contractor scorecards (fixes, recalls, surveys) — analytical list — has: `business.procurement.supplierScorecard`
+- contractor invoices against authorizations — worklist — pattern: worklist
+
+Models: `business.procurement.supplier`, `common.place`, `industry.publicSector.license`, `business.invoice`; missing
+*networkContractor*, *serviceArea*, *authorizationLimit*, *contractorInvoice*, *outOfNetworkReimbursement*,
+*contractorTaxForm* (sensitive).
+
+### +warrantyLicensing
+What the states ask of a home warranty company: the registration or licence in each state with its renewal date, the
+reserve on unearned plan fees or the reimbursement insurance policy that backs the contracts, contract forms filed and
+approved by state, annual reports and fees, and consumer complaints a state department forwards with their response due
+dates. Users: `homeWarrantyCompany`.
+- registrations and licences by state — list report — has: `industry.publicSector.license.licenseList`
+- renewal and annual report due dates — calendar — has: `industry.publicSector.license.renewalCalendar`
+- unearned plan fee reserve by state — report — pattern: report
+- reimbursement insurance policy and certificates — library — has: `common.document.library`
+- contract form filings by state — kanban — has: `industry.publicSector.permit.permitBoard`
+- state complaints and responses due — worklist — pattern: worklist
+
+Models: `industry.publicSector.license`, `common.agreement`, `business.accounting`; missing *providerRegistration*,
+*unearnedFeeReserve*, *reimbursementPolicy*, *contractFormFiling*, *stateComplaint*.
+
+### +podcastAdInventory
+Selling a network's ad inventory: avails by show, episode and position (pre-roll, mid-roll, post-roll), host-read and
+produced spots, CPM rate cards and flat sponsorships, insertion orders by campaign, dynamically inserted campaigns with
+their targeting and flight dates, baked-in reads tracked by episode, make-goods when a campaign under-delivers, and
+invoices on delivered impressions. Users: `podcastNetwork`.
+- avails by show, episode and position — analytical list — pattern: analytical list
+- CPM rate card and sponsorship packages — create and edit form — has: `business.pricing.priceListGrid`
+- insertion orders by campaign — kanban — has: `business.order.ordersBoard`
+- campaign flights across shows — calendar — has: `business.marketing.campaignCalendar`
+- host-read scripts and advertiser approvals — worklist — has: `universal.rule.approvalInbox`
+- under-delivered campaigns and make-goods — worklist — pattern: worklist
+
+Models: `business.order`, `business.invoice`, `business.pricing`, `business.marketing`; missing *adAvail*,
+*adCampaign*, *insertionPosition*, *hostRead*, *podcastMakeGood*.
+
+### +podcastAudience
+How many listen: downloads by show and episode from the hosting platform's measurement, each episode's first 30 days
+against the show's average, listening by app, country and region, chart ranks, the delivery report each advertiser gets
+for its campaign, and the audience one-sheet the sales team sends. Users: `podcastNetwork`.
+- downloads by show and episode — analytical list — pattern: analytical list
+- first 30 days against the show's average — report — pattern: report
+- listening by app, country and region — analytical list — pattern: analytical list
+- chart ranks by show — list report — pattern: list report
+- campaign delivery reports to advertisers — document view — has: `universal.docs.report`
+- audience one-sheet by show — document view — pattern: document view
+
+Models: `common.media`, `business.marketing`; missing *episodeDownloads*, *downloadReport*, *chartRank*,
+*deliveryReport*, *audienceProfile*.
+
+### +hostDeals
+The deals a network holds with its shows: agreements for owned, licensed and represented shows, revenue shares by income
+type, minimum guarantees and advances recouped from the host's share, exclusivity and ownership of the show, option and
+renewal dates, monthly host statements, and payouts with the payee's tax form. Users: `podcastNetwork`.
+- show deals by type (owned, licensed, represented) — list report — has: `common.agreement.agreementsList`
+- deal terms with revenue shares and guarantee — object page — pattern: object page
+- advances and recoupment by show — report — pattern: report
+- monthly host statements — document view — has: `business.invoice.statement`
+- host payouts — list report — has: `business.payment.payoutSchedule`
+- option and renewal dates — calendar — has: `common.agreement.renewalCalendar`
+
+Models: `common.agreement`, `business.payment`, `common.party`; missing *showDeal*, *revenueShareRule*, *hostAdvance*,
+*hostStatement*, *payeeTaxForm* (sensitive).
+
+### +podcastFeeds
+The shows' feeds and release schedule: each show's RSS feed and hosting platform settings, the release calendar across
+the network, episode metadata and show notes with sponsor disclosures, premium subscriber feeds (ad-free and bonus
+episodes) with their subscribers and platform payouts, and cross-promotion swaps between shows. Users: `podcastNetwork`.
+- feeds and hosting settings by show — list report — pattern: list report
+- release calendar across shows — calendar — has: `common.event.eventCalendar`
+- episode metadata and show notes with sponsor disclosures — create and edit form — pattern: create and edit form
+- premium feed subscribers — list report — has: `business.subscription.subscriptionsList`
+- platform subscription payouts by show — report — pattern: report
+- cross-promotion swaps between shows — list report — pattern: list report
+
+Models: `common.media`, `business.subscription`, `common.event`; missing *showFeed*, *episodeMetadata*, *premiumFeed*,
+*platformPayout*, *crossPromo*.
+
 ## Notes
+- A home warranty company (2026-12-13), new row `homeWarrantyCompany`, sells plans and renewals in `+warrantyPlans`,
+  takes service requests for a fee and decides repair, replace or cash in `+warrantyClaims`, runs its contractor
+  network in `+warrantyContractors`, keeps its state registrations, reserve and form filings in `+warrantyLicensing`,
+  and sets reserves with the actuary in `+lossReserves`.
+- A podcast network (2026-12-13), new row `podcastNetwork`, makes and clears shows in `+production`,
+  `+postProduction` and `+mediaClearances`, sells avails and host reads in `+podcastAdInventory`, measures downloads
+  and reports delivery in `+podcastAudience`, pays hosts under show deals in `+hostDeals`, and runs feeds, premium
+  subscribers and cross-promotion in `+podcastFeeds`.
+- A software or SaaS company (2026-12-13) bills seats and metered use, converts trials, runs dunning and tracks MRR
+  movements and churn in `+saasBilling`; no separate SaaS startup row, since `softwareCompany` covers it. A newsletter
+  or digital media subscription business has no row of its own: `publisher` covers newsletters, subscriptions and
+  paywall access.
 - A pawn shop (2026-12-13) sells forfeits online in SHOP and `+channelListings`, counts its cash in `+cashierShifts`,
   keeps its licence duties for firearms in `+fflCompliance` and its BSA program in `+amlMonitoring`, buys scrap gold
   in `+goldBuying`, and keeps its state lending licence, rate caps and MLA checks in `+pawnCompliance`.

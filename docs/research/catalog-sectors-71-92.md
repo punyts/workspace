@@ -84,6 +84,14 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | talentAgency | Talent agency or artist management | 711410 | soleProprietor smallBusiness | FIN CRM PEOPLE DOCS MAIL MKT +talentRoster +castingSubmissions +talentBookings +talentTrust | `common.party`, `common.media` (headshots, reels), `common.agreement`, `business.payment` (payouts), `common.event` | talentClient, castingBreakdown, submission, audition, booking, dealMemo, commission, clientTrustLedger, workPermit | P1 (state talent agency licences, client trust funds, minors' work permits and Coogan accounts) | unverified (711410) | 3 |
 | climbingGym | Climbing or bouldering gym | 713940 | smallBusiness | FIN POS CRM PEOPLE BOOK DOCS SUBS MKT INV LOG +gymMembers +classes +instructorPay +playWaivers +partyBookings +rentalCounter +routeSetting +belayChecks +wallSafety | as gym, plus `common.consent` (waivers) | wall, route, routeGrade, settingSession, belayCertification, autoBelayInspection, ropeLog, injuryReport | P1 (waivers with minors) | in 713940 | 3 |
 | shoeWatchRepair | Shoe, leather goods and watch repair shop | 811430 811490 | soleProprietor smallBusiness | FIN INV BUY POS CRM +repairTicket +shoeRepairBench +watchService +unclaimedItems | `business.product`, `business.inventory`, `business.workEffort`, `business.order` | shoeRepairJob, watchServiceJob, movementCaliber, waterTest, unclaimedItem | P0 | unverified (811430) | 3 |
+| creatorBusiness | Independent creator or influencer business: videos, streams, podcasts and posts paid by brand deals, platform payouts, merch and fan memberships | 711510 516210 | soleProprietor smallBusiness | FIN CRM DOCS MKT MAIL SHOP SUBS INV PEOPLE +mediaClearances +brandDeals +creatorCalendar +creatorPayouts +merchDrops +fanMemberships | `common.media`, `common.agreement`, `business.marketing`, `business.payment`, `business.subscription`, `business.product` | brandDeal, sponsoredDeliverable, usageRight, contentPiece, platformPayout, merchDrop, fanTier, memberPerk | P1 (FTC endorsement disclosure on every paid post; 1099 income from many platforms; COPPA for content aimed at children) | unverified (711510) | 2 |
+| weddingVenue | Wedding and event venue: barn, estate, garden or banquet hall rented by the date with packages, in-house or preferred catering and day-of coordination | 531120 722320 | soleProprietor smallBusiness | FIN CRM BOOK DOCS PEOPLE INV POS MAIL MKT LOG ASSET +catering +cateringStaff +eventVendors +restrictedSales +venueDateHolds +venuePackages +venueDayOf +venueBarPackages | `common.event`, `common.place`, `common.agreement`, `business.pricing`, `business.invoice`, `business.inventory` | dateHold, venueTour, venueContract, venuePaymentSchedule, venuePackage, foodBeverageMinimum, dayOfTimeline, floorLayout, barTally | P1 (liquor licence and server cards; assembly occupancy and fire permits; deposits held as unearned revenue) | unverified (in 531120 and 722320) | 2 |
+| ghostKitchen | Ghost kitchen or commissary kitchen: virtual brands sold only through delivery apps, and shared kitchen space rented by the hour to food trucks, caterers and food makers | 722513 311999 | soleProprietor smallBusiness | FIN INV BUY PEOPLE LOG MKT DOCS BOOK +kitchenDisplay +recipes +offPremise +restaurantOps +foodSafety +virtualBrands +deliveryPlatforms +kitchenRentals +kitchenMembers | `industry.hospitality.dining`, `business.order`, `business.inventory`, `business.invoice`, `common.agreement`, `common.place` | virtualBrand, brandMenu, platformListing, deliveryPayout, payoutAdjustment, kitchenStation, stationBooking, kitchenMember, storageLocker, memberPermit (sensitive: licence numbers) | P1 (the facility's health permit and each member's licence; food handler cards; delivery platform terms) | unverified | 2 |
+| foodHall | Food hall operator: chef stalls under vendor leases with percentage rent, shared seating, dish return and a bar the operator runs | 531120 722410 | smallBusiness enterprise | FIN POS CRM PEOPLE ASSET DOCS LOG MKT BUY INV +commercialLeasing +restaurantOps +recipes +kitchenDisplay +offPremise +restrictedSales +hallVendors +hallSalesSettlement +hallCommons +hallPopups | `industry.realEstate.lease`, `industry.retail.pointOfSale`, `industry.hospitality.dining`, `common.place`, `common.agreement` | hallStall, vendorLicence, percentageRentRate, stallSales, vendorSettlement, commonAreaTask, dishReturn, popupResidency | P1 (liquor licence over shared seating; health permit per stall; sales tax collected for vendors) | unverified | 3 |
+| outfitter | Hunting and fishing guide or outfitter: guided hunts, fishing and float trips with camps, gear, the client's licences and the harvest | 713990 487210 | soleProprietor smallBusiness | FIN CRM BOOK PEOPLE ASSET DOCS LOG INV MKT +playWaivers +rentalCounter +huntFishLicences +guidedTrips +guideLicensing +harvestRecords +huntCamps +guideDayPay | `common.event`, `common.asset`, `common.consent`, `industry.publicSector.license`, `business.invoice` | guidedTrip, tripClient, tagDraw, outfitterLicence, guideLicence, clientUseDays, harvestRecord, huntCamp, packAnimal, guideDay | P2 (state outfitter and guide licences; Forest Service and BLM special-use permits with client-day fees; game laws and harvest reporting; Coast Guard captain licence on boats) | unverified | 3 |
+| minorLeagueTeam | Minor league or semi-pro sports team: home games in a leased ballpark or arena, tickets, sponsors, player contracts and game day | 711211 | smallBusiness | FIN INV BUY POS SHOP CRM PEOPLE ASSET DOCS LOG MKT SUBS +ticketing +kitchenDisplay +partyBookings +seasonalStaff +restrictedSales +teamSponsors +groupTicketSales +playerRoster +gameDayOps | `common.event`, `common.agreement`, `business.customerRelationship`, `business.subscription`, `industry.retail.pointOfSale` | sponsorAgreement, sponsorAsset, proofOfPerformance, groupOuting, ticketRep, playerContract, perDiem, hostFamily, gameDayScript, promotionNight | P1 (league rules on contracts and rosters; liquor licence at the ballpark; minors among game-day staff) | unverified (711211) | 3 |
+| linenSupply | Linen and uniform supply: rented uniforms, mats, towels and restaurant and healthcare linens picked up soiled and delivered clean on weekly routes | 812332 | smallBusiness enterprise | FIN CRM PEOPLE ASSET FIELD LOG INV BUY DOCS +fleetCompliance +linenRoutes +garmentTracking +linenContracts +linenPlant | `common.asset`, `common.agreement`, `business.inventory`, `business.invoice`, `business.shipment` | routeStop, parLevel, soilPickup, cleanDelivery, trackedGarment, wearer, linenContract, lostGarmentCharge, washFormula, plantPoundage | P1 (OSHA bloodborne pathogens for healthcare linen; wastewater discharge permit; DOT rules for route trucks) | unverified (812332) | 3 |
+| dogTrainer | Dog trainer: private lessons, group classes, board-and-train and behaviour cases | 812910 | soleProprietor smallBusiness | FIN CRM BOOK SUBS DOCS MKT PEOPLE +petCare +classes +petStays +petIncidents +petStaffPay +petOwnerApp +playWaivers +trainingPrograms +boardAndTrain +behaviorCases | `personal.pets`, `business.subscription`, `business.appointment`, `common.consent` | trainingPackage, behaviorIntake, trainingPlan, sessionNote, trainingVideo, boardTrainLog, behaviorCase, biteHistory | P0 (no licence in most states; bite records shared with vets) | in 812910 | 3 |
 
 ## Industry apps
 
@@ -123,7 +131,8 @@ Models: uses `common.agreement.agreement`, `business.invoice.invoice`, `business
 ### +kitchenDisplay
 Routes fired order lines to kitchen and bar stations, times them, bumps them when done, and keeps the 86 list.
 Users: fullServiceRestaurant, quickServiceRestaurant, cafeCoffeeShop, foodTruck, hotel, golfCourse, bowlingCenter,
-musicVenue, familyEntertainmentCenter, `amusementPark`, `skiResort`, `casino`, `movieTheater`, `zooAquarium`, `retailBakery`.
+musicVenue, familyEntertainmentCenter, `amusementPark`, `skiResort`, `casino`, `movieTheater`, `zooAquarium`,
+`retailBakery`, `ghostKitchen`, `foodHall`, `minorLeagueTeam`.
 
 Screens:
 - station tickets — kanban — missing
@@ -138,7 +147,7 @@ Models: missing `industry.hospitality.dining` `station`, `kitchenTicket`, `kitch
 ### +recipes
 Menus, recipes with sub-recipes and yields, plate cost from supplier prices, allergens, prep lists and waste.
 Users: fullServiceRestaurant, quickServiceRestaurant, cafeCoffeeShop, barNightclub (pour specs), foodTruck, caterer,
-bedAndBreakfast, `retailBakery`.
+bedAndBreakfast, `retailBakery`, `ghostKitchen`, `foodHall`.
 
 Screens:
 - menus — list report — has: industry.hospitality.dining.menuList
@@ -179,7 +188,7 @@ missing `partyWaitlistEntry`, `guestProfile`, `seatingSlot`.
 ### +restaurantOps
 How a restaurant runs its shifts and its numbers: tip pools and tip-outs, labour against sales, the schedule built
 against forecast covers, and the daily flash with prime cost. Users: fullServiceRestaurant, quickServiceRestaurant,
-cafeCoffeeShop, barNightclub, musicVenue.
+cafeCoffeeShop, barNightclub, musicVenue, `ghostKitchen`, `foodHall`.
 
 Screens:
 - tip pools and tip-outs (by role and hours) — transaction entry — pattern: transaction entry
@@ -194,7 +203,8 @@ Models: uses `industry.retail.pointOfSale.saleReceipt`, `business.humanResources
 
 ### +offPremise
 Orders eaten elsewhere: online ordering with pickup slots, the orders delivery apps send in one queue, the menu each
-app shows, and the handoff shelf. Users: fullServiceRestaurant, quickServiceRestaurant, cafeCoffeeShop, foodTruck.
+app shows, and the handoff shelf. Users: fullServiceRestaurant, quickServiceRestaurant, cafeCoffeeShop, foodTruck,
+`ghostKitchen`, `foodHall`.
 
 Screens:
 - order online — checkout — has: universal.screen.bagAndCheckout
@@ -209,7 +219,8 @@ Models: uses `industry.hospitality.dining.menuItem`, `business.order.order`; mis
 ### +catering
 Event orders for off-site and private events: quote, menu per head, headcount changes, deposits, staffing and the
 banquet event order sheet.
-Users: caterer, foodTruck (private events and catering), fullServiceRestaurant, hotel, golfCourse, `groceryStore`.
+Users: caterer, foodTruck (private events and catering), fullServiceRestaurant, hotel, golfCourse, `groceryStore`,
+`weddingVenue`.
 
 Screens:
 - event orders — calendar — has: common.event.eventCalendar
@@ -280,7 +291,7 @@ Models: uses `industry.realEstate.property` (`unit` as a site or slip), `industr
 ### +classes
 Scheduled group classes with capacity, waitlists, packs and check-in, plus private lessons through BOOK.
 Users: fitnessStudio, gym, martialArtsSchool, danceStudio, golfCourse, museum, publicLibrary, parksDepartment,
-tutoringCenter, sportsInstruction, `zooAquarium`, `climbingGym`, `firearmsDealer`.
+tutoringCenter, sportsInstruction, `zooAquarium`, `climbingGym`, `firearmsDealer`, `dogTrainer`.
 
 Screens:
 - class schedule — calendar — has: industry.education.course.weeklySchedule
@@ -299,7 +310,7 @@ Models: uses `industry.education.course` (`classSection`, `classMeeting`), `indu
 ### +registration
 Enrolls people in seasons, camps and programs through forms: eligibility, guardians, waivers, fees with discounts and
 scholarships, placement on rosters, and waitlists.
-Users: martialArtsSchool, danceStudio, eventOrganizer, sportsClub, membershipAssociation, parksDepartment, `sportsInstruction`, `eventPlanner`, `summerCamp`.
+Users: martialArtsSchool, danceStudio, eventOrganizer, sportsClub, membershipAssociation, parksDepartment, `sportsInstruction`, `eventPlanner`, `summerCamp`, `equestrianCenter`.
 
 Screens:
 - program catalog — card list — has: industry.education.course.courseCatalog
@@ -331,7 +342,7 @@ Models: uses `common.event`, `common.place`, `common.party`; missing `league`, `
 Sells admissions to dated performances, sessions or timed entry: seat maps or general admission, price levels, holds,
 scanning at the door, and season or member benefits.
 Users: barNightclub, danceStudio, familyEntertainmentCenter, theaterCompany, musicVenue, eventOrganizer, museum,
-sportsClub, parksDepartment, `amusementPark`, `movieTheater`, `zooAquarium`.
+sportsClub, parksDepartment, `amusementPark`, `movieTheater`, `zooAquarium`, `minorLeagueTeam`.
 
 Screens:
 - performances — calendar — has: common.event.eventCalendar
@@ -409,7 +420,7 @@ missing `inKindGift`, `acknowledgement`, `givingStatement`, `recurringGift`, `gr
 ### +volunteers
 Opportunities, shifts, sign-up, hours, waivers and screening status.
 Users: theaterCompany, eventOrganizer, museum, sportsClub, religiousCongregation, smallCharity, publicLibrary,
-volunteerFireDepartment, foodBank, homelessShelter, socialServices, hospice, `zooAquarium`, `politicalCampaign`, `animalShelter`, `thriftConsignment`, `regenAgNonprofit`.
+volunteerFireDepartment, foodBank, homelessShelter, socialServices, hospice, `zooAquarium`, `politicalCampaign`, `animalShelter`, `thriftConsignment`, `regenAgNonprofit`, `farmersMarketOrganizer`.
 
 Screens:
 - opportunities — card list — has: universal.collection.cardList
@@ -426,7 +437,7 @@ Models: missing `business.volunteer` (`volunteer`, `volunteerOpportunity`, `volu
 Grants applied for and awarded: pipeline, requirements and reports due, restricted funds; a grantmaker variant reviews
 and pays applications.
 Users: theaterCompany, museum, smallCharity, regenAgNonprofit, smallMunicipality, publicLibrary,
-volunteerFireDepartment, `zooAquarium`, `animalShelter`, `specialDistrict`, `foodBank`.
+volunteerFireDepartment, `zooAquarium`, `animalShelter`, `specialDistrict`, `foodBank`, `farmersMarketOrganizer`.
 
 Screens:
 - grant pipeline — kanban — has: business.customerRelationship.pipelineBoard
@@ -571,7 +582,7 @@ Models: uses `common.media`, `universal.identifier`; missing `bibliographicRecor
 ### +petCare
 Pets and their owners, vaccinations with expiry, grooming notes, daycare check-in, boarding stays by kennel, feeding
 and medication, and report cards to owners.
-Users: petGroomingBoarding, dogWalkerPetSitter, vetClinic, `petStore`.
+Users: petGroomingBoarding, dogWalkerPetSitter, vetClinic, `petStore`, `dogTrainer`.
 
 Screens:
 - pet — object page — pattern: object page (`personal.pets` screens are for an owner, not a business)
@@ -1029,7 +1040,7 @@ Models: `business.subscription`, `business.order`; missing *spaPackage*, *spaIti
 
 ### +spaTherapists
 The therapists: massage and esthetics licences with expiry, continuing education hours, hands-on hours per day kept
-under a limit, pay per treatment by length and level, and gratuities. Users: `daySpa`, `medSpa`.
+under a limit, pay per treatment by length and level, and gratuities. Users: `daySpa`, `medSpa`, `acupunctureClinic`.
 - licences and expiry — list report — pattern: list report
 - continuing education hours — list report — pattern: list report
 - hands-on hours per day — report — pattern: report
@@ -1067,7 +1078,7 @@ Models: `business.subscription`, `common.media`; missing *temperamentEvaluation*
 ### +petStays
 Overnight stays, in a kennel or at the owner's home: reservations with deposits, holiday rates and minimum nights,
 belongings checked in, extras such as walks and baths added to the stay, and house sitting nights with plant and mail
-duties. Users: `petGroomingBoarding`, `dogWalkerPetSitter`.
+duties. Users: `petGroomingBoarding`, `dogWalkerPetSitter`, `dogTrainer`.
 - stay reservations with deposits — list report — has: `industry.hospitality.reservation.reservationList`
 - stay calendar — calendar — has: `industry.hospitality.reservation.reservationCalendar`
 - belongings checked in — transaction entry — pattern: transaction entry
@@ -1094,7 +1105,7 @@ Models: `business.shipment` (route), `common.media`; missing *visitPlan*, *walkT
 ### +petIncidents
 When something goes wrong with a pet in care: bites, fights, injuries, escapes and illness, the vet visit and who
 pays, the owner told, the staff involved, and dogs restricted or banned after it. Users: `petGroomingBoarding`,
-`dogWalkerPetSitter`.
+`dogWalkerPetSitter`, `dogTrainer`.
 - incident reports — worklist — pattern: worklist
 - incident with photos and vet visit — object page — pattern: object page
 - owner notice — document view — has: `universal.docs.letter`
@@ -1106,7 +1117,7 @@ Models: `common.media`; missing *petIncident*, *vetTransport*, *petRestriction*.
 ### +petStaffPay
 Pay for pet care staff: per walk or visit for walkers, commission per groom for groomers, hourly for kennel staff,
 tips passed through, mileage between visits, and contractors paid on a 1099. Users: `petGroomingBoarding`,
-`dogWalkerPetSitter`.
+`dogWalkerPetSitter`, `dogTrainer`.
 - pay rules by staff member — list report — pattern: list report
 - walks, visits and grooms per pay period — report — pattern: report
 - tips passed through — report — pattern: report
@@ -1118,7 +1129,7 @@ Models: `business.payroll`; missing *petPayRule*, *visitPayLine*, *mileageEntry*
 ### +petOwnerApp
 The pet owner's side: their pets and vaccine uploads, booking walks, grooms, daycare and stays, report cards and photos
 after each visit, packages and balances, and paying the invoice. Users: `petGroomingBoarding`,
-`dogWalkerPetSitter`.
+`dogWalkerPetSitter`, `dogTrainer`.
 - owner home with upcoming visits — overview — pattern: overview
 - pets and vaccine uploads — list report — has: `common.media.uploader`
 - book a walk, groom or stay — wizard — has: `universal.screen.booking`
@@ -1335,7 +1346,8 @@ Models: `common.asset`; missing *equipmentIssue*, *cleaningRound*, *lockerRental
 ### +partyBookings
 Birthday and group parties: party packages with guest counts, room and lane or attraction time, food and cake, the
 deposit and the balance, the party host assigned, add-ons on the day, and field trips and corporate groups. Users:
-`familyEntertainmentCenter`, `bowlingCenter`, `amusementPark`, `movieTheater`, `zooAquarium`, `climbingGym`.
+`familyEntertainmentCenter`, `bowlingCenter`, `amusementPark`, `movieTheater`, `zooAquarium`, `climbingGym`,
+`minorLeagueTeam`, `agritourismFarm`.
 - party packages — list report — has: `business.pricing.priceListGrid`
 - book a party (public) — wizard — has: `universal.screen.booking`
 - party rooms by hour — calendar — pattern: calendar
@@ -1349,7 +1361,7 @@ Models: `business.appointment`, `business.order`; missing *partyPackage*, *party
 ### +playWaivers
 Waivers for play at your own risk: signed online or at a kiosk before arrival, adults signing for their minors, the
 waiver found at check-in by name or phone, renewals each year, and the waivers kept for the limitation period. Users:
-`familyEntertainmentCenter`, `climbingGym`, `martialArtsSchool`.
+`familyEntertainmentCenter`, `climbingGym`, `martialArtsSchool`, `outfitter`, `dogTrainer`, `agritourismFarm`, `equestrianCenter`.
 - sign a waiver (kiosk or online) — wizard — has: `universal.composed.wizard`
 - adult and minors on one waiver — object page — pattern: object page
 - waiver lookup at check-in — mobile task — pattern: mobile task
@@ -1431,7 +1443,7 @@ Models: `business.order`; missing *handMeasurement*, *drillLayout*, *ballService
 ### +seasonPasses
 Season passes and dated tickets for a park or a mountain: pass products by tier with blackout dates, the pass holder's
 photo taken at first visit, dated tickets with capacity per day, scans at the gate or lift, and pass renewals with
-an early price. Users: `amusementPark`, `skiResort`.
+an early price. Users: `amusementPark`, `skiResort`, `agritourismFarm`.
 - pass products, tiers and blackout dates — list report — has: `business.pricing.priceListGrid`
 - pass holder with photo and visits — object page — pattern: object page
 - dated ticket capacity by day — calendar — pattern: calendar
@@ -1482,7 +1494,7 @@ Models: `business.support`, `business.payment`; missing *lostChild* (sensitive),
 ### +seasonalStaff
 Hiring for a season: job postings and applications, offers, returning staff invited back, J-1 visa sponsors, staff
 housing by bed, training days before opening, and the end-of-season bonus for those who stay. Users: `amusementPark`,
-`skiResort`, `summerCamp`.
+`skiResort`, `summerCamp`, `minorLeagueTeam`, `agritourismFarm`.
 - applications by position — kanban — has: `business.customerRelationship.pipelineBoard`
 - returning staff to invite back — worklist — pattern: worklist
 - J-1 visa and sponsor paperwork — list report — pattern: list report
@@ -2120,7 +2132,7 @@ Models: `common.event.event`, `business.inventory`, `business.procurement`; miss
 ### +cateringStaff
 The people who work each event: the call list of servers, bartenders, chefs and captains by role, offers and
 confirmations by text, arrival and departure times on site, the service charge and gratuity shared among the event's
-staff, and food handler and alcohol server cards with expiry. Users: `caterer`.
+staff, and food handler and alcohol server cards with expiry. Users: `caterer`, `weddingVenue`.
 - staff needed per event by role — worklist — pattern: worklist
 - event call list and confirmations — list report — pattern: list report
 - event staff calendar — calendar — pattern: calendar
@@ -2233,7 +2245,448 @@ settlement signed with the tour manager. Users: `musicVenue`.
 Models: `common.agreement`, `industry.retail.pointOfSale.saleReceipt`; missing *merchCount*, *merchItemSize*,
 *merchSettlement*.
 
+### +brandDeals
+Sponsorships from brands and agencies: inbound offers and pitches, the rate card by platform and format, the deal with
+its deliverables, drafts sent for brand approval, usage rights and exclusivity windows, FTC disclosure checked on each
+post, and the invoice with net-60 terms chased until paid. Users: `creatorBusiness`.
+- brand deal pipeline from pitch to paid — kanban — has: `business.customerRelationship.pipelineBoard`
+- rate card by platform and format — list report — has: `industry.professionalServices.rateCard.rateCardEditor`
+- deal with deliverables, usage rights and exclusivity — object page — pattern: object page
+- drafts sent for brand approval — worklist — has: `universal.rule.approvalInbox`
+- disclosure check on each sponsored post — checklist — pattern: checklist
+- brand invoices past due — list report — has: `business.invoice.agingChart`
+
+Models: `common.agreement`, `business.invoice`, `business.customerRelationship`; missing *brandDeal*,
+*sponsoredDeliverable*, *usageRight*, *exclusivityWindow*.
+
+### +creatorCalendar
+The content itself: ideas, scripts and shoots, the edit, and the post scheduled per platform, with sponsored pieces
+pinned to their brand dates, editors and thumbnail designers assigned, and views and watch time pulled back for each
+piece. Users: `creatorBusiness`.
+- content calendar across platforms — calendar — has: `business.marketing.campaignCalendar`
+- ideas to scripts to edit to posted — kanban — has: `business.workEffort.taskBoard`
+- script and shot list — document view — has: `common.document.editor`
+- footage, thumbnails and cuts — library — has: `common.document.library`
+- views and watch time by piece — analytical list — has: `business.marketing.campaignResults`
+
+Models: `common.media`, `business.marketing`, `business.workEffort`; missing *contentPiece*, *platformPost*,
+*contentMetric*.
+
+### +creatorPayouts
+Money the platforms pay: ad revenue shares, creator funds, tips, gifts and subscriptions from each platform's monthly
+statement, affiliate commissions by link, the payout matched to the bank deposit, and the 1099s each platform issues at
+year end. Users: `creatorBusiness`.
+- payouts by platform and month — analytical list — pattern: analytical list
+- platform statement imported — create and edit form — has: `universal.collection.importExport`
+- affiliate links and commissions — list report — pattern: list report
+- payouts matched to deposits — worklist — has: `business.accounting.bankReconciliation`
+- income by stream (ads, brands, merch, members) — report — has: `business.accounting.incomeStatement`
+- platform 1099s received — list report — pattern: list report
+
+Models: `business.payment`, `business.accounting`; missing *platformPayout*, *affiliateLink*, *affiliateCommission*,
+*platformTaxForm* (sensitive).
+
+### +merchDrops
+Merch sold to the audience: limited drops with a launch date and countdown, designs and mockups, print-on-demand items
+with the supplier's base cost, preorders produced in one run, fulfilment by a partner warehouse, and profit per drop.
+Users: `creatorBusiness`.
+- drops with launch dates — calendar — pattern: calendar
+- designs and mockups — gallery — has: `common.media.gallery`
+- items with supplier base cost and margin — list report — has: `business.pricing.priceListGrid`
+- preorders for the production run — worklist — pattern: worklist
+- profit per drop — report — pattern: report
+
+Models: `business.product`, `business.order`, `business.pricing`; missing *merchDrop*, *podSupplier*,
+*preorderRun*.
+
+### +fanMemberships
+Paying fans: tiers with their price and perks, members-only posts, early videos and live streams, the Discord or
+community roles each tier grants, perks owed (shout-outs, signed items, calls) and sent, and churn by month. Users:
+`creatorBusiness`.
+- tiers with price and perks — list report — has: `business.subscription.planComparison`
+- members by tier — list report — has: `business.subscription.subscriptionsList`
+- members-only posts and streams — calendar — pattern: calendar
+- perks owed and sent — worklist — pattern: worklist
+- joins, upgrades and churn by month — analytical list — has: `business.subscription.usageChart`
+
+Models: `business.subscription`, `common.membership`; missing *fanTier*, *memberPerk*, *perkFulfilment*.
+
+### +venueDateHolds
+Selling dates: inquiries with the date, guest count and budget, tours of the property, first and second holds on a date
+with their expiry, the proposal, the signed contract with its payment schedule, and the balance due before the event.
+Users: `weddingVenue`.
+- available, held and booked dates — calendar — has: `common.event.eventCalendar`
+- inquiries and tours — kanban — has: `business.customerRelationship.pipelineBoard`
+- first and second holds expiring — worklist — pattern: worklist
+- venue contract signed by both couples — document view — has: `common.agreement.signaturePanel`
+- payment schedule and balances due — list report — has: `business.invoice.statement`
+
+Models: `common.event`, `common.agreement`, `business.invoice`; missing *dateHold*, *venueTour*, *venueContract*,
+*venuePaymentSchedule*.
+
+### +venuePackages
+What a date costs: packages by day of week and season, the food and beverage minimum, rental fees for the ceremony site
+and the reception hall, add-ons (ceremony arbour, chiavari chairs, lighting, overnight suite), and the quote that turns
+a guest count into a price. Users: `weddingVenue`.
+- packages by day and season — list report — has: `business.pricing.priceListGrid`
+- food and beverage minimums by date — list report — pattern: list report
+- add-ons and rental items — list report — has: `business.product.catalogGrid`
+- quote from guest count and choices — wizard — has: `business.pricing.priceSimulator`
+- package comparison for couples — document view — pattern: document view
+
+Models: `business.pricing`, `business.product`; missing *venuePackage*, *foodBeverageMinimum*, *venueAddOn*.
+
+### +venueDayOf
+The day itself: the timeline from vendor arrival to last dance, the ceremony and reception layout with tables and
+seating, the room flip between them, vendor arrivals checked in, the rain plan, and the walkthrough and damage notes
+after load-out. Users: `weddingVenue`.
+- day-of timeline — gantt — pattern: gantt
+- ceremony and reception floor layout — drawing — has: `common.place.floorPlan`
+- final details meeting checklist — checklist — pattern: checklist
+- vendor arrivals checked in — mobile task — pattern: mobile task
+- after-event walkthrough and damage notes — mobile task — pattern: mobile task
+
+Models: `common.event`, `common.place`; missing *dayOfTimeline*, *floorLayout*, *damageNote*.
+
+### +venueBarPackages
+The bar at events: bar packages per head (beer and wine, full, premium), consumption bars tallied by the bottle, the
+signature drinks, the licensed bartenders and their server cards, last call and the guest count served, and the bar
+total added to the final bill. Users: `weddingVenue`.
+- bar packages per head — list report — has: `business.pricing.priceListGrid`
+- bottle counts for consumption bars — mobile task — has: `business.inventory.countSheet`
+- bartenders and server cards — list report — has: `industry.publicSector.license.licenseList`
+- last call and incident notes — checklist — pattern: checklist
+- bar total for the final bill — transaction entry — pattern: transaction entry
+
+Models: `business.pricing`, `business.inventory`; missing *barPackage*, *barTally*, *serverCard*.
+
+### +virtualBrands
+Several restaurants from one kitchen: each virtual brand with its name, logo and menu, items mapped to shared prep and
+ingredients, which brands are listed on which delivery app, brands paused when a station is behind, and profit by
+brand. Users: `ghostKitchen`.
+- virtual brands and their menus — master-detail — pattern: master-detail
+- brand items mapped to shared prep — list report — pattern: list report
+- brand listings by delivery app — list report — pattern: list report
+- brands paused and resumed by station — worklist — pattern: worklist
+- profit by brand — analytical list — pattern: analytical list
+
+Models: `industry.hospitality.dining`, `business.product`; missing *virtualBrand*, *brandMenu*, *platformListing*.
+
+### +deliveryPlatforms
+Money and standing on the delivery apps: weekly payouts by platform reconciled to the orders, commissions and marketing
+fees, refunds and error charges disputed in time, promotions the platforms run, and ratings and order accuracy by brand.
+Users: `ghostKitchen`.
+- payouts reconciled to orders — worklist — has: `business.accounting.bankReconciliation`
+- commissions, fees and promotions by platform — analytical list — pattern: analytical list
+- refunds and error charges to dispute — worklist — has: `business.support.caseQueue`
+- ratings and order accuracy by brand — report — pattern: report
+- platform statement imported — create and edit form — has: `universal.collection.importExport`
+
+Models: `business.order`, `business.payment`; missing *deliveryPayout*, *payoutAdjustment*, *platformRating*.
+
+### +kitchenRentals
+Kitchen time for rent: stations, ovens and prep tables booked by the hour, peak and off-peak rates, minimum monthly
+hours by plan, cold, dry and freezer storage by the shelf, check-in and check-out with the cleaning check, and hours
+billed to each member. Users: `ghostKitchen`.
+- station bookings by hour — calendar — has: `science.instrument.bookingCalendar`
+- kitchen floor with stations — drawing — has: `common.place.floorPlan`
+- rates by hour and plan — list report — has: `business.pricing.priceListGrid`
+- storage shelves and lockers — list report — pattern: list report
+- check-out cleaning check — checklist — pattern: checklist
+- hours billed by member — report — has: `business.subscription.usageChart`
+
+Models: `common.place`, `business.subscription`, `business.pricing`; missing *kitchenStation*, *stationBooking*,
+*storageLocker*.
+
+### +kitchenMembers
+The cooks who rent the kitchen: applications, the member agreement, each member's business licence, health permit,
+food handler and manager cards and insurance certificate with their expiry, the inspector's visits, and members
+suspended when a document lapses. Users: `ghostKitchen`.
+- member applications — kanban — pattern: kanban
+- member agreement — document view — has: `common.agreement.signaturePanel`
+- permits, cards and insurance by member — list report — has: `industry.publicSector.license.licenseList`
+- documents expiring — calendar — has: `industry.publicSector.license.renewalCalendar`
+- health inspections of the facility — list report — has: `industry.publicSector.inspection.violationList`
+
+Models: `common.agreement`, `industry.publicSector.license`; missing *kitchenMember*, *memberPermit* (sensitive),
+*memberSuspension*.
+
+### +hallVendors
+The stalls and the chefs in them: stall plan with each stall's size and equipment, vendor licence agreements with the
+term, base rent and percentage, buildout and opening checklist, the vendor's menu and prices approved for the hall, and
+vendors renewed or replaced. Users: `foodHall`.
+- stall plan — drawing — has: `common.place.floorPlan`
+- vendor agreements and terms — list report — has: `common.agreement.agreementsList`
+- stall buildout and opening — checklist — pattern: checklist
+- menus and prices approved — worklist — has: `universal.rule.approvalInbox`
+- agreement renewals — calendar — has: `common.agreement.renewalCalendar`
+
+Models: `common.place`, `common.agreement`, `industry.realEstate.lease`; missing *hallStall*, *vendorLicence*,
+*stallMenuApproval*.
+
+### +hallSalesSettlement
+Sales through the hall's shared point of sale: gross sales by stall, card fees, the percentage rent and common area
+charge taken, sales tax remitted for the vendors, and the weekly settlement paid to each vendor with its statement.
+Users: `foodHall`.
+- gross sales by stall — analytical list — pattern: analytical list
+- percentage rent and charges by stall — report — pattern: report
+- weekly vendor settlement — transaction entry — pattern: transaction entry
+- vendor settlement statement — document view — has: `business.invoice.statement`
+- settlements paid — list report — has: `business.payment.payoutSchedule`
+
+Models: `industry.retail.pointOfSale`, `business.payment`; missing *stallSales*, *percentageRentRate*,
+*vendorSettlement*.
+
+### +hallCommons
+The space the vendors share: seating cleaned on rounds, dish return and the dish machine, trash, grease trap and pest
+service, the shared walk-in and its temperatures, and repairs asked for by vendors. Users: `foodHall`.
+- seating and restroom rounds — mobile task — pattern: mobile task
+- dish return and dish machine log — checklist — pattern: checklist
+- grease trap, pest and hood service — calendar — pattern: calendar
+- shared walk-in temperatures — report — has: `science.measurement.liveChart`
+- repairs asked for by vendors — kanban — has: `industry.realEstate.maintenance.requestBoard`
+
+Models: `common.place`, `science.measurement`; missing *commonAreaTask*, *dishReturn*, *sharedCoolerReading*.
+
+### +hallPopups
+The rotating stall: pop-up and incubator chefs applying for a residency, the short agreement and fee, the residency
+calendar, sales during the residency, and the chefs moved up to a permanent stall. Users: `foodHall`.
+- pop-up applications — kanban — has: `business.customerRelationship.pipelineBoard`
+- residency calendar — calendar — has: `common.event.eventCalendar`
+- residency agreement and fee — document view — has: `common.agreement.signaturePanel`
+- sales by residency — report — pattern: report
+
+Models: `common.event`, `common.agreement`; missing *popupResidency*, *popupApplication*.
+
+### +guidedTrips
+Selling and running trips: hunts by species, unit and weapon, fishing and float trips by day, the client's draw results
+and tags, deposits and balances, the trip with its guide, camp and dates, the client's gear list and travel, and the
+trip report after. Users: `outfitter`.
+- trips by season and species — calendar — has: `common.event.eventCalendar`
+- inquiries to booked trips — kanban — has: `business.customerRelationship.pipelineBoard`
+- client tag draws and results — list report — pattern: list report
+- trip with clients, guide and camp — object page — pattern: object page
+- deposits and balances due — list report — has: `business.invoice.statement`
+- gear list and travel for clients — document view — has: `universal.docs.letter`
+
+Models: `common.event`, `business.invoice`; missing *guidedTrip*, *tripClient*, *tagDraw*.
+
+### +guideLicensing
+The licences behind every trip: the state outfitter licence and its bond, each guide's licence, first aid and CPR,
+the boat captain licence, Forest Service and BLM special-use permits with their operating plans, and the client days
+used on federal land reported with the fee. Users: `outfitter`.
+- outfitter and guide licences — list report — has: `industry.publicSector.license.licenseList`
+- licences and certifications expiring — calendar — has: `industry.publicSector.license.renewalCalendar`
+- special-use permits and operating plans — list report — pattern: list report
+- client days by permit area — report — pattern: report
+- client-day report and fee — document view — has: `universal.docs.report`
+
+Models: `industry.publicSector.license`, `common.compliance`; missing *outfitterLicence*, *guideLicence* (sensitive),
+*useDayReport*.
+
+### +harvestRecords
+What clients took: animals harvested with the tag, place and date, mandatory check-in or report to the state, CWD and
+other samples, the trophy measured, the meat to the processor and the cape to the taxidermist, and fish kept or
+released by species. Users: `outfitter`.
+- harvest by client and tag — list report — pattern: list report
+- harvest entry in the field — mobile task — pattern: mobile task
+- harvest locations by unit — map — has: `common.place.placeMap`
+- state check-in and samples — worklist — pattern: worklist
+- processor and taxidermy handoffs — list report — pattern: list report
+- fish kept and released by trip — report — pattern: report
+
+Models: `industry.publicSector.license`, `common.place`; missing *harvestRecord*, *sampleSubmission*, *catchRecord*.
+
+### +huntCamps
+Camps and what runs them: tent and lodge camps with their beds, meals planned by client count, horses and mules with
+their shoeing and vet care, boats, ATVs and trucks, gear and food packed in, and the camp closed at season end.
+Users: `outfitter`.
+- camp beds by trip — calendar — pattern: calendar
+- meal plan and food pack list — checklist — pattern: checklist
+- horses and mules with care — list report — has: `common.asset.register`
+- boats, ATVs and trucks — list report — has: `common.asset.assetHistory`
+- camp opening and closing — checklist — pattern: checklist
+
+Models: `common.asset`, `common.place`; missing *huntCamp*, *packAnimal*, *campMealPlan*.
+
+### +guideDayPay
+Guides and camp staff paid by the day: days worked per trip, the day rate by role (guide, packer, cook, wrangler),
+client tips passed through, gear allowances, and seasonal guides paid as employees or contractors. Users: `outfitter`.
+- days worked by trip and role — list report — has: `business.workEffort.timesheet`
+- day rates by role — list report — has: `universal.quantity.rateTable`
+- tips passed through — transaction entry — pattern: transaction entry
+- guide pay run — wizard — has: `business.payroll.payRunWizard`
+
+Models: `business.payroll`, `business.workEffort`; missing *guideDay*, *guideTip*.
+
+### +teamSponsors
+Sponsorship sales and the promises kept: sponsor assets (outfield signs, in-game promotions, PA reads, jersey patches,
+naming rights), packages and prices, the agreement, assets delivered game by game, the proof of performance with photos,
+and renewals before next season. Users: `minorLeagueTeam`.
+- sponsor assets and what is sold — list report — pattern: list report
+- sponsor pipeline — kanban — has: `business.customerRelationship.pipelineBoard`
+- sponsor agreement — document view — has: `common.agreement.signaturePanel`
+- assets delivered by game — checklist — pattern: checklist
+- proof of performance with photos — document view — has: `universal.slides.deck`
+- renewals before next season — calendar — has: `common.agreement.renewalCalendar`
+
+Models: `common.agreement`, `business.customerRelationship`, `common.media`; missing *sponsorAgreement*,
+*sponsorAsset*, *proofOfPerformance*.
+
+### +groupTicketSales
+Ticket reps selling outings: group outings for companies, churches, schools and youth teams, picnic areas and suites
+with food, the reps' call lists and quotas, deposits, the group's ticket count and seats, and commission per rep.
+Users: `minorLeagueTeam`.
+- group leads by rep — kanban — has: `business.customerRelationship.pipelineBoard`
+- picnic areas and suites by game — calendar — pattern: calendar
+- group outing with seats and food — object page — pattern: object page
+- rep calls and quotas — report — pattern: report
+- rep commissions — list report — pattern: list report
+
+Models: `business.customerRelationship`, `common.event`; missing *groupOuting*, *ticketRep*, *repQuota*.
+
+### +playerRoster
+The players: the roster within the league's limits, player contracts and the league's transactions (signings,
+releases, call-ups), salary and per diem on road trips, host families who house players, and injuries and the injured
+list. Users: `minorLeagueTeam`.
+- active roster within league limits — list report — pattern: list report
+- player contract — document view — has: `common.agreement.signaturePanel`
+- league transactions — list report — has: `universal.provenance.historyTimeline`
+- per diem on road trips — transaction entry — pattern: transaction entry
+- host families and players placed — list report — pattern: list report
+- injured list — worklist — pattern: worklist
+
+Models: `common.agreement`, `business.payroll`; missing *playerContract*, *leagueTransaction*, *perDiem*,
+*hostFamily*, *playerInjury* (sensitive).
+
+### +gameDayOps
+Running a home game: the minute-by-minute game-day script (anthem, first pitch, between-innings games), promotion
+nights and giveaways with their counts, the mascot and on-field hosts, gate and stand staffing, the field crew, and the
+post-game report of attendance and incidents. Users: `minorLeagueTeam`.
+- home schedule with promotion nights — calendar — has: `common.event.eventCalendar`
+- game-day script — gantt — pattern: gantt
+- giveaways and counts — list report — has: `business.inventory.stockList`
+- staffing by gate and stand — list report — pattern: list report
+- post-game attendance and incidents — create and edit form — pattern: create and edit form
+
+Models: `common.event`, `business.inventory`; missing *gameDayScript*, *promotionNight*, *gameReport*.
+
+### +linenRoutes
+Weekly routes: stops by day with their par levels, soiled goods counted at pickup and clean goods delivered to par, the
+driver's handheld with signatures, add-ons and shortages, route sales of new accounts, and route revenue per driver.
+Users: `linenSupply`.
+- routes by day — map — has: `business.shipment.deliveryMap`
+- stop with par levels — object page — pattern: object page
+- pickup and delivery counts with signature — mobile task — pattern: mobile task
+- shortages and add-ons — worklist — pattern: worklist
+- revenue per route and driver — report — pattern: report
+
+Models: `business.shipment`, `business.inventory`; missing *routeStop*, *parLevel*, *soilPickup*, *cleanDelivery*.
+
+### +garmentTracking
+Uniforms by wearer: each garment barcoded or RFID-tagged to a wearer at an account, sizes and emblems, lockers at the
+customer's site, garments scanned in and out of the plant, repairs and replacements, and lost garments charged when a
+wearer leaves. Users: `linenSupply`.
+- wearers and their garments by account — master-detail — pattern: master-detail
+- garment scanned in and out — mobile task — missing
+- garment history — object page — has: `universal.provenance.historyTimeline`
+- repairs and replacements — worklist — pattern: worklist
+- lost garments to charge — list report — pattern: list report
+
+Models: `common.asset`, `business.inventory`; missing *trackedGarment*, *wearer*, *garmentScan*.
+
+### +linenContracts
+Rental agreements: the contract by account with its term and auto-renewal, prices per piece or per wearer, the yearly
+escalator, makeup and loss charges, the minimum weekly charge, and cancellations with the garments bought out at
+replacement value. Users: `linenSupply`.
+- contracts by account — list report — has: `common.agreement.agreementsList`
+- prices per piece and wearer — list report — has: `business.pricing.priceListGrid`
+- yearly escalators due — calendar — has: `common.agreement.renewalCalendar`
+- cancellation and buyout — wizard — pattern: wizard
+- weekly invoices by account — list report — has: `business.invoice.invoicesList`
+
+Models: `common.agreement`, `business.pricing`, `business.invoice`; missing *linenContract*, *lostGarmentCharge*,
+*garmentBuyout*.
+
+### +linenPlant
+The industrial laundry: soiled sort by category, wash formulas by soil and fabric with chemical use, pounds processed by
+shift, the ironer and folders, healthcare linen handled under the bloodborne pathogens rule, and water and gas per
+pound. Users: `linenSupply`.
+- soil sort by category — worklist — pattern: worklist
+- wash formulas and chemical use — list report — pattern: list report
+- pounds by shift and machine — analytical list — pattern: analytical list
+- healthcare linen handling log — checklist — pattern: checklist
+- water and gas per pound — report — has: `science.measurement.seriesTable`
+
+Models: `business.inventory`, `science.measurement`; missing *washFormula*, *plantPoundage*, *soilSort*.
+
+### +trainingPrograms
+Training sold as programs: puppy, obedience and behaviour packages with their sessions, the intake questionnaire, the
+plan with goals per dog, session notes with video clips, homework for the owner, and sessions left on each package.
+Users: `dogTrainer`.
+- programs and packages — list report — has: `business.pricing.priceListGrid`
+- intake questionnaire — wizard — has: `universal.composed.wizard`
+- training plan with goals — object page — pattern: object page
+- session notes and video — create and edit form — pattern: create and edit form
+- homework sent to owners — list report — pattern: list report
+- sessions left by package — list report — has: `business.subscription.usageChart`
+
+Models: `personal.pets`, `business.subscription`, `common.media`; missing *trainingPackage*, *behaviorIntake*,
+*trainingPlan*, *sessionNote*.
+
+### +boardAndTrain
+Dogs that stay to train: the two- to four-week stay, the daily training log with skills worked and video sent to the
+owner, the skill checklist at go-home, and the go-home lesson that hands the dog back with its commands. Users:
+`dogTrainer`.
+- dogs in board-and-train — kanban — pattern: kanban
+- daily training log — mobile task — pattern: mobile task
+- daily videos to owners — gallery — has: `common.media.gallery`
+- skill checklist at go-home — checklist — pattern: checklist
+
+Models: `personal.pets`, `common.media`; missing *boardTrainLog*, *skillCheck*.
+
+### +behaviorCases
+Aggression, fear and reactivity cases: the bite history on the Dunbar scale, the vet referral and medication noted,
+the management plan (muzzle, gates, triggers avoided), progress over sessions, and cases referred to a veterinary
+behaviourist. Users: `dogTrainer`.
+- behaviour cases — list report — pattern: list report
+- bite history and triggers — object page — pattern: object page
+- management and safety plan — document view — has: `common.document.editor`
+- progress over sessions — report — pattern: report
+- referrals to vets and behaviourists — worklist — pattern: worklist
+
+Models: `personal.pets`, `common.document`; missing *behaviorCase*, *biteHistory* (sensitive), *behaviorReferral*.
+
 ## Notes
+- A creator or influencer business (2026-12-13), new row `creatorBusiness`, sells sponsorships in `+brandDeals`, plans
+  and measures content in `+creatorCalendar`, reconciles platform and affiliate income in `+creatorPayouts`, sells merch
+  in `+merchDrops` and paying fans in `+fanMemberships`, and reuses `+mediaClearances` for licensed music and footage.
+- A wedding and event venue (2026-12-13), new row `weddingVenue`, sells and holds dates in `+venueDateHolds`, prices
+  packages and minimums in `+venuePackages`, runs the day in `+venueDayOf` and the bar in `+venueBarPackages`, and
+  reuses `+catering`, `+cateringStaff`, `+eventVendors` for preferred vendors and `+restrictedSales`.
+- A ghost or commissary kitchen (2026-12-13), new row `ghostKitchen`, runs its brands in `+virtualBrands`, reconciles
+  and disputes delivery app money in `+deliveryPlatforms`, rents stations and storage in `+kitchenRentals` and keeps its
+  members' permits in `+kitchenMembers`, with `+kitchenDisplay`, `+recipes`, `+offPremise`, `+restaurantOps` and
+  `+foodSafety` reused.
+- A food hall operator (2026-12-13), new row `foodHall`, places vendors in `+hallVendors`, settles shared point-of-sale
+  sales and percentage rent in `+hallSalesSettlement`, keeps shared seating and back of house in `+hallCommons` and
+  rotates pop-up chefs in `+hallPopups`, and reuses `+commercialLeasing`, `+restaurantOps` and `+restrictedSales` for
+  its bar.
+- A hunting and fishing outfitter (2026-12-13), new row `outfitter`, books trips and tag draws in `+guidedTrips`, keeps
+  licences, federal permits and client days in `+guideLicensing`, records the harvest in `+harvestRecords`, runs camps
+  and stock in `+huntCamps` and pays guides by the day in `+guideDayPay`, with `+playWaivers`, `+rentalCounter` and
+  `+huntFishLicences` reused.
+- A minor league or semi-pro team (2026-12-13), new row `minorLeagueTeam`, sells and proves sponsorships in
+  `+teamSponsors`, sells outings in `+groupTicketSales`, keeps players, contracts and host families in `+playerRoster`
+  and runs home games in `+gameDayOps`, with `+ticketing`, `+kitchenDisplay`, `+partyBookings`, `+seasonalStaff` and
+  `+restrictedSales` reused.
+- A linen and uniform supplier (2026-12-13), new row `linenSupply`, runs weekly routes to par in `+linenRoutes`, tracks
+  each uniform by wearer in `+garmentTracking`, bills rental agreements in `+linenContracts` and runs the industrial
+  laundry in `+linenPlant`, and reuses `+fleetCompliance` for route trucks.
+- A dog trainer (2026-12-13), new row `dogTrainer` (`petGroomingBoarding` has no training apps), sells programs in
+  `+trainingPrograms`, logs board-and-train stays in `+boardAndTrain` and handles aggression cases in `+behaviorCases`,
+  with `+petCare`, `+classes`, `+petStays`, `+petIncidents`, `+petStaffPay`, `+petOwnerApp` and `+playWaivers` reused.
+- An escape room (2026-12-13) gets no new row: `familyEntertainmentCenter` already covers it.
 - A martial arts school (2026-12-13) reuses `+studentProgress` for belt ranks and testing, `+studioStaff` for
   instructor pay and background checks, `+gymMembers` for check-in, freezes and contract cancellations, and
   `+playWaivers` for waivers signed by parents, and adds PEOPLE and INV for staff and uniforms and gear.

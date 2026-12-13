@@ -76,6 +76,10 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | bridalShop | Bridal salon: wedding gowns ordered from designers by appointment, bridesmaid and mother-of-the-bride orders, accessories, alterations and trunk shows | 458110 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE BOOK MKT +storeReceiving +cashierShifts +storeEvents +clienteling +alterations +bridalAppointments +gownOrders +bridalParties +designerLines | `retail`, `business.product` (variant), `business.order`, `business.payment`, `common.event`, `common.agreement` | *bridalAppointment*, *gownOrder*, *measurementSet*, *bridalParty*, *partyMemberOrder*, *designerAccount*, *sampleGown* | P0; P2 payroll. PCI DSS, deposit and no-cancellation terms under state consumer law (unverified detail) | unverified | 3 |
 | artGallery | Art gallery or dealer: artworks consigned by artists or owned, exhibitions and openings, sales to collectors, art fairs and the secondary market | 459920 (2017: 453920) | sole, LLC, S corp | FIN INV CRM PEOPLE SHOP MKT MAIL DOCS +artInventory +artistConsignments +galleryExhibitions +collectorSales +artFairs | `business.product`, `business.inventory`, `business.customerRelationship`, `common.media`, `common.agreement`, `common.event` | *artwork*, *edition*, *provenanceEntry*, *artistConsignment*, *artistPayout*, *exhibition*, *collector*, *artHold*, *fairBooth* | P0; P2 payroll. State artist consignment laws (proceeds held in trust for the artist), sales tax and resale certificates, IRS Form 8300 for cash over $10,000 | unverified | 3 |
 | evChargingOperator | Electric vehicle charging operator: public and fleet chargers at host sites, sessions sold by the kWh or the minute, uptime held to grant terms, roaming with other networks | 457120 (unverified: the NAICS index may place charging stations in 811198; a store or garage that adds chargers stays under its own code) | LLC, C corp | FIN CRM PEOPLE ASSET FIELD SUBS DESK +chargerSites +chargerNetwork +chargingSessions +chargingIncentives +siteEnergy | `common.asset`, `common.place`, `common.agreement`, `business.subscription`, `business.invoice`, `business.payment` | *charger*, *chargerPort*, *chargingSession*, *siteHostAgreement*, *roamingSettlement*, *uptimeReport*, *utilityAccount*, *gridIncentive* | P0; P1 payment cards and driver accounts; P2 payroll. NEVI minimum standards (23 CFR 680: 97% port uptime, data reporting), NIST Handbook 44 and 130 for selling electricity by the kWh, PCI DSS | unverified | 3 |
+| marketplaceOperator | Two-sided online marketplace operator: independent sellers list goods or services, buyers pay the platform, the platform keeps a take rate and pays sellers out, and runs trust and safety between them | 425120 (business-to-business electronic markets); a retail marketplace classes under 455219 or the retail class of what it sells (unverified) | LLC, C corp | FIN CRM PEOPLE DESK MKT MAIL DOCS SUBS +returnsDisputes +productContent +sellerOnboarding +marketListings +sellerPayouts +trustSafety +buyerProtection +marketplaceMetrics | `business.customerRelationship`, `business.product`, `business.order`, `business.payment`, `business.support`, `business.subscription`, `common.party`, `common.agreement` | *marketSeller*, *sellerVerification*, *marketListing*, *listingReview*, *takeRateSchedule*, *sellerPayout*, *payoutHold*, *safetyReport*, *enforcementAction*, *protectionClaim* | P1; P2 payroll. INFORM Consumers Act (verify and disclose high-volume third-party sellers), marketplace facilitator sales tax laws, Form 1099-K for seller payouts, money transmission handled through a licensed payment facilitator, DMCA takedowns, PCI DSS, KYC on sellers (sensitive identity data) | unverified | 2 |
+| subscriptionBox | Subscription box company: a curated box of products shipped each cycle to subscribers, with sourced and sampled items, recurring billing, kitting each cycle's boxes, and churn managed by cohort | 44–45 by what the box holds (NAICS 2022 classes online sellers with stores; was 454110) | sole, LLC, S corp | FIN INV BUY SHOP CRM MKT MAIL DESK SUBS PEOPLE LOG +warehouseOps +parcelShipping +returnsDisputes +demandPlanning +boxCuration +boxBillingCycles +boxKitting +boxChurn +boxPreferences | `business.subscription`, `business.product`, `business.inventory`, `business.order`, `business.shipment`, `business.payment`, `business.marketing` | *boxCycle*, *boxVariant*, *curatedItem*, *brandSampleDeal*, *billingCycle*, *subscriptionSkip*, *kitBuildPlan*, *cancellationReason*, *saveOffer*, *subscriberProfile* | P0; P1 card on file; P2 payroll. Automatic renewal laws and the FTC negative option rule (clear terms, consent, online cancellation), FTC Mail Order Rule, PCI DSS, sales tax nexus | unverified | 2 |
+| farmersMarketOrganizer | Farmers market organizer: recruits and vets producer vendors, assigns stalls and collects stall fees, runs market days through the season, and runs a SNAP token and incentive program at the market booth | 711320, 813910 (nonprofit market associations; unverified) | nonprofit, LLC, coop | FIN CRM PEOPLE MKT MAIL DOCS +volunteers +grants +marketVendors +stallFees +marketDays +marketTokens | `common.party`, `common.place`, `common.event`, `common.agreement`, `business.invoice`, `business.payment` | *marketVendor*, *producerVerification*, *vendorPermit*, *stall*, *stallAssignment*, *stallFee*, *marketDay*, *marketTokenIssue*, *tokenRedemption*, *incentiveMatch* | P0; P2 payroll. USDA FNS authorisation of the market as a SNAP retailer and EBT settlement, GusNIP incentive grant reporting, vendors' health department and cottage food permits, certified scales, local event and street-use permits | unverified | 3 |
+| boatCharter | Boat rental and fishing charter: licensed captains run private and shared fishing and sightseeing trips, and a rental fleet goes out by the hour or day to renters who carry a boater card | 487210, 532284 | sole, LLC, S corp | FIN CRM PEOPLE ASSET BOOK DOCS POS MKT +vesselSafety +rentalCounter +fishingTrips +charterCaptains +charterFuel +boatLivery +charterCatch | `common.asset`, `common.agreement`, `common.event`, `industry.travel.reservation`, `retail.pointOfSale`, `common.compliance.credential` | *charterVessel*, *fishingTrip*, *tripSeat*, *weatherCall*, *captainLicence*, *drugTestRecord*, *fuelLog*, *liveryCheckout*, *boaterCard*, *catchReport*, *forHireLogbookEntry* | P0; P2 payroll. USCG captain's licences (OUPV six-pack or Master) and the 46 CFR 16 drug testing program, USCG inspection for vessels carrying more than six passengers, state livery and boater education laws, federal and state for-hire logbooks and charter permits, passenger fishing licences | unverified | 3 |
 
 ## Industry apps
 
@@ -302,7 +306,7 @@ Models: `business.inventory.movement`; missing *firearm* (serial), *firearmAcqui
 One product list published to marketplaces and other storefronts, stock synced with buffers, marketplace orders taken
 in, fees and settlements reconciled to the ledger, account health on each marketplace, repricing, marketplace ad spend
 and reimbursement claims for lost stock. Users: onlineStore, clothingBoutique, thriftConsignment,
-consumerGoodsWholesaler, warehouse3pl (client channels), retailShop as an option, `apparelMaker`, `smallBatchMaker`, `pawnShop`.
+consumerGoodsWholesaler, warehouse3pl (client channels), retailShop as an option, `apparelMaker`, `smallBatchMaker`, `pawnShop`, `mapleHoneyProducer`.
 
 Screens:
 - listings — list report — has: `business.product.productList`
@@ -324,7 +328,7 @@ Models: `business.product.product`, `variant`, `business.order.order`, `business
 ### +parcelShipping
 Getting parcels out and stock to outside warehouses: shipping labels with rates compared across carriers, batch label
 printing, packing slips, and inbound shipments to a 3PL or marketplace fulfilment warehouse with the stock held there.
-Users: onlineStore.
+Users: onlineStore, `subscriptionBox`.
 - buy a label with rates compared — transaction entry — missing
 - batch labels for the day's orders — worklist — pattern: worklist
 - packing slip — document view — pattern: document view
@@ -337,7 +341,7 @@ Models: `business.shipment`; missing *shippingLabel*, *carrierRate*, *packingSli
 ### +returnsDisputes
 What comes back and what is disputed: a return portal with a prepaid label, inspection and disposition, refund,
 exchange or store credit, return reasons by product, fraud review of risky orders, and chargeback disputes with their
-evidence. Users: onlineStore.
+evidence. Users: onlineStore, `marketplaceOperator`, `subscriptionBox`.
 - return portal with a prepaid label — wizard — pattern: wizard
 - inspect and dispose (restock, refurbish, write off) — mobile task — pattern: mobile task
 - refund, exchange or store credit — transaction entry — pattern: transaction entry
@@ -364,7 +368,7 @@ Models: `business.accounting`, `business.payment.payout`; missing *orderProfit*,
 
 ### +productContent
 The catalogue's content: product information to complete per channel, bundles, preorders and backorders, review and
-question moderation, gift cards and store credit, and search merchandising. Users: onlineStore.
+question moderation, gift cards and store credit, and search merchandising. Users: onlineStore, `marketplaceOperator`.
 - product readiness by channel (attributes, images, SEO) — worklist — missing
 - bundles — list report — pattern: list report
 - preorders and backorders — list report — pattern: list report
@@ -378,7 +382,7 @@ Models: `business.product`; missing *productAttribute*, *productReadiness*, *bun
 ### +demandPlanning
 Buying ahead of demand: a forecast by SKU with supplier lead times and minimum order quantities, purchase orders and
 containers in transit from overseas, and stockout and overstock by weeks of cover. Users: onlineStore,
-`importExportTrader`.
+`importExportTrader`, `subscriptionBox`.
 - forecast by SKU — analytical list — missing
 - suggested orders with lead times and MOQs — worklist — pattern: worklist
 - containers in transit — list report — pattern: list report
@@ -455,7 +459,7 @@ Models: `business.shipment`; missing *flatbedLoad*, *bundleTag*, *billOfLading*,
 The B2B order desk: customer price lists and contracts, credit limits and holds, orders by phone, rep or portal,
 standing orders, backorders and substitutions, quotes, rebates, a customer reorder portal and statements. Users:
 foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, consumerGoodsWholesaler, importExportTrader,
-steelServiceCenter, productManufacturer, buildingMaterialsDistributor, `apparelMaker`, `beerWineDistributor`, `chemicalDistributor`, `produceFarm`, `poultryFarm`, `greenhouseNursery`, `smallBatchMaker`, `aquacultureFarm`, `supplementMaker`, `beverageBottler`, `coffeeRoaster`, `itReseller`.
+steelServiceCenter, productManufacturer, buildingMaterialsDistributor, `apparelMaker`, `beerWineDistributor`, `chemicalDistributor`, `produceFarm`, `poultryFarm`, `greenhouseNursery`, `smallBatchMaker`, `aquacultureFarm`, `supplementMaker`, `beverageBottler`, `coffeeRoaster`, `itReseller`, `mapleHoneyProducer`.
 
 Screens:
 - order entry — transaction entry — pattern: transaction entry
@@ -477,7 +481,7 @@ Receiving against orders and advance ship notices, putaway to bins, replenishmen
 cycle counts, lots and serials on scanner screens; for a 3PL, client accounts with storage and handling charges.
 Users: foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, steelServiceCenter, productManufacturer,
 buildingMaterialsDistributor, warehouse3pl,
-onlineStore (larger), beerWineDistributor, chemicalDistributor, `importExportTrader`, `beverageBottler`, `itReseller`, `contractPackager`.
+onlineStore (larger), beerWineDistributor, chemicalDistributor, `importExportTrader`, `beverageBottler`, `itReseller`, `contractPackager`, `subscriptionBox`.
 
 Screens:
 - receiving — mobile task — pattern: mobile task
@@ -675,7 +679,7 @@ Motor carrier compliance: driver qualification files, licence and medical certif
 and Clearinghouse queries, hours of service imported from ELD providers with violations, vehicle inspection reports
 and defects, roadside inspections, IFTA mileage and fuel by jurisdiction, IRP and UCR. It builds on LOG's credentials.
 Users: truckingCompany, movingCompany, towingCompany, fuelDealer, foodDistributor, limoAndCharter, schoolBusContractor, `wasteHauler`,
-`beerWineDistributor`, `chemicalDistributor`, `logging`, `aggregateQuarry`, `ferryOperator`, `nemtProvider`.
+`beerWineDistributor`, `chemicalDistributor`, `logging`, `aggregateQuarry`, `ferryOperator`, `nemtProvider`, `linenSupply`.
 Air charter uses `+flightOps`.
 
 Screens:
@@ -818,7 +822,7 @@ Models: `common.asset.asset`, `business.subscription.subscription`, `business.sh
 Items rented by the hour or day (tools, bikes, skis, boats, equipment): availability, reservations, check-out with
 deposit and contract, check-in with condition and damage, late fees, maintenance between rentals. Users:
 hardwareStore, lumberYard, sportingGoods, marina; equipment rental (sector 53) would reuse it, `campgroundRvPark`,
-`autoPartsStore` (loaner tools), `skiResort`, `climbingGym`.
+`autoPartsStore` (loaner tools), `skiResort`, `climbingGym`, `boatCharter`, `outfitter`.
 
 Screens:
 - availability — gantt — has: `business.workEffort.gantt`
@@ -1113,7 +1117,7 @@ Products the law limits by age or licence: the restricted item list with its rul
 spray paint, butane and knives by state, restricted-use pesticides to licensed applicators), ID scans with the result
 kept and the image not, refusals and manager overrides, seller training and its expiry, and compliance checks by police
 or the state. Users: `liquorStore`, `convenienceStore`, `groceryStore`, `hardwareStore`, `gardenCenter`,
-`firearmsDealer` (ammunition and handgun ages), `sportingGoods`, `musicVenue`.
+`firearmsDealer` (ammunition and handgun ages), `sportingGoods`, `musicVenue`, `weddingVenue`, `foodHall`, `minorLeagueTeam`.
 - restricted items and their rules — list report — has: `universal.rule.decisionTableEditor`
 - ID check at the register — mobile task — missing
 - refusals and overrides — list report — pattern: list report
@@ -2166,7 +2170,7 @@ Models: `business.order.order`, `business.product` (variant), `business.customer
 ### +huntFishLicences
 Hunting and fishing licences sold as an agent of the state wildlife agency: licences, tags and stamps issued through the
 state's system, the state's sweep of fees from the store's bank account, the commission the store keeps, voided sales,
-and harvest check-ins where the store is a check station. Users: `sportingGoods`.
+and harvest check-ins where the store is a check station. Users: `sportingGoods`, `outfitter`.
 - licence and tag sales by day — list report — pattern: list report
 - state sweep against licence sales — report — has: `business.accounting.bankReconciliation`
 - voided licences to report — worklist — pattern: worklist
@@ -2402,7 +2406,272 @@ record kept for audits. Users: `importExportTrader`.
 Models: `universal.classification`, `business.shipment`, `common.document`; missing *importerSecurityFiling*,
 *entryReview*, *tariffRate*, *drawbackClaim*, *exportLicence*.
 
+### +sellerOnboarding
+Brings sellers onto the marketplace: the application, identity and business verification with tax forms, the INFORM
+Act check and annual recertification for high-volume sellers, seller tiers and plans, and the health score that keeps a
+seller selling. Users: `marketplaceOperator`.
+- seller applications to approve — worklist — has: `universal.rule.approvalInbox`
+- identity and business verification with tax forms — wizard — has: `universal.composed.wizard`
+- high-volume sellers due for INFORM recertification — worklist — pattern: worklist
+- seller tiers and plans — list report — has: `business.subscription.subscriptionsList`
+- seller health score — object page — pattern: object page
+
+Models: `common.party`, `business.customerRelationship`, `business.subscription`; missing *marketSeller*,
+*sellerVerification* (sensitive), *informRecertification*, *sellerHealthScore*.
+
+### +marketListings
+The listings sellers publish: new and changed listings in a review queue, the prohibited and restricted items rules,
+the category tree with its required attributes, listing quality, and how search ranks and boosts listings. Users:
+`marketplaceOperator`.
+- listings to review — worklist — pattern: worklist
+- prohibited and restricted items rules — create and edit form — has: `universal.rule.decisionTableEditor`
+- category tree with required attributes — hierarchy view — has: `universal.hierarchy.tree`
+- listing quality by seller — analytical list — pattern: analytical list
+- search ranking and boosts — create and edit form — pattern: create and edit form
+
+Models: `business.product`, `universal.classification`; missing *marketListing*, *listingReview*, *prohibitedItemRule*,
+*searchBoost*.
+
+### +sellerPayouts
+Money owed to sellers: the take rate and fee schedule by category and plan, each order split into seller proceeds and
+platform fees, payouts on their schedule, holds and rolling reserves on risky sellers, payouts reconciled to the payment
+processor, and Form 1099-K for each seller. Users: `marketplaceOperator`.
+- take rate and fee schedule by category — create and edit form — has: `business.pricing.priceListGrid`
+- order splits into proceeds and fees — list report — pattern: list report
+- payout schedule — calendar — has: `business.payment.payoutSchedule`
+- holds and rolling reserves — worklist — pattern: worklist
+- payouts reconciled to the processor — report — has: `business.accounting.bankReconciliation`
+- 1099-K by seller — document view — has: `universal.docs.report`
+
+Models: `business.payment`, `business.pricing`, `business.accounting`; missing *takeRateSchedule*, *orderSplit*,
+*sellerPayout*, *payoutHold*, *sellerTaxForm* (sensitive).
+
+### +trustSafety
+Keeps the marketplace safe: reports from buyers and sellers, fraud and counterfeit signals, enforcement actions from a
+warning to a ban, appeals against them, intellectual property takedown notices with counter-notices, and the
+enforcement totals published each year. Users: `marketplaceOperator`.
+- reports and flags to triage — worklist — has: `business.support.caseQueue`
+- fraud and counterfeit signals by account — analytical list — missing
+- enforcement action on an account — object page — pattern: object page
+- appeals — kanban — pattern: kanban
+- takedown notice and counter-notice deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
+- enforcement totals by year — report — pattern: report
+
+Models: `business.support`, `common.party`; missing *safetyReport*, *riskSignal*, *enforcementAction*,
+*enforcementAppeal*, *takedownNotice*.
+
+### +buyerProtection
+Disputes between buyers and sellers: a buyer opens a claim for an item not received or not as described, the seller has
+a window to answer in the message thread, the platform decides, refunds the buyer and recovers from the seller, and
+tracks claim rates by seller. Users: `marketplaceOperator`.
+- open a protection claim — wizard — pattern: wizard
+- claims awaiting a seller answer — worklist — pattern: worklist
+- buyer and seller message thread — document view — has: `common.communication.threadView`
+- claim decision with refund and seller recovery — transaction entry — pattern: transaction entry
+- claim rate by seller — analytical list — pattern: analytical list
+
+Models: `business.order`, `business.payment`, `common.communication`; missing *protectionClaim*, *claimDecision*,
+*sellerRecovery*.
+
+### +marketplaceMetrics
+How the marketplace is doing: gross merchandise value and net revenue at the take rate, liquidity (listings that sell
+and how fast), buyer and seller cohorts, and supply and demand by category and region. Users: `marketplaceOperator`.
+- GMV, take rate and net revenue — overview — pattern: overview
+- liquidity by category — analytical list — pattern: analytical list
+- buyer and seller cohorts — report — pattern: report
+- supply and demand by region — map — has: `common.place.placeMap`
+
+Models: `business.order`, `business.payment`, `common.place`; missing *marketplaceKpi*, *cohortSnapshot*.
+
+### +boxCuration
+Plans what goes in each cycle's box: the theme, the items chosen against a cost per box, variants by subscriber
+profile (size, skin type, diet), samples and full-size products sourced from brands on promotion deals, and the reveal
+content for subscribers. Users: `subscriptionBox`.
+- cycle themes on the calendar — calendar — has: `business.marketing.campaignCalendar`
+- items for a box against cost per box — master-detail — has: `business.product.billOfMaterials`
+- box variants by subscriber profile — create and edit form — has: `universal.rule.decisionTableEditor`
+- brand sample and promotion deals — list report — has: `common.agreement.agreementsList`
+- reveal content and item cards — gallery — has: `common.media.gallery`
+
+Models: `business.product`, `business.marketing`, `common.agreement`; missing *boxCycle*, *boxVariant*, *curatedItem*,
+*brandSampleDeal*.
+
+### +boxBillingCycles
+Charges subscribers on the cycle: the billing date and the cut-off for each cycle, monthly and prepaid plans, skips and
+pauses, gift subscriptions, failed cards retried, and cancellation online with the renewal notices the automatic
+renewal laws require. Users: `subscriptionBox`.
+- billing date and cut-off by cycle — calendar — pattern: calendar
+- subscribers by plan — list report — has: `business.subscription.subscriptionsList`
+- skips, pauses and gift subscriptions — list report — pattern: list report
+- failed cards to retry — worklist — pattern: worklist
+- renewal notices and online cancellation — worklist — has: `universal.docs.letter`
+
+Models: `business.subscription`, `business.payment`; missing *billingCycle*, *subscriptionSkip*, *giftSubscription*,
+*renewalNotice*.
+
+### +boxKitting
+Builds each cycle's boxes: the build plan by variant from the cycle's billed count, items received against it, kitting
+stations assembling boxes by variant, short items with substitutes, and the ship window by carrier. Users:
+`subscriptionBox`.
+- build plan by variant — report — pattern: report
+- items received against the build plan — list report — has: `business.inventory.stockList`
+- kitting stations by variant — kanban — has: `industry.manufacturing.productionRun.runBoard`
+- short items and substitutes — worklist — pattern: worklist
+- ship window by carrier — gantt — has: `business.workEffort.gantt`
+
+Models: `business.inventory`, `business.product`, `business.shipment`; missing *kitBuildPlan*, *kitSubstitution*,
+*shipWindow*.
+
+### +boxChurn
+Who stays and who leaves: retention by signup cohort and cycle, cancellation reasons, save offers made at cancellation
+and their take-up, lifetime value against acquisition cost, and win-back campaigns to lapsed subscribers. Users:
+`subscriptionBox`.
+- retention by signup cohort — analytical list — pattern: analytical list
+- cancellation reasons — report — pattern: report
+- save offers and take-up — list report — has: `business.pricing.promotionEditor`
+- lifetime value against acquisition cost — report — has: `business.subscription.usageChart`
+- win-back campaigns — list report — has: `business.marketing.campaignResults`
+
+Models: `business.subscription`, `business.marketing`; missing *cancellationReason*, *saveOffer*, *retentionCohort*.
+
+### +boxPreferences
+What each subscriber wants: the profile quiz at signup, ratings of past items, items already received so none repeat,
+and add-ons bought into the next box. Users: `subscriptionBox`.
+- profile quiz at signup — wizard — has: `universal.composed.wizard`
+- subscriber profile with past boxes — object page — has: `business.customerRelationship.customerOverview`
+- ratings of past items — analytical list — pattern: analytical list
+- add-ons for the next box — list report — has: `business.product.catalogGrid`
+
+Models: `business.customerRelationship`, `business.product`; missing *subscriberProfile*, *itemRating*, *boxAddOn*.
+
+### +marketVendors
+The market's vendors: applications each season, producer verification that vendors grow or make what they sell with
+farm visits, product categories and the mix the market wants, vendor permits (health department, cottage food,
+certified scales) and insurance certificates. Users: `farmersMarketOrganizer`.
+- vendor applications for the season — worklist — has: `universal.rule.approvalInbox`
+- producer verification with a farm visit — checklist — pattern: checklist
+- vendors by product category — list report — has: `common.party.directory`
+- vendor permits and insurance expiring — list report — has: `industry.publicSector.license.licenseList`
+- vendor rules agreement — document view — has: `common.agreement.signaturePanel`
+
+Models: `common.party`, `common.agreement`, `common.compliance.credential`; missing *marketVendor*,
+*producerVerification*, *vendorPermit*.
+
+### +stallFees
+Stalls and what vendors pay for them: the stall map with sizes and power, season and daily stall assignments, fees by
+the day, the season or a share of sales, invoices and payments, and vendor balances owed. Users:
+`farmersMarketOrganizer`.
+- stall map with sizes and power — drawing — has: `common.place.floorPlan`
+- stall assignments for the season — list report — pattern: list report
+- stall fee schedule — create and edit form — has: `business.pricing.priceListGrid`
+- vendor invoices and payments — list report — has: `business.invoice.invoicesList`
+- vendor balances owed — report — has: `business.invoice.agingChart`
+
+Models: `common.place`, `business.invoice`, `business.payment`; missing *stall*, *stallAssignment*, *stallFee*,
+*salesShareReport*.
+
+### +marketDays
+Runs each market day of the season: the season calendar, vendor check-in and the day's stall layout, the setup and
+breakdown checklist, weather calls and cancellations sent to vendors, shopper counts, and the day's report. Users:
+`farmersMarketOrganizer`.
+- market days in the season — calendar — has: `common.event.eventCalendar`
+- vendor check-in for the day — mobile task — pattern: mobile task
+- setup and breakdown checklist — checklist — pattern: checklist
+- weather call to vendors — create and edit form — has: `common.communication.composer`
+- shopper counts and day report — report — pattern: report
+
+Models: `common.event`, `common.place`, `common.communication`; missing *marketDay*, *vendorCheckIn*, *shopperCount*.
+
+### +marketTokens
+The market's SNAP program: EBT cards run at the market booth for tokens, incentive tokens matched from a grant (Double
+Up or a GusNIP project) up to a daily cap, vendors turning tokens in after the market for reimbursement, the EBT
+settlement against the processor, the market's FNS authorisation, and the grant's reports. Users:
+`farmersMarketOrganizer`.
+- token issue at the market booth — transaction entry — pattern: transaction entry
+- incentive match against the daily cap — create and edit form — has: `universal.rule.decisionTableEditor`
+- vendor token redemption and reimbursement — list report — has: `business.payment.payoutSchedule`
+- EBT settlement against the processor — report — has: `business.accounting.bankReconciliation`
+- FNS authorisation and renewal — list report — has: `industry.publicSector.license.licenseList`
+- incentive grant report — document view — has: `universal.docs.report`
+
+Models: `business.payment`, `business.accounting`, `common.agreement`; missing *marketTokenIssue*, *tokenRedemption*,
+*incentiveMatch*, *ebtSettlement*.
+
+### +fishingTrips
+Books the boats' trips: private charters and shared trips sold by the seat, half-day, full-day and overnight trips by
+boat, deposits and balances, weather calls with rebooking or refunds, and passengers' fishing licences and waivers.
+Users: `boatCharter`.
+- trips by boat — calendar — has: `industry.hospitality.reservation.reservationCalendar`
+- book a private or shared trip — wizard — has: `universal.screen.booking`
+- seats left on shared trips — list report — pattern: list report
+- weather call with rebooking or refund — worklist — pattern: worklist
+- passenger manifest with licences and waivers — checklist — has: `common.agreement.signaturePanel`
+
+Models: `industry.travel.reservation`, `common.event`, `common.agreement`; missing *fishingTrip*, *tripSeat*,
+*weatherCall*, *passengerLicence*.
+
+### +charterCaptains
+The captains and deckhands: Coast Guard licences (six-pack or Master) and their renewals with medical certificates, the
+drug testing program with random selections, crew assigned to each trip, and crew pay with day rates and tips. Users:
+`boatCharter`.
+- captains' licences and medical certificates — list report — has: `industry.publicSector.license.renewalCalendar`
+- random drug test selections — worklist — pattern: worklist
+- crew assigned to trips — calendar — has: `industry.professionalServices.utilization.staffingTimeline`
+- crew day rates and tips — report — has: `business.payroll.payRunWizard`
+
+Models: `common.compliance.credential`, `business.payroll`, `business.humanResources`; missing *captainLicence*
+(sensitive), *drugTestRecord* (sensitive), *tripCrewAssignment*.
+
+### +charterFuel
+Fuel the boats burn: fuel taken at the dock by boat, gallons and engine hours per trip, burn per hour against the
+boat's normal, fuel cost per trip, and the fuel surcharge set from the price per gallon. Users: `boatCharter`.
+- fuel taken by boat — transaction entry — pattern: transaction entry
+- gallons and engine hours per trip — list report — has: `science.measurement.seriesTable`
+- burn per hour against normal — analytical list — has: `science.measurement.liveChart`
+- fuel surcharge by price per gallon — create and edit form — has: `universal.quantity.rateTable`
+
+Models: `common.asset`, `science.measurement`; missing *fuelLog*, *fuelSurcharge*.
+
+### +boatLivery
+Rental boats out to renters: the renter's boater education card checked, the orientation checklist before leaving the
+dock, the area map with no-go zones, boats out on the water with their due-back times, and damage and fuel on return.
+Users: `boatCharter`.
+- boater card check — create and edit form — pattern: create and edit form
+- orientation checklist before departure — checklist — pattern: checklist
+- area map with no-go zones — map — missing
+- boats out and due back — worklist — has: `universal.status.statusBoard`
+- return with damage and fuel — mobile task — pattern: mobile task
+
+Models: `common.asset`, `common.agreement`, `common.place`; missing *liveryCheckout*, *boaterCard* (sensitive),
+*returnInspection*.
+
+### +charterCatch
+What each trip caught: catch by species with photos for marketing, the season's size and bag limits by species, the
+for-hire logbook filed after each trip with the federal and state agencies, and charter permits with their renewals.
+Users: `boatCharter`.
+- catch report with photos — mobile task — has: `common.media.uploader`
+- size and bag limits by species — list report — has: `universal.rule.decisionTableEditor`
+- for-hire logbook entries to file — worklist — pattern: worklist
+- charter permits and renewals — list report — has: `industry.publicSector.license.licenseList`
+- catch gallery — gallery — has: `common.media.gallery`
+
+Models: `common.media`, `common.compliance.credential`; missing *catchReport*, *speciesLimit*, *forHireLogbookEntry*.
+
 ## Notes
+- A two-sided online marketplace operator (2026-12-13), new row `marketplaceOperator`, verifies sellers in
+  `+sellerOnboarding`, reviews listings in `+marketListings`, keeps its take rate and pays sellers in `+sellerPayouts`,
+  enforces in `+trustSafety`, settles buyer claims in `+buyerProtection`, reads GMV and liquidity in
+  `+marketplaceMetrics`, and takes `+returnsDisputes` and `+productContent`.
+- A subscription box company (2026-12-13), new row `subscriptionBox`, plans each box in `+boxCuration`, bills by
+  cycle in `+boxBillingCycles`, assembles boxes in `+boxKitting`, manages churn in `+boxChurn`, keeps subscriber
+  profiles in `+boxPreferences`, and takes `+warehouseOps`, `+parcelShipping`, `+returnsDisputes` and
+  `+demandPlanning`. onlineStore sells boxes through SUBS but has no curation, cycles or kitting.
+- A farmers market organizer (2026-12-13), new row `farmersMarketOrganizer`, vets vendors in `+marketVendors`,
+  assigns stalls and bills fees in `+stallFees`, runs the season in `+marketDays`, runs its SNAP token and incentive
+  program in `+marketTokens`, and takes `+volunteers` and `+grants`.
+- A boat rental and fishing charter (2026-12-13), new row `boatCharter`, books trips in `+fishingTrips`, keeps
+  captains' licences and drug tests in `+charterCaptains`, logs fuel in `+charterFuel`, sends out rental boats in
+  `+boatLivery`, reports catch and logbooks in `+charterCatch`, and takes `+vesselSafety` and `+rentalCounter`.
 - An auto parts store (2026-12-13) refunds cores and returns warranty parts in `+partsCores`, stocks by lost sales and
   vehicle coverage in `+partsStocking`, bills repair shops on `+tradeAccounts`, lends loaner tools through
   `+rentalCounter`, and takes the shared retail apps.

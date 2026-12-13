@@ -74,6 +74,12 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | scrapYard | recycling center and scrap metal yard: buys scrap and recyclables by weight, sorts, bales and sells to mills | 423930, 562920 | sole, LLC, S corp | FIN CRM PEOPLE INV POS ASSET LOG +scaleTickets +scrapPurchases +scrapPricing +scrapSales +recyclingCompliance | `business.inventory`, `industry.retail.pointOfSale`, `common.asset`, `business.order`, `business.pricing`, `common.compliance` | scrapTicket, sellerIdentity, gradePrice, outboundLoad, millSettlement, redemptionClaim | P2: seller ID, photos and thumbprints under state scrap metal laws, catalytic converter rules; stormwater permits | unverified (423930 and 562920) | 2 |
 | auctionHouse | auction house and auctioneer: estate, equipment, art and online auctions on consignment | 561990 | sole, LLC | FIN CRM POS SHOP MAIL DOCS PEOPLE INV +auctionConsignments +auctionCatalog +auctionBidding +auctionSettlement | `business.order`, `business.product`, `common.agreement`, `common.media`, `business.payment` | consignment, auctionLot, auctionSale, bidderRegistration, bid, consignorSettlement | P1: auctioneer licences in many states, consignor proceeds in escrow, sales tax on buyer's premium, card data through POS | in 561990 (auction share unverified) | 2 |
 | treeService | tree service and arborist: pruning, removals, stump grinding and plant health care | 561730 | sole, LLC, S corp | FIN CRM PEOPLE FIELD WORK ASSET DOCS INV SUBS +estimating +crewCosting +chemicalApplications +treeAssessments +treeRemovals +plantHealthCare | `business.fieldService`, `common.place`, `common.asset`, `business.workEffort`, `common.compliance` | treeRecord, riskAssessment, removalPlan, craneLift, utilityClearance, phcProgram | P1: OSHA tree care and crane rules, ISA arborist certification, state applicator licence for plant health care, town removal permits | in 561730 with landscaping (tree share unverified) | 2 |
+| handymanService | handyman service: small repairs and odd jobs by the hour or from a flat-rate menu, punch lists for home sellers, landlords and property managers | 236118, 238990 | sole, LLC, franchise | FIN CRM BOOK FIELD WORK INV POS PEOPLE DOCS +pricebook +renovationCompliance +handymanJobs +punchListJobs +handymanBilling +handymanScope +propertyManagerWork | `business.fieldService`, `business.workEffort`, `business.invoice`, `business.payment`, `common.place`, `common.media` | handymanJob, punchListItem, timeEntry, materialsRun, workOrderLimit, scopeCheck | P1: state contractor licence limits by job value, permits, EPA RRP in pre-1978 homes | unverified (mostly nonemployers; 236118 and 238990 also count other trades) | 1 |
+| coachingPractice | coaching practice: life, business, career and executive coaching sold as session packages, with assessments and group programs | 611699, 812990 | sole, LLC | FIN CRM BOOK SUBS DOCS MAIL MKT +courseCommunity +coachingPackages +coachingSessions +coachingAssessments +sponsoredCoaching +coachCredentials | `business.subscription`, `business.customerRelationship`, `business.appointment`, `common.agreement`, `business.invoice` | coachingPackage, coachingSession, coachingGoal, assessmentLicence, sponsorEngagement, coachingHoursLog | P1: confidential session notes; coaching is unlicensed (ICF credentials are voluntary) | in 611699 above (mostly nonemployers, unverified) | 2 |
+| acupunctureClinic | acupuncture and massage therapy clinic: acupuncture, herbal medicine and clinical massage, paid by insurance, auto and workers' compensation claims, HSA and FSA cards or cash | 621399 | sole, PC/PLLC, LLC | FIN CRM BOOK SUBS POS INV DOCS MAIL PEOPLE +patientChart +claimsBilling +patientPortal +practiceCompliance +spaTherapists +acupunctureTreatments +herbalDispensary +clinicalMassage +superbillsHsa | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.claim`, `business.inventory`, `business.subscription` | tcmAssessment, pointPrescription, herbalFormula, massagePrescription, injuryCase, superbill | P4: HIPAA when billing insurance; state acupuncture and massage licences, clean needle technique | 39,156 (621399, all other health practitioners; the acupuncture and massage share unverified) | 2 |
+| birthCenter | birth center and midwifery practice: prenatal care, births at the center or at home, and newborn and postpartum care by certified and licensed midwives | 621498, 621399 | LLC, nonprofit, PC/PLLC, sole (home birth midwife) | FIN CRM PEOPLE BOOK INV LOG DOCS ASSET +patientChart +claimsBilling +patientPortal +practiceCompliance +ordersReferrals +prescribing +prenatalCare +laborBirth +newbornCare +birthTransfers +maternityPackages | `industry.healthcare.*`, `business.inventory`, `common.asset`, `common.agreement` | prenatalVisit, riskScreen, laborRecord, birthRecord, newbornExam, transferOfCare, globalPackage | P4: HIPAA, state birth center licensing and midwifery boards, birth registration with vital records, CABC accreditation | unverified (621498 counts all other outpatient centers; AABC cites about 400 birth centers, unverified) | 3 |
+| fertilityClinic | fertility clinic: IUI and IVF cycles, an embryology and andrology lab, cryostorage of eggs, sperm and embryos, egg and sperm donors and gestational carriers | 621410, 621111 | PC/PLLC, LLC, clinic network | FIN CRM PEOPLE BOOK INV BUY LOG DOCS ASSET +patientChart +claimsBilling +patientPortal +practiceCompliance +ordersReferrals +prescribing +telehealth +labAccreditation +ivfCycles +embryologyLab +cryoStorage +thirdPartyReproduction +fertilityFinancing +artReporting | `industry.healthcare.*`, `science.sample`, `science.instrument`, `common.asset`, `common.agreement`, `business.inventory` | treatmentCycle, follicleScan, oocyte, embryo, cryoSpecimen, tankPosition, donorEligibility, carrierAgreement, cycleReport | P4 (sensitive): HIPAA, FDA 21 CFR 1271 donor eligibility, CDC and SART cycle reporting, CLIA and CAP lab accreditation | unverified (about 450 clinics report cycles to CDC, unverified; 621410 is mostly family planning) | 3 |
+| homeOrganizer | home organizer and home stager: decluttering and organizing by the hour or project, moves and downsizing, and furnished staging of homes for sale | 812990, 561990 | sole, LLC | FIN CRM BOOK WORK INV ASSET DOCS PEOPLE MKT +organizingProjects +declutterOutflow +stagingInventory +stagingContracts | `business.workEffort`, `business.customerRelationship`, `business.invoice`, `common.asset`, `common.media`, `common.agreement` | organizingAssessment, roomPlan, outflowItem, stagingPiece, stagingContract, destage | P0 | unverified (812990 and 561990 count many other services) | 2 |
 
 ## Industry apps
 
@@ -82,7 +88,7 @@ The clinical record of a practice: registration, problems, allergies, medication
 orders, results and care plans; a specialty's own charting is its own app (`+dentalChart`, `+eyeCare`). Users:
 doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHealthPractice,
 substanceUseTreatment, urgentCare, homeHealth, hospice, nursingHome, medSpa, `ambulatorySurgery`, `imagingCenter`,
-`dialysisCenter`, `hearingClinic`.
+`dialysisCenter`, `hearingClinic`, `acupunctureClinic`, `birthCenter`, `fertilityClinic`.
 - patient list — list report — has: industry.healthcare.patient.patientList
 - patient chart — object page — has: industry.healthcare.patient.patientChart
 - patient banner — card — has: industry.healthcare.patient.patientBannerCard
@@ -109,7 +115,8 @@ diagnosticReport, observation, clinicalNote, psychotherapyNote), `common.consent
 Charge capture to cash: charges with codes, claims, eligibility, clearinghouse hand-off, remittance posting, denials,
 patient statements. Users: doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice,
 mentalHealthPractice, substanceUseTreatment, urgentCare, medicalLab, ambulance, homeHealth, hospice, nursingHome,
-`ambulatorySurgery`, `imagingCenter`, `dialysisCenter`, `hearingClinic`, `dmeSupplier`.
+`ambulatorySurgery`, `imagingCenter`, `dialysisCenter`, `hearingClinic`, `dmeSupplier`, `acupunctureClinic`,
+`birthCenter`, `fertilityClinic`.
 - claims overview — overview — has: industry.healthcare.claim.claimsOverview
 - claim list — list report — has: industry.healthcare.claim.claimList
 - claim — object page — has: industry.healthcare.claim.claimDetail
@@ -131,7 +138,7 @@ costEstimate).
 ### +patientPortal
 The patient's side: appointments, forms and consents, messages, results, statements and payments. Users: doctorOffice,
 dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHealthPractice, urgentCare,
-`imagingCenter`, `hearingClinic`.
+`imagingCenter`, `hearingClinic`, `acupunctureClinic`, `birthCenter`, `fertilityClinic`.
 - portal home — overview — has: personal.health.dashboard
 - book a visit — booking — has: universal.screen.booking
 - intake forms — wizard — has: universal.composed.wizard
@@ -144,7 +151,8 @@ Models: existing `common.communication.thread`, `message`, `business.payment.pay
 ### +prescribing
 Prescriptions and the medication record: new prescriptions sent electronically, controlled substances under EPCS with
 two-factor signing, the state PDMP check, refill and renewal requests, and drug and allergy interaction alerts. Users:
-doctorOffice, urgentCare, mentalHealthPractice, substanceUseTreatment, dentalOffice, optometrist.
+doctorOffice, urgentCare, mentalHealthPractice, substanceUseTreatment, dentalOffice, optometrist, `birthCenter`,
+`fertilityClinic`.
 - prescribe — transaction entry — missing
 - sign a controlled substance prescription (EPCS) — wizard — missing
 - PDMP check — create and edit form — pattern: create and edit form
@@ -158,7 +166,7 @@ Models: `industry.healthcare.patient.patient`; missing *medicationRequest*, *all
 ### +ordersReferrals
 Orders out and back: lab and imaging orders, open orders until their results arrive, referrals to specialists tracked
 until the consult note returns, and referrals received. Users: doctorOffice, urgentCare, optometrist, chiropractor,
-therapyPractice, `ambulatorySurgery`, `imagingCenter`.
+therapyPractice, `ambulatorySurgery`, `imagingCenter`, `birthCenter`, `fertilityClinic`.
 - order a lab or imaging test — transaction entry — pattern: transaction entry
 - open orders awaiting results — worklist — pattern: worklist
 - refer a patient — wizard — pattern: wizard
@@ -182,8 +190,9 @@ Models: `industry.healthcare.carePlan` (carePlan, goal, activity); missing *care
 *qualityMeasure*.
 
 ### +telehealth
-Visits by video: the virtual waiting room, the video visit beside the note, telehealth consent and where the patient
-was for the visit. Users: doctorOffice, urgentCare, mentalHealthPractice, substanceUseTreatment, therapyPractice.
+Visits by video: the virtual waiting room, the video visit beside the note, telehealth consent and where the patient was
+for the visit. Users: doctorOffice, urgentCare, mentalHealthPractice, substanceUseTreatment, therapyPractice,
+`fertilityClinic`.
 - virtual waiting room — worklist — pattern: worklist
 - video visit — object page — missing
 - telehealth consent — document view — has: `common.agreement.signaturePanel`
@@ -196,7 +205,7 @@ A practice's HIPAA and payer duties: who opened which chart, patient requests fo
 agreements, breaches and privacy incidents, and each provider's licences, credentialing and payer enrollment. Users:
 doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHealthPractice,
 substanceUseTreatment, urgentCare, `ambulatorySurgery`, `imagingCenter`, `dialysisCenter`, `hearingClinic`, `ambulance`,
-`medicalLab`.
+`medicalLab`, `acupunctureClinic`, `birthCenter`, `fertilityClinic`.
 - chart access audit — list report — missing
 - records requests (right of access) — worklist — pattern: worklist
 - business associate agreements — list report — has: `common.agreement.agreementsList`
@@ -405,7 +414,7 @@ immunizationRecord, clockHours (vocational), tuitionPlan.
 
 ### +lessons
 Private and small-group lessons: recurring lesson slots per teacher, makeups and credits, lesson packs, progress notes,
-recitals. Users: tutoringCenter, drivingSchool, musicLessons, `musicStore`.
+recitals. Users: tutoringCenter, drivingSchool, musicLessons, `musicStore`, `equestrianCenter`.
 - teacher schedule — calendar — has: industry.education.course.weeklySchedule
 - book or reschedule — booking — has: universal.screen.booking
 - students — list report — has: industry.education.student.studentList
@@ -805,7 +814,7 @@ Models: `common.event`, `industry.education.student`; missing *showNumber*, *per
 ### +studentProgress
 Skills and levels in a teaching studio: a curriculum of levels with the skills each requires (ballet grades, swim
 levels, belt ranks, music exam grades), skills checked off in class, tests and promotions with their fees and
-certificates, and progress reports sent to parents. Users: `danceStudio`, `musicLessons`, `sportsInstruction`, `martialArtsSchool`.
+certificates, and progress reports sent to parents. Users: `danceStudio`, `musicLessons`, `sportsInstruction`, `martialArtsSchool`, `equestrianCenter`.
 - levels and the skills each requires — hierarchy view — pattern: hierarchy view
 - skill check-off in class — mobile task — pattern: mobile task
 - students ready to test — worklist — pattern: worklist
@@ -858,7 +867,7 @@ Models: `business.marketing`, `business.order`, `business.pricing`; missing *lau
 
 ### +courseCommunity
 Learners together: cohorts with start dates, live sessions and their replays, discussion threads by lesson, assignments
-submitted for feedback, and one-to-one coaching calls booked by learners. Users: `onlineCourse`.
+submitted for feedback, and one-to-one coaching calls booked by learners. Users: `onlineCourse`, `coachingPractice`.
 - cohorts and start dates — list report — pattern: list report
 - live sessions and replays — calendar — has: `common.event.eventCalendar`
 - discussion by lesson — master-detail — has: `common.communication.threadView`
@@ -1266,7 +1275,7 @@ Models: `business.pricing`, `common.agreement`; missing *planningPackage*, *even
 
 ### +eventVendors
 Vendors across events: the vendor directory by category, vendor payments and deposits due, certificates of insurance the
-venue requires, load-in and arrival times, and commissions or referral fees from vendors. Users: `eventPlanner`.
+venue requires, load-in and arrival times, and commissions or referral fees from vendors. Users: `eventPlanner`, `weddingVenue`.
 - vendor directory by category — list report — has: `common.party.directory`
 - vendor payments and deposits due — calendar — pattern: calendar
 - vendor certificates of insurance — list report — pattern: list report
@@ -2243,7 +2252,7 @@ Models: `industry.healthcare.claim`, `business.pricing`; missing *transportLevel
 ### +labAccreditation
 What CLIA and CAP inspect: proficiency testing events with results and any failures, personnel competency assessed each
 year, method validation for a new test, instrument maintenance and calibration, the procedure manual signed by the
-director, and the inspection checklist with its findings answered. Users: `medicalLab`.
+director, and the inspection checklist with its findings answered. Users: `medicalLab`, `fertilityClinic`.
 - proficiency testing events and results — list report — pattern: list report
 - personnel competency assessments due — worklist — pattern: worklist
 - method validation for a new test — object page — pattern: object page
@@ -2294,7 +2303,391 @@ adverse events with their follow-up. Users: `medSpa`.
 Models: `common.agreement`, `industry.healthcare.patient`; missing *supervisionAgreement*, *goodFaithExam* (sensitive),
 *standingOrder*, *physicianChartReview*, *adverseEvent* (sensitive).
 
+### +handymanJobs
+A handyman's day of small jobs: requests come in with photos and a list of tasks, each job is booked as a block of
+hours, the tasks are checked off on site with before and after photos, materials are listed before the visit, and a
+supply run is logged against the job. Users: `handymanService`.
+- job requests with photos and a task list — worklist — pattern: worklist
+- jobs booked in hour blocks by day — calendar — has: `common.event.eventCalendar`
+- tasks checked off on site with photos — mobile task — pattern: mobile task
+- materials to bring and supply runs — list report — pattern: list report
+- job history by home — object page — has: `common.asset.assetHistory`
+
+Models: `business.fieldService`, `business.workEffort`, `common.media`; missing *handymanJob*, *handymanTask*,
+*materialsRun*.
+
+### +punchListJobs
+Punch lists done for a deadline: the repair items a home inspection or buyer's repair request names, a landlord's
+move-out list, or a builder's walkthrough, each item priced, assigned and finished with a photo, and the signed
+completion list the agent or owner receives before closing. Users: `handymanService`.
+- punch list from an inspection report — create and edit form — pattern: create and edit form
+- items priced and grouped by room — list report — has: `business.pricing.priceListGrid`
+- punch items open and done — worklist — has: `industry.construction.inspection.punchList`
+- completion photos by item — gallery — has: `common.media.gallery`
+- signed completion list for the agent — document view — has: `common.agreement.signaturePanel`
+
+Models: `business.workEffort`, `common.media`, `common.agreement`; missing *punchList*, *punchListItem*,
+*completionSignOff*.
+
+### +handymanBilling
+How a handyman bills: hours on the clock with a minimum charge and a trip charge, flat-rate menu items beside hourly
+time, materials at cost plus a markup with the receipt attached, time and materials invoices paid on site by card, and
+unbilled time at the end of the week. Users: `handymanService`.
+- clock in and out by job — mobile task — has: `business.workEffort.timesheet`
+- minimum, trip charge and hourly rates — create and edit form — has: `business.pricing.priceListGrid`
+- materials with receipts and markup — list report — has: `common.media.uploader`
+- time and materials invoice paid on site — document view — has: `business.invoice.printableInvoice`
+- unbilled time and materials — worklist — pattern: worklist
+
+Models: `business.invoice`, `business.payment`, `business.workEffort`; missing *timeEntry*, *tripCharge*,
+*materialsReceipt*.
+
+### +handymanScope
+Work a handyman may take: the state's contractor licence limit per job checked as each quote is priced, work that needs
+a permit or a licensed trade flagged and referred out, the liability insurance certificate sent to property managers and
+HOAs, and jobs turned down with the reason. Users: `handymanService`.
+- licence limit check on a quote — create and edit form — pattern: create and edit form
+- permit and licensed-trade work referred out — worklist — pattern: worklist
+- contractor registration and insurance certificates — list report — has: `industry.publicSector.license.licenseList`
+- certificate expiry dates — calendar — has: `industry.publicSector.license.renewalCalendar`
+- jobs declined and why — list report — pattern: list report
+
+Models: `common.compliance`, `common.agreement`; missing *scopeCheck*, *referralOut*, *insuranceCertificate*.
+
+### +propertyManagerWork
+Work orders from landlords and property managers: each order with its not-to-exceed limit, the unit and the tenant to
+call for access, approval asked when a job will run over, unit turnovers between tenants, and one monthly statement per
+property. Users: `handymanService`.
+- work orders by property manager — kanban — pattern: kanban
+- unit access and tenant contact — object page — pattern: object page
+- over-limit approvals — worklist — has: `universal.rule.approvalInbox`
+- unit turnover checklist — checklist — pattern: checklist
+- monthly statement by property — document view — has: `business.invoice.statement`
+
+Models: `common.place`, `business.invoice`; missing *managerAccount*, *workOrderLimit*, *unitAccess* (sensitive),
+*turnover*.
+
+### +coachingPackages
+What a coach sells: packages of sessions over a set term, single sessions and VIP days, payment plans and pay-in-full
+prices, sessions used and left in each package, packages ending soon for renewal, and the signed coaching agreement.
+Users: `coachingPractice`.
+- packages and prices — list report — has: `business.pricing.priceListGrid`
+- sessions used and left by client — list report — has: `business.subscription.subscriptionsList`
+- payment plans and missed payments — worklist — has: `business.payment.payoutSchedule`
+- packages ending soon — worklist — pattern: worklist
+- coaching agreement — document view — has: `common.agreement.signaturePanel`
+
+Models: `business.subscription`, `business.payment`, `common.agreement`; missing *coachingPackage*, *paymentPlan*.
+
+### +coachingSessions
+The work between coach and client: the intake questionnaire, goals with milestones, the prep form the client fills
+before each session, the coach's private notes, action items the client commits to and reports back on, and progress
+over the engagement. Users: `coachingPractice`.
+- intake questionnaire — wizard — has: `universal.composed.wizard`
+- client goals and milestones — object page — pattern: object page
+- session prep and notes — master-detail — has: `universal.note.notesThread`
+- action items due before the next session — task list — has: `business.workEffort.taskBoard`
+- sessions booked and rescheduled — calendar — has: `universal.screen.booking`
+
+Models: `business.appointment`, `business.workEffort`; missing *coachingSession*, *coachingGoal*, *sessionNote*
+(sensitive), *clientCommitment*.
+
+### +coachingAssessments
+Assessments a coach is certified to give: DISC, strengths, Enneagram or 360-degree reviews, licences bought per
+assessment and used, raters invited for a 360 and their replies chased, reports received, and the debrief session
+booked. Users: `coachingPractice`.
+- assessment licences bought and used — list report — has: `business.inventory.stockList`
+- 360 raters invited and replies — worklist — pattern: worklist
+- assessment reports by client — library — has: `common.document.library`
+- debrief sessions — calendar — has: `universal.screen.booking`
+
+Models: `business.inventory`, `common.document`; missing *assessmentLicence*, *raterInvite*, *assessmentReport*
+(sensitive).
+
+### +sponsoredCoaching
+Executive coaching an employer pays for: the sponsor's contract and purchase order, the three-way goal meeting with the
+manager, what is shared with the sponsor and what stays confidential, progress summaries the client approves before they
+go, and invoices to the sponsor by engagement. Users: `coachingPractice`.
+- sponsor contracts and purchase orders — list report — has: `common.agreement.agreementsList`
+- coachees by sponsor — master-detail — pattern: master-detail
+- confidentiality terms per engagement — document view — has: `common.agreement.signaturePanel`
+- progress summary approved by the client — create and edit form — has: `universal.rule.approvalInbox`
+- invoices by sponsor — list report — has: `business.invoice.invoicesList`
+
+Models: `common.agreement`, `business.invoice`; missing *sponsorEngagement*, *threeWayMeeting*, *progressSummary*
+(sensitive).
+
+### +coachCredentials
+The coach's own credential: client coaching hours logged paid and pro bono toward ICF ACC, PCC or MCC, mentor coaching
+hours, continuing education units by renewal period, and the renewal date. Users: `coachingPractice`.
+- coaching hours log — list report — pattern: list report
+- hours toward the next credential — report — has: `universal.docs.report`
+- mentor coaching and continuing education — list report — pattern: list report
+- credential renewal — calendar — has: `industry.publicSector.license.renewalCalendar`
+
+Models: `common.compliance`; missing *coachingHoursLog*, *continuingEducation*, *coachCredential*.
+
+### +acupunctureTreatments
+The acupuncturist's chart: the intake with the traditional diagnosis from tongue and pulse, the points chosen for each
+visit on a body chart, needles placed and removed counted, cupping, moxibustion and electroacupuncture settings, and the
+treatment plan with its visit count and outcome score. Users: `acupunctureClinic`.
+- traditional intake with tongue and pulse — create and edit form — pattern: create and edit form
+- points on a body chart — drawing — missing
+- needle count placed and removed — checklist — pattern: checklist
+- adjunct therapies and settings — create and edit form — pattern: create and edit form
+- treatment plan and outcome scores — analytical list — has: `science.measurement.seriesTable`
+
+Models: `industry.healthcare.encounter`, `industry.healthcare.carePlan`; missing *tcmAssessment* (sensitive),
+*pointPrescription*, *needleCount*, *outcomeScore*.
+
+### +herbalDispensary
+The clinic's herbal pharmacy: formulas written per patient from raw herbs, granules or patents, the dose and days, herbs
+on hand by lot and supplier with test certificates, labels for each dispensed formula, and refills. Users:
+`acupunctureClinic`.
+- write a formula — transaction entry — pattern: transaction entry
+- herbs on hand by lot and supplier — list report — has: `business.inventory.stockList`
+- supplier test certificates — library — has: `common.document.library`
+- formula label — document view — has: `common.asset.labelPrint`
+- refill requests — worklist — has: `universal.rule.approvalInbox`
+
+Models: `business.inventory`, `business.product`; missing *herbalFormula* (sensitive), *herbLot*, *dispensedFormula*.
+
+### +clinicalMassage
+Massage as treatment: the physician's prescription for massage therapy, SOAP notes with the areas worked marked on a
+body diagram, auto accident and workers' compensation cases with the adjuster and the attorney's lien, and visits left
+on the prescription. Users: `acupunctureClinic`.
+- massage prescriptions and visits left — list report — pattern: list report
+- SOAP note with a body diagram — create and edit form — missing
+- injury cases with adjuster and attorney — master-detail — pattern: master-detail
+- attorney liens and letters of protection — list report — has: `common.agreement.agreementsList`
+- case records sent to the insurer — document view — has: `universal.docs.report`
+
+Models: `industry.healthcare.encounter`, `industry.healthcare.claim`, `common.agreement`; missing *massagePrescription*
+(sensitive), *soapNote* (sensitive), *injuryCase* (sensitive), *attorneyLien*.
+
+### +superbillsHsa
+Paying without in-network insurance: superbills with diagnosis and procedure codes for the patient to claim out of
+network, HSA and FSA card payments, the letter of medical necessity for massage or herbs, prepaid visit packages, and
+yearly receipts. Users: `acupunctureClinic`.
+- superbill — document view — has: `business.invoice.printableInvoice`
+- letters of medical necessity — document view — has: `universal.docs.letter`
+- visit packages and visits left — list report — has: `business.subscription.subscriptionsList`
+- yearly receipts for the patient — report — has: `business.invoice.statement`
+
+Models: `business.invoice`, `business.payment`, `business.subscription`; missing *superbill* (sensitive),
+*medicalNecessityLetter* (sensitive).
+
+### +prenatalCare
+Pregnancy care visit by visit: the prenatal flow sheet by gestational week with weight, blood pressure, fundal height
+and fetal heart tones, labs and ultrasounds due by week, the risk screen against the center's criteria for birth at the
+center, and the birth plan. Users: `birthCenter`.
+- prenatal flow sheet by week — analytical list — has: `personal.health.vitalsChart`
+- labs and ultrasounds due by week — worklist — pattern: worklist
+- risk screen against eligibility criteria — checklist — pattern: checklist
+- birth plan — document view — has: `common.agreement.signaturePanel`
+- clients by due date — calendar — has: `common.event.eventCalendar`
+
+Models: `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `science.measurement`; missing *prenatalVisit*
+(sensitive), *riskScreen* (sensitive), *birthPlan*.
+
+### +laborBirth
+The birth itself: midwives on call, admission in labor, the labor flow sheet with maternal vitals and fetal heart rate
+at set intervals, the birth record with time, blood loss and any repair, and postpartum checks before discharge home.
+Users: `birthCenter`.
+- midwife and assistant on-call schedule — calendar — has: `common.event.eventCalendar`
+- labor flow sheet at set intervals — transaction entry — has: `science.measurement.liveChart`
+- birth record — create and edit form — pattern: create and edit form
+- postpartum checks before discharge — checklist — pattern: checklist
+- birth suites and supplies restocked — checklist — has: `business.inventory.countSheet`
+
+Models: `industry.healthcare.encounter`, `business.inventory`, `science.measurement`; missing *laborRecord* (sensitive),
+*birthRecord* (sensitive), *postpartumCheck*.
+
+### +newbornCare
+The baby's first records: the newborn exam with Apgar scores, vitamin K and eye prophylaxis given or declined, the
+newborn screening blood spot sent to the state lab, hearing and heart (CCHD) screens, the birth certificate filed with
+vital records, and the home visits after. Users: `birthCenter`.
+- newborn exam and Apgar scores — create and edit form — pattern: create and edit form
+- newborn screening specimens and results — worklist — has: `personal.health.labResults`
+- hearing and CCHD screens — checklist — pattern: checklist
+- birth certificate filing with vital records — wizard — has: `universal.composed.wizard`
+- postpartum and newborn home visits — calendar — pattern: calendar
+
+Models: `industry.healthcare.patient`, `industry.healthcare.encounter`; missing *newbornExam* (sensitive),
+*newbornScreen* (sensitive), *birthRegistration* (sensitive).
+
+### +birthTransfers
+When care moves to the hospital: transfers in labor, after birth or of the newborn with the reason, the time and the
+receiving hospital, consultations with the backup obstetrician, outcomes reported to the perinatal data registry, and
+peer review of each transfer. Users: `birthCenter`.
+- transfers by reason and timing — list report — pattern: list report
+- transfer of care record — document view — has: `universal.docs.report`
+- backup physician consultations — worklist — pattern: worklist
+- outcomes for the perinatal registry — report — has: `universal.collection.importExport`
+- peer review of transfers — worklist — has: `universal.rule.approvalInbox`
+
+Models: `industry.healthcare.encounter`, `common.agreement`; missing *transferOfCare* (sensitive), *consultation*,
+*peerReview*.
+
+### +maternityPackages
+How a birth is paid for: the global fee covering prenatal care, birth and postpartum, the deposit and payment plan for
+self-pay clients, the insurance global claim sent after the birth, and refunds when care transfers before the birth.
+Users: `birthCenter`.
+- global fee packages — list report — has: `business.pricing.priceListGrid`
+- deposits and payment plans by due date — list report — has: `business.payment.payoutSchedule`
+- global claims to send after the birth — worklist — pattern: worklist
+- refunds on transfer of care — worklist — has: `universal.rule.approvalInbox`
+
+Models: `business.payment`, `industry.healthcare.claim`; missing *globalPackage*, *paymentPlan*.
+
+### +ivfCycles
+A treatment cycle from plan to result: the IUI, IVF or frozen transfer protocol, medication start dates, monitoring
+visits with follicle sizes and estradiol each morning, dose changes and the trigger called to the patient, retrieval and
+transfer scheduled, and the pregnancy test. Users: `fertilityClinic`.
+- cycle calendar by protocol — calendar — has: `common.event.eventCalendar`
+- monitoring visit with follicle sizes and hormone levels — transaction entry — missing
+- follicle growth by day — analytical list — has: `science.measurement.liveChart`
+- dose changes and trigger instructions — worklist — pattern: worklist
+- retrievals and transfers by day — list report — pattern: list report
+- cycle outcomes — report — pattern: report
+
+Models: `industry.healthcare.carePlan`, `industry.healthcare.encounter`, `science.measurement`; missing *treatmentCycle*
+(sensitive), *follicleScan* (sensitive), *triggerOrder*.
+
+### +embryologyLab
+The embryology and andrology lab: eggs retrieved and their maturity, semen analyses and sperm prepared, fertilization by
+IVF or ICSI, embryo grades by day, biopsies sent for genetic testing, every step witnessed by a second embryologist, and
+incubator readings. Users: `fertilityClinic`.
+- oocytes and embryos by patient and day — master-detail — has: `science.sample.lineageTree`
+- embryo grading by day — transaction entry — pattern: transaction entry
+- witness checks at each step — checklist — missing
+- biopsies sent for genetic testing and results — worklist — has: `science.assay.resultsTable`
+- semen analyses — list report — pattern: list report
+- incubator gas and temperature readings — analytical list — has: `science.measurement.seriesTable`
+
+Models: `science.sample`, `science.assay`, `science.instrument`; missing *oocyte* (sensitive), *embryo* (sensitive),
+*semenAnalysis* (sensitive), *witnessCheck*.
+
+### +cryoStorage
+Frozen eggs, sperm and embryos: each straw by tank, canister and cane, liquid nitrogen levels and alarms, the
+disposition consent saying what happens on divorce or death, yearly storage fees, transfers to other clinics, and thaws.
+Users: `fertilityClinic`.
+- specimens by tank position — hierarchy view — has: `science.sample.freezerBox`
+- tank nitrogen levels and alarms — analytical list — has: `science.measurement.liveChart`
+- disposition consents — document view — has: `common.agreement.signaturePanel`
+- storage fees due — list report — has: `business.invoice.agingChart`
+- shipments to and from other clinics — list report — pattern: list report
+
+Models: `science.sample`, `common.asset`, `common.agreement`; missing *cryoSpecimen* (sensitive), *tankPosition*,
+*dispositionConsent* (sensitive), *storageFee*.
+
+### +thirdPartyReproduction
+Donors and gestational carriers: egg and sperm donors screened and tested under FDA donor eligibility rules, the donor
+profile shown to recipients, matches, gestational carriers screened medically and psychologically, the legal agreements
+signed by each party, and compensation paid from escrow. Users: `fertilityClinic`.
+- donor screening and eligibility — checklist — pattern: checklist
+- donor profiles for recipients — gallery — pattern: gallery
+- matches of recipients with donors and carriers — kanban — has: `business.customerRelationship.pipelineBoard`
+- agreements by party — list report — has: `common.agreement.agreementsList`
+- carrier compensation from escrow — list report — has: `business.payment.payoutSchedule`
+
+Models: `common.party`, `common.agreement`, `industry.healthcare.patient`; missing *donorEligibility* (sensitive),
+*donorProfile* (sensitive), *carrierAgreement* (sensitive), *compensationEscrow*.
+
+### +fertilityFinancing
+How a cycle is paid for: cycle packages and multi-cycle refund programs, benefit checks and prior authorizations under
+state mandates and employer fertility benefits, the financial counselling estimate, loans through partner lenders, and
+medication costs. Users: `fertilityClinic`.
+- cycle packages and refund programs — list report — has: `business.pricing.priceListGrid`
+- benefit checks and prior authorizations — worklist — pattern: worklist
+- cost estimate for a cycle — document view — has: `business.pricing.priceSimulator`
+- payments, loans and refunds by patient — list report — has: `business.payment.paymentsList`
+
+Models: `business.pricing`, `business.payment`, `industry.healthcare.claim`; missing *cyclePackage*, *refundProgram*,
+*priorAuthorization* (sensitive).
+
+### +artReporting
+What a clinic must report: every cycle started reported to CDC and SART with its outcome, births followed up months
+later, the clinic's success rates published, and adverse events. Users: `fertilityClinic`.
+- cycles to report and missing fields — worklist — pattern: worklist
+- birth outcome follow-up — worklist — pattern: worklist
+- cycle report export — report — has: `universal.collection.importExport`
+- success rates by age group — report — has: `universal.docs.report`
+
+Models: `industry.healthcare.encounter`; missing *cycleReport* (sensitive), *birthOutcome* (sensitive).
+
+### +organizingProjects
+An organizing job from walkthrough to reveal: the assessment with each room's goals, the plan of sessions and hours,
+before and after photos, containers and products bought for the client with receipts, and the maintenance visits booked
+after. Users: `homeOrganizer`.
+- walkthrough assessment by room — create and edit form — pattern: create and edit form
+- sessions and hours by project — gantt — has: `business.workEffort.gantt`
+- before and after photos by room — gallery — has: `common.media.gallery`
+- products bought for the client — list report — has: `common.media.uploader`
+- maintenance visits — calendar — has: `universal.screen.booking`
+
+Models: `business.workEffort`, `common.media`; missing *organizingAssessment*, *roomPlan*, *clientPurchase*.
+
+### +declutterOutflow
+Where the things go: items marked keep, donate, sell, consign, shred or discard, drop-offs at charities with the receipt
+for the client's taxes, sales and consignments with the proceeds owed, and the haul-away booked. Users: `homeOrganizer`.
+- items by outcome — kanban — pattern: kanban
+- donation drop-offs and receipts — list report — pattern: list report
+- sold and consigned items and proceeds — list report — has: `business.payment.payoutSchedule`
+- haul-away and shredding booked — worklist — pattern: worklist
+
+Models: `business.payment`, `common.media`; missing *outflowItem*, *donationReceipt*, *consignmentProceeds*.
+
+### +stagingInventory
+The stager's furniture and decor: every piece tagged with a photo and its warehouse spot, which home each piece sits in,
+pieces pulled for a job and returned, damage and cleaning, and moving crews and trucks booked for each install. Users:
+`homeOrganizer`.
+- pieces with photos and warehouse spot — gallery — has: `common.asset.register`
+- pieces by home — map — has: `common.place.placeMap`
+- pull list for an install — checklist — pattern: checklist
+- damage and cleaning — list report — has: `common.asset.assetHistory`
+- installs and destages by day — calendar — has: `common.event.eventCalendar`
+
+Models: `common.asset`, `common.place`; missing *stagingPiece*, *pullList*, *installJob*.
+
+### +stagingContracts
+Staging sold to sellers and agents: the proposal by room from a consultation or a floor plan, the initial term and the
+monthly rent after it, the signed contract with damage terms, the destage date set when the home goes under contract,
+and agents who send repeat work. Users: `homeOrganizer`.
+- proposal by room — create and edit form — has: `common.place.floorPlan`
+- staged homes and term end dates — list report — has: `common.agreement.renewalCalendar`
+- staging contract — document view — has: `common.agreement.signaturePanel`
+- monthly rent after the initial term — list report — has: `business.subscription.subscriptionsList`
+- agents by homes staged — list report — has: `common.party.directory`
+
+Models: `common.agreement`, `business.subscription`, `common.party`; missing *stagingContract*, *stagingProposal*,
+*destage*.
+
 ## Notes
+- A handyman service (2026-12-13), new row `handymanService`, books jobs in hour blocks and logs supply runs in
+  `+handymanJobs`, finishes inspection and move-out lists in `+punchListJobs`, bills hourly time with a minimum, trip
+  charge and marked-up materials in `+handymanBilling`, checks each quote against the state licence limit and refers out
+  permit work in `+handymanScope`, and takes property managers' work orders with not-to-exceed limits in
+  `+propertyManagerWork`; it reuses `+pricebook` for its flat-rate menu and `+renovationCompliance` for lead-safe work.
+- A coaching practice (2026-12-13), new row `coachingPractice`, sells session packages and payment plans in
+  `+coachingPackages`, keeps goals, notes and commitments in `+coachingSessions`, gives DISC and 360 assessments in
+  `+coachingAssessments`, runs employer-paid executive coaching in `+sponsoredCoaching`, logs ICF hours in
+  `+coachCredentials`, and reuses `+courseCommunity` for group programs.
+- An acupuncture and massage therapy clinic (2026-12-13), new row `acupunctureClinic` (daySpa is a spa and chiropractor
+  is 621310, so neither covers it), charts tongue, pulse and points in `+acupunctureTreatments`, dispenses herbal
+  formulas in `+herbalDispensary`, treats prescribed and injury massage cases in `+clinicalMassage`, and writes
+  superbills and medical necessity letters in `+superbillsHsa`; it reuses the practice apps and `+spaTherapists` for
+  licences.
+- A birth center and midwifery practice (2026-12-13), new row `birthCenter`, follows pregnancies in `+prenatalCare`,
+  records labor and birth in `+laborBirth`, screens and registers newborns in `+newbornCare`, reports hospital transfers
+  in `+birthTransfers`, and bills the global fee in `+maternityPackages`.
+- A fertility clinic (2026-12-13), new row `fertilityClinic`, monitors cycles in `+ivfCycles`, runs the embryology lab
+  with witnessing in `+embryologyLab`, keeps frozen specimens and disposition consents in `+cryoStorage`, screens donors
+  and carriers in `+thirdPartyReproduction`, prices cycles and refund programs in `+fertilityFinancing`, and reports
+  cycles to CDC and SART in `+artReporting`; it reuses `+labAccreditation` and the practice apps.
+- A home organizer and stager (2026-12-13), new row `homeOrganizer`, plans and photographs projects in
+  `+organizingProjects`, tracks donated, sold and discarded items in `+declutterOutflow`, keeps staging furniture in
+  `+stagingInventory`, and sells staging terms in `+stagingContracts`.
 - A tutoring center (2026-12-13) builds each student's plan from a diagnostic and tracks practice scores in
   `+learningPlans`, bills monthly tuition in `+studioTuition` and pays tutors and checks their backgrounds in
   `+studioStaff`; PEOPLE was added.
@@ -2446,10 +2839,10 @@ Models: `common.agreement`, `industry.healthcare.patient`; missing *supervisionA
   the retail sector's catalog and would reuse +patientChart and +claimsBilling; summer camps are 721214 (sector 72) and
   would reuse +childCare and +classes; veterinarians are 541940 (sector 54); remediation (562910, 8,979) fits the
   contractor business with LOG; translation (541930) is sector 54.
-- Left out to stay near 40: alarm monitoring (561621, 11,162), locksmiths (561622, 4,274), collection agencies (561440,
-  6,258; FDCPA, P2), private investigators (561611, 5,780), group homes for developmental disabilities (623210, 24,640;
-  P4, would reuse +residentCare), allied health practices (podiatry 621391, 6,618; acupuncture, dietitians and others
-  621399, 39,156; would reuse +patientChart), education consultants (611710, 32,250; CRM WORK DOCS).
+- Left out: alarm monitoring alone (561621, 11,162; `alarmCompany` covers monitored installs), group homes for
+  developmental disabilities (623210, 24,640; P4, would reuse +residentCare), podiatry (621391, 6,618) and dietitians
+  (in 621399; would reuse +patientChart), education consultants (611710, 32,250; CRM WORK DOCS). Locksmiths, collection
+  agencies, private investigators and acupuncture, once left out here, now have rows.
 - Merged rows: tutoring includes test prep and language schools; childCare includes after-school programs; therapyPractice
   includes speech therapy; vocationalSchool includes coding bootcamps and cosmetology schools; cleaningService includes
   carpet and window cleaning; wasteHauler includes septic and portable toilets.
