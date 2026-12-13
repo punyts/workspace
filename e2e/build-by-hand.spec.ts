@@ -99,8 +99,7 @@ test.describe('An app built by hand', () => {
     }
 
     /**
-     * Places a component from the library: its card is pressed, the library (which lies over the app's left side) is
-     * closed, and the app is clicked just under `below`, or at a point of the app when nothing is there yet. The part
+     * Places a component from the library: its card is pressed, which closes the Blocks modal, and the app is clicked just under `below`, or at a point of the app when nothing is there yet. The part
      * placed is selected, and the inspector shows it
      */
     async function place(component: string, below: Locator | { x: number; y: number }): Promise<void> {
@@ -108,7 +107,7 @@ test.describe('An app built by hand', () => {
         await editor.librarySearch.fill(component);
         await editor.card(component).click();
         await expect.poll(() => editor.tool()).toBe('place');
-        await editor.closeLibrary();
+        await expect(editor.librarySearch).toBeHidden();
         if ('x' in below) await page.mouse.click(below.x, below.y);
         else {
             const box = (await below.boundingBox())!;

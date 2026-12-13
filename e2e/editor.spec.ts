@@ -185,18 +185,20 @@ test.describe('The component library', () => {
         editor = await home.makeApp(uniqueName(info, 'library'));
     });
 
-    test('shows beside the rail on a wide window and starts hidden on a phone; its button and A show and hide it', async ({ page }) => {
-        const wide = (page.viewportSize()?.width ?? 1440) >= 760;
-        await expect(editor.librarySearch).toBeVisible({ visible: wide });
-        await editor.button('Components (A)').click();
-        await expect(editor.librarySearch).toBeVisible({ visible: !wide });
+    test('opens as a modal from its button and A, starting closed, and closes by its button and Escape', async ({ page }) => {
+        await expect(editor.librarySearch).toBeHidden();
+        await editor.button('Blocks (A)').click();
+        await expect(editor.librarySearch).toBeVisible();
+        await editor.button('Close the blocks').click();
+        await expect(editor.librarySearch).toBeHidden();
         // A press on the board's corner, beside every panel, takes the focus out of the chat
         await page.locator(BOARD).click({ position: { x: 5, y: 5 } });
         await page.keyboard.press('a');
-        await expect(editor.librarySearch).toBeVisible({ visible: wide });
-        await editor.openLibrary();
-        await editor.button('Close the components').click();
+        await expect(editor.librarySearch).toBeVisible();
+        await page.keyboard.press('Escape');
         await expect(editor.librarySearch).toBeHidden();
+        await editor.openLibrary();
+        await expect(editor.button('Blocks (A)')).toBeVisible();
     });
 
     test('narrows to what is typed, letter by letter, and by category', async () => {
@@ -206,9 +208,29 @@ test.describe('The component library', () => {
         await expect(editor.card('accordion')).toBeHidden();
         await expect(editor.card('button')).toBeVisible();
         await editor.librarySearch.fill('');
-        await editor.editor.getByRole('combobox').filter({ hasText: 'All' }).selectOption({ label: 'Feedback' });
+        await editor.blocks.getByRole('radio', { name: 'Feedback' }).click();
         await expect(editor.card('alert')).toBeVisible();
         await expect(editor.card('accordion')).toBeHidden();
+    });
+
+    // The suite's server installs no library, so its screens, data and logic tabs are empty; the theme presets are always there
+    test("has a tab for each layer of blocks, and makes a theme pressed the app's theme", async ({ page }) => {
+        await editor.openLibrary();
+        // The layers' tabs, apart from the groups' chips under them (a component category is also called Data)
+        const layers = editor.blocks.locator('ui-segmented').first();
+        for (const layer of ['Components', 'Screens', 'Themes', 'Data', 'Logic']) await expect(layers.getByRole('radio', { name: layer })).toBeVisible();
+        await expect(editor.blocks.getByText('Drag a component onto the app', { exact: false })).toBeVisible();
+        await layers.getByRole('radio', { name: 'Screens' }).click();
+        await expect(editor.blocks.getByText('Press a block to use it', { exact: false })).toBeVisible();
+        await layers.getByRole('radio', { name: 'Themes' }).click();
+        // The theme presets, narrowed by the search (on a phone the grid shows a few cards at a time)
+        await editor.librarySearch.fill('night');
+        const nightOwl = editor.blocks.getByText('Night Owl', { exact: true });
+        await expect(nightOwl).toBeVisible();
+        await nightOwl.click();
+        await expect(editor.librarySearch).toBeHidden();
+        // The owner's theme takes a free name: an earlier run on the same server may have made night-owl
+        await expect.poll(() => page.evaluate(async () => (await (await fetch(location.pathname.replace(/^(\/edit\/[^/]+).*$/, '$1') + '/views/theme')).json()).themes[0].name)).toMatch(/^night-owl(-\d+)?$/);
     });
 
     test('a component pressed and then clicked in the app lands there', async ({ page }) => {
@@ -218,8 +240,8 @@ test.describe('The component library', () => {
         await editor.librarySearch.fill('button');
         await editor.card('button').click();
         await expect.poll(() => editor.tool()).toBe('place');
-        // The library opens over the app's left side; closed, the placing goes on
-        await editor.closeLibrary();
+        // The modal closes on a press, and the placing goes on
+        await expect(editor.librarySearch).toBeHidden();
         await expect.poll(() => editor.tool()).toBe('place');
         // While it is placed, the screen's layout sections are outlined with their names, the screen's root first
         await expect(page.locator('.inspect-layer .overlay .box.section').first()).toBeVisible();
@@ -235,6 +257,7 @@ test.describe('The component library', () => {
         test.skip((page.viewportSize()?.width ?? 1440) < 760, 'On a phone the library is a sheet over the app, and a component is pressed, then placed');
         await editor.ask('Drop below');
         await editor.button('Close the chat').click();
+        await editor.openLibrary();
         await editor.librarySearch.fill('badge');
         const card = editor.card('badge');
         const from = await card.boundingBox();
@@ -255,6 +278,7 @@ test.describe('The component library', () => {
         test.skip((page.viewportSize()?.width ?? 1440) < 760, 'No drag on a phone');
         await editor.ask('Nothing added');
         await editor.button('Close the chat').click();
+        await editor.openLibrary();
         await editor.librarySearch.fill('button');
         const from = await editor.card('button').boundingBox();
         expect(from).not.toBeNull();

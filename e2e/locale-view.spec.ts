@@ -444,9 +444,8 @@ test.describe('The Locale view', () => {
         expect(backBox!.x + backBox!.width).toBeLessThanOrEqual(width);
         if (isPhone(page)) expect(backBox!.height).toBeGreaterThanOrEqual(44);
         if (!isPhone(page)) {
-            // At a narrow desktop window, with the library and the inspector open, nothing lies over the line
+            // At a narrow desktop window, with the inspector open, nothing lies over the line
             await page.setViewportSize({ width: 1024, height: 768 });
-            await editor.openLibrary();
             await page.evaluate('window.magneticShell.showInspector(true)');
             await expect(editor.button('Close the inspector')).toBeVisible();
             await line.hover({ trial: true });

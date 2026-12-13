@@ -290,22 +290,26 @@ export class EditorPage {
     get zoomButton(): Locator {
         return this.button(/^\d+%$/);
     }
-    /** The component library beside the rail */
+    /** The search of the Blocks modal: the components and the library's screens, themes, data and logic */
     get librarySearch(): Locator {
-        return this.editor.getByPlaceholder('Find a component');
+        return this.editor.getByPlaceholder('Find a block');
+    }
+    /** The Blocks modal */
+    get blocks(): Locator {
+        return this.editor.getByRole('dialog', { name: 'Blocks' });
     }
     /** A component's card in the library, by its name */
     card(name: string): Locator {
         return this.editor.getByText(name, { exact: true }).first();
     }
-    /** Shows the library if it is not showing (it starts hidden on a phone) */
+    /** Opens the Blocks modal if it is not open (it starts closed) */
     async openLibrary(): Promise<void> {
-        if (!(await this.librarySearch.isVisible())) await this.button('Components (A)').click();
+        if (!(await this.librarySearch.isVisible())) await this.button('Blocks (A)').click();
         await expect(this.librarySearch).toBeVisible();
     }
-    /** Hides the library if it is showing: on a wide window it opens over the app's left side */
+    /** Closes the Blocks modal if it is open */
     async closeLibrary(): Promise<void> {
-        if (await this.librarySearch.isVisible()) await this.button('Close the components').click();
+        if (await this.librarySearch.isVisible()) await this.button('Close the blocks').click();
         await expect(this.librarySearch).toBeHidden();
     }
     /** The tool the page is on: use, move, select or place */
