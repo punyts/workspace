@@ -28,9 +28,9 @@ until one is picked. A tile's key is its shape's last name, with `Shape` after a
 node's own keys share its children's object.
 
 **Apps.** A tile costs three nodes (card, drawing, shape) where the sheet cost two, and an app document holds at most
-2000 nodes counting the composed shape trees, so the notations are shared among four apps: software and process, electrical and electronic (electrical,
-electronics, logic, network), mechanical and plant (mechanical, fluid power, P&ID, complex shapes) and places, people
-and planning. The largest, software, has 669 screen nodes and 122 shapes.
+2000 nodes counting the composed shape trees, so the notations are shared among six apps: software and process, electrical and electronic (electrical,
+electronics, logic, network), mechanical and plant (mechanical, fluid power, P&ID, complex shapes), places, people
+and planning, and the clip art and the infographics and subjects apps (`clip-art-shapes.md`). The largest, software, has 669 screen nodes and 122 shapes.
 
 **New shape sets** (`stateui-mcp/scripts/shapes/`, the shapes org, released with the others):
 
