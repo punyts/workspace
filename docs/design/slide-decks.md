@@ -124,8 +124,9 @@ the deck's `play` command plays it, from a button in the footer linked to `clipP
 ### Style panel
 Asked for on 2026-12-10: "Let's add a style / theme controls between the next and previous. It could be a color
 selector, styles selector, handful of themes", "Something to allow variation".
-- `deckLook` in the presenter view is the style panel. Theme buttons list its `themes` (keys are the app's theme names, from `uses.themes`)
-  and set `$.theme.active.theme`; Light, Dark and High contrast set `$.theme.active.mode`, the shipped mode overlays.
+- The style panel in the presenter view (`look`, a composition of `segmented` controls) offers the deck's themes in its
+  `themes` slot (keys are the app's theme names, from `uses.themes`), linked to the deck's `themeName`, which sets
+  `$.theme.active.theme`; Light, Dark and High contrast set `$.theme.active.mode`, the shipped mode overlays.
   Both change the whole app, so a second window follows.
 - `accent` (`theme`, `one` to `five`) recolours the slides' accent from the theme's own chart colours, so the
   choices stay in the theme's palette and change with it. It is a property, so it syncs like `active`.

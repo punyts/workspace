@@ -29,7 +29,7 @@ and 375 px.
 ## The rules
 
 1. **Insets belong to surfaces.** A container with a surface of its own (bordered, dashed, raised or overlay
-   elevation, a card, a modal, a drawer, a window) keeps its inset. A plain panel, form, toolbar or nav placed directly
+   elevation, a card, a modal (centred or as a drawer), a window) keeps its inset. A plain panel, form, toolbar or nav placed directly
    in a padded container is flush: its content sits on the parent's content edge. Through a `padding: none` panel or a
    form, the flush state passes on unchanged.
 2. **One inset step.** Panel, toolbar and nav all use `space.inset.md`, so text in each starts on the same line when
@@ -72,7 +72,7 @@ stateui-components:
 - `components/composites/panel/panel.view.css`: flush read on `:host`, reset on `.panel`, `--sui-pass-flush`, the two
   child rules (padded, `padding: none`).
 - `components/composites/form/form.view.css`: passes flush through to its body and actions.
-- `components/molecules/card/card.view.css` (body and footer), `src/shared/css/overlay.css` (modal, drawer,
+- `components/molecules/card/card.view.css` (body and footer), `src/shared/css/overlay.css` (modal,
   commandPalette), `components/composites/tabs/tabs.view.css`, `components/composites/window/window.view.css`,
   `components/molecules/disclosure/disclosure.view.css`: flush for their plain children.
 - `components/composites/toolbar/toolbar.view.css` and `.state.json`: flush-aware padding, `inset.md`, nested toolbars
@@ -100,7 +100,7 @@ To refresh at the end of the refactor (`-- -u`, then look at each image):
   and are expected to stay the same; rerun to confirm.
 
 Browser suites to rerun: `test/patterns/*.browser.test.ts` (frame-screens was updated for the new side-navigation
-tree), `test/composites/nav`, `panel-toolbar`, `form`, `modal-drawer`, and `test/composed/*` (settings-panel,
+tree), `test/composites/nav`, `panel-toolbar`, `form`, `modal`, and `test/composed/*` (settings-panel,
 master-detail, dashboard-grid, wizard measure layout). stateui-mcp's committed showcase is built from Northwind and the
 component showcase, not from these patterns; regenerate it if its staleness test fails after the rebuild.
 

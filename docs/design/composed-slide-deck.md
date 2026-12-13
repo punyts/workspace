@@ -25,7 +25,7 @@ slideDeck (@id deck; children are the slides)
 ├─ header: panel, row, justify between: deckClock · text (counter)
 ├─ presenter: panel (padding md, overflow scroll), column, gap md
 │    panel top, row, collapse below md (grow 2):
-│      slideView shown (fit box, overlay shadow, grow 3) · panel side, column (basis 30%, min 18rem): deckNotes · deckLook
+│      slideView shown (fit box, overlay shadow, grow 3) · panel side, column (basis 30%, min 18rem): deckNotes · look (panel of segmented: theme, mode, accent)
 │    panel bottom, row (grow 3):
 │      "Previous" over slideView preceding · "Next" over slideView following (fit box, flat, bordered, preview)
 └─ footer: panel, row, justify between
@@ -68,7 +68,9 @@ the deck and keep every feature the presenter view has today:
 - `deckClock`: the timer with pause, resume and reset (the timer moves out of the deck).
 - `deckNotes`: the notes, editable or not, the stale-note line, and the narration clip row (add, replace, remove,
   play automatically), linked to the deck's `notes` and `shownSlide`.
-- `deckLook`: the style panel: theme, mode and the accent swatches; it holds `themes` and links `accent` to the deck's.
+- `look` (in the pattern, not a component): a panel of three `segmented` controls linked to the deck's `themeName`,
+  `mode` and `accent`; the accent options draw swatches. The deck keeps `themeName` and `mode` in step with
+  `$.theme.active` both ways (root-compositions.md).
 
 A node reference to a runtime property reads the node's runtime branch, so the deck links each exposed property
 there to the value it writes, and `shownSlide`, `precedingSlide` and `followingSlide` live there as links it
@@ -99,8 +101,8 @@ it and edits the tree like any other screen. The blocks-over-code deck was rebui
   package's size gate raised to 254,500 bytes for it and the panel's size (`runtime-bundle/build.ts`).
 - stateui-components: `panel` `width` and `height`; the deck's `playIcon` and `fullIcon`, so the footer's play and full
   screen buttons change icon; `slideDeck` reduced to the stage, the overview, the slots and its
-  exposed state (`components/composites/slide-deck/`); new `slideView`, `deckNotes`, `deckLook`, `deckClock`
-  (`components/composites/{slide-view,deck-notes,deck-look,deck-clock}/`, package `extended`).
+  exposed state (`components/composites/slide-deck/`); new `slideView`, `deckNotes`, `deckClock`
+  (`components/composites/{slide-view,deck-notes,deck-clock}/`, package `extended`).
   Tests: `test/composites/slide-deck.browser.test.ts`, `test/composites/deck-parts.browser.test.ts`,
   `test/catalog.test.ts`.
 - stateui-mcp: the composed deck in `scripts/library/slides/deck.pattern.json` and `showcase/examples/content.json`,

@@ -94,8 +94,8 @@ column that wraps is given rows that fit it.
 `form` `md | fill` (`readable` becomes `md`, its token `width.md`), and fields `auto`, `fill` or a length with a
 unit (`20ch`, `12rem`, `240px`, `50%`) in place of a bare number of characters. The theme's `size.width.sm`, `md` and
 `lg` (22, 32 and 48 rem) are what `modal`'s widths and `form`'s `md` resolve to, so a theme sets a dialog width
-once. `drawer` takes `width: sm | md | lg | fill` from them too (default `md`, 32rem; it was a fixed 28rem), and a
-bottom drawer stays full width. `popover` keeps its own narrower widths (240px and 400px). A table column's `width`
+once. A `modal` at a `side` (a drawer) takes `width: sm | md | lg | fill` from them too (default `md`, 32rem; it was a fixed 28rem), and a
+bottom one stays full width. `popover` keeps its own narrower widths (240px and 400px). A table column's `width`
 and its `minWidth` take `rem` and `ch` (`minWidth` takes `px`, `rem` or `ch`, no longer a bare number of pixels; the
 library tables give theirs in rem).
 
@@ -133,11 +133,11 @@ it. A `grid` child takes neither, since its width is its tracks (`cols`, `span`)
   catalog fixture in `src/build/build.test.ts`.
 - stateui-components: the `state.json`, views and CSS of the components above, `src/shared/css/truncate.css`,
   `src/shared/field/field.ts` (`fieldWidth`), the breadcrumb controller, `src/shared/collapse/collapse.ts` and
-  `src/shared/css/more.css` with the tabs, nav and toolbar controllers; the stepper, card, drawer, table and
+  `src/shared/css/more.css` with the tabs, nav and toolbar controllers; the stepper, card, modal, table and
   tableRow views and shapes. Tests: `test/catalog.test.ts` (descriptions),
   `src/shared/field/field.test.ts`, `src/shared/collapse/collapse.test.ts`,
   `test/composites/tabs.browser.test.ts` (wrap, collapse), `test/composites/panel-toolbar.browser.test.ts` (collapse), `test/molecules/stepper.browser.test.ts`,
-  `test/molecules/card.browser.test.ts`, `test/composites/modal-drawer.browser.test.ts` (drawer widths),
+  `test/molecules/card.browser.test.ts`, `test/composites/modal.browser.test.ts` (widths as a drawer),
   `test/composites/table.browser.test.ts` (cell truncate), `test/atoms/button.browser.test.ts`
   (truncate), the renamed cases in the list, form, text field and select field suites; `test/bundleSize.test.ts`'s
   baseline.
