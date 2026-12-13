@@ -50,7 +50,7 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | nailSalon | Nail salon | 812113 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK LOG +salon +boothRental | as hairSalon | as hairSalon, plus pedicureTubLog (checklistRun), credential | P0 | 32,997 | 1 |
 | daySpa | Day spa, massage, esthetics, waxing | 812199 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK DOCS LOG SUBS +salon | as hairSalon, plus `business.subscription` (memberships) | appointment, room (resource), intakeForm, consent, package | P1 (health intake notes) | 29,933 (other personal care, shared with tattoo) | 2 |
 | tattooStudio | Tattoo and piercing studio | 812199 | soleProprietor smallBusiness | FIN POS CRM BOOK DOCS LOG +boothRental | `industry.retail.pointOfSale`, `common.agreement`, `common.media`, `business.customerRelationship` | appointment, deposit, consent (procedure release), ageVerification, sterilizationLog, credential | P1 (ID, health questions, consent retention) | in 812199 | 2 |
-| dryCleaner | Dry cleaner with pickup and delivery | 812320 | soleProprietor smallBusiness | FIN POS CRM PEOPLE FIELD SUBS +laundryOrders | `industry.retail.pointOfSale`, `business.order`, `business.shipment` (routes), `business.subscription` | garmentTicket, garment, rackSlot, deliveryRoute, damageClaim | P0 | 15,498 | 2 |
+| dryCleaner | Dry cleaner with pickup and delivery | 812320 | soleProprietor smallBusiness | FIN POS CRM PEOPLE FIELD SUBS LOG +laundryOrders +garmentIntake +cleaningPlant +cleanerRoutes +alterations +cleanerCompliance | `industry.retail.pointOfSale`, `business.order`, `business.shipment` (routes), `business.subscription` | garmentTicket, garment, rackSlot, deliveryRoute, damageClaim | P0 | 15,498 | 2 |
 | laundromat | Coin laundry with wash-and-fold | 812310 | soleProprietor smallBusiness | FIN POS CRM ASSET FIELD +laundryOrders | `industry.retail.pointOfSale`, `common.asset`, `business.order` | machine (as asset with meter), machineCollection (coin or card counts), washFoldOrder | P0 | 9,905 | 3 |
 | petGroomingBoarding | Pet grooming, daycare and boarding | 812910 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK SUBS LOG +petCare | `personal.pets` (pet model as a start), `industry.retail.pointOfSale`, `business.subscription`, `business.customerRelationship` | pet (owned by a customer), vaccinationRecord, kennel, boardingStay, feedingPlan, medicationDose, reportCard | P0 | 25,822 (pet care, shared) | 2 |
 | dogWalkerPetSitter | Dog walker or pet sitter | 812910 | soleProprietor | FIN CRM BOOK FIELD SUBS +petCare | `personal.pets`, `business.subscription`, `business.invoice` | pet, visit, route, homeAccess (sensitive: keys, codes), visitReport | P1 (home access codes) | in 812910 | 2 |
@@ -572,8 +572,9 @@ Models: uses `personal.pets.pet` as a base; missing `pet` (business scope, owned
 `kennel`, `boardingStay`, `feedingPlan`, `medicationDose`, `groomingNote`, `reportCard`, `homeAccess` (sensitive).
 
 ### +laundryOrders
-Garment tickets and wash-and-fold orders: tag, process, rack, notify, pick up or deliver, and damage claims.
-Users: dryCleaner, laundromat.
+Garment tickets and wash-and-fold orders: tag, process, rack, notify by text when ready, pick up or deliver, damage
+claims with the refund from a depreciation table, unclaimed orders past their hold date, and house accounts billed
+monthly. Users: dryCleaner, laundromat.
 
 Screens:
 - intake (ticket and tags) — transaction entry — pattern: transaction entry
@@ -581,9 +582,73 @@ Screens:
 - rack lookup — mobile task — pattern: mobile task
 - delivery routes — map — has: business.shipment.deliveryMap
 - pickup at counter — register — pattern: register
+- ready notices by text — list report — pattern: list report
+- damage claim with depreciation — object page — pattern: object page
+- unclaimed past the hold date — worklist — pattern: worklist
+- house accounts billed monthly — list report — has: `business.invoice.statement`
 
 Models: uses `business.order`, `business.shipment`; missing `garmentTicket`, `garment`, `rackSlot`, `washFoldOrder`,
-`damageClaim`.
+`damageClaim`, `depreciationTable`, `readyNotice`, `unclaimedNotice`, `houseAccount`.
+
+### +garmentIntake
+Each garment at the counter: prices by garment type and service, upcharges for delicate fabrics and trims, stains and
+damage noted with photos, the customer's starch, hanger or box preferences, and a barcode or heat-seal tag per
+garment. Users: dryCleaner.
+- garments on a ticket — transaction entry — missing
+- prices by garment and service — list report — has: `business.pricing.priceListGrid`
+- upcharges — list report — pattern: list report
+- stain and damage photos — gallery — pattern: gallery
+- customer preferences — create and edit form — pattern: create and edit form
+- print garment tags — document view — pattern: document view
+
+Models: `business.pricing`; missing *garment*, *garmentTicket*, *garmentService*, *upcharge*, *stainNote*,
+*cleaningPreference*.
+
+### +cleaningPlant
+The plant behind the counter: machine loads by fabric and colour, pieces by station and presser, inspection with
+re-cleans, assembly that matches garments to their ticket with conveyor slots, and bagging. Users: dryCleaner.
+- machine loads — kanban — pattern: kanban
+- pieces by station and presser — report — pattern: report
+- inspection and re-cleans — worklist — pattern: worklist
+- assembly to tickets — mobile task — missing
+- conveyor slots — list report — pattern: list report
+- bagging — worklist — pattern: worklist
+
+Models: `business.workEffort`; missing *machineLoad*, *stationCount*, *reclean*, *rackSlot*, *assemblyScan*.
+
+### +cleanerRoutes
+Pickup and delivery: route customers with standing weekly pickups, a driver screen that scans bags at pickup and
+drop-off, 24-hour drop lockers, and hotel valet and corporate accounts. Users: dryCleaner.
+- route customers and standing pickups — list report — pattern: list report
+- driver's route with bag scans — mobile task — missing
+- drop lockers — list report — pattern: list report
+- hotel and corporate accounts — list report — pattern: list report
+
+Models: `business.shipment`; missing *routeCustomer*, *bagScan*, *dropLocker*, *corporateAccount*.
+
+### +alterations
+Sewing and specialty work: alteration tickets with measurements and fittings, the seamstress queue, wedding gown
+cleaning and preservation, leather, suede and rugs sent to specialists and tracked back, and household items. Users:
+dryCleaner.
+- alteration ticket with measurements — create and edit form — pattern: create and edit form
+- fittings — calendar — pattern: calendar
+- seamstress queue — kanban — pattern: kanban
+- wedding gown preservation — list report — pattern: list report
+- sent to specialists and back — worklist — pattern: worklist
+- household items (drapes, comforters, rugs) — list report — pattern: list report
+
+Models: missing *alterationTicket*, *measurement*, *fitting*, *outsideCleaning*, *householdItem*.
+
+### +cleanerCompliance
+Solvents and equipment: perc purchases and usage, weekly leak checks under EPA's dry cleaning rules, hazardous waste
+manifests for still bottoms and filters, boiler inspections and machine maintenance. Users: dryCleaner.
+- solvent purchases and usage — register — missing
+- weekly leak checks — checklist — pattern: checklist
+- hazardous waste manifests — list report — pattern: list report
+- boiler inspections — calendar — pattern: calendar
+- machine maintenance — list report — has: `common.asset.assetHistory`
+
+Models: `common.asset`; missing *solventLog*, *leakCheck*, *wasteManifest*, *boilerInspection*.
 
 ### +arrangements
 A funeral case from first call to disposition: decedent and informant, the services chosen against the General Price
@@ -797,6 +862,10 @@ Models: missing `incident` (business scope; `common.compliance.incident` is a wo
 `responderAttendance`, `incidentExport` to the national system (NERIS replacing NFIRS; unverified dates).
 
 ## Notes
+- A dry cleaner (2026-12-13) takes garments in `+garmentIntake`, cleans and assembles in `+cleaningPlant`, runs
+  routes and lockers in `+cleanerRoutes`, sews and sends out specialty work in `+alterations`, keeps solvent,
+  waste and boiler records in `+cleanerCompliance` with LOG, and handles claims, unclaimed orders and house accounts
+  in `+laundryOrders`.
 - A regenerative agriculture nonprofit (2026-12-13) is `regenAgNonprofit`: the nonprofit apps, the demonstration
   farm in `+fieldBook` and `+herdBook`, farmers in `+farmerPrograms`, soil and ecology in `+soilMonitoring`,
   regranting and federal rules in `+costShare`, outcomes and credits in `+impactCredits`, and easements, incubator
