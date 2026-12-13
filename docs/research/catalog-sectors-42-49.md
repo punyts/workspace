@@ -43,7 +43,7 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | vehicleDealer | Independent used car, powersports, RV or boat dealer | 441120, 441222, 441210 (441110 franchise) | sole, LLC, S corp | FIN INV CRM PEOPLE DOCS ASSET +vehicleSales +partsLookup +repairTicket | `business.customerRelationship`, `business.order`, `business.invoice`, `common.agreement`, `travel.carrier` (vehicle, partly) | *vehicleUnit* (VIN), *deal*, *tradeIn*, *titleTask*, *floorPlanLine*, *buyersGuide*, *creditApplication* | P2. GLBA Safeguards Rule, FTC Used Car Rule, IRS Form 8300, OFAC, state titling | 34,498 | 2 |
 | autoPartsStore | Auto parts store with commercial delivery to shops | 441330 | LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE +partsLookup +dispatch | `retail`, `business.product`, `business.procurement`, `business.inventory`, `business.shipment`, `business.invoice` | *vehicleApplication* (fitment), *interchange*, *coreCharge*, *commercialAccount* | P0; P2 payroll. Used oil and battery take-back (state), PCI | 39,781 | 2 |
 | fuelDealer | Heating oil and propane dealer with automatic delivery and tank service | 457210 | LLC, S corp, coop | FIN INV CRM PEOPLE FIELD SUBS ASSET +fuelDelivery +dispatch +fleetCompliance | `business.inventory`, `business.shipment`, `business.subscription`, `common.asset` | *customerTank*, *degreeDayReading*, *deliveryTicket*, *pricePlan*, *tankLease* | P2 (CDL drivers). Hazmat transport (49 CFR 172, unverified detail), propane safety codes | 7,696 | 3 |
-| onlineStore | Online-only brand or reseller selling on its own site and marketplaces | 44–45 by what it sells (NAICS 2022 classes online sellers with stores; was 454110) | sole, LLC, S corp | FIN INV BUY SHOP CRM MKT MAIL DESK SUBS +channelListings | `retail.cart`, `business.product`, `business.pricing`, `business.order`, `business.shipment`, `business.subscription`, `business.support`, `business.marketing` | *channelListing*, *settlement*, *settlementLine*, *inventoryReservation*, *returnLabel* | P0; P2 payroll. PCI, nexus and marketplace facilitator laws, FTC Mail Order Rule, automatic renewal laws | unverified | 1 |
+| onlineStore | Online-only brand or reseller selling on its own site and marketplaces | 44–45 by what it sells (NAICS 2022 classes online sellers with stores; was 454110) | sole, LLC, S corp | FIN INV BUY SHOP CRM MKT MAIL DESK SUBS +channelListings +warehouseOps +parcelShipping +returnsDisputes +ecomProfit +productContent +demandPlanning | `retail.cart`, `business.product`, `business.pricing`, `business.order`, `business.shipment`, `business.subscription`, `business.support`, `business.marketing` | *channelListing*, *settlement*, *settlementLine*, *inventoryReservation*, *returnLabel* | P0; P2 payroll. PCI, nexus and marketplace facilitator laws, FTC Mail Order Rule, automatic renewal laws | unverified | 1 |
 | foodDistributor | Food and beverage distributor to restaurants, grocers and institutions (broadline, produce, meat, beer, wine) | 4244, 424810, 424820 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP LOG +wholesaleOrders +warehouseOps +dispatch +routeService +traceability +fleetCompliance | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment` | *creditLimit*, *customerContract*, *`business.inventory.inventoryLot`*, *catchWeight*, *traceEvent*, *kegDeposit* | P0; P2 payroll and CDL drivers. FSMA sanitary transportation (21 CFR 1 subpart O), FSMA 204 traceability, PACA licence for produce, state three-tier alcohol rules | 58,375 | 1 |
 | durableGoodsDistributor | Industrial, MRO, electrical, plumbing, HVAC and machinery distributor | 423840, 423830, 423710, 423720, 423610, 423690 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP WORK +wholesaleOrders +warehouseOps +dispatch | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment`, `common.asset` | *creditLimit*, *customerContract*, *serialItem*, *backorder*, *rentalUnit* | P0; P2 payroll. EPA refrigerant sales restrictions for HVAC (unverified detail) | 102,558 | 1 |
 | steelServiceCenter | Steel and metals service center: stocks bar, plate, sheet, tube and structurals, cuts to size and delivers by flatbed | 423510 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE +wholesaleOrders +warehouseOps +metalsPricing +metalProcessing +heatTrace +millBuying +flatbedLoads | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment`, `manufacturing.workCenter` | *metalItem*, *surcharge*, *processingOrder*, *remnant*, *heat*, *millTestReport*, *millOrder*, *flatbedLoad* | P0; P2 payroll. Buy America and DFARS specialty metals rules for public and defense jobs, Section 232 tariffs | unverified | 2 |
@@ -288,7 +288,8 @@ Models: `business.inventory.movement`; missing *firearm* (serial), *firearmAcqui
 
 ### +channelListings
 One product list published to marketplaces and other storefronts, stock synced with buffers, marketplace orders taken
-in, fees and settlements reconciled to the ledger. Users: onlineStore, clothingBoutique, thriftConsignment,
+in, fees and settlements reconciled to the ledger, account health on each marketplace, repricing, marketplace ad spend
+and reimbursement claims for lost stock. Users: onlineStore, clothingBoutique, thriftConsignment,
 consumerGoodsWholesaler, warehouse3pl (client channels), retailShop as an option.
 
 Screens:
@@ -298,10 +299,80 @@ Screens:
 - marketplace orders — kanban — has: `business.order.ordersBoard`
 - settlement — reconciliation — pattern: reconciliation
 - sales by channel — analytical list — pattern: analytical list
+- account health (defects, late shipments, cancellations) — dashboard — pattern: dashboard
+- repricing rules — list report — pattern: list report
+- marketplace ad spend and ACoS — report — pattern: report
+- marketplace fees by order — list report — pattern: list report
+- reimbursement claims for lost or damaged stock — worklist — pattern: worklist
 
 Models: `business.product.product`, `variant`, `business.order.order`, `business.payment.payout`,
 `industry.retail.storefront.storeChannel`; missing *channelListing*, *channelOrderRef*, *settlement*, *settlementLine*
-(fee), *stockBuffer*.
+(fee), *stockBuffer*, *accountHealth*, *repricingRule*, *adSpend*, *reimbursementClaim*.
+
+### +parcelShipping
+Getting parcels out and stock to outside warehouses: shipping labels with rates compared across carriers, batch label
+printing, packing slips, and inbound shipments to a 3PL or marketplace fulfilment warehouse with the stock held there.
+Users: onlineStore.
+- buy a label with rates compared — transaction entry — missing
+- batch labels for the day's orders — worklist — pattern: worklist
+- packing slip — document view — pattern: document view
+- inbound shipments to a 3PL or marketplace warehouse — list report — pattern: list report
+- stock held at outside warehouses — list report — pattern: list report
+
+Models: `business.shipment`; missing *shippingLabel*, *carrierRate*, *packingSlip*, *inboundShipment*,
+*outsideStock*.
+
+### +returnsDisputes
+What comes back and what is disputed: a return portal with a prepaid label, inspection and disposition, refund,
+exchange or store credit, return reasons by product, fraud review of risky orders, and chargeback disputes with their
+evidence. Users: onlineStore.
+- return portal with a prepaid label — wizard — pattern: wizard
+- inspect and dispose (restock, refurbish, write off) — mobile task — pattern: mobile task
+- refund, exchange or store credit — transaction entry — pattern: transaction entry
+- return reasons by product — analytical list — pattern: analytical list
+- risky orders to review — worklist — missing
+- chargeback disputes with evidence — object page — pattern: object page
+
+Models: `business.order`, `business.payment`; missing *returnLabel*, *returnInspection*, *storeCredit*, *fraudReview*,
+*chargeback*.
+
+### +ecomProfit
+What each order earned and what is owed: settlements matched to bank deposits, profit per order and SKU after product
+cost, shipping, fees and ad spend, landed cost of imported stock, sales tax nexus by state with what marketplaces
+collect, and payouts in other currencies. Users: onlineStore.
+- settlements matched to deposits — reconciliation — pattern: reconciliation
+- profit per order and SKU — analytical list — missing
+- landed cost of imported stock — transaction entry — pattern: transaction entry
+- sales tax nexus by state — map — missing
+- marketplace facilitator collections — report — pattern: report
+- payouts by currency — list report — pattern: list report
+
+Models: `business.accounting`, `business.payment.payout`; missing *orderProfit*, *landedCost*, *nexusThreshold*,
+*facilitatorCollection*, *fxPayout*.
+
+### +productContent
+The catalogue's content: product information to complete per channel, bundles, preorders and backorders, review and
+question moderation, gift cards and store credit, and search merchandising. Users: onlineStore.
+- product readiness by channel (attributes, images, SEO) — worklist — missing
+- bundles — list report — pattern: list report
+- preorders and backorders — list report — pattern: list report
+- reviews and questions to moderate — worklist — pattern: worklist
+- gift cards and store credit — list report — pattern: list report
+- search merchandising (boosts, synonyms, pins) — settings — pattern: settings
+
+Models: `business.product`; missing *productAttribute*, *productReadiness*, *bundle*, *preorder*, *productReview*,
+*giftCard*, *searchRule*.
+
+### +demandPlanning
+Buying ahead of demand: a forecast by SKU with supplier lead times and minimum order quantities, purchase orders and
+containers in transit from overseas, and stockout and overstock by weeks of cover. Users: onlineStore.
+- forecast by SKU — analytical list — missing
+- suggested orders with lead times and MOQs — worklist — pattern: worklist
+- containers in transit — list report — pattern: list report
+- stockout and overstock by weeks of cover — report — pattern: report
+
+Models: `business.procurement`, `business.inventory`; missing *demandForecast*, *supplierLeadTime*, *container*,
+*coverReport*.
 
 ### +metalsPricing
 Selling steel by weight: items stocked in pieces and bundles and sold by the foot, pound or hundredweight, with
@@ -742,6 +813,10 @@ Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTri
 *riderSignature*, *brokerInvoice*.
 
 ## Notes
+- An online retailer (2026-12-13) is `onlineStore`: it now uses `+warehouseOps`, ships parcels and stocks outside
+  warehouses in `+parcelShipping`, handles returns, fraud and chargebacks in `+returnsDisputes`, runs the
+  marketplaces in `+channelListings`, knows its profit, landed cost and tax nexus in `+ecomProfit`, keeps product
+  content and reviews in `+productContent`, and plans buying in `+demandPlanning`.
 - A steel supply company (2026-12-13) is `steelServiceCenter` (423510): it takes orders in `+wholesaleOrders`,
   prices by weight with extras and surcharges in `+metalsPricing`, cuts in `+metalProcessing`, traces heats and
   mill test reports in `+heatTrace`, buys from mills and sells scrap in `+millBuying`, and ships flatbed loads in
@@ -749,7 +824,7 @@ Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTri
 - A pharmacy (2026-12-13) checks and fills in `+pharmacyDispensing`, keeps DEA and board records in `+rxControlled`,
   reconciles PBM payments in `+rxReconciliation`, orders and tracks drugs in `+drugSupply`, gives shots, MTM, med
   sync and compounds in `+pharmacyServices`, and takes refills, delivers and serves care homes in `+rxPortal`.
-- Counts: 43 businesses, 41 industry apps. The table merges 6-digit industries where the software is the same:
+- Counts: 43 businesses, 46 industry apps. The table merges 6-digit industries where the software is the same:
   specialty food markets into groceryStore, gas stations into convenienceStore, beer and wine distributors into
   foodDistributor, sightseeing transport (487) into limoAndCharter, powersports, RV and boat dealers into
   vehicleDealer.

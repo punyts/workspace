@@ -107,16 +107,20 @@ Distribution, on `+wholesaleOrders` and `+warehouseOps` with `+metalsPricing`, `
 that joined the nonprofit apps to a demonstration farm, no farmer programs, no soil or ecological monitoring, no
 regranting or federal grant compliance, no outcomes or credits, and no land access or earned income; fixed on "Fix
 all six" with `regenAgNonprofit` in Associations and congregations, on `+fieldBook`, `+herdBook`, SUBS and POS, with
-`+farmerPrograms`, `+soilMonitoring`, `+costShare`, `+impactCredits` and `+landAccess`. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
+`+farmerPrograms`, `+soilMonitoring`, `+costShare`, `+impactCredits` and `+landAccess`. A twenty-first, "An online retailer", found fulfilment that
+stopped at pick and pack, thin returns with no fraud or chargebacks, marketplace work that stopped at listing, no
+profit per order, landed cost or tax nexus, no product content or reviews, and no demand planning; fixed on "Fix all
+six" with `+warehouseOps` on `onlineStore`, marketplace health, repricing, ads and claims in `+channelListings`, and
+`+parcelShipping`, `+returnsDisputes`, `+ecomProfit`, `+productContent` and `+demandPlanning`. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
 business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 63 verticals, 220 businesses, 249 apps (17 shared, 232 industry), 1317 screens (342 in the library, 728 from a new pattern, 247
+name 20 industries, 63 verticals, 220 businesses, 254 apps (17 shared, 237 industry), 1349 screens (342 in the library, 754 from a new pattern, 253
 new) and 104 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
-Models lines and the businesses' new-model columns name 1653 models: 268 in the library (`statenet/seed/4/model`)
-and 1385 new. A retail bakery
+Models lines and the businesses' new-model columns name 1679 models: 268 in the library (`statenet/seed/4/model`)
+and 1411 new. A retail bakery
 (`retailBakery`, 311811 and 722515: bagel, bread and donut shops) takes the cafe's apps plus `+bakePlan` (pars, the
 bake sheet, pre-orders, standing wholesale orders, day-old and allergen labels). A mobile mechanic (`mobileMechanic`,
 811111) takes FIELD, BOOK and the repair shop's `+repairOrders` (renamed from the clashing `+shopFloor`), which now
