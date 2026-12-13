@@ -95,7 +95,12 @@ selection's rows or columns to a size in pixels, or remove it with `reset`. The 
 and its context menu a Format submenu: the text styles, wrap, alignment, vertical alignment and text size, the number
 format, text colour, fill and borders, and preset row heights and column widths (hidden for whole columns and whole
 rows). Colours stay the theme's; conditional formats and merged cells are not built. Then "Add valign and text size to the
-toolbar too": a segmented control for vertical alignment and a select for text size.
+toolbar too": a segmented control for vertical alignment and a select for text size. Then "Add all of the shorcuts rather than
+peice meal": the number formats take Ctrl+Shift+~, 1, 3, 4 and 5 and the borders Ctrl+Shift+7 and - as in other
+spreadsheets; alignment takes Ctrl+Alt+Shift and its initial (L, E, R, T, M, B, since Ctrl+Shift+L filters); Ctrl+.
+and Ctrl+, step the decimals and Ctrl+Shift+> and < the text size; Ctrl+O imports and Ctrl+S exports. Colours, fills,
+the other borders and the row and column sizes have no keys: no spreadsheet has a standard one for them. The segmented
+alignment controls show no keys, since segmented sits in the core bundle at its size gate.
 
 ### Formulas
 A formula is an expression of `@punyts/expression`, the language every StateUI binding and logic rule uses. The sheet
