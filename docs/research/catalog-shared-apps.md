@@ -532,6 +532,7 @@ is used by every business that takes the app.
 - `recall`: brings patients back on an interval: the recall list in BOOK. Businesses: `dentalOffice`, `orthodontist`, `optometrist`, `doctorOffice`, `vetClinic`, `chiropractor`.
 - `vaccinates`: gives vaccines: immunizations and registry reporting in `+patientChart`. Businesses: `doctorOffice`, `urgentCare`, `nursingHome`, `homeHealth`.
 - `flatRate`: pays technicians by flagged hours: flat-rate pay in PEOPLE. Businesses: `autoRepair`, `autoBody`, `vehicleDealer`.
+- `walks`: visits pets at their homes: walk visits on a map in `+petCare`. Businesses: `dogWalkerPetSitter`.
 - `serviceTrade`: services customers' equipment from stocked vans: call booking, customer equipment and its history, parts used, callbacks and on-call in FIELD, and van stock and restock in INV. Businesses: `plumbingHvac`, `electrician`, `fireProtection`, `alarmCompany`, `poolService`, `specialtyTrade`.
 - `salon`: books services in steps by staff level: processing time, prices by level, add-ons and rebooking in BOOK. Businesses: `hairSalon`, `barbershop`, `nailSalon`, `daySpa`.
 - `walkIns`: takes walk-ins: the walk-in queue in BOOK. Businesses: `barbershop`, `nailSalon`.

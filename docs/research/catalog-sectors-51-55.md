@@ -58,7 +58,7 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `freelanceDesigner` | Freelance graphic designer or creative: proposals, projects, time, invoices | 541430, 541490 | solo | CRM WORK DOCS FIN +engagements | `industry.professionalServices.engagement`, `business.workEffort`, `business.invoice`, `common.media` | proposal, retainer | P0 | 15,828 (541430, employer only) | 1 |
 | `interiorDesigner` | Interior designer: design fees plus purchasing furniture and finishes for clients | 541410 | solo small | CRM WORK DOCS FIN BUY INV +engagements +designProjects | `industry.professionalServices`, `business.procurement`, `business.product`, `business.order` | specificationItem, clientSelectionApproval, markupRule | P0 (sales tax on resold goods; licensing in a few states, unverified) | 16,797 | 2 |
 | `testingLab` | Research or testing lab: samples, protocols, runs, results and certificates of analysis | 541380, 541715 | small rg ent | FIN INV PEOPLE LOG DOCS CRM BUY ASSET +bench +samples +labTesting | `science.sample`, `science.assay`, `science.protocol`, `science.instrument`, `science.measurement`, `science.material`, `science.investigation` | testMethod, testOrder, resultRelease, coaReport, qcRun, proficiencyTest | P1 (ISO/IEC 17025, OSHA lab standard); P3 for GLP; P4 for clinical (CLIA) | 7,463 (541380); 12,929 (541715) | 2 |
-| `vetClinic` | Veterinary clinic: appointments, patient records, treatments, pharmacy and controlled drugs | 541940 | solo small ent | FIN INV POS CRM PEOPLE BOOK LOG DOCS MAIL +vetChart | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `personal.pets`, `personal.health`, `business.inventory` | animalPatient, soapNote, prescription, controlledSubstanceEntry, vaccineCertificate, treatmentEstimate | P1 (DEA records and biennial inventory, state records retention; not HIPAA) | 34,296 | 2 |
+| `vetClinic` | Veterinary clinic: appointments, patient records, treatments, pharmacy and controlled drugs | 541940 | solo small ent | FIN INV POS CRM PEOPLE BOOK LOG DOCS MAIL SUBS +vetChart +vetPharmacy +vetHospital +vetDiagnostics +petPortal +petCare +vetReferrals | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `personal.pets`, `personal.health`, `business.inventory` | animalPatient, soapNote, prescription, controlledSubstanceEntry, vaccineCertificate, treatmentEstimate | P1 (DEA records and biennial inventory, state records retention; not HIPAA) | 34,296 | 2 |
 | `holdingCompany` | Holding company with subsidiaries: entities, ownership, intercompany and consolidated statements | 551112, 551114 | small ent | FIN PEOPLE DOCS +consolidation | `business.accounting`, `common.party` (partyRelationship, enterpriseParty), `universal.quantity` (exchangeRate), `business.budget` | legalEntity, ownershipStake, intercompanyTransaction, eliminationRule, consolidationRun, allocationRule | P1 | 6,582 (551112); 42,331 (551114) | 2 |
 
 40 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
@@ -1025,7 +1025,8 @@ missing testMethod, testOrder, resultRelease, coaReport, qcRun, proficiencyTest,
 
 ### +vetChart
 The veterinary record: animal patients with their owners, visits with SOAP notes, treatment board, vaccines and
-reminders, estimates, prescriptions, the controlled drug log, lab results. Users: `vetClinic`.
+reminders with rabies and travel certificates, lab results, and the visit's charges from estimate to invoice, with
+deposits and pet insurance claim forms. Users: `vetClinic`.
 - patients — list report — has: `industry.healthcare.patient.patientList`
 - patient chart — object page — has: `industry.healthcare.patient.patientChart`
 - patient banner — card — has: `industry.healthcare.patient.patientBannerCard`
@@ -1037,14 +1038,84 @@ reminders, estimates, prescriptions, the controlled drug log, lab results. Users
 - vitals — analytical list — has: `personal.health.vitalsChart`
 - lab results — list report — has: `personal.health.labResults`
 - estimate — transaction entry — pattern: transactionEntry
-- controlled drug log — register — missing
+- charges from treatments and medicines given — transaction entry — pattern: transaction entry
+- accepted estimate to invoice — wizard — pattern: wizard
+- missed charges — worklist — pattern: worklist
+- surgery deposits — list report — pattern: list report
+- pet insurance claim form — document view — pattern: document view
+- rabies certificate — document view — missing
+- county licence reports — list report — pattern: list report
+- travel health certificate (USDA APHIS) — document view — missing
 
 Models: `industry.healthcare.patient` (patient, relatedPerson as the owner), `industry.healthcare.encounter`
 (encounter, vitalSignEntry, practitionerRole), `industry.healthcare.carePlan`, `personal.pets.pet` (as a shape),
 `personal.health` (immunization, medication, labResult); missing animalPatient (species, breed, sex and neuter status,
-microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate (rabies), treatmentEstimate.
+microchip), soapNote, vaccineCertificate (rabies), treatmentEstimate, *visitCharge*, *deposit*, *insuranceClaimForm*,
+*licenceReport*, *healthCertificate*.
+
+### +vetPharmacy
+Medicines and controlled drugs: prescriptions with dispensing labels, refill requests, authorizations for outside and
+online pharmacies, the vet-client-patient relationship each prescription needs, the controlled drug log, DEA Form 222
+orders and the biennial inventory. Users: `vetClinic`.
+- prescribe and print a dispensing label — transaction entry — missing
+- refill requests — worklist — has: `universal.rule.approvalInbox`
+- outside pharmacy authorizations — list report — pattern: list report
+- patients without a current VCPR — worklist — pattern: worklist
+- controlled drug log — register — missing
+- DEA Form 222 orders — list report — pattern: list report
+- biennial controlled drug inventory — transaction entry — pattern: transaction entry
+
+Models: `business.inventory`; missing prescription, controlledSubstanceEntry, *refillRequest*, *pharmacyAuthorization*,
+*vcpr*, *deaOrderForm*, *controlledInventory*.
+
+### +vetHospital
+Patients kept in: the treatment sheet by hour, the anesthesia record, the surgery log, signed consent for surgery and
+anesthesia, and discharge instructions. Users: `vetClinic`.
+- inpatient treatment sheet — transaction entry — missing
+- anesthesia record — transaction entry — missing
+- surgery log — register — pattern: register
+- surgery and anesthesia consent — document view — has: `common.agreement.signaturePanel`
+- discharge instructions — document view — has: `common.document.editor`
+
+Models: `industry.healthcare.carePlan` (activity); missing *treatmentSheetEntry*, *anesthesiaRecord*, *surgeryLogEntry*,
+*dischargeInstruction*.
+
+### +vetDiagnostics
+Tests sent and read: reference lab and in-house analyzer orders, radiograph and ultrasound studies, and results
+waiting for a vet to read them. Users: `vetClinic`.
+- order a lab test or imaging study — transaction entry — pattern: transaction entry
+- in-house analyzer results — list report — pattern: list report
+- imaging studies — gallery — missing
+- results to read — worklist — pattern: worklist
+
+Models: `personal.health.labResult`; missing *diagnosticOrder*, *imagingStudy*.
+
+### +petPortal
+The owner's side: each pet's records and vaccine certificates, the wellness plan and what it has used, refill
+requests, and booking. Users: `vetClinic`.
+- owner home — overview — pattern: overview
+- pet records and certificates — library — has: `common.document.library`
+- wellness plan and services used — report — pattern: report
+- request a refill — create and edit form — pattern: create and edit form
+- book a visit — booking — has: `universal.screen.booking`
+
+Models: `business.subscription`, `common.document`; missing *wellnessPlanUsage*.
+
+### +vetReferrals
+Care that leaves the clinic: referrals to specialists and emergency hospitals with the records sent, referrals
+received, and euthanasia with cremation and memorial orders tracked to the crematory. Users: `vetClinic`.
+- refer a patient with records — wizard — pattern: wizard
+- referrals received — worklist — pattern: worklist
+- euthanasia consent — document view — pattern: document view
+- aftercare orders (cremation, memorials) to the crematory — kanban — pattern: kanban
+
+Models: `common.party`; missing *referral*, *aftercareOrder*.
 
 ## Notes
+- A veterinary clinic (2026-12-13) charts, certifies and bills the visit in `+vetChart`, prescribes and keeps the DEA
+  records in `+vetPharmacy`, keeps patients and surgeries in `+vetHospital`, orders and reads tests in
+  `+vetDiagnostics`, sells wellness plans in SUBS through `+petPortal`, boards and grooms in `+petCare`, and
+  refers and arranges aftercare in `+vetReferrals`.
 - An insurance agency (2026-12-13) keeps its carriers and appointments in `+carriers`, quotes, applies and binds in
   `+quoting`, services policies and claims in `+policyService`, bills, remits and pays producers in
   `+agencyBilling`, remarkets and rounds accounts in `+retention`, and keeps CE, E&O and privacy records in

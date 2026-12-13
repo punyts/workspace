@@ -486,7 +486,7 @@ Models: uses `common.media`, `universal.identifier`; missing `bibliographicRecor
 ### +petCare
 Pets and their owners, vaccinations with expiry, grooming notes, daycare check-in, boarding stays by kennel, feeding
 and medication, and report cards to owners.
-Users: petGroomingBoarding, dogWalkerPetSitter.
+Users: petGroomingBoarding, dogWalkerPetSitter, vetClinic.
 
 Screens:
 - pet — object page — pattern: object page (`personal.pets` screens are for an owner, not a business)
@@ -495,7 +495,7 @@ Screens:
 - feeding and medication round — task list — pattern: task list
 - vaccinations expiring — worklist — pattern: worklist
 - report card — document view — missing
-- walk visits on a map — map — has: business.shipment.deliveryMap (as a start)
+- walk visits on a map — map — has: business.shipment.deliveryMap (as a start) — for: walks
 
 Models: uses `personal.pets.pet` as a base; missing `pet` (business scope, owned by a customer), `vaccinationRecord`,
 `kennel`, `boardingStay`, `feedingPlan`, `medicationDose`, `groomingNote`, `reportCard`, `homeAccess` (sensitive).
