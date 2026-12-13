@@ -51,23 +51,24 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | specialtyTrade | Specialty trade contractor: painting, flooring, drywall, concrete, masonry, carpentry | 2381, 2383 | sole, LLC, S corp | FIN CRM WORK FIELD DOCS PEOPLE +estimating +tradePermits | `business.project`, `business.workEffort`, `business.pricing`, `business.invoice`, `construction.site`, `construction.inspection` | *costCode*, *lienWaiver*, *crew*, *takeoffLine* | P0; P2 payroll. Licence, liens, EPA lead RRP for painters, silica rule for concrete | unverified | 2 |
 | siteContractor | Excavation, site work and small civil contractor | 238910, 237310, 237110 | LLC, S corp | FIN WORK FIELD ASSET PEOPLE DOCS LOG +estimating +jobCosting +progressBilling +safety +jobsite +subcontractors +publicWorks | `construction.site`, `construction.bid`, `construction.changeOrder`, `business.project`, `common.asset`, `industry.publicSector.permit` | *costCode*, *jobBudgetLine*, *equipmentHours*, *truckTicket*, *certifiedPayroll*, *locateTicket* | P2 (certified payroll). Davis-Bacon and state prevailing wage, 811 locates, stormwater SWPPP, FMCSA for trucks | unverified | 3 |
 | commercialBuilder | Commercial general contractor (small and mid-size) | 236220 | LLC, S corp, C corp | FIN WORK DOCS PEOPLE INV LOG +estimating +jobCosting +progressBilling +submittals +safety +jobsite +subcontractors +publicWorks +closeout | `construction.site`, `construction.bid`, `construction.changeOrder`, `construction.inspection`, `business.project`, `business.procurement`, `common.document` | *costCode*, *commitment*, *payApplication* (schedule of values), *lienWaiver*, *rfi*, *submittal*, *drawingSheet*, *subcontractorCompliance* | P2. Certified payroll on public jobs, bonds, retainage law, liens, OSHA | unverified | 3 |
-| machineShop | Machine and fabrication shop (job shop, contract machining, welding) | 332710, 3323 | sole, LLC, S corp | FIN INV BUY CRM PEOPLE ASSET LOG +jobQuoting +productionPlanning +shopFloor +quality | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `science.measurement` (calibration) | *partQuote*, *jobTraveler*, *operationTime*, *materialCert*, *gauge*, *firstArticle*, *`business.inventory.inventoryLot`* | P0; P2 payroll. ITAR and CUI work needs controls beyond P4 (CMMC, unverified); ISO 9001 or AS9100 as customer demand | 17,156 machine shops (CBP 2023 via aggregator, unconfirmed) | 1 |
-| foodManufacturer | Small food maker: wholesale bakery, sauces, snacks, co-packer | 311 (311812, 311421, 311919) | sole, LLC, S corp | FIN INV BUY CRM SHOP PEOPLE LOG +formulation +productionPlanning +foodSafety +traceability | `business.product`, `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.shipment` | *formula*, *formulaLine*, *batchTicket*, *allergen*, *nutritionPanel*, *ccpReading*, *traceLot*, *`business.inventory.inventoryLot`* | P0; P2 payroll. FDA registration, FSMA preventive controls, FSMA 204 lots, allergen labelling, USDA FSIS if meat | 42,708 food and beverage plants (2022 CBP via USDA ERS) | 1 |
+| machineShop | Machine and fabrication shop (job shop, contract machining, welding) | 332710, 3323 | sole, LLC, S corp | FIN INV BUY CRM PEOPLE ASSET LOG +jobQuoting +productionPlanning +shopFloor +quality +plantMaintenance +mfgCosting +qualitySystem +materialFlow +safety | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `science.measurement` (calibration) | *partQuote*, *jobTraveler*, *operationTime*, *materialCert*, *gauge*, *firstArticle*, *`business.inventory.inventoryLot`* | P0; P2 payroll. ITAR and CUI work needs controls beyond P4 (CMMC, unverified); ISO 9001 or AS9100 as customer demand | 17,156 machine shops (CBP 2023 via aggregator, unconfirmed) | 1 |
+| foodManufacturer | Small food maker: wholesale bakery, sauces, snacks, co-packer | 311 (311812, 311421, 311919) | sole, LLC, S corp | FIN INV BUY CRM SHOP PEOPLE LOG +formulation +productionPlanning +foodSafety +traceability +plantMaintenance +mfgCosting +qualitySystem +materialFlow | `business.product`, `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.shipment` | *formula*, *formulaLine*, *batchTicket*, *allergen*, *nutritionPanel*, *ccpReading*, *traceLot*, *`business.inventory.inventoryLot`* | P0; P2 payroll. FDA registration, FSMA preventive controls, FSMA 204 lots, allergen labelling, USDA FSIS if meat | 42,708 food and beverage plants (2022 CBP via USDA ERS) | 1 |
 | retailBakery | Retail bakery: bagel, bread, pastry or donut shop baking on site, selling over the counter, by pre-order and wholesale to cafes and offices | 311811, 722515 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE LOG +recipes +kitchenDisplay +bakePlan | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `business.product`, `business.order`, `business.inventory` | *parLevel*, *bakeSheet*, *standingOrder*, *preOrder*, *allergen*, *dayOldMarkdown* | P0; P2 payroll. Retail food permit, allergen labels on packaged goods (FALCPA), sales tax on prepared food | US count unverified: 311811 counts bakeries selling to take home; bagel shops serving on site are 722515 | 1 |
 | brewery | Craft brewery and taproom | 312120 | LLC, S corp | FIN INV BUY POS CRM PEOPLE LOG BOOK SHOP +formulation +cellar +excise | `business.inventory`, `business.procurement`, `industry.retail.pointOfSale`, `industry.hospitality.dining`, `business.order`, `manufacturing.productionRun` | *vessel*, *brewBatch*, *transfer*, *packagingRun*, *keg*, *distributorOrder*, *exciseReport* | P0; P2 payroll. TTB Brewer's Notice and Report of Operations, excise, state licence and three-tier, age check | 9,612 to 9,796 craft breweries (Brewers Association 2024) | 1 |
 | craftDistillery | Craft distillery with tasting room | 312140 | LLC, S corp | FIN INV BUY POS CRM SHOP PEOPLE LOG BOOK +formulation +cellar +excise | `business.inventory`, `business.procurement`, `industry.retail.pointOfSale`, `manufacturing.productionRun` | *vessel*, *barrel*, *gauge* (proof gallons), *spiritLot*, *bottlingRun*, *exciseReport* | P0; P2 payroll. TTB DSP permit, monthly production, storage and processing reports, excise, labels, three-tier | about 2,700 (ACSA 2022); fell about 25% to Aug 2025 (total unverified) | 2 |
 | apparelMaker | Small apparel and textile maker (cut and sew, private label, print on demand) | 315, 3149 | sole, LLC | FIN INV BUY SHOP CRM PEOPLE +productionPlanning +proofing | `business.product` (`variant` for size and colour), `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun` | *techPack*, *cutTicket*, *sizeRun*, *contractorBundle*, *fabricRoll* | P0; P2 payroll. FTC textile and care labels, CPSIA for children's wear, California garment piece-rate law | unverified | 2 |
-| electronicsMaker | Small electronics maker: circuit boards, devices and instruments, built to order or as its own products | 334418, 334419, 334290, 334513 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP DESK ASSET +productionPlanning +shopFloor +quality +deviceRegistry | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset` | *serialUnit*, *firmwareRelease*, *testRecord*, *rma*, *productCertification*, *componentLifecycle* | P0; P2 payroll. FCC equipment authorization for radio and digital devices (unverified detail); defence work as for machineShop | 3,163 (861 + 1,081 + 332 + 889 across the four codes, CBP 2023 via aggregator) | 2 |
-| dentalLab | Dental laboratory: crowns, bridges, dentures, aligners and implant parts made to dentists' prescriptions | 339116 | sole, LLC, S corp | FIN INV BUY CRM PEOPLE +productionPlanning +quality +labCases | `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product`, `business.order`, `business.customerRelationship`, `common.document` | *labCase*, *labPrescription*, *shade*, *scanFile*, *remake*, *materialLot* | P1 (patient names on prescriptions; HIPAA as the dentist's business associate, unverified). FDA device registration for some labs (unverified) | 4,782 (CBP 2023 via aggregator) | 2 |
+| electronicsMaker | Small electronics maker: circuit boards, devices and instruments, built to order or as its own products | 334418, 334419, 334290, 334513 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP DESK ASSET +productionPlanning +shopFloor +quality +deviceRegistry +plantMaintenance +mfgCosting +qualitySystem +materialFlow +productDevelopment +safety | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset` | *serialUnit*, *firmwareRelease*, *testRecord*, *rma*, *productCertification*, *componentLifecycle* | P0; P2 payroll. FCC equipment authorization for radio and digital devices (unverified detail); defence work as for machineShop | 3,163 (861 + 1,081 + 332 + 889 across the four codes, CBP 2023 via aggregator) | 2 |
+| dentalLab | Dental laboratory: crowns, bridges, dentures, aligners and implant parts made to dentists' prescriptions | 339116 | sole, LLC, S corp | FIN INV BUY CRM PEOPLE +productionPlanning +quality +labCases +qualitySystem | `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product`, `business.order`, `business.customerRelationship`, `common.document` | *labCase*, *labPrescription*, *shade*, *scanFile*, *remake*, *materialLot* | P1 (patient names on prescriptions; HIPAA as the dentist's business associate, unverified). FDA device registration for some labs (unverified) | 4,782 (CBP 2023 via aggregator) | 2 |
+| productManufacturer | Manufacturer of its own product line made to stock and sold through distributors and retailers (hardware, fixtures, equipment, consumer products) | 332, 333, 335, 339 by product | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE ASSET LOG DOCS +wholesaleOrders +warehouseOps +productionPlanning +shopFloor +quality +engineeringChanges +plantMaintenance +mfgCosting +qualitySystem +materialFlow +productDevelopment +safety | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.order`, `business.inventory`, `business.procurement`, `common.asset` | *standardCost*, *maintenancePlan*, *correctiveAction*, *mrpSuggestion*, *productRevision*, *complianceDeclaration* | P0; P2 payroll. OSHA 300 logs, EPA and state air permits, RoHS, REACH, Prop 65, UL listings and country of origin by product | unverified | 1 |
 | contractAssembler | Contract manufacturer: box build, cable harnesses and electromechanical assembly for other companies' products | by product (333, 334418, 335) | LLC, S corp | FIN INV BUY CRM PEOPLE ASSET DESK +jobQuoting +productionPlanning +shopFloor +quality +engineeringChanges +deviceRegistry | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset` | *customerConsignment*, *engineeringChange*, *serialUnit*, *workInstruction* | P0; P2 payroll. ISO 9001, ISO 13485 for medical work, IPC/WHMA-A-620 for harnesses (customer demand); defence work as for machineShop | unverified: classified by product, so no code counts it | 2 |
-| machineryBuilder | Custom machinery builder or automation integrator: special machines, conveyors, robot cells, installed and commissioned at the customer | 333249, 333999 | LLC, S corp | FIN INV BUY CRM PEOPLE DOCS WORK ASSET DESK +jobQuoting +productionPlanning +shopFloor +engineeringChanges | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `business.workEffort`, `common.document` | *engineeringChange*, *drawingRevision*, *acceptanceTest*, *punchItem*, *commissioning* | P0; P2 payroll. Machinery safety (OSHA, ANSI B11, RIA R15.06 for robot cells, unverified detail) | 2,942 (1,516 + 1,426) | 2 |
-| panelBuilder | Control panel builder: industrial control and switchgear panels built to drawings, often with a UL 508A label | 335313, 335314 | LLC, S corp | FIN INV BUY CRM PEOPLE DOCS +jobQuoting +productionPlanning +quality +engineeringChanges | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.document` | *engineeringChange*, *drawingRevision*, *ul508aLabel*, *sccrCalculation* | P0; P2 payroll. UL 508A shop listing and label control (unverified detail) | 1,153 (449 + 704) | 2 |
-| specialtyVehicleBuilder | Builder of boats, trailers, truck bodies and vehicle upfits, built to order and sold direct or through dealers | 336612, 336212, 336214, 336211 | LLC, S corp | FIN INV BUY CRM PEOPLE SHOP DOCS WORK +productionPlanning +shopFloor +engineeringChanges +buildToOrder | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `business.order`, `common.asset` | *buildSheet*, *optionRule*, *hullOrVin*, *originCertificate*, *dealer*, *warrantyRegistration* | P0; P2 payroll. NHTSA manufacturer rules, VINs and recalls for trailers and bodies; USCG hull numbers and capacity labels for boats (unverified detail) | 3,058 (930 + 569 + 704 + 855) | 2 |
-| furnitureMaker | Furniture and cabinet maker (custom and small batch) | 337110, 337122 | sole, LLC, S corp | FIN INV BUY CRM SHOP WORK PEOPLE DOCS +jobQuoting +productionPlanning +proofing | `business.product` (`component` as BOM), `business.inventory`, `manufacturing.routing`, `manufacturing.productionRun`, `business.project`, `business.order` | *cutList*, *sheetNest*, *finishSpec*, *installVisit* | P0; P2 payroll. TSCA Title VI formaldehyde, CPSC tip-over rule for clothing storage, CPSIA for children's furniture | unverified | 2 |
-| plasticsMolder | Plastics molder or fabricator: injection, extrusion, thermoforming and machined plastic parts to customer order | 326199, 326121 | LLC, S corp | FIN INV BUY CRM PEOPLE ASSET LOG +jobQuoting +productionPlanning +shopFloor +quality +toolingRegister | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset`, `science.measurement` | *tool* (mold), *toolOwner*, *cycleCount*, *resinLot*, *processSheet*, *firstArticle* | P0; P2 payroll. ISO 9001 or IATF 16949 as customer demand; FDA for medical and food-contact parts (unverified detail) | 5,881 (5,546 + 335) | 2 |
-| foundry | Small metal foundry: iron, aluminium and bronze castings from customer patterns | 331511, 331524, 331529 | LLC, S corp, family | FIN INV BUY CRM PEOPLE ASSET LOG +jobQuoting +productionPlanning +shopFloor +quality +toolingRegister +meltLog +safety | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset`, `science.measurement`, `science.sample` | *tool* (pattern, core box), *heat*, *chargeLine*, *chemistryResult*, *testBar*, *materialCert* | P0; P2 payroll. OSHA silica and metal fume rules, air permits (unverified detail) | 770 (269 + 261 + 240) | 3 |
+| machineryBuilder | Custom machinery builder or automation integrator: special machines, conveyors, robot cells, installed and commissioned at the customer | 333249, 333999 | LLC, S corp | FIN INV BUY CRM PEOPLE DOCS WORK ASSET DESK +jobQuoting +productionPlanning +shopFloor +engineeringChanges +plantMaintenance +mfgCosting +materialFlow +productDevelopment +safety | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `business.workEffort`, `common.document` | *engineeringChange*, *drawingRevision*, *acceptanceTest*, *punchItem*, *commissioning* | P0; P2 payroll. Machinery safety (OSHA, ANSI B11, RIA R15.06 for robot cells, unverified detail) | 2,942 (1,516 + 1,426) | 2 |
+| panelBuilder | Control panel builder: industrial control and switchgear panels built to drawings, often with a UL 508A label | 335313, 335314 | LLC, S corp | FIN INV BUY CRM PEOPLE DOCS +jobQuoting +productionPlanning +quality +engineeringChanges +mfgCosting +qualitySystem +materialFlow | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.document` | *engineeringChange*, *drawingRevision*, *ul508aLabel*, *sccrCalculation* | P0; P2 payroll. UL 508A shop listing and label control (unverified detail) | 1,153 (449 + 704) | 2 |
+| specialtyVehicleBuilder | Builder of boats, trailers, truck bodies and vehicle upfits, built to order and sold direct or through dealers | 336612, 336212, 336214, 336211 | LLC, S corp | FIN INV BUY CRM PEOPLE SHOP DOCS WORK +productionPlanning +shopFloor +engineeringChanges +buildToOrder +mfgCosting +materialFlow +productDevelopment | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `business.order`, `common.asset` | *buildSheet*, *optionRule*, *hullOrVin*, *originCertificate*, *dealer*, *warrantyRegistration* | P0; P2 payroll. NHTSA manufacturer rules, VINs and recalls for trailers and bodies; USCG hull numbers and capacity labels for boats (unverified detail) | 3,058 (930 + 569 + 704 + 855) | 2 |
+| furnitureMaker | Furniture and cabinet maker (custom and small batch) | 337110, 337122 | sole, LLC, S corp | FIN INV BUY CRM SHOP WORK PEOPLE DOCS +jobQuoting +productionPlanning +proofing +mfgCosting +materialFlow | `business.product` (`component` as BOM), `business.inventory`, `manufacturing.routing`, `manufacturing.productionRun`, `business.project`, `business.order` | *cutList*, *sheetNest*, *finishSpec*, *installVisit* | P0; P2 payroll. TSCA Title VI formaldehyde, CPSC tip-over rule for clothing storage, CPSIA for children's furniture | unverified | 2 |
+| plasticsMolder | Plastics molder or fabricator: injection, extrusion, thermoforming and machined plastic parts to customer order | 326199, 326121 | LLC, S corp | FIN INV BUY CRM PEOPLE ASSET LOG +jobQuoting +productionPlanning +shopFloor +quality +toolingRegister +plantMaintenance +mfgCosting +qualitySystem +materialFlow +safety | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset`, `science.measurement` | *tool* (mold), *toolOwner*, *cycleCount*, *resinLot*, *processSheet*, *firstArticle* | P0; P2 payroll. ISO 9001 or IATF 16949 as customer demand; FDA for medical and food-contact parts (unverified detail) | 5,881 (5,546 + 335) | 2 |
+| foundry | Small metal foundry: iron, aluminium and bronze castings from customer patterns | 331511, 331524, 331529 | LLC, S corp, family | FIN INV BUY CRM PEOPLE ASSET LOG +jobQuoting +productionPlanning +shopFloor +quality +toolingRegister +meltLog +safety +plantMaintenance +mfgCosting +qualitySystem +materialFlow | `manufacturing.workCenter`, `manufacturing.routing`, `manufacturing.productionRun`, `manufacturing.qualityInspection`, `business.product` (`component` as BOM), `business.procurement`, `common.asset`, `science.measurement`, `science.sample` | *tool* (pattern, core box), *heat*, *chargeLine*, *chemistryResult*, *testBar*, *materialCert* | P0; P2 payroll. OSHA silica and metal fume rules, air permits (unverified detail) | 770 (269 + 261 + 240) | 3 |
 | countertopFabricator | Stone and quartz countertop fabricator: slab yard, templating, cutting and install | 327991 | sole, LLC, S corp | FIN CRM BOOK FIELD INV DOCS PEOPLE +estimating +slabYard | `business.inventory`, `business.workEffort`, `business.customerRelationship`, `common.place`, `common.document` | *slab*, *slabHold*, *remnant*, *templateVisit*, *layout*, *serviceVisit* (in *`business.fieldService`*) | P0; P2 payroll. OSHA respirable crystalline silica rule for engineered stone (unverified detail) | 2,163 (327991, all cut stone) | 2 |
-| sawmill | Sawmill and planing mill: logs bought by scale, sawn, dried and sold as graded lumber | 321113, 321912 | family, LLC, S corp | FIN INV CRM PEOPLE ASSET LOG SHOP +scaleTickets +productionPlanning +lumberTally +safety | `business.inventory`, `business.order`, `business.shipment`, `manufacturing.productionRun`, `common.asset` | *logDeck*, *scaleTicket*, *kilnCharge*, *lumberTally*, *grade*, *timberTract* | P0; P2 payroll. OSHA sawmill standard, grading agency stamps (unverified detail) | 3,399 (2,691 + 708) | 2 |
+| sawmill | Sawmill and planing mill: logs bought by scale, sawn, dried and sold as graded lumber | 321113, 321912 | family, LLC, S corp | FIN INV CRM PEOPLE ASSET LOG SHOP +scaleTickets +productionPlanning +lumberTally +safety +plantMaintenance | `business.inventory`, `business.order`, `business.shipment`, `manufacturing.productionRun`, `common.asset` | *logDeck*, *scaleTicket*, *kilnCharge*, *lumberTally*, *grade*, *timberTract* | P0; P2 payroll. OSHA sawmill standard, grading agency stamps (unverified detail) | 3,399 (2,691 + 708) | 2 |
 | printShop | Commercial print, sign and screen-print shop | 323111, 323113, 339950 | sole, LLC, S corp | FIN INV BUY CRM SHOP PEOPLE +jobQuoting +productionPlanning +proofing | `business.product`, `business.pricing`, `business.order`, `business.inventory`, `manufacturing.workCenter`, `manufacturing.productionRun`, `common.media` | *printSpec* (stock, size, colours, finishing), *proof*, *artFile*, *pressRun*, *installVisit* | P0; P2 payroll. Few: state sign permits for installers, copyright on artwork (warnings) | unverified | 2 |
 | smallBatchMaker | Small-batch consumer goods maker: soap, cosmetics, candles | 325611, 325620, 339999 | sole, LLC | FIN INV BUY SHOP POS CRM +formulation +traceability | `business.product`, `business.inventory`, `business.procurement`, `business.order`, `manufacturing.productionRun`, `science.chemistry.compound` | *formula*, *formulaLine*, *batchTicket*, *ingredientDeclaration*, *adverseEventReport*, *`business.inventory.inventoryLot`* | P0. MoCRA registration, product listing and adverse event records for cosmetics; true soap exempt; candle labelling (unverified) | unverified | 2 |
 
@@ -395,7 +396,7 @@ Models: `common.asset.asset`, `common.place.place`; missing *`refrigerantLog`*, 
 ### +safety
 Toolbox talks, job hazard analyses, inspections, incidents and the injury logs regulators require (OSHA 300, 300A, 301;
 MSHA Part 50). It builds on LOG. Users: logging, aggregateQuarry, solarInstaller, roofer, siteContractor,
-commercialBuilder; manufacturing as an option.
+commercialBuilder, machineShop, electronicsMaker, machineryBuilder, plasticsMolder, productManufacturer.
 
 Screens:
 - incidents — list report — pattern: list report
@@ -403,9 +404,13 @@ Screens:
 - toolbox talk sign-in — mobile task — pattern: mobile task
 - injury log and annual summary — report — pattern: report
 - training records — list report — has: `industry.publicSector.license.licenseList`
+- lockout/tagout procedures by machine — document view — pattern: document view
+- safety data sheets — library — has: `common.document.library`
+- environmental permits and reports — list report — pattern: list report
 
 Models: `common.event.event`, `common.event.participation`, `business.humanResources.employee`; missing
-*`common.compliance.incident`*, *`injuryCase`*, *`trainingRecord`*, *`hazardAnalysis`*. Injury cases hold health
+*`common.compliance.incident`*, *`injuryCase`*, *`trainingRecord`*, *`hazardAnalysis`*, *`lotoProcedure`*,
+*`environmentalPermit`*. Injury cases hold health
 details: P2 at least.
 
 ### +interconnection
@@ -424,7 +429,8 @@ missing *`siteSurvey`*, *`systemDesign`*, *`interconnectionApplication`*, *`ince
 
 ### +productionPlanning
 Work orders from sales orders or stock targets, material requirements from bills of materials, routings and a capacity
-schedule by work center. Users: machineShop, foodManufacturer, apparelMaker, furnitureMaker, printShop.
+schedule by work center. Users: machineShop, foodManufacturer, apparelMaker, furnitureMaker, printShop,
+productManufacturer and the other manufacturing rows that list it.
 
 Screens:
 - work orders — list report — has: `industry.manufacturing.productionRun.runList`
@@ -639,7 +645,7 @@ Models: `common.place`, `common.asset`, `business.workEffort`, `business.support
 ### +engineeringChanges
 Keeps a build-to-print shop's engineering: drawings and their revisions, engineering changes against a bill of
 materials, factory and site acceptance tests, and the punch list at commissioning. Users: `machineryBuilder`,
-`panelBuilder`, `specialtyVehicleBuilder`, `contractAssembler`.
+`panelBuilder`, `specialtyVehicleBuilder`, `contractAssembler`, `productManufacturer`.
 - drawings — document view — has: `common.document.library`
 - revision compare — document view — has: `common.document.compare`
 - engineering changes — kanban — missing
@@ -664,6 +670,73 @@ floor, serial or hull numbers and certificates of origin, dealer orders and warr
 
 Models: `business.product`, `business.order`, `common.asset`; missing *buildSheet*, *optionRule*, *hullOrVin*,
 *originCertificate*, *dealer*, *warrantyRegistration*.
+
+### +plantMaintenance
+Keeping the machines running: preventive maintenance by machine on hours or dates, work requests from the floor,
+spare parts for maintenance, and overall equipment effectiveness from availability, performance and quality. Users:
+`machineShop`, `electronicsMaker`, `machineryBuilder`, `plasticsMolder`, `foundry`, `sawmill`, `foodManufacturer`, `productManufacturer`.
+- preventive maintenance schedule — calendar — pattern: calendar
+- maintenance work requests — kanban — pattern: kanban
+- maintenance work order — mobile task — pattern: mobile task
+- spare parts — list report — pattern: list report
+- OEE by machine — dashboard — missing
+
+Models: `common.asset`, `manufacturing.workCenter` (downtimeEvent); missing *maintenancePlan*, *maintenanceRequest*,
+*maintenanceOrder*, *sparePart*, *oeeReading*.
+
+### +mfgCosting
+What a product costs to make: standard costs rolled up from the bill and routing, actual against standard variances by
+work order, work in progress value, overhead absorbed by machine or labour hour, and the cost of scrap. Users:
+`machineShop`, `foodManufacturer`, `electronicsMaker`, `machineryBuilder`, `panelBuilder`, `specialtyVehicleBuilder`, `furnitureMaker`, `plasticsMolder`, `foundry`, `productManufacturer`.
+- standard cost roll-up — hierarchy — missing
+- variances by work order — analytical list — pattern: analytical list
+- work in progress value — report — pattern: report
+- overhead rates by work center — list report — pattern: list report
+- cost of scrap — report — pattern: report
+
+Models: `business.accounting`, `manufacturing.productionRun`; missing *standardCost*, *costVariance*, *wipBalance*,
+*overheadRate*.
+
+### +qualitySystem
+Quality beyond the plant's own checks: corrective and preventive actions, incoming inspection, supplier corrective
+action requests and ratings, customer complaints and returns, ISO 9001 document control and internal audits, and the
+training matrix. Users: `machineShop`, `foodManufacturer`, `electronicsMaker`, `dentalLab`, `panelBuilder`, `plasticsMolder`, `foundry`, `productManufacturer`.
+- corrective and preventive actions — kanban — pattern: kanban
+- incoming inspection — worklist — pattern: worklist
+- supplier corrective action requests — list report — pattern: list report
+- supplier ratings — report — has: `business.procurement.supplierScorecard`
+- customer complaints and returns — worklist — pattern: worklist
+- controlled documents — library — has: `common.document.library`
+- internal audits — checklist — pattern: checklist
+- training matrix — matrix — missing
+
+Models: `manufacturing.qualityInspection`, `common.document`; missing *correctiveAction*, *incomingInspection*,
+*supplierCorrectiveAction*, *customerComplaint*, *internalAudit*, *trainingRequirement*.
+
+### +materialFlow
+Material where it is needed: the MRP run with suggested orders, outside processing sent out and tracked back,
+kanban bins replenished on the floor, consignment stock at customers, and supplier delivery schedules. Users:
+`machineShop`, `foodManufacturer`, `electronicsMaker`, `machineryBuilder`, `panelBuilder`, `specialtyVehicleBuilder`, `furnitureMaker`, `plasticsMolder`, `foundry`, `productManufacturer`.
+- MRP run and suggested orders — worklist — missing
+- outside processing out and back — kanban — pattern: kanban
+- kanban bins — card list — pattern: card list
+- consignment stock at customers — list report — pattern: list report
+- supplier delivery schedules — calendar — pattern: calendar
+
+Models: `business.procurement`, `business.inventory`; missing *mrpSuggestion*, *outsideProcessingOrder*,
+*kanbanBin*, *consignmentStock*, *deliverySchedule*.
+
+### +productDevelopment
+New products and what they must comply with: new product introduction through stage gates, item revisions with
+effective dates, product compliance declarations (RoHS, REACH, UL, Prop 65, country of origin) and product labels.
+Users: `electronicsMaker`, `machineryBuilder`, `specialtyVehicleBuilder`, `productManufacturer`.
+- new product introductions by stage gate — kanban — pattern: kanban
+- item revisions with effective dates — list report — pattern: list report
+- compliance declarations by product — matrix — missing
+- product labels — document view — pattern: document view
+
+Models: `business.product`, `common.document`; missing *productProject*, *stageGate*, *productRevision*,
+*complianceDeclaration*, *productLabel*.
 
 ### +toolingRegister
 Keeps the tools a molder or foundry runs: molds, dies, patterns and core boxes, who owns each, where it is, its cycle
@@ -781,6 +854,11 @@ Models: `business.order.order`, `business.order.orderLine`, `business.product.pr
 *dayOldMarkdown*.
 
 ## Notes
+- A manufacturing company (2026-12-13) is `productManufacturer`, in Equipment builders: it sells through
+  `+wholesaleOrders` and `+warehouseOps`, plans and builds in `+productionPlanning` and `+shopFloor`, keeps
+  machines and OEE in `+plantMaintenance`, costs in `+mfgCosting`, quality beyond inspection in `+qualitySystem`,
+  material in `+materialFlow`, products and compliance in `+productDevelopment`, and plant safety in `+safety`.
+  The other manufacturing rows take the new apps that fit them.
 - A construction company (2026-12-12) keeps the site record in `+jobsite` (daily log, photos, inspections, punch
   list, lookahead, minutes), logs change orders in `+jobCosting`, manages subs in `+subcontractors`, files certified
   payroll and bonds in `+publicWorks`, and hands over in `+closeout`.

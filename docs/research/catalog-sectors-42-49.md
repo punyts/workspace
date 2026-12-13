@@ -442,7 +442,7 @@ Models: `business.shipment`; missing *flatbedLoad*, *bundleTag*, *billOfLading*,
 The B2B order desk: customer price lists and contracts, credit limits and holds, orders by phone, rep or portal,
 standing orders, backorders and substitutions, quotes, rebates, a customer reorder portal and statements. Users:
 foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, consumerGoodsWholesaler, importExportTrader,
-steelServiceCenter.
+steelServiceCenter, productManufacturer.
 
 Screens:
 - order entry — transaction entry — pattern: transaction entry
@@ -462,7 +462,8 @@ Models: `business.order.order`, `orderLine`, `business.pricing.priceList`, `pric
 ### +warehouseOps
 Receiving against orders and advance ship notices, putaway to bins, replenishment, pick waves, packing and shipping,
 cycle counts, lots and serials on scanner screens; for a 3PL, client accounts with storage and handling charges.
-Users: foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, steelServiceCenter, warehouse3pl,
+Users: foodDistributor, durableGoodsDistributor, medicalSupplyDistributor, steelServiceCenter, productManufacturer,
+warehouse3pl,
 onlineStore (larger).
 
 Screens:

@@ -61,7 +61,7 @@ const VERTICALS = {
     'Food and drink makers': ['brewery', 'craftDistillery', 'foodManufacturer', 'retailBakery', 'smallBatchMaker'],
     'Job shops': ['machineShop', 'electronicsMaker', 'dentalLab', 'printShop', 'furnitureMaker', 'apparelMaker'],
     'Materials plants': ['plasticsMolder', 'foundry', 'sawmill', 'countertopFabricator'],
-    'Equipment builders': ['machineryBuilder', 'panelBuilder', 'specialtyVehicleBuilder', 'contractAssembler'],
+    'Equipment builders': ['machineryBuilder', 'panelBuilder', 'specialtyVehicleBuilder', 'contractAssembler', 'productManufacturer'],
     'Extraction': ['aggregateQuarry', 'oilGasOperator'],
     'Utilities': ['waterUtility', 'electricCoop'],
     'Online selling': ['onlineStore'],
