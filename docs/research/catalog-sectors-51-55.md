@@ -24,6 +24,7 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `itServicesMsp` | IT services and managed service provider: supports client devices and networks on contract | 541512, 541513, 541519 | solo small ent | DESK FIELD ASSET SUBS FIN CRM WORK PEOPLE DOCS INV +managedServices | `business.support`, `common.asset`, `business.subscription`, `business.workEffort`, `common.agreement` | managedDevice, monitoringAlert, serviceContract (block hours), slaPolicy, credentialEntry | P2 (holds client admin credentials; clients' own Safeguards Rule vendor oversight) | 58,113 (541512) | 2 |
 | `webAgency` | Web and digital agency or dev shop: builds sites and apps for clients by project or retainer | 541511, 541430 | solo small | CRM WORK DOCS FIN PEOPLE DESK SUBS +engagements | `industry.professionalServices` (engagement, rateCard, utilization), `business.project`, `business.workEffort`, `business.invoice` | proposal (salesQuote), changeRequest, retainer, hostingPlan | P0 | 68,051 (541511) | 1 |
 | `publisher` | Publisher of a newspaper, magazine, newsletter or books, print or online | 511110, 511120, 511130, 519130 (2022: 513110–513130, 516210) | solo small np ent | FIN CRM SUBS SHOP MKT MAIL DOCS WORK PEOPLE +editorial | `science.publication`, `common.document`, `business.subscription`, `business.marketing`, `common.media` | issue, contentItem, contributorPayment, rightsGrant, adInsertion, royaltyStatement | P1 (subscriber data, automatic renewal laws, CAN-SPAM; COPPA if aimed at children) | 21,830 (four codes) | 2 |
+| `radioStation` | Small radio station: local programming paid for by advertising, with on-air ad logs and an FCC public file | 515112 | small ent | FIN CRM PEOPLE DOCS MKT +adTraffic | `business.customerRelationship`, `business.order`, `business.invoice`, `common.document`, `industry.media` | adOrder, spotSchedule, airLog, makeGood, affidavit, publicFileItem | P1 (advertiser accounts). FCC licence, online public inspection file, political ad rules, EAS tests (unverified detail) | 3,944 (CBP 2023 via aggregator) | 3 |
 | `mediaProducer` | Podcast, video or film producer and recording studio: makes shows for clients or its own channel | 512110, 512240 (2022 podcasting: 516210, unverified) | solo small | FIN CRM WORK DOCS PEOPLE MKT BOOK +production | `common.media`, `common.event`, `business.project`, `common.agreement` | show, episode, shoot, callSheet, talentRelease, sponsorship, distributionTarget | P0 (talent releases; P1 with real data) | 17,366 (512110); 2,131 (512240) | 2 |
 | `photoStudio` | Photographer or videographer studio: sessions, contracts, proofing galleries and print sales | 541921, 541922 | solo small | BOOK CRM DOCS FIN SHOP MKT +clientGallery | `common.media`, `common.agreement`, `business.order`, `business.product` | sessionPackage, proofSelection, galleryAccess, modelRelease | P0 (model releases; minors flag on images) | 16,504 (two codes) | 2 |
 | `internetServiceProvider` | Small or rural internet service provider (fiber, cable or fixed wireless) | 517311, 517919 (2022: 517111, 517112, 517810) | small ent | FIN CRM SUBS DESK FIELD ASSET INV +network | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.shipment` | serviceAddress, coverageArea, cpeDevice, ipAssignment, outage | P1 (FCC broadband labels and data collection filings; CPNI rules only if it sells voice, see Notes; CALEA, unverified) | small ISPs unverified; 28,618 (517311, all wired carriers) | 3 |
@@ -34,10 +35,12 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `bookkeepingTaxFirm` | Bookkeeping, payroll and tax preparation firm: monthly books and yearly returns for clients | 541213, 541219, 541214 | solo small | FIN CRM DOCS DESK SUBS WORK MAIL +practice | `industry.professionalServices.engagement`, `business.workEffort`, `common.document`, `common.agreement`, `business.subscription` | recurringJob, documentRequest, taxReturnJob, efileSubmission, disclosureConsent | P2 (FTC Safeguards Rule written security plan, IRC 7216 consent, PTIN) | 76,461 (541213, 541219); 5,556 (541214) | 2 |
 | `cpaFirm` | Accounting (CPA) firm: audits, reviews, tax and advisory work | 541211 | solo small ent | FIN CRM DOCS WORK PEOPLE MAIL SUBS +practice +engagements | `industry.professionalServices`, `business.workEffort`, `common.document`, `business.accounting` (client trial balances) | workpaper, pbcRequest, independenceConfirmation, reviewSignOff, cpeCredit | P2 (AICPA independence, state board licensing, peer review and CPE, Safeguards Rule, IRC 7216) | 55,052 | 2 |
 | `communityLender` | Credit union or community lender (records): member accounts, loan applications and servicing | 522130, 522291 | small np ent | FIN CRM DOCS DESK LOG MKT +loanOrigination +loanServicing | `industry.finance.account`, `industry.finance.transaction`, `business.payment` | loanApplication, loan, amortizationLine, collateral, adverseActionNotice, delinquencyEvent | P2 (GLBA, FCRA, ECOA and Reg B, TILA, BSA/AML, NCUA or state exams) | 19,605 (522130); 12,106 (522291) | 3 |
+| `pawnShop` | Pawn shop: loans secured by goods, forfeited items sold over the counter and online | 522298, 459510 | small ent | FIN INV POS CRM PEOPLE +usedGoods +firearmsBook +pawnLoans | `business.inventory`, `retail.pointOfSale`, `business.customerRelationship`, `business.payment` | pawnLoan, pledgedItem, loanExtension, forfeiture, policeHold, customerIdRecord | P2 (customer identity records; state pawn lending law, police reporting, ATF for firearms, unverified detail) | unverified (part of 522298, no count found) | 2 |
 | `mortgageBroker` | Mortgage broker: takes applications, shops lenders, manages conditions to closing | 522310 | solo small | CRM DOCS MAIL LOG FIN MKT +loanOrigination | `business.customerRelationship`, `common.agreement`, `common.document` | loanApplication, loanCondition, rateLock, lenderSubmission, disclosureEvent, compensationPlan | P2 (SAFE Act NMLS licensing, TRID timing, FCRA, ECOA, Safeguards Rule; HMDA by volume) | 9,792 | 2 |
 | `realEstateBrokerage` | Real estate brokerage: agents list and sell property, the broker supervises deals and splits commission | 531210 | solo small ent | CRM MKT DOCS FIN MAIL LOG BOOK +listings +trust | `industry.realEstate.listing`, `industry.realEstate.property`, `business.customerRelationship`, `common.agreement` | realEstateTransaction, offer, commissionSplit, earnestMoneyDeposit, agentLicense | P2 if it holds earnest money (state trust rules); otherwise P1 (fair housing advertising, RESPA section 8, TCPA) | 163,894 | 1 |
 | `propertyManager` | Property manager for owners: leases, rent, maintenance and owner statements | 531311, 531312 | small ent | FIN CRM WORK DOCS FIELD DESK +leasing +owners +trust | `industry.realEstate` (all four), `business.invoice`, `business.payment`, `business.procurement` (supplier), `business.accounting` | rentalApplication, screeningResult, securityDeposit, managementAgreement, ownerStatement, ownerDistribution, unitInspection, leaseNotice | P2 (FCRA adverse action, deposits by state, fair housing, trust accounts) | 60,818 (531311, unverified secondary) | 2 |
 | `landlord` | Individual landlord with a few units: the property manager at solo scale, with no owners app | 531110 | solo small household | FIN DOCS MAIL +leasing | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.realEstate.maintenance`, `business.payment` | rentalApplication, securityDeposit, leaseNotice | P1 (FCRA when screening, deposit rules by state) | 74,459 (531110, employer only) | 1 |
+| `franchisor` | Franchisor: licenses a brand and system to franchisees, collects royalties and ad fund fees, and supports openings | 533110 | small ent | FIN CRM DOCS PEOPLE MAIL DESK +franchiseNetwork | `business.customerRelationship`, `common.agreement`, `common.document`, `common.place`, `business.invoice` | franchisee, territory, royaltyReport, adFundContribution, openingChecklist, disclosureDocument, fieldVisit | P1 (franchisee financial reports). FTC Franchise Rule disclosure, state registration (unverified detail) | 2,701 (533110, all lessors of intangible assets) | 2 |
 | `selfStorage` | Self-storage facility: unit rentals, auto-pay, gate access, lien sales | 531130 | small ent | FIN CRM POS DOCS SUBS ASSET +spaceRentals | `industry.realEstate.property` (unit), `industry.realEstate.lease`, `common.place`, `business.subscription` | accessCredential, lienNotice, lienSale, protectionPlan | P1 (state self-storage lien laws: notice content, delivery and sale timing; PCI) | 18,564 | 2 |
 | `coworkingSpace` | Coworking space: desk and office memberships, meeting-room bookings | 531120 | small | SUBS BOOK CRM FIN DESK DOCS POS +spaceRentals | `business.subscription`, `common.place`, `common.membership`, `industry.realEstate.property` | spaceReservation, accessCredential, guestPass | P0 | unverified (inside 34,559 for 531120) | 2 |
 | `equipmentRental` | Equipment, tool and party rental: rental contracts, availability, delivery and returns | 532412, 532490, 532310, 532289 | solo small ent | FIN CRM INV ASSET FIELD DOCS POS SHOP +rentals | `common.asset`, `business.order`, `business.pricing`, `business.shipment`, `science.instrument` (booking) | rentalContract, rentalLine, assetReservation, conditionReport, rentalDeposit | P0 (PCI; ID copies sensitive) | 23,789 (four codes) | 2 |
@@ -58,7 +61,7 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `vetClinic` | Veterinary clinic: appointments, patient records, treatments, pharmacy and controlled drugs | 541940 | solo small ent | FIN INV POS CRM PEOPLE BOOK LOG DOCS MAIL +vetChart | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `personal.pets`, `personal.health`, `business.inventory` | animalPatient, soapNote, prescription, controlledSubstanceEntry, vaccineCertificate, treatmentEstimate | P1 (DEA records and biennial inventory, state records retention; not HIPAA) | 34,296 | 2 |
 | `holdingCompany` | Holding company with subsidiaries: entities, ownership, intercompany and consolidated statements | 551112, 551114 | small ent | FIN PEOPLE DOCS +consolidation | `business.accounting`, `common.party` (partyRelationship, enterpriseParty), `universal.quantity` (exchangeRate), `business.budget` | legalEntity, ownershipStake, intercompanyTransaction, eliminationRule, consolidationRun, allocationRule | P1 | 6,582 (551112); 42,331 (551114) | 2 |
 
-37 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
+40 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
 already holds `industry.professionalServices` and `industry.realEstate`, and they run on P0 or P1 (the brokerage holding
 earnest money needs `+trust` and P2). The law firm, property manager, insurance agency and tax firms are common and well
@@ -231,6 +234,43 @@ licenses in and out, wafer and die lots received, and bring-up and test results.
 
 Models: `business.project`, `common.agreement`, `common.document`, `science.measurement`; missing tapeout,
 shuttleBooking, ipLicence, waferLot, bringUpResult.
+
+### +adTraffic
+Sells and schedules a station's advertising: ad orders, the spot schedule, the on-air log, make-goods for missed spots, affidavits sent with invoices, and the public file. Users: `radioStation`.
+- ad orders — list report — has: `business.order.ordersBoard`
+- spot schedule — calendar — missing
+- on-air log — list report — missing
+- make-goods — worklist — missing
+- affidavits — document view — missing
+- public file — document view — has: `common.document.library`
+
+Models: `business.order`, `business.invoice`, `common.document`; missing adOrder, spotSchedule, airLog, makeGood,
+affidavit, publicFileItem.
+
+### +pawnLoans
+Runs pawn loans: the pledged item and the loan, interest and extensions, forfeits moved to sale stock, police hold reports and the customer identity record. Users: `pawnShop`.
+- new pawn — transaction entry — missing
+- loans due — worklist — missing
+- loan page — object page — pattern: objectPage
+- forfeits to stock — list report — has: `business.inventory.stockList`
+- police holds and reports — list report — missing
+- customer identity records — list report — missing
+
+Models: `business.inventory`, `business.payment`, `business.customerRelationship`; missing pawnLoan, pledgedItem,
+loanExtension, forfeiture, policeHold, customerIdRecord.
+
+### +franchiseNetwork
+Runs a franchise system: franchisees and territories, royalty and ad fund reports, opening checklists, disclosure documents and renewals, and field visits. Users: `franchisor`.
+- franchisees — list report — missing
+- territories — map — has: `common.place.placeMap`
+- royalty reports — list report — missing
+- openings — task list — has: `business.workEffort.taskBoard`
+- agreements and renewals — calendar — has: `common.agreement.renewalCalendar`
+- disclosure documents — document view — has: `common.document.library`
+- field visits — list report — missing
+
+Models: `common.agreement`, `common.place`, `common.document`; missing franchisee, territory, royaltyReport,
+adFundContribution, openingChecklist, disclosureDocument, fieldVisit.
 
 ### +policyAdmin
 Agency management: clients and households, policies across carriers, quotes marketed to carriers, renewals,
@@ -652,6 +692,8 @@ microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate
   business and wholesale circuits, which brings the CPNI records above.
 
 ## Sources
+- VantaInsights pages for 515112, 522298 and 533110 (secondary, Census County Business Patterns 2023 where shown),
+  fetched 2026-12-12; the 522298 page lists pawnshops but gives no count.
 - Establishment counts: VantaInsights industry pages, each citing US Census County Business Patterns 2023
   (secondary; one page is marked AI-drafted), fetched 2026-12-12 at `https://vantainsights.com/industry/<code>.md` for
   511110, 511120, 511130, 511210, 512110, 512240, 517311, 517919, 518210, 519130, 517312, 541330, 522110, 522130, 522291, 522310,

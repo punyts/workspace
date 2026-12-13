@@ -21,8 +21,10 @@ tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale b
 | pestControl | pest control | 561710 | sole, LLC, S corp | FIN CRM PEOPLE FIELD SUBS INV DOCS LOG +chemicalApplications | `business.subscription`, `business.inventory`, `common.agreement`, `common.place`, `business.workEffort` | fieldService, chemicalApplication, trap/bait station, termite bond (agreement subtype) | P0; P2 with payroll; FIFRA applicator records (40 CFR 171), state use records | 17,606 | 1 |
 | poolService | pool and spa cleaning | 561790 | sole, LLC | FIN CRM FIELD SUBS INV LOG +chemicalApplications | `business.subscription`, `common.place`, `business.inventory`, `common.asset` | fieldService, waterReading (common.compliance reading), equipment on site | P0 | 20,997 (561790, all other building services; pool share unverified) | 2 |
 | securityGuard | security guard and patrol company | 561612 | LLC, corp | FIN CRM PEOPLE FIELD DOCS LOG +guardTour | `business.humanResources`, `business.payroll`, `common.place`, `common.agreement`, `business.invoice` | shift, post, postOrder, checkpoint, tourScan, incidentReport, credential | P2: guard licences, background checks, I-9 | 17,262 | 2 |
+| alarmCompany | Alarm installer and monitoring company: intrusion, fire and camera systems installed and monitored for a monthly fee | 561621 | LLC, S corp | FIN CRM SUBS FIELD DESK INV PEOPLE +alarmMonitoring | `business.subscription`, `business.customerRelationship`, `common.asset`, `common.place`, `business.workEffort` | monitoredAccount, zone, signal, dispatchCall, alarmPermit, callList | P2 (premises access codes and call lists). State alarm licences, city false-alarm permits and fines (unverified detail) | 7,151 (CBP 2023 via aggregator) | 2 |
 | staffingAgency | temporary staffing and placement | 561320, 561311 | LLC, corp | FIN CRM PEOPLE DOCS MAIL +staffing | `business.customerRelationship`, `business.humanResources`, `business.payroll`, `business.workEffort`, `industry.professionalServices.rateCard` | jobOrder, candidate, submission, placement, assignment timesheet, bill/pay rate | P2: SSNs, I-9, FCRA background checks, E-Verify | 97,214 + 27,264 | 2 |
 | callCenter | call center and telephone answering service | 561422, 561421 | LLC, corp | FIN CRM PEOPLE DESK MAIL +contactCenter | `business.support`, `common.communication`, `business.customerRelationship`, `business.subscription` | callRecord, campaign, script, disposition, qaScore, clientAccount | P1: TCPA, call recording consent; P4 for medical answering | 12,350 + 3,270 | 2 |
+| collectionAgency | Collection agency: collects overdue consumer and business debts for creditors on contingency | 561440 | LLC, corp | FIN CRM PEOPLE DESK MAIL DOCS +contactCenter +debtCollection | `business.customerRelationship`, `business.payment`, `common.agreement`, `common.document` | placement, debtorAccount, contactAttempt, dispute, paymentPlan, remittance | P2 (debtor financial records). FDCPA and Regulation F contact rules, state collection licences (unverified detail) | 2,877 (CBP 2023 via aggregator) | 3 |
 | contractPackager | Contract packager and kitter: packs, labels and assembles kits and displays for brands, with their materials | 561910 | LLC, S corp | FIN INV BUY CRM PEOPLE LOG +warehouseOps +productionPlanning +traceability +kitting | `business.inventory`, `business.product`, `business.order`, `business.shipment`, `manufacturing.productionRun` | client, clientMaterial, kitBom, packJob, unitCharge, labourStandard | P0; P2 payroll. FDA registration and lot records for food, drug and cosmetic packing (unverified per client) | 1,972 (CBP 2023 via aggregator) | 2 |
 | travelAgency | travel agency and tour operator | 561510, 561520 | sole, LLC | FIN CRM DOCS MAIL MKT +travelBooking | `industry.travel.reservation`, `industry.travel.fare`, `business.customerRelationship`, `business.invoice` | trip itinerary, supplierBooking, commission, traveller documents | P1: passport numbers sensitive, PCI, seller of travel registration (CA, FL, WA, HI) | 13,523 + 3,480 | 2 |
 | eventPlanner | event and wedding planner | 561920 | sole, LLC | FIN CRM WORK DOCS BOOK MAIL +eventPlanning | `common.event`, `business.project`, `business.budget`, `common.agreement`, `business.procurement` | vendorBooking, runOfShow, guest, seatingTable | P0 | 8,006 (561920; planners also coded 812990, unverified) | 2 |
@@ -381,6 +383,31 @@ pack jobs on the lines, labour against standards and the per-unit charges billed
 Models: `business.product`, `business.inventory`, `manufacturing.productionRun`; missing client, clientMaterial,
 kitBom, packJob, unitCharge, labourStandard.
 
+### +alarmMonitoring
+Monitors alarm systems: monitored accounts with zones and call lists, the signal queue, calls to the owner and dispatch to police or fire, false-alarm permits and monitoring contracts. Users: `alarmCompany`.
+- signal queue — worklist — missing
+- account page — object page — pattern: objectPage
+- zones and devices — list report — has: `common.asset.register`
+- call lists — list report — missing
+- monitored sites — map — has: `common.place.placeMap`
+- alarm permits — list report — has: `industry.publicSector.license.licenseList`
+- monitoring contracts — list report — has: `business.subscription.subscriptionsList`
+
+Models: `business.subscription`, `common.asset`, `common.place`; missing monitoredAccount, zone, signal, dispatchCall,
+alarmPermit, callList.
+
+### +debtCollection
+Works a collection agency's placements: accounts placed by each creditor, contact attempts within the allowed limits, disputes and validation notices, payment plans and remittances to creditors. Users: `collectionAgency`.
+- placements — import — missing
+- accounts to work — worklist — missing
+- account page — object page — pattern: objectPage
+- disputes and validation — kanban — missing
+- payment plans — list report — missing
+- remittances by creditor — report — missing
+
+Models: `business.customerRelationship`, `business.payment`, `common.agreement`; missing placement, debtorAccount,
+contactAttempt, dispute, paymentPlan, remittance.
+
 ## Notes
 - Placed elsewhere: pharmacy (456110, 62,507 establishments, sector 44-45; P4 with DEA and state board rules) belongs to
   the retail sector's catalog and would reuse +patientChart and +claimsBilling; summer camps are 721214 (sector 72) and
@@ -411,6 +438,7 @@ kitBom, packJob, unitCharge, labourStandard.
   never keys.
 
 ## Sources
+- VantaInsights, 561621 and 561440 pages citing Census County Business Patterns 2023 (secondary), fetched 2026-12-12.
 - VantaInsights, 561910 page citing Census County Business Patterns 2023 (secondary, for `contractPackager` only), fetched
   2026-12-12: https://vantainsights.com/industry/561910.md
 - BLS QCEW open data API, 2024 annual averages by industry, US private: `https://data.bls.gov/cew/data/api/2024/a/industry/<naics>.csv` (queried 2026-12-12 for every code above).

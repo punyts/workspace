@@ -29,9 +29,11 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | convenienceStore | Convenience store with or without fuel pumps | 445131, 457110, 457120 | sole, LLC, S corp | FIN INV BUY POS CRM PEOPLE LOG +fuelSite | `retail.pointOfSale`, `retail.loyalty`, `business.product`, `business.inventory`, `business.procurement`, `common.asset` | *fuelTank*, *tankReading*, *fuelDelivery*, *pumpPrice*, *ageCheck*, *lotteryPack* | P0; P2 payroll. Tobacco 21, alcohol licence, EPA underground tank rules (40 CFR 280), lottery | 145,703 | 2 |
 | liquorStore | Beer, wine and spirits shop | 445320 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE LOG | `retail`, `business.product`, `business.inventory`, `business.procurement`, `business.pricing` | *ageCheck*, *caseDiscount*, *allocation* (limited bottles) | P0; P2 payroll. State licensing and three-tier rules, age checks at sale and delivery | 33,956 | 2 |
 | pharmacy | Independent community pharmacy with a front store | 456110 | LLC, S corp | FIN INV BUY POS CRM PEOPLE LOG DOCS +pharmacyDispensing | `retail.pointOfSale`, `healthcare.patient`, `healthcare.claim`, `business.inventory`, `business.procurement` | *prescription*, *fill*, *drugProduct* (NDC), *controlledSubstanceEntry*, *payerPlan*, *remittance* | P4. HIPAA, DEA records (21 CFR 1304), state PDMP, DSCSA, state board of pharmacy | 64,369 | 3 |
+| dmeSupplier | Home medical equipment supplier: wheelchairs, beds, oxygen and supplies sold or rented to patients and billed to insurers | 456199 (2017: 446199), 532283 | LLC, S corp | FIN INV CRM PEOPLE DESK FIELD +claimsBilling +medicalRentals | `business.inventory`, `common.asset`, `business.invoice`, `business.customerRelationship`, `industry.healthcare` | *patientRental*, *prescriptionOrder*, *certificateOfNeed*, *rentalBilling*, *deliverySetup*, *equipmentService* | P3 (patient health records; HIPAA). Medicare supplier standards and accreditation (unverified detail) | 1,998 (532283) and a part of 446199's 10,170 (CBP 2023 via aggregator) | 2 |
 | florist | Florist with walk-in sales, deliveries and event work | 459310 | sole, LLC | FIN INV BUY POS SHOP CRM PEOPLE WORK +dispatch +freshDepartment | `retail`, `business.product`, `business.inventory`, `business.shipment`, `business.project` | *`business.inventory.inventoryLot`* (stems), *recipe* (arrangement), *stop*, *wireOrder*, *occasionReminder* | P0; P2 payroll | 12,476 | 2 |
 | jewelryStore | Jewelry and watch shop with repairs, custom work and gold buying | 458310 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE +repairTicket +usedGoods | `retail`, `business.product`, `business.inventory`, `business.workEffort` | *serialItem*, *appraisal*, *layaway*, *metalPurchase*, *sellerIdRecord* | P1; P2 payroll. FinCEN AML programme for dealers in precious metals (31 CFR 1027), secondhand dealer laws, PCI | 20,163 | 2 |
 | hardwareStore | Hardware store or small home center with trade accounts, key cutting and tool rental | 444140, 444110 | sole, LLC, S corp, coop member | FIN INV BUY POS SHOP CRM PEOPLE +rentalCounter | `retail`, `business.product`, `business.pricing`, `business.inventory`, `business.procurement`, `business.invoice` | *houseAccount*, *giftCard*, *rentalItem*, *rentalContract*, *specialOrder* | P0; P2 payroll. PCI, nexus | 24,945 | 1 |
+| lumberYard | Lumber yard or building supply dealer selling to contractors on account, with yard deliveries | 444190, 444110 (2022: 444180, 444110) | LLC, S corp, family | FIN INV BUY POS CRM SHOP PEOPLE LOG +dispatch +materialTakeoff | `retail.pointOfSale`, `business.inventory`, `business.order`, `business.pricing`, `business.customerRelationship`, `business.shipment` | *jobAccount*, *takeoff*, *specialOrder*, *deliveryTicket*, *creditLimit*, *lienNotice* | P0; P2 payroll. Mechanics' lien notice rules for suppliers (unverified by state) | 32,567 (26,733 + 5,834, CBP 2023 via aggregator, not QCEW) | 2 |
 | gardenCenter | Nursery and garden center, often with delivery and planting | 444240 | sole, LLC | FIN INV BUY POS SHOP CRM PEOPLE +dispatch | `retail`, `business.product`, `business.inventory`, `business.shipment`, `agriculture.crop` | *`business.inventory.inventoryLot`* (plants), *plantLoss*, *seasonalBuy*, *stop* | P0; P2 payroll. State licence to sell restricted-use pesticides (unverified per state) | 13,832 | 2 |
 | furnitureStore | Furniture or mattress store with special orders and delivery | 449110 | sole, LLC, S corp | FIN INV BUY POS SHOP CRM PEOPLE +dispatch | `retail`, `business.product`, `business.order`, `business.inventory`, `business.shipment`, `business.support` | *specialOrder*, *customerDeposit*, *stop*, *serviceClaim* | P0; P2 payroll. Financing is referred to a lender; holding credit applications would make it P2 | 23,161 | 2 |
 | electronicsStore | Electronics, phone and computer store with repair and trade-in | 449210 (811210 for repair only) | sole, LLC | FIN INV BUY POS SHOP CRM PEOPLE +repairTicket +usedGoods | `retail`, `business.product`, `business.inventory`, `business.workEffort` | *serialItem* (IMEI), *deviceTradeIn*, *sellerIdRecord*, *warranty* | P1; P2 payroll. Secondhand dealer laws for device buyback, customer data on repaired devices | 43,515 (includes appliance stores) | 2 |
@@ -60,6 +62,8 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | ferryOperator | Small ferry or water taxi: scheduled sailings for passengers and vehicles | 483114, 483212 | LLC, S corp, district | FIN POS CRM PEOPLE ASSET LOG DOCS +sailings +fleetCompliance | `travel.carrier`, `travel.reservation`, `travel.fare`, `common.asset`, `business.invoice` | *sailing*, *vesselDeck*, *passengerManifest*, *crewCredential*, *vesselInspection* | P1 (passenger names on manifests); USCG inspection, crew credentials and drug testing (unverified detail) | 496 (197 + 299, CBP 2023 via aggregator, not QCEW) | 3 |
 | schoolBusContractor | School bus and student transport contractor | 485410 | LLC, S corp, C corp | FIN PEOPLE ASSET LOG +busRoutes +fleetCompliance | `travel.route`, `education.student`, `education.enrolment`, `common.asset` | *routeStop*, *rider*, *routeRun*, *districtContract*, *preTripInspection* | P2. Student records under the district's FERPA terms (minors), CDL drug testing, state school bus rules | 4,214 (includes employee buses) | 3 |
 | airCharter | Air charter and air taxi operator, with FBO services | 481211, 481219 (488119 FBO) | LLC, S corp | FIN CRM PEOPLE ASSET LOG DOCS +flightOps +charterBooking | `travel.carrier`, `travel.reservation`, `common.asset` | *aircraft*, *flightLeg*, *crewDutyPeriod*, *maintenanceItem*, *squawk*, *flightRelease* | P2. FAA Part 135 duty and maintenance records, 14 CFR 120 drug testing, pilot medicals | 4,042 | 3 |
+| aviationServices | Airport services operator (fixed-base operator): fuel, hangars and tie-downs, ramp services and a crew lounge | 488119, 488190 | LLC, S corp, district | FIN POS CRM PEOPLE ASSET INV LOG +fboDesk | `common.asset`, `business.inventory`, `retail.pointOfSale`, `realEstate.lease`, `common.place` | *aircraft* (tail number), *fuelOrder*, *hangarLease*, *rampService*, *arrival* | P0; P2 payroll. FAA fuel quality checks and airport sponsor rules (unverified detail) | 6,610 (2,373 + 4,237, CBP 2023 via aggregator) | 3 |
+| nemtProvider | Non-emergency medical transport: wheelchair and ambulatory rides to appointments, mostly booked by Medicaid trip brokers | 485991 | LLC, S corp | FIN PEOPLE ASSET LOG DESK +rideDispatch +fleetCompliance +brokerTrips | `travel.carrier`, `common.asset`, `common.place`, `business.invoice` | *brokerTrip*, *eligibility*, *tripLog*, *riderSignature*, *brokerInvoice* | P3 (rider health details; HIPAA as a broker's business associate, unverified). State Medicaid provider enrolment (unverified detail) | 3,920 (485991, all special needs transport) | 2 |
 | marina | Marina with slips, dry storage, fuel dock, rentals and boat service | 713930 | sole, LLC, S corp | FIN POS CRM PEOPLE ASSET BOOK DOCS +slipRentals +rentalCounter +repairTicket | `retail.pointOfSale`, `realEstate.lease`, `common.place`, `common.asset`, `software.betaProgram` (waitlist) | *slip*, *vessel*, *slipContract*, *launchRequest*, *utilityReading* | P0; P2 payroll. Fuel dock spill rules, marina lien laws (unverified detail) | 4,035 | 3 |
 
 ## Industry apps
@@ -546,6 +550,53 @@ space, the passenger manifest, crew on each sailing and vessel inspections. User
 Models: `travel.carrier`, `travel.reservation`, `travel.fare`, `common.asset`; missing *sailing*, *vesselDeck*,
 *passengerManifest*, *crewCredential*, *vesselInspection*.
 
+### +materialTakeoff
+Sells to contractors on account: material lists priced from plans, job accounts with credit limits, special orders, and delivery tickets for the yard trucks. Users: `lumberYard`.
+- takeoff quote — transaction entry — missing
+- job accounts — list report — missing
+- special orders — kanban — has: `business.order.ordersBoard`
+- delivery tickets — list report — has: `business.shipment.pickPackList`
+- yard deliveries — map — has: `business.shipment.deliveryMap`
+- lien notices — list report — missing
+
+Models: `business.order`, `business.pricing`, `business.shipment`; missing *jobAccount*, *takeoff*, *specialOrder*,
+*deliveryTicket*, *lienNotice*.
+
+### +medicalRentals
+Runs home medical equipment for patients: prescriptions and certificates of need, rentals billed month by month, deliveries and setup, equipment service and returns. Users: `dmeSupplier`.
+- patient orders — worklist — missing
+- rentals by patient — list report — missing
+- equipment — list report — has: `common.asset.register`
+- deliveries and setups — calendar — missing
+- monthly rental billing — list report — missing
+- service history — object page — pattern: objectPage (history from `common.asset.assetHistory`)
+
+Models: `common.asset`, `business.invoice`, `industry.healthcare`; missing *patientRental*, *prescriptionOrder*,
+*certificateOfNeed*, *rentalBilling*, *deliverySetup*.
+
+### +fboDesk
+Runs an airport services desk: arrivals by tail number, fuel orders, ramp services, hangar and tie-down leases, and the crew's requests. Users: `aviationServices`.
+- arrivals and departures — list report — missing
+- fuel orders — kanban — missing
+- ramp services — task list — has: `business.workEffort.taskBoard`
+- hangars and tie-downs — list report — has: `common.place.floorPlan`
+- leases — list report — has: `common.agreement.agreementsList`
+- fuel stock — overview — has: `business.inventory.stockTile`
+
+Models: `common.asset`, `common.place`, `common.agreement`, `business.inventory`; missing *aircraft*, *fuelOrder*,
+*hangarLease*, *rampService*, *arrival*.
+
+### +brokerTrips
+Runs a medical transport company's broker work: trips imported from brokers, eligibility, the trip log with rider signatures, and billing back to each broker. Users: `nemtProvider`.
+- broker trips — import — missing
+- trips today — worklist — missing
+- trip log — list report — missing
+- rider signatures — form — missing
+- broker billing — list report — missing
+
+Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTrip*, *eligibility*, *tripLog*,
+*riderSignature*, *brokerInvoice*.
+
 ## Notes
 - Counts: 36 businesses, 25 industry apps. The table merges 6-digit industries where the software is the same:
   specialty food markets into groceryStore, gas stations into convenienceStore, beer and wine distributors into
@@ -578,6 +629,8 @@ Models: `travel.carrier`, `travel.reservation`, `travel.fare`, `common.asset`; m
 - FSMA 204 traceability compliance dates were extended after January 2026 (unverified final date).
 
 ## Sources
+- VantaInsights pages for 444110, 444190, 532283, 446199, 485991, 488119 and 488190 citing Census County Business
+  Patterns 2023 (secondary), fetched 2026-12-12.
 - VantaInsights, 483114 and 483212 pages citing Census County Business Patterns 2023 (secondary), fetched 2026-12-12:
   https://vantainsights.com/industry/483114.md, https://vantainsights.com/industry/483212.md
 - VantaInsights, 423430 page citing Census County Business Patterns 2023 (secondary), fetched 2026-12-12:

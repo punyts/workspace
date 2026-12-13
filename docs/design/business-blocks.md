@@ -31,14 +31,20 @@ components ... when you hover over a card, related cards, in any section are hig
 selection on hover, only when you click to select", and "add the vertical layer" between industry and business; the industries were then made exactly the NAICS sectors, and technology businesses were added where NAICS places them
 (a hosting provider, a regional carrier, a cabling contractor, an electronics maker and an IT reseller), then the
 manufacturing subsectors that had none, an electric co-op, a ferry operator, a fabless chip design firm and a contract
-packager. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
+packager, then businesses that run on their own apps inside covered sectors (an alarm company, a fire protection
+contractor, a franchisor, a pawn shop, a collection agency, a lumber yard, a medical equipment supplier, a dental lab,
+a farm labor contractor, a land developer, a radio station, medical transport and an airport services operator).
+Locksmiths, septic pumping, equipment repair, bakeries and butchers, imaging and hearing clinics, group homes, gas
+utilities, parking and talent agencies are variants of listed businesses. Then "add the data": a models layer after the
+components. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
 business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 62 verticals, 203 businesses, 164 apps (17 shared, 147 industry), 823 screens (330 in the library, 349 from a new pattern, 144
+name 20 industries, 63 verticals, 216 businesses, 177 apps (17 shared, 160 industry), 875 screens (331 in the library, 354 from a new pattern, 190
 new) and 104 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
-header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker).
+header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
+Models lines name 630 models: 207 in the library (`statenet/seed/4/model`) and 423 new.
 
 `node bin/catalog.mjs build` merges them into `docs/research/catalog.json`. It reads each library screen's components
 from its part in `statenet/seed/4/component`, and gives a screen built from a pattern the components of its screen type.
@@ -48,16 +54,25 @@ are published by it, and empty sectors show gaps in coverage. Cards show a short
 one the drawer shows: "Health care" is Health Care and Social Assistance, so child care and food banks sit in it). An
 online-only seller falls in Retail by what it sells, as NAICS 2022 classes it. `load` removes records the build no
 longer has.
+A model comes from an app's Models line: the backticked names before "missing" are library models, the italic ones
+after it new. A bare name takes the module of the dotted name before it, a dotted name the research writes without its
+scope (`manufacturing.productionRun.productionRun`) is matched to the one library model it ends, and a module named for
+all its models (`business.invoice`) is skipped. New models merge across apps by name.
 A vertical is the businesses of one sector that take the same industry apps (restaurants and bars: kitchen display,
 recipes, catering; clinics: patient chart, claims billing, patient portal). `VERTICALS` in the script places each
 business in one by hand, from the industry apps it takes, and the build fails on a business in none. The vertical is the
 scope a business part is named in (`industry.<vertical>.business.<name>`); NAICS subsectors were not used, since they
 group businesses by what they sell, which rarely changes the apps.
-`load` writes the six record maps into the local StateUI server's datasets (`catalog-industries`, `catalog-verticals`, `catalog-businesses`, `catalog-apps`,
-`catalog-screens`, `catalog-components`, model `catalog-card`). `app` writes the `catalog-diagram` app: one drawing in a `viewport`, as in the Magnetic editor, with the six layers side by side from industries to components; it pans by dragging and zooms by wheel, pinch or the toolbar. A press copies the card's record to `$.data.sel.current` (dataset `catalog-selection`, ephemeral); hovering does nothing. The drawer is a form linked to that record: a kind badge, the full name and detail line (`name` and `info`; `title` and `line1` are shortened to fit a card; screens and components store them only where shortened and store no kind label, and the `drawer` table writes the
-name, detail and kind label to show to `$.data.sel.view`, which keeps the data under the 512 KB limit) and details, and the related lists; a `drawer` table hides the empty state or the selection, and the list of the record's own kind. One lookup table per section, run in the browser, sets each card's opacity and outline from the selection and marks the industries, verticals, businesses and apps the selection involves (`picked`), which the side panel lists; the panel closes from its header and reopens from the toolbar, and selecting a card opens it. Those fields are ephemeral paths of the app, so they are shared and never stored. Escape or Clear selection clears it. Each card holds only its direct links: the industries it serves (`inds`), a business's vertical (`vert`), a business's or vertical's apps, a screen's apps and
-components, a component's apps. Links through a business or a vertical compare its apps with `matches` against a pattern of short
-app refs, since the expression language has no list intersection.
+`load` writes the seven record maps into the local StateUI server's datasets (`catalog-industries`, `catalog-verticals`, `catalog-businesses`, `catalog-apps`,
+`catalog-screens`, `catalog-components`, `catalog-models`, model `catalog-card`). `app` writes the `catalog-diagram` app: one drawing in a `viewport`, as in the Magnetic editor, with the seven layers side by side from industries to models; it pans by dragging and zooms by wheel, pinch or the toolbar. A press copies the card's record to `$.data.sel.current` (dataset `catalog-selection`, ephemeral); hovering does nothing. The drawer is a form linked to that record: a kind badge, the full name and detail line (`name` and `info`; `title` and `line1` are shortened to fit a card; screens, components and models store them only where shortened and store no third line, which their small cards do not
+draw; no record stores a kind label or its list of apps (its app string `|a1|a5|` says the same), apps, screens,
+components and models store no industries (an industry matches them through a pattern of its apps, as a vertical does),
+and the `drawer` table writes the name, detail, third line and kind label to show to `$.data.sel.view`, which keeps the data under the 512 KB limit) and details, and the related lists; a `drawer` table hides the empty state or the selection, and the list of the record's own kind. One lookup table per section, run in the browser, sets each card's opacity and outline from the selection and marks the industries, verticals, businesses, apps and models the selection involves (`picked`), which the side panel lists; the panel closes from its header and reopens from the toolbar, and selecting a card opens it. Those fields are ephemeral paths of the app, so they are shared and never stored. Escape or Clear selection clears it. Each card holds only its direct links: a business's or vertical's industry (`inds`), a business's vertical (`vert`),
+the apps of every card as an app string, and a screen's components. Links through an industry, a vertical or a business
+compare app strings with `matches` against a pattern of short app refs, since the expression language has no list
+intersection; a link to one app is `includes` of its `|ref|`. A model's app list can pass the 200-character pattern
+limit, so a selected model reaches the industries, verticals, businesses and apps above it but not screens or
+components.
 
 Gaps the catalog shows: the research lab's `+bench`, `+labTesting` and `+samples` have no screens yet, and the counts
 of US establishments are employer establishments (BLS QCEW and Census CBP), so owners without staff are left out.

@@ -52,14 +52,14 @@ const SECTORS = {
  * (`industry.<vertical>.business.<name>`).
  */
 const VERTICALS = {
-    'Crop farming': ['produceFarm', 'grainFarm', 'greenhouseNursery', 'customAgServices', 'vineyardWinery'],
+    'Crop farming': ['produceFarm', 'grainFarm', 'greenhouseNursery', 'customAgServices', 'farmLaborContractor', 'vineyardWinery'],
     'Livestock': ['mixedFarm', 'cattleRanch', 'dairyFarm', 'poultryFarm'],
     'Forestry and fishing': ['logging', 'commercialFishing'],
-    'Home building': ['homeBuilder', 'remodeler'],
-    'Building trades': ['electrician', 'cablingContractor', 'plumbingHvac', 'roofer', 'specialtyTrade', 'solarInstaller'],
+    'Home building': ['homeBuilder', 'remodeler', 'landDeveloper'],
+    'Building trades': ['electrician', 'cablingContractor', 'fireProtection', 'plumbingHvac', 'roofer', 'specialtyTrade', 'solarInstaller'],
     'Commercial and civil': ['commercialBuilder', 'siteContractor'],
     'Food and drink makers': ['brewery', 'craftDistillery', 'foodManufacturer', 'smallBatchMaker'],
-    'Job shops': ['machineShop', 'electronicsMaker', 'printShop', 'furnitureMaker', 'apparelMaker'],
+    'Job shops': ['machineShop', 'electronicsMaker', 'dentalLab', 'printShop', 'furnitureMaker', 'apparelMaker'],
     'Materials plants': ['plasticsMolder', 'foundry', 'sawmill', 'countertopFabricator'],
     'Equipment builders': ['machineryBuilder', 'panelBuilder', 'specialtyVehicleBuilder', 'contractAssembler'],
     'Extraction': ['aggregateQuarry', 'oilGasOperator'],
@@ -71,19 +71,19 @@ const VERTICALS = {
     'Arts and heritage': ['theaterCompany', 'museum'],
     'Shops': ['clothingBoutique', 'retailShop', 'liquorStore', 'petStore', 'thriftConsignment', 'convenienceStore', 'groceryStore'],
     'Shops with service': ['electronicsStore', 'jewelryStore', 'sportingGoods', 'hardwareStore'],
-    'Shops that deliver': ['florist', 'furnitureStore', 'gardenCenter', 'fuelDealer'],
+    'Shops that deliver': ['florist', 'lumberYard', 'furnitureStore', 'gardenCenter', 'fuelDealer'],
     'Vehicles and parts': ['vehicleDealer', 'autoPartsStore'],
-    'Pharmacy': ['pharmacy'],
+    'Pharmacy': ['pharmacy', 'dmeSupplier'],
     'Freight': ['freightBroker', 'truckingCompany'],
-    'Passenger transport': ['limoAndCharter', 'ferryOperator', 'airCharter', 'schoolBusContractor', 'taxiFleet'],
+    'Passenger transport': ['limoAndCharter', 'ferryOperator', 'nemtProvider', 'aviationServices', 'airCharter', 'schoolBusContractor', 'taxiFleet'],
     'Moving and towing': ['movingCompany', 'towingCompany'],
     'Delivery and fulfilment': ['courierDelivery', 'warehouse3pl'],
     'Distribution': ['foodDistributor', 'durableGoodsDistributor', 'medicalSupplyDistributor', 'itReseller'],
     'Trade and sales agents': ['consumerGoodsWholesaler', 'manufacturersRep', 'importExportTrader'],
     'Advice and insurance': ['financialAdviser', 'insuranceAgency'],
-    'Lending': ['mortgageBroker', 'communityLender'],
+    'Lending': ['mortgageBroker', 'communityLender', 'pawnShop'],
     'Holding': ['holdingCompany'],
-    'Media and publishing': ['mediaProducer', 'publisher'],
+    'Media and publishing': ['mediaProducer', 'publisher', 'radioStation'],
     'Software and networks': ['softwareCompany', 'internetServiceProvider', 'regionalCarrier', 'dataCenterHost'],
     'Libraries': ['publicLibrary'],
     'Agencies and consultancies': ['freelanceDesigner', 'managementConsultancy', 'marketingAgency', 'webAgency', 'translationAgency', 'photoStudio', 'itServicesMsp'],
@@ -92,6 +92,7 @@ const VERTICALS = {
     'Legal and title': ['lawFirm', 'titleCompany'],
     'Labs and veterinary': ['testingLab', 'vetClinic'],
     'Property': ['landlord', 'propertyManager', 'realEstateBrokerage'],
+    'Franchising': ['franchisor'],
     'Space rental': ['coworkingSpace', 'selfStorage', 'vacationRentalHost'],
     'Equipment and vehicle rental': ['equipmentRental', 'carRental'],
     'Lessons and classes': ['danceStudio', 'sportsInstruction', 'musicLessons', 'tutoringCenter', 'martialArtsSchool', 'drivingSchool'],
@@ -108,7 +109,7 @@ const VERTICALS = {
     'Associations and congregations': ['smallCharity', 'religiousCongregation', 'communityAssociation', 'membershipAssociation'],
     'Funeral': ['funeralHome'],
     'Route services': ['cleaningService', 'junkRemoval', 'landscaping', 'pestControl', 'poolService', 'documentShredding', 'wasteHauler'],
-    'Staffing and security': ['securityGuard', 'staffingAgency', 'callCenter'],
+    'Staffing and security': ['securityGuard', 'alarmCompany', 'staffingAgency', 'callCenter', 'collectionAgency'],
     'Contract packing': ['contractPackager'],
     'Planning and travel': ['eventPlanner', 'travelAgency'],
     'Restaurants and bars': ['cafeCoffeeShop', 'quickServiceRestaurant', 'fullServiceRestaurant', 'foodTruck', 'caterer', 'barNightclub'],
@@ -189,13 +190,15 @@ function readApps(text) {
     for (const line of text.split('\n')) {
         const head = line.match(/^### (\+?[A-Za-z]+)\s*$/);
         if (head) {
-            app = { code: head[1], summary: '', screens: [], users: '' };
+            app = { code: head[1], summary: '', screens: [], users: '', models: '' };
             apps.push(app);
             continue;
         }
         if (line.startsWith('## ')) app = undefined;
         if (!app) continue;
-        if (!app.summary && line.trim() && !line.startsWith('Users') && !line.startsWith('Screens') && !line.startsWith('- ')) {
+        if (line.startsWith('Models:')) app.models = ' ';
+        if (app.models && !app.models.endsWith('\n')) app.models = line.trim() ? `${app.models} ${line}` : `${app.models}\n`;
+        if (!app.summary && line.trim() && !line.startsWith('Users') && !line.startsWith('Screens') && !line.startsWith('Models') && !line.startsWith('- ')) {
             app.summary = plain(line);
         }
         const screen = line.match(/^- (.+?) — (.+?) — (.+)$/);
@@ -209,6 +212,50 @@ function readApps(text) {
         }
     }
     return apps;
+}
+
+/**
+ * The models an app's Models line names: the library's in backticks, then after "missing" the new ones in italics. A
+ * bare name takes the module of the dotted name before it; parenthesised notes are left out
+ */
+function readModels(text, known) {
+    const clean = text.replace(/\([^)]*\)/g, '').replace(/^\s*Models:\s*/, '');
+    const cut = clean.search(/;?\s*missing\b/);
+    const listed = cut < 0 ? clean : clean.slice(0, cut);
+    const missing = cut < 0 ? '' : clean.slice(cut);
+    const models = [];
+    let module = '';
+    const resolve = (name) => {
+        if (name.includes('.')) {
+            // a name the research writes without its scope (`manufacturing.…` for `industry.manufacturing.…`)
+            const scoped = known.has(name) ? [name] : [...known].filter((full) => full.endsWith(`.${name}`));
+            const full = scoped.length === 1 ? scoped[0] : name;
+            module = full.slice(0, full.lastIndexOf('.'));
+            return full;
+        }
+        if (module && known.has(`${module}.${name}`)) return `${module}.${name}`;
+        const matches = [...known].filter((full) => full.endsWith(`.${name}`));
+        return matches.length === 1 ? matches[0] : module ? `${module}.${name}` : name;
+    };
+    for (const [, name] of listed.matchAll(/`([A-Za-z][\w.]*)`/g)) {
+        // a module named for all its models (`business.invoice`) is no model of its own
+        if (!known.has(name) && [...known].some((full) => full.startsWith(`${name}.`) || full.includes(`.${name}.`))) {
+            module = [...known].find((full) => full.startsWith(`${name}.`) || full.includes(`.${name}.`)).replace(/\.[^.]+$/, '');
+            continue;
+        }
+        const full = resolve(name);
+        models.push({ name: full, library: known.has(full) });
+    }
+    for (const [, name] of missing.matchAll(/\*`?([A-Za-z][\w.]*)`?\*/g)) {
+        models.push({ name, library: known.has(name) });
+    }
+    return models;
+}
+
+/** The library's model names, from the seed's model files */
+function libraryModels() {
+    const folder = join(root, 'statenet', 'seed', '4', 'model');
+    return new Set(readdirSync(folder).filter((file) => file.endsWith('.json')).map((file) => file.replace(/\.json$/, '')));
 }
 
 /** The components a library part uses, by walking its tree */
@@ -264,19 +311,23 @@ function build() {
     const sharedFile = join(research, 'catalog-shared-apps.md');
     if (existsSync(sharedFile)) appSources.push(...readApps(readFileSync(sharedFile, 'utf8')));
 
+    const known = libraryModels();
     // Apps: one per code, screens merged by name
     const apps = new Map();
     const appOf = (code) => {
         if (!apps.has(code)) {
             const shared = !code.startsWith('+');
             apps.set(code, { code, shared, name: shared ? SHARED[code] ?? code : code.slice(1).replace(/([A-Z])/g, ' $1').toLowerCase(),
-                summary: '', screens: [], businesses: new Set() });
+                summary: '', screens: [], businesses: new Set(), models: [] });
         }
         return apps.get(code);
     };
     for (const source of appSources) {
         const app = appOf(source.code);
         if (!app.summary) app.summary = source.summary;
+        if (source.models) for (const model of readModels(source.models, known)) {
+            if (!app.models.some((m) => m.name === model.name)) app.models.push(model);
+        }
         for (const screen of source.screens) {
             if (!app.screens.some((s) => s.name === screen.name)) app.screens.push(screen);
         }
@@ -357,9 +408,7 @@ function build() {
                 apps: refs, comps: [], appStr: strOf(refs), appRe: refs.length ? `\\|(${refs.join('|')})\\|` : '\\|none\\|',
             };
         });
-    // Industries: one per sector, with the industries each app serves through its businesses
-    const appInds = new Map(appList.map((app) => [app.ref, new Set([...app.businesses].map((id) => indRef(sectorOf.get(id))))]));
-    const indsOf = (refs) => [...new Set(refs.flatMap((ref) => [...(appInds.get(ref) ?? [])]))].sort();
+    // Industries: one per sector; apps, screens and components reach an industry through its apps
     for (const record of businessRecords) {
         record.inds = [indRef(record.line1.split(' · ')[0])];
         record.kindLabel = 'Business';
@@ -376,7 +425,7 @@ function build() {
             line1: codes.length ? `NAICS ${codes.length > 1 ? `${codes[0]}–${codes.at(-1)}` : codes[0]}` : 'no NAICS sector',
             line2: `${members.length} ${members.length === 1 ? 'business' : 'businesses'} · ${refs.length} apps`,
             line3: sites ? `${sites.toLocaleString('en-US')} US sites` : 'US count unverified',
-            fill: '#f1efe8', accent: '#444441', apps: refs, comps: [], appStr: `|${refs.join('|')}|`.slice(0, 1000), appRe: '',
+            fill: '#f1efe8', accent: '#444441', apps: refs, comps: [], appStr: `|${refs.join('|')}|`.slice(0, 1000), appRe: `\\|(${refs.join('|')})\\|`,
             inds: [indRef(sector)],
         };
     }).filter((record) => record.line2[0] !== '0');
@@ -400,7 +449,7 @@ function build() {
             title: short(name, 25), name, info: `${sector} · ${own.length ? own.join(', ') : 'shared apps only'}`,
             line1: sector, line2: `${members.length} ${members.length === 1 ? 'business' : 'businesses'} · ${refs.length} apps`,
             line3: short(own.length ? own.join(', ') : 'shared apps only', 31),
-            fill: '#f4efe6', accent: '#8a6a3b', apps: refs, comps: [], appStr: '', appRe: `\\|(${refs.join('|')})\\|`,
+            fill: '#f4efe6', accent: '#8a6a3b', apps: refs, comps: [], appStr: strOf(refs).slice(0, 1000), appRe: `\\|(${refs.join('|')})\\|`,
             inds: [members[0].inds[0]], vert: [ref],
         };
     });
@@ -416,7 +465,7 @@ function build() {
             line3: `has ${counts.has} · pattern ${counts.pattern} · new ${counts.missing}`,
             fill: app.shared ? COLOURS.app.shared : COLOURS.app.industry, accent: app.shared ? '#7f77dd' : '#888780',
             apps: [app.ref], comps: [], appStr: strOf([app.ref]), appRe: '',
-            inds: indsOf([app.ref]), kindLabel: app.shared ? 'Shared app' : 'Industry app',
+            kindLabel: app.shared ? 'Shared app' : 'Industry app',
         };
     });
     const screenRecords = screenList
@@ -433,7 +482,7 @@ function build() {
                 line3: { has: 'in the library', pattern: 'built from a new pattern', missing: 'a new screen' }[screen.status],
                 fill: COLOURS.status[screen.status], accent: '',
                 apps: refs, comps: screen.components.map((c) => c.ref), appStr: strOf(refs), appRe: '',
-                part: screen.part, status: screen.status, inds: indsOf(refs), kindLabel: 'Screen',
+                part: screen.part, status: screen.status, kindLabel: 'Screen',
             };
         });
     const componentRecords = componentList.map((component) => {
@@ -446,7 +495,28 @@ function build() {
             line2: `${component.screens.size} screens · ${refs.length} apps`,
             line3: '\u00a0', fill: COLOURS.tier[component.tier], accent: '',
             apps: refs, comps: [component.ref], appStr: strOf(refs).slice(0, 1000), appRe: '',
-            inds: indsOf(refs), kindLabel: 'Component',
+            kindLabel: 'Component',
+        };
+    });
+
+    // Models: one card per model an app names, library models first, then new ones, each by how many apps use it
+    const models = new Map();
+    for (const app of appList) for (const model of app.models) {
+        if (!models.has(model.name)) models.set(model.name, { ...model, apps: [] });
+        models.get(model.name).apps.push(app.ref);
+    }
+    const modelList = [...models.values()].sort((a, b) => Number(b.library) - Number(a.library) || b.apps.length - a.apps.length || a.name.localeCompare(b.name));
+    const modelRecords = modelList.map((model, i) => {
+        const dot = model.name.lastIndexOf('.');
+        const module = dot < 0 ? '' : model.name.slice(0, dot);
+        return {
+            key: `m${i + 1}`, ref: `m${i + 1}`, kind: 'model',
+            title: short(model.name.slice(dot + 1), 22),
+            line1: short(model.library ? module : module ? `new · ${module}` : 'new model', 25),
+            line2: `${model.apps.length} ${model.apps.length === 1 ? 'app' : 'apps'}`,
+            line3: model.library ? 'in the library' : 'a new model',
+            fill: model.library ? COLOURS.status.has : COLOURS.status.missing, accent: '',
+            apps: model.apps, comps: [], appStr: strOf(model.apps).slice(0, 1000), appRe: '', status: model.library ? 'has' : 'missing',
         };
     });
 
@@ -457,26 +527,28 @@ function build() {
         apps: place(appRecords, 8, 190, 84, 10),
         screens: place(screenRecords, 16, 150, 56, 10),
         components: place(componentRecords, 6, 150, 56, 10),
+        models: place(modelRecords, 12, 150, 56, 10),
     };
     const byKey = (records) => Object.fromEntries(records.map((record) => [record.key, record]));
     const catalog = {
         built: new Date().toISOString().slice(0, 10), heights,
-        counts: { industries: industryRecords.length, verticals: verticalRecords.length, businesses: businessRecords.length, apps: appRecords.length, screens: screenRecords.length, components: componentRecords.length },
-        industries: byKey(industryRecords), verticals: byKey(verticalRecords), businesses: byKey(businessRecords), apps: byKey(appRecords), screens: byKey(screenRecords), components: byKey(componentRecords),
+        counts: { industries: industryRecords.length, verticals: verticalRecords.length, businesses: businessRecords.length, apps: appRecords.length, screens: screenRecords.length, components: componentRecords.length, models: modelRecords.length },
+        industries: byKey(industryRecords), verticals: byKey(verticalRecords), businesses: byKey(businessRecords), apps: byKey(appRecords), screens: byKey(screenRecords), components: byKey(componentRecords), models: byKey(modelRecords),
     };
     writeFileSync(out, `${JSON.stringify(catalog, null, 1)}\n`);
     const status = { has: 0, pattern: 0, missing: 0 };
     for (const s of screenRecords) status[s.status]++;
     console.log(JSON.stringify({ counts: catalog.counts, heights, screens: status,
-        newComponents: componentRecords.filter((c) => c.line1.startsWith('new')).length }));
+        newComponents: componentRecords.filter((c) => c.line1.startsWith('new')).length,
+        models: { library: modelList.filter((m) => m.library).length, new: modelList.filter((m) => !m.library).length } }));
 }
 
 async function load() {
     const catalog = JSON.parse(readFileSync(out, 'utf8'));
     const { client, call } = await connect();
-    for (const section of ['industries', 'verticals', 'businesses', 'apps', 'screens', 'components']) {
+    for (const section of ['industries', 'verticals', 'businesses', 'apps', 'screens', 'components', 'models']) {
         const records = Object.values(catalog[section]);
-        const lean = section === 'screens' || section === 'components';
+        const lean = section === 'screens' || section === 'components' || section === 'models';
         // records the catalog no longer has are removed, so a reload matches the build
         const stored = await call('ui_get', { kind: 'data', name: `catalog-${section}`, path: 'records', depth: 0 }).catch(() => undefined);
         const stale = Object.keys(stored?.value ?? {}).filter((key) => !(key in catalog[section]));
@@ -487,10 +559,11 @@ async function load() {
         for (let i = 0; i < records.length; i += 50) {
             const operations = records.slice(i, i + 50).map(({ key, part, status, ...record }) => ({ op: 'set', path: key,
                 value: Object.fromEntries(Object.entries({ name: record.title, info: record.line1, ...record }).filter(([field, value]) => value !== ''
-                    // screens and components, which no related list shows, keep a full name only where the card shortens it,
-                    // and no kind label: the drawer's table derives it from the kind
+                    // screens, components and models keep a full name only where the card shortens it, and no third line (their
+                    // small cards draw none; the drawer derives it from the fill); no record stores its
+                    // app list (the app string says the same) or its kind label (the drawer's table derives it from the kind)
                     && !(lean && field === 'name' && value === record.title) && !(lean && field === 'info' && value === record.line1)
-                    && !(lean && field === 'kindLabel'))) }));
+                    && !(lean && field === 'line3') && field !== 'apps' && field !== 'kindLabel' && !(Array.isArray(value) && value.length === 0))) }));
             await call('ui_data_write', { dataset: `catalog-${section}`, model: 'catalog-card', operations });
         }
         console.log(`${section}: ${records.length}`);
@@ -502,7 +575,8 @@ async function load() {
 const SECTIONS = [
     { name: 'inds', dataset: 'industries', kind: 'industry', title: 'Industries', w: 190, h: 84, bar: true, columns: 2,
         legend: 'NAICS sectors the businesses fall in',
-        on: "$h.kind != 'industry' && includes($h.inds, $ref)" },
+        // apps, screens and components carry no industries: they match an industry through its apps, as verticals do
+        on: "$h.kind != 'industry' && (($h.kind == 'business' || $h.kind == 'vertical') ? includes($h.inds, $ref) : matches($h.appStr, $appRe))" },
     { name: 'verts', dataset: 'verticals', kind: 'vertical', title: 'Verticals', w: 190, h: 84, bar: true, columns: 3,
         legend: 'businesses of a sector that take the same industry apps',
         on: "($h.kind == 'industry' && includes($inds, $h.ref)) || ($h.kind == 'business' && includes($h.vert, $ref)) || ($h.kind != 'vertical' && $h.kind != 'industry' && $h.kind != 'business' && matches($h.appStr, $appRe))" },
@@ -511,13 +585,17 @@ const SECTIONS = [
         on: "($h.kind == 'industry' && includes($inds, $h.ref)) || ($h.kind == 'vertical' && includes($vert, $h.ref)) || ($h.kind != 'business' && $h.kind != 'industry' && $h.kind != 'vertical' && matches($h.appStr, $appRe))" },
     { name: 'apps', dataset: 'apps', kind: 'app', title: 'Apps', w: 190, h: 84, bar: true, columns: 8,
         legend: 'purple: shared apps · grey: industry apps · screens in the library, from a pattern, new',
-        on: "$h.kind != 'app' && includes($h.apps, $ref)" },
+        on: "$h.kind != 'app' && includes($h.appStr, $appStr)" },
     { name: 'screens', dataset: 'screens', kind: 'screen', title: 'Screens', w: 150, h: 56, bar: false, columns: 16,
         legend: 'green: in the library · purple: from a new pattern · coral: new screen',
-        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($apps, $h.ref)) || ($h.kind == 'comp' && includes($comps, $h.ref)) || ($h.kind == 'industry' && includes($inds, $h.ref)) || ($h.kind == 'vertical' && matches($appStr, $h.appRe))" },
+        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($appStr, $h.appStr)) || ($h.kind == 'comp' && includes($comps, $h.ref)) || ($h.kind == 'industry' && matches($appStr, $h.appRe)) || ($h.kind == 'vertical' && matches($appStr, $h.appRe))" },
     { name: 'comps', dataset: 'components', kind: 'comp', title: 'Components', w: 150, h: 56, bar: false, columns: 6,
         legend: 'green: library root · purple: composed · coral: still to build (panels, text, buttons left out)',
-        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($apps, $h.ref)) || ($h.kind == 'screen' && includes($h.comps, $ref)) || ($h.kind == 'industry' && includes($inds, $h.ref)) || ($h.kind == 'vertical' && matches($appStr, $h.appRe))" },
+        on: "($h.kind == 'business' && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($appStr, $h.appStr)) || ($h.kind == 'screen' && includes($h.comps, $ref)) || ($h.kind == 'industry' && matches($appStr, $h.appRe)) || ($h.kind == 'vertical' && matches($appStr, $h.appRe))" },
+    { name: 'models', dataset: 'models', kind: 'model', title: 'Models', w: 150, h: 56, bar: false, columns: 12,
+        legend: 'green: in the library · coral: a new model, from the apps\' Models lines',
+        // a model's app list can be too long for a pattern, so a focused model reaches the apps above it by its app string
+        on: "(($h.kind == 'business' || $h.kind == 'vertical' || $h.kind == 'industry') && matches($appStr, $h.appRe)) || ($h.kind == 'app' && includes($appStr, $h.appStr))" },
 ];
 
 /** The space above each section's cards and between sections */
@@ -571,8 +649,8 @@ async function connect() {
     return { client, call };
 }
 
-/** A list of the selected card's related records of one section */
-function relatedList(section) {
+/** A list of the selected card's related records of one section; a lean section's records show their card text */
+function relatedList(section, lean = false) {
     return {
         component: 'panel', _title: section.title, collapsible: true, padding: 'none',
         children: {
@@ -581,8 +659,8 @@ function relatedList(section) {
                 rowHeight: 'xl', overflow: 'visible', _empty: `No ${section.title.toLowerCase()}`,
                 row: { component: 'panel', padding: 'sm', layout: { type: 'row' }, children: {
                     lines: { component: 'panel', padding: 'none', layout: { type: 'column', gap: 'none' }, placement: { grow: 1, minWidth: '0px' }, children: {
-                        name: { component: 'text', textRole: 'label', truncate: 1, '<-_text': '$row.name' },
-                        detail: { component: 'text', textRole: 'caption', muted: true, truncate: 1, '<-_text': '$row.info' },
+                        name: { component: 'text', textRole: 'label', truncate: 1, '<-_text': lean ? '$row.title' : '$row.name' },
+                        detail: { component: 'text', textRole: 'caption', muted: true, truncate: 1, '<-_text': lean ? '$row.line1' : '$row.info' },
                     } },
                 } },
             },
@@ -624,7 +702,7 @@ async function app() {
                     component: 'panel', layout: { type: 'row', gap: 'sm', align: 'center' },
                     children: {
                         title: { component: 'text', _text: 'Business blocks catalog', element: 'h1' },
-                        counts: { component: 'text', muted: true, _text: `${catalog.counts.industries} industries · ${catalog.counts.verticals} verticals · ${catalog.counts.businesses} businesses · ${catalog.counts.apps} apps · ${catalog.counts.screens} screens · ${catalog.counts.components} components` },
+                        counts: { component: 'text', muted: true, _text: `${catalog.counts.industries} industries · ${catalog.counts.verticals} verticals · ${catalog.counts.businesses} businesses · ${catalog.counts.apps} apps · ${catalog.counts.screens} screens · ${catalog.counts.components} components · ${catalog.counts.models} models` },
                         zoomOut: zoomButton('zoomOut', 'Zoom out', 'minus', 'zoomOut'),
                         zoomIn: zoomButton('zoomIn', 'Zoom in', 'plus', 'zoomIn'),
                         fit: zoomButton('fit', 'Fit everything', 'maximize', 'fit'),
@@ -663,7 +741,7 @@ async function app() {
                     },
                 },
                 empty: { component: 'emptyState', '@id': 'emptyHint', hidden: false, icon: 'pointer', _title: 'Select a card',
-                    _text: 'Click any card to light up everything related to it and see the industries, verticals, businesses and apps it involves.' },
+                    _text: 'Click any card to light up everything related to it and see the industries, verticals, businesses, apps and models it involves.' },
                 selection: {
                     component: 'panel', '@id': 'selection', hidden: true, padding: 'none', layout: { type: 'column', gap: 'lg' },
                     children: {
@@ -674,13 +752,14 @@ async function app() {
                                 name: { component: 'text', textRole: 'title', '<-_text': `${VIEW}.name` },
                                 detail: { component: 'text', '<-_text': `${VIEW}.info` },
                                 detail2: { component: 'text', textRole: 'caption', muted: true, '<-_text': `${CURRENT}.line2` },
-                                detail3: { component: 'text', textRole: 'caption', muted: true, '<-_text': `${CURRENT}.line3` },
+                                detail3: { component: 'text', textRole: 'caption', muted: true, '<-_text': `${VIEW}.line3` },
                             },
                         },
                         inds: { ...relatedList(SECTIONS[0]), '@id': 'indsList', hidden: false },
                         verts: { ...relatedList(SECTIONS[1]), '@id': 'vertsList', hidden: false },
                         biz: { ...relatedList(SECTIONS[2]), '@id': 'bizList', hidden: false },
                         apps: { ...relatedList(SECTIONS[3]), '@id': 'appsList', hidden: false },
+                        models: { ...relatedList(SECTIONS[6], true), '@id': 'modelsList', hidden: false },
                     },
                 },
             },
@@ -699,12 +778,12 @@ async function app() {
     for (const section of SECTIONS) {
         const at = (field) => `$.data.${section.name}.{id}.${field}`;
         const on = `(${section.on})`;
-        const picks = ['inds', 'verts', 'biz', 'apps'].includes(section.name);
+        const picks = ['inds', 'verts', 'biz', 'apps', 'models'].includes(section.name);
         const picked = `{{ $s.kind != 'none' && ${on.replaceAll('$h', '$s')} }}`;
         operations.push({ op: 'set', unit: `tables.light_${section.name}`, value: {
             runs: 'browser',
             inputs: { h: CURRENT, ...(picks ? { s: CURRENT } : {}),
-                ref: at('ref'), inds: at('inds'), vert: at('vert'), apps: at('apps'), comps: at('comps'), appStr: at('appStr'), appRe: at('appRe') },
+                ref: at('ref'), inds: at('inds'), vert: at('vert'), comps: at('comps'), appStr: at('appStr'), appRe: at('appRe') },
             outputs: { opacity: at('opacity'), stroke: at('stroke'), strokeWidth: at('strokeWidth'), ...(picks ? { picked: at('picked') } : {}) },
             rows: [{
                 opacity: `{{ ($h.kind == 'none' || $h.ref == $ref || ${on}) ? 1 : 0.18 }}`,
@@ -717,12 +796,13 @@ async function app() {
     operations.push({ op: 'set', unit: 'tables.drawer', value: {
         runs: 'browser',
         inputs: { s: CURRENT },
-        outputs: { name: `${VIEW}.name`, info: `${VIEW}.info`, kindLabel: `${VIEW}.kindLabel`, empty: '#emptyHint.hidden', selection: '#selection.hidden', inds: '#indsList.hidden', verts: '#vertsList.hidden', biz: '#bizList.hidden', apps: '#appsList.hidden' },
+        outputs: { name: `${VIEW}.name`, info: `${VIEW}.info`, line3: `${VIEW}.line3`, kindLabel: `${VIEW}.kindLabel`, empty: '#emptyHint.hidden', selection: '#selection.hidden', inds: '#indsList.hidden', verts: '#vertsList.hidden', biz: '#bizList.hidden', apps: '#appsList.hidden', models: '#modelsList.hidden' },
         rows: [{
             name: '{{ $s.name ? $s.name : $s.title }}', info: '{{ $s.info ? $s.info : $s.line1 }}',
-            kindLabel: "{{ $s.kindLabel ? $s.kindLabel : ($s.kind == 'screen' ? 'Screen' : 'Component') }}",
+            line3: `{{ $s.line3 ? $s.line3 : $s.kind == 'comp' ? '' : $s.fill == '${COLOURS.status.has}' ? 'in the library' : $s.fill == '${COLOURS.status.pattern}' ? 'built from a new pattern' : $s.kind == 'model' ? 'a new model' : 'a new screen' }}`,
+            kindLabel: "{{ $s.kind == 'screen' ? 'Screen' : $s.kind == 'comp' ? 'Component' : $s.kind == 'model' ? 'Model' : $s.kind == 'industry' ? 'Industry' : $s.kind == 'vertical' ? 'Vertical' : $s.kind == 'business' ? 'Business' : $s.kind == 'app' ? ($s.line1 == 'shared app' ? 'Shared app' : 'Industry app') : '' }}",
             empty: "{{ $s.kind != 'none' }}", selection: "{{ $s.kind == 'none' }}",
-            inds: "{{ $s.kind == 'industry' }}", verts: "{{ $s.kind == 'vertical' }}", biz: "{{ $s.kind == 'business' }}", apps: "{{ $s.kind == 'app' }}",
+            inds: "{{ $s.kind == 'industry' }}", verts: "{{ $s.kind == 'vertical' }}", biz: "{{ $s.kind == 'business' }}", apps: "{{ $s.kind == 'app' }}", models: "{{ $s.kind == 'model' }}",
         }],
     } });
     const configured = await call('ui_app_configure', { name: 'catalog-diagram', expectedRevision: created.revision,
