@@ -20,26 +20,26 @@ tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale b
 | landscaping | landscaping and lawn care | 561730 | sole, LLC, S corp | FIN CRM PEOPLE FIELD WORK INV ASSET DOCS SUBS +chemicalApplications +estimating +maintenanceContracts +designBuild +snowRemoval +crewCosting +irrigationCare +propertyMeasure | `business.workEffort`, `business.project`, `business.inventory`, `common.asset`, `common.place`, `business.subscription` | fieldService, chemicalApplication, seasonal contract, snow event | P0; P2 with payroll; state applicator licence | 123,133 | 1 |
 | pestControl | pest control | 561710 | sole, LLC, S corp | FIN CRM PEOPLE FIELD SUBS INV DOCS LOG +chemicalApplications +pestPrograms +termiteWork +ipmDevices +specialtyPest +pestSales +pestTechs | `business.subscription`, `business.inventory`, `common.agreement`, `common.place`, `business.workEffort` | fieldService, chemicalApplication, trap/bait station, termite bond (agreement subtype) | P0; P2 with payroll; FIFRA applicator records (40 CFR 171), state use records | 17,606 | 1 |
 | poolService | pool and spa cleaning | 561790 | sole, LLC | FIN CRM PEOPLE FIELD SUBS INV LOG +chemicalApplications +waterChemistry +poolRoutes +poolEquipment +poolSeasons +commercialPools +poolTechs | `business.subscription`, `common.place`, `business.inventory`, `common.asset` | fieldService, waterReading (common.compliance reading), equipment on site | P0 | 20,997 (561790, all other building services; pool share unverified) | 2 |
-| securityGuard | security guard and patrol company | 561612 | LLC, corp | FIN CRM PEOPLE FIELD DOCS LOG +guardTour | `business.humanResources`, `business.payroll`, `common.place`, `common.agreement`, `business.invoice` | shift, post, postOrder, checkpoint, tourScan, incidentReport, credential | P2: guard licences, background checks, I-9 | 17,262 | 2 |
-| alarmCompany | Alarm installer and monitoring company: intrusion, fire and camera systems installed and monitored for a monthly fee | 561621 | LLC, S corp | FIN CRM SUBS FIELD DESK INV PEOPLE +alarmMonitoring | `business.subscription`, `business.customerRelationship`, `common.asset`, `common.place`, `business.workEffort` | monitoredAccount, zone, signal, dispatchCall, alarmPermit, callList | P2 (premises access codes and call lists). State alarm licences, city false-alarm permits and fines (unverified detail) | 7,151 (CBP 2023 via aggregator) | 2 |
-| staffingAgency | temporary staffing and placement | 561320, 561311 | LLC, corp | FIN CRM PEOPLE DOCS MAIL +staffing | `business.customerRelationship`, `business.humanResources`, `business.payroll`, `business.workEffort`, `industry.professionalServices.rateCard` | jobOrder, candidate, submission, placement, assignment timesheet, bill/pay rate | P2: SSNs, I-9, FCRA background checks, E-Verify | 97,214 + 27,264 | 2 |
-| callCenter | call center and telephone answering service | 561422, 561421 | LLC, corp | FIN CRM PEOPLE DESK MAIL +contactCenter | `business.support`, `common.communication`, `business.customerRelationship`, `business.subscription` | callRecord, campaign, script, disposition, qaScore, clientAccount | P1: TCPA, call recording consent; P4 for medical answering | 12,350 + 3,270 | 2 |
-| collectionAgency | Collection agency: collects overdue consumer and business debts for creditors on contingency | 561440 | LLC, corp | FIN CRM PEOPLE DESK MAIL DOCS +contactCenter +debtCollection | `business.customerRelationship`, `business.payment`, `common.agreement`, `common.document` | placement, debtorAccount, contactAttempt, dispute, paymentPlan, remittance | P2 (debtor financial records). FDCPA and Regulation F contact rules, state collection licences (unverified detail) | 2,877 (CBP 2023 via aggregator) | 3 |
+| securityGuard | security guard and patrol company | 561612 | LLC, corp | FIN CRM PEOPLE FIELD DOCS LOG ASSET +guardTour +guardLicensing +guardShifts +postBilling | `business.humanResources`, `business.payroll`, `common.place`, `common.agreement`, `business.invoice` | shift, post, postOrder, checkpoint, tourScan, incidentReport, credential | P2: guard licences, background checks, I-9 | 17,262 | 2 |
+| alarmCompany | Alarm installer and monitoring company: intrusion, fire and camera systems installed and monitored for a monthly fee | 561621 | LLC, S corp | FIN CRM SUBS FIELD DESK INV PEOPLE LOG +alarmMonitoring +fireInspections +alarmInstalls +alarmAccounts | `business.subscription`, `business.customerRelationship`, `common.asset`, `common.place`, `business.workEffort` | monitoredAccount, zone, signal, dispatchCall, alarmPermit, callList | P2 (premises access codes and call lists). State alarm licences, city false-alarm permits and fines (unverified detail) | 7,151 (CBP 2023 via aggregator) | 2 |
+| staffingAgency | temporary staffing and placement | 561320, 561311 | LLC, corp | FIN CRM PEOPLE DOCS MAIL +staffing +tempOnboarding +tempPayBill | `business.customerRelationship`, `business.humanResources`, `business.payroll`, `business.workEffort`, `industry.professionalServices.rateCard` | jobOrder, candidate, submission, placement, assignment timesheet, bill/pay rate | P2: SSNs, I-9, FCRA background checks, E-Verify | 97,214 + 27,264 | 2 |
+| callCenter | call center and telephone answering service | 561422, 561421 | LLC, corp | FIN CRM PEOPLE DESK MAIL SUBS +contactCenter +agentScheduling +outboundCampaigns +onCallSchedules | `business.support`, `common.communication`, `business.customerRelationship`, `business.subscription` | callRecord, campaign, script, disposition, qaScore, clientAccount | P1: TCPA, call recording consent; P4 for medical answering | 12,350 + 3,270 | 2 |
+| collectionAgency | Collection agency: collects overdue consumer and business debts for creditors on contingency | 561440 | LLC, corp | FIN CRM PEOPLE DESK MAIL DOCS +contactCenter +debtCollection +collectionCompliance +creditReporting +legalCollections +collectorCommissions | `business.customerRelationship`, `business.payment`, `common.agreement`, `common.document` | placement, debtorAccount, contactAttempt, dispute, paymentPlan, remittance | P2 (debtor financial records). FDCPA and Regulation F contact rules, state collection licences (unverified detail) | 2,877 (CBP 2023 via aggregator) | 3 |
 | contractPackager | Contract packager and kitter: packs, labels and assembles kits and displays for brands, with their materials | 561910 | LLC, S corp | FIN INV BUY CRM PEOPLE LOG +warehouseOps +productionPlanning +traceability +kitting | `business.inventory`, `business.product`, `business.order`, `business.shipment`, `manufacturing.productionRun` | client, clientMaterial, kitBom, packJob, unitCharge, labourStandard | P0; P2 payroll. FDA registration and lot records for food, drug and cosmetic packing (unverified per client) | 1,972 (CBP 2023 via aggregator) | 2 |
-| travelAgency | travel agency and tour operator | 561510, 561520 | sole, LLC | FIN CRM DOCS MAIL MKT +travelBooking | `industry.travel.reservation`, `industry.travel.fare`, `business.customerRelationship`, `business.invoice` | trip itinerary, supplierBooking, commission, traveller documents | P1: passport numbers sensitive, PCI, seller of travel registration (CA, FL, WA, HI) | 13,523 + 3,480 | 2 |
-| eventPlanner | event and wedding planner | 561920 | sole, LLC | FIN CRM WORK DOCS BOOK MAIL +eventPlanning | `common.event`, `business.project`, `business.budget`, `common.agreement`, `business.procurement` | vendorBooking, runOfShow, guest, seatingTable | P0 | 8,006 (561920; planners also coded 812990, unverified) | 2 |
-| wasteHauler | waste and recycling hauler (septic and portable toilet variant) | 562111, 562991 | LLC, corp | FIN CRM PEOPLE SUBS FIELD ASSET LOG +routeService | `business.subscription`, `common.asset`, `common.place`, `business.invoice`, `industry.travel.carrier` | container, stop, serviceEvent, weightTicket, disposalSite, driver file | P2: DOT driver files, drug and alcohol testing; state hauler permits | 10,929 + 4,547 | 2 |
-| junkRemoval | junk removal and hauling | 562119, 562111 | sole, LLC | FIN CRM BOOK FIELD POS | `business.customerRelationship`, `business.invoice`, `business.payment`, `common.place` | fieldService, loadSize quote, disposal ticket | P0 | 2,435 (562119; most junk removal unverified) | 1 |
-| documentShredding | document shredding and destruction | 561990 | LLC, corp | FIN CRM SUBS FIELD DOCS LOG +routeService | `business.subscription`, `common.asset`, `common.document`, `common.agreement` | container, stop, chainOfCustody, certificateOfDestruction | P1: FACTA disposal rule, HIPAA BAAs with clients (unverified scope), NAID AAA certification | 21,903 (561990, all other support services; shredding share unverified) | 2 |
-| privateSchool | private K-12 school | 611110 | nonprofit, religious, LLC | FIN SUBS CRM PEOPLE MAIL DOCS LOG +studentRecords | `industry.education.student`, `industry.education.course`, `industry.education.enrolment`, `industry.education.grade`, `business.fundraising` | application, tuitionPlan, reportCard, immunizationRecord, pickupAuthorization | P2: minors, staff background checks, immunization records; FERPA only with federal funds; COPPA for under-13 users | 21,852 | 2 |
+| travelAgency | travel agency and tour operator | 561510, 561520 | sole, LLC | FIN CRM DOCS MAIL MKT +travelBooking +groupTravel +tourDepartures +travellerProfiles +advisorCommissions | `industry.travel.reservation`, `industry.travel.fare`, `business.customerRelationship`, `business.invoice` | trip itinerary, supplierBooking, commission, traveller documents | P1: passport numbers sensitive, PCI, seller of travel registration (CA, FL, WA, HI) | 13,523 + 3,480 | 2 |
+| eventPlanner | event and wedding planner | 561920 | sole, LLC | FIN CRM WORK DOCS BOOK MAIL PEOPLE INV +eventPlanning +registration +plannerProposals +eventVendors +eventDesign | `common.event`, `business.project`, `business.budget`, `common.agreement`, `business.procurement` | vendorBooking, runOfShow, guest, seatingTable | P0 | 8,006 (561920; planners also coded 812990, unverified) | 2 |
+| wasteHauler | waste and recycling hauler (septic and portable toilet variant) | 562111, 562991 | LLC, corp | FIN CRM PEOPLE SUBS FIELD ASSET LOG +routeService +fleetCompliance +safety +rollOffs +haulerBilling +septicPumping | `business.subscription`, `common.asset`, `common.place`, `business.invoice`, `industry.travel.carrier` | container, stop, serviceEvent, weightTicket, disposalSite, driver file | P2: DOT driver files, drug and alcohol testing; state hauler permits | 10,929 + 4,547 | 2 |
+| junkRemoval | junk removal and hauling | 562119, 562111 | sole, LLC | FIN CRM BOOK FIELD POS PEOPLE ASSET +dispatch +junkQuotes +junkDisposal | `business.customerRelationship`, `business.invoice`, `business.payment`, `common.place` | fieldService, loadSize quote, disposal ticket | P0 | 2,435 (562119; most junk removal unverified) | 1 |
+| documentShredding | document shredding and destruction | 561990 | LLC, corp | FIN CRM SUBS FIELD DOCS LOG PEOPLE INV POS +routeService +shredCustody +shredCompliance +paperBales | `business.subscription`, `common.asset`, `common.document`, `common.agreement` | container, stop, chainOfCustody, certificateOfDestruction | P1: FACTA disposal rule, HIPAA BAAs with clients (unverified scope), NAID AAA certification | 21,903 (561990, all other support services; shredding share unverified) | 2 |
+| privateSchool | private K-12 school | 611110 | nonprofit, religious, LLC | FIN SUBS CRM PEOPLE MAIL DOCS LOG +studentRecords +schoolAdmissions +schoolTuition +studentHealth +schoolDismissal +fundraising | `industry.education.student`, `industry.education.course`, `industry.education.enrolment`, `industry.education.grade`, `business.fundraising` | application, tuitionPlan, reportCard, immunizationRecord, pickupAuthorization | P2: minors, staff background checks, immunization records; FERPA only with federal funds; COPPA for under-13 users | 21,852 | 2 |
 | tutoringCenter | tutoring, test prep and language school | 611691, 611630 | sole, LLC, franchise | FIN CRM BOOK SUBS MAIL +lessons +classes | `business.subscription`, `industry.education.student`, `industry.education.grade`, `business.customerRelationship` | lessonSeries, lessonPack, progressNote, assessment | P1: minors, COPPA when children log in | 11,451 + 2,074 | 1 |
 | drivingSchool | driving school | 611692 | sole, LLC | FIN CRM BOOK ASSET DOCS LOG +lessons +courses | `industry.education.student`, `common.asset`, `business.subscription`, `common.agreement` | lessonSeries, vehicle, permit record, behind-the-wheel log, DMV certificate | P1: learner permit numbers, state DMV and education department licensing | 2,781 | 2 |
-| musicLessons | music, art and private lesson studio | 611610 | sole, LLC | FIN CRM BOOK SUBS POS MAIL +lessons | `business.subscription`, `common.event`, `industry.education.student`, `business.payment` | lessonSeries, makeupCredit, lessonPack, recital | P1: minors | 16,080 (611610, fine arts schools incl. dance) | 1 |
-| danceStudio | dance studio | 611610 | sole, LLC | FIN CRM SUBS POS DOCS MAIL +classes | `business.subscription`, `common.event`, `industry.education.course`, `industry.education.enrolment` | classSession, classPack, checkIn, waiver, costume order, recital | P1: minors, waivers | in 611610 above | 1 |
-| sportsInstruction | martial arts, swim and sports instruction | 611620 | sole, LLC, franchise | FIN CRM SUBS POS DOCS MAIL +classes | `business.subscription`, `industry.education.enrolment`, `industry.education.grade`, `common.membership` | classSession, checkIn, waiver, rank/level promotion | P1: minors, waivers, autorenewal law | 21,468 | 1 |
+| musicLessons | music, art and private lesson studio | 611610 | sole, LLC | FIN CRM BOOK SUBS POS MAIL PEOPLE +lessons +studioShows +studentProgress +studioTuition +studioStaff +rentals | `business.subscription`, `common.event`, `industry.education.student`, `business.payment` | lessonSeries, makeupCredit, lessonPack, recital | P1: minors | 16,080 (611610, fine arts schools incl. dance) | 1 |
+| danceStudio | dance studio | 611610 | sole, LLC | FIN CRM SUBS POS DOCS MAIL PEOPLE BOOK INV +classes +registration +ticketing +studioShows +studentProgress +studioTuition +studioStaff | `business.subscription`, `common.event`, `industry.education.course`, `industry.education.enrolment` | classSession, classPack, checkIn, waiver, costume order, recital | P1: minors, waivers | in 611610 above | 1 |
+| sportsInstruction | martial arts, swim and sports instruction | 611620 | sole, LLC, franchise | FIN CRM SUBS POS DOCS MAIL PEOPLE BOOK INV +classes +registration +studioShows +studentProgress +studioTuition +studioStaff | `business.subscription`, `industry.education.enrolment`, `industry.education.grade`, `common.membership` | classSession, checkIn, waiver, rank/level promotion | P1: minors, waivers, autorenewal law | 21,468 | 1 |
 | vocationalSchool | coding bootcamp, trade, cosmetology or computer training school | 611519, 611420, 611511 | LLC, corp, nonprofit | FIN CRM PEOPLE SUBS DOCS MAIL +studentRecords +courses | `industry.education.*` (all four), `business.subscription`, `common.agreement` | application, clockHours, tuitionPlan, placement outcome, certificate | P2: SSNs, FERPA with Title IV aid, state postsecondary authorization | 6,782 + 4,322 + 2,000 | 2 |
-| onlineCourse | online course creator | 611699 | sole, LLC | FIN SHOP SUBS MKT MAIL CRM +courses | `business.product`, `business.order`, `business.subscription`, `business.marketing` | module, lesson, progress, quiz, certificate | P0; P1 with real customers; COPPA if aimed at under-13s | 12,243 (611699; fit unverified, mostly nonemployers) | 1 |
-| childCare | daycare, preschool and after-school program | 624410 | sole (home daycare), LLC, nonprofit, religious | FIN SUBS CRM PEOPLE MAIL DOCS LOG +childCare | `industry.education.student` (child, guardian), `industry.education.enrolment`, `business.subscription`, `business.humanResources` | checkIn with authorized pickup, ratio, dailyReport, mealRecord (CACFP), subsidy authorization, immunizationRecord | P2: minors, state child care licensing, CCDBG background checks, CACFP records | 78,926 | 2 |
+| onlineCourse | online course creator | 611699 | sole, LLC | FIN SHOP SUBS MKT MAIL CRM +courses +courseLaunches +courseCommunity | `business.product`, `business.order`, `business.subscription`, `business.marketing` | module, lesson, progress, quiz, certificate | P0; P1 with real customers; COPPA if aimed at under-13s | 12,243 (611699; fit unverified, mostly nonemployers) | 1 |
+| childCare | daycare, preschool and after-school program | 624410 | sole (home daycare), LLC, nonprofit, religious | FIN SUBS CRM PEOPLE MAIL DOCS LOG +childCare +schoolAdmissions +studentHealth +childcareSubsidy +childcareLicensing +earlyLearning +cacfpMeals | `industry.education.student` (child, guardian), `industry.education.enrolment`, `business.subscription`, `business.humanResources` | checkIn with authorized pickup, ratio, dailyReport, mealRecord (CACFP), subsidy authorization, immunizationRecord | P2: minors, state child care licensing, CCDBG background checks, CACFP records | 78,926 | 2 |
 | doctorOffice | primary care and specialist physician office | 621111 | PC/PLLC, LLC | FIN CRM PEOPLE BOOK LOG DOCS INV +patientChart +claimsBilling +patientPortal +prescribing +ordersReferrals +careQuality +telehealth +practiceCompliance | `industry.healthcare.*` (all four), `business.invoice`, `business.payment` | coverage, eligibilityCheck, clinical (condition, medicationRequest, observation), charge, remittance | P4: HIPAA, EPCS, CLIA waiver, Medicare/Medicaid billing | 224,051 | 3 |
 | dentalOffice | general dental office | 621210 | PC/PLLC, DSO-owned | FIN CRM PEOPLE BOOK LOG DOCS INV SUBS +patientChart +dentalChart +claimsBilling +patientPortal +prescribing +practiceCompliance | `industry.healthcare.*`, `business.invoice`, `business.payment` | toothCondition, perioReading, treatmentPhase, recall, dentalClaim (837D), image | P4: HIPAA, state dental board, radiograph retention | 136,040 (incl. specialists) | 3 |
 | orthodontist | orthodontic practice | 621210 | PC/PLLC | FIN CRM PEOPLE BOOK DOCS +patientChart +dentalChart +orthoTreatment +claimsBilling +patientPortal +practiceCompliance | `industry.healthcare.*`, `business.payment`, `common.agreement` | treatmentContract with payment plan, appliance, adjustment visit | P4: HIPAA, minors | in 621210 (count unverified) | 3 |
@@ -53,10 +53,10 @@ tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale b
 | ambulance | ambulance and medical transport | 621910 | LLC, nonprofit, municipal | FIN PEOPLE ASSET LOG FIELD +emsRun +claimsBilling | `industry.healthcare.patient`, `industry.healthcare.encounter`, `common.asset`, `industry.travel.carrier` | run, patientCareReport (NEMSIS), crew credential, vehicle check, physician certification statement | P4: HIPAA, NEMSIS state reporting, Medicare ambulance fee schedule | 5,820 | 3 |
 | homeHealth | home health agency | 621610 | LLC, nonprofit | FIN PEOPLE FIELD LOG DOCS +homeCare +patientChart +claimsBilling | `industry.healthcare.*`, `business.humanResources`, `business.payroll` | visit with EVV, OASIS assessment, plan of care (485), episode | P4: HIPAA, Medicare CoPs, OASIS, EVV | 51,628 (incl. home hospice) | 3 |
 | hospice | hospice | 621610, 623110 | nonprofit, LLC | FIN PEOPLE FIELD LOG DOCS +homeCare +patientChart +claimsBilling +volunteers | `industry.healthcare.*`, `business.fundraising` | benefit period, interdisciplinary team meeting, bereavement contact, level of care | P4: HIPAA, Medicare hospice CoPs (42 CFR 418) | in 621610 (Medicare hospice count unverified) | 3 |
-| assistedLiving | assisted living and memory care | 623312 | LLC, nonprofit | FIN CRM PEOPLE INV LOG DOCS +residentCare | `industry.healthcare.patient`, `industry.healthcare.carePlan`, `industry.realEstate.lease`, `industry.hospitality.room` | resident, bed, admission, medicationAdministration (eMAR), ADL record, incident, service level charge | P4: state licensing, health records (HIPAA where billing electronically, unverified) | 21,802 | 3 |
+| assistedLiving | assisted living and memory care | 623312 | LLC, nonprofit | FIN CRM PEOPLE INV LOG DOCS +residentCare +caregiverCompliance +seniorLivingSales +careLevels +residentLife +seniorLivingCompliance | `industry.healthcare.patient`, `industry.healthcare.carePlan`, `industry.realEstate.lease`, `industry.hospitality.room` | resident, bed, admission, medicationAdministration (eMAR), ADL record, incident, service level charge | P4: state licensing, health records (HIPAA where billing electronically, unverified) | 21,802 | 3 |
 | nursingHome | skilled nursing facility | 623110 | LLC, nonprofit, corp | FIN PEOPLE INV LOG DOCS +residentCare +patientChart +claimsBilling | `industry.healthcare.*`, `industry.hospitality.room` | MDS assessment, eMAR, bed, census, staffing ratio | P4: HIPAA, CMS requirements, MDS, PBJ staffing reports | 20,113 | 3 |
 | medSpa | medical spa | 812199, 621111 | LLC, PC (state corporate practice rules) | FIN CRM BOOK POS INV SUBS DOCS +patientChart | `business.subscription`, `industry.retail.pointOfSale`, `business.inventory`, `industry.healthcare.patient` | treatment record, before/after photo, injectable lot, good-faith exam, appointment | P4: medical board supervision, health data (state law; HIPAA if billing insurance) | 31,986 (812199; med spa share unverified) | 3 |
-| seniorHomeCare | non-medical senior home care | 624120 | sole, LLC, franchise | FIN CRM PEOPLE FIELD DOCS LOG +homeCare | `business.humanResources`, `business.payroll`, `industry.healthcare.carePlan`, `common.place` | visit with EVV, care task, caregiver match, credential | P2 private pay; P4 when billing Medicaid (EVV, HIPAA) | 1,019,682 (624120; inflated by households in consumer-directed programs, agency count unverified) | 2 |
+| seniorHomeCare | non-medical senior home care | 624120 | sole, LLC, franchise | FIN CRM PEOPLE FIELD DOCS LOG +homeCare +homeCareIntake +homeCareBilling +caregiverPay +caregiverCompliance | `business.humanResources`, `business.payroll`, `industry.healthcare.carePlan`, `common.place` | visit with EVV, care task, caregiver match, credential | P2 private pay; P4 when billing Medicaid (EVV, HIPAA) | 1,019,682 (624120; inflated by households in consumer-directed programs, agency count unverified) | 2 |
 | adultDayCare | adult day services center | 624120 | nonprofit, LLC | FIN CRM PEOPLE LOG DOCS +residentCare +caseManagement | `industry.healthcare.carePlan`, `industry.education.enrolment` (attendance pattern), `business.invoice` | participant attendance, transport run, medication record, Medicaid waiver authorization | P4: Medicaid waivers, health records, state licensing | in 624120 (count unverified) | 3 |
 | foodBank | food bank and food pantry | 624210 | nonprofit | FIN INV CRM DOCS MAIL +foodDistribution +volunteers +fundraising | `business.inventory`, `business.fundraising`, `business.accounting` (fund), `common.party` | donationReceipt by weight, partnerAgency, agencyOrder, clientVisit, TEFAP record | P1: client records, USDA TEFAP rules | 4,113 | 2 |
 | homelessShelter | homeless and domestic violence shelter | 624221 | nonprofit | FIN PEOPLE DOCS LOG +caseManagement +volunteers +fundraising | `industry.publicSector.caseManagement`, `industry.healthcare.carePlan`, `business.fundraising`, `common.place` | bed, stay, intake assessment, HMIS export, grant | P2: HUD HMIS privacy standards, VAWA confidentiality (comparable database for DV) | 4,279 | 2 |
@@ -297,7 +297,7 @@ chainOfCustody, certificateOfDestruction.
 
 ### +chemicalApplications
 Records of each pesticide, fertilizer or pool chemical applied: product and its EPA registration number, rate, area,
-target, weather, applicator and licence, re-entry interval, customer notice. Users: pestControl, landscaping, poolService.
+target, weather, applicator and licence, re-entry interval, customer notice. Users: pestControl, landscaping, poolService, `customAgServices`.
 - application log — list report — pattern: list report
 - record application — mobile task — pattern: mobile task
 - product labels — list report — has: business.product.productList
@@ -501,7 +501,7 @@ Models: `business.subscription`, `common.agreement`; missing *seasonalContract*,
 
 ### +designBuild
 Installs from design to handover: a site plan with a plant list, a proposal with good, better and best options, and
-install phases. Takeoffs and estimate lines are in `+estimating`. Users: `landscaping`.
+install phases. Takeoffs and estimate lines are in `+estimating`. Users: `landscaping`, `gardenCenter`.
 - site plan — drawing — missing
 - plant list — list report — pattern: list report
 - proposal with options — document view — pattern: document view
@@ -767,7 +767,709 @@ bought and sold by price per account. Users: `poolService`.
 
 Models: `business.payroll`; missing *techPayRule*, *chemicalUsage*, *routeSale*, *routeValuation*.
 
+### +studioShows
+Recitals, showcases and competitions for a teaching studio: the show's numbers or pieces and the classes or students in
+each, rehearsal and dress rehearsal schedules, costumes ordered per student by size with their fees, the printed
+program, and competition, tournament and meet entries with fees and results. Users: `danceStudio`, `musicLessons`,
+`sportsInstruction`.
+- show lineup of numbers and performers — master-detail — pattern: master-detail
+- rehearsal and dress rehearsal schedule — calendar — has: `common.event.eventCalendar`
+- costume orders by student and size — list report — pattern: list report
+- recital fees and costume charges by family — report — pattern: report
+- show program — document view — has: `universal.docs.report`
+- competition, tournament and meet entries with results — list report — pattern: list report
+
+Models: `common.event`, `industry.education.student`; missing *showNumber*, *performerAssignment*, *costumeOrder*,
+*rehearsal*, *competitionEntry*.
+
+### +studentProgress
+Skills and levels in a teaching studio: a curriculum of levels with the skills each requires (ballet grades, swim
+levels, belt ranks, music exam grades), skills checked off in class, tests and promotions with their fees and
+certificates, and progress reports sent to parents. Users: `danceStudio`, `musicLessons`, `sportsInstruction`.
+- levels and the skills each requires — hierarchy view — pattern: hierarchy view
+- skill check-off in class — mobile task — pattern: mobile task
+- students ready to test — worklist — pattern: worklist
+- testing day and promotions — transaction entry — pattern: transaction entry
+- level or rank certificate — document view — has: `universal.docs.letter`
+- progress report to parents — document view — has: `universal.docs.report`
+
+Models: `industry.education.student`, `industry.education.grade`; missing *skillLevel*, *levelSkill*, *skillCheck*,
+*promotionTest*, *progressReport*.
+
+### +studioTuition
+Tuition the way studios charge it: monthly tuition from the hours a student takes each week, family and sibling
+discounts with a family cap, annual registration fees, prorated starts, failed autopays with retries and late fees, and
+statements for each family. Users: `danceStudio`, `musicLessons`, `sportsInstruction`.
+- tuition rates by weekly hours — list report — has: `business.pricing.priceListGrid`
+- family account with sibling discounts — object page — pattern: object page
+- monthly tuition run — wizard — pattern: wizard
+- failed autopays and late fees — worklist — pattern: worklist
+- family statement — document view — has: `business.invoice.statement`
+
+Models: `business.subscription`, `business.invoice`, `business.pricing`; missing *tuitionRate*, *familyAccount*,
+*familyDiscount*, *tuitionRun*.
+
+### +studioStaff
+Instructors and their pay: pay per class, per student or per hour, substitutes and what they earn, the classes each
+instructor taught in a pay period, certifications (CPR, lifeguard, syllabus), and background checks for staff who work
+with minors. Users: `danceStudio`, `musicLessons`, `sportsInstruction`.
+- instructor pay rules — list report — pattern: list report
+- classes taught and pay by period — report — pattern: report
+- substitute requests — worklist — pattern: worklist
+- certifications and expirations — list report — has: `industry.publicSector.license.licenseList`
+- background checks for work with minors — list report — pattern: list report
+
+Models: `business.payroll`, `business.humanResources`, `common.compliance`; missing *instructorPayRule*, *classTaught*,
+*subRequest*, *instructorCertification*, *staffBackgroundCheck* (sensitive).
+
+### +courseLaunches
+Selling courses: launches with open and close dates, offers with payment plans, coupons and bundles, affiliates with
+their links and commissions, refunds asked for within the guarantee window, and sales tax or VAT on digital goods by the
+buyer's country. Users: `onlineCourse`.
+- launch calendar — calendar — has: `business.marketing.campaignCalendar`
+- offers, payment plans and coupons — list report — has: `business.pricing.promotionEditor`
+- affiliates and their commissions — list report — pattern: list report
+- affiliate payouts — report — has: `business.payment.payoutSchedule`
+- refund requests within the guarantee — worklist — pattern: worklist
+- digital sales tax and VAT by country — report — pattern: report
+
+Models: `business.marketing`, `business.order`, `business.pricing`; missing *launch*, *courseOffer*, *affiliate*,
+*affiliateCommission*, *refundRequest*, *digitalTax*.
+
+### +courseCommunity
+Learners together: cohorts with start dates, live sessions and their replays, discussion threads by lesson, assignments
+submitted for feedback, and one-to-one coaching calls booked by learners. Users: `onlineCourse`.
+- cohorts and start dates — list report — pattern: list report
+- live sessions and replays — calendar — has: `common.event.eventCalendar`
+- discussion by lesson — master-detail — has: `common.communication.threadView`
+- assignments waiting for feedback — worklist — pattern: worklist
+- coaching calls — calendar — has: `universal.screen.booking`
+
+Models: `common.event`, `common.communication`; missing *cohort*, *liveSession*, *lessonDiscussion*,
+*assignmentSubmission*, *coachingCall*.
+
+### +schoolAdmissions
+Families from inquiry to enrolled: inquiries and tours, applications with fees, entrance testing and teacher
+recommendations, decisions and waitlists by grade, enrollment contracts signed with a deposit, and re-enrollment of
+current families. A child care centre uses it for tours and waitlists by room and start date. Users: `privateSchool`,
+`childCare`.
+- inquiries and tours — calendar — pattern: calendar
+- applications by grade — kanban — has: `industry.education.enrolment.enrolmentBoard`
+- testing and recommendations — worklist — pattern: worklist
+- decisions and waitlist by grade or room — list report — pattern: list report
+- enrollment contract and deposit — document view — has: `common.agreement.signaturePanel`
+- re-enrollment of current families — worklist — pattern: worklist
+
+Models: `industry.education.enrolment`, `common.agreement`; missing *admissionInquiry*, *schoolApplication*,
+*admissionDecision*, *enrollmentContract*, *reenrollment*.
+
+### +schoolTuition
+Tuition and aid at a private school: tuition plans paid annually, by semester or over ten months, financial aid
+applications and awards by family, incidental fees for lunches, trips and books, the family ledger, and past-due
+families with holds on records. Users: `privateSchool`.
+- tuition plans (annual, semester, ten-month) — list report — pattern: list report
+- financial aid applications — worklist — pattern: worklist
+- aid awards by family — object page — pattern: object page
+- incidental fees (lunch, trips, books) — list report — pattern: list report
+- family ledger — document view — has: `business.invoice.statement`
+- past-due families and holds — worklist — pattern: worklist
+
+Models: `business.invoice`, `business.payment`; missing *tuitionPlan*, *aidApplication* (sensitive), *aidAward*,
+*incidentalFee*, *accountHold*.
+
+### +studentHealth
+Health records at a school or child care centre: immunizations against the state's requirements with exemptions,
+allergies and care plans, medications given with a log, health office visits, and injury reports sent home. Users:
+`privateSchool`, `childCare`.
+- immunization compliance by student — analytical list — pattern: analytical list
+- exemptions and doses due — worklist — pattern: worklist
+- allergy and health care plans — object page — pattern: object page
+- medication given at school — transaction entry — pattern: transaction entry
+- health office visits — list report — pattern: list report
+- injury report to parents — create and edit form — has: `universal.collection.form`
+
+Models: `industry.education.student`; missing *immunizationRecord* (sensitive), *immunizationExemption* (sensitive),
+*healthCarePlan* (sensitive), *medicationLog* (sensitive), *healthVisit* (sensitive), *injuryReport*.
+
+### +schoolDismissal
+The school day around classes: dismissal by carpool number, dismissal changes from parents, after-care sign-out and its
+charges, lunch orders, and behaviour incidents with notes home. Users: `privateSchool`.
+- carpool dismissal line — mobile task — missing
+- dismissal changes from parents — worklist — pattern: worklist
+- after-care sign-out and charges — task list — has: `industry.education.enrolment.takeAttendance`
+- lunch orders by day — transaction entry — pattern: transaction entry
+- behaviour incidents and notes home — list report — pattern: list report
+
+Models: `industry.education.student`, `industry.education.enrolment`; missing *carpoolTag*, *dismissalChange*,
+*afterCareVisit*, *lunchOrder*, *behaviourIncident*.
+
+### +childcareSubsidy
+State subsidies and who pays what: subsidy authorizations with approved hours and end dates, attendance-based claims to
+the state agency, parent copays, the family and agency shares of tuition, and payments received against what was
+claimed. Users: `childCare`.
+- subsidy authorizations — list report — pattern: list report
+- authorizations ending soon — worklist — pattern: worklist
+- monthly attendance claim — wizard — pattern: wizard
+- family and agency shares of tuition — report — pattern: report
+- claim payments against billed — analytical list — pattern: analytical list
+
+Models: `business.subscription`, `industry.education.enrolment`; missing *subsidyAuthorization* (sensitive),
+*subsidyClaim*, *copay*, *claimPayment*.
+
+### +childcareLicensing
+What a licensed centre must keep: staff files with training hours, CPR and background check clearances, the staffing
+schedule against ratios by room, fire and emergency drills, licensing inspections with their corrections, and incident
+reports signed by a parent. Users: `childCare`.
+- staff training hours — list report — pattern: list report
+- background check clearances — list report — pattern: list report
+- staffing schedule against ratios by room — calendar — missing
+- fire and emergency drills — list report — pattern: list report
+- licensing inspections and corrections — worklist — has: `industry.publicSector.inspection.violationList`
+- incident report signed by a parent — create and edit form — has: `common.agreement.signaturePanel`
+
+Models: `business.humanResources`, `common.compliance`; missing *staffTraining*, *clearance* (sensitive),
+*ratioSchedule*, *drill*, *licensingInspection*, *childIncident*.
+
+### +earlyLearning
+What children learn: weekly lesson plans by room, developmental assessments against a framework, milestones by child, a
+portfolio of photos and notes, and parent conferences. Users: `childCare`.
+- lesson plans by week and room — calendar — pattern: calendar
+- developmental assessment — wizard — pattern: wizard
+- milestones by child — analytical list — pattern: analytical list
+- portfolio photos and notes — gallery — has: `common.media.gallery`
+- parent conference notes — document view — pattern: document view
+
+Models: `industry.education.student`, `common.media`; missing *lessonPlan*, *developmentalAssessment*, *milestone*,
+*portfolioEntry*, *parentConference*.
+
+### +cacfpMeals
+The food program's records beyond the daily count: cycle menus checked for the required meal components, infant meals
+and formula, enrollment and income eligibility forms, and the monthly reimbursement claim. Users: `childCare`.
+- cycle menus with a component check — master-detail — pattern: master-detail
+- infant meals and formula — list report — pattern: list report
+- income eligibility forms — list report — pattern: list report
+- monthly reimbursement claim — report — pattern: report
+
+Models: `industry.hospitality.dining`; missing *cycleMenu*, *mealComponent*, *infantMeal*, *incomeEligibility*
+(sensitive), *cacfpClaim*.
+
+### +homeCareIntake
+Clients from first call to start of care: inquiries from families and referral sources, the in-home assessment, the
+service agreement with rates and hours, care plan reviews due, and a family portal with visit notes. Users:
+`seniorHomeCare`.
+- inquiries from families and referrals — kanban — has: `business.customerRelationship.pipelineBoard`
+- in-home assessment — wizard — pattern: wizard
+- service agreement and rates — document view — has: `common.agreement.signaturePanel`
+- care plan reviews due — worklist — pattern: worklist
+- family portal with visit notes — overview — pattern: overview
+
+Models: `business.customerRelationship`, `industry.healthcare.carePlan`, `common.agreement`; missing *careInquiry*,
+*homeAssessment* (sensitive), *serviceAgreement*, *familyContact*.
+
+### +homeCareBilling
+Billing from verified visits: rates by payer, private pay invoices, long-term care insurance claims with the policy's
+elimination period and daily maximum, VA and Medicaid authorizations with units used and left, and hours billed against
+hours scheduled. Users: `seniorHomeCare`.
+- payers and rates — list report — pattern: list report
+- authorizations and units left — list report — pattern: list report
+- bill from verified visits — wizard — pattern: wizard
+- long-term care insurance claims — list report — has: `industry.healthcare.claim.claimList`
+- hours billed against scheduled — analytical list — pattern: analytical list
+
+Models: `business.invoice`, `industry.healthcare.claim`; missing *payerRate*, *serviceAuthorization* (sensitive),
+*ltcPolicy* (sensitive), *billedVisit*.
+
+### +caregiverPay
+Caregivers paid under home care rules: pay rates by client or shift type, overtime over 40 hours across clients, travel
+time between visits and mileage, live-in and 24-hour shifts with sleep time, visits to fix before payroll, and the pay
+run. Users: `seniorHomeCare`.
+- caregiver pay rates — list report — pattern: list report
+- visits to fix before payroll — worklist — pattern: worklist
+- overtime across clients — analytical list — pattern: analytical list
+- travel time and mileage — report — pattern: report
+- live-in and 24-hour shifts — list report — pattern: list report
+- pay run — wizard — has: `business.payroll.payRunWizard`
+
+Models: `business.payroll`, `business.workEffort`; missing *caregiverPayRate*, *travelTime*, *mileageEntry*,
+*liveInShift*.
+
+### +caregiverCompliance
+Caregivers hired and kept qualified: applicants and interviews, onboarding, background checks, TB tests and driving
+records, state training hours and in-service topics, and certifications (CNA, HHA, medication aide) with their
+expirations. Users: `seniorHomeCare`, `assistedLiving`.
+- applicants and interviews — kanban — has: `business.customerRelationship.pipelineBoard`
+- onboarding checklist — checklist — pattern: checklist
+- background checks, TB tests and driving records — list report — pattern: list report
+- training hours and in-service topics — analytical list — pattern: analytical list
+- certifications and expirations — list report — has: `industry.publicSector.license.licenseList`
+
+Models: `business.humanResources`, `common.compliance`; missing *caregiverApplicant*, *onboardingStep*,
+*caregiverScreening* (sensitive), *inServiceTraining*, *caregiverCertification*.
+
+### +seniorLivingSales
+Filling apartments: leads from families and referral agencies, tours, apartments available and occupancy, deposits and
+the waitlist, the move-in checklist, and fees owed to referral agencies. Users: `assistedLiving`.
+- leads from families and referral agencies — kanban — has: `business.customerRelationship.pipelineBoard`
+- tours — calendar — pattern: calendar
+- apartments available and occupancy — kanban — has: `industry.realEstate.property.unitBoard`
+- deposits and waitlist — list report — pattern: list report
+- move-in checklist — checklist — pattern: checklist
+- referral agency fees — report — pattern: report
+
+Models: `business.customerRelationship`, `industry.realEstate.property`; missing *seniorLead*, *communityTour*,
+*moveInDeposit*, *moveInChecklist*, *referralFee*.
+
+### +careLevels
+Care priced by need: the level of care assessment scored in points, the table from points to levels and monthly rates,
+reassessments due after a change in condition, rate change notices to families, and revenue by care level. Users:
+`assistedLiving`.
+- level of care assessment — wizard — pattern: wizard
+- points to levels and monthly rates — list report — has: `universal.rule.decisionTableEditor`
+- reassessments due — worklist — pattern: worklist
+- rate change notice — document view — has: `universal.docs.letter`
+- revenue by care level — analytical list — pattern: analytical list
+
+Models: `industry.healthcare.carePlan`, `business.pricing`; missing *careAssessment* (sensitive), *carePointScale*,
+*careLevel*, *rateNotice*.
+
+### +residentLife
+Daily life in the community: the activities calendar and who attended, dining menus with diet orders, outings with
+transport sign-up, and updates and messages to families. Users: `assistedLiving`.
+- activities calendar — calendar — has: `common.event.eventCalendar`
+- activity attendance — task list — has: `industry.education.enrolment.takeAttendance`
+- dining menus and diet orders — master-detail — has: `industry.hospitality.dining.menuList`
+- outings and transport sign-up — list report — pattern: list report
+- family updates and messages — master-detail — has: `common.communication.threadView`
+
+Models: `common.event`, `industry.hospitality.dining`, `common.communication`; missing *residentActivity*,
+*activityAttendance*, *dietOrder* (sensitive), *familyUpdate*.
+
+### +seniorLivingCompliance
+The state's rules for a licensed community: surveys and plans of correction, fire drills and evacuation plans, incidents
+reported to the state, resident grievances, elopement risk in memory care, and staffing per shift against what is
+required. Users: `assistedLiving`.
+- state surveys and plans of correction — worklist — has: `industry.publicSector.inspection.violationList`
+- fire drills and evacuation plans — list report — pattern: list report
+- incidents reported to the state — list report — pattern: list report
+- resident grievances — worklist — pattern: worklist
+- elopement risk (memory care) — worklist — pattern: worklist
+- staffing per shift against required — analytical list — missing
+
+Models: `common.compliance`; missing *stateSurvey*, *correctionPlan*, *fireDrill*, *stateIncidentReport*, *grievance*,
+*elopementRisk* (sensitive).
+
+### +junkQuotes
+Pricing a haul: quotes from customer photos, prices by the fraction of a truck filled, the estimate adjusted on site
+before loading, surcharges for mattresses, tires and appliances, and quotes won and lost. Users: `junkRemoval`.
+- photo quote request — wizard — pattern: wizard
+- prices by truck volume — list report — has: `business.pricing.priceListGrid`
+- on-site estimate before loading — mobile task — pattern: mobile task
+- item surcharges (mattresses, tires, appliances) — list report — pattern: list report
+- quotes won and lost — report — pattern: report
+
+Models: `business.pricing`, `business.customerRelationship`; missing *junkQuote*, *volumeTier*, *itemSurcharge*,
+*quotePhoto*.
+
+### +junkDisposal
+Where each load goes: dump runs with their tickets and fees, disposal cost per job, items donated or recycled by load,
+donation receipts for customers, and the diversion rate. Users: `junkRemoval`.
+- dump runs and tickets — transaction entry — pattern: transaction entry
+- disposal cost per job — report — pattern: report
+- donations and recycling by load — list report — pattern: list report
+- donation receipt for a customer — document view — has: `universal.docs.letter`
+- diversion rate — analytical list — pattern: analytical list
+
+Models: `common.place`, `business.workEffort`; missing *dumpTicket*, *disposalSite*, *diversionRecord*,
+*donationReceipt*.
+
+### +alarmInstalls
+Systems sold and installed: the site survey, the proposal with an equipment package, install jobs, the zone list and
+panel programming, permits and inspections by the fire or building authority, and commissions to sales reps. Users:
+`alarmCompany`.
+- site survey — mobile task — pattern: mobile task
+- proposal with equipment package — document view — pattern: document view
+- install jobs — kanban — has: `business.workEffort.taskBoard`
+- zone list and panel programming — master-detail — pattern: master-detail
+- permits and authority inspections — list report — has: `industry.publicSector.permit.applicationList`
+- install commissions by rep — report — pattern: report
+
+Models: `common.asset`, `business.pricing`; missing *siteSurvey*, *equipmentPackage*, *installJob*, *panelProgram*
+(sensitive), *installPermit*, *installCommission*.
+
+### +alarmAccounts
+Recurring monthly revenue as the company's value: RMR by account, contract terms and automatic renewals, cancellations
+with their reasons, attrition by month, accounts bought from dealers or taken over, and the central station's invoice
+checked against active accounts. Users: `alarmCompany`.
+- recurring monthly revenue by account — analytical list — pattern: analytical list
+- contract terms and renewals — calendar — has: `common.agreement.renewalCalendar`
+- cancellations and reasons — worklist — pattern: worklist
+- attrition by month — report — pattern: report
+- account purchases and takeovers — list report — pattern: list report
+- central station invoice against accounts — analytical list — missing
+
+Models: `business.subscription`, `common.agreement`; missing *rmrAccount*, *cancellation*, *accountPurchase*,
+*stationInvoice*.
+
+### +agentScheduling
+Agents scheduled to the calls: volume forecast by half hour, agent schedules, adherence and occupancy, time off and
+shift swaps, and attendance points. Users: `callCenter`.
+- call volume forecast by half hour — analytical list — pattern: analytical list
+- agent schedules — calendar — pattern: calendar
+- adherence and occupancy — report — pattern: report
+- time off and shift swaps — worklist — has: `universal.rule.approvalInbox`
+- attendance points — list report — pattern: list report
+
+Models: `business.workEffort`, `business.humanResources`; missing *volumeForecast*, *agentShift*, *adherence*,
+*shiftSwap*, *attendancePoint*.
+
+### +outboundCampaigns
+Outbound calling inside the rules: calling lists, do-not-call scrubs and consent records, calling windows by time zone,
+callbacks, and results by disposition. Users: `callCenter`.
+- calling lists — list report — has: `universal.collection.importExport`
+- do-not-call scrubs and consent records — worklist — pattern: worklist
+- calling windows by time zone — create and edit form — pattern: create and edit form
+- callbacks — calendar — pattern: calendar
+- results by disposition — report — has: `business.marketing.campaignResults`
+
+Models: `business.marketing`, `common.consent`; missing *callingList*, *dncScrub*, *callConsent* (sensitive),
+*callingWindow*, *callback*.
+
+### +onCallSchedules
+Answering for clients who are on call: on-call calendars per client (doctors, property managers, contractors),
+escalation steps when the person on call does not answer, instructions for urgent and routine calls, and messages
+delivered and confirmed. Users: `callCenter`.
+- client on-call calendars — calendar — pattern: calendar
+- escalation steps by client — list report — pattern: list report
+- urgent and routine call instructions — document view — has: `common.document.reader`
+- messages waiting for confirmation — worklist — pattern: worklist
+- message log by client — list report — pattern: list report
+
+Models: `common.communication`; missing *onCallShift*, *escalationStep*, *callInstruction*, *messageDelivery*.
+
+### +collectionCompliance
+Collecting within the law: state licences and bonds, contact limits per account (seven calls in seven days), cease
+requests and attorney representation, consumer complaints from the CFPB and states, call recordings for review, and the
+audit trail of each account. Users: `collectionAgency`.
+- state licences and bonds — list report — has: `industry.publicSector.license.licenseList`
+- contact limits by account — worklist — pattern: worklist
+- cease requests and attorney representation — worklist — pattern: worklist
+- consumer complaints — worklist — has: `business.support.caseQueue`
+- call recordings for review — list report — pattern: list report
+- audit trail by account — report — has: `universal.provenance.historyTimeline`
+
+Models: `common.compliance`, `common.communication`; missing *collectionLicence*, *contactLimit*, *ceaseRequest*,
+*consumerComplaint*, *callRecording* (sensitive).
+
+### +creditReporting
+Accounts reported to the credit bureaus and the people found: accounts to report each month, the Metro 2 file, credit
+disputes from the bureaus, deletions and corrections, and skip tracing results. Users: `collectionAgency`.
+- accounts to report this month — worklist — pattern: worklist
+- Metro 2 file — wizard — missing
+- credit disputes from the bureaus — worklist — pattern: worklist
+- deletions and corrections — list report — pattern: list report
+- skip tracing results — list report — pattern: list report
+
+Models: `business.customerRelationship`; missing *bureauReport*, *metro2Record* (sensitive), *creditDispute*,
+*skipTrace* (sensitive).
+
+### +legalCollections
+Accounts taken to court: accounts referred for suit, forwarding attorneys and their fees, suits through judgment, court
+dates, and garnishments with the payments they bring. Users: `collectionAgency`.
+- accounts referred for suit — list report — pattern: list report
+- forwarding attorneys and fees — list report — pattern: list report
+- suits through judgment — kanban — has: `industry.legal.matter.matterBoard`
+- court dates — calendar — has: `industry.legal.filing.deadlineCalendar`
+- garnishments and payments — transaction entry — pattern: transaction entry
+
+Models: `industry.legal.matter`, `business.payment`; missing *suitReferral*, *forwardingAttorney*, *judgment*,
+*garnishment*.
+
+### +collectorCommissions
+Collectors paid on what they bring in: goals by month, payments credited to each collector, commission tiers, the
+commission statement, and recovery rates by client. Users: `collectionAgency`.
+- collector goals by month — analytical list — pattern: analytical list
+- payments credited by collector — report — pattern: report
+- commission tiers — list report — has: `universal.quantity.rateTable`
+- commission statement — document view — has: `business.payroll.payslipView`
+- recovery rates by client — analytical list — pattern: analytical list
+
+Models: `business.payroll`, `business.payment`; missing *collectorGoal*, *paymentCredit*, *commissionTier*,
+*recoveryRate*.
+
+### +shredCustody
+Custody from pickup to destruction: bins and boxes scanned at pickup, on-site shred jobs with a witness, the chain of
+custody of each container, hard drives and media by serial number, one-time purges and drop-offs, and certificates of
+destruction. Users: `documentShredding`.
+- bin and box scans at pickup — mobile task — missing
+- on-site shred job with a witness — mobile task — pattern: mobile task
+- chain of custody by container — object page — has: `universal.provenance.historyTimeline`
+- hard drives and media by serial number — list report — pattern: list report
+- one-time purges and drop-offs — list report — pattern: list report
+- certificate of destruction — document view — has: `universal.docs.letter`
+
+Models: `common.asset`, `common.document`; missing *custodyScan*, *shredJob*, *mediaSerial*, *destructionCertificate*,
+*purgeJob*.
+
+### +shredCompliance
+The security a certified shredder keeps: NAID AAA audit readiness, employee screening and drug tests, camera footage
+retention, client agreements and business associate agreements, and security incidents. Users: `documentShredding`.
+- NAID AAA audit readiness — checklist — pattern: checklist
+- employee screening and drug tests — list report — pattern: list report
+- camera footage retention — list report — pattern: list report
+- client agreements and BAAs — library — has: `common.document.library`
+- security incidents — worklist — pattern: worklist
+
+Models: `common.compliance`, `common.agreement`; missing *naidAudit*, *employeeScreening* (sensitive),
+*footageRetention*, *securityIncident*.
+
+### +paperBales
+Shredded paper sold as a product: bales weighed by grade, bales on hand, sales to mills with their prices, and the price
+by grade over time. Users: `documentShredding`.
+- bale weights by grade — transaction entry — pattern: transaction entry
+- bales on hand — list report — has: `business.inventory.stockList`
+- sales to mills — list report — pattern: list report
+- price by grade over time — analytical list — pattern: analytical list
+
+Models: `business.inventory`, `business.order`; missing *bale*, *paperGrade*, *millSale*.
+
+### +plannerProposals
+Selling the planner's work: inquiries to booked, planning packages (full, partial, day-of), the proposal, the client
+contract, and the client's payment schedule. Users: `eventPlanner`.
+- inquiries to booked — kanban — has: `business.customerRelationship.pipelineBoard`
+- planning packages — list report — pattern: list report
+- proposal — document view — pattern: document view
+- client contract — document view — has: `common.agreement.signaturePanel`
+- client payment schedule — list report — has: `business.payment.paymentsList`
+
+Models: `business.pricing`, `common.agreement`; missing *planningPackage*, *eventProposal*, *clientPaymentSchedule*.
+
+### +eventVendors
+Vendors across events: the vendor directory by category, vendor payments and deposits due, certificates of insurance the
+venue requires, load-in and arrival times, and commissions or referral fees from vendors. Users: `eventPlanner`.
+- vendor directory by category — list report — has: `common.party.directory`
+- vendor payments and deposits due — calendar — pattern: calendar
+- vendor certificates of insurance — list report — pattern: list report
+- load-in and arrival schedule — gantt — pattern: gantt
+- vendor commissions and referral fees — report — pattern: report
+
+Models: `business.procurement`, `common.agreement`; missing *vendorContract*, *vendorPayment*, *vendorInsurance*,
+*loadIn*, *vendorCommission*.
+
+### +eventDesign
+The look of an event: mood boards, decor and rental items the planner owns, decor pulled for each event, and design
+approvals from the client. Users: `eventPlanner`.
+- mood boards — gallery — has: `common.media.albumBoard`
+- decor and rental items — list report — has: `business.inventory.stockList`
+- decor pulled for an event — task list — has: `business.shipment.pickPackList`
+- design approvals — worklist — has: `universal.rule.approvalInbox`
+
+Models: `common.media`, `business.inventory`; missing *moodBoard*, *decorItem*, *decorPull*, *designApproval*.
+
+### +guardLicensing
+Guards licensed and trained: guard cards and firearm permits, training hours by guard, site-specific training,
+expirations, and use-of-force reports. Users: `securityGuard`.
+- guard cards and firearm permits — list report — has: `industry.publicSector.license.licenseList`
+- training hours by guard — analytical list — pattern: analytical list
+- site-specific training — checklist — pattern: checklist
+- licences and training expiring — worklist — pattern: worklist
+- use-of-force report — create and edit form — has: `universal.collection.form`
+
+Models: `common.compliance`; missing *guardCard* (sensitive), *firearmPermit* (sensitive), *guardTraining*,
+*useOfForce*.
+
+### +guardShifts
+Posts kept covered: open shifts and call-offs to fill, guard availability, overtime before it happens, the time clock at
+the post with its location, and the visitor and vehicle log at a gate post. Users: `securityGuard`.
+- open shifts and call-offs — worklist — pattern: worklist
+- guard availability — calendar — pattern: calendar
+- overtime watch — analytical list — pattern: analytical list
+- clock in at the post — mobile task — missing
+- visitor and vehicle log at a gate — transaction entry — pattern: transaction entry
+
+Models: `business.workEffort`, `business.humanResources`; missing *openShift*, *callOff*, *guardAvailability*,
+*postClock*, *visitorLog* (sensitive).
+
+### +postBilling
+Billing by the post hour: bill rates by post and guard level, overtime and holiday bill rates, hours billed from worked
+shifts, the invoice per site, bids priced from post hours, and margin by contract. Users: `securityGuard`.
+- bill rates by post and guard level — list report — has: `industry.professionalServices.rateCard.rateCardEditor`
+- overtime and holiday bill rates — list report — pattern: list report
+- hours billed from shifts — report — pattern: report
+- invoice per site — document view — has: `business.invoice.printableInvoice`
+- bid from post hours — create and edit form — has: `business.pricing.priceSimulator`
+- margin by contract — analytical list — pattern: analytical list
+
+Models: `business.invoice`, `industry.professionalServices.rateCard`; missing *postBillRate*, *holidayRate*,
+*billedHours*, *guardBid*.
+
+### +tempOnboarding
+Temps ready to work: the onboarding packet, I-9 and E-Verify, background checks and drug screens with FCRA consent,
+skills tests, and safety orientation for each client site. Users: `staffingAgency`.
+- onboarding packet — wizard — pattern: wizard
+- I-9 and E-Verify — worklist — pattern: worklist
+- background checks and drug screens — list report — pattern: list report
+- skills tests — list report — pattern: list report
+- safety orientation by client site — checklist — pattern: checklist
+
+Models: `business.humanResources`, `common.consent`; missing *onboardingPacket*, *i9Record* (sensitive), *eVerifyCase*
+(sensitive), *drugScreen* (sensitive), *skillsTest*.
+
+### +tempPayBill
+Pay and bill from one timesheet: timesheets approved by clients or imported from vendor management systems, the weekly
+pay run, invoices with markups, workers' compensation codes and burden, gross margin by placement, and direct-hire fees
+with their guarantees. Users: `staffingAgency`.
+- timesheets for client approval — worklist — has: `universal.rule.approvalInbox`
+- vendor management system imports — list report — has: `universal.collection.importExport`
+- weekly pay run — wizard — has: `business.payroll.payRunWizard`
+- invoices with markups — list report — has: `business.invoice.invoicesList`
+- workers' compensation codes and burden — list report — pattern: list report
+- gross margin by placement — analytical list — pattern: analytical list
+- direct-hire fees and guarantees — list report — pattern: list report
+
+Models: `business.payroll`, `business.invoice`, `business.workEffort`; missing *clientApproval*, *vmsImport*,
+*compCode*, *burdenRate*, *placementMargin*, *placementFee*.
+
+### +groupTravel
+Groups travelling together: blocks of rooms, cabins and seats, the rooming list, a sign-up page for travellers, payment
+schedules per traveller, and final documents. Users: `travelAgency`.
+- group blocks of rooms, cabins and seats — list report — pattern: list report
+- rooming list — master-detail — pattern: master-detail
+- group sign-up — wizard — has: `universal.composed.wizard`
+- payment schedule per traveller — list report — has: `business.payment.paymentsList`
+- final documents for travellers — library — has: `common.document.library`
+
+Models: `industry.travel.reservation`, `business.payment`; missing *groupBlock*, *roomingAssignment*,
+*travellerPayment*, *groupSignup*.
+
+### +tourDepartures
+Tours the company operates: departures and their capacity, the itinerary by day, guides and drivers assigned, the
+passenger manifest, and costs and margin per departure. Users: `travelAgency`.
+- departures and capacity — calendar — pattern: calendar
+- itinerary by day — document view — has: `common.event.agenda`
+- guides and drivers assigned — gantt — has: `industry.professionalServices.utilization.staffingTimeline`
+- passenger manifest — list report — pattern: list report
+- costs and margin per departure — analytical list — pattern: analytical list
+
+Models: `industry.travel.reservation`; missing *tourDeparture*, *tourDay*, *guideAssignment*, *passengerManifest*,
+*departureCost*.
+
+### +travellerProfiles
+What the agency knows about each traveller: profiles and preferences, passports and visas with expiry, loyalty numbers,
+travel insurance offered and declined, and documents that expire before a trip. Users: `travelAgency`.
+- traveller profile and preferences — object page — has: `common.party.personProfile`
+- passports and visas — list report — pattern: list report
+- loyalty numbers — list report — pattern: list report
+- travel insurance offered and declined — list report — pattern: list report
+- documents expiring before travel — worklist — pattern: worklist
+
+Models: `industry.travel.reservation`, `common.party`; missing *travellerDocument* (sensitive), *visaRequirement*,
+*loyaltyNumber* (sensitive), *insuranceOffer*.
+
+### +advisorCommissions
+Money that passes through an agency: commissions expected from suppliers, commissions received and missing, splits with
+independent advisors and a host agency, the client trust account, and seller of travel registrations. Users:
+`travelAgency`.
+- commissions expected from suppliers — list report — pattern: list report
+- commissions received and missing — worklist — pattern: worklist
+- advisor and host agency splits — list report — pattern: list report
+- client trust account — transaction entry — has: `business.accounting.ledger`
+- seller of travel registrations — list report — has: `industry.publicSector.license.licenseList`
+
+Models: `business.payment`, `business.accounting`; missing *expectedCommission*, *advisorSplit*, *trustEntry*,
+*sellerOfTravel*.
+
+### +rollOffs
+Roll-off containers for projects and cleanouts: orders, deliveries, swaps and pulls, containers on site and their days
+out, and rental days and tonnage over the allowance. Users: `wasteHauler`.
+- roll-off orders — list report — pattern: list report
+- deliveries, swaps and pulls — kanban — has: `business.shipment.dispatchBoard`
+- containers on site and days out — map — has: `common.asset.assetMap`
+- rental days and tonnage over the allowance — report — pattern: report
+
+Models: `common.asset`, `business.order`; missing *rollOffOrder*, *containerMove*, *tonnageCharge*.
+
+### +haulerBilling
+How a hauler bills: service rates by container size and pickup frequency, extra pickups and overages, fuel and
+environmental surcharges, landfill and transfer fees passed through, contamination fees with photos, and the cycle
+billing run. Users: `wasteHauler`.
+- rates by container size and frequency — list report — has: `business.pricing.priceListGrid`
+- extra pickups and overages — worklist — pattern: worklist
+- fuel and environmental surcharges — list report — pattern: list report
+- landfill and transfer fees passed through — report — pattern: report
+- contamination fees with photos — worklist — pattern: worklist
+- cycle billing run — wizard — pattern: wizard
+
+Models: `business.subscription`, `business.invoice`; missing *serviceRate*, *extraPickup*, *surcharge*, *disposalFee*,
+*contaminationFee*.
+
+### +septicPumping
+The septic and portable toilet variant: pump-outs with gallons and tank condition, tanks by property, waste manifests
+and disposal at the treatment plant, pumping reports to the county, and portable toilet units with their service. Users:
+`wasteHauler`.
+- pump-out with gallons and tank condition — mobile task — pattern: mobile task
+- tanks by property — object page — has: `common.asset.assetHistory`
+- waste manifests and treatment plant disposal — list report — pattern: list report
+- county pumping reports — report — pattern: report
+- portable toilet units and service — list report — has: `common.asset.register`
+
+Models: `common.asset`, `common.place`; missing *pumpOut*, *septicTank*, *wasteManifest*, *countyPumpReport*,
+*portableUnit*.
+
 ## Notes
+- A dance studio (2026-12-13) enrols and signs waivers in `+registration`, sells recital tickets in `+ticketing`, stages
+  recitals and competitions with costumes in `+studioShows`, tracks levels and promotions in `+studentProgress`, bills
+  monthly tuition with family discounts in `+studioTuition`, and pays instructors in `+studioStaff` with PEOPLE; BOOK
+  takes private lessons and INV the shoes and dancewear sold at the counter.
+- A music lesson studio (2026-12-13) shares the studio apps with dance and sports instruction: recitals in
+  `+studioShows`, levels and exam grades in `+studentProgress`, tuition in `+studioTuition` and teacher pay in
+  `+studioStaff` with PEOPLE; it rents instruments in `+rentals`.
+- A sports instruction school (2026-12-13) enrols in `+registration`, holds tournaments and meets in `+studioShows`,
+  tests belts and swim levels in `+studentProgress`, bills tuition in `+studioTuition`, and keeps instructor pay,
+  lifeguard and CPR certificates and background checks in `+studioStaff` with PEOPLE; BOOK takes private lessons and INV
+  the uniforms and gear.
+- An online course creator (2026-12-13) sells launches, offers and affiliates in `+courseLaunches`, and runs cohorts,
+  live sessions, discussion and coaching calls in `+courseCommunity`.
+- A private school (2026-12-13) admits and re-enrols families in `+schoolAdmissions`, bills tuition and awards aid in
+  `+schoolTuition`, keeps immunizations and the health office in `+studentHealth`, runs dismissal, after-care and
+  lunches in `+schoolDismissal`, and raises gifts in `+fundraising`.
+- A child care centre (2026-12-13) keeps tours and waitlists in `+schoolAdmissions`, health records in `+studentHealth`,
+  subsidy authorizations and claims in `+childcareSubsidy`, staff training, ratios, drills and inspections in
+  `+childcareLicensing`, lesson plans and assessments in `+earlyLearning`, and food program menus and claims in
+  `+cacfpMeals`.
+- A senior home care agency (2026-12-13) takes in clients in `+homeCareIntake`, bills private pay, long-term care
+  insurance, VA and Medicaid in `+homeCareBilling`, pays caregivers with overtime and travel time in `+caregiverPay`,
+  and hires and keeps caregivers qualified in `+caregiverCompliance`.
+- An assisted living community (2026-12-13) fills apartments in `+seniorLivingSales`, prices care by assessed level in
+  `+careLevels`, runs activities, dining and family updates in `+residentLife`, keeps state surveys, drills, grievances
+  and memory care risks in `+seniorLivingCompliance`, and keeps staff qualified in `+caregiverCompliance`.
+- A junk removal company (2026-12-13) quotes by truck volume in `+junkQuotes`, sends trucks in `+dispatch`, and records
+  dump tickets, donations and diversion in `+junkDisposal`, with PEOPLE for crews and ASSET for trucks.
+- An alarm company (2026-12-13) sells and installs systems in `+alarmInstalls`, manages recurring monthly revenue,
+  renewals and attrition in `+alarmAccounts`, tests fire alarm systems in `+fireInspections`, and keeps its licences in
+  LOG.
+- A call center (2026-12-13) schedules agents to the forecast in `+agentScheduling`, calls out within do-not-call and
+  consent rules in `+outboundCampaigns`, keeps clients' on-call calendars and message confirmations in
+  `+onCallSchedules`, and bills minutes per client in SUBS.
+- A collection agency (2026-12-13) keeps licences, contact limits and complaints in `+collectionCompliance`, reports to
+  the credit bureaus and skip traces in `+creditReporting`, refers accounts for suit in `+legalCollections`, and pays
+  collectors in `+collectorCommissions`.
+- A document shredding company (2026-12-13) keeps custody scans, on-site jobs and certificates in `+shredCustody`, NAID
+  AAA records in `+shredCompliance`, and sells paper bales in `+paperBales` with INV; POS takes walk-in drop-offs and
+  PEOPLE its drivers.
+- An event planner (2026-12-13) sells packages and contracts in `+plannerProposals`, coordinates vendors in
+  `+eventVendors`, keeps mood boards and decor in `+eventDesign` with INV, registers corporate attendees in
+  `+registration`, and has assistants in PEOPLE.
+- A security guard company (2026-12-13) keeps guard cards, firearm permits and training in `+guardLicensing`, fills open
+  shifts and keeps gate logs in `+guardShifts`, bills by the post hour in `+postBilling`, and keeps patrol vehicles in
+  ASSET.
+- A staffing agency (2026-12-13) onboards temps with I-9, E-Verify and screens in `+tempOnboarding`, and pays and bills
+  from approved timesheets in `+tempPayBill`.
+- A travel agency (2026-12-13) books groups in `+groupTravel`, operates tours in `+tourDepartures`, keeps passports,
+  visas and loyalty numbers in `+travellerProfiles`, and tracks commissions, advisor splits and the trust account in
+  `+advisorCommissions`.
+- A waste hauler (2026-12-13) runs roll-offs in `+rollOffs`, bills rates, surcharges and pass-through fees in
+  `+haulerBilling`, pumps septic tanks and services portable toilets in `+septicPumping`, keeps driver files in
+  `+fleetCompliance`, and keeps OSHA records in `+safety`.
 - A pool service company (2026-12-13) records readings and doses in `+waterChemistry`, runs weekly routes and
   service reports in `+poolRoutes`, keeps the equipment pad and repairs in `+poolEquipment`, does openings,
   closings and remodels in `+poolSeasons`, keeps health department records in `+commercialPools`, and pays techs

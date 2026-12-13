@@ -21,41 +21,41 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | id | business | NAICS | forms | apps | library subjects | missing models | level | US establishments | priority |
 |---|---|---|---|---|---|---|---|---|---|
 | `softwareCompany` | Software or SaaS company: sells software by subscription, supports customers, ships releases | 511210 (2022: 513210) | solo small ent | FIN CRM SUBS DESK WORK PEOPLE MKT MAIL DOCS +releases +engineering +accountAdmin | `business.subscription`, `business.support`, `business.project`, `business.customerRelationship`, `industry.software.betaProgram`, `industry.software.connection` | release, incident, statusComponent, featureFlag, apiKey, dpaAgreement | P1 (GDPR or CCPA on customer data, DPA to customers; P2 when customers ask for SOC 2) | 18,425 (511210) | 1 |
-| `itServicesMsp` | IT services and managed service provider: supports client devices and networks on contract | 541512, 541513, 541519 | solo small ent | DESK FIELD ASSET SUBS FIN CRM WORK PEOPLE DOCS INV +managedServices | `business.support`, `common.asset`, `business.subscription`, `business.workEffort`, `common.agreement` | managedDevice, monitoringAlert, serviceContract (block hours), slaPolicy, credentialEntry | P2 (holds client admin credentials; clients' own Safeguards Rule vendor oversight) | 58,113 (541512) | 2 |
+| `itServicesMsp` | IT services and managed service provider: supports client devices and networks on contract | 541512, 541513, 541519 | solo small ent | DESK FIELD ASSET SUBS FIN CRM WORK PEOPLE DOCS INV +managedServices +renewals +rmmPatching +mspSecurity +clientRoadmaps +socControls | `business.support`, `common.asset`, `business.subscription`, `business.workEffort`, `common.agreement` | managedDevice, monitoringAlert, serviceContract (block hours), slaPolicy, credentialEntry | P2 (holds client admin credentials; clients' own Safeguards Rule vendor oversight) | 58,113 (541512) | 2 |
 | `webAgency` | Web and digital agency or dev shop: builds sites and apps for clients by project or retainer | 541511, 541430 | solo small | CRM WORK DOCS FIN PEOPLE DESK SUBS +engagements +engineering | `industry.professionalServices` (engagement, rateCard, utilization), `business.project`, `business.workEffort`, `business.invoice` | proposal (salesQuote), changeRequest, retainer, hostingPlan | P0 | 68,051 (541511) | 1 |
-| `publisher` | Publisher of a newspaper, magazine, newsletter or books, print or online | 511110, 511120, 511130, 519130 (2022: 513110–513130, 516210) | solo small np ent | FIN CRM SUBS SHOP MKT MAIL DOCS WORK PEOPLE +editorial | `science.publication`, `common.document`, `business.subscription`, `business.marketing`, `common.media` | issue, contentItem, contributorPayment, rightsGrant, adInsertion, royaltyStatement | P1 (subscriber data, automatic renewal laws, CAN-SPAM; COPPA if aimed at children) | 21,830 (four codes) | 2 |
-| `radioStation` | Small radio station: local programming paid for by advertising, with on-air ad logs and an FCC public file | 515112 | small ent | FIN CRM PEOPLE DOCS MKT +adTraffic | `business.customerRelationship`, `business.order`, `business.invoice`, `common.document`, `industry.media` | adOrder, spotSchedule, airLog, makeGood, affidavit, publicFileItem | P1 (advertiser accounts). FCC licence, online public inspection file, political ad rules, EAS tests (unverified detail) | 3,944 (CBP 2023 via aggregator) | 3 |
-| `mediaProducer` | Podcast, video or film producer and recording studio: makes shows for clients or its own channel | 512110, 512240 (2022 podcasting: 516210, unverified) | solo small | FIN CRM WORK DOCS PEOPLE MKT BOOK +production | `common.media`, `common.event`, `business.project`, `common.agreement` | show, episode, shoot, callSheet, talentRelease, sponsorship, distributionTarget | P0 (talent releases; P1 with real data) | 17,366 (512110); 2,131 (512240) | 2 |
-| `photoStudio` | Photographer or videographer studio: sessions, contracts, proofing galleries and print sales | 541921, 541922 | solo small | BOOK CRM DOCS FIN SHOP MKT +clientGallery | `common.media`, `common.agreement`, `business.order`, `business.product` | sessionPackage, proofSelection, galleryAccess, modelRelease | P0 (model releases; minors flag on images) | 16,504 (two codes) | 2 |
-| `internetServiceProvider` | Small or rural internet service provider (fiber, cable or fixed wireless) | 517311, 517919 (2022: 517111, 517112, 517810) | small ent | FIN CRM SUBS DESK FIELD ASSET INV +network | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.shipment` | serviceAddress, coverageArea, cpeDevice, ipAssignment, outage | P1 (FCC broadband labels and data collection filings; CPNI rules only if it sells voice, see Notes; CALEA, unverified) | small ISPs unverified; 28,618 (517311, all wired carriers) | 3 |
-| `dataCenterHost` | Hosting or colocation provider: cabinets, power and bandwidth sold to customers, servers it runs for them, remote hands | 518210 | small ent | FIN CRM SUBS DESK ASSET INV FIELD +hosting | `common.asset`, `business.subscription`, `business.support`, `common.agreement`, `common.place` | cabinet, powerCircuit, crossConnect, accessEntry, maintenanceWindow, slaPolicy | P1 (customer data on its servers; P2 when customers ask for SOC 2 or ISO 27001) | 18,544 (518210, all data processing and hosting; hosting alone unverified) | 2 |
+| `publisher` | Publisher of a newspaper, magazine, newsletter or books, print or online | 511110, 511120, 511130, 519130 (2022: 513110–513130, 516210) | solo small np ent | FIN CRM SUBS SHOP MKT MAIL DOCS WORK PEOPLE BUY INV +editorial +subscriberFulfilment +publicationAds +bookTitles | `science.publication`, `common.document`, `business.subscription`, `business.marketing`, `common.media` | issue, contentItem, contributorPayment, rightsGrant, adInsertion, royaltyStatement | P1 (subscriber data, automatic renewal laws, CAN-SPAM; COPPA if aimed at children) | 21,830 (four codes) | 2 |
+| `radioStation` | Small radio station: local programming paid for by advertising, with on-air ad logs and an FCC public file | 515112 | small ent | FIN CRM PEOPLE DOCS MKT MAIL +adTraffic +programLog +stationCompliance +stationPromotions | `business.customerRelationship`, `business.order`, `business.invoice`, `common.document`, `industry.media` | adOrder, spotSchedule, airLog, makeGood, affidavit, publicFileItem | P1 (advertiser accounts). FCC licence, online public inspection file, political ad rules, EAS tests (unverified detail) | 3,944 (CBP 2023 via aggregator) | 3 |
+| `mediaProducer` | Podcast, video or film producer and recording studio: makes shows for clients or its own channel | 512110, 512240 (2022 podcasting: 516210, unverified) | solo small | FIN CRM WORK DOCS PEOPLE MKT BOOK BUY ASSET +production +productionBudget +crewDeals +mediaClearances +postProduction | `common.media`, `common.event`, `business.project`, `common.agreement` | show, episode, shoot, callSheet, talentRelease, sponsorship, distributionTarget | P0 (talent releases; P1 with real data) | 17,366 (512110); 2,131 (512240) | 2 |
+| `photoStudio` | Photographer or videographer studio: sessions, contracts, proofing galleries and print sales | 541921, 541922 | solo small | BOOK CRM DOCS FIN SHOP MKT PEOPLE MAIL WORK +clientGallery +creativeLicences +sessionPlanning +photoEditing +printLab +volumePhotos | `common.media`, `common.agreement`, `business.order`, `business.product` | sessionPackage, proofSelection, galleryAccess, modelRelease | P0 (model releases; minors flag on images) | 16,504 (two codes) | 2 |
+| `internetServiceProvider` | Small or rural internet service provider (fiber, cable or fixed wireless) | 517311, 517919 (2022: 517111, 517112, 517810) | small ent | FIN CRM SUBS DESK FIELD ASSET INV PEOPLE MAIL WORK +network +fiberBuild +broadbandCompliance | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.shipment` | serviceAddress, coverageArea, cpeDevice, ipAssignment, outage | P1 (FCC broadband labels and data collection filings; CPNI rules only if it sells voice, see Notes; CALEA, unverified) | small ISPs unverified; 28,618 (517311, all wired carriers) | 3 |
+| `dataCenterHost` | Hosting or colocation provider: cabinets, power and bandwidth sold to customers, servers it runs for them, remote hands | 518210 | small ent | FIN CRM SUBS DESK ASSET INV FIELD PEOPLE DOCS +hosting +facilityCapacity +serverFleet +socControls | `common.asset`, `business.subscription`, `business.support`, `common.agreement`, `common.place` | cabinet, powerCircuit, crossConnect, accessEntry, maintenanceWindow, slaPolicy | P1 (customer data on its servers; P2 when customers ask for SOC 2 or ISO 27001) | 18,544 (518210, all data processing and hosting; hosting alone unverified) | 2 |
 | `regionalCarrier` | Regional telecom carrier: fibre, business circuits and voice for homes, businesses and other carriers | 517311, 517312 (2022: 517111, 517112) | small ent | FIN CRM SUBS DESK FIELD ASSET INV WORK +network +circuits | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.order`, `common.agreement` | circuit, circuitPath, telephoneNumber, portRequest, cpniAccess | P2 (CPNI records for voice, see Notes; FCC filings; CALEA, unverified) | 28,618 (517311) and 24,269 (517312), all carriers; regional carriers alone unverified | 3 |
 | `insuranceAgency` | Independent insurance agency or broker: places policies with carriers, renews, earns commission | 524210, 524291 | solo small ent | FIN CRM DOCS MAIL MKT DESK LOG +policyAdmin +carriers +quoting +policyService +agencyBilling +retention +agencyCompliance | `industry.insurance.policy`, `industry.insurance.claim`, `industry.insurance.underwriting`, `business.customerRelationship`, `common.agreement` | carrier, carrierAppointment, commissionStatement, certificateOfInsurance, producerLicense | P2 (GLBA privacy, state insurance data security laws, producer licensing and CE, E&O) | 133,728 (524210) | 2 |
-| `financialAdviser` | Independent financial adviser (RIA): client households, accounts and fee billing; records only, no advice features | 523930, 523920 | solo small | FIN CRM DOCS MAIL LOG +clientPortfolios | `industry.finance.account`, `industry.finance.position`, `industry.finance.transaction`, `common.party` (householdMembership) | custodian, feeSchedule, advisoryFeeBill, complianceReview, personalTradeReport | P2 (SEC books and records rule 204-2, Reg S-P, GLBA; state RIA rules) | 23,359 (523930); 44,443 (523920, includes funds) | 2 |
+| `financialAdviser` | Independent financial adviser (RIA): client households, accounts and fee billing; records only, no advice features | 523930, 523920 | solo small | FIN CRM DOCS MAIL LOG PEOPLE BOOK +clientPortfolios +adviserOnboarding +adviserCompliance | `industry.finance.account`, `industry.finance.position`, `industry.finance.transaction`, `common.party` (householdMembership) | custodian, feeSchedule, advisoryFeeBill, complianceReview, personalTradeReport | P2 (SEC books and records rule 204-2, Reg S-P, GLBA; state RIA rules) | 23,359 (523930); 44,443 (523920, includes funds) | 2 |
 | `bookkeepingTaxFirm` | Bookkeeping, payroll and tax preparation firm: monthly books and yearly returns for clients | 541213, 541219, 541214 | solo small | FIN CRM DOCS DESK SUBS WORK MAIL PEOPLE +practice +clientBooks +taxReturns +clientPayroll +accountingCompliance +clientPortal | `industry.professionalServices.engagement`, `business.workEffort`, `common.document`, `common.agreement`, `business.subscription` | recurringJob, documentRequest, taxReturnJob, efileSubmission, disclosureConsent | P2 (FTC Safeguards Rule written security plan, IRC 7216 consent, PTIN) | 76,461 (541213, 541219); 5,556 (541214) | 2 |
 | `cpaFirm` | Accounting (CPA) firm: audits, reviews, tax and advisory work | 541211 | solo small ent | FIN CRM DOCS WORK PEOPLE MAIL SUBS +practice +engagements +clientBooks +taxReturns +audit +accountingCompliance +clientPortal | `industry.professionalServices`, `business.workEffort`, `common.document`, `business.accounting` (client trial balances) | workpaper, pbcRequest, independenceConfirmation, reviewSignOff, cpeCredit | P2 (AICPA independence, state board licensing, peer review and CPE, Safeguards Rule, IRC 7216) | 55,052 | 2 |
 | `communityLender` | Credit union or community lender (records): member accounts, loan applications and servicing | 522130, 522291 | small np ent | FIN CRM DOCS DESK LOG MKT +loanOrigination +loanServicing | `industry.finance.account`, `industry.finance.transaction`, `business.payment` | loanApplication, loan, amortizationLine, collateral, adverseActionNotice, delinquencyEvent | P2 (GLBA, FCRA, ECOA and Reg B, TILA, BSA/AML, NCUA or state exams) | 19,605 (522130); 12,106 (522291) | 3 |
 | `pawnShop` | Pawn shop: loans secured by goods, forfeited items sold over the counter and online | 522298, 459510 | small ent | FIN INV POS CRM PEOPLE +usedGoods +firearmsBook +pawnLoans | `business.inventory`, `retail.pointOfSale`, `business.customerRelationship`, `business.payment` | pawnLoan, pledgedItem, loanExtension, forfeiture, policeHold, customerIdRecord | P2 (customer identity records; state pawn lending law, police reporting, ATF for firearms, unverified detail) | unverified (part of 522298, no count found) | 2 |
-| `mortgageBroker` | Mortgage broker: takes applications, shops lenders, manages conditions to closing | 522310 | solo small | CRM DOCS MAIL LOG FIN MKT +loanOrigination | `business.customerRelationship`, `common.agreement`, `common.document` | loanApplication, loanCondition, rateLock, lenderSubmission, disclosureEvent, compensationPlan | P2 (SAFE Act NMLS licensing, TRID timing, FCRA, ECOA, Safeguards Rule; HMDA by volume) | 9,792 | 2 |
+| `mortgageBroker` | Mortgage broker: takes applications, shops lenders, manages conditions to closing | 522310 | solo small | CRM DOCS MAIL LOG FIN MKT PEOPLE +loanOrigination +lenderPanel +mortgageCompliance | `business.customerRelationship`, `common.agreement`, `common.document` | loanApplication, loanCondition, rateLock, lenderSubmission, disclosureEvent, compensationPlan | P2 (SAFE Act NMLS licensing, TRID timing, FCRA, ECOA, Safeguards Rule; HMDA by volume) | 9,792 | 2 |
 | `realEstateBrokerage` | Real estate brokerage: agents list and sell property, the broker supervises deals and splits commission | 531210 | solo small ent | CRM MKT DOCS FIN MAIL LOG BOOK +listings +trust +transactions +buyerAgency +agentAccounting +leadRouting +agentRoster | `industry.realEstate.listing`, `industry.realEstate.property`, `business.customerRelationship`, `common.agreement` | realEstateTransaction, offer, commissionSplit, earnestMoneyDeposit, agentLicense | P2 if it holds earnest money (state trust rules); otherwise P1 (fair housing advertising, RESPA section 8, TCPA) | 163,894 | 1 |
 | `propertyManager` | Property manager for owners: leases, rent, maintenance and owner statements | 531311, 531312 | small ent | FIN CRM WORK DOCS FIELD DESK +leasing +owners +trust +tenantPortal +rentCollection +propertyMaintenance +commercialLeasing +rentalCompliance | `industry.realEstate` (all four), `business.invoice`, `business.payment`, `business.procurement` (supplier), `business.accounting` | rentalApplication, screeningResult, securityDeposit, managementAgreement, ownerStatement, ownerDistribution, unitInspection, leaseNotice | P2 (FCRA adverse action, deposits by state, fair housing, trust accounts) | 60,818 (531311, unverified secondary) | 2 |
 | `landlord` | Individual landlord with a few units: the property manager at solo scale, with no owners app | 531110 | solo small household | FIN DOCS MAIL +leasing +tenantPortal +rentCollection +rentalCompliance | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.realEstate.maintenance`, `business.payment` | rentalApplication, securityDeposit, leaseNotice | P1 (FCRA when screening, deposit rules by state) | 74,459 (531110, employer only) | 1 |
-| `franchisor` | Franchisor: licenses a brand and system to franchisees, collects royalties and ad fund fees, and supports openings | 533110 | small ent | FIN CRM DOCS PEOPLE MAIL DESK +franchiseNetwork | `business.customerRelationship`, `common.agreement`, `common.document`, `common.place`, `business.invoice` | franchisee, territory, royaltyReport, adFundContribution, openingChecklist, disclosureDocument, fieldVisit | P1 (franchisee financial reports). FTC Franchise Rule disclosure, state registration (unverified detail) | 2,701 (533110, all lessors of intangible assets) | 2 |
-| `selfStorage` | Self-storage facility: unit rentals, auto-pay, gate access, lien sales | 531130 | small ent | FIN CRM POS DOCS SUBS ASSET +spaceRentals | `industry.realEstate.property` (unit), `industry.realEstate.lease`, `common.place`, `business.subscription` | accessCredential, lienNotice, lienSale, protectionPlan | P1 (state self-storage lien laws: notice content, delivery and sale timing; PCI) | 18,564 | 2 |
-| `coworkingSpace` | Coworking space: desk and office memberships, meeting-room bookings | 531120 | small | SUBS BOOK CRM FIN DESK DOCS POS +spaceRentals | `business.subscription`, `common.place`, `common.membership`, `industry.realEstate.property` | spaceReservation, accessCredential, guestPass | P0 | unverified (inside 34,559 for 531120) | 2 |
-| `equipmentRental` | Equipment, tool and party rental: rental contracts, availability, delivery and returns | 532412, 532490, 532310, 532289 | solo small ent | FIN CRM INV ASSET FIELD DOCS POS SHOP +rentals | `common.asset`, `business.order`, `business.pricing`, `business.shipment`, `science.instrument` (booking) | rentalContract, rentalLine, assetReservation, conditionReport, rentalDeposit | P0 (PCI; ID copies sensitive) | 23,789 (four codes) | 2 |
-| `carRental` | Independent car or van rental | 532111 | small | FIN CRM ASSET FIELD DOCS POS +rentals | `common.asset`, `business.order`, `business.pricing` | vehicle, driverVerification, rentalContract, conditionReport, tollCharge | P1 (driver licence data, damage waiver disclosures by state, unverified; PCI) | 9,548 | 3 |
-| `vacationRentalHost` | Short-term or vacation rental host or manager: bookings across channels, cleaning turnovers, occupancy tax | 531110 (also 721199) | solo small | BOOK FIN CRM MAIL FIELD DOCS +stays | `industry.hospitality.reservation`, `industry.hospitality.room`, `industry.hospitality.stay`, `business.pricing` | channelListing, calendarFeed, seasonalRate, occupancyTaxFiling, strPermit | P1 (local permits, occupancy taxes, guest ID) | unverified | 2 |
+| `franchisor` | Franchisor: licenses a brand and system to franchisees, collects royalties and ad fund fees, and supports openings | 533110 | small ent | FIN CRM DOCS PEOPLE MAIL DESK MKT WORK +franchiseNetwork +franchiseSales +franchiseTraining +unitPerformance | `business.customerRelationship`, `common.agreement`, `common.document`, `common.place`, `business.invoice` | franchisee, territory, royaltyReport, adFundContribution, openingChecklist, disclosureDocument, fieldVisit | P1 (franchisee financial reports). FTC Franchise Rule disclosure, state registration (unverified detail) | 2,701 (533110, all lessors of intangible assets) | 2 |
+| `selfStorage` | Self-storage facility: unit rentals, auto-pay, gate access, lien sales | 531130 | small ent | FIN CRM POS DOCS SUBS ASSET PEOPLE MKT MAIL INV +spaceRentals +storagePricing +storageProtection +storageWalkthrough | `industry.realEstate.property` (unit), `industry.realEstate.lease`, `common.place`, `business.subscription` | accessCredential, lienNotice, lienSale, protectionPlan | P1 (state self-storage lien laws: notice content, delivery and sale timing; PCI) | 18,564 | 2 |
+| `coworkingSpace` | Coworking space: desk and office memberships, meeting-room bookings | 531120 | small | SUBS BOOK CRM FIN DESK DOCS POS MAIL MKT PEOPLE +spaceRentals +coworkingMembers +virtualOffice | `business.subscription`, `common.place`, `common.membership`, `industry.realEstate.property` | spaceReservation, accessCredential, guestPass | P0 | unverified (inside 34,559 for 531120) | 2 |
+| `equipmentRental` | Equipment, tool and party rental: rental contracts, availability, delivery and returns | 532412, 532490, 532310, 532289 | solo small ent | FIN CRM INV ASSET FIELD DOCS POS SHOP PEOPLE BUY +rentals +rentalBilling +rentalFleetService +partyRentals | `common.asset`, `business.order`, `business.pricing`, `business.shipment`, `science.instrument` (booking) | rentalContract, rentalLine, assetReservation, conditionReport, rentalDeposit | P0 (PCI; ID copies sensitive) | 23,789 (four codes) | 2 |
+| `carRental` | Independent car or van rental | 532111 | small | FIN CRM ASSET FIELD DOCS POS PEOPLE MKT BUY +rentals +vehicleRentalDesk +rentalBilling +rentalFleetService | `common.asset`, `business.order`, `business.pricing` | vehicle, driverVerification, rentalContract, conditionReport, tollCharge | P1 (driver licence data, damage waiver disclosures by state, unverified; PCI) | 9,548 | 3 |
+| `vacationRentalHost` | Short-term or vacation rental host or manager: bookings across channels, cleaning turnovers, occupancy tax | 531110 (also 721199) | solo small | BOOK FIN CRM MAIL FIELD DOCS PEOPLE INV +stays +owners +strTurnovers +guestMessaging +strCompliance | `industry.hospitality.reservation`, `industry.hospitality.room`, `industry.hospitality.stay`, `business.pricing` | channelListing, calendarFeed, seasonalRate, occupancyTaxFiling, strPermit | P1 (local permits, occupancy taxes, guest ID) | unverified | 2 |
 | `lawFirm` | Law firm: intake, conflicts, matters, time and billing, client trust | 541110 | solo small ent | FIN CRM WORK DOCS MAIL PEOPLE +matters +trust +litigation +injuryCases +firmCompliance | `industry.legal` (all four), `business.workEffort`, `business.invoice`, `business.payment`, `common.agreement` | trustLedger, retainer, expenseEntry, legalEngagement | P2 (Rule 1.15 trust accounting, confidentiality and privilege) | 165,491 | 2 |
 | `titleCompany` | Title, escrow and settlement company, including notaries: title search, closing, escrow disbursement | 541191, 541120 | solo small ent | FIN CRM DOCS LOG MAIL +closings +trust | `industry.realEstate.property`, `common.agreement`, `common.document`, `business.payment` | titleOrder, titleCommitment, curativeItem, settlementStatement, wireInstruction, recording, notarialAct | P2 (escrow trust reconciliation, GLBA, RESPA, wire fraud controls, notary journal rules by state) | 9,825 (541191); notaries unverified | 3 |
 | `architectureFirm` | Architecture firm: design projects by phase, fees by phase, drawings, RFIs and submittals | 541310, 541320 | solo small ent | FIN CRM WORK DOCS PEOPLE +engagements +designProjects | `industry.professionalServices`, `business.project`, `business.workEffort`, `industry.construction` (inspection, changeOrder) | projectPhase, drawingSheet, sheetRevision, rfi, submittal, transmittal | P0 (licensure as a credential) | 22,805 (541310) | 2 |
 | `engineeringFirm` | Engineering or surveying firm: civil, structural or MEP design, field surveys, stamped deliverables | 541330, 541370 | solo small ent | FIN CRM WORK DOCS PEOPLE FIELD +engagements +designProjects | `industry.professionalServices`, `business.project`, `industry.construction`, `common.place` | projectPhase, drawingSheet, rfi, submittal, surveyPoint, plat | P0 (PE and surveyor licensure, seals) | 63,233 (541330); 7,288 (541370) | 2 |
 | `chipDesignFirm` | Fabless chip design firm: designs chips and IP blocks and has them made by a foundry | 541330, 541512 (design-only firms; many report 334413, unverified) | small ent | FIN CRM WORK DOCS PEOPLE SUBS +engagements +designProjects +tapeouts | `industry.professionalServices`, `business.project`, `common.agreement`, `common.document`, `science.measurement` | tapeout, shuttleBooking, ipLicence, waferLot, bringUpResult | P2 (EAR export controls on design data and tools; ITAR for defence parts, unverified detail) | unverified (a small part of 541330's 63,233) | 3 |
-| `homeInspector` | Home or building inspector: books inspections, inspects on site, delivers a photo report | 541350 | solo small | BOOK FIELD DOCS FIN CRM +inspectionReports | `industry.construction.inspection`, `industry.publicSector.inspection`, `common.media`, `common.agreement` | inspectionFinding, reportTemplate, preInspectionAgreement | P0 (state licensing in many states, unverified) | 7,496 | 2 |
+| `homeInspector` | Home or building inspector: books inspections, inspects on site, delivers a photo report | 541350 | solo small | BOOK FIELD DOCS FIN CRM PEOPLE MKT +inspectionReports +ancillaryTests +agentReferrals +inspectorTeam | `industry.construction.inspection`, `industry.publicSector.inspection`, `common.media`, `common.agreement` | inspectionFinding, reportTemplate, preInspectionAgreement | P0 (state licensing in many states, unverified) | 7,496 | 2 |
 | `marketingAgency` | Marketing, advertising or PR agency: client campaigns, content, approvals, reports | 541810, 541820, 541613 | solo small ent | CRM WORK DOCS FIN PEOPLE MKT MAIL +engagements +clientCampaigns | `business.marketing`, `industry.professionalServices`, `business.project`, `common.media` | brief, creativeAsset, mediaPlan, insertionOrder, clientReport | P1 (processes clients' contact lists: CAN-SPAM, TCPA, GDPR processor terms) | 76,416 (three codes) | 1 |
-| `managementConsultancy` | Management or HR consultancy: proposals, engagements, staffing, deliverables | 541611, 541612, 541618 | solo small ent | CRM WORK DOCS FIN PEOPLE MAIL +engagements | `industry.professionalServices` (all three), `business.project`, `business.workEffort`, `business.invoice` | proposal, changeRequest, engagementBudget | P0 | 104,494 (541611) | 1 |
-| `translationAgency` | Translation and interpreting agency: quotes by word count, linguist assignments, interpreting bookings | 541930 | solo small | CRM WORK FIN DOCS PEOPLE BOOK BUY +translationJobs | `business.humanResources` (partySkill), `business.workEffort`, `business.procurement` (supplier) | translationJob, languagePair, wordCountAnalysis, termEntry, interpretingAssignment | P1 (confidential client documents; P4 when medical interpreting under a BAA) | 2,801 | 3 |
-| `freelanceDesigner` | Freelance graphic designer or creative: proposals, projects, time, invoices | 541430, 541490 | solo | CRM WORK DOCS FIN +engagements | `industry.professionalServices.engagement`, `business.workEffort`, `business.invoice`, `common.media` | proposal, retainer | P0 | 15,828 (541430, employer only) | 1 |
+| `managementConsultancy` | Management or HR consultancy: proposals, engagements, staffing, deliverables | 541611, 541612, 541618 | solo small ent | CRM WORK DOCS FIN PEOPLE MAIL MKT +engagements +consultingPursuits +billableExpenses +consultingResearch | `industry.professionalServices` (all three), `business.project`, `business.workEffort`, `business.invoice` | proposal, changeRequest, engagementBudget | P0 | 104,494 (541611) | 1 |
+| `translationAgency` | Translation and interpreting agency: quotes by word count, linguist assignments, interpreting bookings | 541930 | solo small | CRM WORK FIN DOCS PEOPLE BOOK BUY MAIL +translationJobs +linguistVendors +certifiedTranslations +interpretingOps +translationPortal | `business.humanResources` (partySkill), `business.workEffort`, `business.procurement` (supplier) | translationJob, languagePair, wordCountAnalysis, termEntry, interpretingAssignment | P1 (confidential client documents; P4 when medical interpreting under a BAA) | 2,801 | 3 |
+| `freelanceDesigner` | Freelance graphic designer or creative: proposals, projects, time, invoices | 541430, 541490 | solo | CRM WORK DOCS FIN MAIL MKT +engagements +designProofs +creativeLicences +billableExpenses | `industry.professionalServices.engagement`, `business.workEffort`, `business.invoice`, `common.media` | proposal, retainer | P0 | 15,828 (541430, employer only) | 1 |
 | `interiorDesigner` | Interior designer: design fees plus purchasing furniture and finishes for clients | 541410 | solo small | CRM WORK DOCS FIN BUY INV +engagements +designProjects | `industry.professionalServices`, `business.procurement`, `business.product`, `business.order` | specificationItem, clientSelectionApproval, markupRule | P0 (sales tax on resold goods; licensing in a few states, unverified) | 16,797 | 2 |
 | `testingLab` | Research or testing lab: samples, protocols, runs, results and certificates of analysis | 541380, 541715 | small rg ent | FIN INV PEOPLE LOG DOCS CRM BUY ASSET +bench +samples +labTesting | `science.sample`, `science.assay`, `science.protocol`, `science.instrument`, `science.measurement`, `science.material`, `science.investigation` | testMethod, testOrder, resultRelease, coaReport, qcRun, proficiencyTest | P1 (ISO/IEC 17025, OSHA lab standard); P3 for GLP; P4 for clinical (CLIA) | 7,463 (541380); 12,929 (541715) | 2 |
 | `vetClinic` | Veterinary clinic: appointments, patient records, treatments, pharmacy and controlled drugs | 541940 | solo small ent | FIN INV POS CRM PEOPLE BOOK LOG DOCS MAIL SUBS +vetChart +vetPharmacy +vetHospital +vetDiagnostics +petPortal +petCare +vetReferrals | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `personal.pets`, `personal.health`, `business.inventory` | animalPatient, soapNote, prescription, controlledSubstanceEntry, vaccineCertificate, treatmentEstimate | P1 (DEA records and biennial inventory, state records retention; not HIPAA) | 34,296 | 2 |
@@ -966,7 +966,7 @@ spaceReservation (with *`business.appointment`* resource).
 
 ### +rentals
 Rents out equipment or vehicles: a rental catalog, availability per asset, rental contracts, check-out and check-in
-with condition reports, delivery and pickup, damage, fleet upkeep. Users: `equipmentRental`, `carRental`.
+with condition reports, delivery and pickup, damage, fleet upkeep. Users: `equipmentRental`, `carRental`, `musicLessons`.
 - rental catalog — card list — has: `business.product.catalogGrid`
 - availability — calendar — has: `science.instrument.bookingCalendar` (through a lens)
 - rental contract — transaction entry — pattern: transactionEntry
@@ -1001,23 +1001,45 @@ Models: `business.accounting` (ledgerAccount, journalEntry, journalLine, account
 (partyRelationship, enterpriseParty), `universal.quantity.exchangeRate`; missing legalEntity, ownershipStake,
 intercompanyTransaction, eliminationRule, consolidationRun, allocationRule.
 
-### +bench, +samples, +labTesting
-Defined by the research lab of [businesses.md](businesses.md) ("Bench", "Samples", "Testing"); listed here so the merge
-finds them under `testingLab`.
-- `+bench`: investigations — overview — has: `science.investigation.dashboard`; study tree — hierarchy view — has:
-  `science.investigation.studyTree`; protocols — list report — has: `science.protocol.protocolList`; protocol steps —
-  create and edit form — has: `science.protocol.stepEditor`; run checklist — mobile task — has:
-  `science.protocol.runChecklist`; notebook — document view — has: `science.analysis.notebookView`; instruments —
-  list report — has: `science.instrument.registry`; instrument bookings — calendar — has:
-  `science.instrument.bookingCalendar`; calibration — register — has: `science.measurement.calibrationLog`.
-- `+samples`: sample register — list report — has: `science.sample.sampleRegister`; freezer box — hierarchy view —
-  has: `science.sample.freezerBox`; labels — document view — has: `science.sample.labelPrint`; lineage — hierarchy
-  view — has: `science.sample.lineageTree`; custody — activity view — has: `universal.provenance.historyTimeline`.
-- `+labTesting`: test catalogue — list report — has: `business.product.productList`; orders and accessioning —
-  transaction entry — pattern: transactionEntry; run sheet — worklist — has: `science.assay.runSheet`; plate layout —
-  has: `science.assay.plateLayout`; results — list report — has: `science.assay.resultsTable`; review and release —
-  worklist — has: `universal.rule.approvalInbox`; certificate of analysis — document view — has:
-  `universal.docs.report`; QC chart — analytical list — has: `science.measurement.liveChart`.
+### +bench
+Research at the bench: investigations and their study tree, protocols and their steps, run checklists, the notebook,
+instruments and their bookings, and calibration. Defined by the research lab of [businesses.md](businesses.md). Users:
+`testingLab`.
+- investigations — overview — has: `science.investigation.dashboard`
+- study tree — hierarchy view — has: `science.investigation.studyTree`
+- protocols — list report — has: `science.protocol.protocolList`
+- protocol steps — create and edit form — has: `science.protocol.stepEditor`
+- run checklist — mobile task — has: `science.protocol.runChecklist`
+- notebook — document view — has: `science.analysis.notebookView`
+- instruments — list report — has: `science.instrument.registry`
+- instrument bookings — calendar — has: `science.instrument.bookingCalendar`
+- calibration — register — has: `science.measurement.calibrationLog`
+
+Models: `science.protocol`, `science.instrument`, `science.measurement.calibration`; missing *storageUnit*.
+
+### +samples
+Samples and their custody: the register, freezer boxes, labels, lineage and chain of custody. Defined by the research
+lab of [businesses.md](businesses.md). Users: `testingLab`.
+- sample register — list report — has: `science.sample.sampleRegister`
+- freezer box — hierarchy view — has: `science.sample.freezerBox`
+- labels — document view — has: `science.sample.labelPrint`
+- lineage — hierarchy view — has: `science.sample.lineageTree`
+- custody — activity view — has: `universal.provenance.historyTimeline`
+
+Models: `science.sample` (sample, custodyTransfer, boxPosition, sampleLabel), `science.material.lot`.
+
+### +labTesting
+Testing for clients: the test catalogue, orders and accessioning, run sheets and plate layouts, results, review and
+release, certificates of analysis and QC charts. Defined by the research lab of [businesses.md](businesses.md). Users:
+`testingLab`.
+- test catalogue — list report — has: `business.product.productList`
+- orders and accessioning — transaction entry — pattern: transaction entry
+- run sheet — worklist — has: `science.assay.runSheet`
+- plate layout — drawing — has: `science.assay.plateLayout`
+- results — list report — has: `science.assay.resultsTable`
+- review and release — worklist — has: `universal.rule.approvalInbox`
+- certificate of analysis — document view — has: `universal.docs.report`
+- QC chart — analytical list — has: `science.measurement.liveChart`
 
 Models: `science.sample` (sample, custodyTransfer, boxPosition, sampleLabel), `science.assay` (assay, assayRun, well,
 deviation), `science.protocol`, `science.instrument`, `science.measurement.calibration`, `science.material.lot`;
@@ -1111,7 +1133,714 @@ received, and euthanasia with cremation and memorial orders tracked to the crema
 
 Models: `common.party`; missing *referral*, *aftercareOrder*.
 
+### +adviserOnboarding
+Opens and keeps an advisory client: the intake questionnaire with goals, risk tolerance and time horizon, identity
+verification, Form CRS and Form ADV Part 2 delivered with their dates, the advisory agreement signed, account opening
+packets sent to the custodian, beneficiaries and trusted contacts, and the annual client review that updates the
+profile. Users: `financialAdviser`.
+- client intake and risk questionnaire — wizard — has: `universal.composed.wizard`
+- Form CRS and ADV delivery log — list report — pattern: list report
+- advisory agreement signing — document view — has: `common.agreement.signaturePanel`
+- custodian account opening packets — task list — pattern: task list
+- beneficiaries and trusted contacts — object page — pattern: object page
+- annual client reviews due — worklist — pattern: worklist
+
+Models: `common.party`, `common.agreement`, `common.document`; missing *clientProfile* (sensitive), *riskQuestionnaire*,
+*disclosureDelivery*, *accountOpening*, *trustedContact* (sensitive), *clientReview*.
+
+### +adviserCompliance
+Runs an RIA's compliance program: the annual Form ADV amendment and state notice filings, code of ethics attestations,
+personal trading and holdings reports by access person, the gifts and entertainment log, marketing pieces reviewed under
+the marketing rule, complaints, the annual compliance review and regulators' exam requests. Users: `financialAdviser`.
+- Form ADV and state notice filing dates — calendar — has: `industry.legal.filing.deadlineCalendar`
+- code of ethics attestations — checklist — pattern: checklist
+- personal trading and holdings reports — worklist — has: `universal.rule.approvalInbox`
+- gifts and entertainment log — list report — pattern: list report
+- marketing pieces under review — worklist — pattern: worklist
+- annual compliance review — document view — has: `universal.docs.report`
+
+Models: `common.document`, `common.agreement`; missing *advFiling*, *ethicsAttestation*, *personalTradeReport*
+(sensitive), *giftEntry*, *marketingReview*, *complianceComplaint*, *examRequest*.
+
+### +lenderPanel
+The lenders a broker places loans with: broker agreements and approvals by lender, rate sheets loaded each morning, a
+borrower's scenario priced across lenders, each lender submission through approval and clear to close, and the broker
+fee received at funding checked against the closing disclosure. Users: `mortgageBroker`.
+- lender approvals and broker agreements — list report — has: `common.agreement.agreementsList`
+- daily rate sheets — library — has: `common.document.library`
+- scenario priced across lenders — report — has: `business.procurement.quoteComparison`
+- lender submissions to clear to close — kanban — pattern: kanban
+- funded loans and broker fees received — list report — pattern: list report
+
+Models: `common.agreement`, `business.procurement`; missing *lenderApproval*, *rateSheet*, *pricingScenario*,
+*lenderSubmission*, *fundingRecord*.
+
+### +mortgageCompliance
+Keeps a broker licensed and its files defensible: NMLS licences of the company and each loan originator by state,
+originator continuing education, the quarterly mortgage call report, the HMDA register when volume requires it,
+post-close file audits, complaints, and the originator compensation plan kept free of pay by loan terms. Users:
+`mortgageBroker`.
+- company and originator licences by state — list report — has: `industry.publicSector.license.licenseList`
+- licence renewals and CE due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- quarterly mortgage call report — report — pattern: report
+- HMDA register — list report — pattern: list report
+- post-close file audit — checklist — pattern: checklist
+- borrower complaints — worklist — pattern: worklist
+
+Models: `industry.publicSector.license`; missing *nmlsLicence*, *originatorEducation*, *mortgageCallReport*,
+*hmdaRecord* (sensitive), *loanFileAudit*, *mortgageComplaint*.
+
+### +facilityCapacity
+Watches a data center's rooms: floor space, power and cooling used and reserved by room and cabinet, temperature and
+humidity readings, UPS and generator tests, fuel and battery records, and the capacity forecast checked before the next
+customer is sold. Users: `dataCenterHost`.
+- floor plan with cabinets — map — has: `common.place.floorPlan`
+- power and cooling used and reserved — analytical list — pattern: analytical list
+- temperature and humidity readings — analytical list — has: `science.measurement.liveChart`
+- generator and UPS tests — checklist — pattern: checklist
+- fuel and battery records — list report — pattern: list report
+- capacity forecast by room — report — pattern: report
+
+Models: `common.place`, `common.asset`, `science.measurement`; missing *capacityPlan*, *environmentReading*,
+*generatorTest*, *fuelLevel*, *batteryTest*.
+
+### +serverFleet
+The servers a host runs for its customers: dedicated servers and virtual machines per customer, provisioning from order
+to handover, IP blocks and their assignments, operating system patching, and backup jobs with restore tests. Users:
+`dataCenterHost`.
+- servers and virtual machines by customer — list report — has: `common.asset.register`
+- provisioning from order to handover — kanban — has: `business.order.ordersBoard`
+- IP blocks and assignments — hierarchy view — has: `universal.hierarchy.tree`
+- servers behind on patches — worklist — pattern: worklist
+- backup jobs and restore tests — list report — pattern: list report
+
+Models: `common.asset`, `business.order`; missing *hostedServer*, *ipBlock*, *ipAssignment*, *patchRun*, *backupJob*,
+*restoreTest*.
+
+### +socControls
+SOC 2 and ISO 27001 for a provider that holds customers' systems: the control list with owners, evidence collected each
+period, quarterly reviews of badge and system access, vendor reviews, the auditor's requests, and customer security
+questionnaires answered from a library of approved answers. Users: `dataCenterHost`, `itServicesMsp`.
+- controls and owners — list report — pattern: list report
+- evidence due this period — checklist — pattern: checklist
+- quarterly access reviews — worklist — has: `universal.rule.approvalInbox`
+- auditor requests — worklist — pattern: worklist
+- security questionnaire answers — library — has: `common.document.library`
+
+Models: `common.document`; missing *securityControl*, *controlEvidence*, *accessReview*, *vendorReview*, *auditRequest*,
+*questionnaireAnswer*.
+
+### +productionBudget
+The money of a production: the budget top sheet and detail by account, purchase orders and petty cash envelopes, actuals
+against budget in a weekly cost report, and the client's billing milestones on commissioned work. Users:
+`mediaProducer`.
+- budget top sheet and detail by account — transaction entry — pattern: transaction entry
+- purchase orders and petty cash — list report — has: `business.procurement.requisitions`
+- weekly cost report — report — has: `business.budget.varianceChart`
+- client billing milestones — list report — pattern: list report
+
+Models: `business.budget`, `business.procurement`; missing *productionBudget*, *budgetAccount*, *costReport*,
+*pettyCashEnvelope*, *billingMilestone*.
+
+### +crewDeals
+Crew and talent on a production: deal memos with day rates and kit fees, availability holds, timecards by shoot day with
+overtime and meal penalties, union fringes and residuals, and the handoff to the payroll service. Users:
+`mediaProducer`.
+- crew and talent list — list report — has: `common.party.directory`
+- deal memos — document view — has: `common.agreement.signaturePanel`
+- holds and availability — calendar — pattern: calendar
+- shoot-day timecards — transaction entry — has: `business.workEffort.timesheet`
+- union fringes and residuals — report — pattern: report
+
+Models: `common.party`, `common.agreement`, `business.workEffort.timeEntry`; missing *dealMemo*, *crewHold*,
+*shootTimecard*, *unionFringe*, *residualPayment*, *crewTaxForm* (sensitive).
+
+### +mediaClearances
+What a show needs before it airs: music licensed for sync and master use, archive footage and stills, filming permits
+for locations, the clearance log by episode, the music cue sheet sent to the performing rights organizations, and the
+errors and omissions insurance the distributor asks for. Users: `mediaProducer`.
+- clearance log by episode — list report — pattern: list report
+- music cue sheet — transaction entry — missing
+- licences and filming permits — list report — has: `common.agreement.agreementsList`
+- licence expiries — calendar — has: `common.agreement.renewalCalendar`
+- errors and omissions insurance file — library — has: `common.document.library`
+
+Models: `common.agreement`, `common.document`; missing *clearanceItem*, *musicCue*, *footageLicence*, *filmingPermit*,
+*eoPolicy*.
+
+### +postProduction
+The edit: cuts and versions, the client's notes pinned to timecode, the deliverables spec of each distributor, quality
+control reports, and the master files delivered. Users: `mediaProducer`.
+- cuts and versions — gallery — has: `common.media.gallery`
+- client notes at timecode — document view — missing
+- deliverables spec by distributor — checklist — pattern: checklist
+- quality control reports — list report — pattern: list report
+- master delivery — task list — pattern: task list
+
+Models: `common.media`; missing *editVersion*, *timecodeNote*, *deliverableSpec*, *qcReport*, *masterDelivery*.
+
+### +subscriberFulfilment
+Subscribers of a periodical: print and digital subscriptions with their terms, the mail file for each issue, the annual
+statement of ownership and circulation, renewal and expiry notices under automatic renewal laws, gift subscriptions, and
+paywall access for digital readers. Users: `publisher`.
+- subscribers and terms — list report — has: `business.subscription.subscriptionsList`
+- mail file for an issue — report — pattern: report
+- renewal and expiry notices — worklist — pattern: worklist
+- statement of ownership and circulation — document view — has: `universal.docs.report`
+- paywall access — list report — pattern: list report
+
+Models: `business.subscription`, `common.place`; missing *subscriberTerm*, *issueMailFile*, *circulationStatement*,
+*renewalNotice*, *paywallAccess*.
+
+### +publicationAds
+Advertising in print and online: the rate card, insertion orders by issue or campaign, ads placed by issue and page,
+proofs the advertiser approves, tear sheets, and invoices on publication. Users: `publisher`.
+- ad rate card — list report — has: `business.pricing.priceListGrid`
+- insertion orders — kanban — has: `business.order.ordersBoard`
+- ads by issue and page — report — pattern: report
+- advertiser proof approvals — worklist — has: `universal.rule.approvalInbox`
+- tear sheets — gallery — has: `common.media.gallery`
+- ad invoices — list report — has: `business.invoice.invoicesList`
+
+Models: `business.order`, `business.invoice`, `business.pricing`; missing *adRateCard*, *insertionOrder*, *adInsertion*,
+*adProof*, *tearSheet*.
+
+### +bookTitles
+A book publisher's list: titles with their ISBNs and formats, metadata sent to retailers, printer quotes and print runs,
+stock at the distributor, sales and returns statements, and author royalties earned against advances. Users:
+`publisher`.
+- titles and formats — list report — has: `business.product.productList`
+- retailer metadata feed — list report — pattern: list report
+- printer quotes for a print run — report — has: `business.procurement.quoteComparison`
+- distributor sales and returns — analytical list — pattern: analytical list
+- royalties earned against advances — report — pattern: report
+
+Models: `business.product`, `business.procurement`, `business.inventory`; missing *bookTitle*, *isbnAssignment*,
+*printRun*, *distributorStatement*, *royaltyContract*, *authorAdvance*.
+
+### +fiberBuild
+Builds an ISP's network: build areas with homes passed, the build schedule, pole attachment and make-ready applications
+to pole owners, permits and locates, splice and strand records, and take rate by area once service is lit. Users:
+`internetServiceProvider`.
+- build areas and homes passed — map — has: `common.place.placeMap`
+- build schedule — gantt — has: `business.workEffort.gantt`
+- pole attachment and make-ready applications — kanban — has: `industry.publicSector.permit.permitBoard`
+- splice and strand records — hierarchy view — missing
+- take rate by build area — analytical list — pattern: analytical list
+
+Models: `business.project`, `common.place`, `industry.publicSector.permit`; missing *buildArea*, *passing*,
+*poleAttachment*, *spliceRecord*, *fiberStrand*.
+
+### +broadbandCompliance
+The filings of a small ISP: the FCC Broadband Data Collection twice a year, the broadband consumer label of each plan,
+universal service contributions (Form 499), grant milestones and reports for subsidy programs, and lawful intercept
+requests under CALEA. Users: `internetServiceProvider`.
+- filing dates — calendar — has: `industry.legal.filing.deadlineCalendar`
+- broadband data collection by location — list report — pattern: list report
+- broadband labels by plan — document view — pattern: document view
+- grant milestones and reports — gantt — has: `business.project.milestoneTimeline`
+- lawful intercept requests — worklist — pattern: worklist
+
+Models: `common.place`, `business.subscription`; missing *bdcFiling*, *broadbandLabel*, *usfFiling*, *grantMilestone*,
+*lawfulRequest* (sensitive).
+
+### +programLog
+What a station airs: program clocks by daypart, the music log, shows and hosts, the program schedule, and royalty
+reports to the performing rights organizations and SoundExchange. Users: `radioStation`.
+- program clocks by daypart — calendar — pattern: calendar
+- music log — list report — pattern: list report
+- shows and hosts — list report — has: `common.party.directory`
+- program schedule — calendar — has: `common.event.eventCalendar`
+- music royalty reports — report — pattern: report
+
+Models: `common.event`, `common.party`, `common.media`; missing *programClock*, *musicPlay*, *radioShow*,
+*musicRoyaltyReport*.
+
+### +stationCompliance
+A station's FCC record beyond the public file: EAS tests received and sent, quarterly issues and programs lists,
+political ad requests with the rates given, tower lighting checks and outages reported, EEO reports and the licence
+renewal. Users: `radioStation`.
+- EAS log — list report — pattern: list report
+- quarterly issues and programs list — document view — pattern: document view
+- political ad requests and rates — list report — pattern: list report
+- tower lighting checks — checklist — pattern: checklist
+- licence renewal and filing dates — calendar — has: `industry.legal.filing.deadlineCalendar`
+
+Models: `common.document`; missing *easEvent*, *issuesProgramsList*, *politicalRequest*, *towerCheck*, *licenceFiling*.
+
+### +stationPromotions
+Contests and events on air: contest rules, entries and winners with prize releases and tax forms, the prize inventory,
+remote broadcasts from advertisers' locations, and station events. Users: `radioStation`.
+- contests and rules — list report — pattern: list report
+- winners and prize releases — worklist — pattern: worklist
+- prize inventory — list report — has: `business.inventory.stockList`
+- remote broadcasts and station events — calendar — has: `common.event.eventCalendar`
+
+Models: `business.inventory`, `common.event`; missing *radioContest*, *contestWinner*, *prizeRelease*, *winnerTaxForm*
+(sensitive), *remoteBroadcast*.
+
+### +designProofs
+Rounds of proofs to a client: each concept and revision posted, comments pinned on the artwork, the approval of a round,
+rounds counted against those the contract includes, and final files and brand assets handed over. Users:
+`freelanceDesigner`.
+- proofs by project and round — gallery — has: `common.media.gallery`
+- comments pinned on artwork — document view — missing
+- round approval — worklist — has: `universal.rule.approvalInbox`
+- revision rounds against the contract — report — pattern: report
+- final files and brand assets — library — has: `common.document.library`
+
+Models: `common.media`, `common.agreement`; missing *proofRound*, *artworkComment*, *roundApproval*, *finalDelivery*.
+
+### +creativeLicences
+Usage rights in creative work: fonts, stock images and music bought for a job, the licence granted to the client by
+medium, territory and term, usage expiries, and fees for extended use. Users: `freelanceDesigner`, `photoStudio`.
+- fonts and stock bought by job — list report — pattern: list report
+- usage granted to clients — list report — has: `common.agreement.agreementsList`
+- usage expiries — calendar — has: `common.agreement.renewalCalendar`
+- usage licence — document view — has: `universal.docs.letter`
+
+Models: `common.agreement`; missing *assetLicence*, *usageGrant*, *usageFee*.
+
+### +consultingPursuits
+Wins new work: pursuits from lead to decision, the go/no-go review, RFP responses written from past material,
+credentials and case studies, and the win and loss review. Users: `managementConsultancy`.
+- pursuits pipeline — kanban — has: `business.customerRelationship.pipelineBoard`
+- go/no-go review — checklist — pattern: checklist
+- RFP response — document view — has: `common.document.editor`
+- credentials and case studies — library — has: `common.document.library`
+- win and loss review — analytical list — pattern: analytical list
+
+Models: `business.customerRelationship`, `common.document`; missing *pursuit*, *rfpRequirement*, *goNoGoReview*,
+*caseStudy*, *winLossReview*.
+
+### +billableExpenses
+Expenses incurred for clients: receipts captured on the road, expense reports approved, expenses by engagement, and
+expenses rebilled at cost or with a markup on the next invoice. Users: `managementConsultancy`, `freelanceDesigner`.
+- receipt capture — mobile task — missing
+- expense reports for approval — worklist — has: `universal.rule.approvalInbox`
+- expenses by engagement — list report — pattern: list report
+- rebill to the client invoice — transaction entry — pattern: transaction entry
+
+Models: `business.invoice`, `business.payment`; missing *expenseReport*, *expenseReceipt*, *rebillLine*.
+
+### +consultingResearch
+The discovery work of an engagement: stakeholder interviews scheduled and noted, surveys sent to the client's staff,
+workshops, findings tagged by theme, and the firm's knowledge base of frameworks and past deliverables. Users:
+`managementConsultancy`.
+- stakeholder interviews — calendar — has: `common.event.eventCalendar`
+- interview notes — document view — has: `common.document.editor`
+- client staff survey — create and edit form — pattern: create and edit form
+- findings by theme — analytical list — pattern: analytical list
+- frameworks and past deliverables — library — has: `common.document.library`
+
+Models: `common.event`, `common.document`; missing *stakeholderInterview*, *clientSurvey*, *workshop*,
+*engagementFinding*, *knowledgeItem*.
+
+### +ancillaryTests
+Tests sold beside a home inspection: radon monitors placed and collected with their readings, mold and water samples
+sent to a lab, sewer scope video, the wood-destroying insect report on the state form, and pool or septic checks, each
+priced as an add-on. Users: `homeInspector`.
+- add-on tests by inspection — list report — pattern: list report
+- radon monitor placement and pickup — mobile task — pattern: mobile task
+- radon readings over the test — analytical list — has: `science.measurement.seriesTable`
+- lab samples and results — list report — has: `science.sample.sampleRegister`
+- wood-destroying insect report — document view — has: `universal.docs.report`
+
+Models: `science.measurement`, `science.sample`; missing *ancillaryTest*, *radonMonitor*, *radonReading*, *labSample*,
+*wdiReport*.
+
+### +agentReferrals
+The real estate agents who send inspections: agent partners and their volume, reports shared with the buyer's agent when
+the client allows it, the repair request built from findings, and the referral limits some states set. Users:
+`homeInspector`.
+- agent partners — list report — has: `common.party.directory`
+- inspections by agent — analytical list — pattern: analytical list
+- report sharing with agents — worklist — pattern: worklist
+- repair request from findings — transaction entry — pattern: transaction entry
+
+Models: `common.party`, `business.customerRelationship`; missing *agentPartner*, *reportShare*, *repairRequest*.
+
+### +inspectorTeam
+The inspectors of a multi-inspector firm: state licences and continuing education, E&O and liability certificates, the
+lead inspector's review of each report before release, and pay per inspection. Users: `homeInspector`.
+- inspector licences and CE — list report — has: `industry.publicSector.license.licenseList`
+- insurance certificates — library — has: `common.document.library`
+- report review before release — worklist — has: `universal.rule.approvalInbox`
+- inspector pay per inspection — report — pattern: report
+
+Models: `industry.publicSector.license`; missing *inspectorLicence*, *inspectorCredit*, *reportReview*,
+*inspectorPayLine*.
+
+### +rmmPatching
+Patches and backups on client devices: the patch policy of each client, devices missing patches, patch windows, backup
+jobs with their last result, restore tests, and the monthly report sent to each client. Users: `itServicesMsp`.
+- patch compliance by client — analytical list — pattern: analytical list
+- devices missing patches — worklist — pattern: worklist
+- patch windows — calendar — pattern: calendar
+- backup jobs and last result — list report — pattern: list report
+- restore tests — checklist — pattern: checklist
+- monthly client report — document view — has: `universal.docs.report`
+
+Models: `common.asset`; missing *patchPolicy*, *patchStatus*, *patchWindow*, *backupJob*, *restoreTest*.
+
+### +mspSecurity
+Security services an MSP sells: endpoint detection alerts, MFA coverage by user, phishing simulations and training
+completion, security assessments with their findings, and incident response cases with a timeline. Users:
+`itServicesMsp`.
+- endpoint detection alerts — worklist — has: `business.support.caseQueue`
+- MFA coverage by client — analytical list — pattern: analytical list
+- phishing tests and training — list report — pattern: list report
+- assessment findings — list report — pattern: list report
+- incident timeline — document view — has: `universal.provenance.historyTimeline`
+
+Models: `business.support`; missing *endpointAlert*, *mfaStatus*, *phishingCampaign*, *assessmentFinding*,
+*securityIncident* (sensitive).
+
+### +clientRoadmaps
+Quarterly business reviews with each client: device lifecycle with replacement dates, the client's technology budget,
+recommendations proposed and accepted, and the review deck. Users: `itServicesMsp`.
+- device lifecycle and replacements — gantt — has: `business.workEffort.gantt`
+- technology budget by client — report — has: `business.budget.varianceChart`
+- recommendations proposed and accepted — kanban — pattern: kanban
+- quarterly review deck — document view — has: `universal.slides.deck`
+
+Models: `common.asset`, `business.budget`; missing *lifecyclePlan*, *techBudget*, *techRecommendation*,
+*businessReview*.
+
+### +sessionPlanning
+Before the shoot: the client questionnaire, the wedding or event timeline, the shot list, second shooters and assistants
+booked, and the payment schedule from retainer to balance. Users: `photoStudio`.
+- client questionnaire — create and edit form — pattern: create and edit form
+- wedding day timeline — document view — pattern: document view
+- shot list — checklist — pattern: checklist
+- second shooters and assistants — calendar — has: `common.event.eventCalendar`
+- retainer and balance schedule — list report — pattern: list report
+
+Models: `common.event`, `business.payment`; missing *sessionQuestionnaire*, *eventTimeline*, *shotList*,
+*shooterBooking*, *paymentSchedule*.
+
+### +photoEditing
+After the shoot: culling to selects, the editing queue with delivery dates, retouch requests from clients, and batches
+sent to an outside editor. Users: `photoStudio`.
+- culling to selects — gallery — has: `common.media.gallery`
+- editing queue — kanban — has: `business.workEffort.taskBoard`
+- retouch requests — worklist — pattern: worklist
+- outsourced editing batches — list report — pattern: list report
+- gallery delivery dates — calendar — pattern: calendar
+
+Models: `common.media`, `business.workEffort`; missing *editJob*, *retouchRequest*, *editingBatch*.
+
+### +printLab
+Prints and products a client orders: lab orders with crop and paper, framing and albums, shipping to the client, and lab
+cost against the sale. Users: `photoStudio`.
+- lab orders — kanban — has: `business.order.ordersBoard`
+- crop, paper and frame choices — create and edit form — pattern: create and edit form
+- shipments to clients — list report — has: `business.shipment.tracking`
+- lab cost against sale — report — pattern: report
+
+Models: `business.order`, `business.shipment`, `business.product`; missing *labOrder*, *printSpec*, *labCost*.
+
+### +volumePhotos
+School and sports picture days: rosters per school or team, subject cards with codes, the picture day schedule, images
+matched to subjects, package orders by family, and yearbook files. Users: `photoStudio`.
+- rosters by school and team — list report — pattern: list report
+- subject cards with codes — document view — pattern: document view
+- picture day schedule — calendar — has: `common.event.eventCalendar`
+- images matched to subjects — worklist — missing
+- family package orders — kanban — has: `business.order.ordersBoard`
+- yearbook export — task list — pattern: task list
+
+Models: `common.media`, `business.order`; missing *pictureDay*, *photoSubject* (sensitive, minors), *subjectImage*,
+*packageOrder*, *yearbookExport*.
+
+### +linguistVendors
+Freelance linguists as suppliers: recruiting with test translations, certifications (ATA, court, medical) and NDAs,
+rates by language pair and service, quality scores from reviews, and payments by purchase order. Users:
+`translationAgency`.
+- linguist recruiting — kanban — has: `business.customerRelationship.pipelineBoard`
+- test translations and scores — list report — pattern: list report
+- certifications and NDAs — list report — has: `industry.publicSector.license.licenseList`
+- rates by language pair — list report — has: `industry.professionalServices.rateCard.rateCardEditor`
+- quality scores — analytical list — has: `business.procurement.supplierScorecard`
+- linguist payments — list report — has: `business.payment.payoutSchedule`
+
+Models: `business.procurement.supplier`, `business.humanResources.partySkill`, `business.payment`; missing
+*linguistTest*, *linguistCertification*, *linguistRate*, *qualityScore*, *linguistTaxForm* (sensitive).
+
+### +certifiedTranslations
+Translations for courts, immigration and schools: certified orders, the certificate of accuracy, notarisation and
+apostille steps, and hard copies shipped. Users: `translationAgency`.
+- certified orders — list report — pattern: list report
+- certificate of accuracy — document view — has: `universal.docs.letter`
+- notarisation and apostille steps — task list — pattern: task list
+- hard copy shipments — list report — has: `business.shipment.tracking`
+
+Models: `common.document`, `business.shipment`; missing *certifiedOrder*, *accuracyCertificate*, *apostilleRequest*,
+*personalDocument* (sensitive).
+
+### +interpretingOps
+Interpreting on site, by video and by phone: requests with language, setting and minimums, interpreter matching, session
+verification signed by the client, cancellations and no-shows under the client's policy, mileage and travel time, and
+the business associate agreements medical work needs. Users: `translationAgency`.
+- interpreting requests — worklist — pattern: worklist
+- interpreter matching — master-detail — pattern: master-detail
+- session verification — document view — has: `common.agreement.signaturePanel`
+- cancellations and no-shows — list report — pattern: list report
+- mileage and travel time — transaction entry — pattern: transaction entry
+- sessions by client and setting — analytical list — pattern: analytical list
+
+Models: `business.workEffort`, `common.event`, `common.agreement`; missing *interpretingRequest*, *sessionVerification*,
+*cancellationPolicy*, *travelClaim*, *businessAssociateAgreement*.
+
+### +translationPortal
+The client's side of an agency: files uploaded for a quote, the quote approved, job status, and translations and
+invoices downloaded. Users: `translationAgency`.
+- files uploaded for a quote — wizard — has: `common.media.uploader`
+- quote approval — document view — has: `common.agreement.signaturePanel`
+- job status — list report — pattern: list report
+- translations and invoices — library — has: `common.document.library`
+
+Models: `common.document`, `business.invoice`; missing *portalUpload*, *quoteApproval*.
+
+### +coworkingMembers
+The members and the day at a coworking space: members and their companies, plan credits for meeting rooms and printing,
+guests registered and checked in, community events, and member requests. Users: `coworkingSpace`.
+- members and companies — list report — has: `common.party.directory`
+- plan credits used — analytical list — has: `business.subscription.usageChart`
+- guest check-in — mobile task — pattern: mobile task
+- community events — calendar — has: `common.event.eventCalendar`
+- member requests — worklist — has: `business.support.caseQueue`
+
+Models: `business.subscription`, `common.party`, `common.event`; missing *memberCompany*, *planCredit*, *guestPass*,
+*communityEvent*, *memberRequest*.
+
+### +virtualOffice
+Mail and address services: the business address agreement, USPS Form 1583 with two identity documents on file, mail and
+packages logged on arrival, scan, forward or shred requests, and pickup against a signature. Users: `coworkingSpace`.
+- mail and packages logged — transaction entry — pattern: transaction entry
+- scan, forward or shred requests — worklist — pattern: worklist
+- package pickup signature — document view — has: `common.agreement.signaturePanel`
+- address agreements and Form 1583 — list report — has: `common.agreement.agreementsList`
+- mailbox holders — list report — pattern: list report
+
+Models: `common.agreement`, `business.shipment`; missing *mailItem*, *mailRequest*, *form1583* (sensitive),
+*mailboxHolder*.
+
+### +rentalBilling
+Rental charges after the contract: billing cycles (daily, weekly, 28-day), damage waiver, fuel, cleaning and
+environmental fees, deposits held and applied, tolls and tickets rebilled to renters, overdue returns, and receivables.
+Users: `equipmentRental`, `carRental`.
+- billing cycle run — wizard — has: `universal.composed.wizard`
+- charges and fees by contract — list report — pattern: list report
+- deposits held and applied — list report — has: `business.payment.paymentsList`
+- tolls and tickets rebilled — worklist — pattern: worklist
+- overdue returns — worklist — pattern: worklist
+- receivables aging — report — has: `business.invoice.agingChart`
+
+Models: `business.invoice`, `business.payment`; missing *billingCycle*, *rentalCharge*, *damageWaiver*, *depositHold*,
+*tollCharge*.
+
+### +rentalFleetService
+Keeps rental units rentable: service intervals by hour meter or mileage, the inspection before re-rent, telematics
+location and hours, repairs and parts, registrations, recalls and annual inspections of lifts and cranes, and units
+bought and sold. Users: `equipmentRental`, `carRental`.
+- service due by hours or miles — worklist — pattern: worklist
+- inspection before re-rent — checklist — pattern: checklist
+- telematics location and hours — map — has: `common.asset.assetMap`
+- repairs and parts — list report — pattern: list report
+- registrations, recalls and annual inspections — calendar — has: `industry.publicSector.license.renewalCalendar`
+- units bought and sold — list report — pattern: list report
+
+Models: `common.asset`, `business.inventory`; missing *serviceInterval*, *meterReading*, *telematicsPing*,
+*recallNotice*, *fleetDisposal*.
+
+### +partyRentals
+Event rentals: event orders with tents, tables and linens, the tent and table layout, setup and teardown crews by event
+date, linen laundry and counts, and permits for large tents. Users: `equipmentRental`.
+- event orders — kanban — has: `business.order.ordersBoard`
+- tent and table layout — drawing — missing
+- setup and teardown schedule — calendar — has: `business.shipment.dispatchBoard`
+- linen laundry and counts — list report — has: `business.inventory.countSheet`
+- tent permits — kanban — has: `industry.publicSector.permit.permitBoard`
+
+Models: `business.order`, `business.inventory`, `business.shipment`; missing *eventOrder*, *tentLayout*,
+*crewAssignment*, *linenCount*, *tentPermit*.
+
+### +vehicleRentalDesk
+The car rental counter: reservations by vehicle class, rates by class and season, the driver licence and age check,
+insurance and waivers offered and declined, additional drivers and one-way drops, and the fleet available by class.
+Users: `carRental`.
+- reservations by class — list report — has: `industry.travel.reservation.bookingList`
+- rates by class and season — list report — has: `business.pricing.priceListGrid`
+- driver licence and age check — wizard — missing
+- waivers and insurance offered — document view — has: `common.agreement.signaturePanel`
+- fleet available by class — analytical list — has: `industry.travel.carrier.fleetBoard`
+
+Models: `common.asset`, `business.pricing`, `industry.travel.reservation`; missing *vehicleClass*, *carReservation*,
+*driverVerification* (sensitive), *waiverElection*, *additionalDriver*.
+
+### +franchiseSales
+Sells franchises: leads from inquiry to signing, the FDD delivered with its receipt and the waiting period before
+signing, state registrations and renewals, discovery days, candidate financials, and the franchise agreement signed.
+Users: `franchisor`.
+- franchise leads — kanban — has: `business.customerRelationship.pipelineBoard`
+- FDD receipts and waiting periods — worklist — pattern: worklist
+- state registrations and renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+- discovery days — calendar — has: `common.event.eventCalendar`
+- franchise agreement signing — document view — has: `common.agreement.signaturePanel`
+
+Models: `business.customerRelationship`, `common.agreement`; missing *franchiseLead*, *fddReceipt*, *stateRegistration*,
+*discoveryDay*, *candidateFinancials* (sensitive).
+
+### +franchiseTraining
+Teaches the system: the operations manual and its versions, training courses, certifications held by franchisee staff,
+and the new owner training schedule. Users: `franchisor`.
+- operations manual — document view — has: `common.document.editor`
+- manual versions — document view — has: `common.document.compare`
+- training courses — list report — pattern: list report
+- certifications by franchisee staff — list report — pattern: list report
+- new owner training schedule — calendar — has: `common.event.eventCalendar`
+
+Models: `common.document`, `common.event`; missing *manualSection*, *trainingCourse*, *franchiseCertification*.
+
+### +unitPerformance
+How the units do: sales by unit with benchmarks across the system, brand standards audits with scores, royalty audits,
+approved suppliers and the rebates they owe, and the ad fund's contributions and spend with its annual statement. Users:
+`franchisor`.
+- unit sales and benchmarks — analytical list — pattern: analytical list
+- brand standards audit — checklist — pattern: checklist
+- royalty audits — worklist — pattern: worklist
+- approved suppliers and rebates — list report — has: `business.procurement.supplierScorecard`
+- ad fund contributions and spend — report — has: `business.budget.varianceChart`
+
+Models: `business.procurement`, `business.budget`; missing *unitSales*, *standardsAudit*, *royaltyAudit*,
+*supplierRebate*, *adFundStatement*.
+
+### +storagePricing
+Rates per unit type: street rates by size and features, occupancy by unit type, rate increases for existing tenants with
+the notice each state requires, move-in specials, and online rentals with an e-signed lease. Users: `selfStorage`.
+- street rates by unit type — list report — has: `business.pricing.priceListGrid`
+- occupancy and rate by unit type — analytical list — pattern: analytical list
+- existing tenant rate increases — wizard — has: `universal.composed.wizard`
+- move-in specials — create and edit form — has: `business.pricing.promotionEditor`
+- online rental and lease signing — document view — has: `common.agreement.signaturePanel`
+
+Models: `business.pricing`, `industry.realEstate.lease`; missing *streetRate*, *rateIncrease*, *rateIncreaseNotice*,
+*moveInSpecial*.
+
+### +storageProtection
+Protection plans and tenant insurance: coverage chosen at move-in, premiums billed with rent and remitted to the
+insurer, proof of the tenant's own insurance when they decline, and tenant claims. Users: `selfStorage`.
+- protection plan enrolment — list report — pattern: list report
+- own insurance on file — list report — pattern: list report
+- tenant claims — kanban — has: `industry.insurance.claim.claimBoard`
+- premiums remitted to the insurer — report — pattern: report
+
+Models: `business.subscription`, `industry.insurance.claim`; missing *coverageElection*, *ownInsuranceProof*,
+*tenantClaim*, *premiumRemittance*.
+
+### +storageWalkthrough
+The daily walk of a storage facility: unit lock checks, overlocks placed and removed, vacant unit audits, cleanups after
+move-outs, and maintenance issues found. Users: `selfStorage`.
+- daily walkthrough — checklist — pattern: checklist
+- overlocks placed and removed — worklist — pattern: worklist
+- vacant unit audit — mobile task — pattern: mobile task
+- move-out cleanups — kanban — has: `industry.realEstate.property.unitBoard`
+- maintenance issues — kanban — has: `industry.realEstate.maintenance.requestBoard`
+
+Models: `industry.realEstate.property.unit`, `industry.realEstate.maintenance`; missing *walkthrough*, *overlock*,
+*unitAudit*.
+
+### +strTurnovers
+The turnover between stays: cleanings scheduled from checkouts, the cleaner's checklist with photos, supplies restocked
+by unit, damage found and claimed against the deposit or the channel, cleaner pay per turnover, and repairs between
+stays. Users: `vacationRentalHost`.
+- cleanings from checkouts — calendar — pattern: calendar
+- cleaner checklist with photos — mobile task — pattern: mobile task
+- supplies restocked by unit — list report — has: `business.inventory.stockList`
+- damage found and claimed — worklist — pattern: worklist
+- cleaner pay per turnover — report — pattern: report
+- repairs between stays — kanban — has: `industry.realEstate.maintenance.requestBoard`
+
+Models: `industry.hospitality.room.housekeepingTask`, `business.inventory`; missing *turnoverInspection*, *damageClaim*,
+*cleanerPayLine*, *unitSupplies*.
+
+### +guestMessaging
+Talking to guests: conversations across channels, messages scheduled by stay, the digital guidebook, door codes set per
+stay, and reviews with the host's replies. Users: `vacationRentalHost`.
+- guest conversations — document view — has: `common.communication.threadView`
+- scheduled messages by stay — list report — pattern: list report
+- digital guidebook — document view — has: `common.document.editor`
+- door codes by stay — list report — pattern: list report
+- reviews and replies — worklist — pattern: worklist
+
+Models: `common.communication`, `industry.hospitality.reservation`; missing *messageTemplate*, *guidebook*, *doorCode*
+(sensitive), *guestReview*.
+
+### +strCompliance
+The local rules of a short-term rental: the permit of each unit and its renewals, tax returns by jurisdiction, the guest
+register some cities require, and safety inspections of smoke and CO alarms and egress. Users: `vacationRentalHost`.
+- permits by unit — list report — has: `industry.publicSector.license.licenseList`
+- permit renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+- tax returns by jurisdiction — list report — pattern: list report
+- guest register — list report — pattern: list report
+- safety inspection by unit — checklist — pattern: checklist
+
+Models: `industry.publicSector.license`; missing *strPermit*, *occupancyTaxFiling*, *guestRegisterEntry* (sensitive),
+*safetyInspection*.
+
 ## Notes
+- A financial adviser (2026-12-13) onboards clients, delivers Form CRS and ADV and reviews them yearly in
+  `+adviserOnboarding`, runs its compliance program (ADV filings, code of ethics, personal trading, marketing review) in
+  `+adviserCompliance`, and gains PEOPLE and BOOK.
+- A mortgage broker (2026-12-13) keeps lender approvals, rate sheets, scenario pricing and broker fees at funding in
+  `+lenderPanel`, keeps NMLS licences, CE, the call report, HMDA and file audits in `+mortgageCompliance`, and gains
+  PEOPLE.
+- A data center host (2026-12-13) watches power, cooling and generator tests in `+facilityCapacity`, runs managed
+  servers, IP blocks and backups in `+serverFleet`, keeps SOC 2 controls and evidence in `+socControls`, and gains
+  PEOPLE and DOCS.
+- A media producer (2026-12-13) budgets and reports costs in `+productionBudget`, hires and pays crew and talent in
+  `+crewDeals`, clears music, footage and locations in `+mediaClearances`, delivers the edit in `+postProduction`, and
+  gains BUY and ASSET (gear).
+- A publisher (2026-12-13) fulfils print and digital subscriptions in `+subscriberFulfilment`, sells and places ads in
+  `+publicationAds`, runs a book list with print runs and royalties in `+bookTitles`, and gains BUY and INV.
+- An internet service provider (2026-12-13) builds fiber with pole attachments and splice records in `+fiberBuild`,
+  files the BDC, broadband labels, USF and grant reports in `+broadbandCompliance`, and gains PEOPLE, MAIL and WORK.
+- A radio station (2026-12-13) logs programs and music and reports royalties in `+programLog`, keeps EAS, issues lists,
+  the political file and tower checks in `+stationCompliance`, runs contests and remotes in `+stationPromotions`, and
+  gains MAIL.
+- A freelance designer (2026-12-13) runs proof rounds with the client in `+designProofs`, keeps fonts, stock and usage
+  granted in `+creativeLicences`, rebills expenses in `+billableExpenses`, and gains MAIL and MKT.
+- A management consultancy (2026-12-13) wins work in `+consultingPursuits`, rebills expenses in `+billableExpenses`,
+  keeps interviews, surveys, findings and its knowledge base in `+consultingResearch`, and gains MKT.
+- A home inspector (2026-12-13) sells radon, mold, sewer scope and WDI tests in `+ancillaryTests`, works with referring
+  agents and builds repair requests in `+agentReferrals`, keeps licences, report review and pay per inspection in
+  `+inspectorTeam`, and gains PEOPLE and MKT.
+- An IT services MSP (2026-12-13) renews licences and support contracts in `+renewals` (sector 42), patches and backs up
+  devices in `+rmmPatching`, sells security services in `+mspSecurity`, holds quarterly reviews in `+clientRoadmaps`,
+  and keeps SOC 2 controls in `+socControls`.
+- A photo studio (2026-12-13) plans sessions and payment schedules in `+sessionPlanning`, culls and edits in
+  `+photoEditing`, fulfils prints in `+printLab`, shoots school and sports picture days in `+volumePhotos`, licenses
+  image usage in `+creativeLicences`, and gains PEOPLE, MAIL and WORK.
+- A translation agency (2026-12-13) recruits, rates and pays linguists in `+linguistVendors`, certifies and apostilles
+  in `+certifiedTranslations`, runs interpreting sessions in `+interpretingOps`, serves clients in `+translationPortal`,
+  and gains MAIL.
+- A coworking space (2026-12-13) keeps members, credits, guests and events in `+coworkingMembers`, runs mail and virtual
+  office addresses with Form 1583 in `+virtualOffice`, and gains MAIL, MKT and PEOPLE.
+- An equipment rental (2026-12-13) bills cycles, waivers, fees and deposits in `+rentalBilling`, services the fleet by
+  hour meter in `+rentalFleetService`, runs party and tent rentals in `+partyRentals`, and gains PEOPLE and BUY.
+- A franchisor (2026-12-13) sells franchises with FDD receipts and state registrations in `+franchiseSales`, keeps the
+  manual and training in `+franchiseTraining`, follows unit sales, audits, supplier rebates and the ad fund in
+  `+unitPerformance`, and gains MKT and WORK.
+- A self-storage facility (2026-12-13) sets street rates and tenant rate increases in `+storagePricing`, sells
+  protection plans and handles claims in `+storageProtection`, walks the property in `+storageWalkthrough`, and gains
+  PEOPLE, MKT, MAIL and INV (locks and boxes).
+- A vacation rental host (2026-12-13) serves the owners it manages for in `+owners`, runs turnovers, damage and cleaner
+  pay in `+strTurnovers`, messages guests and sets door codes in `+guestMessaging`, keeps permits, tax returns and
+  safety checks in `+strCompliance`, and gains PEOPLE and INV.
+- A car rental (2026-12-13) runs the counter with driver checks and waivers in `+vehicleRentalDesk`, bills fuel, tolls,
+  damage and deposits in `+rentalBilling`, services, registers and disposes of vehicles in `+rentalFleetService`, and
+  gains PEOPLE, MKT and BUY.
 - A veterinary clinic (2026-12-13) charts, certifies and bills the visit in `+vetChart`, prescribes and keeps the DEA
   records in `+vetPharmacy`, keeps patients and surgeries in `+vetHospital`, orders and reads tests in
   `+vetDiagnostics`, sells wellness plans in SUBS through `+petPortal`, boards and grooms in `+petCare`, and
