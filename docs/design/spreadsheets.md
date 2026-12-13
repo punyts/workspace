@@ -1,6 +1,6 @@
 # Spreadsheets
 
-Status: built (2026-12-12).
+Status: built (2026-12-12; sort, filter, frozen panes, import and export 2026-12-13).
 
 Asked for on 2026-12-12:
 
@@ -10,6 +10,9 @@ Asked for on 2026-12-12:
 
 Asked for on 2026-12-13, after a list of missing features: "Build 1–3": copying formulas with relative references
 (and a fill handle), undo and redo, and conditional, lookup and date functions.
+
+Asked for on 2026-12-13, the rest of that list: "Build 4–6 too": sort and filter a range by a column, frozen rows and
+columns, and import and export (CSV in and out, and an .xlsx export written as stateui-folio writes Word).
 
 ## The design
 As with the slide deck and the document (docs/design/composed-slide-deck.md, docs/design/documents.md), one root
@@ -34,7 +37,10 @@ The node holds the workbook page's content, synced like any node property:
 - `columns`: a map from a column's letters (`A`) to `{ width, style }`; `rows`: a map from `r<number>` (`r3`) to
   `{ height, style }`. Row keys carry the `r` so no ordered map has an integer-like key.
 - `columnCount` (1–52), `rowCount` (1–500), `editable` (false makes a viewer: selection and copy still work),
-  `gridlines`, `headers`, `currency` (the ISO code the currency format uses), `_label`.
+  `gridlines`, `headers`, `currency` (the ISO code the currency format uses), `_label`, `_exportName`.
+- `frozenRows` (0–20) and `frozenColumns` (0–10): the rows at the top and columns at the start that stay in view.
+- `filter`: `{ range: 'A1:G20', criteria: { B: '>600' } }`. The range's first row is its header; a row below it is
+  hidden when its value in a column fails that column's criterion, read as `countif` reads one.
 
 It exposes runtime state for other nodes, never synced:
 - `active` (the active cell's address), `range` (the selection as `B3`, `A1:C4`, `B:D` or `2:5`), `selection`
@@ -45,11 +51,14 @@ It exposes runtime state for other nodes, never synced:
   button linked to `#sheet.style.bold` both shows and sets bold.
 - `values`: each computed value by address, so a text elsewhere can show `#sheet.values.B7`.
 - `canUndo`, `canRedo`: whether there is an edit to undo or redo.
+- `filteredRows`: how many rows the filter hides.
 
 Commands: `enter`, `cancel`, `select` (a range text), `format` (a style patch; `toggle` flips a boolean, `more` and
 `less` step `decimals`), `clearFormat`, `clear`, `insertRows`, `deleteRows`, `insertColumns`, `deleteColumns` (at
-the selection), `undoEdit`, `redoEdit`, `fill` (`down` or `right`). The runtime already owns `undo` and `redo`
-(they step an app instance's history and take no target), so the sheet's history commands carry `Edit`. Event: `change` (`{ address }`) after a cell's input changes.
+the selection), `undoEdit`, `redoEdit`, `fill` (`down` or `right`), `sort`, `filter`, `clearFilter`, `freeze`,
+`import` and `export` (below). The runtime already owns `undo` and `redo` (they step an app instance's history and take
+no target), so the sheet's history commands carry `Edit`. Events: `change` (`{ address }`) after a cell's input
+changes, `imported` (`{ ok, rows, columns }` or `{ ok: false, code }`) and `exported` (`{ ok, name, format }`).
 
 ### Style
 Every key is a closed list, drawn from theme tokens:
@@ -109,8 +118,39 @@ columns rewrites the references of every formula.
   once the edit's writes are done, only the entries it changed, before and after; up to 100 edits. Undo writes
   those entries back, so an edit someone else made to other cells stays.
 
+### Sort, filter and frozen panes
+- `sort` (`ascending`, `descending`, or `{ column, descending, header }`) sorts the selection, or the block of filled
+  cells around the active cell (as a spreadsheet's current region), by the active column's values: numbers, then
+  texts in the locale's order with digits read as numbers, then booleans, empty cells last, ties kept in order. The
+  rows' cells move with their styles, and each formula moves its references by the rows it moved, so `=B2 * 2`
+  follows its row. A block found around the cell keeps its first row in place when that row holds only texts and the
+  row below a number or boolean; so does the filter's range.
+- `filter` sets a criterion for the active column (or `{ column, criterion }`; an empty criterion removes it). With
+  no value it keeps the rows whose value equals the active cell's. The first criterion sets `filter.range` to the
+  same block a sort uses. Hidden rows are `display: none`; arrows pass over them, and a copy leaves them out. A
+  filtered column's header is marked.
+- `freeze` freezes the rows above and the columns before the active cell (at A1 it unfreezes), or `none`, or
+  `{ rows, columns }`. Frozen rows are `position: sticky` below the header and frozen columns after the row numbers;
+  the controller writes each one's offset as a `calc()` of the tracks before it, so nothing is measured. The last
+  frozen row and column get a stronger edge, and the scroll padding covers them so a revealed cell is not hidden.
+
+### Import and export
+- `import` asks for a CSV or tab-separated file (up to 5 MB), or takes CSV text as its value, and writes it from the
+  active cell as typed inputs, growing `rowCount` and `columnCount` up to their limits; one undo takes it back. The
+  delimiter (comma, semicolon or tab) is read from the first line; quotes follow RFC 4180. A field starting with `=` is
+  kept as text: a file's formulas are not run.
+- `export` with `csv` saves what each cell shows over the used area (numbers in the general format as numbers), with
+  a byte order mark and CRLF lines; a text a spreadsheet program would run as a formula (`=`, `+`, `-`, `@`) gets a
+  leading `'`, a signed number does not. `export` (`workbook`, the default) saves an ECMA-376 SpreadsheetML package
+  from stateui-folio's `writeSpreadsheet`: each value, each formula a spreadsheet program reads the same way (`==` as
+  `=`, `!=` as `<>`, `**` as `^`, texts in double quotes, functions it has; any other formula is written as its
+  value), errors as `#VALUE!`, `#REF!`, `#NUM!` and `#N/A`, the styles (fills and colours as the theme draws
+  them, read from a probe cell's computed style), number formats, widths, heights and frozen panes. Dates add the
+  25,569 days between the two day zeros. The file is named `_exportName`.
+
 ### Library (`universal.sheets`)
-The screen pattern `universal.sheets.editor`: undo and redo buttons, the toolbar, the formula bar and a sheet with `@id sheet`. The
+The screen pattern `universal.sheets.editor`: undo and redo buttons, the toolbar (with sort, filter, clear filter,
+freeze, import CSV, export CSV and export workbook), the formula bar and a sheet with `@id sheet`. The
 `ui_guide` topic `spreadsheets` says how to build one.
 
 ## Rules and Constraints
@@ -122,6 +162,11 @@ The screen pattern `universal.sheets.editor`: undo and redo buttons, the toolbar
 - Ordered maps keep non-integer keys: addresses, column letters and `r<number>` row keys.
 - `canUndo`, `canRedo` and the history are runtime, per view; the history never syncs.
 - A component command never takes a runtime system command's name (`undo`, `redo`, `set`, `navigate`).
+- Frozen offsets are sums of the tracks the sheet already writes; the sheet reads no layout to freeze. The only
+  computed style it reads is for an export: the theme colours of fills and text, and the body font.
+- An import never runs a file's formulas, and a CSV export never writes a field a spreadsheet program would run.
+- The workbook writer (stateui-folio) has no `@punyts/*` dependency and is named for what it writes, not a file
+  extension.
 
 ## As built
 - expression: unary minus (`src/Parser.ts`, `src/Executor.ts`, `src/Types.ts`), version 1.6.0. Test: `src/Negate.test.ts`.
@@ -131,8 +176,10 @@ The screen pattern `universal.sheets.editor`: undo and redo buttons, the toolbar
   `src/shared/sheet/`: `address.ts` (addresses, ranges, row keys), `formula.ts` (references to names, shifting on insert
   and delete), `calc.ts` (functions, recalculation, errors), `style.ts` (closed style lists, patches, effective style),
   `display.ts` (formats), `shape.ts` (moving cells, rows and columns), `fill.ts` (a fill's inputs and series);
-  `formula.ts` `moveFormula` moves a copied formula's references. Tests: `src/shared/sheet/sheet.test.ts`,
+  `formula.ts` `moveFormula` moves a copied formula's references; `table.ts` (the current region, sort order),
+  `csv.ts` (reading and writing CSV), `office.ts` (formulas, number formats, errors and colours for a workbook). Tests: `src/shared/sheet/sheet.test.ts`,
   `test/composites/sheet.browser.test.ts`; the catalog and bundle size tests count it (measure 426,428 bytes).
+- stateui-folio: `src/spreadsheet.ts` (`writeSpreadsheet`, `FolioSheet`). Test: `src/spreadsheet.test.ts`.
 - stateui-mcp: `scripts/library/sheets/editor.pattern.json` and the `sheets` bundle in `scripts/library/screens.mjs`; the
   showcase example in `showcase/examples/data.json`.
 - statenet: the `spreadsheets` guide topic (`src/stateui/infrastructure/mcp/guide.ts`) and library seed 4
