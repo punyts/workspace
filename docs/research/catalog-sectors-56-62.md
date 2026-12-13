@@ -19,7 +19,7 @@ tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale b
 | cleaningService | house cleaning and janitorial (carpet and window variants) | 561720, 561740 | sole, LLC, S corp | FIN CRM PEOPLE BOOK FIELD WORK DOCS LOG INV +cleaningPlans +visitQuality +janitorialContracts +cleanerPay +specialtyCleans +cleaningSupplies | `business.customerRelationship`, `business.invoice`, `business.payment`, `business.workEffort`, `common.place`, `common.agreement` | fieldService (serviceLocation, recurringPlan, visit, crew, route), visitChecklist, tipPool, quote by home size | P0; P2 with in-house payroll | 83,174 + 6,954 | 1 |
 | landscaping | landscaping and lawn care | 561730 | sole, LLC, S corp | FIN CRM PEOPLE FIELD WORK INV ASSET DOCS SUBS +chemicalApplications +estimating +maintenanceContracts +designBuild +snowRemoval +crewCosting +irrigationCare +propertyMeasure | `business.workEffort`, `business.project`, `business.inventory`, `common.asset`, `common.place`, `business.subscription` | fieldService, chemicalApplication, seasonal contract, snow event | P0; P2 with payroll; state applicator licence | 123,133 | 1 |
 | pestControl | pest control | 561710 | sole, LLC, S corp | FIN CRM PEOPLE FIELD SUBS INV DOCS LOG +chemicalApplications +pestPrograms +termiteWork +ipmDevices +specialtyPest +pestSales +pestTechs | `business.subscription`, `business.inventory`, `common.agreement`, `common.place`, `business.workEffort` | fieldService, chemicalApplication, trap/bait station, termite bond (agreement subtype) | P0; P2 with payroll; FIFRA applicator records (40 CFR 171), state use records | 17,606 | 1 |
-| poolService | pool and spa cleaning | 561790 | sole, LLC | FIN CRM FIELD SUBS INV LOG +chemicalApplications | `business.subscription`, `common.place`, `business.inventory`, `common.asset` | fieldService, waterReading (common.compliance reading), equipment on site | P0 | 20,997 (561790, all other building services; pool share unverified) | 2 |
+| poolService | pool and spa cleaning | 561790 | sole, LLC | FIN CRM PEOPLE FIELD SUBS INV LOG +chemicalApplications +waterChemistry +poolRoutes +poolEquipment +poolSeasons +commercialPools +poolTechs | `business.subscription`, `common.place`, `business.inventory`, `common.asset` | fieldService, waterReading (common.compliance reading), equipment on site | P0 | 20,997 (561790, all other building services; pool share unverified) | 2 |
 | securityGuard | security guard and patrol company | 561612 | LLC, corp | FIN CRM PEOPLE FIELD DOCS LOG +guardTour | `business.humanResources`, `business.payroll`, `common.place`, `common.agreement`, `business.invoice` | shift, post, postOrder, checkpoint, tourScan, incidentReport, credential | P2: guard licences, background checks, I-9 | 17,262 | 2 |
 | alarmCompany | Alarm installer and monitoring company: intrusion, fire and camera systems installed and monitored for a monthly fee | 561621 | LLC, S corp | FIN CRM SUBS FIELD DESK INV PEOPLE +alarmMonitoring | `business.subscription`, `business.customerRelationship`, `common.asset`, `common.place`, `business.workEffort` | monitoredAccount, zone, signal, dispatchCall, alarmPermit, callList | P2 (premises access codes and call lists). State alarm licences, city false-alarm permits and fines (unverified detail) | 7,151 (CBP 2023 via aggregator) | 2 |
 | staffingAgency | temporary staffing and placement | 561320, 561311 | LLC, corp | FIN CRM PEOPLE DOCS MAIL +staffing | `business.customerRelationship`, `business.humanResources`, `business.payroll`, `business.workEffort`, `industry.professionalServices.rateCard` | jobOrder, candidate, submission, placement, assignment timesheet, bill/pay rate | P2: SSNs, I-9, FCRA background checks, E-Verify | 97,214 + 27,264 | 2 |
@@ -698,7 +698,80 @@ records and restricted-use pesticide purchases. Users: `pestControl`.
 
 Models: `business.inventory`; missing *ceCredit*, *truckStock*, *tankMix*, *rupPurchase*.
 
+### +waterChemistry
+The water at each visit: readings of chlorine, pH, alkalinity, saturation index, cyanuric acid, salt and temperature,
+a dosing calculator that turns readings into chemical amounts, the trend by pool, chemicals billed per visit or included,
+and green-to-clean recoveries. Users: `poolService`.
+- water readings at a visit — mobile task — missing
+- dosing calculator — calculator — missing
+- readings by pool over time — analytical list — pattern: analytical list
+- chemicals billed or included — report — pattern: report
+- green-to-clean recoveries — worklist — pattern: worklist
+
+Models: `business.inventory`; missing *waterReading*, *doseCalculation*, *chemicalCharge*, *recovery*.
+
+### +poolRoutes
+The weekly route: routes by tech and day with their density, the visit checklist, a photo service report emailed to the
+owner, visits skipped for locked gates, dogs or storms, and gate codes and access notes. Users: `poolService`.
+- weekly routes by tech and day — map — has: `business.shipment.deliveryMap`
+- visit checklist (skim, brush, vacuum, baskets, backwash) — checklist — pattern: checklist
+- service report with photos — document view — pattern: document view
+- skipped visits and reasons — worklist — pattern: worklist
+- gate codes and access notes — object page — pattern: object page
+
+Models: `common.place`, `business.subscription`; missing *poolRoute*, *poolVisit*, *serviceReport*, *visitSkip*,
+*siteAccess* (sensitive).
+
+### +poolEquipment
+What is on the pad: pump, filter, heater, chlorinator and automation per pool with models and warranty, filter and salt
+cell cleans on schedule, repair estimates the owner approves, and warranty claims to manufacturers. Users:
+`poolService`.
+- equipment pad by pool — object page — has: `common.asset.assetHistory`
+- filter and salt cell cleans due — worklist — pattern: worklist
+- repair estimate for approval — document view — pattern: document view
+- warranty claims to manufacturers — list report — pattern: list report
+
+Models: `common.asset`; missing *equipmentPad*, *poolEquipment*, *repairEstimate*, *warrantyClaim*.
+
+### +poolSeasons
+Work by the season and beyond the weekly visit: spring openings and winter closings, cover installs, acid washes and
+drain-and-fills, and replastering, tile, leak detection and remodel jobs. Users: `poolService`.
+- openings and closings by week — calendar — pattern: calendar
+- cover installs — list report — pattern: list report
+- acid washes and drain-and-fills — list report — pattern: list report
+- leak detection report — document view — pattern: document view
+- remodel jobs (plaster, tile) — kanban — pattern: kanban
+
+Models: `business.workEffort`; missing *seasonalService*, *coverInstall*, *leakDetection*, *poolRemodel*.
+
+### +commercialPools
+Pools at hotels, HOAs and apartments: the health department log with readings several times a day, pool operator
+certificates, drain cover compliance, closures for contamination incidents, and inspection reports. Users:
+`poolService`.
+- health department log — transaction entry — missing
+- pool operator certificates — list report — has: `industry.publicSector.license.licenseList`
+- drain cover compliance (VGB) — list report — pattern: list report
+- closures and incidents — worklist — pattern: worklist
+- inspection reports — library — has: `common.document.library`
+
+Models: `common.compliance`; missing *healthLogEntry*, *operatorCertificate*, *drainCover*, *poolClosure*,
+*poolInspection*.
+
+### +poolTechs
+Techs and the routes they run: pay per pool or per route, chemical use by tech against what was billed, and routes
+bought and sold by price per account. Users: `poolService`.
+- tech pay per pool or route — report — pattern: report
+- chemical use by tech against billed — analytical list — missing
+- route sales and purchases — list report — pattern: list report
+- route valuation — create and edit form — has: `business.pricing.priceSimulator`
+
+Models: `business.payroll`; missing *techPayRule*, *chemicalUsage*, *routeSale*, *routeValuation*.
+
 ## Notes
+- A pool service company (2026-12-13) records readings and doses in `+waterChemistry`, runs weekly routes and
+  service reports in `+poolRoutes`, keeps the equipment pad and repairs in `+poolEquipment`, does openings,
+  closings and remodels in `+poolSeasons`, keeps health department records in `+commercialPools`, and pays techs
+  and trades routes in `+poolTechs` with PEOPLE.
 - A pest control company (2026-12-13) sells programs in `+pestPrograms`, inspects, treats and bonds termites in
   `+termiteWork`, runs commercial IPM devices in `+ipmDevices`, does bed bugs, wildlife and fumigation in
   `+specialtyPest`, sells through reps in `+pestSales`, and keeps technician credits, truck stock and mixes in

@@ -140,16 +140,19 @@ pay or scheduling, no specialty variants, and no supplies, damage claims or insu
 `+cleaningSupplies`. A twenty-eighth, "A pest control company", found no recurring programs, no termite
 work, no devices or commercial IPM, no specialty services, no sales reps or inspection proposals, and no technician
 licensing or truck stock; fixed on "Fix all six" with `+pestPrograms`, `+termiteWork`, `+ipmDevices`,
-`+specialtyPest`, `+pestSales` and `+pestTechs`. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
+`+specialtyPest`, `+pestSales` and `+pestTechs`. A twenty-ninth, "A pool service company", found no water
+chemistry, no weekly routes or visit records, no pool equipment or repairs, no seasonal or renovation work, no
+commercial pools, and no tech pay; fixed on "Fix all six" with PEOPLE, `+waterChemistry`, `+poolRoutes`,
+`+poolEquipment`, `+poolSeasons`, `+commercialPools` and `+poolTechs`. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
 business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 63 verticals, 222 businesses, 293 apps (17 shared, 276 industry), 1539 screens (342 in the library, 914 from a new pattern, 283
+name 20 industries, 63 verticals, 222 businesses, 299 apps (17 shared, 282 industry), 1562 screens (342 in the library, 933 from a new pattern, 287
 new) and 104 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
-Models lines and the businesses' new-model columns name 1850 models: 268 in the library (`statenet/seed/4/model`)
-and 1582 new. A retail bakery
+Models lines and the businesses' new-model columns name 1873 models: 268 in the library (`statenet/seed/4/model`)
+and 1605 new. A retail bakery
 (`retailBakery`, 311811 and 722515: bagel, bread and donut shops) takes the cafe's apps plus `+bakePlan` (pars, the
 bake sheet, pre-orders, standing wholesale orders, day-old and allergen labels). A mobile mechanic (`mobileMechanic`,
 811111) takes FIELD, BOOK and the repair shop's `+repairOrders` (renamed from the clashing `+shopFloor`), which now
