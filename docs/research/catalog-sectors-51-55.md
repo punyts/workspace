@@ -46,7 +46,7 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `equipmentRental` | Equipment, tool and party rental: rental contracts, availability, delivery and returns | 532412, 532490, 532310, 532289 | solo small ent | FIN CRM INV ASSET FIELD DOCS POS SHOP +rentals | `common.asset`, `business.order`, `business.pricing`, `business.shipment`, `science.instrument` (booking) | rentalContract, rentalLine, assetReservation, conditionReport, rentalDeposit | P0 (PCI; ID copies sensitive) | 23,789 (four codes) | 2 |
 | `carRental` | Independent car or van rental | 532111 | small | FIN CRM ASSET FIELD DOCS POS +rentals | `common.asset`, `business.order`, `business.pricing` | vehicle, driverVerification, rentalContract, conditionReport, tollCharge | P1 (driver licence data, damage waiver disclosures by state, unverified; PCI) | 9,548 | 3 |
 | `vacationRentalHost` | Short-term or vacation rental host or manager: bookings across channels, cleaning turnovers, occupancy tax | 531110 (also 721199) | solo small | BOOK FIN CRM MAIL FIELD DOCS +stays | `industry.hospitality.reservation`, `industry.hospitality.room`, `industry.hospitality.stay`, `business.pricing` | channelListing, calendarFeed, seasonalRate, occupancyTaxFiling, strPermit | P1 (local permits, occupancy taxes, guest ID) | unverified | 2 |
-| `lawFirm` | Law firm: intake, conflicts, matters, time and billing, client trust | 541110 | solo small ent | FIN CRM WORK DOCS MAIL +matters +trust | `industry.legal` (all four), `business.workEffort`, `business.invoice`, `business.payment`, `common.agreement` | trustLedger, retainer, expenseEntry, legalEngagement | P2 (Rule 1.15 trust accounting, confidentiality and privilege) | 165,491 | 2 |
+| `lawFirm` | Law firm: intake, conflicts, matters, time and billing, client trust | 541110 | solo small ent | FIN CRM WORK DOCS MAIL PEOPLE +matters +trust +litigation +injuryCases +firmCompliance | `industry.legal` (all four), `business.workEffort`, `business.invoice`, `business.payment`, `common.agreement` | trustLedger, retainer, expenseEntry, legalEngagement | P2 (Rule 1.15 trust accounting, confidentiality and privilege) | 165,491 | 2 |
 | `titleCompany` | Title, escrow and settlement company, including notaries: title search, closing, escrow disbursement | 541191, 541120 | solo small ent | FIN CRM DOCS LOG MAIL +closings +trust | `industry.realEstate.property`, `common.agreement`, `common.document`, `business.payment` | titleOrder, titleCommitment, curativeItem, settlementStatement, wireInstruction, recording, notarialAct | P2 (escrow trust reconciliation, GLBA, RESPA, wire fraud controls, notary journal rules by state) | 9,825 (541191); notaries unverified | 3 |
 | `architectureFirm` | Architecture firm: design projects by phase, fees by phase, drawings, RFIs and submittals | 541310, 541320 | solo small ent | FIN CRM WORK DOCS PEOPLE +engagements +designProjects | `industry.professionalServices`, `business.project`, `business.workEffort`, `industry.construction` (inspection, changeOrder) | projectPhase, drawingSheet, sheetRevision, rfi, submittal, transmittal | P0 (licensure as a credential) | 22,805 (541310) | 2 |
 | `engineeringFirm` | Engineering or surveying firm: civil, structural or MEP design, field surveys, stamped deliverables | 541330, 541370 | solo small ent | FIN CRM WORK DOCS PEOPLE FIELD +engagements +designProjects | `industry.professionalServices`, `business.project`, `industry.construction`, `common.place` | projectPhase, drawingSheet, rfi, submittal, surveyPoint, plat | P0 (PE and surveyor licensure, seals) | 63,233 (541330); 7,288 (541370) | 2 |
@@ -455,6 +455,10 @@ Users: `lawFirm`, `titleCompany`, `propertyManager`, `realEstateBrokerage`.
 - trust entry — transaction entry — has: `business.accounting.entryForm`
 - bank reconciliation — reconciliation — has: `business.accounting.bankReconciliation`
 - three-way reconciliation — reconciliation — missing
+- trust statement per client — document view — has: `business.invoice.statement`
+- transfer earned funds to operating — wizard — pattern: wizard
+- negative and stale client balances — worklist — pattern: worklist
+- interest on trust accounts (IOLTA) — report — pattern: report
 - disbursement approvals — worklist — has: `universal.rule.approvalInbox`
 - trust report — report — pattern: report
 
@@ -462,8 +466,14 @@ Models: `business.accounting` (ledgerAccount, journalEntry, journalLine, bankSta
 trustAccount, trustEntry, trustReconciliation (the *`business.accounting.trustLedger`* of businesses.md).
 
 ### +matters
-The law firm's work: matters and parties, conflict checks, docket and deadlines, legal time, pre-bills and invoices.
+The law firm's work: intake and engagement, matters and parties, conflict checks, docket and deadlines, legal time
+and costs, rates and fee arrangements, pre-bills, write-downs, invoices paid from trust, retainers and collections.
 Named "matters" in [businesses.md](businesses.md). Users: `lawFirm`.
+- client intake — wizard — pattern: wizard
+- conflict searches — list report — has: `industry.legal.conflictCheck.searchList`
+- matters awaiting conflict clearance — worklist — has: `universal.rule.approvalInbox`
+- engagement letter — document view — has: `common.agreement.signaturePanel`
+- retainer requests — list report — pattern: list report
 - matters — list report — has: `industry.legal.matter.matterList`
 - matter board — kanban — has: `industry.legal.matter.matterBoard`
 - matter page — object page — has: `industry.legal.matter.matterDetail`
@@ -472,13 +482,69 @@ Named "matters" in [businesses.md](businesses.md). Users: `lawFirm`.
 - docket — list report — has: `industry.legal.filing.docket`
 - deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
 - timesheet — transaction entry — has: `industry.legal.timeBilling.legalTimesheet`
+- costs and expenses — transaction entry — pattern: transaction entry
+- rates by timekeeper, client and matter — settings — has: `industry.professionalServices.rateCard.rateCardEditor`
+- fee arrangement (hourly, flat, contingency, capped) — create and edit form — pattern: create and edit form
 - pre-bill review — worklist — pattern: worklist
+- write-downs and realization by timekeeper — analytical list — pattern: analytical list
+- LEDES and UTBMS e-billing — transaction entry — missing
+- pay an invoice from trust — wizard — missing
+- evergreen retainers below their floor — worklist — pattern: worklist
+- collections by matter — analytical list — has: `business.invoice.agingChart`
 - invoices — list report — has: `industry.legal.timeBilling.invoiceList`
 - invoice — document view — has: `industry.legal.timeBilling.invoiceDetail`
 - hours — analytical list — has: `industry.legal.timeBilling.hoursChart`
 
-Models: `industry.legal` (matter, matterParty, conflictSearch, conflictHit, filing, courtDeadline, legalTimeEntry,
-legalInvoice); missing retainer, expenseEntry, legalEngagement.
+Models: `industry.legal.matter` (matter, matterParty), `industry.legal.conflictCheck` (conflictSearch, conflictHit),
+`industry.legal.filing` (filing, courtDeadline), `industry.legal.timeBilling` (legalTimeEntry, legalInvoice),
+`industry.professionalServices.rateCard` (rateCard, roleRate); missing *clientIntake*, *retainer*,
+*expenseEntry*, *legalEngagement*, *feeArrangement*, *writeDown*, *ebillingSubmission*.
+
+### +litigation
+The litigator's case work: filings, limitation periods, deadlines counted from court rules, discovery served and
+answered, productions, the privilege log, exhibits, depositions and legal holds. Users: `lawFirm`.
+- filings — list report — has: `industry.legal.filing.filingList`
+- limitation periods by matter — worklist — pattern: worklist
+- deadlines from a court rule and trigger date — wizard — missing
+- discovery requests served and received — list report — pattern: list report
+- document productions — list report — pattern: list report
+- privilege log — register — missing
+- exhibits — list report — pattern: list report
+- depositions — calendar — has: `common.event.eventCalendar`
+- legal holds and custodian acknowledgments — worklist — pattern: worklist
+- case documents — library — has: `common.document.library`
+
+Models: `industry.legal.filing` (filing, courtDeadline), `common.document`, `common.event`; missing
+*limitationPeriod*, *courtRule*, *discoveryRequest*, *production*, *privilegeLogEntry*, *exhibit*, *deposition*,
+*legalHold*.
+
+### +injuryCases
+Personal injury on contingency: treatment and medical records, bills and specials, liens, the demand, offers, the
+settlement statement and distribution from trust. Users: `lawFirm`.
+- injury cases by stage — kanban — pattern: kanban
+- treatment and medical records requests — list report — pattern: list report
+- medical bills and specials — analytical list — pattern: analytical list
+- liens (medical, Medicare, Medicaid, health plan) — worklist — missing
+- demand package — document view — has: `common.document.editor`
+- offers and negotiation — list report — pattern: list report
+- settlement statement (fee, costs, liens, net to client) — transaction entry — missing
+- settlement distribution from trust — wizard — pattern: wizard
+
+Models: `industry.legal.matter` (matter, matterParty), `common.document`; missing *injuryClaim*, *treatment*,
+*medicalRecordsRequest*, *medicalBill*, *lien*, *demand*, *settlementOffer*, *settlementStatement*, *contingencyFee*.
+
+### +firmCompliance
+The firm's professional duties: bar admissions, CLE credits and deadlines, ethical walls that screen a lawyer from a
+matter, malpractice cover and claims, and file retention and destruction. Users: `lawFirm`.
+- bar admissions by lawyer — list report — pattern: list report
+- CLE credits by lawyer and category — analytical list — pattern: analytical list
+- CLE reporting deadlines — calendar — pattern: calendar
+- ethical walls — settings — missing
+- malpractice policy and claims — object page — pattern: object page
+- closed files due for destruction — worklist — pattern: worklist
+
+Models: `personal.learning.certificate`; missing *barAdmission*, *cleCredit*, *ethicalWall*, *malpracticePolicy*,
+*retentionSchedule*.
 
 ### +closings
 Runs title and escrow files: orders, title search and commitment, curative items, the settlement statement, escrow
@@ -680,6 +746,10 @@ Models: `industry.healthcare.patient` (patient, relatedPerson as the owner), `in
 microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate (rabies), treatmentEstimate.
 
 ## Notes
+- A law firm (2026-12-13) opens matters through intake, a conflict clearance and a signed engagement letter in
+  `+matters`, bills costs, rates, fee arrangements and write-downs there, and pays invoices from trust. `+trust`
+  holds the Rule 1.15 records; `+litigation` the case work, `+injuryCases` contingency settlements, and
+  `+firmCompliance` bar admissions, CLE and ethical walls. It is an `office` business with PEOPLE.
 - A software company (2026-12-12) builds its product in `+engineering` (backlog, sprints, bugs linked to cases),
   runs its hosted accounts and privacy work in `+accountAdmin`, and reads recurring revenue, cohorts and deferred
   revenue in SUBS; as an `office` business it has no shift roster or time clock.
