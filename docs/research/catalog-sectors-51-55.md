@@ -37,7 +37,7 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `communityLender` | Credit union or community lender (records): member accounts, loan applications and servicing | 522130, 522291 | small np ent | FIN CRM DOCS DESK LOG MKT +loanOrigination +loanServicing | `industry.finance.account`, `industry.finance.transaction`, `business.payment` | loanApplication, loan, amortizationLine, collateral, adverseActionNotice, delinquencyEvent | P2 (GLBA, FCRA, ECOA and Reg B, TILA, BSA/AML, NCUA or state exams) | 19,605 (522130); 12,106 (522291) | 3 |
 | `pawnShop` | Pawn shop: loans secured by goods, forfeited items sold over the counter and online | 522298, 459510 | small ent | FIN INV POS CRM PEOPLE +usedGoods +firearmsBook +pawnLoans | `business.inventory`, `retail.pointOfSale`, `business.customerRelationship`, `business.payment` | pawnLoan, pledgedItem, loanExtension, forfeiture, policeHold, customerIdRecord | P2 (customer identity records; state pawn lending law, police reporting, ATF for firearms, unverified detail) | unverified (part of 522298, no count found) | 2 |
 | `mortgageBroker` | Mortgage broker: takes applications, shops lenders, manages conditions to closing | 522310 | solo small | CRM DOCS MAIL LOG FIN MKT +loanOrigination | `business.customerRelationship`, `common.agreement`, `common.document` | loanApplication, loanCondition, rateLock, lenderSubmission, disclosureEvent, compensationPlan | P2 (SAFE Act NMLS licensing, TRID timing, FCRA, ECOA, Safeguards Rule; HMDA by volume) | 9,792 | 2 |
-| `realEstateBrokerage` | Real estate brokerage: agents list and sell property, the broker supervises deals and splits commission | 531210 | solo small ent | CRM MKT DOCS FIN MAIL LOG BOOK +listings +trust | `industry.realEstate.listing`, `industry.realEstate.property`, `business.customerRelationship`, `common.agreement` | realEstateTransaction, offer, commissionSplit, earnestMoneyDeposit, agentLicense | P2 if it holds earnest money (state trust rules); otherwise P1 (fair housing advertising, RESPA section 8, TCPA) | 163,894 | 1 |
+| `realEstateBrokerage` | Real estate brokerage: agents list and sell property, the broker supervises deals and splits commission | 531210 | solo small ent | CRM MKT DOCS FIN MAIL LOG BOOK +listings +trust +transactions +buyerAgency +agentAccounting +leadRouting +agentRoster | `industry.realEstate.listing`, `industry.realEstate.property`, `business.customerRelationship`, `common.agreement` | realEstateTransaction, offer, commissionSplit, earnestMoneyDeposit, agentLicense | P2 if it holds earnest money (state trust rules); otherwise P1 (fair housing advertising, RESPA section 8, TCPA) | 163,894 | 1 |
 | `propertyManager` | Property manager for owners: leases, rent, maintenance and owner statements | 531311, 531312 | small ent | FIN CRM WORK DOCS FIELD DESK +leasing +owners +trust | `industry.realEstate` (all four), `business.invoice`, `business.payment`, `business.procurement` (supplier), `business.accounting` | rentalApplication, screeningResult, securityDeposit, managementAgreement, ownerStatement, ownerDistribution, unitInspection, leaseNotice | P2 (FCRA adverse action, deposits by state, fair housing, trust accounts) | 60,818 (531311, unverified secondary) | 2 |
 | `landlord` | Individual landlord with a few units: the property manager at solo scale, with no owners app | 531110 | solo small household | FIN DOCS MAIL +leasing | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.realEstate.maintenance`, `business.payment` | rentalApplication, securityDeposit, leaseNotice | P1 (FCRA when screening, deposit rules by state) | 74,459 (531110, employer only) | 1 |
 | `franchisor` | Franchisor: licenses a brand and system to franchisees, collects royalties and ad fund fees, and supports openings | 533110 | small ent | FIN CRM DOCS PEOPLE MAIL DESK +franchiseNetwork | `business.customerRelationship`, `common.agreement`, `common.document`, `common.place`, `business.invoice` | franchisee, territory, royaltyReport, adFundContribution, openingChecklist, disclosureDocument, fieldVisit | P1 (franchisee financial reports). FTC Franchise Rule disclosure, state registration (unverified detail) | 2,701 (533110, all lessors of intangible assets) | 2 |
@@ -395,21 +395,86 @@ Models: `industry.finance.account`, `industry.finance.transaction`, `business.pa
 collateral, delinquencyEvent, collectionActivity.
 
 ### +listings
-Runs a brokerage's deals: listings, showings, transactions from offer to close with a checklist, commission splits, the
-agent roster with licences. Users: `realEstateBrokerage`.
+A brokerage's listings: the listing agreement, listing input with photos sent to the MLS, price changes, the
+comparative market analysis, showings with feedback and open houses with visitor sign-in. Users:
+`realEstateBrokerage`.
 - listings — card list — has: `industry.realEstate.listing.listingCards`
 - listing map — map — has: `industry.realEstate.listing.listingMap`
+- listing agreement (price, term, expiration) — document view — has: `common.agreement.signaturePanel`
+- listing input with photos, sent to the MLS — create and edit form — missing
+- price changes — list report — pattern: list report
+- comparative market analysis — report — pattern: report
 - showings — calendar — has: `industry.realEstate.listing.showingCalendar`
 - showing feedback — list report — has: `industry.realEstate.listing.showingList`
-- transactions — kanban — has: `business.customerRelationship.pipelineBoard`
-- transaction checklist — task list — pattern: taskList
-- offers — list report — pattern: listReport
-- commission splits — report — missing
-- agent licences — list report — has: `industry.publicSector.license.licenseList` (through a lens)
+- open houses and visitor sign-in — mobile task — pattern: mobile task
 
 Models: `industry.realEstate.listing` (unitListing, showing), `industry.realEstate.property` (property, building,
-unit), `business.customerRelationship`; missing realEstateTransaction, offer, commissionSplit (with the payroll
-commissionPlan), earnestMoneyDeposit (on trustLedger), agentLicense (a credential).
+unit); missing *listingAgreement*, *mlsListing*, *priceChange*, *marketAnalysis*, *openHouse*, *openHouseVisitor*.
+
+### +transactions
+A deal from offer to close: the transaction with its property, parties, title company and lender, the contract dates
+and contingencies, offers compared and countered, the disclosure package, the checklist, and the broker's review of
+each file before close. Users: `realEstateBrokerage`.
+- transactions by stage — kanban — pattern: kanban
+- transaction page — object page — pattern: object page
+- contract dates and contingency deadlines — calendar — pattern: calendar
+- offers compared side by side — analytical list — missing
+- counteroffer — transaction entry — pattern: transaction entry
+- disclosure package — document view — has: `common.document.editor`
+- transaction checklist — task list — pattern: task list
+- broker file review — worklist — has: `universal.rule.approvalInbox`
+
+Models: `common.agreement`, `common.document`; missing *realEstateTransaction*, *transactionParty*, *offer*,
+*contingency*, *disclosure*, *earnestMoneyDeposit* (on the trust ledger), *fileReview*.
+
+### +buyerAgency
+The buyer's side since the 2024 NAR settlement: a written buyer agreement with compensation stated before touring,
+the buyer's searches and alerts, and tour requests. Users: `realEstateBrokerage`.
+- buyer agreements (term, compensation) — list report — has: `common.agreement.agreementsList`
+- sign a buyer agreement before touring — wizard — pattern: wizard
+- buyer searches and alerts — list report — pattern: list report
+- tour requests — worklist — pattern: worklist
+- compensation disclosure — document view — missing
+
+Models: `common.agreement`; missing *buyerAgreement*, *savedSearch*, *tourRequest*.
+
+### +agentAccounting
+The money between the brokerage and its agents, who are contractors: commission plans with splits, caps, tiers and
+teams, the split on each closing, referral fees paid and received, the commission disbursement authorization sent to
+title, agent billing for desk, transaction and E&O fees, and 1099-NEC at year end. Users: `realEstateBrokerage`.
+- commission plans (split, cap, tiers, team) — settings — pattern: settings
+- commission splits by closing — report — missing
+- referral fees paid and received — list report — pattern: list report
+- commission disbursement authorization — document view — missing
+- agent billing (desk, transaction, E&O fees) — list report — has: `business.invoice.invoicesList`
+- agent statements — document view — has: `business.invoice.statement`
+- 1099-NEC by agent — report — pattern: report
+
+Models: `business.invoice`; missing *commissionPlan*, *commissionSplit*, *referralFee*, *commissionDisbursement*,
+*agentCharge*.
+
+### +leadRouting
+Leads to agents: portal and website leads routed by round robin or area, speed to lead, agents accepting or passing a
+lead, and past clients kept in touch on home anniversaries. Users: `realEstateBrokerage`.
+- routing rules — settings — has: `universal.rule.decisionTableEditor`
+- new leads by agent and speed to lead — worklist — pattern: worklist
+- accept or pass a lead — result — pattern: result
+- past clients and home anniversaries — list report — pattern: list report
+
+Models: `business.customerRelationship`; missing *leadAssignment*, *routingRule*, *pastClientTouch*.
+
+### +agentRoster
+The brokerage's agents: recruiting, onboarding, licences and continuing education, MLS and association dues,
+production, and advertising reviewed for fair housing and licence disclosure. Users: `realEstateBrokerage`.
+- recruiting — kanban — pattern: kanban
+- agent onboarding — wizard — has: `universal.composed.wizard`
+- agent licences — list report — has: `industry.publicSector.license.licenseList` (through a lens)
+- continuing education and renewals — list report — pattern: list report
+- MLS and association dues — list report — pattern: list report
+- agent production and leaderboard — analytical list — pattern: analytical list
+- advertising review — worklist — pattern: worklist
+
+Models: missing *agent*, *agentLicense* (a credential), *ceCredit*, *agentDues*, *adReview*.
 
 ### +leasing
 Rents residential units: properties and units, applications and screening, leases, rent, deposits, notices,
@@ -746,6 +811,10 @@ Models: `industry.healthcare.patient` (patient, relatedPerson as the owner), `in
 microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate (rabies), treatmentEstimate.
 
 ## Notes
+- A real estate brokerage (2026-12-13) lists in `+listings` (agreement, MLS input, CMA, open houses), runs each deal
+  in `+transactions` with contingency dates and the broker's file review, signs buyer agreements in `+buyerAgency`,
+  pays agents through commission plans and CDAs in `+agentAccounting`, routes leads in `+leadRouting`, and keeps
+  recruiting, licences, CE and dues in `+agentRoster`; earnest money stays in `+trust`.
 - A law firm (2026-12-13) opens matters through intake, a conflict clearance and a signed engagement letter in
   `+matters`, bills costs, rates, fee arrangements and write-downs there, and pays invoices from trust. `+trust`
   holds the Rule 1.15 records; `+litigation` the case work, `+injuryCases` contingency settlements, and
