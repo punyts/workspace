@@ -38,8 +38,8 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `pawnShop` | Pawn shop: loans secured by goods, forfeited items sold over the counter and online | 522298, 459510 | small ent | FIN INV POS CRM PEOPLE +usedGoods +firearmsBook +pawnLoans | `business.inventory`, `retail.pointOfSale`, `business.customerRelationship`, `business.payment` | pawnLoan, pledgedItem, loanExtension, forfeiture, policeHold, customerIdRecord | P2 (customer identity records; state pawn lending law, police reporting, ATF for firearms, unverified detail) | unverified (part of 522298, no count found) | 2 |
 | `mortgageBroker` | Mortgage broker: takes applications, shops lenders, manages conditions to closing | 522310 | solo small | CRM DOCS MAIL LOG FIN MKT +loanOrigination | `business.customerRelationship`, `common.agreement`, `common.document` | loanApplication, loanCondition, rateLock, lenderSubmission, disclosureEvent, compensationPlan | P2 (SAFE Act NMLS licensing, TRID timing, FCRA, ECOA, Safeguards Rule; HMDA by volume) | 9,792 | 2 |
 | `realEstateBrokerage` | Real estate brokerage: agents list and sell property, the broker supervises deals and splits commission | 531210 | solo small ent | CRM MKT DOCS FIN MAIL LOG BOOK +listings +trust +transactions +buyerAgency +agentAccounting +leadRouting +agentRoster | `industry.realEstate.listing`, `industry.realEstate.property`, `business.customerRelationship`, `common.agreement` | realEstateTransaction, offer, commissionSplit, earnestMoneyDeposit, agentLicense | P2 if it holds earnest money (state trust rules); otherwise P1 (fair housing advertising, RESPA section 8, TCPA) | 163,894 | 1 |
-| `propertyManager` | Property manager for owners: leases, rent, maintenance and owner statements | 531311, 531312 | small ent | FIN CRM WORK DOCS FIELD DESK +leasing +owners +trust | `industry.realEstate` (all four), `business.invoice`, `business.payment`, `business.procurement` (supplier), `business.accounting` | rentalApplication, screeningResult, securityDeposit, managementAgreement, ownerStatement, ownerDistribution, unitInspection, leaseNotice | P2 (FCRA adverse action, deposits by state, fair housing, trust accounts) | 60,818 (531311, unverified secondary) | 2 |
-| `landlord` | Individual landlord with a few units: the property manager at solo scale, with no owners app | 531110 | solo small household | FIN DOCS MAIL +leasing | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.realEstate.maintenance`, `business.payment` | rentalApplication, securityDeposit, leaseNotice | P1 (FCRA when screening, deposit rules by state) | 74,459 (531110, employer only) | 1 |
+| `propertyManager` | Property manager for owners: leases, rent, maintenance and owner statements | 531311, 531312 | small ent | FIN CRM WORK DOCS FIELD DESK +leasing +owners +trust +tenantPortal +rentCollection +propertyMaintenance +commercialLeasing +rentalCompliance | `industry.realEstate` (all four), `business.invoice`, `business.payment`, `business.procurement` (supplier), `business.accounting` | rentalApplication, screeningResult, securityDeposit, managementAgreement, ownerStatement, ownerDistribution, unitInspection, leaseNotice | P2 (FCRA adverse action, deposits by state, fair housing, trust accounts) | 60,818 (531311, unverified secondary) | 2 |
+| `landlord` | Individual landlord with a few units: the property manager at solo scale, with no owners app | 531110 | solo small household | FIN DOCS MAIL +leasing +tenantPortal +rentCollection +rentalCompliance | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.realEstate.maintenance`, `business.payment` | rentalApplication, securityDeposit, leaseNotice | P1 (FCRA when screening, deposit rules by state) | 74,459 (531110, employer only) | 1 |
 | `franchisor` | Franchisor: licenses a brand and system to franchisees, collects royalties and ad fund fees, and supports openings | 533110 | small ent | FIN CRM DOCS PEOPLE MAIL DESK +franchiseNetwork | `business.customerRelationship`, `common.agreement`, `common.document`, `common.place`, `business.invoice` | franchisee, territory, royaltyReport, adFundContribution, openingChecklist, disclosureDocument, fieldVisit | P1 (franchisee financial reports). FTC Franchise Rule disclosure, state registration (unverified detail) | 2,701 (533110, all lessors of intangible assets) | 2 |
 | `selfStorage` | Self-storage facility: unit rentals, auto-pay, gate access, lien sales | 531130 | small ent | FIN CRM POS DOCS SUBS ASSET +spaceRentals | `industry.realEstate.property` (unit), `industry.realEstate.lease`, `common.place`, `business.subscription` | accessCredential, lienNotice, lienSale, protectionPlan | P1 (state self-storage lien laws: notice content, delivery and sale timing; PCI) | 18,564 | 2 |
 | `coworkingSpace` | Coworking space: desk and office memberships, meeting-room bookings | 531120 | small | SUBS BOOK CRM FIN DESK DOCS POS +spaceRentals | `business.subscription`, `common.place`, `common.membership`, `industry.realEstate.property` | spaceReservation, accessCredential, guestPass | P0 | unverified (inside 34,559 for 531120) | 2 |
@@ -477,17 +477,25 @@ production, and advertising reviewed for fair housing and licence disclosure. Us
 Models: missing *agent*, *agentLicense* (a credential), *ceCredit*, *agentDues*, *adReview*.
 
 ### +leasing
-Rents residential units: properties and units, applications and screening, leases, rent, deposits, notices,
-maintenance, move-in and move-out inspections. Named "leasing" in [businesses.md](businesses.md). Users:
+Rents residential units: properties and units, vacant units marketed and shown, applications and screening, leases,
+renewals and rent increases, the deposit ledger and move-out deductions, maintenance, move-in and move-out inspections. Named "leasing" in [businesses.md](businesses.md). Users:
 `propertyManager`, `landlord`.
 - properties — list report — has: `industry.realEstate.property.propertyList`
 - property page — object page — has: `industry.realEstate.property.propertyDetail`
 - property map — map — has: `industry.realEstate.property.propertyMap`
 - units — kanban — has: `industry.realEstate.property.unitBoard`
+- vacant units listed on rental sites — card list — has: `industry.realEstate.listing.listingCards`
+- inquiries — worklist — pattern: worklist
+- showings and self-guided tours — calendar — has: `industry.realEstate.listing.showingCalendar`
+- days vacant and loss to vacancy — analytical list — pattern: analytical list
 - applications — worklist — missing
 - screening result — object page — missing
 - leases — list report — has: `industry.realEstate.lease.leaseList`
 - lease page — object page — has: `industry.realEstate.lease.leaseDetail`
+- lease expirations — calendar — pattern: calendar
+- renewal offer and rent increase (notice period, local cap) — wizard — missing
+- security deposits held — register — pattern: register
+- move-out deductions, itemized by the state deadline — transaction entry — missing
 - tenants — list report — has: `industry.realEstate.lease.tenantList`
 - rent calendar — calendar — has: `industry.realEstate.lease.rentCalendar`
 - maintenance requests — kanban — has: `industry.realEstate.maintenance.requestBoard`
@@ -497,19 +505,92 @@ maintenance, move-in and move-out inspections. Named "leasing" in [businesses.md
 - deposit return letter — document view — has: `universal.docs.letter`
 
 Models: `industry.realEstate` (property, building, unit, tenant, lease, leaseSummary, rentCharge, maintenanceRequest,
-workOrder, vendorVisit); missing rentalApplication, screeningResult, securityDeposit, unitInspection, leaseNotice.
+workOrder, vendorVisit), `industry.realEstate.listing` (unitListing, showing); missing rentalApplication,
+screeningResult, securityDeposit, unitInspection, leaseNotice, *rentalInquiry*, *leaseRenewal*, *rentIncrease*,
+*depositDeduction*.
+
+### +tenantPortal
+The tenant's side: rent paid online or by autopay, maintenance requested with photos, the lease and notices, and proof
+of renters insurance. Users: `propertyManager`, `landlord`.
+- tenant home — overview — pattern: overview
+- pay rent — checkout — pattern: checkout
+- autopay — settings — pattern: settings
+- request maintenance with photos — create and edit form — pattern: create and edit form
+- lease and notices — library — has: `common.document.library`
+
+Models: `industry.realEstate.lease`, `industry.realEstate.maintenance.maintenanceRequest`, `business.payment`;
+missing *autopayMandate*.
+
+### +rentCollection
+Rent from charge to court: the tenant ledger, late fees by rule, the delinquency list, payment plans, pay-or-quit and
+other notices, and eviction cases. Users: `propertyManager`, `landlord`.
+- tenant ledger — register — has: `business.accounting.ledger`
+- late fee rules — settings — has: `universal.rule.decisionTableEditor`
+- delinquent tenants — worklist — pattern: worklist
+- payment plans — list report — pattern: list report
+- notice to pay or quit — document view — pattern: document view
+- evictions — kanban — pattern: kanban
+
+Models: `industry.realEstate.lease` (rentCharge), `business.payment`; missing *lateFeeRule*, *paymentPlan*,
+*leaseNotice*, *eviction*.
+
+### +propertyMaintenance
+Maintenance a manager runs for owners: preventive schedules, the make-ready board for turning units, vendors' insurance,
+W-9 and licences, work over an owner's approval limit, vendor bills charged to owners with markup, and after-hours
+emergencies. Users: `propertyManager`.
+- preventive maintenance schedule — calendar — pattern: calendar
+- make-ready board — kanban — pattern: kanban
+- vendor compliance (insurance, W-9, licence) — worklist — pattern: worklist
+- work over the owner's approval limit — worklist — has: `universal.rule.approvalInbox`
+- vendor bills charged to owners — list report — pattern: list report
+- after-hours emergencies — list report — has: `industry.realEstate.maintenance.requestList`
+
+Models: `industry.realEstate.maintenance` (maintenanceRequest, workOrder, vendorVisit); missing *maintenancePlan*,
+*unitTurn*, *vendorCompliance*, *ownerApprovalLimit*, *ownerChargeback*.
+
+### +commercialLeasing
+Commercial tenants on gross and NNN leases: the lease abstract, rent escalations, CAM budgets and the year-end CAM
+reconciliation, percentage rent, and tenants' insurance certificates. Users: `propertyManager`.
+- lease abstracts — list report — pattern: list report
+- rent escalations — calendar — pattern: calendar
+- CAM budget by property — transaction entry — pattern: transaction entry
+- CAM reconciliation by tenant — reconciliation — missing
+- percentage rent from tenant sales — transaction entry — pattern: transaction entry
+- tenant insurance certificates — worklist — pattern: worklist
+
+Models: `industry.realEstate.lease`; missing *leaseAbstract*, *rentEscalation*, *camPool*, *camReconciliation*,
+*tenantSalesReport*.
+
+### +rentalCompliance
+Rules on rented housing: city rental registrations, Section 8 HAP contracts with housing authority inspections and the
+tenant and authority shares of rent, renters insurance, periodic unit inspections, and lead paint disclosure for
+housing built before 1978. Users: `propertyManager`, `landlord`.
+- rental registrations and licences — list report — pattern: list report
+- Section 8 HAP contracts and rent shares — list report — pattern: list report
+- housing authority inspections — calendar — pattern: calendar
+- renters insurance on file — worklist — pattern: worklist
+- periodic unit inspections — mobile task — pattern: mobile task
+- lead paint disclosures — document view — has: `common.agreement.signaturePanel`
+
+Models: `industry.realEstate.property`; missing *rentalRegistration*, *hapContract*, *authorityInspection*,
+*renterInsurance*, *leadDisclosure*.
 
 ### +owners
-Serves the owners a manager works for: management agreements, monthly owner statements, distributions, the owner
-portal. Users: `propertyManager`.
+Serves the owners a manager works for: management agreements, management fees, budgets and the P&L against them,
+reserves, monthly owner statements, distributions, 1099s and the owner portal. Users: `propertyManager`.
 - owners — list report — has: `common.party.directory`
 - management agreements — list report — has: `common.agreement.agreementsList`
 - owner statement — document view — has: `business.invoice.statement`
 - distribution run — wizard — has: `universal.composed.wizard`
+- management fees by agreement — report — pattern: report
+- property budgets — transaction entry — pattern: transaction entry
+- property P&L against budget — report — has: `business.budget.varianceChart`
+- owner reserves — list report — pattern: list report
+- 1099s to owners and vendors — report — pattern: report
 - owner portal — overview — pattern: overview
 
 Models: `common.party`, `common.agreement`, `business.payment.payout`; missing managementAgreement, ownerStatement,
-ownerDistribution.
+ownerDistribution, *managementFee*, *ownerReserve*.
 
 ### +trust
 Holds money for others: trust accounts, a ledger per client (or owner, or file), deposits and disbursements, a
@@ -811,6 +892,10 @@ Models: `industry.healthcare.patient` (patient, relatedPerson as the owner), `in
 microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate (rabies), treatmentEstimate.
 
 ## Notes
+- A property management company (2026-12-13) markets and shows vacant units, renews leases and keeps the deposit
+  ledger in `+leasing`, collects rent through `+tenantPortal` and `+rentCollection`, runs preventive work, unit
+  turns and vendor compliance in `+propertyMaintenance`, reconciles CAM in `+commercialLeasing`, accounts to owners
+  in `+owners`, and keeps registrations and Section 8 in `+rentalCompliance`.
 - A real estate brokerage (2026-12-13) lists in `+listings` (agreement, MLS input, CMA, open houses), runs each deal
   in `+transactions` with contingency dates and the broker's file review, signs buyer agreements in `+buyerAgency`,
   pays agents through commission plans and CDAs in `+agentAccounting`, routes leads in `+leadRouting`, and keeps
