@@ -45,11 +45,11 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | museum | Museum, historical site, nature center | 712110 712120 | nonProfit government | FIN POS SHOP CRM PEOPLE SUBS MKT +ticketing +collections +fundraising +volunteers +grants +classes | `business.fundraising`, `business.subscription` (members), `common.membership`, `industry.retail.pointOfSale`, `common.media` | collectionObject, objectLocation, loan, conditionReport, deaccession, timedEntrySlot, grant | P1 (donors) | 5,192 museums; 681 historical sites | 3 |
 | sportsClub | Youth or adult amateur sports club or league | 713990 711211 | nonProfit smallBusiness | FIN CRM DOCS SUBS MAIL +registration +leagues +volunteers +fundraising +ticketing | `common.membership`, `business.subscription`, `common.event`, `industry.education.student` (guardian) | team, season, fixture, standing, rosterSpot, backgroundCheck (link), credential (coach) | P1 (minors; background checks under FCRA) | 3,473 sports teams; amateur clubs unverified | 2 |
 | marina | Marina, boat storage and service yard | 713930 | smallBusiness | FIN INV POS CRM PEOPLE ASSET +siteRental +repairOrders | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.retail.pointOfSale`, `common.asset` | slip, vessel, seasonalContract, meterReading (shore power), launchRequest, insuranceCertificate | P0 | 4,035 | 3 |
-| hairSalon | Hair or beauty salon | 812112 | soleProprietor smallBusiness enterprise | FIN INV POS CRM PEOPLE BOOK LOG MKT | `industry.retail.pointOfSale`, `industry.retail.loyalty`, `business.product`, `business.inventory`, `business.payroll`, `common.agreement` | appointment, serviceOffering, commissionPlan, tipShare, clientFormula, boothRental, giftCard, credential | P0 | 77,602 | 1 |
-| barbershop | Barbershop, walk-in first | 812111 | soleProprietor smallBusiness | FIN POS CRM PEOPLE BOOK LOG MKT | as hairSalon | as hairSalon, plus walkInQueueEntry | P0 | 7,728 | 1 |
-| nailSalon | Nail salon | 812113 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK LOG | as hairSalon | as hairSalon, plus pedicureTubLog (checklistRun), credential | P0 | 32,997 | 1 |
-| daySpa | Day spa, massage, esthetics, waxing | 812199 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK DOCS LOG SUBS | as hairSalon, plus `business.subscription` (memberships) | appointment, room (resource), intakeForm, consent, package | P1 (health intake notes) | 29,933 (other personal care, shared with tattoo) | 2 |
-| tattooStudio | Tattoo and piercing studio | 812199 | soleProprietor smallBusiness | FIN POS CRM BOOK DOCS LOG | `industry.retail.pointOfSale`, `common.agreement`, `common.media`, `business.customerRelationship` | appointment, deposit, consent (procedure release), ageVerification, sterilizationLog, credential | P1 (ID, health questions, consent retention) | in 812199 | 2 |
+| hairSalon | Hair or beauty salon | 812112 | soleProprietor smallBusiness enterprise | FIN INV POS CRM PEOPLE BOOK LOG MKT DOCS SUBS +salon +boothRental | `industry.retail.pointOfSale`, `industry.retail.loyalty`, `business.product`, `business.inventory`, `business.payroll`, `common.agreement` | appointment, serviceOffering, commissionPlan, tipShare, clientFormula, boothRental, giftCard, credential | P0 | 77,602 | 1 |
+| barbershop | Barbershop, walk-in first | 812111 | soleProprietor smallBusiness | FIN POS CRM PEOPLE BOOK LOG MKT +salon +boothRental | as hairSalon | as hairSalon, plus walkInQueueEntry | P0 | 7,728 | 1 |
+| nailSalon | Nail salon | 812113 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK LOG +salon +boothRental | as hairSalon | as hairSalon, plus pedicureTubLog (checklistRun), credential | P0 | 32,997 | 1 |
+| daySpa | Day spa, massage, esthetics, waxing | 812199 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK DOCS LOG SUBS +salon | as hairSalon, plus `business.subscription` (memberships) | appointment, room (resource), intakeForm, consent, package | P1 (health intake notes) | 29,933 (other personal care, shared with tattoo) | 2 |
+| tattooStudio | Tattoo and piercing studio | 812199 | soleProprietor smallBusiness | FIN POS CRM BOOK DOCS LOG +boothRental | `industry.retail.pointOfSale`, `common.agreement`, `common.media`, `business.customerRelationship` | appointment, deposit, consent (procedure release), ageVerification, sterilizationLog, credential | P1 (ID, health questions, consent retention) | in 812199 | 2 |
 | dryCleaner | Dry cleaner with pickup and delivery | 812320 | soleProprietor smallBusiness | FIN POS CRM PEOPLE FIELD SUBS +laundryOrders | `industry.retail.pointOfSale`, `business.order`, `business.shipment` (routes), `business.subscription` | garmentTicket, garment, rackSlot, deliveryRoute, damageClaim | P0 | 15,498 | 2 |
 | laundromat | Coin laundry with wash-and-fold | 812310 | soleProprietor smallBusiness | FIN POS CRM ASSET FIELD +laundryOrders | `industry.retail.pointOfSale`, `common.asset`, `business.order` | machine (as asset with meter), machineCollection (coin or card counts), washFoldOrder | P0 | 9,905 | 3 |
 | petGroomingBoarding | Pet grooming, daycare and boarding | 812910 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK SUBS LOG +petCare | `personal.pets` (pet model as a start), `industry.retail.pointOfSale`, `business.subscription`, `business.customerRelationship` | pet (owned by a customer), vaccinationRecord, kennel, boardingStay, feedingPlan, medicationDose, reportCard | P0 | 25,822 (pet care, shared) | 2 |
@@ -71,6 +71,39 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | volunteerFireDepartment | Volunteer or combination fire department | 922160 | government nonProfit | FIN PEOPLE ASSET LOG DOCS +incidents +volunteers +fundraising +grants +meetings | `common.asset` (apparatus, gear), `business.humanResources`, `common.event`, `business.fundraising` | incident, incidentUnit, responderAttendance, trainingRecord, credential, apparatusCheck, scbaTest, hydrant | P2 (P4 if EMS patient care reports are kept) | 27,126 registered departments, 69.8% volunteer and 15.5% mostly volunteer (USFA registry) | 3 |
 
 ## Industry apps
+
+### +salon
+The stylist's side of a salon: each client's card with past services, photos, colour formulas, allergies and patch
+tests; the back bar each service uses up; commission plans and tip sharing; and the numbers each stylist is judged by.
+Users: hairSalon, barbershop, nailSalon, daySpa.
+
+Screens:
+- client card (services, photos, preferences) — object page — pattern: object page
+- colour formulas (brand, shade, developer, timing) — transaction entry — pattern: transaction entry
+- allergies and patch tests — list report — pattern: list report
+- back bar used per service — transaction entry — pattern: transaction entry
+- back bar cost by service — analytical list — pattern: analytical list
+- commission plans (service tiers, retail rate, back bar deduction) — object page — pattern: object page
+- tip sharing with assistants — transaction entry — pattern: transaction entry
+- stylist performance (rebook rate, retention, average ticket, retail per ticket, productivity) — overview — pattern: overview
+
+Models: uses `industry.retail.pointOfSale.saleReceipt`, `business.inventory.movement`; missing `serviceRecord`,
+`clientFormula`, `patchTest`, `backBarUsage`, `commissionPlan`, `commissionTier`, `tipShare`.
+
+### +boothRental
+Chairs and rooms rented to independent stylists and artists: the renters and their agreements, the rent charged weekly
+or monthly and collected, late rent, and which chair each renter holds. Users: hairSalon, barbershop, nailSalon,
+tattooStudio.
+
+Screens:
+- renters — list report — pattern: list report
+- renter (agreement, chair, rent, deposit) — object page — pattern: object page
+- chairs and rooms (held, free) — card list — pattern: card list
+- rent charges and payments — list report — has: business.invoice.invoicesList
+- late rent — worklist — pattern: worklist
+
+Models: uses `common.agreement.agreement`, `business.invoice.invoice`, `business.payment.payment`; missing
+`boothRental`, `rentCharge`.
 
 ### +kitchenDisplay
 Routes fired order lines to kitchen and bar stations, times them, bumps them when done, and keeps the 86 list.
@@ -589,6 +622,10 @@ Models: missing `incident` (business scope; `common.compliance.incident` is a wo
 `responderAttendance`, `incidentExport` to the national system (NERIS replacing NFIRS; unverified dates).
 
 ## Notes
+- A hair salon (2026-12-12) keeps client cards, colour formulas, back bar, commission plans, tip sharing and stylist
+  performance in `+salon`, rents chairs in `+boothRental`, books processing time, stylist levels, add-ons and
+  rebooking through BOOK (the `salon` trait), and sells packages and memberships in SUBS; the barbershop and nail
+  salon add the walk-in queue (the `walkIns` trait).
 - A food truck (`foodTruck`) sells from stops (`+truckStops`), books private events and catering through
   `+catering` rather than BOOK's appointments, bills those events on account (so it lacks the `counterSales` trait
   and has `quotes`), and pays staff and tips through PEOPLE (2026-12-12).

@@ -239,6 +239,11 @@ Screens:
 - agenda — list report — has: `common.event.agenda`
 - appointment — object page — pattern: object page
 - arrivals today — task list — pattern: task list
+- service steps with processing time (staff free while it processes) — form — pattern: object page — for: salon
+- prices by staff level (junior, senior, master) — list report — pattern: list report — for: salon
+- add-on services — list report — pattern: list report — for: salon
+- rebook at checkout — booking — has: `universal.screen.booking` — for: salon
+- walk-in queue (wait time, next free staff) — worklist — pattern: worklist — for: walkIns
 - services (duration, buffer, price) — list report — pattern: list report
 - staff hours and exceptions — form — missing
 - resources (rooms, chairs, bays) — list report — pattern: list report
@@ -253,7 +258,8 @@ Models: `common.event.event`, `common.event.participation`, `personal.calendar.a
 `personal.calendar.availability`, `personal.calendar.reminder`, `business.product.product`, `business.payment.payment`,
 `universal.timePeriod.recurrence`, `universal.timePeriod.calendarException`, `common.party.party`; missing
 *`business.appointment.serviceOffering`*, *`business.appointment.appointment`*, *`business.appointment.resource`*,
-*`business.appointment.bookingPolicy`*, *`business.appointment.availabilityRule`*, *`business.appointment.recall`*.
+*`business.appointment.bookingPolicy`*, *`business.appointment.availabilityRule`*, *`business.appointment.recall`*, *`business.appointment.serviceStep`*, *`business.appointment.staffLevel`*,
+*`business.appointment.walkInQueueEntry`*.
 
 ### WORK
 Jobs and projects: jobs or projects with tasks, assignments, milestones, time entries, costs and status.
@@ -521,3 +527,5 @@ is used by every business that takes the app.
 - `office`: works office hours, without shifts or a time clock: the shift roster, staff availability and clock in and out are hidden. Businesses: `softwareCompany`, `itServicesMsp`, `webAgency`, `publisher`, `mediaProducer`, `cpaFirm`, `franchisor`, `architectureFirm`, `engineeringFirm`, `chipDesignFirm`, `marketingAgency`, `managementConsultancy`, `translationAgency`, `holdingCompany`, `staffingAgency`, `collectionAgency`.
 - `recall`: brings patients back on an interval: the recall list in BOOK. Businesses: `dentalOffice`, `orthodontist`, `optometrist`, `doctorOffice`, `vetClinic`, `chiropractor`.
 - `serviceTrade`: services customers' equipment from stocked vans: call booking, customer equipment and its history, parts used, callbacks and on-call in FIELD, and van stock and restock in INV. Businesses: `plumbingHvac`, `electrician`, `fireProtection`, `alarmCompany`, `poolService`, `specialtyTrade`.
+- `salon`: books services in steps by staff level: processing time, prices by level, add-ons and rebooking in BOOK. Businesses: `hairSalon`, `barbershop`, `nailSalon`, `daySpa`.
+- `walkIns`: takes walk-ins: the walk-in queue in BOOK. Businesses: `barbershop`, `nailSalon`.
