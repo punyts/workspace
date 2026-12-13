@@ -26,7 +26,7 @@ formula bar are ordinary StateUI nodes, composed, linked to the sheet by node re
 panel (column)
 ├─ toolbar: panel row
 │    toggleButton "<-pressed": "#sheet.style.bold" · … italic, underline, strike, wrap
-│    segmented "<-value": "#sheet.style.align" · select "<-value": "#sheet.style.color" · … fill, format
+│    segmented "<-value": "#sheet.style.align" · … valign · select "<-value": "#sheet.style.size" · select "<-value": "#sheet.style.color" · … fill, format
 │    menu "Borders" (a button trigger) of items press → { command: border, target: #sheet, value: outline } · …
 │    button press → { command: format, target: #sheet, value: { decimals: less } } · … more
 ├─ formula bar: panel row
@@ -94,7 +94,8 @@ the outline and Ctrl+Shift+- removes the borders, as in other spreadsheets. `row
 selection's rows or columns to a size in pixels, or remove it with `reset`. The pattern's toolbar has a Borders menu,
 and its context menu a Format submenu: the text styles, wrap, alignment, vertical alignment and text size, the number
 format, text colour, fill and borders, and preset row heights and column widths (hidden for whole columns and whole
-rows). Colours stay the theme's; conditional formats and merged cells are not built.
+rows). Colours stay the theme's; conditional formats and merged cells are not built. Then "Add valign and text size to the
+toolbar too": a segmented control for vertical alignment and a select for text size.
 
 ### Formulas
 A formula is an expression of `@punyts/expression`, the language every StateUI binding and logic rule uses. The sheet
