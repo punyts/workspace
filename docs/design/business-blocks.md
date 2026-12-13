@@ -42,16 +42,18 @@ wholesale, and every business got every screen of its apps. A second test, "A mo
 that two different apps shared the code `+shopFloor`, that no business paired repair orders with field service or
 kept a customer's vehicle, and that part-named cards lost what each app calls a screen; fixed on "Fix all three". A third, "A food truck business", found no stop schedule or commissary log, catering
 booked as appointments and never invoiced, no staff or payroll, and the businesses' own new-model columns unread;
-fixed on "Fix all four". Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
+fixed on "Fix all four". A fourth, "How about a software company", found no engineering work, no recurring revenue or
+deferred revenue, no account admin or privacy screens, shift screens shown to office businesses, and two model parser
+bugs; fixed on "Fix all five". Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
 business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 63 verticals, 218 businesses, 180 apps (17 shared, 163 industry), 890 screens (331 in the library, 368 from a new pattern, 191
+name 20 industries, 63 verticals, 218 businesses, 182 apps (17 shared, 165 industry), 905 screens (331 in the library, 383 from a new pattern, 191
 new) and 104 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
-Models lines and the businesses' new-model columns name 1228 models: 229 in the library (`statenet/seed/4/model`)
-and 999 new. A retail bakery
+Models lines and the businesses' new-model columns name 1283 models: 207 in the library (`statenet/seed/4/model`)
+and 1076 new. A retail bakery
 (`retailBakery`, 311811 and 722515: bagel, bread and donut shops) takes the cafe's apps plus `+bakePlan` (pars, the
 bake sheet, pre-orders, standing wholesale orders, day-old and allergen labels). A mobile mechanic (`mobileMechanic`,
 811111) takes FIELD, BOOK and the repair shop's `+repairOrders` (renamed from the clashing `+shopFloor`), which now
@@ -70,8 +72,8 @@ the card takes its part's name ("settings panel", "import export") instead of th
 defined in two files that share no screen by name or library part: two apps took the same code.
 A trait says which businesses use a shared-app screen that only some need (`## Traits` in
 `catalog-shared-apps.md`: `counterSales`, `quotes`, `pipeline`, `ships`, `warehouse`, `lots`, `assembles`,
-`tables`, `procurement`, `tips`, each with its businesses). A screen line ending `— for: <trait>` shows only to
-businesses with the trait and `— for: not <trait>` hides from them; the 31 gated screens are the warehouse, shipping,
+`tables`, `procurement`, `tips`, `office`, each with its businesses). A screen line ending `— for: <trait>` shows only to
+businesses with the trait and `— for: not <trait>` hides from them; the 34 gated screens are the warehouse, shipping,
 pipeline, formal purchasing, quote, kit, table, tips and on-account invoice screens. The build fails on a trait naming
 an unknown business. A screen card stores its gate (`gate`, `hide`) and the app string of the apps that use it
 ungated (`openStr`), and a business its traits, so a selected business lights only the screens it uses: the bagel
@@ -80,8 +82,11 @@ A model comes from an app's Models line: the backticked names before "missing" a
 after it new. A bare name takes the module of the dotted name before it, a dotted name the research writes without its
 scope (`manufacturing.productionRun.productionRun`) is matched to the one library model it ends, and a module named for
 all its models (`business.invoice`, `industry.healthcare.billing`) is skipped. Missing models may be italic or
-backticked; a bare missing name the library has since gained counts as the library's. New models merge across apps by name. A business row's new models (`stop (place, window), commissaryVisit`, notes in
-parentheses dropped) go to its industry apps, or to all its apps when it has none, unless one of its apps names them.
+backticked, or plain words when none is marked; a bare missing name the library has since gained counts as the
+library's only when its module is one the line (or, for a business row, the row's subjects and its industry apps)
+names, so a software `release` is not `business.accounting.release`. New models merge across apps by name. A business row's new models (`stop (place, window), commissaryVisit`, notes in
+parentheses dropped) go to its industry apps, or to all its apps when it has none, unless one of its apps names them. `office` hides PEOPLE's shift roster, staff availability and clock in and out from
+businesses that work office hours.
 A vertical is the businesses of one sector that take the same industry apps (restaurants and bars: kitchen display,
 recipes, catering; clinics: patient chart, claims billing, patient portal). `VERTICALS` in the script places each
 business in one by hand, from the industry apps it takes, and the build fails on a business in none. The vertical is the

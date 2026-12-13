@@ -20,9 +20,9 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 
 | id | business | NAICS | forms | apps | library subjects | missing models | level | US establishments | priority |
 |---|---|---|---|---|---|---|---|---|---|
-| `softwareCompany` | Software or SaaS company: sells software by subscription, supports customers, ships releases | 511210 (2022: 513210) | solo small ent | FIN CRM SUBS DESK WORK PEOPLE MKT MAIL DOCS +releases | `business.subscription`, `business.support`, `business.project`, `business.customerRelationship`, `industry.software.betaProgram`, `industry.software.connection` | release, incident, statusComponent, featureFlag, apiKey, dpaAgreement | P1 (GDPR or CCPA on customer data, DPA to customers; P2 when customers ask for SOC 2) | 18,425 (511210) | 1 |
+| `softwareCompany` | Software or SaaS company: sells software by subscription, supports customers, ships releases | 511210 (2022: 513210) | solo small ent | FIN CRM SUBS DESK WORK PEOPLE MKT MAIL DOCS +releases +engineering +accountAdmin | `business.subscription`, `business.support`, `business.project`, `business.customerRelationship`, `industry.software.betaProgram`, `industry.software.connection` | release, incident, statusComponent, featureFlag, apiKey, dpaAgreement | P1 (GDPR or CCPA on customer data, DPA to customers; P2 when customers ask for SOC 2) | 18,425 (511210) | 1 |
 | `itServicesMsp` | IT services and managed service provider: supports client devices and networks on contract | 541512, 541513, 541519 | solo small ent | DESK FIELD ASSET SUBS FIN CRM WORK PEOPLE DOCS INV +managedServices | `business.support`, `common.asset`, `business.subscription`, `business.workEffort`, `common.agreement` | managedDevice, monitoringAlert, serviceContract (block hours), slaPolicy, credentialEntry | P2 (holds client admin credentials; clients' own Safeguards Rule vendor oversight) | 58,113 (541512) | 2 |
-| `webAgency` | Web and digital agency or dev shop: builds sites and apps for clients by project or retainer | 541511, 541430 | solo small | CRM WORK DOCS FIN PEOPLE DESK SUBS +engagements | `industry.professionalServices` (engagement, rateCard, utilization), `business.project`, `business.workEffort`, `business.invoice` | proposal (salesQuote), changeRequest, retainer, hostingPlan | P0 | 68,051 (541511) | 1 |
+| `webAgency` | Web and digital agency or dev shop: builds sites and apps for clients by project or retainer | 541511, 541430 | solo small | CRM WORK DOCS FIN PEOPLE DESK SUBS +engagements +engineering | `industry.professionalServices` (engagement, rateCard, utilization), `business.project`, `business.workEffort`, `business.invoice` | proposal (salesQuote), changeRequest, retainer, hostingPlan | P0 | 68,051 (541511) | 1 |
 | `publisher` | Publisher of a newspaper, magazine, newsletter or books, print or online | 511110, 511120, 511130, 519130 (2022: 513110–513130, 516210) | solo small np ent | FIN CRM SUBS SHOP MKT MAIL DOCS WORK PEOPLE +editorial | `science.publication`, `common.document`, `business.subscription`, `business.marketing`, `common.media` | issue, contentItem, contributorPayment, rightsGrant, adInsertion, royaltyStatement | P1 (subscriber data, automatic renewal laws, CAN-SPAM; COPPA if aimed at children) | 21,830 (four codes) | 2 |
 | `radioStation` | Small radio station: local programming paid for by advertising, with on-air ad logs and an FCC public file | 515112 | small ent | FIN CRM PEOPLE DOCS MKT +adTraffic | `business.customerRelationship`, `business.order`, `business.invoice`, `common.document`, `industry.media` | adOrder, spotSchedule, airLog, makeGood, affidavit, publicFileItem | P1 (advertiser accounts). FCC licence, online public inspection file, political ad rules, EAS tests (unverified detail) | 3,944 (CBP 2023 via aggregator) | 3 |
 | `mediaProducer` | Podcast, video or film producer and recording studio: makes shows for clients or its own channel | 512110, 512240 (2022 podcasting: 516210, unverified) | solo small | FIN CRM WORK DOCS PEOPLE MKT BOOK +production | `common.media`, `common.event`, `business.project`, `common.agreement` | show, episode, shoot, callSheet, talentRelease, sponsorship, distributionTarget | P0 (talent releases; P1 with real data) | 17,366 (512110); 2,131 (512240) | 2 |
@@ -88,6 +88,35 @@ integrations and feature requests. Users: `softwareCompany`.
 
 Models: `business.project.milestone`, `business.support.feedback`, `industry.software.betaProgram.waitlistEntry`,
 `industry.software.connection.connection`; missing release, releaseNote, incident, statusComponent, featureFlag.
+
+### +engineering
+Builds the product: a backlog of stories and bugs, sprints on a board, bugs linked to the support cases that reported
+them, and what ships in each release. Users: `softwareCompany`, `webAgency`.
+- backlog — list report — pattern: list report
+- sprint board — kanban — has: `business.workEffort.taskBoard`
+- sprint (goal, scope, burndown) — object page — pattern: object page
+- bugs by severity — worklist — pattern: worklist
+- bug with its linked support cases — object page — pattern: object page
+- release scope (stories and bugs per release) — list report — pattern: list report
+
+Models: `business.project.projectTask`, `business.support.supportCase`; missing *`issue`*, *`sprint`*,
+*`caseLink`*, *`releaseScope`*.
+
+### +accountAdmin
+Runs the customer accounts of a hosted product: accounts with their plan, seats and licence keys, API keys, feature
+flags by account and plan, and the privacy work GDPR and CCPA ask for: data subject requests, the subprocessor list and
+the DPAs signed with customers. Users: `softwareCompany`.
+- customer accounts — list report — pattern: list report
+- account with plan, seats and licence keys — object page — pattern: object page
+- API keys — list report — pattern: list report
+- feature flags by account and plan — list report — pattern: list report
+- data subject requests (access, correction, deletion) — worklist — pattern: worklist
+- subprocessors — list report — pattern: list report
+- customer DPAs — list report — pattern: list report
+
+Models: `business.subscription.subscription`, `common.agreement.agreement`; missing *`tenant`*,
+*`seatAssignment`*, *`licenceKey`*, *`apiKey`*, *`featureFlag`*, *`dataSubjectRequest`*, *`subprocessor`*,
+*`dpaAgreement`*.
 
 ### +managedServices
 Runs IT for clients on contract: managed devices per client site, monitoring alerts into tickets, block hours and SLAs,
@@ -651,6 +680,9 @@ Models: `industry.healthcare.patient` (patient, relatedPerson as the owner), `in
 microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate (rabies), treatmentEstimate.
 
 ## Notes
+- A software company (2026-12-12) builds its product in `+engineering` (backlog, sprints, bugs linked to cases),
+  runs its hosted accounts and privacy work in `+accountAdmin`, and reads recurring revenue, cohorts and deferred
+  revenue in SUBS; as an `office` business it has no shift roster or time clock.
 - Counts are employer establishments; most solo practitioners (freelance designers, photographers, consultants,
   landlords, notaries, bookkeepers) are nonemployers and do not appear. Census Nonemployer Statistics would add them;
   not read here.

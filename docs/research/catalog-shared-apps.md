@@ -197,9 +197,9 @@ Screens:
 - reporting chart — hierarchy — has: `business.humanResources.reportingChart`
 - onboarding — wizard — has: `business.humanResources.onboardingWizard`
 - my home (shifts, leave, payslips) — overview — pattern: overview
-- shift roster — calendar — missing
-- staff availability — calendar — missing
-- clock in and out — mobile task — missing
+- shift roster — calendar — missing — for: not office
+- staff availability — calendar — missing — for: not office
+- clock in and out — mobile task — missing — for: not office
 - timesheets — transaction entry — has: `business.workEffort.timesheet`
 - leave calendar — calendar — has: `business.humanResources.leaveCalendar`
 - approvals (leave, timesheets, swaps, expenses) — task list — has: `universal.rule.approvalInbox`
@@ -386,12 +386,16 @@ Screens:
 - failed payments and dunning — list report — pattern: list report
 - coupons — form — has: `business.pricing.promotionEditor`
 - retries, pause and end action settings — settings — has: `universal.composed.settingsPanel`
+- recurring revenue movements (MRR and ARR: new, expansion, contraction, churn) — overview — pattern: overview
+- retention cohorts (logos and revenue) — analytical list — pattern: analytical list
+- deferred revenue and recognition schedules — list report — pattern: list report
 
 Models: `business.subscription.plan`, `business.subscription.subscription`, `business.subscription.usageRecord`,
 `business.subscription.spendingCap`, `business.subscription.subscriptionSummary`, `business.invoice.invoice`,
 `business.payment.payment`, `business.payment.paymentMethod`, `business.pricing.promotion`, `business.product.product`;
 missing *`business.subscription.subscriptionChange`*, *`business.subscription.coupon`*,
-*`business.subscription.invoiceSchedule`*, *`business.subscription.dunningAttempt`*.
+*`business.subscription.invoiceSchedule`*, *`business.subscription.dunningAttempt`*,
+*`business.subscription.revenueMovement`*, *`business.subscription.revenueSchedule`*.
 
 ### MKT
 Marketing: segments, mail campaigns, sign-up forms, consent and unsubscribe, landing pages and results.
@@ -505,3 +509,4 @@ is used by every business that takes the app.
 - `tables`: serves at tables: the table map in POS. Businesses: `fullServiceRestaurant`, `barNightclub`, `hotel`, `golfCourse`, `brewery`, `craftDistillery`, `vineyardWinery`.
 - `procurement`: buys through requisitions, approvals and competing quotes: requisitions, approvals, requests for quotes, quote comparison, three-way match and approval thresholds. Businesses: `smallMunicipality`, `specialDistrict`, `publicLibrary`, `machineShop`, `machineryBuilder`, `contractAssembler`, `panelBuilder`, `electronicsMaker`, `foundry`, `plasticsMolder`, `hotel`, `itReseller`, `durableGoodsDistributor`, `medicalSupplyDistributor`, `foodDistributor`, `importExportTrader`, `testingLab`.
 - `tips`: pays tips or commission: the tips and commission report. Businesses: `cafeCoffeeShop`, `quickServiceRestaurant`, `fullServiceRestaurant`, `barNightclub`, `foodTruck`, `caterer`, `hotel`, `retailBakery`, `barbershop`, `hairSalon`, `nailSalon`, `daySpa`, `medSpa`, `tattooStudio`, `carWash`, `petGroomingBoarding`, `vehicleDealer`, `realEstateBrokerage`, `clothingBoutique`, `jewelryStore`, `furnitureStore`, `electronicsStore`, `insuranceAgency`, `limoAndCharter`, `taxiFleet`, `golfCourse`, `bowlingCenter`, `musicVenue`, `fitnessStudio`, `gym`.
+- `office`: works office hours, without shifts or a time clock: the shift roster, staff availability and clock in and out are hidden. Businesses: `softwareCompany`, `itServicesMsp`, `webAgency`, `publisher`, `mediaProducer`, `cpaFirm`, `franchisor`, `architectureFirm`, `engineeringFirm`, `chipDesignFirm`, `marketingAgency`, `managementConsultancy`, `translationAgency`, `holdingCompany`, `staffingAgency`, `collectionAgency`.

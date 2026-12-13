@@ -176,9 +176,9 @@ function readBusinesses(text, file) {
     const start = lines.findIndex((line) => line.startsWith('| id |'));
     const rows = [];
     for (let i = start + 2; i < lines.length && lines[i].startsWith('|'); i++) {
-        const [id, name, naics, forms, apps, , missing, level, establishments, priority] = cells(lines[i]);
+        const [id, name, naics, forms, apps, subjects, missing, level, establishments, priority] = cells(lines[i]);
         rows.push({ id: plain(id), name: plain(name), naics: plain(naics), forms: plain(forms), apps: apps.split(/\s+/).filter(Boolean),
-            missing: plain(missing), level: (level.match(/P[0-4]/) ?? ['P0'])[0], establishments: plain(establishments),
+            subjects: [...subjects.matchAll(/`([A-Za-z][\w.]*)`/g)].map(([, subject]) => subject), missing: plain(missing), level: (level.match(/P[0-4]/) ?? ['P0'])[0], establishments: plain(establishments),
             priority: Number((priority.match(/[123]/) ?? ['3'])[0]), file });
     }
     return rows;
@@ -217,9 +217,18 @@ function readApps(text) {
 }
 
 /**
- * The models an app's Models line names: the library's in backticks, then after "missing" the new ones in italics. A
- * bare name takes the module of the dotted name before it; parenthesised notes are left out
+ * The models an app's Models line names: the library's in backticks, then after "missing" the new ones in italics or
+ * backticks, or as plain words when none is marked. A bare name takes the module of the dotted name before it;
+ * parenthesised notes are left out
  */
+/** A new model's name, or the library's model of that name when the library has one in a module the context names */
+function libraryOf(name, known, modules) {
+    if (name.includes('.')) return { name, library: known.has(name) };
+    const gained = [...known].filter((full) => full.endsWith(`.${name}`)
+        && [...modules].some((module) => full.startsWith(`${module}.`) || module.startsWith(full.slice(0, full.lastIndexOf('.')))));
+    return gained.length === 1 ? { name: gained[0], library: true } : { name, library: false };
+}
+
 function readModels(text, known) {
     const clean = text.replace(/\([^)]*\)/g, '').replace(/^\s*Models:\s*/, '');
     const cut = clean.search(/;?\s*missing\b/);
@@ -248,14 +257,16 @@ function readModels(text, known) {
         const full = resolve(name);
         models.push({ name: full, library: known.has(full) });
     }
-    for (const [, italic, ticked] of missing.matchAll(/\*`?([A-Za-z][\w.]*)`?\*|`([A-Za-z][\w.]*)`/g)) {
-        const name = italic ?? ticked;
+    // the modules the line names, by which a bare new name the library has since gained is known to be the same model
+    const modules = new Set(models.map((model) => model.name.slice(0, model.name.lastIndexOf('.'))).filter(Boolean));
+    for (const [, module] of clean.matchAll(/`([A-Za-z][\w]*\.[\w.]*)`/g)) modules.add(module);
+    const marked = [...missing.matchAll(/\*`?([A-Za-z][\w.]*)`?\*|`([A-Za-z][\w.]*)`/g)].map(([, italic, ticked]) => italic ?? ticked);
+    const names = marked.length ? marked : missing.replace(/^;?\s*missing\b/, '').split(/[,;.]\s|[,;]|\band\b/)
+        .map((word) => word.trim().replace(/\.$/, '')).filter((word) => /^[a-z][A-Za-z0-9]*$/.test(word));
+    for (const name of names) {
         // a module (`business.invoice`, `industry.healthcare.billing`) is no model
         if (name.includes('.') && name.split('.').length < (name.startsWith('industry.') ? 4 : 3)) continue;
-        // a bare name the library has since gained is the library's model
-        const gained = name.includes('.') ? [] : [...known].filter((full) => full.endsWith(`.${name}`));
-        const full = gained.length === 1 ? gained[0] : name;
-        models.push({ name: full, library: known.has(full) });
+        models.push(libraryOf(name, known, modules));
     }
     return models;
 }
@@ -372,11 +383,13 @@ function build() {
         const names = business.missing.replace(/\([^)]*\)/g, '').split(/[,;]|\band\b|\bplus\b/).map((t) => t.trim())
             .filter((t) => /^[a-z][A-Za-z0-9]*$/.test(t));
         const own = business.apps.filter((code) => code.startsWith('+'));
+        // the row's subjects and its industry apps' library modules: a shared app's modules (FIN's accounting) say nothing
+        const modules = new Set([...business.subjects, ...own.flatMap((code) => appOf(code).models.filter((m) => m.library)
+            .map((m) => m.name.slice(0, m.name.lastIndexOf('.'))))]);
         for (const name of names) {
-            const gained = [...known].filter((full) => full.endsWith(`.${name}`));
-            const full = gained.length === 1 ? gained[0] : name;
-            if (business.apps.some((code) => appOf(code).models.some((m) => m.name === full))) continue;
-            for (const code of own.length ? own : business.apps) appOf(code).models.push({ name: full, library: known.has(full) });
+            const model = libraryOf(name, known, modules);
+            if (business.apps.some((code) => appOf(code).models.some((m) => m.name === model.name))) continue;
+            for (const code of own.length ? own : business.apps) appOf(code).models.push(model);
         }
     }
 
