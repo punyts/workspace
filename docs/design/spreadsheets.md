@@ -1,6 +1,6 @@
 # Spreadsheets
 
-Status: built (2026-12-12; sort, filter, frozen panes, import and export 2026-12-13).
+Status: built (2026-12-12; sort, filter, frozen panes, import and export, and the context menu 2026-12-13).
 
 Asked for on 2026-12-12:
 
@@ -13,6 +13,8 @@ Asked for on 2026-12-13, after a list of missing features: "Build 1–3": copyin
 
 Asked for on 2026-12-13, the rest of that list: "Build 4–6 too": sort and filter a range by a column, frozen rows and
 columns, and import and export (CSV in and out, and an .xlsx export written as stateui-folio writes Word).
+
+Asked for on 2026-12-13: "Could we get a context menu of options when right clicking a cell, row or column".
 
 ## The design
 As with the slide deck and the document (docs/design/composed-slide-deck.md, docs/design/documents.md), one root
@@ -118,6 +120,15 @@ columns rewrites the references of every formula.
   once the edit's writes are done, only the entries it changed, before and after; up to 100 edits. Undo writes
   those entries back, so an edit someone else made to other cells stays.
 
+- Context menu: the menu is composed, not drawn by the sheet: the editor pattern makes the sheet the trigger of a
+  `menu` with `anchor: pointer`, whose `menuItem`s send commands to `#sheet`. Asked for the same day: "Maybe we
+  should have menu sub groups so the context menu isn't so tall": cut, copy, paste and freeze stay at the top, and
+  Insert, Delete, Sort and filter and Clear are submenus (a `menu` child of a menu, `anchor: end`). A right press first selects what it is
+  on (a cell, a row or a column header), unless that is inside the selection. Runtime `wholeRows` and `wholeColumns`
+  hide the column items on a row's menu and the row items on a column's (`"<-hidden": "#sheet.wholeColumns"`).
+  The menu's `copy`, `cut` and `paste` use the system clipboard, and paste falls back to the sheet's own copy when
+  the page may not read it; `insertRows` and `insertColumns` take `after`.
+
 ### Sort, filter and frozen panes
 - `sort` (`ascending`, `descending`, or `{ column, descending, header }`) sorts the selection, or the block of filled
   cells around the active cell (as a spreadsheet's current region), by the active column's values: numbers, then
@@ -150,17 +161,21 @@ columns rewrites the references of every formula.
 
 ### Library (`universal.sheets`)
 The screen pattern `universal.sheets.editor`: undo and redo buttons, the toolbar (with sort, filter, clear filter,
-freeze, import CSV, export CSV and export workbook), the formula bar and a sheet with `@id sheet`. The
+freeze, import CSV, export CSV and export workbook), the formula bar and a sheet with `@id sheet` inside a
+context menu (`menu`, `anchor: pointer`, slot `menu`). The
 `ui_guide` topic `spreadsheets` says how to build one.
 
 ## Rules and Constraints
 - A formula is evaluated only by `@punyts/expression`; no other evaluation is added.
 - Cell text is written as text content, never markup; style values are closed lists of theme tokens.
-- `values`, `input`, `style`, `active`, `range`, `selection` and `editing` are runtime and never sync.
+- `values`, `input`, `style`, `active`, `range`, `selection`, `editing`, `wholeRows` and `wholeColumns` are runtime
+  and never sync.
 - Widths and heights come from the sheet's state. The only layout it reads is the header a resize drag starts on,
   once, when the drag starts.
 - Ordered maps keep non-integer keys: addresses, column letters and `r<number>` row keys.
 - `canUndo`, `canRedo` and the history are runtime, per view; the history never syncs.
+- The context menu is a StateUI composition of `menu` and `menuItem`; the sheet only selects on a right press and
+  never prevents the browser's menu itself.
 - A component command never takes a runtime system command's name (`undo`, `redo`, `set`, `navigate`).
 - Frozen offsets are sums of the tracks the sheet already writes; the sheet reads no layout to freeze. The only
   computed style it reads is for an export: the theme colours of fills and text, and the body font.
@@ -179,6 +194,8 @@ freeze, import CSV, export CSV and export workbook), the formula bar and a sheet
   `formula.ts` `moveFormula` moves a copied formula's references; `table.ts` (the current region, sort order),
   `csv.ts` (reading and writing CSV), `office.ts` (formulas, number formats, errors and colours for a workbook). Tests: `src/shared/sheet/sheet.test.ts`,
   `test/composites/sheet.browser.test.ts`; the catalog and bundle size tests count it (measure 426,428 bytes).
+- stateui-components: `components/composites/menu/` (a pointer menu's trigger fills it; submenus). Test:
+  `test/composites/menu.browser.test.ts`.
 - stateui-folio: `src/spreadsheet.ts` (`writeSpreadsheet`, `FolioSheet`). Test: `src/spreadsheet.test.ts`.
 - stateui-mcp: `scripts/library/sheets/editor.pattern.json` and the `sheets` bundle in `scripts/library/screens.mjs`; the
   showcase example in `showcase/examples/data.json`.
