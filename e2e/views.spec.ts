@@ -562,8 +562,8 @@ test.describe("The editor's views", () => {
         await expect(viewPage(page).getByRole('alert')).toContainText(`There is a theme named ${name} already. Choose another name, or add that theme to the app.`);
         await newThemeName(page).fill('');
         const cell = (label: string) => tokenCell(page, `color.accent.base ${label}`);
-        // A specimen of the theme for each mode above the tokens
-        await expect(viewPage(page).locator('ui-drawing')).toHaveCount(3);
+        // A specimen of the theme for each mode above the tokens, and the diagram slots in the colours panel
+        await expect(viewPage(page).locator('ui-drawing')).toHaveCount(4);
         // A token no mode may set has one value, for all modes
         await expect(viewPage(page).getByRole('textbox', { name: 'palette.neutral.50 Dark', exact: true })).toBeDisabled();
         await expect(viewPage(page).getByRole('textbox', { name: 'palette.neutral.50 All modes', exact: true })).toBeEnabled();
