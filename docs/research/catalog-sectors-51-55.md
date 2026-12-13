@@ -30,7 +30,7 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `internetServiceProvider` | Small or rural internet service provider (fiber, cable or fixed wireless) | 517311, 517919 (2022: 517111, 517112, 517810) | small ent | FIN CRM SUBS DESK FIELD ASSET INV +network | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.shipment` | serviceAddress, coverageArea, cpeDevice, ipAssignment, outage | P1 (FCC broadband labels and data collection filings; CPNI rules only if it sells voice, see Notes; CALEA, unverified) | small ISPs unverified; 28,618 (517311, all wired carriers) | 3 |
 | `dataCenterHost` | Hosting or colocation provider: cabinets, power and bandwidth sold to customers, servers it runs for them, remote hands | 518210 | small ent | FIN CRM SUBS DESK ASSET INV FIELD +hosting | `common.asset`, `business.subscription`, `business.support`, `common.agreement`, `common.place` | cabinet, powerCircuit, crossConnect, accessEntry, maintenanceWindow, slaPolicy | P1 (customer data on its servers; P2 when customers ask for SOC 2 or ISO 27001) | 18,544 (518210, all data processing and hosting; hosting alone unverified) | 2 |
 | `regionalCarrier` | Regional telecom carrier: fibre, business circuits and voice for homes, businesses and other carriers | 517311, 517312 (2022: 517111, 517112) | small ent | FIN CRM SUBS DESK FIELD ASSET INV WORK +network +circuits | `business.subscription`, `common.asset`, `common.place`, `business.support`, `business.order`, `common.agreement` | circuit, circuitPath, telephoneNumber, portRequest, cpniAccess | P2 (CPNI records for voice, see Notes; FCC filings; CALEA, unverified) | 28,618 (517311) and 24,269 (517312), all carriers; regional carriers alone unverified | 3 |
-| `insuranceAgency` | Independent insurance agency or broker: places policies with carriers, renews, earns commission | 524210, 524291 | solo small ent | FIN CRM DOCS MAIL MKT DESK LOG +policyAdmin | `industry.insurance.policy`, `industry.insurance.claim`, `industry.insurance.underwriting`, `business.customerRelationship`, `common.agreement` | carrier, carrierAppointment, commissionStatement, certificateOfInsurance, producerLicense | P2 (GLBA privacy, state insurance data security laws, producer licensing and CE, E&O) | 133,728 (524210) | 2 |
+| `insuranceAgency` | Independent insurance agency or broker: places policies with carriers, renews, earns commission | 524210, 524291 | solo small ent | FIN CRM DOCS MAIL MKT DESK LOG +policyAdmin +carriers +quoting +policyService +agencyBilling +retention +agencyCompliance | `industry.insurance.policy`, `industry.insurance.claim`, `industry.insurance.underwriting`, `business.customerRelationship`, `common.agreement` | carrier, carrierAppointment, commissionStatement, certificateOfInsurance, producerLicense | P2 (GLBA privacy, state insurance data security laws, producer licensing and CE, E&O) | 133,728 (524210) | 2 |
 | `financialAdviser` | Independent financial adviser (RIA): client households, accounts and fee billing; records only, no advice features | 523930, 523920 | solo small | FIN CRM DOCS MAIL LOG +clientPortfolios | `industry.finance.account`, `industry.finance.position`, `industry.finance.transaction`, `common.party` (householdMembership) | custodian, feeSchedule, advisoryFeeBill, complianceReview, personalTradeReport | P2 (SEC books and records rule 204-2, Reg S-P, GLBA; state RIA rules) | 23,359 (523930); 44,443 (523920, includes funds) | 2 |
 | `bookkeepingTaxFirm` | Bookkeeping, payroll and tax preparation firm: monthly books and yearly returns for clients | 541213, 541219, 541214 | solo small | FIN CRM DOCS DESK SUBS WORK MAIL PEOPLE +practice +clientBooks +taxReturns +clientPayroll +accountingCompliance +clientPortal | `industry.professionalServices.engagement`, `business.workEffort`, `common.document`, `common.agreement`, `business.subscription` | recurringJob, documentRequest, taxReturnJob, efileSubmission, disclosureConsent | P2 (FTC Safeguards Rule written security plan, IRC 7216 consent, PTIN) | 76,461 (541213, 541219); 5,556 (541214) | 2 |
 | `cpaFirm` | Accounting (CPA) firm: audits, reviews, tax and advisory work | 541211 | solo small ent | FIN CRM DOCS WORK PEOPLE MAIL SUBS +practice +engagements +clientBooks +taxReturns +audit +accountingCompliance +clientPortal | `industry.professionalServices`, `business.workEffort`, `common.document`, `business.accounting` (client trial balances) | workpaper, pbcRequest, independenceConfirmation, reviewSignOff, cpeCredit | P2 (AICPA independence, state board licensing, peer review and CPE, Safeguards Rule, IRC 7216) | 55,052 | 2 |
@@ -311,15 +311,91 @@ certificates of insurance, commission reconciliation, claims follow-up, producer
 - quote marketing — kanban — has: `industry.insurance.underwriting.submissionPipeline`
 - carrier quote comparison — report — has: `business.procurement.quoteComparison` (through a lens)
 - renewals — calendar — has: `common.agreement.renewalCalendar`
-- certificates of insurance — document view — missing
 - commission statements — reconciliation — pattern: reconcile
 - claims — kanban — has: `industry.insurance.claim.claimBoard`
 - producer licences — calendar — has: `industry.publicSector.license.renewalCalendar` (through a lens)
 
 Models: `industry.insurance.policy` (policy, coverage, premiumInstallment), `industry.insurance.claim` (claim,
-claimSummary, adjusterAssignment), `industry.insurance.underwriting` (submission, riskAssessment); missing carrier,
-carrierAppointment, commissionStatement, commissionLine, certificateOfInsurance, producerLicense (as
-`common.compliance` credential).
+claimSummary, adjusterAssignment), `industry.insurance.underwriting` (submission, riskAssessment); missing
+commissionStatement, commissionLine, producerLicense (as `common.compliance` credential).
+
+### +carriers
+The markets an agency sells: carriers, its appointments by state and line, the carriers it reaches through a
+wholesaler or MGA, and their contacts and portals. Users: `insuranceAgency`.
+- carriers — list report — has: `common.party.directory`
+- appointments by state and line — list report — pattern: list report
+- markets through wholesalers and MGAs — list report — pattern: list report
+- carrier page with contacts and portals — object page — pattern: object page
+
+Models: `common.party`; missing carrier, carrierAppointment, *marketAccess*.
+
+### +quoting
+From a lead to a bound policy: rates compared for personal lines, ACORD applications, submissions and carriers'
+answers, the client proposal and the binder. Users: `insuranceAgency`.
+- comparative rater — transaction entry — missing
+- ACORD application — create and edit form — missing
+- submissions — list report — has: `industry.insurance.underwriting.submissionList`
+- carrier answers — object page — has: `industry.insurance.underwriting.riskDecision`
+- client proposal — document view — has: `common.document.editor`
+- binder — document view — pattern: document view
+
+Models: `industry.insurance.underwriting` (submission, riskAssessment); missing *raterQuote*, *acordApplication*,
+*proposal*, *binder*.
+
+### +policyService
+Service on policies in force: endorsements, cancellations and reinstatements, non-renewal notices, ID cards,
+certificates with holders and additional insureds, premium audits, and claims from first notice to the claim file.
+Users: `insuranceAgency`.
+- endorsement requests — worklist — pattern: worklist
+- cancellations and reinstatements — list report — pattern: list report
+- non-renewal notices — document view — pattern: document view
+- ID cards — document view — pattern: document view
+- certificate of insurance (holders, additional insureds) — document view — missing
+- premium audits (workers comp, general liability) — worklist — pattern: worklist
+- first notice of loss — wizard — pattern: wizard
+- claim file — object page — has: `industry.insurance.claim.claimFile`
+- claims list — list report — has: `industry.insurance.claim.claimList`
+
+Models: `industry.insurance.policy` (policy, coverage), `industry.insurance.claim` (claim); missing
+certificateOfInsurance, *certificateHolder*, *endorsement*, *cancellation*, *premiumAudit*, *lossNotice*.
+
+### +agencyBilling
+Money through the agency: direct or agency bill per policy, agency-billed premium invoiced, collected, held in the
+premium fiduciary account and remitted to carriers net of commission, direct bill commissions reconciled to the line,
+producer commission plans and statements, and contingency bonuses. Users: `insuranceAgency`.
+- agency bill invoices — list report — has: `business.invoice.invoicesList`
+- premium fiduciary account — register — has: `business.accounting.ledger`
+- remit to carriers net of commission — wizard — pattern: wizard
+- direct bill commissions by line — reconciliation — missing
+- producer commission plans (new, renewal) — settings — pattern: settings
+- producer statements — document view — has: `business.invoice.statement`
+- contingency bonuses — report — pattern: report
+
+Models: `business.invoice`, `business.accounting` (ledgerAccount, journalEntry); missing *billingMode*,
+*premiumRemittance*, *producerCommissionPlan*, *contingencyBonus*.
+
+### +retention
+Keeping accounts: renewals remarketed at 90, 60 and 30 days, households and businesses missing a line, retention rate
+and lost business with its reasons. Users: `insuranceAgency`.
+- renewals to remarket (90, 60, 30 days) — worklist — pattern: worklist
+- account rounding (lines missing) — analytical list — pattern: analytical list
+- retention by producer and line — analytical list — pattern: analytical list
+- lost business and reasons — list report — pattern: list report
+
+Models: `industry.insurance.policy`; missing *renewalReview*, *crossSellOpportunity*, *lostBusiness*.
+
+### +agencyCompliance
+The agency's duties: CE credits, E&O cover, GLBA privacy notices, the annual certification under state insurance data
+security laws, a complaint log, and signed applications and coverage rejections kept. Users: `insuranceAgency`.
+- CE credits by producer — analytical list — pattern: analytical list
+- E&O policy — object page — pattern: object page
+- privacy notices sent — list report — pattern: list report
+- data security certification — create and edit form — pattern: create and edit form
+- complaints — list report — pattern: list report
+- signed applications and coverage rejections — library — has: `common.document.library`
+
+Models: `common.document`; missing *ceCredit*, *eoPolicy*, *privacyNotice*, *securityCertification*, *complaint*,
+*coverageRejection*.
 
 ### +clientPortfolios
 Keeps an adviser's client records: households, accounts and holdings imported from custodians, valuations, fee billing
@@ -969,6 +1045,10 @@ Models: `industry.healthcare.patient` (patient, relatedPerson as the owner), `in
 microchip), soapNote, prescription, controlledSubstanceEntry, vaccineCertificate (rabies), treatmentEstimate.
 
 ## Notes
+- An insurance agency (2026-12-13) keeps its carriers and appointments in `+carriers`, quotes, applies and binds in
+  `+quoting`, services policies and claims in `+policyService`, bills, remits and pays producers in
+  `+agencyBilling`, remarkets and rounds accounts in `+retention`, and keeps CE, E&O and privacy records in
+  `+agencyCompliance`.
 - An accounting firm (2026-12-13) keeps clients' books in `+clientBooks`, tracks returns, extensions and notices in
   `+taxReturns`, runs client payroll in `+clientPayroll` (the bookkeeping firm), audits in `+audit` (the CPA firm),
   keeps CPE, the WISP and 7216 consents in `+accountingCompliance`, bills work in progress in `+practice`, and

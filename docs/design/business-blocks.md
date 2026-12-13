@@ -86,16 +86,20 @@ compliance; fixed on "Fix all six" with vacancy, renewal and deposit screens in 
 `+rentalCompliance`, the portal, collection and compliance apps shared with the landlord. A fifteenth, "An accounting firm", found no client books, tax returns not tracked,
 no client payroll, audit only a workpaper folder, no firm compliance, and no work-in-progress billing or client portal;
 fixed on "Fix all six" with `+clientBooks`, `+taxReturns`, `+clientPayroll`, `+audit`, `+accountingCompliance` and
-`+clientPortal`, work in progress and fees in `+practice`, and PEOPLE for the bookkeeping firm. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
+`+clientPortal`, work in progress and fees in `+practice`, and PEOPLE for the bookkeeping firm. A sixteenth, "An insurance agency",
+found no carriers, no agency billing or producer pay, no policy service, renewals only dates, no quoting or binding
+paperwork and thin compliance; fixed on "Fix all six" with `+carriers`, `+quoting`, `+policyService`,
+`+agencyBilling`, `+retention` and `+agencyCompliance`, on the library's unused claim file, claim list, risk
+decision and submission list. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
 business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 63 verticals, 218 businesses, 223 apps (17 shared, 206 industry), 1171 screens (338 in the library, 611 from a new pattern, 222
+name 20 industries, 63 verticals, 218 businesses, 229 apps (17 shared, 212 industry), 1200 screens (342 in the library, 633 from a new pattern, 225
 new) and 104 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
-Models lines and the businesses' new-model columns name 1537 models: 268 in the library (`statenet/seed/4/model`)
-and 1269 new. A retail bakery
+Models lines and the businesses' new-model columns name 1558 models: 268 in the library (`statenet/seed/4/model`)
+and 1290 new. A retail bakery
 (`retailBakery`, 311811 and 722515: bagel, bread and donut shops) takes the cafe's apps plus `+bakePlan` (pars, the
 bake sheet, pre-orders, standing wholesale orders, day-old and allergen labels). A mobile mechanic (`mobileMechanic`,
 811111) takes FIELD, BOOK and the repair shop's `+repairOrders` (renamed from the clashing `+shopFloor`), which now
