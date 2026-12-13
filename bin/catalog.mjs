@@ -103,7 +103,7 @@ const VERTICALS = {
     'Community services': ['childCare', 'socialServices', 'foodBank', 'homelessShelter'],
     'Medical services': ['ambulance', 'medicalLab'],
     'Beauty and wellness': ['medSpa', 'barbershop', 'hairSalon', 'nailSalon', 'daySpa', 'tattooStudio'],
-    'Repair shops': ['autoRepair', 'autoBody', 'deviceRepair', 'carWash'],
+    'Repair shops': ['autoRepair', 'mobileMechanic', 'autoBody', 'deviceRepair', 'carWash'],
     'Pet care': ['dogWalkerPetSitter', 'petGroomingBoarding'],
     'Laundry': ['dryCleaner', 'laundromat'],
     'Associations and congregations': ['smallCharity', 'religiousCongregation', 'communityAssociation', 'membershipAssociation'],
@@ -248,8 +248,14 @@ function readModels(text, known) {
         const full = resolve(name);
         models.push({ name: full, library: known.has(full) });
     }
-    for (const [, name] of missing.matchAll(/\*`?([A-Za-z][\w.]*)`?\*/g)) {
-        models.push({ name, library: known.has(name) });
+    for (const [, italic, ticked] of missing.matchAll(/\*`?([A-Za-z][\w.]*)`?\*|`([A-Za-z][\w.]*)`/g)) {
+        const name = italic ?? ticked;
+        // a module (`business.invoice`, `industry.healthcare.billing`) is no model
+        if (name.includes('.') && name.split('.').length < (name.startsWith('industry.') ? 4 : 3)) continue;
+        // a bare name the library has since gained is the library's model
+        const gained = name.includes('.') ? [] : [...known].filter((full) => full.endsWith(`.${name}`));
+        const full = gained.length === 1 ? gained[0] : name;
+        models.push({ name: full, library: known.has(full) });
     }
     return models;
 }
@@ -319,10 +325,20 @@ function build() {
     for (const file of sectorFiles) {
         const text = readFileSync(join(research, file), 'utf8');
         businesses.push(...readBusinesses(text, file));
-        appSources.push(...readApps(text));
+        appSources.push(...readApps(text).map((app) => ({ ...app, file })));
     }
     const sharedFile = join(research, 'catalog-shared-apps.md');
-    if (existsSync(sharedFile)) appSources.push(...readApps(readFileSync(sharedFile, 'utf8')));
+    if (existsSync(sharedFile)) appSources.push(...readApps(readFileSync(sharedFile, 'utf8')).map((app) => ({ ...app, file: 'catalog-shared-apps.md' })));
+    // one code in two files is one app reused only when they share a screen (by name or library part); otherwise two
+    // apps took the same code
+    const clashes = [...new Set(appSources.map((a) => a.code))].filter((code) => {
+        const sources = appSources.filter((a) => a.code === code);
+        return sources.length > 1 && sources.some((a) => a.screens.length) && !sources.slice(1).every((a) =>
+            !a.screens.length || a.screens.some((screen) => sources[0].screens.some((other) => other.name === screen.name || (screen.part && other.part === screen.part))) || !sources[0].screens.length);
+    });
+    if (clashes.length) {
+        throw new Error(`app codes defined as different apps in two files: ${clashes.map((code) => `${code} (${appSources.filter((a) => a.code === code).map((a) => a.file).join(', ')})`).join('; ')}`);
+    }
     const traits = existsSync(sharedFile) ? readTraits(readFileSync(sharedFile, 'utf8')) : new Map();
 
     const known = libraryModels();
@@ -380,12 +396,13 @@ function build() {
                 const status = screen.status === 'has' && !used ? 'missing' : screen.status;
                 const names = (used ?? TYPE_COMPONENTS[screen.type] ?? ['panel']).filter((name) => !GENERIC.has(name.replace(/\*$/, '')));
                 screens.set(key, { key, name: screen.name, type: screen.type, status, part: used ? screen.part : '',
-                    apps: new Set(), names: new Set(), gate: '', open: new Set(), components: names.map((name) => componentOf(name)) });
+                    apps: new Set(), names: new Set(), uses: new Map(), gate: '', open: new Set(), components: names.map((name) => componentOf(name)) });
             }
             if (screen.gate) screens.get(key).gate ||= `${screen.gate.hide ? '!' : ''}${screen.gate.trait}`;
             else screens.get(key).open.add(app);
             screens.get(key).apps.add(app);
             screens.get(key).names.add(screen.name);
+            screens.get(key).uses.set(app.code, screen.name);
         }
     }
     // a library screen the apps call by different names is named after its part ("settings panel"), not the first app's use
@@ -510,6 +527,8 @@ function build() {
                 fill: COLOURS.status[screen.status], accent: '',
                 apps: refs, comps: screen.components.map((c) => c.ref), appStr: strOf(refs), appRe: '',
                 part: screen.part, status: screen.status, kindLabel: 'Screen',
+                // what each app calls a library screen the card names after its part; kept in the catalog, not loaded
+                ...(screen.names.size > 1 ? { uses: Object.fromEntries(screen.uses) } : {}),
                 // a screen only some businesses of its apps use: shown to those with the trait, or hidden from them (hide)
                 // the apps that use it ungated (openStr) reach it for every business that takes them
                 ...(screen.gate ? { gate: `|${screen.gate.replace('!', '')}|`, ...(screen.gate.startsWith('!') ? { hide: true } : {}),
@@ -543,7 +562,8 @@ function build() {
         return {
             key: `m${i + 1}`, ref: `m${i + 1}`, kind: 'model',
             title: short(model.name.slice(dot + 1), 22),
-            line1: short(model.library ? module : module ? `new · ${module}` : 'new model', 25),
+            // a new model with no module says so only by its fill and the drawer's third line, which saves the data limit
+            line1: short(model.library ? module : module ? `new · ${module}` : '', 25),
             line2: `${model.apps.length} ${model.apps.length === 1 ? 'app' : 'apps'}`,
             line3: model.library ? 'in the library' : 'a new model',
             fill: model.library ? COLOURS.status.has : COLOURS.status.missing, accent: '',
@@ -594,7 +614,7 @@ async function load() {
                     // small cards draw none; the drawer derives it from the fill); no record stores its
                     // app list (the app string says the same) or its kind label (the drawer's table derives it from the kind)
                     && !(lean && field === 'name' && value === record.title) && !(lean && field === 'info' && value === record.line1)
-                    && !(lean && field === 'line3') && field !== 'apps' && field !== 'kindLabel' && !(Array.isArray(value) && value.length === 0))) }));
+                    && !(lean && field === 'line3') && field !== 'apps' && field !== 'uses' && field !== 'kindLabel' && !(Array.isArray(value) && value.length === 0))) }));
             await call('ui_data_write', { dataset: `catalog-${section}`, model: 'catalog-card', operations });
         }
         console.log(`${section}: ${records.length}`);

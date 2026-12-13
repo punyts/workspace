@@ -126,7 +126,7 @@ Models: `industry.healthcare.patient.patient`, `industry.healthcare.claim.claim`
 ### +repairTicket
 A customer's item taken in for repair: intake with serial, condition and photos; estimate and authorisation; parts;
 bench work and time; status messages; pickup with payment; warranty. Users: jewelryStore, electronicsStore,
-sportingGoods, vehicleDealer (service), marina. It is the small form of `+shopFloor` (catalog-sectors-11-33.md) and the
+sportingGoods, vehicleDealer (service), marina. It is the small form of `+repairOrders` (catalog-sectors-71-92.md) and the
 auto repair "shop floor" of businesses.md; a merge should decide whether auto repair's repair order is a subtype.
 
 Screens:
@@ -608,7 +608,7 @@ Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTri
   medicalSupplyDistributor; `+routeService` (catalog-sectors-56-62.md) serves foodDistributor and courierDelivery.
   `+excise` (catalog-sectors-11-33.md) fits beer and wine distributors' state reports and should be checked in a
   merge. `+scaleTickets` would serve a scrap recycler (423930, 8,039 establishments), which this catalog leaves out.
-- `+repairTicket` overlaps `+shopFloor` and the auto repair shop of businesses.md; `+dispatch` overlaps `+routeService`
+- `+repairTicket` overlaps `+repairOrders` and the auto repair shop of businesses.md; `+dispatch` overlaps `+routeService`
   and `+emsRun`; `+busRoutes` would serve NEMT (485991, 4,122 establishments), which belongs with health care (P4);
   `+charterBooking` differs from `+travelBooking`. `+repCommissions` is receivable commission, not
   *`business.payroll.commissionPlan`*.

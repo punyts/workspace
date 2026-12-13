@@ -44,7 +44,7 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | eventOrganizer | Festival, fair, conference or event organizer | 711320 | soleProprietor smallBusiness nonProfit | FIN CRM PEOPLE DOCS MKT MAIL +ticketing +venueEvents +volunteers +registration | `common.event`, `common.agreement`, `common.place` (site maps), `business.marketing` | vendorBooth, vendorApplication, sponsorship, runOfShow, volunteerShift | P0 | 6,230 (promoters without facilities) | 2 |
 | museum | Museum, historical site, nature center | 712110 712120 | nonProfit government | FIN POS SHOP CRM PEOPLE SUBS MKT +ticketing +collections +fundraising +volunteers +grants +classes | `business.fundraising`, `business.subscription` (members), `common.membership`, `industry.retail.pointOfSale`, `common.media` | collectionObject, objectLocation, loan, conditionReport, deaccession, timedEntrySlot, grant | P1 (donors) | 5,192 museums; 681 historical sites | 3 |
 | sportsClub | Youth or adult amateur sports club or league | 713990 711211 | nonProfit smallBusiness | FIN CRM DOCS SUBS MAIL +registration +leagues +volunteers +fundraising +ticketing | `common.membership`, `business.subscription`, `common.event`, `industry.education.student` (guardian) | team, season, fixture, standing, rosterSpot, backgroundCheck (link), credential (coach) | P1 (minors; background checks under FCRA) | 3,473 sports teams; amateur clubs unverified | 2 |
-| marina | Marina, boat storage and service yard | 713930 | smallBusiness | FIN INV POS CRM PEOPLE ASSET +siteRental +shopFloor | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.retail.pointOfSale`, `common.asset` | slip, vessel, seasonalContract, meterReading (shore power), launchRequest, insuranceCertificate | P0 | 4,035 | 3 |
+| marina | Marina, boat storage and service yard | 713930 | smallBusiness | FIN INV POS CRM PEOPLE ASSET +siteRental +repairOrders | `industry.realEstate.property`, `industry.realEstate.lease`, `industry.retail.pointOfSale`, `common.asset` | slip, vessel, seasonalContract, meterReading (shore power), launchRequest, insuranceCertificate | P0 | 4,035 | 3 |
 | hairSalon | Hair or beauty salon | 812112 | soleProprietor smallBusiness enterprise | FIN INV POS CRM PEOPLE BOOK LOG MKT | `industry.retail.pointOfSale`, `industry.retail.loyalty`, `business.product`, `business.inventory`, `business.payroll`, `common.agreement` | appointment, serviceOffering, commissionPlan, tipShare, clientFormula, boothRental, giftCard, credential | P0 | 77,602 | 1 |
 | barbershop | Barbershop, walk-in first | 812111 | soleProprietor smallBusiness | FIN POS CRM PEOPLE BOOK LOG MKT | as hairSalon | as hairSalon, plus walkInQueueEntry | P0 | 7,728 | 1 |
 | nailSalon | Nail salon | 812113 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK LOG | as hairSalon | as hairSalon, plus pedicureTubLog (checklistRun), credential | P0 | 32,997 | 1 |
@@ -55,10 +55,11 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | petGroomingBoarding | Pet grooming, daycare and boarding | 812910 | soleProprietor smallBusiness | FIN INV POS CRM PEOPLE BOOK SUBS LOG +petCare | `personal.pets` (pet model as a start), `industry.retail.pointOfSale`, `business.subscription`, `business.customerRelationship` | pet (owned by a customer), vaccinationRecord, kennel, boardingStay, feedingPlan, medicationDose, reportCard | P0 | 25,822 (pet care, shared) | 2 |
 | dogWalkerPetSitter | Dog walker or pet sitter | 812910 | soleProprietor | FIN CRM BOOK FIELD SUBS +petCare | `personal.pets`, `business.subscription`, `business.invoice` | pet, visit, route, homeAccess (sensitive: keys, codes), visitReport | P1 (home access codes) | in 812910 | 2 |
 | funeralHome | Funeral home, cremation provider | 812210 | soleProprietor smallBusiness | FIN INV CRM PEOPLE DOCS LOG +arrangements | `common.agreement`, `common.document`, `business.product` (merchandise), `business.invoice`, `business.pricing` (price lists) | decedentCase, informant, generalPriceList, goodsAndServicesStatement, vitalRecord, dispositionPermit, preneedContract, trustDeposit | P2 (decedent SSN, preneed trust) | 13,892 | 3 |
-| autoRepair | General auto repair shop | 811111 | soleProprietor smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE BOOK +shopFloor | `business.product`, `business.inventory`, `business.procurement`, `business.pricing`, `business.workEffort`, `business.invoice`, `common.asset` | vehicle, repairOrder, jobLine, vehicleInspection, inspectionItem, authorization, cannedJob, core | P0 | 86,018 | 2 |
-| autoBody | Collision and body shop | 811121 | smallBusiness | FIN INV BUY CRM PEOPLE DOCS +shopFloor | as autoRepair, plus `industry.insurance.claim` (the shop's view of a claim) | as autoRepair, plus estimateSupplement, insurerProgram, rentalCarHandoff, photoSet | P0 | 35,584 | 3 |
+| autoRepair | General auto repair shop | 811111 | soleProprietor smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE BOOK +repairOrders | `business.product`, `business.inventory`, `business.procurement`, `business.pricing`, `business.workEffort`, `business.invoice`, `common.asset` | vehicle, repairOrder, jobLine, vehicleInspection, inspectionItem, authorization, cannedJob, core | P0 | 86,018 | 2 |
+| mobileMechanic | Mobile mechanic: maintenance and repairs at the customer's home or workplace, from a van | 811111 | soleProprietor smallBusiness | FIN INV BUY CRM BOOK FIELD +repairOrders | as autoRepair | as autoRepair | P0 | US count unverified: shares 811111 with repair shops | 2 |
+| autoBody | Collision and body shop | 811121 | smallBusiness | FIN INV BUY CRM PEOPLE DOCS +repairOrders | as autoRepair, plus `industry.insurance.claim` (the shop's view of a claim) | as autoRepair, plus estimateSupplement, insurerProgram, rentalCarHandoff, photoSet | P0 | 35,584 | 3 |
 | carWash | Car wash with wash club | 811192 | smallBusiness | FIN POS CRM PEOPLE ASSET SUBS LOG MKT | `business.subscription`, `industry.retail.pointOfSale`, `common.asset` | washPackage, plateRead (link to club member), tunnelEvent, damageClaim, waterReading | P1 (plate reads are personal data in some states) | 19,151 | 2 |
-| deviceRepair | Phone, computer and appliance repair | 811210 811412 | soleProprietor smallBusiness | FIN INV BUY POS CRM FIELD BOOK +shopFloor | `business.product`, `business.inventory`, `business.workEffort`, `common.asset` | serviceItem (device with serial), repairOrder, jobLine, authorization, warrantyClaim, passcodeHandling | P1 (customer data on devices) | 16,464 (electronic equipment); 811412 unverified | 2 |
+| deviceRepair | Phone, computer and appliance repair | 811210 811412 | soleProprietor smallBusiness | FIN INV BUY POS CRM FIELD BOOK +repairOrders | `business.product`, `business.inventory`, `business.workEffort`, `common.asset` | serviceItem (device with serial), repairOrder, jobLine, authorization, warrantyClaim, passcodeHandling | P1 (customer data on devices) | 16,464 (electronic equipment); 811412 unverified | 2 |
 | religiousCongregation | Church, synagogue, mosque or temple | 813110 | nonProfit | FIN CRM DOCS MAIL MKT +congregation +fundraising +volunteers +meetings | `business.fundraising`, `business.accounting` (fund), `common.membership.householdMembership`, `common.event`, `common.communication` | memberRecord (stage, sacraments), attendance, childCheckIn, smallGroup, serviceRota, pledgeCampaign, givingStatement | P1 (religion is special-category data in the EU) | 356,642 congregations (US Religion Census 2020); 25,826 employer establishments (QCEW) | 2 |
 | smallCharity | Small charity or advocacy nonprofit | 813219 813311 813312 813319 | nonProfit | FIN CRM PEOPLE DOCS MKT MAIL +fundraising +volunteers +grants +programs | `business.fundraising`, `business.accounting` (fund, fundLine), `business.budget`, `business.marketing`, `common.membership.householdMembership`, `common.event` | volunteer, volunteerShift, volunteerHours, grant, grantRequirement, inKindGift, acknowledgement, program, serviceRecord | P1 | 40,552 (sum of the four codes) | 1 |
 | membershipAssociation | Trade, professional, civic or fraternal association | 813910 813920 813410 | nonProfit | FIN CRM DOCS SUBS MKT MAIL +registration +meetings +fundraising | `business.subscription` (dues), `common.membership`, `common.event`, `business.marketing`, `common.document` | duesTier, chapter, continuingEducationCredit, committee, election, ballot | P1 | 21,395 business; 11,660 professional; 27,666 civic and social | 2 |
@@ -426,10 +427,12 @@ Models: uses `common.agreement`, `common.document`, `business.product`, `busines
 `business.invoice`; missing `decedentCase`, `informant`, `generalPriceList`, `goodsAndServicesStatement`,
 `vitalRecord`, `dispositionPermit`, `preneedContract`, `trustDeposit` (shares `business.trust`).
 
-### +shopFloor
-Repair orders for anything a customer brings in: check-in, inspection with photos, estimate, authorisation, technician
-assignment and clock, parts, invoice and declined work. The name follows businesses.md.
-Users: autoRepair, autoBody, deviceRepair, marina.
+### +repairOrders
+Repair orders for anything a customer brings in or a mechanic goes out to: check-in, the vehicle or item and its
+service history, inspection with photos, estimate, authorisation, technician assignment and clock, parts, invoice and
+declined work. businesses.md calls it the shop floor; it is renamed here, since `+shopFloor` is the machine shop's
+operator screen (catalog-sectors-11-33.md).
+Users: autoRepair, mobileMechanic, autoBody, deviceRepair, marina.
 
 Screens:
 - repair orders by stage — kanban — has: industry.realEstate.maintenance.requestBoard (as a start)
@@ -439,6 +442,8 @@ Screens:
 - technician board and clock — kanban — has: industry.manufacturing.workCenter.floorStatus (as a start)
 - canned jobs — list report — pattern: list report
 - declined work follow-up — worklist — pattern: worklist
+- customer vehicles — list report — pattern: list report
+- vehicle with service history — object page — pattern: object page
 
 Models: uses `business.workEffort` (`timeEntry`), `business.inventory`, `business.invoice`, `business.pricing`;
 missing `repairOrder`, `jobLine`, `inspectionItem`, `authorization`, `cannedJob`, `core`, `serviceItem`, and
@@ -567,6 +572,9 @@ Models: missing `incident` (business scope; `common.compliance.incident` is a wo
 `responderAttendance`, `incidentExport` to the national system (NERIS replacing NFIRS; unverified dates).
 
 ## Notes
+- A mobile mechanic (`mobileMechanic`, added 2026-12-12) is the repair shop without the building: FIELD for
+  dispatch, routes and payment at the door, BOOK for online booking, and `+repairOrders` for the job; no POS, bays or
+  technician board.
 - **Placed here from other sectors.** martialArtsSchool (611620) and danceStudio (611610) are sector 61; publicLibrary
   is 519210 (sector 51); parksDepartment and the public bodies sit in 92 only as government units. The sector 61 and 51
   agents should not list them again, or the merge keeps one row.
@@ -582,7 +590,7 @@ Models: missing `incident` (business scope; `common.compliance.incident` is a wo
 - **Overlaps with businesses.md.** fullServiceRestaurant, hairSalon, fitnessStudio, smallCharity and autoRepair are its
   restaurant, salon, fitness studio, nonprofit and auto repair. Its "kitchen", "classes", "fundraising, volunteers" and
   "shop floor" apps are this catalog's `+kitchenDisplay` (with `+recipes` split off), `+classes`, `+fundraising`
-  `+volunteers` and `+shopFloor`. It lists grants and programs as nonprofit apps; here they are `+grants` and
+  `+volunteers` and `+repairOrders`. It lists grants and programs as nonprofit apps; here they are `+grants` and
   `+programs`.
 - **Candidates for shared apps.** BOOK needs a walk-in queue screen (barbershop, nail salon, restaurant host stand,
   auto service lane) rather than a separate app. `+registration` and MKT both need a form builder with submissions;
