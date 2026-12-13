@@ -60,6 +60,7 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | autoBody | Collision and body shop | 811121 | smallBusiness | FIN INV BUY CRM PEOPLE DOCS LOG +repairOrders +vehicleData +shopCompliance | as autoRepair, plus `industry.insurance.claim` (the shop's view of a claim) | as autoRepair, plus estimateSupplement, insurerProgram, rentalCarHandoff, photoSet | P0 | 35,584 | 3 |
 | carWash | Car wash with wash club | 811192 | smallBusiness | FIN POS CRM PEOPLE ASSET SUBS LOG MKT | `business.subscription`, `industry.retail.pointOfSale`, `common.asset` | washPackage, plateRead (link to club member), tunnelEvent, damageClaim, waterReading | P1 (plate reads are personal data in some states) | 19,151 | 2 |
 | deviceRepair | Phone, computer and appliance repair | 811210 811412 | soleProprietor smallBusiness | FIN INV BUY POS CRM FIELD BOOK +repairOrders | `business.product`, `business.inventory`, `business.workEffort`, `common.asset` | serviceItem (device with serial), repairOrder, jobLine, authorization, warrantyClaim, passcodeHandling | P1 (customer data on devices) | 16,464 (electronic equipment); 811412 unverified | 2 |
+| regenAgNonprofit | Regenerative agriculture nonprofit: a demonstration farm, farmer programs, soil monitoring, cost-share and land access | 813312 813319 | nonProfit | FIN CRM PEOPLE DOCS MKT MAIL POS SUBS +fundraising +volunteers +grants +programs +fieldBook +herdBook +farmerPrograms +soilMonitoring +costShare +impactCredits +landAccess | `business.fundraising`, `business.accounting` (fund, fundLine), `business.budget`, `industry.agriculture.field`, `industry.agriculture.crop`, `industry.agriculture.livestock`, `common.agreement` | enrolledFarm, farmVisit, transitionPlan, soilCarbonSample, monitoringSite, costShareContract, practiceVerification, creditBatch, conservationEasement, incubatorPlot | P1; P2 payroll. 2 CFR 200 for federal awards, 1099 for farmer payments, UBIT on earned income | unverified (part of 813312) | 2 |
 | religiousCongregation | Church, synagogue, mosque or temple | 813110 | nonProfit | FIN CRM DOCS MAIL MKT +congregation +fundraising +volunteers +meetings | `business.fundraising`, `business.accounting` (fund), `common.membership.householdMembership`, `common.event`, `common.communication` | memberRecord (stage, sacraments), attendance, childCheckIn, smallGroup, serviceRota, pledgeCampaign, givingStatement | P1 (religion is special-category data in the EU) | 356,642 congregations (US Religion Census 2020); 25,826 employer establishments (QCEW) | 2 |
 | smallCharity | Small charity or advocacy nonprofit | 813219 813311 813312 813319 | nonProfit | FIN CRM PEOPLE DOCS MKT MAIL +fundraising +volunteers +grants +programs | `business.fundraising`, `business.accounting` (fund, fundLine), `business.budget`, `business.marketing`, `common.membership.householdMembership`, `common.event` | volunteer, volunteerShift, volunteerHours, grant, grantRequirement, inKindGift, acknowledgement, program, serviceRecord | P1 | 40,552 (sum of the four codes) | 1 |
 | membershipAssociation | Trade, professional, civic or fraternal association | 813910 813920 813410 | nonProfit | FIN CRM DOCS SUBS MKT MAIL +registration +meetings +fundraising | `business.subscription` (dues), `common.membership`, `common.event`, `business.marketing`, `common.document` | duesTier, chapter, continuingEducationCredit, committee, election, ballot | P1 | 21,395 business; 11,660 professional; 27,666 civic and social | 2 |
@@ -410,7 +411,8 @@ Models: missing `business.volunteer` (`volunteer`, `volunteerOpportunity`, `volu
 ### +grants
 Grants applied for and awarded: pipeline, requirements and reports due, restricted funds; a grantmaker variant reviews
 and pays applications.
-Users: theaterCompany, museum, smallCharity, smallMunicipality, publicLibrary, volunteerFireDepartment.
+Users: theaterCompany, museum, smallCharity, regenAgNonprofit, smallMunicipality, publicLibrary,
+volunteerFireDepartment.
 
 Screens:
 - grant pipeline — kanban — has: business.customerRelationship.pipelineBoard
@@ -424,7 +426,7 @@ Models: uses `common.agreement` (a funding grant is its subtype, per statenet-li
 
 ### +programs
 Programs, people served, service records and outcome measures for funder reports.
-Users: smallCharity.
+Users: smallCharity, regenAgNonprofit.
 
 Screens:
 - programs — list report — pattern: list report
@@ -432,6 +434,75 @@ Screens:
 - outcomes — analytical list — pattern: analytical list
 
 Models: missing `business.program` (`program`, `serviceRecord`, `outcomeMeasure`).
+
+### +farmerPrograms
+Work with farmers: enrolled farms and the acres they bring, technical assistance visits, transition plans by
+practice, cohorts and peer mentors, and field days and workshops with registration. Users: regenAgNonprofit.
+- enrolled farms and acres — list report — pattern: list report
+- farms on a map — map — has: `industry.agriculture.field.fieldMap`
+- farm visit notes — mobile task — pattern: mobile task
+- transition plan by practice (cover crops, no-till, grazing, compost) — object page — missing
+- cohorts and peer mentors — card list — pattern: card list
+- field days and workshops — calendar — pattern: calendar
+- workshop registration — create and edit form — pattern: create and edit form
+
+Models: `common.party`, `common.event`; missing *enrolledFarm*, *farmVisit*, *transitionPlan*, *practice*, *cohort*,
+*mentorPair*.
+
+### +soilMonitoring
+Measuring the land over years: soil carbon samples by depth with bulk density, infiltration and biology tests,
+monitoring sites with photo points, biodiversity surveys, and each farm's baseline against its re-sampling. Users:
+regenAgNonprofit.
+- soil carbon samples by depth — transaction entry — missing
+- infiltration and biology tests — list report — pattern: list report
+- monitoring sites with photo points — map — missing
+- biodiversity surveys (birds, pollinators, plants) — transaction entry — pattern: transaction entry
+- baseline against re-sampling by farm — analytical list — missing
+- lab results — list report — has: `industry.agriculture.field.soilChart`
+
+Models: `industry.agriculture.field.soilSample`; missing *soilCarbonSample*, *infiltrationTest*, *monitoringSite*,
+*photoPoint*, *biodiversitySurvey*.
+
+### +costShare
+Money passed to farmers and the federal rules that come with it: cost-share applications, contracts by practice,
+practice verification before payment, payments with 1099s, and for federal awards drawdowns, time and effort records,
+the indirect cost rate and subaward monitoring. Users: regenAgNonprofit.
+- cost-share applications — worklist — has: `universal.rule.approvalInbox`
+- cost-share contract by practice — object page — pattern: object page
+- verify a practice before payment — mobile task — pattern: mobile task
+- payments to farmers and 1099s — list report — pattern: list report
+- federal drawdowns — list report — pattern: list report
+- time and effort records — transaction entry — pattern: transaction entry
+- indirect cost rate — report — pattern: report
+- subaward monitoring — worklist — pattern: worklist
+
+Models: `business.accounting` (fund), `common.agreement`; missing *costShareApplication*, *costShareContract*,
+*practiceVerification*, *farmerPayment*, *drawdown*, *timeEffortRecord*, *indirectRate*, *subaward*.
+
+### +impactCredits
+What the work changed: practice adoption across enrolled acres, outcome verification on each farm, carbon and
+ecosystem service credits measured, reported and verified with buyer payments shared back to farmers, and the impact
+report. Users: regenAgNonprofit.
+- practice adoption across acres — report — pattern: report
+- outcome verification by farm — checklist — pattern: checklist
+- credit batches (MRV) — list report — missing
+- credit buyers and payments shared to farmers — list report — pattern: list report
+- impact report — document view — has: `universal.docs.report`
+
+Models: missing *practiceAdoption*, *outcomeVerification*, *creditBatch*, *creditBuyer*, *creditShare*.
+
+### +landAccess
+Land held and land shared, and money earned: conservation easements with their monitoring visits, incubator plots and
+farmland leased to new farmers, the CSA and farm stand, plant sales and a seed library, and unrelated business income.
+Users: regenAgNonprofit.
+- conservation easements — list report — pattern: list report
+- easement monitoring visits — mobile task — pattern: mobile task
+- incubator plots and farmland leases — map — missing
+- seed library — list report — pattern: list report
+- earned income and UBIT — report — pattern: report
+
+Models: `common.agreement`, `common.place`; missing *conservationEasement*, *easementVisit*, *incubatorPlot*,
+*farmLease*, *seedLot*, *ubitLine*.
 
 ### +congregation
 Members and households through their stages, attendance, child check-in with matching security labels, small groups,
@@ -726,6 +797,10 @@ Models: missing `incident` (business scope; `common.compliance.incident` is a wo
 `responderAttendance`, `incidentExport` to the national system (NERIS replacing NFIRS; unverified dates).
 
 ## Notes
+- A regenerative agriculture nonprofit (2026-12-13) is `regenAgNonprofit`: the nonprofit apps, the demonstration
+  farm in `+fieldBook` and `+herdBook`, farmers in `+farmerPrograms`, soil and ecology in `+soilMonitoring`,
+  regranting and federal rules in `+costShare`, outcomes and credits in `+impactCredits`, and easements, incubator
+  plots and earned income in `+landAccess`, with the CSA in SUBS and the farm stand in POS.
 - An auto repair shop (2026-12-13) decodes VINs and looks up labor and parts in `+vehicleData`, tracks parts, cores,
   sublets, flagged hours, customer approvals by text, service reminders and comebacks in `+repairOrders`, pays
   technicians flat rate in PEOPLE (the `flatRate` trait), keeps the state repair act record and waste manifests in

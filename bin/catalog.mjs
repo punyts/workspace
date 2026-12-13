@@ -106,7 +106,7 @@ const VERTICALS = {
     'Repair shops': ['autoRepair', 'mobileMechanic', 'autoBody', 'deviceRepair', 'carWash'],
     'Pet care': ['dogWalkerPetSitter', 'petGroomingBoarding'],
     'Laundry': ['dryCleaner', 'laundromat'],
-    'Associations and congregations': ['smallCharity', 'religiousCongregation', 'communityAssociation', 'membershipAssociation'],
+    'Associations and congregations': ['smallCharity', 'regenAgNonprofit', 'religiousCongregation', 'communityAssociation', 'membershipAssociation'],
     'Funeral': ['funeralHome'],
     'Route services': ['cleaningService', 'junkRemoval', 'landscaping', 'pestControl', 'poolService', 'documentShredding', 'wasteHauler'],
     'Staffing and security': ['securityGuard', 'alarmCompany', 'staffingAgency', 'callCenter', 'collectionAgency'],

@@ -79,7 +79,7 @@ screens.md that a new universal pattern would build; `missing` needs a new indus
 ### +fieldBook
 Fields, crop plans, field operations and input applications: the record of what was done where, when and with what.
 Users: mixedFarm, grainFarm, produceFarm, dairyFarm, cattleRanch, vineyardWinery (blocks), greenhouseNursery (benches),
-customAgServices (customers' fields).
+customAgServices (customers' fields), regenAgNonprofit (its demonstration farm).
 
 Screens:
 - fields — map — has: `industry.agriculture.field.fieldMap`
@@ -99,7 +99,7 @@ Models: `industry.agriculture.field.field`, `soilSample`, `industry.agriculture.
 
 ### +herdBook
 Animals and groups, breeding and births, weights, treatments with withdrawal holds, movements and sales, milking for
-dairies and daily flock records for poultry. Users: mixedFarm, dairyFarm, cattleRanch, poultryFarm.
+dairies and daily flock records for poultry. Users: mixedFarm, dairyFarm, cattleRanch, poultryFarm, regenAgNonprofit.
 
 Screens:
 - herd and groups — card list — has: `industry.agriculture.livestock.herdCards`
