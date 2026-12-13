@@ -243,6 +243,7 @@ Screens:
 - recurring appointment — form — has: `universal.timePeriod.recurrenceEditor`
 - reminders — list report — has: `personal.calendar.reminders`
 - waitlist — list report — pattern: list report
+- recall list (patients due back, last and next visit) — worklist — pattern: worklist — for: recall
 - no-shows and utilization — report — pattern: report
 - booking policies (notice, cancellation, deposit, no-show fee) — settings — has: `universal.composed.settingsPanel`
 
@@ -250,7 +251,7 @@ Models: `common.event.event`, `common.event.participation`, `personal.calendar.a
 `personal.calendar.availability`, `personal.calendar.reminder`, `business.product.product`, `business.payment.payment`,
 `universal.timePeriod.recurrence`, `universal.timePeriod.calendarException`, `common.party.party`; missing
 *`business.appointment.serviceOffering`*, *`business.appointment.appointment`*, *`business.appointment.resource`*,
-*`business.appointment.bookingPolicy`*, *`business.appointment.availabilityRule`*.
+*`business.appointment.bookingPolicy`*, *`business.appointment.availabilityRule`*, *`business.appointment.recall`*.
 
 ### WORK
 Jobs and projects: jobs or projects with tasks, assignments, milestones, time entries, costs and status.
@@ -510,3 +511,4 @@ is used by every business that takes the app.
 - `procurement`: buys through requisitions, approvals and competing quotes: requisitions, approvals, requests for quotes, quote comparison, three-way match and approval thresholds. Businesses: `smallMunicipality`, `specialDistrict`, `publicLibrary`, `machineShop`, `machineryBuilder`, `contractAssembler`, `panelBuilder`, `electronicsMaker`, `foundry`, `plasticsMolder`, `hotel`, `itReseller`, `durableGoodsDistributor`, `medicalSupplyDistributor`, `foodDistributor`, `importExportTrader`, `testingLab`.
 - `tips`: pays tips or commission: the tips and commission report. Businesses: `cafeCoffeeShop`, `quickServiceRestaurant`, `fullServiceRestaurant`, `barNightclub`, `foodTruck`, `caterer`, `hotel`, `retailBakery`, `barbershop`, `hairSalon`, `nailSalon`, `daySpa`, `medSpa`, `tattooStudio`, `carWash`, `petGroomingBoarding`, `vehicleDealer`, `realEstateBrokerage`, `clothingBoutique`, `jewelryStore`, `furnitureStore`, `electronicsStore`, `insuranceAgency`, `limoAndCharter`, `taxiFleet`, `golfCourse`, `bowlingCenter`, `musicVenue`, `fitnessStudio`, `gym`.
 - `office`: works office hours, without shifts or a time clock: the shift roster, staff availability and clock in and out are hidden. Businesses: `softwareCompany`, `itServicesMsp`, `webAgency`, `publisher`, `mediaProducer`, `cpaFirm`, `franchisor`, `architectureFirm`, `engineeringFirm`, `chipDesignFirm`, `marketingAgency`, `managementConsultancy`, `translationAgency`, `holdingCompany`, `staffingAgency`, `collectionAgency`.
+- `recall`: brings patients back on an interval: the recall list in BOOK. Businesses: `dentalOffice`, `orthodontist`, `optometrist`, `doctorOffice`, `vetClinic`, `chiropractor`.

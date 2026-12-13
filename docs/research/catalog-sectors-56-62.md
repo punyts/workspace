@@ -41,9 +41,9 @@ tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale b
 | onlineCourse | online course creator | 611699 | sole, LLC | FIN SHOP SUBS MKT MAIL CRM +courses | `business.product`, `business.order`, `business.subscription`, `business.marketing` | module, lesson, progress, quiz, certificate | P0; P1 with real customers; COPPA if aimed at under-13s | 12,243 (611699; fit unverified, mostly nonemployers) | 1 |
 | childCare | daycare, preschool and after-school program | 624410 | sole (home daycare), LLC, nonprofit, religious | FIN SUBS CRM PEOPLE MAIL DOCS LOG +childCare | `industry.education.student` (child, guardian), `industry.education.enrolment`, `business.subscription`, `business.humanResources` | checkIn with authorized pickup, ratio, dailyReport, mealRecord (CACFP), subsidy authorization, immunizationRecord | P2: minors, state child care licensing, CCDBG background checks, CACFP records | 78,926 | 2 |
 | doctorOffice | primary care and specialist physician office | 621111 | PC/PLLC, LLC | FIN CRM PEOPLE BOOK LOG DOCS INV +patientChart +claimsBilling +patientPortal | `industry.healthcare.*` (all four), `business.invoice`, `business.payment` | coverage, eligibilityCheck, clinical (condition, medicationRequest, observation), charge, remittance | P4: HIPAA, EPCS, CLIA waiver, Medicare/Medicaid billing | 224,051 | 3 |
-| dentalOffice | general dental office | 621210 | PC/PLLC, DSO-owned | FIN CRM PEOPLE BOOK LOG DOCS INV +patientChart +claimsBilling +patientPortal | `industry.healthcare.*`, `business.invoice`, `business.payment` | toothCondition, perioReading, treatmentPlan phase, recall, dental claim (837D), image | P4: HIPAA, state dental board, radiograph retention | 136,040 (incl. specialists) | 3 |
-| orthodontist | orthodontic practice | 621210 | PC/PLLC | FIN CRM PEOPLE BOOK DOCS +patientChart +claimsBilling +patientPortal | `industry.healthcare.*`, `business.payment`, `common.agreement` | treatmentContract with payment plan, appliance, adjustment visit | P4: HIPAA, minors | in 621210 (count unverified) | 3 |
-| optometrist | optometry office with optical shop | 621320 | PC/PLLC, LLC | FIN CRM PEOPLE BOOK POS INV +patientChart +claimsBilling +patientPortal | `industry.healthcare.*`, `business.product`, `business.inventory`, `industry.retail.pointOfSale` | eyeExam (refraction), prescription, opticalOrder, vision plan coverage | P4: HIPAA, vision plan billing, FTC Eyeglass and Contact Lens Rules | 21,438 | 3 |
+| dentalOffice | general dental office | 621210 | PC/PLLC, DSO-owned | FIN CRM PEOPLE BOOK LOG DOCS INV SUBS +patientChart +dentalChart +claimsBilling +patientPortal | `industry.healthcare.*`, `business.invoice`, `business.payment` | toothCondition, perioReading, treatmentPhase, recall, dentalClaim (837D), image | P4: HIPAA, state dental board, radiograph retention | 136,040 (incl. specialists) | 3 |
+| orthodontist | orthodontic practice | 621210 | PC/PLLC | FIN CRM PEOPLE BOOK DOCS +patientChart +dentalChart +orthoTreatment +claimsBilling +patientPortal | `industry.healthcare.*`, `business.payment`, `common.agreement` | treatmentContract with payment plan, appliance, adjustment visit | P4: HIPAA, minors | in 621210 (count unverified) | 3 |
+| optometrist | optometry office with optical shop | 621320 | PC/PLLC, LLC | FIN CRM PEOPLE BOOK POS INV +patientChart +eyeCare +claimsBilling +patientPortal | `industry.healthcare.*`, `business.product`, `business.inventory`, `industry.retail.pointOfSale` | eyeExam (refraction), prescription, opticalOrder, vision plan coverage | P4: HIPAA, vision plan billing, FTC Eyeglass and Contact Lens Rules | 21,438 | 3 |
 | chiropractor | chiropractic office | 621310 | sole, PC/PLLC | FIN CRM BOOK SUBS DOCS +patientChart +claimsBilling +patientPortal | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `business.subscription` | soapNote, visit plan, care package, coverage | P4: HIPAA, Medicare documentation (cash practices may not be covered entities, unverified) | 39,387 | 3 |
 | therapyPractice | physical, occupational and speech therapy practice | 621340 | PC/PLLC, LLC | FIN CRM PEOPLE BOOK DOCS +patientChart +claimsBilling +patientPortal | `industry.healthcare.*`, `business.humanResources` | plan of care with certification, functional outcome, home exercise program, school contract (speech) | P4: HIPAA, Medicare therapy rules; FERPA for school-contracted speech work | 51,724 | 3 |
 | mentalHealthPractice | counseling, psychology and psychiatry practice | 621330, 621112 | sole, PC/PLLC, group | FIN CRM BOOK DOCS MAIL +patientChart +claimsBilling +patientPortal | `industry.healthcare.patient`, `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `industry.healthcare.claim` | psychotherapyNote (separate under HIPAA), assessment score, telehealth session, superbill | P4: HIPAA psychotherapy notes, 42 CFR Part 2 where SUD is treated, state minor-consent rules | 46,404 + 15,789 | 3 |
@@ -66,8 +66,7 @@ tutoring, cleaning and courses. Hospitals, colleges and other enterprise-scale b
 
 ### +patientChart
 The clinical record of a practice: registration, problems, allergies, medications, immunizations, vitals, visit notes,
-orders, results and care plans, with a specialty variant per business (SOAP note, tooth chart, eye exam, therapy plan of
-care, psychotherapy note). Users: doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice,
+orders, results and care plans; a specialty's own charting is its own app (`+dentalChart`, `+eyeCare`). Users: doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice,
 mentalHealthPractice, substanceUseTreatment, urgentCare, homeHealth, hospice, nursingHome, medSpa.
 - patient list — list report — has: industry.healthcare.patient.patientList
 - patient chart — object page — has: industry.healthcare.patient.patientChart
@@ -80,13 +79,10 @@ mentalHealthPractice, substanceUseTreatment, urgentCare, homeHealth, hospice, nu
 - care plan — object page — has: industry.healthcare.carePlan.carePlanDetail
 - vitals trend — analytical list — has: personal.health.vitalsChart (a lens from `vitalSignEntry` needed)
 - results inbox — worklist — pattern: worklist
-- tooth chart and perio chart (dental) — document view — missing
-- eye exam (optometry) — transaction entry — pattern: transaction entry
 Models: existing `industry.healthcare.patient.patient`, `relatedPerson`, `industry.healthcare.encounter.encounter`,
 `practitionerRole`, `vitalSignEntry`, `industry.healthcare.carePlan.carePlan`, `goal`, `activity`; missing
 `industry.healthcare.clinical` (condition, allergyIntolerance, medicationRequest, immunization, serviceRequest,
-diagnosticReport, observation, clinicalNote, psychotherapyNote), dental (toothCondition, perioReading), eyeExam,
-`common.consent` (with a Part 2 purpose).
+diagnosticReport, observation, clinicalNote, psychotherapyNote), `common.consent` (with a Part 2 purpose).
 
 ### +claimsBilling
 Charge capture to cash: charges with codes, claims, eligibility, clearinghouse hand-off, remittance posting, denials,
@@ -101,9 +97,13 @@ mentalHealthPractice, substanceUseTreatment, urgentCare, medicalLab, ambulance, 
 - denial queue — worklist — pattern: worklist
 - aging by payer — analytical list — has: business.invoice.agingChart
 - patient statement — document view — has: business.invoice.statement
+- prior authorizations and predeterminations — worklist — pattern: worklist
+- patient cost estimate (procedures, coverage, patient share) — transaction entry — pattern: transaction entry
+- fee schedules per payer — list report — pattern: list report
 Models: existing `industry.healthcare.claim.claim`, `claimLine`, `business.invoice.invoice`, `business.payment.payment`,
 `paymentApplication`; missing `industry.healthcare.coverage` (coverage, eligibilityCheck), `industry.healthcare.billing`
-(charge, remittance, remittanceLine, denial, feeSchedule, patientStatement, superbill).
+(charge, remittance, remittanceLine, denial, feeSchedule, patientStatement, superbill, priorAuthorization,
+costEstimate).
 
 ### +patientPortal
 The patient's side: appointments, forms and consents, messages, results, statements and payments. Users: doctorOffice,
@@ -116,6 +116,44 @@ dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHe
 - pay a statement — checkout — pattern: checkout
 Models: existing `common.communication.thread`, `message`, `business.payment.payment`; missing `business.appointment`,
 `common.consent`, intake form response.
+
+### +dentalChart
+The dental record and the work it plans: the tooth chart and perio chart, a phased treatment plan with a fee per
+procedure, the plan presented and signed, the X-rays and photos, and the lab cases that go out for crowns, bridges,
+dentures and aligners and come back for a seating visit. Users: dentalOffice, orthodontist.
+- tooth chart (conditions and work by tooth and surface) — document view — missing
+- perio chart (pocket depths, bleeding, recession) — transaction entry — missing
+- treatment plan (phases, procedures by CDT code, fees) — object page — pattern: object page
+- case presentation and acceptance — wizard — pattern: wizard
+- X-rays and intraoral photos — gallery — missing
+- procedure codes and fees (CDT) — list report — pattern: list report
+- lab cases out and due back — worklist — pattern: worklist
+- lab case (prescription, shade, lab, due date, seating visit) — object page — pattern: object page
+Models: existing `industry.healthcare.patient.patient`, `industry.healthcare.encounter.encounter`,
+`common.agreement.agreement`; missing `toothCondition`, `perioReading`, `treatmentPlan`, `treatmentPhase`,
+`plannedProcedure`, `procedureCode`, `dentalImage`, `labCase`.
+
+### +orthoTreatment
+An orthodontic case from start to retention: the treatment contract with its fee, down payment, monthly plan and
+insurance portion, the appliances fitted, the adjustment visits, and progress against the plan. Users: orthodontist.
+- treatment contracts — list report — pattern: list report
+- treatment contract (fee, down payment, monthly plan, insurance portion) — object page — pattern: object page
+- contract payment plan and balance — analytical list — has: business.invoice.agingChart
+- appliances (brackets, aligners, retainers) — list report — pattern: list report
+- adjustment visits due — worklist — pattern: worklist
+- treatment progress (stages and photos) — activity view — pattern: object page
+Models: existing `business.payment.payment`, `common.agreement.agreement`; missing `treatmentContract`,
+`contractInstallment`, `appliance`, `adjustmentVisit`.
+
+### +eyeCare
+The eye exam and what it prescribes: refraction and health findings, glasses and contact lens prescriptions, and the
+optical orders sent to the lab and picked up. Users: optometrist.
+- eye exam (refraction, acuity, pressure, health findings) — transaction entry — pattern: transaction entry
+- prescriptions (glasses and contact lenses) — list report — pattern: list report
+- optical orders (frame, lenses, lab, pickup) — worklist — pattern: worklist
+- optical order — object page — pattern: object page
+Models: existing `industry.healthcare.patient.patient`, `business.product.product`; missing `eyeExam`,
+`lensPrescription`, `opticalOrder`.
 
 ### +homeCare
 Care delivered in the client's home: visit schedule by caregiver, electronic visit verification (clock in and out at
@@ -409,6 +447,10 @@ Models: `business.customerRelationship`, `business.payment`, `common.agreement`;
 contactAttempt, dispute, paymentPlan, remittance.
 
 ## Notes
+- A dental practice (2026-12-12) charts and plans in `+dentalChart` (tooth and perio charts, phased treatment plans,
+  case acceptance, imaging, lab cases), sends predeterminations and gives cost estimates in `+claimsBilling`, sells
+  an in-house membership plan in SUBS, and keeps its recall list in BOOK (the `recall` trait). The orthodontist adds
+  `+orthoTreatment` (contracts, appliances, adjustments); the optometrist's exam and optical orders are `+eyeCare`.
 - Placed elsewhere: pharmacy (456110, 62,507 establishments, sector 44-45; P4 with DEA and state board rules) belongs to
   the retail sector's catalog and would reuse +patientChart and +claimsBilling; summer camps are 721214 (sector 72) and
   would reuse +childCare and +classes; veterinarians are 541940 (sector 54); remediation (562910, 8,979) fits the

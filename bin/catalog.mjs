@@ -221,6 +221,21 @@ function readApps(text) {
  * backticks, or as plain words when none is marked. A bare name takes the module of the dotted name before it;
  * parenthesised notes are left out
  */
+/**
+ * Expands a backticked module with its models in parentheses (`\`industry.healthcare.clinical\` (condition,
+ * observation)`) into those models; any other parenthesised note or field list is left out
+ */
+function expandGroups(text) {
+    return text.replace(/(`([A-Za-z][\w.]*)`|\b[a-z][\w]*)?\s*\(([^)]*)\)/g, (all, head, module, list) => {
+        const items = list.split(/,|\band\b/).map((item) => item.trim()).filter(Boolean);
+        // a field list after a model (`stop (place, window)`) or a note (`(all)`, `(meters)`) is left out; only a
+        // module's models expand
+        const isModule = module && module.split('.').length === (module.startsWith('industry.') ? 3 : 2);
+        if (!isModule || !items.length || !items.every((item) => /^[a-z][A-Za-z0-9]*[^s]$/.test(item) && item !== 'all')) return head ?? '';
+        return items.map((item) => `\`${module}.${item}\``).join(', ');
+    });
+}
+
 /** A new model's name, or the library's model of that name when the library has one in a module the context names */
 function libraryOf(name, known, modules) {
     if (name.includes('.')) return { name, library: known.has(name) };
@@ -230,7 +245,7 @@ function libraryOf(name, known, modules) {
 }
 
 function readModels(text, known) {
-    const clean = text.replace(/\([^)]*\)/g, '').replace(/^\s*Models:\s*/, '');
+    const clean = expandGroups(text).replace(/^\s*Models:\s*/, '');
     const cut = clean.search(/;?\s*missing\b/);
     const listed = cut < 0 ? clean : clean.slice(0, cut);
     const missing = cut < 0 ? '' : clean.slice(cut);
@@ -380,7 +395,7 @@ function build() {
         for (const code of business.apps) appOf(code).businesses.add(business.id);
         // the row's own new models (`stop (place, window), commissaryVisit`) belong to its industry apps, or to all its
         // apps when it has none, unless one of its apps already names them
-        const names = business.missing.replace(/\([^)]*\)/g, '').split(/[,;]|\band\b|\bplus\b/).map((t) => t.trim())
+        const names = expandGroups(business.missing).replace(/`/g, '').split(/[,;]|\band\b|\bplus\b/).map((t) => t.trim())
             .filter((t) => /^[a-z][A-Za-z0-9]*$/.test(t));
         const own = business.apps.filter((code) => code.startsWith('+'));
         // the row's subjects and its industry apps' library modules: a shared app's modules (FIN's accounting) say nothing
