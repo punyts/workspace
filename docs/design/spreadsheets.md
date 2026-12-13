@@ -130,7 +130,8 @@ columns rewrites the references of every formula.
   the menu items show them in `shortcut`. Then "Add shortcuts for the column menu items too": a cell shows the row
   and column items together, so columns get their own keys, Ctrl+Alt+= and Ctrl+Alt+-, on any selection. Then "Add shortcuts for Row below and Column right too": Shift inserts
   after, so Ctrl+= is Row above, Ctrl+Shift+= Row below and Ctrl+Alt+Shift+= Column right. Then "Add shortcuts for the sort and freeze items too": Ctrl+Alt+Up and
-  Ctrl+Alt+Down sort, Ctrl+Alt+F freezes (arrows rather than letters for the sort, which AltGr layouts keep free). A right press first selects what it is
+  Ctrl+Alt+Down sort, Ctrl+Alt+F freezes (arrows rather than letters for the sort, which AltGr layouts keep free). Then "Add a shortcut for Clear filter
+  too": Ctrl+Alt+L clears the whole filter. A right press first selects what it is
   on (a cell, a row or a column header), unless that is inside the selection. Runtime `wholeRows` and `wholeColumns`
   hide the column items on a row's menu and the row items on a column's (`"<-hidden": "#sheet.wholeColumns"`).
   The menu's `copy`, `cut` and `paste` use the system clipboard, and paste falls back to the sheet's own copy when
