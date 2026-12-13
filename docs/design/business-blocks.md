@@ -47,16 +47,19 @@ deferred revenue, no account admin or privacy screens, shift screens shown to of
 bugs; fixed on "Fix all five". A fifth, "A dental practice", found almost no dental clinical work (the tooth chart a
 line in the shared patient chart, which gave every practice every specialty's screens), no recall, insurance stopping
 at the claim, no lab cases, and no screens for the orthodontist; fixed on "Fix all five" with `+dentalChart`,
-`+orthoTreatment`, `+eyeCare`, three claims screens, SUBS for the practice and BOOK's recall list. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
+`+orthoTreatment`, `+eyeCare`, three claims screens, SUBS for the practice and BOOK's recall list. A sixth, "A plumbing business", found no permits, no refrigerant or
+backflow records, customer equipment in the company's own asset register, no van stock, and no callbacks, commission,
+on-call or financing; fixed on "Fix all five" with `+tradePermits`, `+tradeRecords`, a `serviceTrade` trait over
+FIELD and INV, financing in `+pricebook`, and the trades in the `tips` trait. Semiconductor fabs, hospitals, rail and pipelines stay out: large operators whose core systems no canned
 business replaces.
 
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
-name 20 industries, 63 verticals, 218 businesses, 185 apps (17 shared, 168 industry), 924 screens (331 in the library, 400 from a new pattern, 193
+name 20 industries, 63 verticals, 218 businesses, 187 apps (17 shared, 170 industry), 939 screens (331 in the library, 415 from a new pattern, 193
 new) and 104 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
 header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
-Models lines and the businesses' new-model columns name 1359 models: 252 in the library (`statenet/seed/4/model`)
-and 1107 new. A retail bakery
+Models lines and the businesses' new-model columns name 1372 models: 255 in the library (`statenet/seed/4/model`)
+and 1117 new. A retail bakery
 (`retailBakery`, 311811 and 722515: bagel, bread and donut shops) takes the cafe's apps plus `+bakePlan` (pars, the
 bake sheet, pre-orders, standing wholesale orders, day-old and allergen labels). A mobile mechanic (`mobileMechanic`,
 811111) takes FIELD, BOOK and the repair shop's `+repairOrders` (renamed from the clashing `+shopFloor`), which now
@@ -75,8 +78,8 @@ the card takes its part's name ("settings panel", "import export") instead of th
 defined in two files that share no screen by name or library part: two apps took the same code.
 A trait says which businesses use a shared-app screen that only some need (`## Traits` in
 `catalog-shared-apps.md`: `counterSales`, `quotes`, `pipeline`, `ships`, `warehouse`, `lots`, `assembles`,
-`tables`, `procurement`, `tips`, `office`, `recall`, each with its businesses). A screen line ending `— for: <trait>` shows only to
-businesses with the trait and `— for: not <trait>` hides from them; the 35 gated screens are the warehouse, shipping,
+`tables`, `procurement`, `tips`, `office`, `recall`, `serviceTrade`, each with its businesses). A screen line ending `— for: <trait>` shows only to
+businesses with the trait and `— for: not <trait>` hides from them; the 43 gated screens are the warehouse, shipping,
 pipeline, formal purchasing, quote, kit, table, tips and on-account invoice screens. The build fails on a trait naming
 an unknown business. A screen card stores its gate (`gate`, `hide`) and the app string of the apps that use it
 ungated (`openStr`), and a business its traits, so a selected business lights only the screens it uses: the bagel

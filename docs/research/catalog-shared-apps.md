@@ -42,6 +42,8 @@ Inventory: stock per item and place, movements, counts, transfers, reorder point
 Screens:
 - stock list — list report — has: `business.inventory.stockList`
 - low stock and reorder — analytical list — pattern: analytical list
+- van stock by technician — list report — pattern: list report — for: serviceTrade
+- van restock list (from the day's jobs) — worklist — pattern: worklist — for: serviceTrade
 - stock item — object page — pattern: object page
 - products — list report — has: `business.product.productList`
 - product — object page — has: `business.product.productPage`
@@ -64,7 +66,7 @@ Models: `business.inventory.inventoryItem`, `business.inventory.enterpriseInvent
 `business.product.product`, `business.product.variant`, `business.product.component`, `common.place.place`,
 `universal.identifier.identifier`, `universal.quantity.conversion`; missing *`business.inventory.transfer`*,
 *`business.inventory.inventoryLot`*, *`business.inventory.serialNumber`*, *`business.inventory.costLayer`*,
-*`business.inventory.reservation`*.
+*`business.inventory.reservation`*, *`vanStock`*, *`restockLine`*.
 
 ### BUY
 Purchasing: suppliers and their prices, requisitions with approval, quotes, purchase orders, receiving and the match to
@@ -305,12 +307,18 @@ Screens:
 - quote by property size — transaction entry — pattern: transaction entry
 - visit to invoice — wizard — pattern: wizard
 - payment at the door — checkout — missing
+- book a job from a call (caller, address, problem, slot) — create and edit form — pattern: wizard — for: serviceTrade
+- customer equipment at a location (model, serial, install date, warranty) — list report — pattern: list report — for: serviceTrade
+- equipment service history — activity view — pattern: object page — for: serviceTrade
+- parts used at the visit (off the van) — transaction entry — pattern: transaction entry — for: serviceTrade
+- callbacks (warranty return visits, rate by technician) — analytical list — pattern: analytical list — for: serviceTrade
+- on-call rotation and after-hours rates — calendar — pattern: calendar — for: serviceTrade
 
 Models: `common.place.place`, `business.workEffort.workEffort`, `business.workEffort.assignment`,
 `business.workEffort.timeEntry`, `business.shipment.routeSegment`, `universal.timePeriod.recurrence`,
 `common.party.party`, `common.media.mediaItem`; missing *`business.fieldService.serviceLocation`*,
 *`business.fieldService.recurringPlan`*, *`business.fieldService.visit`*, *`business.fieldService.crew`*,
-*`business.fieldService.route`*, *`common.compliance.checklistRun`*.
+*`business.fieldService.route`*, *`common.compliance.checklistRun`*, *`customerEquipment`*, *`callback`*, *`onCallShift`*, *`partUsage`*.
 
 ### DESK
 Helpdesk: support cases from mail and a web form, assignment, replies and internal notes, SLA targets and a knowledge
@@ -509,6 +517,7 @@ is used by every business that takes the app.
 - `assembles`: builds products, kits or bundles from parts: kits and assemblies. Businesses: `machineShop`, `foodManufacturer`, `specialtyVehicleBuilder`, `printShop`, `contractAssembler`, `panelBuilder`, `machineryBuilder`, `furnitureMaker`, `plasticsMolder`, `apparelMaker`, `electronicsMaker`, `smallBatchMaker`, `foundry`, `onlineStore`, `florist`, `contractPackager`, `itReseller`, `durableGoodsDistributor`, `consumerGoodsWholesaler`.
 - `tables`: serves at tables: the table map in POS. Businesses: `fullServiceRestaurant`, `barNightclub`, `hotel`, `golfCourse`, `brewery`, `craftDistillery`, `vineyardWinery`.
 - `procurement`: buys through requisitions, approvals and competing quotes: requisitions, approvals, requests for quotes, quote comparison, three-way match and approval thresholds. Businesses: `smallMunicipality`, `specialDistrict`, `publicLibrary`, `machineShop`, `machineryBuilder`, `contractAssembler`, `panelBuilder`, `electronicsMaker`, `foundry`, `plasticsMolder`, `hotel`, `itReseller`, `durableGoodsDistributor`, `medicalSupplyDistributor`, `foodDistributor`, `importExportTrader`, `testingLab`.
-- `tips`: pays tips or commission: the tips and commission report. Businesses: `cafeCoffeeShop`, `quickServiceRestaurant`, `fullServiceRestaurant`, `barNightclub`, `foodTruck`, `caterer`, `hotel`, `retailBakery`, `barbershop`, `hairSalon`, `nailSalon`, `daySpa`, `medSpa`, `tattooStudio`, `carWash`, `petGroomingBoarding`, `vehicleDealer`, `realEstateBrokerage`, `clothingBoutique`, `jewelryStore`, `furnitureStore`, `electronicsStore`, `insuranceAgency`, `limoAndCharter`, `taxiFleet`, `golfCourse`, `bowlingCenter`, `musicVenue`, `fitnessStudio`, `gym`.
+- `tips`: pays tips or commission: the tips and commission report. Businesses: `cafeCoffeeShop`, `quickServiceRestaurant`, `fullServiceRestaurant`, `barNightclub`, `foodTruck`, `caterer`, `hotel`, `retailBakery`, `barbershop`, `hairSalon`, `nailSalon`, `daySpa`, `medSpa`, `tattooStudio`, `carWash`, `petGroomingBoarding`, `vehicleDealer`, `realEstateBrokerage`, `clothingBoutique`, `jewelryStore`, `furnitureStore`, `electronicsStore`, `insuranceAgency`, `limoAndCharter`, `taxiFleet`, `golfCourse`, `bowlingCenter`, `musicVenue`, `fitnessStudio`, `gym`, `plumbingHvac`, `electrician`.
 - `office`: works office hours, without shifts or a time clock: the shift roster, staff availability and clock in and out are hidden. Businesses: `softwareCompany`, `itServicesMsp`, `webAgency`, `publisher`, `mediaProducer`, `cpaFirm`, `franchisor`, `architectureFirm`, `engineeringFirm`, `chipDesignFirm`, `marketingAgency`, `managementConsultancy`, `translationAgency`, `holdingCompany`, `staffingAgency`, `collectionAgency`.
 - `recall`: brings patients back on an interval: the recall list in BOOK. Businesses: `dentalOffice`, `orthodontist`, `optometrist`, `doctorOffice`, `vetClinic`, `chiropractor`.
+- `serviceTrade`: services customers' equipment from stocked vans: call booking, customer equipment and its history, parts used, callbacks and on-call in FIELD, and van stock and restock in INV. Businesses: `plumbingHvac`, `electrician`, `fireProtection`, `alarmCompany`, `poolService`, `specialtyTrade`.
