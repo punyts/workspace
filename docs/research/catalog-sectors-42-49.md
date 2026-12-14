@@ -332,7 +332,7 @@ Models: `business.product.product`, `variant`, `business.order.order`, `business
 Getting parcels out and stock to outside warehouses: shipping labels with rates compared across carriers, batch label
 printing, packing slips, and inbound shipments to a 3PL or marketplace fulfilment warehouse with the stock held there.
 Users: onlineStore, `subscriptionBox`.
-- buy a label with rates compared — transaction entry — missing
+- buy a label with rates compared — transaction entry — has: `universal.composed.shippingLabel`
 - batch labels for the day's orders — worklist — pattern: worklist
 - packing slip — document view — pattern: document view
 - inbound shipments to a 3PL or marketplace warehouse — list report — pattern: list report
@@ -349,7 +349,7 @@ evidence. Users: onlineStore, `marketplaceOperator`, `subscriptionBox`.
 - inspect and dispose (restock, refurbish, write off) — mobile task — pattern: mobile task
 - refund, exchange or store credit — transaction entry — pattern: transaction entry
 - return reasons by product — analytical list — pattern: analytical list
-- risky orders to review — worklist — missing
+- risky orders to review — worklist — has: `universal.composed.riskyOrders`
 - chargeback disputes with evidence — object page — pattern: object page
 
 Models: `business.order`, `business.payment`; missing *returnLabel*, *returnInspection*, *storeCredit*, *fraudReview*,
@@ -360,9 +360,9 @@ What each order earned and what is owed: settlements matched to bank deposits, p
 cost, shipping, fees and ad spend, landed cost of imported stock, sales tax nexus by state with what marketplaces
 collect, and payouts in other currencies. Users: onlineStore.
 - settlements matched to deposits — reconciliation — pattern: reconciliation
-- profit per order and SKU — analytical list — missing
+- profit per order and SKU — analytical list — has: `universal.composed.orderProfit`
 - landed cost of imported stock — transaction entry — pattern: transaction entry
-- sales tax nexus by state — map — missing
+- sales tax nexus by state — map — has: `universal.composed.taxNexus`
 - marketplace facilitator collections — report — pattern: report
 - payouts by currency — list report — pattern: list report
 
@@ -372,7 +372,7 @@ Models: `business.accounting`, `business.payment.payout`; missing *orderProfit*,
 ### +productContent
 The catalogue's content: product information to complete per channel, bundles, preorders and backorders, review and
 question moderation, gift cards and store credit, and search merchandising. Users: onlineStore, `marketplaceOperator`.
-- product readiness by channel (attributes, images, SEO) — worklist — missing
+- product readiness by channel (attributes, images, SEO) — worklist — has: `universal.composed.productReadiness`
 - bundles — list report — pattern: list report
 - preorders and backorders — list report — pattern: list report
 - reviews and questions to moderate — worklist — pattern: worklist
@@ -399,7 +399,7 @@ Selling steel by weight: items stocked in pieces and bundles and sold by the foo
 theoretical and actual weights, prices built from base plus extras for grade, size, finish and cutting, the monthly
 mill and alloy surcharges, and quotes that hold for days. Users: steelServiceCenter.
 - metal items (grade, shape, size, weight per foot) — list report — pattern: list report
-- order line in pieces, feet and weight — transaction entry — missing
+- order line in pieces, feet and weight — transaction entry — has: `universal.composed.metalOrderLine`
 - base prices and extras — list report — has: `business.pricing.priceListGrid`
 - monthly mill and alloy surcharges — list report — pattern: list report
 - quotes with a hold date — list report — pattern: list report
@@ -413,8 +413,8 @@ Cutting to size: processing work orders for saw cutting, shearing, burning, slit
 schedule, nesting parts on plate, remnants with their sizes so drops get sold, and processing charges on the order.
 Users: steelServiceCenter.
 - processing work orders — kanban — pattern: kanban
-- machine schedule — gantt — missing
-- nest parts on plate — drawing — missing
+- machine schedule — gantt — has: `universal.composed.ganttChart`
+- nest parts on plate — drawing — has: `universal.composed.nestParts`
 - remnants by size — list report — pattern: list report
 - processing charges — list report — pattern: list report
 - cut list at the saw — mobile task — pattern: mobile task
@@ -427,7 +427,7 @@ Where the metal came from: heat numbers from the mill receipt through cutting to
 for each heat sent with the order, cert packets, and country of melt for Buy America and DFARS jobs. Users:
 steelServiceCenter.
 - heats — list report — pattern: list report
-- heat trace from receipt to shipment — tree — missing
+- heat trace from receipt to shipment — tree — has: `universal.composed.lotTrace`
 - mill test reports — library — has: `common.document.library`
 - cert packet for an order — document view — pattern: document view
 - country of melt by heat — report — pattern: report
@@ -603,7 +603,7 @@ Models: `business.shipment.shipment`, `shipmentItem`, `routeSegment`, `business.
 Loads made into trips: a truck, trailer and driver assigned across several stops, drivers available with hours of
 service left, empty miles, the trailer pool, dock appointments, detention time from arrival and departure, and check
 calls with ETAs to customers. Users: truckingCompany.
-- plan a trip (truck, trailer, driver, stops) — gantt — missing
+- plan a trip (truck, trailer, driver, stops) — gantt — has: `universal.composed.tripPlan`
 - drivers available with hours left — list report — pattern: list report
 - trailer pool and locations — map — has: `business.shipment.deliveryMap`
 - dock appointments — calendar — pattern: calendar
@@ -633,7 +633,7 @@ revenue per mile by truck, and the empty mile percentage. Users: truckingCompany
 - fuel card transactions — list report — pattern: list report
 - fuel surcharge table (DOE index) — list report — pattern: list report
 - tolls — list report — pattern: list report
-- cost and revenue per mile by truck — analytical list — missing
+- cost and revenue per mile by truck — analytical list — has: `universal.composed.costPerMile`
 - empty miles — report — pattern: report
 
 Models: `common.asset`; missing *fuelPurchase*, *fuelSurchargeTable*, *tollCharge*, *mileCost*.
@@ -641,7 +641,7 @@ Models: `common.asset`; missing *fuelPurchase*, *fuelSurchargeTable*, *tollCharg
 ### +carrierSafety
 The safety program: CSA BASIC scores, the accident register (390.15), DataQs challenges, camera and telematics events
 with coaching, and cargo and insurance claims. Users: truckingCompany.
-- CSA BASIC scores — dashboard — missing
+- CSA BASIC scores — dashboard — has: `universal.composed.csaScores`
 - accident register — list report — pattern: list report
 - DataQs challenges — worklist — pattern: worklist
 - safety events and coaching — worklist — pattern: worklist
@@ -847,8 +847,8 @@ customer's equipment, their renewal dates and quotes, and the deal registrations
 - contracts and licences — list report — has: `common.agreement.agreementsList`
 - customer equipment — list report — has: `common.asset.register`
 - renewal quotes — worklist — pattern: worklist
-- deal registrations — list report — missing
-- vendor programs — list report — missing
+- deal registrations — list report — has: `universal.composed.dealRegistrations`
+- vendor programs — list report — has: `universal.composed.vendorPrograms`
 
 Models: `common.agreement`, `common.asset`, `business.subscription`; missing *dealRegistration*, *vendorProgram*,
 *serialEntitlement*.
@@ -856,11 +856,11 @@ Models: `common.agreement`, `common.asset`, `business.subscription`; missing *de
 ### +sailings
 Sells and runs a ferry's scheduled sailings: the timetable, tickets by sailing against passenger and vehicle deck
 space, the passenger manifest, crew on each sailing and vessel inspections. Users: `ferryOperator`.
-- timetable — calendar — missing
-- book a sailing — booking — missing
-- sailing load — overview — missing
-- passenger manifest — list report — missing
-- crew assignments — list report — missing
+- timetable — calendar — has: `universal.composed.ferryTimetable`
+- book a sailing — booking — has: `universal.composed.bookSailing`
+- sailing load — overview — has: `universal.composed.sailingLoad`
+- passenger manifest — list report — has: `universal.composed.passengerManifest`
+- crew assignments — list report — has: `universal.composed.sailingCrew`
 - vessels and inspections — list report — has: `common.asset.register`
 
 Models: `travel.carrier`, `travel.reservation`, `travel.fare`, `common.asset`; missing *sailing*, *vesselDeck*,
@@ -868,8 +868,8 @@ Models: `travel.carrier`, `travel.reservation`, `travel.fare`, `common.asset`; m
 
 ### +materialTakeoff
 Sells to contractors on account: material lists priced from plans, job accounts, special orders, and delivery tickets for the yard trucks. Users: `lumberYard`, `buildingMaterialsDistributor`.
-- takeoff quote — transaction entry — missing
-- job accounts — list report — missing
+- takeoff quote — transaction entry — has: `universal.composed.takeoffQuote`
+- job accounts — list report — has: `universal.composed.jobAccounts`
 - special orders — kanban — has: `business.order.ordersBoard`
 - delivery tickets — list report — has: `business.shipment.pickPackList`
 - yard deliveries — map — has: `business.shipment.deliveryMap`
@@ -896,7 +896,7 @@ Models: `common.agreement`, `business.invoice`; missing *creditApplication*, *jo
 Material to the jobsite: deliveries by truck type (flatbed, boom, truck-mounted forklift, conveyor), stocking floors
 and loading roofs, delivery windows agreed with the superintendent, photos and a signature at the drop, pickups of
 returns and restocking charges. Users: `lumberYard`, `buildingMaterialsDistributor`.
-- deliveries by truck type — gantt — missing
+- deliveries by truck type — gantt — has: `universal.composed.truckDeliveries`
 - delivery windows with the superintendent — calendar — pattern: calendar
 - stocking and roof loading instructions — document view — pattern: document view
 - photos and signature at the drop — mobile task — pattern: mobile task
@@ -913,7 +913,7 @@ shipped against the quote. Users: `lumberYard`, `buildingMaterialsDistributor`.
 - projects and bidders — list report — pattern: list report
 - project quote with price protection — transaction entry — pattern: transaction entry
 - submittal package — document view — has: `common.document.library`
-- phased releases against the job order — worklist — missing
+- phased releases against the job order — worklist — has: `universal.composed.phasedReleases`
 - shipped to date against the quote — report — pattern: report
 
 Models: `business.pricing.priceQuote`, `business.order`; missing *project*, *projectBid*, *priceProtection*,
@@ -924,7 +924,7 @@ Prices that move: weekly market price updates that reprice open quotes, prices b
 erosion, vendor and manufacturer rebate claims, and buying group programs. Users: `lumberYard`,
 `buildingMaterialsDistributor`.
 - market price updates — transaction entry — pattern: transaction entry
-- open quotes to reprice — worklist — missing
+- open quotes to reprice — worklist — has: `universal.composed.quotesToReprice`
 - prices by tier and job — list report — has: `business.pricing.priceListGrid`
 - margin erosion — report — pattern: report
 - rebate claims — list report — pattern: list report
@@ -936,7 +936,7 @@ Models: `business.pricing`; missing *marketPrice*, *repriceTask*, *rebateProgram
 The yard's shops: truss and wall panel design and production, the door and millwork shop for prehung doors, and
 rebar cut and bend. Users: `lumberYard`, `buildingMaterialsDistributor`.
 - truss and wall panel queue — kanban — pattern: kanban
-- truss design and layout — drawing — missing
+- truss design and layout — drawing — has: `universal.composed.trussLayout`
 - prehung doors and millwork orders — list report — pattern: list report
 - rebar cut and bend list — transaction entry — pattern: transaction entry
 - shop schedule — calendar — pattern: calendar
@@ -945,11 +945,11 @@ Models: `manufacturing.productionRun`; missing *fabOrder*, *trussDesign*, *doorO
 
 ### +medicalRentals
 Runs home medical equipment for patients: prescriptions and certificates of need, rentals billed month by month, deliveries and setup, equipment service and returns. Users: `dmeSupplier`.
-- patient orders — worklist — missing
-- rentals by patient — list report — missing
+- patient orders — worklist — has: `universal.composed.dmePatientOrders`
+- rentals by patient — list report — has: `universal.composed.patientRentals`
 - equipment — list report — has: `common.asset.register`
-- deliveries and setups — calendar — missing
-- monthly rental billing — list report — missing
+- deliveries and setups — calendar — has: `universal.composed.dmeDeliveries`
+- monthly rental billing — list report — has: `universal.composed.rentalBilling`
 - service history — object page — pattern: objectPage (history from `common.asset.assetHistory`)
 
 Models: `common.asset`, `business.invoice`, `industry.healthcare`; missing *patientRental*, *prescriptionOrder*,
@@ -969,11 +969,11 @@ Models: `common.asset`, `common.place`, `common.agreement`, `business.inventory`
 
 ### +brokerTrips
 Runs a medical transport company's broker work: trips imported from brokers, eligibility, the trip log with rider signatures, and billing back to each broker. Users: `nemtProvider`.
-- broker trips — import — missing
-- trips today — worklist — missing
-- trip log — list report — missing
-- rider signatures — form — missing
-- broker billing — list report — missing
+- broker trips — import — has: `universal.composed.brokerTrips`
+- trips today — worklist — has: `universal.composed.tripsToday`
+- trip log — list report — has: `universal.composed.nemtTripLog`
+- rider signatures — form — has: `universal.composed.riderSignature`
+- broker billing — list report — has: `universal.composed.brokerBilling`
 
 Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTrip*, *eligibility*, *tripLog*,
 *riderSignature*, *brokerInvoice*.
@@ -2361,7 +2361,7 @@ gate. Users: `ferryOperator`.
 - fares by passenger, vehicle length and freight — transaction entry — has: `universal.quantity.rateTable`
 - passes and commuter books — list report — has: `business.subscription.subscriptionsList`
 - resident discount with proof of address — create and edit form — pattern: create and edit form
-- pass scans at the gate — mobile task — missing
+- pass scans at the gate — mobile task — has: `universal.composed.passScan`
 - freight and truck reservations — calendar — pattern: calendar
 
 Models: `travel.fare`, `business.subscription`; missing *ferryPass*, *residentDiscount* (sensitive), *vehicleFare*,
@@ -2454,7 +2454,7 @@ Keeps the marketplace safe: reports from buyers and sellers, fraud and counterfe
 warning to a ban, appeals against them, intellectual property takedown notices with counter-notices, and the
 enforcement totals published each year. Users: `marketplaceOperator`.
 - reports and flags to triage — worklist — has: `business.support.caseQueue`
-- fraud and counterfeit signals by account — analytical list — missing
+- fraud and counterfeit signals by account — analytical list — has: `universal.composed.fraudSignals`
 - enforcement action on an account — object page — pattern: object page
 - appeals — kanban — pattern: kanban
 - takedown notice and counter-notice deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`

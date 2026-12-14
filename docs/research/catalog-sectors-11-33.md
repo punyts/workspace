@@ -170,10 +170,10 @@ packaging. Users: vineyardWinery, brewery, craftDistillery.
 
 Screens:
 - vessel map — map — has: `common.place.floorPlan`
-- vessels — card list — missing
+- vessels — card list — has: `universal.composed.cellarVessels`
 - lot — object page — pattern: object page
 - cellar work orders — kanban — has: `industry.manufacturing.productionRun.runBoard`
-- record an operation (transfer, addition, reading) — mobile task — missing
+- record an operation (transfer, addition, reading) — mobile task — has: `universal.composed.cellarOperation`
 - lab readings (Brix, gravity, pH, ABV) — report — has: `science.measurement.seriesTable`
 - fermentation curve — report — has: `science.measurement.liveChart`
 - lot composition — hierarchy — has: `universal.provenance.lineageGraph`
@@ -208,8 +208,8 @@ Screens:
 - formula — object page — pattern: object page
 - formula lines — transaction entry — has: `business.product.billOfMaterials`
 - scale and cost — report — has: `business.pricing.priceSimulator`
-- batch ticket — document view — missing
-- nutrition and label panel — document view — missing
+- batch ticket — document view — has: `universal.composed.batchRecord`
+- nutrition and label panel — document view — has: `universal.composed.nutritionPanel`
 
 Models: `business.product.product`, `business.product.component`, `science.chemistry.compound`; missing *`formula`*,
 *`formulaLine`*, *`batchTicket`*, *`allergen`*, *`nutritionPanel`*, *`ingredientDeclaration`*.
@@ -557,7 +557,7 @@ commercialFishing.
 
 Screens:
 - trips — list report — pattern: list report
-- record catch at sea — mobile task — missing (works offline)
+- record catch at sea — mobile task — has: `universal.composed.catchEntry` (works offline)
 - landings and prices — report — pattern: report
 - crew share settlement — transaction entry — has: `business.payroll.payRunWizard`
 - permits and quota — card list — has: `industry.publicSector.license.licenseList`
@@ -571,7 +571,7 @@ Wells and leases, daily production readings, run tickets, pumper routes and well
 Screens:
 - wells — map — has: `common.asset.assetMap`
 - well — object page — has: `science.earth.borehole.boreholeDetail`
-- pumper route entry — mobile task — missing
+- pumper route entry — mobile task — has: `universal.composed.pumperRoute`
 - production — report — has: `science.earth.station.readingChart`
 - run tickets — list report — pattern: list report
 - regulator production report — document view — pattern: report
@@ -627,11 +627,11 @@ Models: `common.document.document`, `business.support.supportCase` (as a pattern
 Records a cabling job's plant: the runs and their labels per site, the test results that certify each run, and the
 as-built drawings handed to the customer. Users: `cablingContractor`.
 - sites — map — has: `common.place.placeMap`
-- cable runs — list report — missing
-- test results — import — missing (from the cable tester's export)
-- certification report — report — missing
+- cable runs — list report — has: `universal.composed.cableRuns`
+- test results — import — has: `universal.composed.importMapper` (from the cable tester's export)
+- certification report — report — has: `universal.composed.cableCertification`
 - as-built drawings — document view — has: `common.document.library`
-- labels to print — list report — missing
+- labels to print — list report — has: `universal.composed.cableLabels`
 - site network — hierarchy view — has: `universal.relationship.relationshipGraph`
 
 Models: `common.place`, `common.document`, `common.asset`; missing *cableRun*, *testResult*, *termination*,
@@ -644,9 +644,9 @@ returns and repairs, and the certifications each product holds. Users: `electron
 - unit page — object page — pattern: objectPage (history from `common.asset.assetHistory`)
 - bill of materials — master-detail — has: `business.product.billOfMaterials`
 - returns and repairs — worklist — has: `business.support.caseQueue`
-- firmware releases — list report — missing
-- certifications — list report — missing
-- component obsolescence — analytical list — missing
+- firmware releases — list report — has: `universal.composed.firmwareReleases`
+- certifications — list report — has: `universal.composed.deviceCertifications`
+- component obsolescence — analytical list — has: `universal.composed.componentObsolescence`
 
 Models: `common.asset`, `business.product` (component as BOM), `business.support`; missing *serialUnit*,
 *firmwareRelease*, *testRecord*, *rma*, *productCertification*, *componentLifecycle*.
@@ -657,9 +657,9 @@ the reliability measures reported to the board or commission. Users: `electricCo
 - outage map — map — has: `common.place.placeMap`
 - outage calls — worklist — has: `business.support.caseQueue`
 - restoration jobs — kanban — has: `business.workEffort.taskBoard`
-- crews on call — calendar — missing
+- crews on call — calendar — has: `universal.composed.crewsOnCall`
 - feeders and devices — hierarchy view — has: `universal.relationship.relationshipGraph`
-- reliability (SAIDI, SAIFI) — overview — missing
+- reliability (SAIDI, SAIFI) — overview — has: `universal.composed.reliabilityIndices`
 
 Models: `common.place`, `common.asset`, `business.workEffort`, `business.support`; missing *outage*, *outageCall*,
 *restorationJob*, *feeder*.
@@ -670,9 +670,9 @@ materials, factory and site acceptance tests, and the punch list at commissionin
 `panelBuilder`, `specialtyVehicleBuilder`, `contractAssembler`, `productManufacturer`.
 - drawings — document view — has: `common.document.library`
 - revision compare — document view — has: `common.document.compare`
-- engineering changes — kanban — missing
+- engineering changes — kanban — has: `universal.composed.engineeringChanges`
 - bill of materials — master-detail — has: `business.product.billOfMaterials`
-- acceptance tests — task list — missing
+- acceptance tests — task list — has: `universal.composed.acceptanceTests`
 - commissioning punch list — task list — has: `business.workEffort.taskBoard`
 
 Models: `common.document`, `business.product` (component as BOM), `business.workEffort`; missing *engineeringChange*,
@@ -685,10 +685,10 @@ floor, serial or hull numbers and certificates of origin, dealer orders and warr
 - configure a build — wizard — has: `universal.composed.wizard`
 - options and rules — master-detail — has: `business.product.variantMatrix`
 - build orders — kanban — has: `business.order.ordersBoard`
-- build sheet — document view — missing
+- build sheet — document view — has: `universal.composed.buildSheet`
 - units and certificates — list report — has: `common.asset.register`
-- dealer orders — list report — missing
-- warranty registrations — list report — missing
+- dealer orders — list report — has: `universal.composed.dealerOrders`
+- warranty registrations — list report — has: `universal.composed.warrantyRegistrations`
 
 Models: `business.product`, `business.order`, `common.asset`; missing *buildSheet*, *optionRule*, *hullOrVin*,
 *originCertificate*, *dealer*, *warrantyRegistration*.
@@ -759,7 +759,7 @@ effective dates, product compliance declarations (RoHS, REACH, UL, Prop 65, coun
 Users: `electronicsMaker`, `machineryBuilder`, `specialtyVehicleBuilder`, `productManufacturer`, `apparelMaker`.
 - new product introductions by stage gate — kanban — pattern: kanban
 - item revisions with effective dates — list report — pattern: list report
-- compliance declarations by product — matrix — missing
+- compliance declarations by product — matrix — has: `universal.composed.complianceDeclarations`
 - product labels — document view — pattern: document view
 
 Models: `business.product`, `common.document`; missing *productProject*, *stageGate*, *productRevision*,
@@ -771,8 +771,8 @@ or shot count against its life, and its maintenance. Users: `plasticsMolder`, `f
 - tools — list report — has: `common.asset.register`
 - tool page — object page — pattern: objectPage (history from `common.asset.assetHistory`)
 - tool locations — list report — has: `common.place.floorPlan`
-- maintenance due — worklist — missing
-- cycle counts — analytical list — missing
+- maintenance due — worklist — has: `universal.composed.maintenanceCalendar`
+- cycle counts — analytical list — has: `universal.composed.moldCycles`
 
 Models: `common.asset`, `common.place`; missing *tool*, *toolOwner*, *cycleCount*, *toolMaintenance*.
 
@@ -780,10 +780,10 @@ Models: `common.asset`, `common.place`; missing *tool*, *toolOwner*, *cycleCount
 Records a foundry's heats: the charge, the chemistry before the pour, pour temperatures, test bars and the material
 certificates sent with castings. Users: `foundry`.
 - heats — list report — has: `industry.manufacturing.productionRun.runList`
-- heat entry — transaction entry — missing
+- heat entry — transaction entry — has: `universal.composed.heatEntry`
 - chemistry trend — analytical list — has: `industry.manufacturing.qualityInspection.controlChart`
 - test bars — list report — has: `industry.manufacturing.qualityInspection.resultList`
-- material certificates — document view — missing
+- material certificates — document view — has: `universal.composed.conformanceCertificate`
 
 Models: `manufacturing.productionRun`, `manufacturing.qualityInspection`, `science.sample`; missing *heat*,
 *chargeLine*, *chemistryResult*, *testBar*, *materialCert*.
@@ -792,9 +792,9 @@ Models: `manufacturing.productionRun`, `manufacturing.qualityInspection`, `scien
 Runs a countertop fabricator's yard and jobs: slabs by lot with photos, slabs held for customers, remnants, templating
 visits, layouts and the install schedule. Users: `countertopFabricator`.
 - slabs — card list — has: `business.product.catalogGrid`
-- slab holds — list report — missing
+- slab holds — list report — has: `universal.composed.slabHolds`
 - remnants — list report — has: `business.inventory.stockList`
-- templating and installs — calendar — missing
+- templating and installs — calendar — has: `universal.composed.templateInstalls`
 - jobs — kanban — has: `business.workEffort.taskBoard`
 - layout — document view — has: `common.document.library`
 
@@ -807,9 +807,9 @@ sent with each order. Users: `sawmill`.
 - log decks — list report — has: `business.inventory.stockList`
 - sawing runs — list report — has: `industry.manufacturing.productionRun.runList`
 - kiln charges — kanban — has: `industry.manufacturing.productionRun.runBoard`
-- grade tally — transaction entry — missing
-- tally sheet — document view — missing
-- yield by species — analytical list — missing
+- grade tally — transaction entry — has: `universal.composed.gradeTally`
+- tally sheet — document view — has: `universal.composed.lumberTallySheet`
+- yield by species — analytical list — has: `universal.composed.speciesYield`
 
 Models: `business.inventory`, `manufacturing.productionRun`; missing *logDeck*, *kilnCharge*, *lumberTally*, *grade*.
 
@@ -831,11 +831,11 @@ Models: `business.workEffort`, `common.place`, `common.agreement`; missing *crew
 Keeps the inspections the fire code requires: each protected system and its inspection intervals, inspection reports with deficiencies, repair quotes, and reports sent to the fire authority. Users: `fireProtection`, `alarmCompany`.
 - protected sites — map — has: `common.place.placeMap`
 - systems — list report — has: `common.asset.register`
-- inspections due — worklist — missing
-- inspection report — form — missing
-- deficiencies — kanban — missing
+- inspections due — worklist — has: `universal.composed.inspectionsDue`
+- inspection report — form — has: `universal.composed.fireInspectionReport`
+- deficiencies — kanban — has: `universal.composed.fireDeficiencies`
 - repair quotes — list report — has: `business.procurement.quoteComparison`
-- authority submissions — list report — missing
+- authority submissions — list report — has: `universal.composed.authoritySubmissions`
 
 Models: `common.asset`, `common.place`, `business.workEffort`; missing *protectedSystem*, *inspectionSchedule*,
 *inspectionReport*, *deficiency*, *ahjSubmission*.
@@ -845,21 +845,21 @@ Takes land to finished lots: tracts, approvals and their conditions, development
 - tracts and lots — map — has: `common.place.placeMap`
 - approvals — kanban — has: `industry.publicSector.permit.permitBoard`
 - development phases — gantt — has: `business.workEffort.gantt`
-- lots — list report — missing
-- lot takedowns — list report — missing
-- bonds and releases — list report — missing
+- lots — list report — has: `universal.composed.developmentLots`
+- lot takedowns — list report — has: `universal.composed.lotTakedowns`
+- bonds and releases — list report — has: `universal.composed.bondReleases`
 
 Models: `common.place`, `business.project`, `common.agreement`; missing *tract*, *lot*, *entitlement*, *developmentPhase*,
 *lotTakedown*, *bondRelease*.
 
 ### +labCases
 Runs a dental lab's cases: intake from the dentist's prescription and scans, due dates, the case through each department, remakes, and invoices per case. Users: `dentalLab`.
-- case intake — form — missing
+- case intake — form — has: `universal.composed.labCaseIntake`
 - cases by due date — kanban — has: `industry.manufacturing.productionRun.runBoard`
 - case page — object page — pattern: objectPage
 - scan files — document view — has: `common.document.library`
 - remakes — analytical list — has: `industry.manufacturing.qualityInspection.nonconformanceBoard`
-- dentist accounts — list report — missing
+- dentist accounts — list report — has: `universal.composed.dentistAccounts`
 
 Models: `manufacturing.productionRun`, `manufacturing.qualityInspection`, `common.document`; missing *labCase*,
 *labPrescription*, *shade*, *scanFile*, *remake*.
@@ -1013,7 +1013,7 @@ size run, the bill of fabric, trims and labels, proto, fit and pre-production sa
 per style. Users: `apparelMaker`.
 - styles by season — list report — has: `business.product.productList`
 - tech pack (flats, measurements, construction) — document view — pattern: document view
-- points of measure and grade rules — transaction entry — missing
+- points of measure and grade rules — transaction entry — has: `universal.composed.pointsOfMeasure`
 - fabric and trim bill of materials — hierarchy view — has: `business.product.billOfMaterials`
 - samples and fit comments — kanban — pattern: kanban
 - style costing — analytical list — pattern: analytical list
@@ -1083,7 +1083,7 @@ release reports, and methane leak surveys with their repairs. Users: `oilGasOper
 - idle wells and plugging bonds — list report — pattern: list report
 - produced water hauled and disposed — transaction entry — pattern: transaction entry
 - spills and releases — list report — pattern: list report
-- leak survey findings and repairs — mobile task — missing
+- leak survey findings and repairs — mobile task — has: `universal.composed.leakSurvey`
 
 Models: `common.asset`, `science.measurement`, `industry.publicSector.permit.permitApplication`; missing *wellPermit*,
 *wellTest*, *pluggingBond*, *waterHaul*, *releaseReport*, *leakSurvey*.
@@ -1843,7 +1843,7 @@ calculations sent to the fire authority and the insurer for plan review, revised
 `fireProtection`.
 - water supply flow test — create and edit form — pattern: create and edit form
 - hazard classification by area — list report — pattern: list report
-- sprinkler layout on the building plan — drawing — missing
+- sprinkler layout on the building plan — drawing — has: `universal.composed.sprinklerLayout`
 - hydraulic calculation report — report — pattern: report
 - plan review submissions and comments — kanban — has: `universal.status.statusBoard`
 

@@ -279,11 +279,11 @@ living, incidents, assessments, service-level charges. Users: assistedLiving, nu
 - census and beds — kanban — has: industry.hospitality.room.housekeepingBoard (a bed board variant: missing)
 - resident list — list report — has: industry.healthcare.patient.patientList
 - resident — object page — has: industry.healthcare.patient.patientChart
-- medication pass (eMAR) — mobile task — missing
+- medication pass (eMAR) — mobile task — has: `universal.composed.treatmentSheet`
 - ADL charting — mobile task — pattern: mobile task
 - incidents — list report — pattern: list report
 - daily attendance (adult day) — task list — has: industry.education.enrolment.takeAttendance
-- MDS assessment (nursing home) — wizard — missing
+- MDS assessment (nursing home) — wizard — has: `universal.composed.mdsAssessment`
 - monthly charges — transaction entry — has: industry.hospitality.stay.folio
 Models: existing `industry.healthcare.patient.patient`, `industry.healthcare.carePlan.*`, `industry.hospitality.room.room`,
 `industry.hospitality.stay.folioCharge`; missing resident (or a patient role), bed, admission, discharge,
@@ -293,7 +293,7 @@ medicationAdministration, adlRecord, incident (common.compliance), mdsAssessment
 Specimen to report: orders from clients, accessioning, specimen tracking, results by instrument, QC, reports and
 corrected reports. Users: medicalLab (the research lab's `bench` app is its research counterpart).
 - order intake — transaction entry — pattern: transaction entry
-- accessioning — mobile task — missing
+- accessioning — mobile task — has: `universal.composed.specimenAccession`
 - specimen tracking — list report — pattern: list report
 - result entry and review — worklist — pattern: worklist
 - QC chart — analytical list — has: industry.manufacturing.qualityInspection.controlChart
@@ -445,7 +445,7 @@ Models: existing `industry.education.course.course`, `industry.education.grade.a
 A child care center or home daycare: check-in and out with authorized pickup, ratios by room, daily reports to parents,
 meals for CACFP, immunization and allergy records, subsidy authorizations and tuition billing. Users: childCare (daycare,
 preschool, after-school).
-- sign in and out — mobile task — missing (signature and pickup check)
+- sign in and out — mobile task — has: `universal.composed.childSignOut` (signature and pickup check)
 - rooms and ratios — overview — pattern: overview
 - children — list report — has: industry.education.student.studentList
 - child — object page — has: industry.education.student.studentProfile
@@ -484,22 +484,22 @@ donationReceipt (in-kind by weight), partnerAgency, agencyOrder, clientVisit, te
 ### +kitting
 Runs a contract packager's jobs: each client's kits and their bills of materials, the client's materials on hand,
 pack jobs on the lines, labour against standards and the per-unit charges billed. Users: `contractPackager`.
-- clients — list report — missing
+- clients — list report — has: `universal.composed.packagingClients`
 - kit bills of materials — master-detail — has: `business.product.billOfMaterials`
 - client materials — list report — has: `business.inventory.stockList`
 - pack jobs — kanban — has: `industry.manufacturing.productionRun.runBoard`
-- labour against standard — analytical list — missing
-- unit charges — list report — missing
+- labour against standard — analytical list — has: `universal.composed.laborStandard`
+- unit charges — list report — has: `universal.composed.unitCharges`
 
 Models: `business.product`, `business.inventory`, `manufacturing.productionRun`; missing client, clientMaterial,
 kitBom, packJob, unitCharge, labourStandard.
 
 ### +alarmMonitoring
 Monitors alarm systems: monitored accounts with zones and call lists, the signal queue, calls to the owner and dispatch to police or fire, false-alarm permits and monitoring contracts. Users: `alarmCompany`.
-- signal queue — worklist — missing
+- signal queue — worklist — has: `universal.composed.signalQueue`
 - account page — object page — pattern: objectPage
 - zones and devices — list report — has: `common.asset.register`
-- call lists — list report — missing
+- call lists — list report — has: `universal.composed.alarmCallList`
 - monitored sites — map — has: `common.place.placeMap`
 - alarm permits — list report — has: `industry.publicSector.license.licenseList`
 - monitoring contracts — list report — has: `business.subscription.subscriptionsList`
@@ -509,12 +509,12 @@ alarmPermit, callList.
 
 ### +debtCollection
 Works a collection agency's placements: accounts placed by each creditor, contact attempts within the allowed limits, disputes and validation notices, payment plans and remittances to creditors. Users: `collectionAgency`.
-- placements — import — missing
-- accounts to work — worklist — missing
+- placements — import — has: `universal.composed.placements`
+- accounts to work — worklist — has: `universal.composed.accountsToWork`
 - account page — object page — pattern: objectPage
-- disputes and validation — kanban — missing
-- payment plans — list report — missing
-- remittances by creditor — report — missing
+- disputes and validation — kanban — has: `universal.composed.collectionDisputes`
+- payment plans — list report — has: `universal.composed.paymentPlans`
+- remittances by creditor — report — has: `universal.composed.creditorRemittances`
 
 Models: `business.customerRelationship`, `business.payment`, `common.agreement`; missing placement, debtorAccount,
 contactAttempt, dispute, paymentPlan, remittance.
@@ -548,7 +548,7 @@ Winter work: snow events with the depth that triggers callouts, site priority li
 season, salt and ice melt by site, and time-stamped photos kept as evidence. Users: `landscaping`.
 - snow events and callouts — list report — pattern: list report
 - site priority list — list report — pattern: list report
-- service with time-stamped photos — mobile task — missing
+- service with time-stamped photos — mobile task — has: `universal.composed.visitProof`
 - salt and ice melt by site — report — pattern: report
 - snow billing (push, inch, season) — report — pattern: report
 
@@ -558,7 +558,7 @@ Models: missing *snowEvent*, *snowSite*, *snowService*, *saltUsage*, *snowRate*.
 What each property costs to keep: budgeted against actual hours per property and visit, the daily crew sheet with
 equipment and truck loadouts, and H-2B seasonal worker petitions, dates and housing. Users: `landscaping`,
 `treeService`.
-- budget against actual hours by property — analytical list — missing
+- budget against actual hours by property — analytical list — has: `universal.composed.crewBudget`
 - daily crew sheet — transaction entry — pattern: transaction entry
 - truck and trailer loadouts — task list — pattern: task list
 - H-2B workers, petitions and dates — list report — pattern: list report
@@ -575,7 +575,7 @@ winterizations, plant warranty replacements, and a tree inventory with arborist 
 - backflow test reports — document view — pattern: document view
 - start-ups and winterizations — calendar — pattern: calendar
 - plant warranty replacements — worklist — pattern: worklist
-- tree inventory — map — missing
+- tree inventory — map — has: `universal.composed.treeInventory`
 - tree removal permits — list report — pattern: list report
 
 Models: `common.asset`, `common.place`; missing *irrigationSystem*, *irrigationZone*, *backflowTest*,
@@ -585,7 +585,7 @@ Models: `common.asset`, `common.place`; missing *irrigationSystem*, *irrigationZ
 Properties priced from their measurements: turf area, bed area and edging length on a map, multi-site accounts for
 property managers and HOAs, enhancement proposals from site walks, and customer approvals in a portal. Users:
 `landscaping`.
-- measure a property on a map — map — missing
+- measure a property on a map — map — has: `universal.composed.propertyMeasure`
 - multi-site accounts — list report — has: `business.customerRelationship.customerOverview`
 - site walk and enhancements — mobile task — pattern: mobile task
 - approvals in the portal — worklist — has: `universal.rule.approvalInbox`
@@ -599,7 +599,7 @@ Users: `cleaningService`.
 - instant quote by home size — wizard — pattern: wizard
 - recurring plans and regular cleaners — list report — pattern: list report
 - skip or reschedule a visit — create and edit form — pattern: create and edit form
-- home access notes (keys, codes, pets) — object page — missing
+- home access notes (keys, codes, pets) — object page — has: `universal.composed.homeAccessNotes`
 
 Models: `common.place`, `business.subscription`; missing *homeQuote*, *recurringPlan*, *visitSkip*, *homeAccess*
 (sensitive).
@@ -607,7 +607,7 @@ Models: `common.place`, `business.subscription`; missing *homeQuote*, *recurring
 ### +visitQuality
 Each visit checked: room-by-room checklists, before and after photos, supervisor inspections with scores, re-clean
 requests and customer ratings. Users: `cleaningService`.
-- room-by-room checklist — mobile task — missing
+- room-by-room checklist — mobile task — has: `universal.composed.roomChecklist`
 - before and after photos — gallery — pattern: gallery
 - supervisor inspections — checklist — pattern: checklist
 - re-clean requests — worklist — pattern: worklist
@@ -620,7 +620,7 @@ Commercial cleaning: the scope of work by area and frequency, bids priced from p
 billing, night crews with building access and alarm codes, and consumables restocked per building and billed. Users:
 `cleaningService`.
 - scope of work by area and frequency — master-detail — pattern: master-detail
-- bid from production rates — transaction entry — missing
+- bid from production rates — transaction entry — has: `universal.composed.janitorialBid`
 - monthly contract billing — list report — pattern: list report
 - buildings, access and alarm codes — object page — pattern: object page
 - night crew schedule — calendar — pattern: calendar
@@ -635,7 +635,7 @@ and matching cleaners to clients, and background checks and bonding. Users: `cle
 - pay rules by cleaner — list report — pattern: list report
 - drive time between visits — report — pattern: report
 - tip pool — report — pattern: report
-- availability and client matching — calendar — missing
+- availability and client matching — calendar — has: `universal.composed.cleanerMatching`
 - background checks and bonding — list report — pattern: list report
 
 Models: `business.payroll`; missing *cleanerPayRule*, *driveTime*, *tipPool*, *cleanerAvailability*,
@@ -648,7 +648,7 @@ reports and linens. Users: `cleaningService`.
 - carpet job by room and area — transaction entry — pattern: transaction entry
 - window job by panes, height and lift — transaction entry — pattern: transaction entry
 - post-construction and move-out cleans — list report — pattern: list report
-- vacation rental turnovers from the host's calendar — calendar — missing
+- vacation rental turnovers from the host's calendar — calendar — has: `universal.composed.rentalTurnovers`
 - turnover damage reports and linens — mobile task — pattern: mobile task
 
 Models: missing *carpetJob*, *windowJob*, *calendarFeed*, *turnover*, *damageReport*, *linenCount*.
@@ -678,7 +678,7 @@ Models: `business.subscription`; missing *pestProgram*, *programVisit*, *reservi
 Termites from inspection to bond: the inspection with a graph of the structure, the wood-destroying insect report for
 home sales (NPMA-33), the termite bond with annual renewals and retreat or repair terms, treatment records and claims
 under the bond. Users: `pestControl`.
-- termite inspection with a graph — drawing — missing
+- termite inspection with a graph — drawing — has: `universal.composed.termiteGraph`
 - wood-destroying insect report (NPMA-33) — document view — pattern: document view
 - termite bonds and renewals — list report — pattern: list report
 - treatment record (gallons, linear feet, stations) — transaction entry — pattern: transaction entry
@@ -691,7 +691,7 @@ Models: `common.agreement`; missing *termiteInspection*, *structureGraph*, *wdiR
 Commercial integrated pest management: a device map per site, barcode scans of each device, activity by device over
 time, the client's pest sighting log, sanitation and exclusion recommendations, and audit-ready records for food plants
 and restaurants. Users: `pestControl`.
-- device map by site — drawing — missing
+- device map by site — drawing — has: `universal.composed.deviceMap`
 - scan and check a device — mobile task — pattern: mobile task
 - activity by device — analytical list — pattern: analytical list
 - pest sighting log — list report — pattern: list report
@@ -707,14 +707,14 @@ and exclusion repairs, and fumigation with its fumigant management plan and clea
 - heat treatment record and follow-ups — transaction entry — pattern: transaction entry
 - wildlife trapping and permits — list report — pattern: list report
 - exclusion repairs — worklist — pattern: worklist
-- fumigant management plan and clearance — document view — missing
+- fumigant management plan and clearance — document view — has: `universal.composed.fumigationPlan`
 
 Models: missing *heatTreatment*, *wildlifeTrap*, *wildlifePermit*, *exclusionRepair*, *fumigationPlan*.
 
 ### +pestSales
 Selling service: reps with territories and commissions, inspections measured in linear and square feet turned into
 proposals, and proposals with program options. Users: `pestControl`.
-- sales reps and territories — map — missing
+- sales reps and territories — map — has: `universal.composed.salesTerritories`
 - rep commissions — report — pattern: report
 - measured inspection — mobile task — pattern: mobile task
 - proposal with program options — document view — pattern: document view
@@ -736,8 +736,8 @@ Models: `business.inventory`; missing *ceCredit*, *truckStock*, *tankMix*, *rupP
 The water at each visit: readings of chlorine, pH, alkalinity, saturation index, cyanuric acid, salt and temperature,
 a dosing calculator that turns readings into chemical amounts, the trend by pool, chemicals billed per visit or included,
 and green-to-clean recoveries. Users: `poolService`.
-- water readings at a visit — mobile task — missing
-- dosing calculator — calculator — missing
+- water readings at a visit — mobile task — has: `universal.composed.waterReadings`
+- dosing calculator — calculator — has: `universal.composed.dosingCalculator`
 - readings by pool over time — analytical list — pattern: analytical list
 - chemicals billed or included — report — pattern: report
 - green-to-clean recoveries — worklist — pattern: worklist
@@ -782,7 +782,7 @@ Models: `business.workEffort`; missing *seasonalService*, *coverInstall*, *leakD
 Pools at hotels, HOAs and apartments: the health department log with readings several times a day, pool operator
 certificates, drain cover compliance, closures for contamination incidents, and inspection reports. Users:
 `poolService`.
-- health department log — transaction entry — missing
+- health department log — transaction entry — has: `universal.composed.poolHealthLog`
 - pool operator certificates — list report — has: `industry.publicSector.license.licenseList`
 - drain cover compliance (VGB) — list report — pattern: list report
 - closures and incidents — worklist — pattern: worklist
@@ -795,7 +795,7 @@ Models: `common.compliance`; missing *healthLogEntry*, *operatorCertificate*, *d
 Techs and the routes they run: pay per pool or per route, chemical use by tech against what was billed, and routes
 bought and sold by price per account. Users: `poolService`.
 - tech pay per pool or route — report — pattern: report
-- chemical use by tech against billed — analytical list — missing
+- chemical use by tech against billed — analytical list — has: `universal.composed.chemicalUse`
 - route sales and purchases — list report — pattern: list report
 - route valuation — create and edit form — has: `business.pricing.priceSimulator`
 
@@ -1140,7 +1140,7 @@ checked against active accounts. Users: `alarmCompany`.
 - cancellations and reasons — worklist — pattern: worklist
 - attrition by month — report — pattern: report
 - account purchases and takeovers — list report — pattern: list report
-- central station invoice against accounts — analytical list — missing
+- central station invoice against accounts — analytical list — has: `universal.composed.centralStationInvoice`
 
 Models: `business.subscription`, `common.agreement`; missing *rmrAccount*, *cancellation*, *accountPurchase*,
 *stationInvoice*.
@@ -2057,7 +2057,7 @@ Models: `common.place`, `common.asset`; missing *treeRecord*, *riskAssessment*, 
 Removal and pruning jobs: the job plan with the rigging, crane lift and drop zone, hazards such as power lines with
 utility clearance requests, removal permits from the town, the crew's job briefing, stump grinding after, and wood and
 chips hauled or sold. Users: `treeService`.
-- job plan with rigging and drop zone — drawing — missing
+- job plan with rigging and drop zone — drawing — has: `universal.composed.removalPlan`
 - crane lifts and utility clearances — worklist — pattern: worklist
 - removal permits by town — list report — has: `industry.publicSector.permit.applicationList`
 - crew job briefing and hazards — checklist — pattern: checklist
@@ -2275,7 +2275,7 @@ stop scanned, collection supplies ordered, results sent through each practice's 
 for tests not billed to insurance. Users: `medicalLab`.
 - client account with test menu and prices — object page — pattern: object page
 - courier route — map — has: `industry.travel.route.routeMap`
-- pickups scanned at each stop — mobile task — missing
+- pickups scanned at each stop — mobile task — has: `universal.composed.driverRoute`
 - collection supply orders — kanban — has: `business.order.ordersBoard`
 - result delivery by interface and portal — list report — pattern: list report
 - monthly client bill — document view — has: `business.invoice.statement`
@@ -2438,7 +2438,7 @@ The acupuncturist's chart: the intake with the traditional diagnosis from tongue
 visit on a body chart, needles placed and removed counted, cupping, moxibustion and electroacupuncture settings, and the
 treatment plan with its visit count and outcome score. Users: `acupunctureClinic`.
 - traditional intake with tongue and pulse — create and edit form — pattern: create and edit form
-- points on a body chart — drawing — missing
+- points on a body chart — drawing — has: `universal.composed.acupuncturePoints`
 - needle count placed and removed — checklist — pattern: checklist
 - adjunct therapies and settings — create and edit form — pattern: create and edit form
 - treatment plan and outcome scores — analytical list — has: `science.measurement.seriesTable`
@@ -2463,7 +2463,7 @@ Massage as treatment: the physician's prescription for massage therapy, SOAP not
 body diagram, auto accident and workers' compensation cases with the adjuster and the attorney's lien, and visits left
 on the prescription. Users: `acupunctureClinic`.
 - massage prescriptions and visits left — list report — pattern: list report
-- SOAP note with a body diagram — create and edit form — missing
+- SOAP note with a body diagram — create and edit form — has: `universal.composed.soapBodyNote`
 - injury cases with adjuster and attorney — master-detail — pattern: master-detail
 - attorney liens and letters of protection — list report — has: `common.agreement.agreementsList`
 - case records sent to the insurer — document view — has: `universal.docs.report`
@@ -2551,7 +2551,7 @@ A treatment cycle from plan to result: the IUI, IVF or frozen transfer protocol,
 visits with follicle sizes and estradiol each morning, dose changes and the trigger called to the patient, retrieval and
 transfer scheduled, and the pregnancy test. Users: `fertilityClinic`.
 - cycle calendar by protocol — calendar — has: `common.event.eventCalendar`
-- monitoring visit with follicle sizes and hormone levels — transaction entry — missing
+- monitoring visit with follicle sizes and hormone levels — transaction entry — has: `universal.composed.follicleMonitoring`
 - follicle growth by day — analytical list — has: `science.measurement.liveChart`
 - dose changes and trigger instructions — worklist — pattern: worklist
 - retrievals and transfers by day — list report — pattern: list report
@@ -2566,7 +2566,7 @@ IVF or ICSI, embryo grades by day, biopsies sent for genetic testing, every step
 incubator readings. Users: `fertilityClinic`.
 - oocytes and embryos by patient and day — master-detail — has: `science.sample.lineageTree`
 - embryo grading by day — transaction entry — pattern: transaction entry
-- witness checks at each step — checklist — missing
+- witness checks at each step — checklist — has: `universal.composed.witnessChecks`
 - biopsies sent for genetic testing and results — worklist — has: `science.assay.resultsTable`
 - semen analyses — list report — pattern: list report
 - incubator gas and temperature readings — analytical list — has: `science.measurement.seriesTable`

@@ -409,7 +409,7 @@ Tee times with players, carts and rates, member and guest rules, outings and rou
 Users: golfCourse, resort (and municipal courses run by a parksDepartment).
 
 Screens:
-- tee sheet for a day — calendar — missing (a slot grid by interval and course)
+- tee sheet for a day — calendar — has: `universal.composed.teeSheet` (a slot grid by interval and course)
 - book a tee time (public) — booking — has: universal.screen.booking
 - check-in at the pro shop — register — pattern: register
 - rounds played — analytical list — pattern: analytical list
@@ -444,7 +444,7 @@ Screens:
 - opportunities — card list — has: universal.collection.cardList
 - volunteers — list report — has: common.party.directory
 - shift sign-up — booking — has: universal.screen.booking
-- shift roster — calendar — missing (needs the `business.scheduling` resource calendar)
+- shift roster — calendar — has: `universal.composed.shiftRoster` (needs the `business.scheduling` resource calendar)
 - hours log and approval — worklist — has: universal.rule.approvalInbox
 - volunteer — object page — has: common.party.personProfile
 
@@ -484,7 +484,7 @@ practice, cohorts and peer mentors, and field days and workshops with registrati
 - enrolled farms and acres — list report — pattern: list report
 - farms on a map — map — has: `industry.agriculture.field.fieldMap`
 - farm visit notes — mobile task — pattern: mobile task
-- transition plan by practice (cover crops, no-till, grazing, compost) — object page — missing
+- transition plan by practice (cover crops, no-till, grazing, compost) — object page — has: `universal.composed.transitionPlan`
 - cohorts and peer mentors — card list — pattern: card list
 - field days and workshops — calendar — pattern: calendar
 - workshop registration — create and edit form — pattern: create and edit form
@@ -496,11 +496,11 @@ Models: `common.party`, `common.event`; missing *enrolledFarm*, *farmVisit*, *tr
 Measuring the land over years: soil carbon samples by depth with bulk density, infiltration and biology tests,
 monitoring sites with photo points, biodiversity surveys, and each farm's baseline against its re-sampling. Users:
 regenAgNonprofit.
-- soil carbon samples by depth — transaction entry — missing
+- soil carbon samples by depth — transaction entry — has: `universal.composed.soilCarbonSamples`
 - infiltration and biology tests — list report — pattern: list report
-- monitoring sites with photo points — map — missing
+- monitoring sites with photo points — map — has: `universal.composed.photoPoints`
 - biodiversity surveys (birds, pollinators, plants) — transaction entry — pattern: transaction entry
-- baseline against re-sampling by farm — analytical list — missing
+- baseline against re-sampling by farm — analytical list — has: `universal.composed.soilBaseline`
 - lab results — list report — has: `industry.agriculture.field.soilChart`
 
 Models: `industry.agriculture.field.soilSample`; missing *soilCarbonSample*, *infiltrationTest*, *monitoringSite*,
@@ -528,7 +528,7 @@ ecosystem service credits measured, reported and verified with buyer payments sh
 report. Users: regenAgNonprofit.
 - practice adoption across acres — report — pattern: report
 - outcome verification by farm — checklist — pattern: checklist
-- credit batches (MRV) — list report — missing
+- credit batches (MRV) — list report — has: `universal.composed.creditBatches`
 - credit buyers and payments shared to farmers — list report — pattern: list report
 - impact report — document view — has: `universal.docs.report`
 
@@ -540,7 +540,7 @@ farmland leased to new farmers, the CSA and farm stand, plant sales and a seed l
 Users: regenAgNonprofit.
 - conservation easements — list report — pattern: list report
 - easement monitoring visits — mobile task — pattern: mobile task
-- incubator plots and farmland leases — map — missing
+- incubator plots and farmland leases — map — has: `universal.composed.landLeases`
 - seed library — list report — pattern: list report
 - earned income and UBIT — report — pattern: report
 
@@ -555,7 +555,7 @@ Users: religiousCongregation.
 Screens:
 - directory — list report — has: common.party.directory
 - household — object page — has: common.party.personProfile (as a start)
-- child check-in kiosk — mobile task — missing (label printing and security codes)
+- child check-in kiosk — mobile task — has: `universal.composed.childCheckIn` (label printing and security codes)
 - attendance by service — analytical list — pattern: analytical list
 - small groups — card list — has: universal.collection.cardList
 - service plan and rota — calendar — has: common.event.agenda (as a start)
