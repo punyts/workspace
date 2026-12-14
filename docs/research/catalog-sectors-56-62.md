@@ -267,7 +267,7 @@ the home), care tasks, visit notes, assessments, caregiver matching. Users: home
 - care plan — object page — has: industry.healthcare.carePlan.carePlanDetail
 - care tasks — kanban — has: industry.healthcare.carePlan.activityBoard
 - EVV exceptions — worklist — pattern: worklist
-- OASIS assessment (home health) — wizard — missing
+- OASIS assessment (home health) — wizard — has: `universal.composed.oasisAssessment`
 Models: existing `industry.healthcare.carePlan.*`, `business.humanResources.employee`, `business.workEffort.timeEntry`;
 missing visit with EVV fields (location, method, exception), careTask, caregiverMatch, oasisAssessment, episode,
 benefitPeriod, idtMeeting (hospice).

@@ -471,9 +471,9 @@ Users: machineShop, furnitureMaker, printShop, `countertopFabricator`, `electron
 
 Screens:
 - floor status — overview — has: `industry.manufacturing.workCenter.floorStatus`
-- my jobs at this machine — mobile task — missing
+- my jobs at this machine — mobile task — has: `universal.composed.machineJobs`
 - operation sequence — report — has: `industry.manufacturing.routing.operationSequence`
-- job traveler — document view — missing
+- job traveler — document view — has: `universal.composed.jobTraveler`
 - downtime — list report — pattern: list report
 
 Models: `manufacturing.workCenter.downtimeEvent`, `manufacturing.productionRun.productionOutput`,
@@ -491,7 +491,7 @@ Screens:
 - nonconformances — kanban — has: `industry.manufacturing.qualityInspection.nonconformanceBoard`
 - nonconformance — object page — has: `industry.manufacturing.qualityInspection.nonconformanceDetail`
 - gauge calibration — list report — has: `science.measurement.calibrationLog`
-- certificate of conformance — document view — missing
+- certificate of conformance — document view — has: `universal.composed.conformanceCertificate`
 
 Models: `manufacturing.qualityInspection.inspectionPlan`, `inspectionResult`, `nonconformance`,
 `science.measurement.calibration`, `science.instrument.instrument`; missing *`correctiveAction`*, *`firstArticle`*,
@@ -702,7 +702,7 @@ parts for maintenance, and overall equipment effectiveness from availability, pe
 - maintenance work requests — kanban — pattern: kanban
 - maintenance work order — mobile task — pattern: mobile task
 - spare parts — list report — pattern: list report
-- OEE by machine — dashboard — missing
+- OEE by machine — dashboard — has: `universal.composed.oeeBoard`
 
 Models: `common.asset`, `manufacturing.workCenter` (downtimeEvent); missing *maintenancePlan*, *maintenanceRequest*,
 *maintenanceOrder*, *sparePart*, *oeeReading*.
@@ -713,7 +713,7 @@ work order, work in progress value, overhead absorbed by machine or labour hour,
 `machineShop`, `foodManufacturer`, `electronicsMaker`, `machineryBuilder`, `panelBuilder`, `specialtyVehicleBuilder`,
 `furnitureMaker`, `plasticsMolder`, `foundry`, `productManufacturer`, `supplementMaker`, `beverageBottler`,
 `coffeeRoaster`, `millworkShop`.
-- standard cost roll-up — hierarchy — missing
+- standard cost roll-up — hierarchy — has: `universal.composed.costRollup`
 - variances by work order — analytical list — pattern: analytical list
 - work in progress value — report — pattern: report
 - overhead rates by work center — list report — pattern: list report
@@ -734,7 +734,7 @@ training matrix. Users: `machineShop`, `foodManufacturer`, `electronicsMaker`, `
 - customer complaints and returns — worklist — pattern: worklist
 - controlled documents — library — has: `common.document.library`
 - internal audits — checklist — pattern: checklist
-- training matrix — matrix — missing
+- training matrix — matrix — has: `universal.composed.trainingMatrix`
 
 Models: `manufacturing.qualityInspection`, `common.document`; missing *correctiveAction*, *incomingInspection*,
 *supplierCorrectiveAction*, *customerComplaint*, *internalAudit*, *trainingRequirement*.
@@ -744,7 +744,7 @@ Material where it is needed: the MRP run with suggested orders, outside processi
 bins replenished on the floor, consignment stock at customers, and supplier delivery schedules. Users: `machineShop`,
 `foodManufacturer`, `electronicsMaker`, `machineryBuilder`, `panelBuilder`, `specialtyVehicleBuilder`, `furnitureMaker`,
 `plasticsMolder`, `foundry`, `productManufacturer`, `supplementMaker`.
-- MRP run and suggested orders — worklist — missing
+- MRP run and suggested orders — worklist — has: `universal.composed.mrpSuggestions`
 - outside processing out and back — kanban — pattern: kanban
 - kanban bins — card list — pattern: card list
 - consignment stock at customers — list report — pattern: list report
@@ -1229,7 +1229,7 @@ mill, a stockpile or the waste dump, and the explosives magazine record. Users: 
 - mine shift report — transaction entry — pattern: transaction entry
 - drill and blast record — create and edit form — pattern: create and edit form
 - ore and waste tonnes by face — analytical list — pattern: analytical list
-- grade control blocks on the pit plan — drawing — missing
+- grade control blocks on the pit plan — drawing — has: `universal.composed.gradeControl`
 - explosives magazine daily record — list report — pattern: list report
 
 Models: `common.asset`, `science.sample`, `science.earth.borehole`, `business.inventory`; missing *mineShift*,

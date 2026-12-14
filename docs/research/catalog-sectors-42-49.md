@@ -957,8 +957,8 @@ Models: `common.asset`, `business.invoice`, `industry.healthcare`; missing *pati
 
 ### +fboDesk
 Runs an airport services desk: arrivals by tail number, fuel orders, ramp services, hangar and tie-down leases, and the crew's requests. Users: `aviationServices`, `airCharter`.
-- arrivals and departures — list report — missing
-- fuel orders — kanban — missing
+- arrivals and departures — list report — has: `universal.composed.flightArrivals`
+- fuel orders — kanban — has: `universal.composed.fuelOrders`
 - ramp services — task list — has: `business.workEffort.taskBoard`
 - hangars and tie-downs — list report — has: `common.place.floorPlan`
 - leases — list report — has: `common.agreement.agreementsList`
@@ -2238,7 +2238,7 @@ Models: `business.pricing`, `business.invoice`; missing *zoneRate*, *serviceLeve
 Deliveries that need a chain of custody: lab specimens, pharmacy orders, court filings and bank bags scanned at every
 hand-off, temperature kept and logged for specimens and cold medicines, signatures from the authorised receiver, drivers
 trained for HIPAA and bloodborne pathogens, and exceptions reported to the client. Users: `courierDelivery`.
-- custody scan at each hand-off — mobile task — missing
+- custody scan at each hand-off — mobile task — has: `universal.composed.custodyScan`
 - temperature by tote — analytical list — has: `science.measurement.liveChart`
 - custody history by item — activity view — has: `universal.provenance.historyTimeline`
 - custody exceptions to report — worklist — pattern: worklist

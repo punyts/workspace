@@ -40,6 +40,12 @@ Asked for on 2026-12-14: "How about a florist, dry cleaner, pharmacy, hotel". Th
 missing screen. The dry cleaner lacked 4: the garments on a ticket, assembly to tickets, the driver's route with bag
 scans and the solvent register, one new part each.
 
+Asked for on 2026-12-14: "How about some businesses we haven't hit, like aerospace, warehouse, hospice, hotel, mine,
+delivery". The catalog has no aerospace row; the nearest is `machineShop` (contract machining), which lacked 7 screens.
+The airport services desk (`aviationServices`, `airCharter`) lacked 2, home health and hospice the OASIS assessment, the
+mine and quarry OEE and grade control, and the courier the custody scan. The warehouse, flight school and hotel lacked
+none. Twelve new parts fill the 13 screens; `oeeBoard` serves the machine shop and the mines.
+
 ## Design
 Each is a composed part of the library: a `composed/<name>.composed.json` file in `stateui-mcp/scripts/library`, shipped
 in `universal.composed.bundle` (owner 4) beside the record table, master and detail, wizard and the rest. None adds
@@ -78,7 +84,7 @@ The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name the
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, and the dry cleaner's to 4 more. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, and the machine shop's, airport desk's, home health's, mine's and courier's to 12 more. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -176,6 +182,18 @@ using those apps gains them.
 | `ticketAssembly` | assembly to tickets | a tag scanned, the ticket's pieces here or missing, the conveyor slot, bagging when complete |
 | `driverRoute` | driver's route with bag scans | the stop now with its instructions, bags scanned at pickup and drop-off, the stops left |
 | `solventLog` | solvent purchases and usage | purchases, machine top-ups and waste with the gallons on hand, the year's use and the permit limit |
+| `machineJobs` | my jobs at this machine | the job running with its good and scrap count and setup note, and the jobs queued next |
+| `jobTraveler` | job traveler | the part, material and heat lot, and each operation with work center, hours and sign-off |
+| `conformanceCertificate` | certificate of conformance | the order, part, lot, material and process certs, the statement and the signature |
+| `oeeBoard` | OEE by machine | availability, performance, quality and OEE per machine against target, and downtime by cause |
+| `costRollup` | standard cost roll-up | an assembly's components with material, labour and overhead summed to the parent, against the current standard |
+| `trainingMatrix` | training matrix | each person against each skill: trained, in training, expired or not trained |
+| `mrpSuggestions` | MRP run and suggested orders | suggested buys and work orders with quantity, need date and reason, to release or skip |
+| `flightArrivals` | arrivals and departures | tail number, aircraft, from or to, time, the crew's requests and status |
+| `fuelOrders` | fuel orders | a board from requested to done, each order with tail, fuel, gallons and truck |
+| `oasisAssessment` | OASIS assessment | the steps of a start of care assessment, the functional items scored |
+| `gradeControl` | grade control blocks on the pit plan | a bench plan with blocks coloured by destination and labelled with grade, and tonnes by destination |
+| `custodyScan` | custody scan at each hand-off | the item and seal scanned, temperature against range, the receiver, and earlier hand-offs |
 | `ratioSchedule` | staffing against ratios by room | each room's children and staff by hour against its ratio, the hours short, and the shifts |
 | `reportCard` | a pet's report card | a photo, meals, potty breaks, play and naps, and the staff's note to send to the owner |
 
@@ -196,10 +214,10 @@ knows.
 A table column's `total` is shown on group rows only, so the parts' totals appear when an app groups the table.
 
 ## As built
-- `stateui-mcp/scripts/library/composed/`: the 107 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
-  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, 12 for the auto repair shop, bakery and accountant, and 4 for the dry cleaner); `scripts/library/screens.mjs`: the
+- `stateui-mcp/scripts/library/composed/`: the 119 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
+  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, 12 for the auto repair shop, bakery and accountant, 4 for the dry cleaner, and 12 for the machine shop, airport desk, home health, mine and courier); `scripts/library/screens.mjs`: the
   bundle's summary.
-- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.10.0):
+- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.11.0):
   `npm run library:build -w @punyts/stateui-mcp` writes them.
 - `bin/catalog.mjs`: `TYPE_COMPONENTS` names the parts; `docs/research/catalog.json` has no planned component left.
 - `docs/research/catalog-*.md`: the screens these parts fill name them; the `resort` row and `+resortActivities`;
@@ -207,7 +225,8 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
   resort, dental office, orthodontist, veterinary clinic, pet groomer, cattle ranch, grain and produce farms, vending operator, uniform service,
   coffee shop, nail salon, barbershop, plumber, food truck, gym, fitness studio, daycare,
   hair salon, auto repair shop, mobile mechanic, retail bakery, bookkeeping and tax firm, CPA firm, florist, dry cleaner, laundromat,
-  pharmacy and hotel have no missing
+  pharmacy, hotel, machine shop, air charter, airport services, flight school, 3PL warehouse, home health, hospice, metal
+  mine, aggregate quarry and courier have no missing
   screen, and the shared DESK app has none.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
