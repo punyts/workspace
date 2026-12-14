@@ -1085,9 +1085,9 @@ deposits and pet insurance claim forms. Users: `vetClinic`.
 - missed charges — worklist — pattern: worklist
 - surgery deposits — list report — pattern: list report
 - pet insurance claim form — document view — pattern: document view
-- rabies certificate — document view — missing
+- rabies certificate — document view — has: `universal.composed.vaccineCertificate`
 - county licence reports — list report — pattern: list report
-- travel health certificate (USDA APHIS) — document view — missing
+- travel health certificate (USDA APHIS) — document view — has: `universal.composed.healthCertificate`
 
 Models: `industry.healthcare.patient` (patient, relatedPerson as the owner), `industry.healthcare.encounter`
 (encounter, vitalSignEntry, practitionerRole), `industry.healthcare.carePlan`, `personal.pets.pet` (as a shape),
@@ -1099,11 +1099,11 @@ microchip), soapNote, vaccineCertificate (rabies), treatmentEstimate, *visitChar
 Medicines and controlled drugs: prescriptions with dispensing labels, refill requests, authorizations for outside and
 online pharmacies, the vet-client-patient relationship each prescription needs, the controlled drug log, DEA Form 222
 orders and the biennial inventory. Users: `vetClinic`.
-- prescribe and print a dispensing label — transaction entry — missing
+- prescribe and print a dispensing label — transaction entry — has: `universal.composed.dispensingLabel`
 - refill requests — worklist — has: `universal.rule.approvalInbox`
 - outside pharmacy authorizations — list report — pattern: list report
 - patients without a current VCPR — worklist — pattern: worklist
-- controlled drug log — register — missing
+- controlled drug log — register — has: `universal.composed.controlledRegister`
 - DEA Form 222 orders — list report — pattern: list report
 - biennial controlled drug inventory — transaction entry — pattern: transaction entry
 
@@ -1113,8 +1113,8 @@ Models: `business.inventory`; missing prescription, controlledSubstanceEntry, *r
 ### +vetHospital
 Patients kept in: the treatment sheet by hour, the anesthesia record, the surgery log, signed consent for surgery and
 anesthesia, and discharge instructions. Users: `vetClinic`.
-- inpatient treatment sheet — transaction entry — missing
-- anesthesia record — transaction entry — missing
+- inpatient treatment sheet — transaction entry — has: `universal.composed.treatmentSheet`
+- anesthesia record — transaction entry — has: `universal.composed.anesthesiaRecord`
 - surgery log — register — pattern: register
 - surgery and anesthesia consent — document view — has: `common.agreement.signaturePanel`
 - discharge instructions — document view — has: `common.document.editor`
@@ -1127,7 +1127,7 @@ Tests sent and read: reference lab and in-house analyzer orders, radiograph and 
 waiting for a vet to read them. Users: `vetClinic`.
 - order a lab test or imaging study — transaction entry — pattern: transaction entry
 - in-house analyzer results — list report — pattern: list report
-- imaging studies — gallery — missing
+- imaging studies — gallery — has: `universal.composed.clinicalImages`
 - results to read — worklist — pattern: worklist
 
 Models: `personal.health.labResult`; missing *diagnosticOrder*, *imagingStudy*.

@@ -15,6 +15,10 @@ and `pharmacy` (a chemist in the British sense).
 Asked for on 2026-12-14: "How about a dental practice". The catalog's `dentalOffice` (and `orthodontist`, which
 shares its apps) lacked nine screens.
 
+Asked for on 2026-12-14: "How about a veterinary clinic". The catalog's `vetClinic` lacked nine screens: three were
+filled by parts already built (`controlledRegister`, `clinicalImages`, and `roomGrid` for kennel occupancy), six by
+new parts.
+
 ## Design
 Each is a composed part of the library: a `composed/<name>.composed.json` file in `stateui-mcp/scripts/library`, shipped
 in `universal.composed.bundle` (owner 4) beside the record table, master and detail, wizard and the rest. None adds
@@ -53,7 +57,7 @@ The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name the
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, and the dental office's nine to 9 more. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, and the veterinary clinic's to 6 more. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -118,11 +122,19 @@ using those apps gains them.
 | `controlledSigning` | sign an EPCS prescription | a stepper, the controlled prescriptions, the PDMP check, a PIN and a token code |
 | `noteSigning` | sign a note, and addenda | the note, the attestation and signature, the addenda and a new one with its reason |
 | `accessAudit` | chart access audit | filters, counts and the access log with a flag per entry |
+| `vaccineCertificate` | rabies certificate | a paper page: the owner, the animal, the vaccine with its lot, tag and due date, the vet's signature |
+| `healthCertificate` | travel health certificate | a paper page: the movement, the animals, their vaccines and tests, the statement and two signatures |
+| `dispensingLabel` | prescribe and print a dispensing label | the fill (drug, quantity, refills, directions, dates) beside a preview of the label |
+| `treatmentSheet` | inpatient treatment sheet | the patient's flags, each order by hour marked given, due or skipped, and a treatment to record |
+| `anesthesiaRecord` | anesthesia record | the ASA class, the drugs and doses, the vital signs on a line chart, a reading to add, the events |
+| `reportCard` | a pet's report card | a photo, meals, potty breaks, play and naps, and the staff's note to send to the owner |
 
 The resort had no row: it is `resort` under Lodging, with the hotel's apps and the spa, golf, rentals and the new
 `+resortActivities` (an activity schedule, booking, the guest's itinerary, the spot map and charges to the room).
 The dental parts fill the shared health apps (+patientChart, +claimsBilling, +prescribing, +practiceCompliance)
 as well as +dentalChart, so the doctor's office, urgent care and the other practices using them gain them too.
+The kennel occupancy and report card of +petCare serve the groomer and boarding kennel, the dog walker and the dog
+trainer as well as the clinic.
 The deal desk was a pattern and now names `dealWorksheet`; `+vehicleSales` gains the F&I menu screen. Remittances
 against claims use `reconciliationMatcher`, and staffing for an event `shiftRoster`.
 
@@ -133,14 +145,15 @@ knows.
 A table column's `total` is shown on group rows only, so the parts' totals appear when an app groups the table.
 
 ## As built
-- `stateui-mcp/scripts/library/composed/`: the 72 `*.composed.json` files (13, then 50 for single businesses, then 9 for the dental office); `scripts/library/screens.mjs`: the
+- `stateui-mcp/scripts/library/composed/`: the 78 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office and 6 for the
+  veterinary clinic); `scripts/library/screens.mjs`: the
   bundle's summary.
-- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.5.0):
+- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.6.0):
   `npm run library:build -w @punyts/stateui-mcp` writes them.
 - `bin/catalog.mjs`: `TYPE_COMPONENTS` names the parts; `docs/research/catalog.json` has no planned component left.
 - `docs/research/catalog-*.md`: the screens these parts fill name them; the `resort` row and `+resortActivities`;
   `bin/catalog.mjs` places `resort` under Lodging. The liquor store, car dealership, realtor, pharmacy, hotel,
-  resort, dental office and orthodontist have no missing screen.
+  resort, dental office, orthodontist, veterinary clinic and pet groomer have no missing screen.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
 - Tests: stateui-mcp `test/library.test.ts`, `test/libraryTake.test.ts`, `test/libraryTools.test.ts`; statenet

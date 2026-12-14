@@ -604,11 +604,11 @@ Users: petGroomingBoarding, dogWalkerPetSitter, vetClinic, `petStore`, `dogTrain
 
 Screens:
 - pet — object page — pattern: object page (`personal.pets` screens are for an owner, not a business)
-- kennel occupancy — gantt — missing
+- kennel occupancy — gantt — has: `universal.composed.roomGrid`
 - daycare check-in — mobile task — pattern: mobile task
 - feeding and medication round — task list — pattern: task list
 - vaccinations expiring — worklist — pattern: worklist
-- report card — document view — missing
+- report card — document view — has: `universal.composed.reportCard`
 - walk visits on a map — map — has: business.shipment.deliveryMap (as a start) — for: walks
 
 Models: uses `personal.pets.pet` as a base; missing `pet` (business scope, owned by a customer), `vaccinationRecord`,
