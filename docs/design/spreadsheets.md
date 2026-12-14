@@ -1,7 +1,8 @@
 # Spreadsheets
 
 Status: built (2026-12-12; sort, filter, frozen panes, import and export, the context menu, borders by side and the
-Format menu 2026-12-13; the editor as a composed part 2026-12-13).
+Format menu 2026-12-13; the editor as a composed part 2026-12-13; workbooks of sheets in tabs, references across
+sheets and the viewer 2026-12-14).
 
 Asked for on 2026-12-12:
 
@@ -16,6 +17,10 @@ Asked for on 2026-12-13, the rest of that list: "Build 4–6 too": sort and filt
 columns, and import and export (CSV in and out, and an .xlsx export written as stateui-folio writes Word).
 
 Asked for on 2026-12-13: "Could we get a context menu of options when right clicking a cell, row or column".
+
+Asked for on 2026-12-14: "Let's make it so we can have multiple spreadsheets in tabs (at the bottom of the editor)",
+and "Also, a way to link in a spreadsheet in view mode so we can add the spreadsheets to screens, docs, slides, and not
+have the editor in the doc."
 
 ## The design
 As with the slide deck and the document (docs/design/composed-slide-deck.md, docs/design/documents.md), one root
@@ -35,16 +40,22 @@ panel (column)
 ```
 
 ### `sheet` (stateui-components, composites)
-The node holds the workbook page's content, synced like any node property:
+The node holds a workbook, synced like any node property: `sheets` maps a key (`s1`, `s2`, never integer-like) to
+a page, in tab order, and `activeSheet` is the key shown (empty or unknown shows the first). Each page holds:
+- `name`: its tab name, at most 31 characters, unique without regard to case, no `'`, `!`, `[`, `]`, `:`, `*`,
+  `?`, `/` or `\`.
 - `cells`: a map from an address (`A1`, `B12`) to `{ input, style }`. `input` is what was typed: a number, a text, or
   a formula, `=` followed by an expression in `@punyts/expression`'s grammar. A leading `'` keeps the rest as text.
 - `columns`: a map from a column's letters (`A`) to `{ width, style }`; `rows`: a map from `r<number>` (`r3`) to
   `{ height, style }`. Row keys carry the `r` so no ordered map has an integer-like key.
-- `columnCount` (1–52), `rowCount` (1–500), `editable` (false makes a viewer: selection and copy still work),
-  `gridlines`, `headers`, `currency` (the ISO code the currency format uses), `_label`, `_exportName`.
+- `columnCount` (1–52), `rowCount` (1–500).
 - `frozenRows` (0–20) and `frozenColumns` (0–10): the rows at the top and columns at the start that stay in view.
 - `filter`: `{ range: 'A1:G20', criteria: { B: '>600' } }`. The range's first row is its header; a row below it is
   hidden when its value in a column fails that column's criterion, read as `countif` reads one.
+
+The node itself holds `editable` (false makes a viewer: selection and copy still work), `gridlines`, `headers`,
+`currency` (the ISO code the currency format uses), `_label`, `_exportName` and `_sheetName` (the word a new sheet's
+name starts with). Every read and write of content goes to the shown page.
 
 It exposes runtime state for other nodes, never synced:
 - `active` (the active cell's address), `range` (the selection as `B3`, `A1:C4`, `B:D` or `2:5`), `selection`
@@ -56,11 +67,16 @@ It exposes runtime state for other nodes, never synced:
 - `values`: each computed value by address, so a text elsewhere can show `#sheet.values.B7`.
 - `canUndo`, `canRedo`: whether there is an edit to undo or redo.
 - `filteredRows`: how many rows the filter hides.
+- `sheetTabs` (each sheet's `{ _label }` by key, the options of a `segmented`), `shownSheet` (the key shown; a
+  write shows that sheet), `sheetName` (the shown sheet's name; a write renames it, and a name that is not allowed or
+  that another sheet has is put back), `sheetCount` and `singleSheet` (to hide a tab strip with `<-hidden`).
 
 Commands: `enter`, `cancel`, `select` (a range text), `format` (a style patch; `toggle` flips a boolean, `more` and
 `less` step `decimals`), `clearFormat`, `clear`, `insertRows`, `deleteRows`, `insertColumns`, `deleteColumns` (at
 the selection), `undoEdit`, `redoEdit`, `fill` (`down` or `right`), `sort`, `filter`, `clearFilter`, `freeze`,
-`import` and `export` (below). The runtime already owns `undo` and `redo` (they step an app instance's history and take
+`import` and `export` (below), `addSheet` (after the last, named the value or the next free `Sheet<n>`, and shown),
+`deleteSheet` (the shown one, never the last; the sheet before it is shown), `renameSheet` and `showSheet` (a key or a
+name). The runtime already owns `undo` and `redo` (they step an app instance's history and take
 no target), so the sheet's history commands carry `Edit`. Events: `change` (`{ address }`) after a cell's input
 changes, `imported` (`{ ok, rows, columns }` or `{ ok: false, code }`) and `exported` (`{ ok, name, format }`).
 
@@ -126,6 +142,12 @@ range's width beside it (a `WeakMap`) so `vlookup` and `index` read it as a tabl
 expression language's: `**` raises a power, `+` joins texts, comparisons need no spaces, and `=` and `<>` are read as `==` and `!=`; `@punyts/expression` gains a unary `-`
 for any operand (`-A1`, `-(A1 + 1)`).
 
+A formula reads another sheet as `Costs!B2` or `Costs!B2:B9`, the name quoted when it is not a plain identifier or
+looks like an address (`'Q1 plan'!A1`, `'AB12'!A1`), matched without regard to case; a name that is no sheet gives
+`#REF`. Recalculation runs over the whole workbook (`computeWorkbook`), so a cycle across sheets is found too.
+Renaming a sheet rewrites every reference to it on every sheet; deleting one turns them into `#REF!`. Inserting or
+deleting rows or columns moves the references to that sheet from the other sheets as well as its own.
+
 Every formula is recalculated after a change, each cell once, in dependency order. A cell reports `#ERROR` (does not
 parse or run), `#REF` (a reference outside the sheet, or to a deleted row or column), `#CYCLE` (it depends on
 itself), `#NUM` (a result that is not a finite number, such as a division by zero) or `#VALUE` (a result that is a list or a
@@ -145,8 +167,9 @@ columns rewrites the references of every formula.
 - Fill: the handle at the selection's corner drags out an area along the side it went furthest; Ctrl+D and Ctrl+R
   fill the selection from its first row or column (a selection one row high, from the row above). Inputs repeat,
   formulas move, cell styles come along, and two or more numbers and nothing else continue as a series.
-- Undo and redo (Ctrl+Z, Ctrl+Y, Ctrl+Shift+Z): the sheet notes the content at an edit's first write and records,
-  once the edit's writes are done, only the entries it changed, before and after; up to 100 edits. Undo writes
+- Undo and redo (Ctrl+Z, Ctrl+Y, Ctrl+Shift+Z): the sheet notes the workbook at an edit's first write and records,
+  once the edit's writes are done, only the entries it changed on each sheet, before and after, or the whole page of
+  a sheet added or deleted; up to 100 edits. Undo shows the first sheet it changed. Undo writes
   those entries back, so an edit someone else made to other cells stays.
 
 - Context menu: the menu is composed, not drawn by the sheet: the editor pattern makes the sheet the trigger of a
@@ -185,6 +208,7 @@ columns rewrites the references of every formula.
   frozen row and column get a stronger edge, and the scroll padding covers them so a revealed cell is not hidden.
 
 ### Import and export
+- `import` and a CSV export act on the shown sheet; the workbook export writes every sheet, one tab each in order.
 - `import` asks for a CSV or tab-separated file (up to 5 MB), or takes CSV text as its value, and writes it from the
   active cell as typed inputs, growing `rowCount` and `columnCount` up to their limits; one undo takes it back. The
   delimiter (comma, semicolon or tab) is read from the first line; quotes follow RFC 4180. A field starting with `=` is
@@ -207,14 +231,30 @@ places it. A placing node lays the workbook over it at `children.grid.trigger` (
 panes, `_exportName`). Its own nodes reach the sheet as `#spreadsheet.children.grid.trigger`, never by an `@id`:
 `#spreadsheet` names the nearest instance, so two editors on one screen each reach their own sheet, where one
 `@id` would name two nodes. The screen pattern `universal.sheets.editor` is a screen whose root is the part, with
-slots `toolbar`, `cells` and `menu` at the same paths as before. The `ui_guide` topic `spreadsheets` says how to
-build one.
+slots `toolbar`, `cells` and `menu` at the same paths as before. The `ui_guide` topics `spreadsheets` (the editor, workbooks,
+formulas and the viewer) and `sheet-commands` (styles, exposed state and commands) say how to build one.
+
+Its tab strip is a row below the grid (`children.tabs`): a `segmented` of the sheets (`<-options` from `sheetTabs`,
+`<-value` to `shownSheet`, scrolling when they do not fit) as the trigger of a pointer menu with Rename (the `edit`
+command of the name), Add sheet and Delete sheet; a + button that sends `addSheet`; and an `editableText` linked to
+`sheetName`. The screen pattern's `cells` slot is now `sheets`.
+
+The owner chose where a workbook lives: "Owner dataset" (2026-12-14). The model `universal.sheets.workbook` is a
+record `{ name, sheets }`, and the sample dataset `universal.sheets.sampleWorkbooks` holds a household budget whose
+Summary sheet reads its Costs sheet. A sheet links its `sheets` to a record (`"<-sheets":
+"$.data.workbooks.budget.sheets"`), so the editor and every viewer of it show one workbook. The composed part
+`universal.sheets.viewer` is the viewer: a sheet with `editable: false` and a `segmented` of its sheets below it,
+hidden for one sheet, with no toolbar or formula bar. It places like any node in a screen, a document page or a slide;
+a placing node links `children.grid` `<-sheets` to the record. A document exported to Word writes a sheet as a table of
+the shown sheet's values from A1 to the last filled cell (`src/shared/document/folio.ts`). The owner chose to build
+references across sheets now: "Yes, now" (2026-12-14).
 
 ## Rules and Constraints
 - A formula is evaluated only by `@punyts/expression`; no other evaluation is added.
 - Cell text is written as text content, never markup; style values are closed lists of theme tokens.
-- `values`, `input`, `style`, `active`, `range`, `selection`, `editing`, `wholeRows` and `wholeColumns` are runtime
-  and never sync.
+- `values`, `input`, `style`, `active`, `range`, `selection`, `editing`, `wholeRows`, `wholeColumns`, `sheetTabs`,
+  `shownSheet`, `sheetName`, `sheetCount` and `singleSheet` are runtime and never sync.
+- Sheet keys are `s<number>`, never integer-like; a sheet's name is not its key, so a rename moves nothing.
 - Widths and heights come from the sheet's state. The only layout it reads is the header a resize drag starts on,
   once, when the drag starts.
 - Ordered maps keep non-integer keys: addresses, column letters and `r<number>` row keys.
@@ -243,9 +283,17 @@ build one.
   `test/composites/menu.browser.test.ts`.
 - stateui-components: `src/shared/sheet/border.ts` (`borderWrites`). Test: `src/shared/sheet/sheet.test.ts` ("sheet
   borders"), `test/composites/sheet.browser.test.ts` ("should draw one outline around a range …").
-- stateui-folio: `src/spreadsheet.ts` (`writeSpreadsheet`, `FolioSheet`). Test: `src/spreadsheet.test.ts`.
+- stateui-folio: `src/spreadsheet.ts` (`writeSpreadsheet` of a `FolioWorkbook` of `FolioSheet`s). Test:
+  `src/spreadsheet.test.ts`.
+- stateui-components, workbooks: `formula.ts` (sheet prefixes, `renameSheetReferences`, `isSheetName`), `calc.ts`
+  (`computeWorkbook`), `shape.ts` (`reshape` with the sheet's own name), `office.ts` (references to other sheets), the
+  controller's sheets, history and commands, and `src/shared/document/folio.ts` (a sheet in a Word export). Tests:
+  `src/shared/sheet/sheet.test.ts` ("sheet references to other sheets"), `src/shared/document/folio.test.ts`,
+  `test/composites/sheet.browser.test.ts` ("should add, show, rename and delete sheets …").
 - stateui-mcp: `scripts/library/sheets/spreadsheet.composed.json` (the composed part), `editor.pattern.json` (the screen
-  that places it) and the `sheets` bundle in `scripts/library/screens.mjs`; the showcase example in
+  that places it), `viewer.composed.json` (the viewer) and the `sheets` bundle in `scripts/library/screens.mjs` (with the
+  workbook model and the sample dataset); the showcase example in
   `showcase/examples/data.json`.
 - statenet: the `spreadsheets` guide topic (`src/stateui/infrastructure/mcp/guide.ts`) and library seed 4
-  (`universal.sheets.spreadsheet`, `universal.sheets.editor`, `universal.sheets.preview`, `universal.sheets.bundle`).
+  (`universal.sheets.spreadsheet`, `universal.sheets.viewer`, `universal.sheets.workbook`,
+  `universal.sheets.sampleWorkbooks`, `universal.sheets.editor`, `universal.sheets.preview`, `universal.sheets.bundle`).
