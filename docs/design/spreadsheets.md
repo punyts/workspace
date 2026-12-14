@@ -24,7 +24,7 @@ formula bar are ordinary StateUI nodes, composed, linked to the sheet by node re
 
 ```
 panel (column)
-├─ toolbar: panel row
+├─ toolbar: toolbar, overflow collapse
 │    toggleButton "<-pressed": "#sheet.style.bold" · … italic, underline, strike, wrap
 │    segmented "<-value": "#sheet.style.align" · … valign · select "<-value": "#sheet.style.size" · select "<-value": "#sheet.style.color" · … fill, format
 │    menu "Borders" (a button trigger) of items press → { command: border, target: #sheet, value: outline } · …
@@ -104,7 +104,11 @@ colour or fill (no spreadsheet has a key per colour, so one key steps through th
 rows and with 4, 5, 6 and 0 columns. Then "Add the alignment keys to the toolbar tooltips": a segmented option
 takes a `shortcut` for its tip, and the core bundle stays under its gate. Then "Add keys for the text sizes
  too": Ctrl+Alt+Shift+S, N and G set small, medium (normal) and large text, since L and M already align. Then "There are 2 vertical scroll bars why?": the grid was a fixed
-36rem; it now starts at 16rem and grows into the rest of the screen, so only the sheet scrolls.
+36rem; it now starts at 16rem and grows into the rest of the screen, so only the sheet scrolls. Asked whether to fold
+the toolbar into a more menu on narrow screens, the owner answered "Yes, fold it" (2026-12-13): the toolbar is a
+`toolbar` with `overflow: collapse`, so it keeps one line at any width. What does not fit moves into the more menu in
+order from the end: buttons as entries, and the segmented controls, selects and the Borders menu drawn themselves at the
+top of the menu (the toolbar's runtime `collapsedFields`).
 
 ### Formulas
 A formula is an expression of `@punyts/expression`, the language every StateUI binding and logic rule uses. The sheet
