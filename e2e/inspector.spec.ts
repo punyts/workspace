@@ -1,6 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
 import { EditorPage, expect, seedDataApp, seedDataset, signIn, test, uniqueName } from './fixtures.js';
 
+/** A node of the app as the editor page reads it (/assets/reads.js), from the document its live view holds */
+async function nodeOf(page: Page, path: string): Promise<unknown> {
+    return page.evaluate(async (at) => (window as unknown as { magneticReads: { node(path: string): Promise<unknown> } }).magneticReads.node(at), path);
+}
+
 test.describe('The inspector', () => {
     let editor: EditorPage;
 
@@ -17,6 +22,7 @@ test.describe('The inspector', () => {
     /** Selects a part of the app by its text with the Select tool */
     async function select(page: Page, text: string): Promise<void> {
         if ((await editor.tool()) !== 'select') await editor.button('Select a part of the app (S)').click();
+        await expect(editor.app.getByText(text, { exact: true })).toBeVisible();
         const box = await editor.app.getByText(text, { exact: true }).boundingBox();
         expect(box).not.toBeNull();
         if (box !== null) await page.mouse.click(box.x + 4, box.y + box.height / 2);
@@ -30,10 +36,10 @@ test.describe('The inspector', () => {
         return (await part.boundingBox())?.y ?? Number.NaN;
     };
 
-    /** The path of the part that shows a text, found through the editor's own route as its page reads it */
+    /** The path of the part that shows a text, found through the editor's own reads as its page reads it */
     async function pathOf(page: Page, text: string): Promise<string> {
         const walk = async (path: string): Promise<string | undefined> => {
-            const node = (await (await page.request.get(`/edit/${editor.appId}/node?path=${encodeURIComponent(path)}`)).json()) as { settings: Record<string, unknown>; children: string[] };
+            const node = (await nodeOf(page, path)) as { settings: Record<string, unknown>; children: string[] };
             if (node.settings['_text'] === text) return path;
             for (const key of node.children) {
                 const found = await walk(`${path}.children.${key}`);
@@ -47,11 +53,11 @@ test.describe('The inspector', () => {
     }
     /** A node's settings as the server holds them */
     async function settingsOf(page: Page, path: string): Promise<Record<string, unknown>> {
-        return ((await (await page.request.get(`/edit/${editor.appId}/node?path=${encodeURIComponent(path)}`)).json()) as { settings: Record<string, unknown> }).settings;
+        return ((await nodeOf(page, path)) as { settings: Record<string, unknown> }).settings;
     }
     /** The revision the app is at, as another writer reads it */
     async function revisionNow(page: Page): Promise<number> {
-        return ((await (await page.request.get(`/edit/${editor.appId}/screens`)).json()) as { revision: number }).revision;
+        return ((await (await page.request.get(`/edit/${editor.appId}/source`)).json()) as { revision: number }).revision;
     }
     /** A write by another writer of the app (the agent, or another window): one checked write the page did not make */
     async function writeElsewhere(page: Page, operations: unknown[]): Promise<void> {
@@ -885,7 +891,7 @@ test.describe('The inspector', () => {
             headers: { Origin: new URL(page.url()).origin }
         });
         expect(translated.status(), await translated.text()).toBe(200);
-        const germanOf = async (): Promise<unknown> => ((await (await page.request.get(`/edit/${editor.appId}/node?path=${encodeURIComponent(echo)}`)).json()) as { translations: Record<string, Record<string, string>> | null }).translations?.['_text']?.['de'];
+        const germanOf = async (): Promise<unknown> => ((await nodeOf(page, echo)) as { translations?: Record<string, Record<string, string>> | null } | undefined)?.translations?.['_text']?.['de'];
         await expect.poll(germanOf).toBe('Widerhall');
         await select(page, 'Echo');
 
@@ -948,13 +954,18 @@ test.describe('The inspector', () => {
     });
 
     test('a change after the app changed elsewhere is not written: the part is read again and the person is told in their words', async ({ page }) => {
-        // Arrange: One is selected, then another writer changes the app before the page has read it again (the read
-        // of the screens, which the page takes the app's revision from with each new document, does not get through)
+        // Arrange: One is selected; another writer changes the app while the page's write is on its way, after the
+        // page read the revision it sends
         const two = await pathOf(page, 'Two');
         await select(page, 'One');
-        await page.route('**/screens', (route) => (route.request().method() === 'GET' ? route.abort() : route.continue()));
-        await writeElsewhere(page, [{ op: 'set', path: `${two}._text`, value: 'Deux' }]);
-        await expect(editor.app.getByText('Deux', { exact: true })).toBeVisible();
+        let raced = false;
+        await page.route(`**/edit/${editor.appId}/nodes`, async (route) => {
+            if (route.request().method() === 'POST' && !raced) {
+                raced = true;
+                await writeElsewhere(page, [{ op: 'set', path: `${two}._text`, value: 'Deux' }]);
+            }
+            await route.continue();
+        });
         const text = panel().getByRole('textbox', { name: 'Text', exact: true });
 
         // Act
@@ -965,6 +976,8 @@ test.describe('The inspector', () => {
         await expect(editor.editor.getByText('This changed somewhere else. It was read again; try once more.', { exact: true })).toBeVisible();
         await expect(text).toHaveValue('One');
         await expect(editor.app.getByText('One', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Deux', { exact: true })).toBeVisible();
+        await page.unroute(`**/edit/${editor.appId}/nodes`);
 
         // Once more, and it is written
         await text.fill('Uno');
@@ -1155,7 +1168,7 @@ test.describe("The inspector's Data section", () => {
 
     /** Adds parts to the home screen as another writer, at the revision the app is at */
     async function addParts(page: Page, parts: Record<string, Record<string, unknown>>): Promise<void> {
-        const revision = ((await (await page.request.get(`/edit/${editor.appId}/screens`)).json()) as { revision: number }).revision;
+        const revision = ((await (await page.request.get(`/edit/${editor.appId}/source`)).json()) as { revision: number }).revision;
         const response = await page.request.post(`/edit/${editor.appId}/nodes`, {
             data: { operations: Object.entries(parts).map(([key, value]) => ({ op: 'add', path: '$.screens.home', key, value })), revision },
             headers: { Origin: new URL(page.url()).origin }
@@ -1164,7 +1177,7 @@ test.describe("The inspector's Data section", () => {
     }
     /** A node's settings as the server holds them */
     async function settingsOf(page: Page, path: string): Promise<Record<string, unknown>> {
-        return ((await (await page.request.get(`/edit/${editor.appId}/node?path=${encodeURIComponent(path)}`)).json()) as { settings: Record<string, unknown> }).settings;
+        return ((await nodeOf(page, path)) as { settings: Record<string, unknown> }).settings;
     }
     /** Selects a part of the app by a locator inside it with the Select tool */
     async function selectIn(page: Page, part: Locator): Promise<void> {

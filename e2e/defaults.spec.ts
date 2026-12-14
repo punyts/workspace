@@ -19,7 +19,7 @@ async function makeOrgApp(page: Page, orgId: string, name: string): Promise<stri
     const made = await page.request.post(`/orgs/${orgId}/apps`, { headers: { Origin: origin, Accept: 'application/json' }, data: { name } });
     expect(made.status(), await made.text()).toBe(201);
     const appId = ((await made.json()) as { id: string }).id;
-    const { revision } = (await (await page.request.get(`/edit/${appId}/screens`)).json()) as { revision: number };
+    const { revision } = (await (await page.request.get(`/edit/${appId}/source`)).json()) as { revision: number };
     const operations = [{ op: 'add', path: '$.screens.home.children.body', key: 'greeting', value: { component: 'textField', _label: 'Greeting', value: 'Hello' } }];
     const written = await page.request.post(`/edit/${appId}/nodes`, { headers: { Origin: origin }, data: { operations, revision } });
     expect(written.status(), await written.text()).toBe(200);

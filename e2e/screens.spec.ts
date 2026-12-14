@@ -79,9 +79,8 @@ test.describe('Screens', () => {
         await rename.fill('welcome');
         await rename.press('Tab');
         // A new revision reloads the list after the name was typed (on a slow machine, the copy's): what was typed stays
-        const reloaded = page.waitForResponse((answer) => answer.url().endsWith('/screens') && answer.request().method() === 'GET');
         await page.evaluate(() => { document.body.dataset.revision = 'typed-' + Date.now(); });
-        await reloaded;
+        await screensRead(page);
         await editor.button('Rename').click();
         // The server's answer: the list names the screen anew (the field alone shows what was typed)
         await expect(panel(editor).getByText('welcome', { exact: true })).toBeVisible();
@@ -260,7 +259,7 @@ test.describe('Screens', () => {
         // Assert: both gone, and the app opens on the next screen
         await expect(panel(editor).getByText('Two', { exact: true })).toBeHidden();
         await expect(panel(editor).getByText('Home', { exact: true })).toBeHidden();
-        const answer = await page.evaluate(async () => (await fetch(location.pathname.split('/').slice(0, 3).join('/') + '/screens')).json());
+        const answer = await screensRead(page);
         expect(answer.start).toBe('one');
     });
 
@@ -278,10 +277,15 @@ test.describe('Screens', () => {
         await add.click();
         await expect(liveFrame(page, 'Home')).toBeVisible();
         await expect(add).toBeHidden();
-        const answer = await page.evaluate(async () => (await fetch(location.pathname.split('/').slice(0, 3).join('/') + '/screens')).json());
+        const answer = await screensRead(page);
         expect(answer.start).toBe('home');
     });
 });
+
+/** The app's screens as the editor page reads them (/assets/reads.js), from the document its live view holds */
+async function screensRead(page: Page): Promise<{ start: string }> {
+    return page.evaluate(async () => (window as unknown as { magneticReads: { screens(): Promise<{ start: string }> } }).magneticReads.screens());
+}
 
 /** Six screens two to a row, home live, and zoomed out until all six show only their names */
 async function zoomedOutOnSix(page: Page): Promise<void> {

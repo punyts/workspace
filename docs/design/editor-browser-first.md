@@ -1,6 +1,6 @@
 # Magnetic editor: browser first
 
-Status: designed (2026-12-14); nothing moved yet.
+Status: built (2026-12-14).
 
 Asked for on 2026-12-14, after a drop on the board took one to two seconds to show:
 
@@ -22,47 +22,41 @@ assembled app document, its icons and the instance's `$.data` over the sync sock
 host in `stateuiHost`), so reading and inspecting the app, its scopes, names, layouts and texts, validation for
 feedback, and a change shown before it is confirmed all belong in the page.
 
-## What the editor does today
+## What runs where
 
-The page holds the assembled document but asks the server for nearly every read. Each request signs the person in,
-reads the app part, and most rebuild the whole app from its parts: `AuthorityInstanceStates.started`
-(`statenet/src/stateui/infrastructure/sync/AuthorityInstanceStates.ts`) runs `assembleInstance` on every call, with
-no cache, under one lock per instance, so requests queue behind each other. A drop on the board costs about five
-rebuilds: `POST nodes` validates (one), publishes the new document (two), then `GET node`, `GET scope` and
-`GET screens` rebuild once each. Locally each answer took 0.8–2.4 s.
+Before this work the page held the assembled document but asked the server for nearly every read, and most of those
+rebuilt the whole app from its parts (`assembleInstance` on every call, under one lock per instance). A drop cost about
+five rebuilds; locally each answer took 0.8–2.4 s.
 
-The read helpers are already pure: `screensOf`, `nodeAt`, `bindingsOf`, `logicOf`, `scopeOf`, `appScopeOf`
-(`statenet/src/edge/inspector/editInfo.ts`), `screenInfoOf`, `unitsOf` (`inspector/viewInfo.ts`), `localeInfo`,
-`nodeLocale` (`locale/localeInfo.ts`). They take the assembled document plus at most the component shapes (static),
-the app body, the owner's dataset and model parts, and the library's locale overlays (static per release).
+The read helpers are pure: `screensOf`, `nodeAt`, `bindingsOf`, `logicOf`, `scopeOf`, `appScopeOf`
+(`statenet/src/edge/inspector/editInfo.ts`), `screenInfoOf` (`inspector/viewInfo.ts`), `nodeLocale`
+(`locale/localeInfo.ts`). The page now runs them over the document the live view holds, with two reads it makes
+of the server:
+
+- the editor library, `/assets/editor-library.json`: the catalog (with each component's shape), what the inspector
+  shows of each component and the components' shipped texts by language. It is the same for everyone, gzipped, with
+  an ETag, so the page reads it once;
+- the app's source, `GET /edit/<id>/source`: the app part's revision and body (its locale and overlays) and the
+  parts its bindings name, each dataset as its model name only, so no records leave. It is read again when the live
+  view gets another document; it reads parts and assembles nothing.
 
 Routes are under `/edit/<id>/`.
 
-| Route | Today | Where it belongs |
-|---|---|---|
-| `GET node?path` | rebuilds; on every selection and after every write | browser: `nodeAt` and the node's shape over the held document |
-| `GET scope[?path]` | rebuilds and reads the owner's datasets and models | browser: `scopeOf` over the held document; the dataset and model parts the app binds come with the document |
-| `GET screens` | rebuilds; on every revision and every sync reconnect | browser: `screensOf`; the part revision comes on the sync message |
-| `GET views/screen` | rebuilds; at each placement and per screen card per revision | browser: `screenInfoOf` |
-| `GET views/logic`, `GET views/locale` | rebuild | browser for what reads the document; the trace and connections stay on the server |
-| `GET state` | rebuilds twice | browser: the live app's store holds `$.data` |
-| `GET trace` | polled 800 ms after any data change | server-lane runs pushed over the sync socket |
-| `GET components` | static catalog, once | stays; add the component shapes, as a cacheable asset |
-| `POST nodes`, `POST screens`, `POST views/logic`, `views/theme`, `views/data`, `views/code`, `views/locale` | validate and persist | server stays the authority; the page validates first and shows the change at once (`writeNode`), and rolls it back on a refusal |
-| `GET views/graph`, `views/theme`, `views/part`, `views/blocks`, `shared-data`, `connections`, `mounts`, `branches`, `share`, `budget`, `events`, `turns`, `feedback` | read other parts, other owners, grants, secrets, releases, billing or the agent | server |
-| `GET/POST views/kept` | the board's place per person | server (it is persisted), sent less often |
-| `POST /apps/<id>/report` | full sign-in and app lookup on every render | server; sent over the sync socket instead |
+| Read or write | Where it runs |
+|---|---|
+| a node (`node`), what it may name (`scope`), the screens (`screens`), a screen's layout (`views/screen`) | page: `window.magneticReads` (`/assets/reads.js`); the routes are gone |
+| the State tab (`state`) | page: `$.data` from the live view's store, bindings and logic computed |
+| the page's revision | page: the part revision on each document of the sync (`stateui:document`) |
+| `GET trace` | server: it holds server-lane runs, whose writes can hold `$.server` values, so it never goes over the app's sync socket, which visitors share |
+| `GET views/logic`, `GET views/locale` | server, for now: they also read the trace, connections and other parts |
+| `GET components` | server: the catalog's categories and icons, read once |
+| `POST nodes` | server, the authority; the page draws the write at once (`draw`) and the server's document replaces it, a refusal shows the server's again (`undraw`) |
+| `POST screens`, `POST views/*` | server; drawn when the server's document arrives |
+| `GET views/graph`, `views/theme`, `views/part`, `views/blocks`, `shared-data`, `connections`, `mounts`, `branches`, `share`, `budget`, `events`, `turns`, `feedback`, `views/kept` | server: other parts, other owners, grants, secrets, releases, billing, the agent, or persisted per person |
 
-## Order of the work
-
-1. The part revision on every document the sync socket sends, so the page needs no `GET screens` for it.
-2. The read helpers and component shapes as a browser module (the page scripts are `String.raw` templates, so a
-   built module, not more template code), and the inspector's `node`, `scope`, `screens` and `views/screen` reads
-   computed from `stateuiHost`'s document. The routes are removed, not kept beside it.
-3. `GET state` from the live app's store; the trace pushed over sync.
-4. A drop or an inspector edit drawn at once through `writeNode`; the server's document confirms it, a refusal
-   restores the node.
-5. The server's rebuild cached per part revision (the key the definition text already gives), for what stays there.
+What stays on the server rebuilds less: an instance reuses its assembly while the app part's revision, the owner's
+parts (every change of them, here or by another server, moves a generation on), the library and the owner's locale
+are the same.
 
 ## Rules and Constraints
 
@@ -72,3 +66,27 @@ Routes are under `/edit/<id>/`.
   reach the page.
 - An edge route that only reads the app's own document is not added; the page computes it from the document it holds.
 - A helper both sides need (validation, for one) is one shared module, never a copy.
+
+## As built
+
+- The part revision on the sync: `statenet/src/stateui/infrastructure/preview/{PreviewHub,InstanceViews}.ts`
+  (`part` on the app view message), `src/stateui/browser/{viewChannel,host}.ts` (`stateui:document`, `snapshot().part`,
+  `draw`, `undraw`); `src/edge/http/shell.ts` takes the revision from it (`readRevision` waits for the next document).
+- The reads: `statenet/src/edge/inspector/reads.ts` (`readNode`, `readScope`, `readAppScope`, `readScreens`,
+  `readScreen`, `readState`, `editorLibrary`, `editorSourceParts`; `reads.test.ts`), the browser entry
+  `src/edge/browser/editorReads.ts` (`window.magneticReads`, bundled by `scripts/build-host.mjs` as
+  `dist/edge/browser/reads.js`), used by `src/edge/http/{inspect,screens,views}.ts`.
+- The routes: `src/edge/server/startEdge.ts` serves `/assets/reads.js`, `/assets/editor-library.json` and
+  `GET /edit/<id>/source`; `GET node`, `scope`, `screens`, `state` and `views/screen` (`viewRoutes.ts`) are removed.
+- A write drawn at once: `src/edge/inspector/drawWrite.ts` (`drawnDocument`, the server's `applyNodeOperation`;
+  `drawWrite.test.ts`), called by `inspect.ts` `sendNodes`.
+- The reused assembly: `src/stateui/infrastructure/sync/AuthorityInstanceStates.ts` (`watchParts`), started in
+  `src/stateui/config/workspaceServices.ts`; `stateui-mcp/src/config/instanceStates.test.ts`.
+- Tests: statenet-server's `inspectRoutes.test.ts` and `viewRoutes.test.ts` compute the moved reads through
+  `reads.ts` over the document the views are sent; `e2e/inspector.spec.ts` and `e2e/screens.spec.ts` read nodes and
+  screens through `window.magneticReads`.
+- Two bugs the faster editor made visible: stateui-app's `writeNode` kept a component's old runtime value over one the
+  new node sets (a field's `error`; `src/dom/mount/mountApp.ts`, tested in stateui-components'
+  `text-field.browser.test.ts`), and an earlier Saved's timer cleared a later one in `src/edge/http/views.ts`. The
+  test of a change made elsewhere now makes the other write while the page's own is on its way, since the page reads
+  the revision from the document it shows.

@@ -11,7 +11,7 @@ const panel = (editor: EditorPage): Locator => editor.editor.locator('*')
 
 /** Adds a screen through the editor's own route, as the Screens panel does */
 async function addScreen(page: Page, appId: string, name: string): Promise<void> {
-    const { revision } = (await (await page.request.get(`/edit/${appId}/screens`)).json()) as { revision: number };
+    const { revision } = (await (await page.request.get(`/edit/${appId}/source`)).json()) as { revision: number };
     const answer = await page.request.post(`/edit/${appId}/screens`, { headers: { Origin: new URL(page.url()).origin }, data: { action: 'add', name, revision } });
     expect(answer.ok()).toBe(true);
 }
@@ -50,7 +50,7 @@ test.describe('The address', () => {
 
     test('should stay on the screen a button or a link of the app leads to when it is pressed in the editor, and go back to the one before', async ({ page }) => {
         // Arrange: a button and a link on the home screen that lead to About, and a text there
-        const { revision } = (await (await page.request.get(`/edit/${appId}/screens`)).json()) as { revision: number };
+        const { revision } = (await (await page.request.get(`/edit/${appId}/source`)).json()) as { revision: number };
         const write = async (at: number, operations: unknown[]): Promise<void> => {
             const answer = await page.request.post(`/edit/${appId}/nodes`, { headers: { Origin: new URL(page.url()).origin }, data: { operations, revision: at } });
             expect(answer.status(), await answer.text()).toBe(200);

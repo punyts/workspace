@@ -58,7 +58,7 @@ test.describe('Ways in, and ways refused', () => {
         // Act and Assert
         expect((await other.goto(`/edit/${randomUUID()}`))?.status()).toBe(404);
         expect((await other.goto(`/edit/${appId}`))?.status()).toBe(404);
-        const api = await other.request.get(`/edit/${appId}/screens`);
+        const api = await other.request.get(`/edit/${appId}/source`);
         expect(api.status()).toBe(404);
         await bob.close();
     });
