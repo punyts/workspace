@@ -2,7 +2,7 @@
 
 Status: built (2026-12-12; sort, filter, frozen panes, import and export, the context menu, borders by side and the
 Format menu 2026-12-13; the editor as a composed part 2026-12-13; workbooks of sheets in tabs, references across
-sheets and the viewer 2026-12-14; more functions, conditional formats and charts of a range 2026-12-14).
+sheets and the viewer 2026-12-14; more functions, conditional formats and charts of a range 2026-12-14; pages over a dataset 2026-12-14).
 
 Asked for on 2026-12-12:
 
@@ -24,6 +24,10 @@ have the editor in the doc."
 
 Asked for on 2026-12-14, after a list of what spreadsheets still lacked: "Build the functions, conditional formats
 and range charts".
+
+Asked on 2026-12-14: "What if we want to put the spreadsheet over an existing dataset?" The owner chose that edits
+write back to the records, "and the system will take care of authorization", and "We will need to keep track": a
+row stays with its record.
 
 ## The design
 As with the slide deck and the document (docs/design/composed-slide-deck.md, docs/design/documents.md), one root
@@ -262,6 +266,28 @@ The composed part `universal.sheets.chart` is a hidden, read-only sheet and a ch
 `children.data` `<-sheets` to a workbook record and sets `dataRange` and the chart's `type`. The sheet stays the one
 place a formula is calculated; the chart needs no change.
 
+### Pages over a dataset
+The sheet's `sources` names the datasets its pages may show, each linked: `"sources": { "<-orders": "$.data.orders" }`
+(a link inside a property value is extracted like a node's). A page with `source: { records: 'orders', columns: { A:
+'customer', B: 'amount' }, header, labels }` shows the field names (or `labels`) in row 1 and a record per row below,
+each mapped column's field as the cell's input (a text that would read as a number, boolean or formula keeps a `'`).
+The page is a view of the dataset and copies none of it: `src/shared/sheet/source.ts` lays the fields over the page's
+cells for every read (display, formulas, conditional formats, range data, export), and the page's own `cells` keep
+the styles and the other columns.
+
+An edit of a mapped cell writes the record's field through the link (a number, a boolean, a text, or the field
+removed when emptied); a formula there and the header are not written. Typing in the first row below the records
+adds a record keyed `r<n>`. Rows inserted over the records add empty records, rows deleted over them delete theirs;
+sort is refused, since a row belongs to its record. Undo covers the record writes beside the page's own (a step
+carries the fields it wrote). Authorization is the system's: a write the persona may not make is refused by sync.
+
+The page keeps `recordKeys`, the record on each row. When records are added or removed, by this view or another, an
+editable view moves the rows to follow, as a row insert or delete would: a removed record's row is deleted, a new
+record's row is added below the others, taking the formulas of the row above, and a range that ends on the last
+record row grows (`shiftFormula`'s `grow`), so a total under the records counts the new one. Formulas from other
+sheets and conditional formats move with the rows. Two views that follow the same change write the same result.
+Columns inserted or deleted move the source's letters.
+
 ### Library (`universal.sheets`)
 Asked on 2026-12-13: "Do we make this a component rather than a demo app?", then "Make it a composed part". The editor
 is the composed part `universal.sheets.spreadsheet`: undo and redo buttons, the toolbar (with sort, filter, clear
@@ -294,7 +320,8 @@ references across sheets now: "Yes, now" (2026-12-14).
 - Cell text is written as text content, never markup; style values are closed lists of theme tokens.
 - `values`, `input`, `style`, `active`, `range`, `selection`, `editing`, `wholeRows`, `wholeColumns`, `sheetTabs`,
   `shownSheet`, `sheetName`, `sheetCount`, `singleSheet`, `rangeRecords`, `rangeSeries` and `rangeX` are runtime and
-  never sync; `conditionalFormats` is page data, synced with the cells.
+  never sync; `conditionalFormats` and `recordKeys` are page data, synced with the cells.
+- A sourced page copies no record into its cells; record fields are written only through the sheet's `sources` link.
 - A conditional format's style takes the cell style's closed lists only; its formula is evaluated as a cell's is.
 - Sheet keys are `s<number>`, never integer-like; a sheet's name is not its key, so a rename moves nothing.
 - Widths and heights come from the sheet's state. The only layout it reads is the header a resize drag starts on,
@@ -349,3 +376,7 @@ references across sheets now: "Yes, now" (2026-12-14).
   topics. Tests: `src/shared/sheet/sheet.test.ts` ("sheet error, text and math functions", "sheet conditional
   formats"), `test/composites/sheet.browser.test.ts` ("should highlight the selection …", "should offer a range of
   another sheet as chart records …"), stateui-folio `src/spreadsheet.test.ts` (conditional formats).
+- Pages over a dataset (2026-12-14): stateui-components `src/shared/sheet/source.ts`, `formula.ts` and `shape.ts`
+  (`grow`), the controller's `sources`, `overlayFor`, `writeField`, `reconcile`, `changeRecords` and the history's
+  fields; statenet's `spreadsheets` topic. Tests: `src/shared/sheet/sheet.test.ts` ("sheet pages over a dataset"),
+  `test/composites/sheet.browser.test.ts` ("should show a dataset as rows …").
