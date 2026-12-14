@@ -96,6 +96,30 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | petCrematory | Crematory and pet cremation service: a trade crematory cremating for partner funeral homes, and communal, partitioned and private pet cremation for vet clinics and owners, with urns and remains returned | 812220 | soleProprietor smallBusiness | FIN CRM PEOPLE DOCS LOG ASSET FIELD INV SHOP MKT +crematory +cremationCustody +petCremationOrders +vetPartnerPickups +remainsReturn | `common.agreement`, `common.party`, `personal.pets`, `business.order`, `business.invoice` | custodyEvent, cremationTag, coolerBay, petCremationCase, cremationBatch, partnerAccount, partnerPickup, keepsakeOrder, remainsReturn | P1 (state crematory licence and operator certification; next-of-kin authorization and waiting periods for human cases; air permit for each retort; a few states set pet cremation disclosure rules) | unverified (812220) | 3 |
 | workingBand | Working band, DJ or entertainment act: wedding, corporate and club gigs, set lists, riders, members' splits and gear | 711130 711190 | soleProprietor smallBusiness | FIN CRM BOOK DOCS MKT MAIL ASSET INV +gigBookings +setLists +stageRiders +bandSplits +bandGear +merchDrops | `common.event`, `common.agreement`, `common.asset`, `business.payment`, `common.document` | gigInquiry, gigQuote, gigContract, song, setList, clientSongRequest, stagePlot, inputChannel, rider, gigSettlement, memberSplit, subPlayer, gearItem, loadList | P0 (no licence; venues pay performance rights; 1099s to members and subs paid as contractors) | unverified (711130, 711190) | 3 |
 | vacationClub | Timeshare or vacation club: deeded weeks or points sold to owners, owner reservations at its resorts, annual maintenance fees and exchanges | 721110 531390 | smallBusiness enterprise | FIN CRM PEOPLE DOCS MAIL MKT ASSET LOG POS INV +frontDesk +associationCollections +timeshareSales +clubPoints +ownerReservations +maintenanceFees +clubExchanges | `industry.hospitality.reservation`, `industry.hospitality.room`, `common.agreement`, `business.invoice`, `business.subscription` | salesTour, timesharePurchase, rescissionPeriod, ownerContract, pointAllotment, useYear, pointChart, pointBanking, ownerReservation, guestCertificate, resortBudget, maintenanceFee, specialAssessment, exchangeDeposit, exchangeRequest | P2 (state timeshare acts: public offering statement, rescission period and licensed sales agents; telemarketing rules for tour marketing; owners' association assessments and liens) | unverified (721110, 531390) | 3 |
+| esportsTeam | Esports organization | 711211 | smallBusiness | FIN CRM PEOPLE DOCS MKT +esports | `common.agreement`, `common.event` | scrim, sponsorDeliverable | P0 | not looked up | 3 |
+| shootingRange | Indoor shooting range | 713990 | smallBusiness | FIN INV POS CRM PEOPLE BOOK DOCS +rangeLanes | `industry.retail.pointOfSale`, `common.asset` | laneBooking, leadSample | P1 | not looked up | 3 |
+| iceRink | Ice rink | 713940 | smallBusiness government | FIN INV POS CRM PEOPLE BOOK ASSET +classes +leagues +iceTime | `common.asset`, `business.appointment` | iceSlot, resurfacing | P0 | not looked up | 3 |
+| motorsportsTrack | Motorsports racetrack | 711212 | smallBusiness | FIN INV POS CRM PEOPLE DOCS +ticketing +raceEvents | `common.event` | raceEntry, techCheck, lap | P0 | not looked up | 3 |
+| contractFoodService | Contract food service for cafeterias | 722310 | smallBusiness enterprise | FIN INV BUY PEOPLE LOG +recipes +contractDining | `business.inventory`, `common.agreement` | menuCycle, mealCount | P0 | not looked up | 2 |
+| mobileBar | Mobile bar and bartending service | 722410 | soleProprietor | FIN CRM BOOK DOCS +mobileBarEvents | `common.event`, `business.pricing` | barPackage | P0 | not looked up | 3 |
+| privateClub | Private social club | 813410 | nonProfit | FIN POS CRM PEOPLE SUBS MAIL +kitchenDisplay +clubHouse | `common.membership`, `business.subscription` | memberMinimum, guestPass | P0 | not looked up | 3 |
+| transitAgency | Small transit agency | 485113 | government | FIN BUY PEOPLE ASSET DOCS +transitOps | `common.asset`, `common.place` | route, stop, boarding | P1 | not looked up | 2 |
+| housingAuthority | Public housing authority | 925110 | government | FIN PEOPLE DOCS MAIL ASSET +housingAssistance | `industry.realEstate.property`, `common.party` | household, recertification, unitInspection | P3 | not looked up | 2 |
+| healthDepartment | County health department | 923120 | government | FIN PEOPLE DOCS MAIL +publicHealth | `industry.publicSector.license`, `common.place` | foodInspection, violation | P3 | not looked up | 2 |
+| airportAuthority | Small airport authority | 488119 | government | FIN BUY PEOPLE ASSET DOCS +airportOps | `common.asset`, `common.agreement` | airfieldCheck, hangarLease | P1 | not looked up | 3 |
+| conservationDistrict | Soil and water conservation district | 924120 | government | FIN PEOPLE DOCS MAIL +costShare +conservationPractices | `common.place`, `common.agreement` | practice, treeOrder | P0 | not looked up | 3 |
+| sportsComplex | Indoor sports complex | 713940 | smallBusiness | FIN POS CRM PEOPLE BOOK SUBS +leagues +registration +courtRentals | `common.asset`, `business.appointment` | courtBooking | P0 | not looked up | 3 |
+| golfRange | Golf driving range | 713990 | soleProprietor smallBusiness | FIN POS CRM PEOPLE BOOK SUBS +classes +rangeBays | `industry.retail.pointOfSale` | bay, ballCard | P0 | not looked up | 3 |
+| autoGlassShop | Auto glass repair and replacement | 811122 | soleProprietor smallBusiness | FIN INV BUY CRM FIELD BOOK +vehicleData +autoGlass | `business.order`, `industry.insurance.claim` | glassJob, calibration | P0 | not looked up | 2 |
+| autoDetailing | Auto detailing | 811192 | soleProprietor smallBusiness | FIN POS CRM BOOK FIELD SUBS +detailing | `business.appointment`, `business.pricing` | detailPackage | P0 | not looked up | 3 |
+| smallEngineRepair | Small engine and outdoor power equipment repair | 811310 | soleProprietor smallBusiness | FIN INV BUY POS CRM +repairOrders +smallEngines | `business.inventory` | equipmentUnit | P0 | not looked up | 3 |
+| upholsteryShop | Upholstery shop | 811420 | soleProprietor | FIN INV CRM BOOK +upholsteryJobs | `business.order`, `business.pricing` | upholsteryJob | P0 | not looked up | 3 |
+| pianoTechnician | Piano tuner and technician | 811490 | soleProprietor | FIN CRM BOOK FIELD +pianoService | `business.appointment` | piano, tuningRecord | P0 | not looked up | 3 |
+| tailorAlterations | Tailor and alterations shop | 811490 | soleProprietor | FIN POS CRM BOOK +tailoring | `business.order` | measurement, alteration | P0 | not looked up | 3 |
+| weddingOfficiant | Wedding officiant | 812990 | soleProprietor | FIN CRM BOOK DOCS +ceremonies | `common.event`, `common.document` | ceremony, licenseReturn | P0 | not looked up | 3 |
+| photoBoothRental | Photo booth rental | 812990 | soleProprietor smallBusiness | FIN CRM BOOK ASSET +photoBooth | `common.event`, `common.asset` | boothEvent, printTemplate | P0 | not looked up | 3 |
+| animalControl | Animal control agency | 924120 | government | FIN PEOPLE DOCS FIELD +animalControlCalls | `personal.pets`, `common.place` | call, bite, impound | P1 | not looked up | 3 |
+| vfwPost | Veterans post or fraternal lodge | 813410 | nonProfit | FIN POS CRM SUBS MAIL +meetings +lodgeHall | `common.membership` | member, hallRental | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -2842,6 +2866,274 @@ between resorts, the exchange fee charged, and the confirmation sent to the owne
 - exchange confirmations — document view — has: `universal.docs.letter`
 
 Models: `industry.hospitality.reservation`; missing *exchangeDeposit*, *exchangeRequest*, *exchangeFee*.
+
+### +esports
+Player contracts, the match schedule, scrim results and sponsor deliverables.
+Users: esportsTeam.
+
+Screens:
+- player contracts — list report — pattern: list report
+- match schedule — calendar — pattern: calendar
+- scrim results — analytical list — has: `universal.composed.scrimLog`
+- sponsor deliverables — worklist — pattern: worklist
+
+Models: uses `common.agreement`; missing `scrim`, `sponsorDeliverable`.
+
+### +rangeLanes
+Lanes booked, firearm rentals, waivers and lead exposure monitoring.
+Users: shootingRange.
+
+Screens:
+- lanes by hour — calendar — has: `universal.composed.resourceDay`
+- firearm rentals — mobile task — has: `universal.composed.assetCheckout`
+- waivers with ID — mobile task — has: `universal.composed.idCheck`
+- lead exposure monitoring — analytical list — has: `universal.composed.leadExposure`
+
+Models: uses `common.asset`; missing `laneBooking`, `leadSample`.
+
+### +iceTime
+Ice time booked, the resurfacing and ice depth log, and skate rentals.
+Users: iceRink.
+
+Screens:
+- ice schedule — calendar — has: `universal.composed.resourceDay`
+- resurfacing and ice depth log — transaction entry — has: `universal.composed.iceResurfacingLog`
+- skate rentals — list report — pattern: list report
+
+Models: uses `common.asset`; missing `iceSlot`, `resurfacing`.
+
+### +raceEvents
+Entries, technical inspection, lap times and pit passes.
+Users: motorsportsTrack.
+
+Screens:
+- technical inspection — checklist — has: `universal.composed.techInspection`
+- lap times — analytical list — has: `universal.composed.lapTimes`
+- pit passes — mobile task — has: `universal.composed.passScan`
+- entries — list report — pattern: list report
+
+Models: uses `common.event`; missing `raceEntry`, `techCheck`, `lap`.
+
+### +contractDining
+The menu cycle, meal counts by site and cost per meal against the contract.
+Users: contractFoodService.
+
+Screens:
+- menu cycle — calendar — has: `universal.composed.menuCycle`
+- meal counts by site — transaction entry — pattern: transaction entry
+- cost per meal against contract — analytical list — has: `universal.composed.mealCostReport`
+
+Models: uses `common.agreement`; missing `menuCycle`, `mealCount`.
+
+### +mobileBarEvents
+Drinks and quantities from the guest count, event licences and bartenders.
+Users: mobileBar.
+
+Screens:
+- drink quantities from guest count — transaction entry — has: `universal.composed.barCalculator`
+- event licences — list report — pattern: list report
+- bartenders — calendar — pattern: calendar
+
+Models: uses `common.event`; missing `barPackage`.
+
+### +clubHouse
+Member statements with food and beverage minimums, and guest passes.
+Users: privateClub.
+
+Screens:
+- member statement with minimums — document view — has: `universal.composed.memberMinimums`
+- guest passes — list report — pattern: list report
+
+Models: uses `common.membership`; missing `memberMinimum`, `guestPass`.
+
+### +transitOps
+Route timetables, paratransit trips, ridership by stop and vehicle inspections.
+Users: transitAgency.
+
+Screens:
+- route timetable — list report — has: `universal.composed.ferryTimetable`
+- paratransit trips — list report — has: `universal.composed.tripsToday`
+- ridership by stop — analytical list — has: `universal.composed.stopRidership`
+- vehicle inspections — checklist — pattern: checklist
+
+Models: uses `common.place`; missing `route`, `stop`, `boarding`.
+
+### +housingAssistance
+The waitlist, rent worked out at recertification, unit inspections and payments to landlords.
+Users: housingAuthority.
+
+Screens:
+- waitlist — list report — pattern: list report
+- rent calculation at recertification — transaction entry — has: `universal.composed.rentCalculation`
+- unit inspection — mobile task — has: `universal.composed.unitInspection`
+- payments to landlords — list report — pattern: list report
+
+Models: uses `industry.realEstate.property`; missing `household`, `recertification`, `unitInspection`.
+
+### +publicHealth
+Food establishment inspections scored, permits, case investigations and vaccine clinics.
+Users: healthDepartment.
+
+Screens:
+- food establishment inspection — mobile task — has: `universal.composed.foodInspection`
+- permits — list report — pattern: list report
+- case investigations — worklist — pattern: worklist
+- vaccine clinics — calendar — pattern: calendar
+
+Models: uses `industry.publicSector.license`; missing `foodInspection`, `violation`.
+
+### +airportOps
+The daily airfield inspection, hangar leases, the fuel farm and notices.
+Users: airportAuthority.
+
+Screens:
+- daily airfield inspection — checklist — has: `universal.composed.airfieldInspection`
+- hangar leases — list report — pattern: list report
+- fuel farm — list report — has: `universal.composed.fuelOrders`
+- notices to air missions — list report — pattern: list report
+
+Models: uses `common.asset`; missing `airfieldCheck`, `hangarLease`.
+
+### +conservationPractices
+Practices installed on farms, the spring tree sale and erosion complaints.
+Users: conservationDistrict.
+
+Screens:
+- practices installed — list report — pattern: list report
+- spring tree sale orders — transaction entry — has: `universal.composed.treeSaleOrders`
+- erosion complaints — worklist — pattern: worklist
+
+Models: uses `common.place`; missing `practice`, `treeOrder`.
+
+### +courtRentals
+Courts and fields booked by hour, tournament brackets and concessions.
+Users: sportsComplex.
+
+Screens:
+- courts and fields by hour — calendar — has: `universal.composed.resourceDay`
+- tournament bracket — hierarchy view — has: `universal.composed.tournamentBracket`
+- concessions — point of sale register — pattern: point of sale register
+
+Models: uses `common.asset`; missing `courtBooking`, `bracket`.
+
+### +rangeBays
+Bays booked by hour, ball cards and the picker's rounds.
+Users: golfRange.
+
+Screens:
+- bays by hour — calendar — has: `universal.composed.resourceDay`
+- ball cards — list report — pattern: list report
+- ball picking rounds — worklist — pattern: worklist
+
+Models: uses `industry.retail.pointOfSale`; missing `bay`, `ballCard`.
+
+### +autoGlass
+Glass parts by vehicle, insurance claims, mobile installs and camera calibration after replacement.
+Users: autoGlassShop.
+
+Screens:
+- glass part by vehicle — object page — has: `universal.composed.vinDecode`
+- insurance claims — list report — pattern: list report
+- mobile installs — map view — has: `universal.composed.driverRoute`
+- camera calibration after replacement — document view — has: `universal.composed.adasCalibration`
+
+Models: uses `industry.insurance.claim`; missing `glassJob`, `calibration`.
+
+### +detailing
+Packages by vehicle size, before and after photos and ceramic coating warranties.
+Users: autoDetailing.
+
+Screens:
+- packages by vehicle size — list report — has: `universal.composed.detailPackages`
+- before and after photos — card list — has: `universal.composed.visitProof`
+- coating warranties — list report — has: `universal.composed.warrantyRegistrations`
+
+Models: uses `business.pricing`; missing `detailPackage`.
+
+### +smallEngines
+Units checked in by model and serial, parts by diagram and spring tune-ups.
+Users: smallEngineRepair.
+
+Screens:
+- units checked in by model and serial — list report — pattern: list report
+- parts by diagram — object page — has: `universal.composed.partsCatalog`
+- spring tune-up schedule — calendar — pattern: calendar
+
+Models: uses `business.inventory`; missing `equipmentUnit`.
+
+### +upholsteryJobs
+Yardage from the piece, fabric chosen and jobs in the shop.
+Users: upholsteryShop.
+
+Screens:
+- yardage for a piece — transaction entry — has: `universal.composed.yardageEstimate`
+- fabric chosen — list report — pattern: list report
+- jobs in the shop — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `upholsteryJob`.
+
+### +pianoService
+Each piano's record with pitch and humidity at every tuning, and tunings due.
+Users: pianoTechnician.
+
+Screens:
+- piano record with tunings — object page — has: `universal.composed.pianoRecord`
+- tunings due — worklist — pattern: worklist
+
+Models: uses `business.appointment`; missing `piano`, `tuningRecord`.
+
+### +tailoring
+Body measurements, alterations pinned and tickets ready for pickup.
+Users: tailorAlterations.
+
+Screens:
+- measurements — create and edit form — has: `universal.composed.bodyMeasurements`
+- alteration ticket — transaction entry — has: `universal.composed.garmentTicket`
+- ready for pickup — list report — pattern: list report
+
+Models: uses `business.order`; missing `measurement`, `alteration`.
+
+### +ceremonies
+Ceremony scripts and marriage licences returned to the county by the deadline.
+Users: weddingOfficiant.
+
+Screens:
+- ceremony script — document view — has: `universal.composed.ceremonyScript`
+- licences returned by the deadline — list report — pattern: list report
+
+Models: uses `common.event`; missing `ceremony`, `licenseReturn`.
+
+### +photoBooth
+Print templates for an event, booths booked and the gallery after.
+Users: photoBoothRental.
+
+Screens:
+- print template — document view — has: `universal.composed.printTemplate`
+- booths booked — calendar — pattern: calendar
+- event gallery — card list — pattern: card list
+
+Models: uses `common.event`; missing `boothEvent`, `printTemplate`.
+
+### +animalControlCalls
+Calls for service, bite reports with quarantine dates and impounds.
+Users: animalControl.
+
+Screens:
+- calls for service — worklist — pattern: worklist
+- bite report and quarantine — create and edit form — has: `universal.composed.biteQuarantine`
+- impounds — list report — pattern: list report
+
+Models: uses `personal.pets`; missing `call`, `bite`, `impound`.
+
+### +lodgeHall
+Hall rentals and the canteen; members and meetings from the shared apps.
+Users: vfwPost.
+
+Screens:
+- hall rentals — calendar — has: `universal.composed.resourceDay`
+- canteen sales — point of sale register — pattern: point of sale register
+
+Models: uses `common.membership`; missing `member`, `hallRental`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

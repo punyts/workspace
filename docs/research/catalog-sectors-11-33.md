@@ -86,6 +86,22 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | mapleHoneyProducer | Maple syrup and honey producer: a sugarbush with its tubing and sugarhouse, or an apiary with its honey house and hives rented to growers for pollination, selling syrup, honey and wax in bulk, wholesale, at markets and online | 111998, 112910 | sole, family farm, LLC | FIN INV CRM SHOP POS PEOPLE LOG ASSET +traceability +wholesaleOrders +craftMarkets +channelListings +sugarbush +sugarhouseBoils +apiaryHives +pollinationContracts +honeyExtraction | `agriculture.field` (sugarbush stands, apiary yards), `agriculture.livestock` (colonies as groups), `manufacturing.productionRun`, `business.inventory`, `business.order`, `common.agreement`, `common.place`, `science.measurement` | *tapSeason*, *tubingLine*, *sapRun*, *boilBatch*, *syrupGrade*, *syrupDrum*, *apiaryYard*, *colony*, *hiveInspection*, *miteCount*, *varroaTreatment*, *pollinationContract*, *hiveDrop*, *strengthCheck*, *honeySuper*, *extractionLot*, *bottlingRun* | P0; P2 payroll. State apiary registration and hive inspections, varroa treatments by their EPA pesticide labels, FDA food facility registration where it applies, honey and maple labelling and grade standards (USDA and state maple grading laws) | unverified | 3 |
 | waterIceCompany | Bottled water and packaged ice company: spring or purified water bottled into jugs and cases under its source permits, five-gallon jugs delivered to homes and offices on standing orders with coolers rented by the month, and an ice plant bagging ice for stores' freezers on route delivery | 312112, 312113 | family, LLC, S corp | FIN INV BUY CRM SUBS PEOPLE LOG ASSET +foodSafety +traceability +qualitySystem +plantMaintenance +sourceWater +bottlingLines +fleetCompliance +driverPay +waterDelivery +coolerRentals +icePlant +iceMerchandisers | `business.product`, `business.inventory`, `business.subscription`, `business.shipment`, `manufacturing.productionRun`, `common.asset`, `common.agreement`, `science.sample`, `science.measurement` | *waterSource*, *sourceWaterTest*, *standingDelivery*, *bottleBalance*, *jugDeposit*, *coolerRental*, *coolerSanitizing*, *iceRun*, *iceBagLot*, *merchandiserPlacement*, *storeRestock* | P0; P2 payroll. FDA bottled water rules (21 CFR 129 and 165.110) with source and finished water testing, state bottled water and source permits, packaged ice under FDA current good manufacturing practice and state ice plant licences, the trade's packaged ice quality standard (voluntary), DOT rules for route trucks | unverified | 2 |
 | millworkShop | Custom cabinet and architectural millwork shop: kitchen and bath cabinets for homeowners and builders, and casework, paneling and trim packages bid to general contractors, drawn as shop drawings for approval, cut on CNC, finished in its spray booth and installed by its own crews | 337110, 337212 | sole, LLC, S corp | FIN INV BUY CRM FIELD WORK PEOPLE DOCS +estimating +selections +submittals +progressBilling +jobCosting +productionPlanning +mfgCosting +safety +cabinetDesign +shopDrawings +cabinetProduction +finishRoom +millworkInstalls | `business.product` (`component` as BOM), `business.inventory`, `business.project`, `business.workEffort`, `manufacturing.productionRun`, `common.document`, `common.media`, `construction.changeOrder` | *roomMeasure*, *cabinetLayout*, *shopDrawingSet*, *drawingRevision*, *cutList*, *sheetNest*, *partLabel*, *finishSchedule*, *finishSample*, *vocUsage*, *installVisit*, *installPunchItem* | P0; P2 payroll. OSHA wood dust and machine guarding, spray booth fire code and air permits with VOC records (wood furniture NESHAP at larger shops), TSCA Title VI formaldehyde for composite panels, state contractor licence where installs need one, AWI or AWS quality grades named in commercial specs | unverified | 2 |
+| christmasTreeFarm | Christmas tree farm, choose-and-cut and wholesale | 111421 | soleProprietor smallBusiness | FIN POS CRM PEOPLE LOG MKT +treeLots | `common.place`, `business.inventory`, `industry.retail.pointOfSale` | treeBlock, shearingPass, wholesaleLoad | P0 | not looked up | 3 |
+| mushroomFarm | Specialty mushroom farm | 111411 | soleProprietor smallBusiness | FIN INV CRM PEOPLE LOG SHOP +growRooms | `business.inventory`, `business.order`, `business.subscription` | substrateBatch, growRoom, flush | P0 | not looked up | 3 |
+| pollinationService | Beekeeper renting hives for crop pollination | 115210 | soleProprietor smallBusiness | FIN CRM DOCS LOG ASSET +hiveRentals | `common.asset`, `common.agreement`, `common.place` | hiveYard, hivePlacement, hiveInspection | P0 | not looked up | 3 |
+| aerialApplicator | Aerial applicator (crop dusting) | 115112 | soleProprietor smallBusiness | FIN CRM PEOPLE ASSET LOG DOCS +aerialApplications | `common.asset`, `common.place`, `business.invoice` | applicationJob, applicationRecord, aircraftHours | P1 | not looked up | 3 |
+| horseBreeder | Horse breeding farm | 112920 | soleProprietor smallBusiness | FIN CRM PEOPLE DOCS ASSET LOG +breedingShed | `personal.pets`, `common.agreement`, `business.invoice` | mare, cover, pregnancyCheck, foaling | P0 | not looked up | 3 |
+| fishHatchery | Fish hatchery | 112511 | smallBusiness government | FIN INV PEOPLE ASSET LOG +hatchery | `business.inventory`, `common.asset` | eggTake, raceway, stocking | P0 | not looked up | 3 |
+| oilfieldServices | Oilfield services: well servicing rigs, hot oil and roustabout crews | 213112 | smallBusiness | FIN INV PEOPLE ASSET LOG DOCS +fieldTickets | `common.asset`, `business.invoice`, `business.workEffort` | fieldTicket, rigHours | P1 | not looked up | 2 |
+| pavingContractor | Paving and sealcoating contractor | 238990 | soleProprietor smallBusiness | FIN CRM PEOPLE BOOK FIELD DOCS +pavingJobs | `common.place`, `business.pricing`, `business.workEffort` | pavingJob, plantTicket | P0 | not looked up | 2 |
+| concreteContractor | Concrete flatwork and foundation contractor | 238110 | smallBusiness | FIN CRM PEOPLE FIELD DOCS +pours | `business.workEffort`, `business.pricing` | pour, truckTicket, cylinderSet | P0 | not looked up | 2 |
+| fenceContractor | Fence contractor | 238990 | soleProprietor smallBusiness | FIN CRM BOOK FIELD DOCS INV +fenceJobs | `common.place`, `business.pricing` | fenceRun, locateTicket | P0 | not looked up | 2 |
+| paintingContractor | Painting contractor | 238320 | soleProprietor smallBusiness | FIN CRM PEOPLE BOOK FIELD DOCS +paintJobs | `business.pricing`, `business.workEffort` | paintArea, colorSelection | P0 | not looked up | 2 |
+| glassGlazier | Glass and glazing contractor | 238150 | smallBusiness | FIN INV BUY CRM FIELD DOCS +glazingOrders | `business.order`, `business.procurement` | opening, glassUnit | P0 | not looked up | 3 |
+| iceCreamMaker | Ice cream and frozen dessert maker | 311520 | smallBusiness | FIN INV BUY CRM SHOP LOG +frozenProduction | `business.inventory`, `business.product` | mixBatch, pasteurization | P0 | not looked up | 3 |
+| meatProcessor | Meat processor, custom and inspected | 311612 | smallBusiness | FIN INV CRM PEOPLE LOG BOOK +meatPlant | `business.inventory`, `business.order` | carcass, cutSheet, ccpReading | P1 | not looked up | 2 |
+| candleSoapMaker | Candle and soap maker | 325611 | soleProprietor | FIN INV SHOP POS CRM +craftBatches | `business.product`, `business.inventory` | recipe, curingBatch | P0 | not looked up | 3 |
+| signMaker | Sign shop | 339950 | soleProprietor smallBusiness | FIN INV CRM FIELD DOCS +signJobs | `business.order`, `common.document` | signJob, signPermit | P0 | not looked up | 2 |
 
 ## Industry apps
 
@@ -2329,6 +2345,208 @@ Users: `millworkShop`.
 - install sign-off — document view — has: `common.agreement.signaturePanel`
 
 Models: `business.workEffort`, `common.media`, `common.agreement`; missing *installVisit*, *installPunchItem*.
+
+### +treeLots
+Tree blocks by planting year and variety, shearing and spraying passes, tags sold on the lot, cut-your-own days and wholesale loads.
+Users: christmasTreeFarm.
+
+Screens:
+- blocks by planting year and variety — map view — has: `universal.composed.treeBlocks`
+- shearing and spraying passes — worklist — pattern: worklist
+- tree tags sold at the lot — point of sale register — pattern: point of sale register
+- wholesale loads by bale count — list report — pattern: list report
+- choose-and-cut day passes — booking — has: `universal.screen.booking`
+
+Models: uses `common.place`, `business.inventory`; missing `treeBlock`, `shearingPass`, `wholesaleLoad`.
+
+### +growRooms
+Substrate batches inoculated and moved through incubation and fruiting rooms, room climate, flushes harvested and standing orders from restaurants.
+Users: mushroomFarm.
+
+Screens:
+- substrate batches — transaction entry — pattern: transaction entry
+- grow room climate over the day — analytical list — has: `universal.composed.growRoomClimate`
+- flushes harvested by room — analytical list — pattern: analytical list
+- restaurant standing orders — list report — pattern: list report
+- spent substrate sold or composted — list report — pattern: list report
+
+Models: uses `business.inventory`, `business.order`; missing `substrateBatch`, `growRoom`, `climateReading`, `flush`.
+
+### +hiveRentals
+Hives placed on growers' fields under pollination contracts, inspections of each hive, mite treatments and the night moves between crops.
+Users: pollinationService.
+
+Screens:
+- hive placements on growers' fields — map view — has: `universal.composed.hivePlacements`
+- hive inspection (brood, queen, mites) — mobile task — has: `universal.composed.hiveInspection`
+- pollination contracts — document view — has: `universal.composed.agreementDocument`
+- truck loads moved at night — list report — pattern: list report
+- mite treatments — transaction entry — pattern: transaction entry
+
+Models: uses `common.asset`, `common.agreement`; missing `hiveYard`, `hivePlacement`, `hiveInspection`, `miteTreatment`.
+
+### +aerialApplications
+Spray jobs on the grower's field map with sensitive sites, the application record each flight leaves, aircraft hours and per-acre billing.
+Users: aerialApplicator.
+
+Screens:
+- spray job on the field map — map view — has: `universal.composed.sensitiveSites`
+- application record for a flight — create and edit form — has: `universal.composed.applicationRecord`
+- aircraft hours and inspections — list report — pattern: list report
+- pilot licences and endorsements — list report — pattern: list report
+- billing by acre — transaction entry — pattern: transaction entry
+
+Models: uses `common.asset`, `common.place`; missing `applicationJob`, `applicationRecord`, `aircraftHours`.
+
+### +breedingShed
+Mares' cycles, covers and pregnancy checks, the stallion's book, foaling watch, registrations and board.
+Users: horseBreeder.
+
+Screens:
+- covers and pregnancy checks by mare — object page — has: `universal.composed.coverRecord`
+- foaling watch — worklist — pattern: worklist
+- stallion book — list report — pattern: list report
+- foal registrations — create and edit form — pattern: create and edit form
+- board and breeding fees — transaction entry — pattern: transaction entry
+
+Models: uses `common.agreement`, `business.invoice`; missing `mare`, `cover`, `pregnancyCheck`, `foaling`, `stallionBook`.
+
+### +hatchery
+Egg takes and incubation, the fish in each raceway with feed rates, fish health, and the stocking trips that leave.
+Users: fishHatchery.
+
+Screens:
+- egg takes and incubation — transaction entry — pattern: transaction entry
+- raceway inventory and feed rate — list report — has: `universal.composed.racewayStock`
+- fish health log — transaction entry — pattern: transaction entry
+- stocking trips — list report — pattern: list report
+- feed orders — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `eggTake`, `raceway`, `racewayCount`, `stockingTrip`.
+
+### +fieldTickets
+The field ticket a crew writes at the well, rig schedules, crew hours, safety meetings and invoices built from tickets.
+Users: oilfieldServices.
+
+Screens:
+- field ticket signed at the well — mobile task — has: `universal.composed.fieldTicket`
+- rig schedule — calendar — has: `universal.composed.ganttChart`
+- crew hours — transaction entry — has: `universal.composed.timeClock`
+- tailgate safety meetings — checklist — pattern: checklist
+- invoices from tickets — transaction entry — pattern: transaction entry
+
+Models: uses `business.invoice`, `business.workEffort`; missing `fieldTicket`, `rigHours`, `safetyMeeting`.
+
+### +pavingJobs
+A lot measured on the map, tonnage estimated from area and depth, plant tickets per truck, striping drawn and crews scheduled.
+Users: pavingContractor.
+
+Screens:
+- measure a lot — map view — has: `universal.composed.propertyMeasure`
+- asphalt estimate from area and depth — transaction entry — has: `universal.composed.pavingEstimate`
+- plant tickets by truck — list report — has: `universal.composed.scaleTicket`
+- striping layout — document view — has: `universal.composed.stripingLayout`
+- crew schedule — calendar — pattern: calendar
+
+Models: uses `common.place`, `business.pricing`; missing `pavingJob`, `plantTicket`, `stripingPlan`.
+
+### +pours
+Pours scheduled, the pour log with truck tickets, slump and cylinders taken, cylinder breaks against the specified strength, and takeoffs.
+Users: concreteContractor.
+
+Screens:
+- pour schedule — calendar — pattern: calendar
+- pour log with truck tickets and cylinders — mobile task — has: `universal.composed.pourLog`
+- cylinder breaks against spec — analytical list — has: `universal.composed.cylinderBreaks`
+- takeoff from plans — transaction entry — has: `universal.composed.planTakeoff`
+- crews — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `pour`, `truckTicket`, `cylinderSet`, `cylinderBreak`.
+
+### +fenceJobs
+The fence drawn on the lot with gates and posts, materials from the layout, utility locate tickets and installs.
+Users: fenceContractor.
+
+Screens:
+- fence layout on the lot — document view — has: `universal.composed.fenceLayout`
+- materials quote from the layout — transaction entry — has: `universal.composed.takeoffQuote`
+- utility locate tickets — list report — has: `universal.composed.locateTickets`
+- install schedule — calendar — pattern: calendar
+
+Models: uses `common.place`, `business.pricing`; missing `fenceRun`, `gate`, `locateTicket`.
+
+### +paintJobs
+Room-by-room estimates in surface area, coats, gallons and hours, the colour schedule, lead-safe records and crews.
+Users: paintingContractor.
+
+Screens:
+- room-by-room estimate — transaction entry — has: `universal.composed.paintEstimate`
+- colour schedule by room and surface — list report — has: `universal.composed.colorSchedule`
+- lead-safe work records — checklist — pattern: checklist
+- crew schedule — calendar — pattern: calendar
+
+Models: uses `business.pricing`; missing `paintArea`, `colorSelection`, `leadSafeRecord`.
+
+### +glazingOrders
+Openings measured on site, the glass ordered by opening with size and make-up, shop drawings and installs.
+Users: glassGlazier.
+
+Screens:
+- site measure — mobile task — pattern: mobile task
+- glass order by opening — transaction entry — has: `universal.composed.glassOrderSheet`
+- shop drawings — document view — pattern: document view
+- installs — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `opening`, `glassUnit`.
+
+### +frozenProduction
+Mix batches, the pasteurizer log, flavour costing and freezer stock.
+Users: iceCreamMaker.
+
+Screens:
+- mix batches — transaction entry — has: `universal.composed.batchRecord`
+- pasteurizer log — transaction entry — has: `universal.composed.pasteurizationLog`
+- flavour costing — analytical list — has: `universal.composed.costRollup`
+- freezer stock — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `mixBatch`, `pasteurization`.
+
+### +meatPlant
+The kill sheet, the customer's cut sheet, hang time, the HACCP readings and labels.
+Users: meatProcessor.
+
+Screens:
+- kill sheet — transaction entry — has: `universal.composed.killSheet`
+- cut sheet — create and edit form — has: `universal.composed.cutSheet`
+- hang time by carcass — list report — pattern: list report
+- HACCP critical limits — transaction entry — pattern: transaction entry
+- processing appointments — calendar — pattern: calendar
+
+Models: uses `business.inventory`, `business.order`; missing `carcass`, `cutSheet`, `ccpReading`.
+
+### +craftBatches
+Soap recipes with the lye worked out, the curing rack, the wholesale line sheet and market sales.
+Users: candleSoapMaker.
+
+Screens:
+- soap recipe with lye calculator — transaction entry — has: `universal.composed.lyeCalculator`
+- curing rack — list report — pattern: list report
+- wholesale line sheet — document view — has: `universal.composed.lineSheet`
+- market day sales — point of sale register — pattern: point of sale register
+
+Models: uses `business.product`; missing `recipe`, `curingBatch`.
+
+### +signJobs
+Proofs with the customer's comments, the sign drawn on the building elevation for the permit, material nests and installs.
+Users: signMaker.
+
+Screens:
+- proof with comments — document view — has: `universal.composed.proofPins`
+- sign on the building elevation — document view — has: `universal.composed.signElevation`
+- material nest — document view — has: `universal.composed.nestParts`
+- install schedule — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `signJob`, `signPermit`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

@@ -77,6 +77,18 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | `immigrationPractice` | Immigration law practice or accredited representative: family, employment and humanitarian petitions and applications before USCIS, the State Department and immigration court, with RFEs, priority dates and client document collection | 541110, 541199 | solo small | FIN CRM WORK DOCS MAIL PEOPLE BOOK +matters +trust +firmCompliance +immigrationPetitions +uscisRequests +priorityDates +immigrationDocuments +employerImmigration | `industry.legal` (all four), `common.document`, `common.party`, `business.invoice`, `industry.publicSector.permit` | immigrationCase, beneficiary, petitionForm, uscisReceipt, rfeNotice, priorityDate, visaBulletin, immigrantDocument, laborCertification, publicAccessFile | P2 (identity documents, A-numbers, passports and criminal history of beneficiaries; Rule 1.15 trust accounting; DOJ rules on recognized organizations and accredited representatives; state notario fraud laws; DOL public access files for H-1B LCAs) | unverified (inside 541110) | 2 |
 | `droneServices` | Drone services company: Part 107 pilots fly mapping, survey, inspection, real estate and media jobs, with waivers and airspace authorisations, flight logs and processed deliverables | 541370, 481219 (media work also 541922, unverified) | solo small | BOOK CRM FIN WORK FIELD ASSET DOCS PEOPLE MAIL +dronePilots +flightAuthorizations +droneFlightLogs +droneMapping +droneInspections | `common.asset`, `common.place`, `common.media`, `business.workEffort`, `business.invoice`, `industry.publicSector.license` | remotePilot, part107Certificate, droneAircraft, airspaceAuthorization, part107Waiver, flightLog, missionPlan, groundControlPoint, mapDeliverable, droneFinding | P1 (FAA Part 107: remote pilot certificate and recurrent training, aircraft registration and Remote ID, LAANC or DroneZone authorisations, waivers; accident reports to the FAA within 10 days; state privacy and trespass laws on imagery) | unverified | 2 |
 | `ipLawFirm` | Patent and trademark firm: prosecutes patent and trademark applications before the USPTO and foreign offices, dockets office actions and statutory bars, pays maintenance fees and annuities, and watches marks | 541110, 541199 (patent agents) | solo small ent | FIN CRM WORK DOCS MAIL PEOPLE +matters +trust +firmCompliance +patentProsecution +trademarkPortfolio +ipDocketing +ipAnnuities +foreignAssociates | `industry.legal` (all four), `common.document`, `common.party`, `business.invoice`, `business.payment`, `business.procurement` | patentApplication, patentFamily, officeAction, priorityClaim, trademarkApplication, trademarkRegistration, ipDeadline, maintenanceFee, foreignAssociate, inventionDisclosure | P2 (USPTO practitioner registration and conduct rules; the duty of disclosure; export control on unfiled technical data sent abroad; confidentiality of unpublished applications; Rule 1.15 trust accounting) | unverified (inside 541110) | 2 |
+| localNewspaper | Local newspaper | 513110 | smallBusiness | FIN CRM PEOPLE SUBS MKT DOCS +newsroom | `business.subscription`, `common.document` | story, legalNotice | P0 | not looked up | 2 |
+| cameraRentalHouse | Camera, lighting and grip rental house | 532490 | smallBusiness | FIN INV CRM ASSET DOCS +rentalHouse | `common.asset`, `business.pricing` | rentalKit, rentalQuote | P0 | not looked up | 3 |
+| creditUnion | Credit union | 522130 | nonProfit | FIN CRM PEOPLE DOCS MAIL +creditUnionOps | `business.payment`, `common.party`, `common.compliance` | shareAccount, loanApplication, currencyReport | P3 | not looked up | 2 |
+| checkCasher | Check casher and money transmitter | 522390 | soleProprietor smallBusiness | FIN CRM PEOPLE DOCS +moneyServices | `business.payment`, `common.compliance` | checkCashed, transfer | P3 | not looked up | 3 |
+| independentAdjuster | Independent insurance adjuster | 524291 | soleProprietor smallBusiness | FIN CRM DOCS FIELD +claimFiles | `common.document`, `business.invoice` | claimFile, feeBill | P2 | not looked up | 3 |
+| premiumFinance | Premium finance company | 522298 | smallBusiness | FIN CRM DOCS MAIL +premiumFinanceOps | `business.payment`, `common.agreement` | financeAgreement, cancelNotice | P2 | not looked up | 3 |
+| manufacturedHomeCommunity | Manufactured home community | 531190 | smallBusiness | FIN CRM DOCS MAIL ASSET +homeSites | `industry.realEstate.property`, `industry.realEstate.lease` | homeSite, meterReading | P1 | not looked up | 2 |
+| billboardCompany | Outdoor advertising company | 541850 | smallBusiness | FIN CRM DOCS ASSET +outdoorAds | `common.asset`, `common.agreement`, `common.place` | face, flight, groundLease | P0 | not looked up | 3 |
+| studentHousing | Student housing leased by the bed | 531110 | smallBusiness enterprise | FIN CRM DOCS MAIL BOOK +leasing +bedLeasing | `industry.realEstate.property`, `industry.realEstate.lease` | bed, roommatePreference | P1 | not looked up | 3 |
+| landSurveyor | Land surveyor | 541370 | soleProprietor smallBusiness | FIN CRM DOCS FIELD +surveys | `common.place`, `common.document` | survey, controlPoint | P0 | not looked up | 2 |
+| ediscoveryVendor | E-discovery vendor | 541199 | smallBusiness | FIN CRM PEOPLE DOCS +reviewPlatform | `common.document` | reviewDocument, production | P2 | not looked up | 3 |
+| calibrationLab | Calibration laboratory | 541380 | smallBusiness | FIN CRM DOCS ASSET +calibrations | `common.asset`, `common.document` | calibration, standard | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -3011,6 +3023,149 @@ Users: `ipLawFirm`.
 
 Models: `common.party`, `business.invoice`, `business.procurement`; missing *foreignAssociate*, *foreignInstruction*,
 *associateInvoice*.
+
+### +newsroom
+The story budget, legal notices with run dates and affidavits, and ads on the page plan.
+Users: localNewspaper.
+
+Screens:
+- story budget — list report — has: `universal.composed.storyBudget`
+- legal notices — list report — has: `universal.composed.legalNotices`
+- page plan — document view — has: `universal.composed.flatplan`
+- subscribers — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `story`, `legalNotice`.
+
+### +rentalHouse
+Kits checked out by serial, quotes by day and week, insurance certificates and damage.
+Users: cameraRentalHouse.
+
+Screens:
+- kit check-out by serial — mobile task — has: `universal.composed.assetCheckout`
+- rental quote by day and week — transaction entry — has: `universal.composed.rentalQuote`
+- insurance certificates — document view — has: `universal.composed.certificateOfInsurance`
+- damage on return — mobile task — has: `universal.composed.conditionReport`
+
+Models: uses `common.asset`; missing `rentalKit`, `rentalQuote`.
+
+### +creditUnionOps
+Member accounts, loan applications, share certificates, currency reports and teller drawers.
+Users: creditUnion.
+
+Screens:
+- member account — object page — has: `universal.composed.customerAccount`
+- loan application — wizard — pattern: wizard
+- share certificates — list report — pattern: list report
+- currency transaction reports — create and edit form — has: `universal.composed.ctrFiling`
+- teller drawer — transaction entry — has: `universal.composed.cashCount`
+
+Models: uses `business.payment`, `common.compliance`; missing `shareAccount`, `loanApplication`, `currencyReport`.
+
+### +moneyServices
+Checks cashed with their fee, transfers, currency reports and customer identity.
+Users: checkCasher.
+
+Screens:
+- cash a check — transaction entry — has: `universal.composed.checkCashing`
+- money transfers — list report — pattern: list report
+- currency transaction reports — create and edit form — has: `universal.composed.ctrFiling`
+- customer identity — mobile task — has: `universal.composed.idCheck`
+
+Models: uses `business.payment`, `common.compliance`; missing `checkCashed`, `transfer`.
+
+### +claimFiles
+Inspections with photos, the estimate, the claim diary and fee bills by schedule.
+Users: independentAdjuster.
+
+Screens:
+- inspection with photos — mobile task — has: `universal.composed.conditionReport`
+- estimate — transaction entry — has: `universal.composed.lineItemEditor`
+- claim diary — list report — pattern: list report
+- fee bill by schedule — transaction entry — has: `universal.composed.feeBill`
+
+Models: uses `common.document`; missing `claimFile`, `feeBill`.
+
+### +premiumFinanceOps
+Finance agreements with the payment schedule, notices of intent to cancel and returned premiums.
+Users: premiumFinance.
+
+Screens:
+- finance agreement — document view — has: `universal.composed.financeAgreement`
+- notices of intent to cancel — worklist — pattern: worklist
+- returned premiums — list report — pattern: list report
+
+Models: uses `common.agreement`; missing `financeAgreement`, `cancelNotice`.
+
+### +homeSites
+Sites on the map, lot rent, submetered water billed to each site and home sales.
+Users: manufacturedHomeCommunity.
+
+Screens:
+- sites on the map — map view — has: `universal.composed.spotMap`
+- lot rent — list report — pattern: list report
+- submetered utility billing — transaction entry — has: `universal.composed.submeterBilling`
+- home sales — list report — pattern: list report
+
+Models: uses `industry.realEstate.property`; missing `homeSite`, `meterReading`.
+
+### +outdoorAds
+Faces on the map with what is posted, contracts by flight, posting proof and ground lease payments.
+Users: billboardCompany.
+
+Screens:
+- faces on the map — map view — has: `universal.composed.billboardMap`
+- contracts by flight — list report — pattern: list report
+- posting proof photos — mobile task — has: `universal.composed.visitProof`
+- ground lease payments — list report — pattern: list report
+
+Models: uses `common.asset`, `common.place`; missing `face`, `flight`, `groundLease`.
+
+### +bedLeasing
+Beds by unit, roommate matching, move-in inspections and guarantors.
+Users: studentHousing.
+
+Screens:
+- beds by unit — overview — has: `universal.composed.roomGrid`
+- roommate matching — worklist — has: `universal.composed.roommateMatch`
+- move-in inspection — mobile task — has: `universal.composed.conditionReport`
+- guarantors — list report — pattern: list report
+
+Models: uses `industry.realEstate.lease`; missing `bed`, `roommatePreference`.
+
+### +surveys
+The plat with bearings and distances, control points, deed research and elevation certificates.
+Users: landSurveyor.
+
+Screens:
+- survey plat — document view — has: `universal.composed.surveyPlat`
+- control points — list report — has: `universal.composed.controlPoints`
+- deed research — list report — pattern: list report
+- elevation certificates — document view — pattern: document view
+
+Models: uses `common.place`; missing `survey`, `controlPoint`.
+
+### +reviewPlatform
+Documents coded in review, productions, the privilege log and hosting billed by volume.
+Users: ediscoveryVendor.
+
+Screens:
+- document review coding — master-detail — has: `universal.composed.docReview`
+- productions — list report — pattern: list report
+- privilege log — list report — has: `universal.composed.privilegeLog`
+- hosting billed by volume — list report — pattern: list report
+
+Models: uses `common.document`; missing `reviewDocument`, `production`.
+
+### +calibrations
+Certificates with as-found and as-left readings, the recall schedule and the standards they trace to.
+Users: calibrationLab.
+
+Screens:
+- calibration certificate — document view — has: `universal.composed.calibrationCertificate`
+- recall schedule — calendar — pattern: calendar
+- reference standards — list report — pattern: list report
+
+Models: uses `common.asset`; missing `calibration`, `standard`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

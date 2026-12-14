@@ -82,6 +82,28 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | boatCharter | Boat rental and fishing charter: licensed captains run private and shared fishing and sightseeing trips, and a rental fleet goes out by the hour or day to renters who carry a boater card | 487210, 532284 | sole, LLC, S corp | FIN CRM PEOPLE ASSET BOOK DOCS POS MKT +vesselSafety +rentalCounter +fishingTrips +charterCaptains +charterFuel +boatLivery +charterCatch | `common.asset`, `common.agreement`, `common.event`, `industry.travel.reservation`, `retail.pointOfSale`, `common.compliance.credential` | *charterVessel*, *fishingTrip*, *tripSeat*, *weatherCall*, *captainLicence*, *drugTestRecord*, *fuelLog*, *liveryCheckout*, *boaterCard*, *catchReport*, *forHireLogbookEntry* | P0; P2 payroll. USCG captain's licences (OUPV six-pack or Master) and the 46 CFR 16 drug testing program, USCG inspection for vessels carrying more than six passengers, state livery and boater education laws, federal and state for-hire logbooks and charter permits, passenger fishing licences | unverified | 3 |
 | jansanDistributor | Packaging and janitorial supply distributor: paper, can liners, cleaning chemicals, dispensers and floor machines plus stock and custom printed packaging, sold on rep routes and standing orders to facilities, restaurants and plants, with stock kept at customer sites | 424130, 423850 | LLC, S corp, C corp | FIN INV BUY CRM PEOPLE SHOP LOG ASSET +wholesaleOrders +warehouseOps +dispatch +presellRoutes +sdsLibrary +vmiAccounts +customPackaging +dispenserPlacements +shipDebitClaims | `business.customerRelationship`, `business.order`, `business.pricing`, `business.inventory`, `business.procurement`, `business.shipment`, `common.agreement`, `common.asset` | *creditLimit*, *customerContract*, *vmiLocation*, *printJob*, *dispenserPlacement*, *shipDebitClaim* | P0; P2 payroll and CDL drivers. OSHA hazard communication (SDS sent with cleaning chemicals), EPA FIFRA registered disinfectants and state pesticide dealer licences (unverified by state), DOT limited quantity hazmat | unverified | 2 |
 | groceryCoop | Cooperative grocery owned by its members: shoppers buy equity shares, get member discounts and patronage dividends, elect the board and lend to the co-op for expansions | 445110 | coop | FIN INV BUY POS SHOP CRM PEOPLE LOG MKT MAIL DOCS +freshDepartment +storeReceiving +shrinkControl +storeLoyalty +cashierShifts +shelfPlanograms +storePickDelivery +restrictedSales +vendorRebates +benefitTenders +coopMembers +patronageDividends +coopMemberPerks +memberLoans +associationElections +meetings | `retail`, `business.product`, `business.pricing`, `business.inventory`, `business.procurement`, `business.tax`, `common.membership` | *memberOwner* (sensitive), *equityShare*, *patronageAllocation*, *memberLoan* (sensitive), *scaleItem*, *ebtTender* | P1; P2 payroll. State cooperative statute and bylaws, IRS Subchapter T patronage and Form 1099-PATR, state securities exemptions for member loans and preferred shares (unverified), food code, SNAP and WIC authorisation, PCI | unverified (about 300 retail food co-ops, sector estimate) | 3 |
+| seafoodWholesaler | Seafood wholesaler | 424460 | smallBusiness | FIN INV BUY CRM PEOPLE LOG SHOP +seafoodTrade | `business.inventory`, `business.pricing`, `business.shipment` | seafoodLot, dailyPrice | P0 | not looked up | 2 |
+| flowerWholesaler | Wholesale florist | 424930 | smallBusiness | FIN INV BUY CRM LOG SHOP +flowerWholesale | `business.inventory`, `business.order` | boxLot, prebook | P0 | not looked up | 3 |
+| farmEquipmentDealer | Farm equipment dealer | 423820 | smallBusiness | FIN INV BUY POS CRM PEOPLE +repairOrders +equipmentDealer | `business.inventory`, `business.order`, `common.asset` | wholeGood, tradeAppraisal, floorPlanNote | P0 | not looked up | 2 |
+| rvDealer | RV dealer | 441210 | smallBusiness | FIN INV BUY CRM PEOPLE DOCS +repairOrders +rvSales | `business.inventory`, `business.order` | rvUnit, walkthrough, warrantyClaim | P1 | not looked up | 3 |
+| boatDealer | Boat dealer | 441222 | smallBusiness | FIN INV BUY CRM PEOPLE DOCS +repairOrders +siteRental +boatSales | `business.inventory`, `business.order` | boatUnit, seaTrial | P0 | not looked up | 3 |
+| bikeShop | Bicycle shop | 459110 | soleProprietor smallBusiness | FIN INV BUY POS CRM BOOK +bikeShop | `industry.retail.pointOfSale`, `business.inventory` | bikeFit, repairTicket | P0 | not looked up | 2 |
+| bookstore | Independent bookstore | 459210 | soleProprietor smallBusiness | FIN INV BUY POS SHOP CRM MKT +bookstore | `industry.retail.pointOfSale`, `business.inventory`, `common.event` | specialOrder, authorEvent, publisherReturn | P0 | not looked up | 2 |
+| hobbyGameStore | Hobby, game and card store | 459120 | soleProprietor smallBusiness | FIN INV BUY POS SHOP CRM MKT +hobbyStore | `industry.retail.pointOfSale`, `business.inventory` | buylistEntry, gameNight, preorder | P0 | not looked up | 3 |
+| applianceStore | Appliance store with delivery and install | 449210 | smallBusiness | FIN INV BUY POS CRM FIELD +applianceDelivery | `industry.retail.pointOfSale`, `business.shipment` | delivery, rebateClaim, protectionPlan | P0 | not looked up | 3 |
+| paintStore | Paint store | 444120 | smallBusiness | FIN INV BUY POS CRM FIELD +paintCounter | `industry.retail.pointOfSale`, `business.inventory` | tintFormula, vocLimit | P0 | not looked up | 3 |
+| butcherShop | Butcher shop | 445240 | soleProprietor smallBusiness | FIN INV BUY POS CRM SHOP +butcherCounter | `industry.retail.pointOfSale`, `business.inventory` | carcassBreakdown, scaleLabel | P0 | not looked up | 2 |
+| cannabisDispensary | Cannabis dispensary | 459991 | smallBusiness | FIN INV BUY POS CRM PEOPLE LOG +dispensary | `industry.retail.pointOfSale`, `business.inventory`, `common.compliance` | purchaseLimit, trackingPackage | P1 | not looked up | 2 |
+| quiltShop | Fabric and quilt shop | 459130 | soleProprietor | FIN INV BUY POS SHOP CRM +classes +quiltShop | `industry.retail.pointOfSale`, `business.inventory` | fabricBolt, longarmJob | P0 | not looked up | 3 |
+| farmSupplyStore | Farm and ranch supply store | 444240 | smallBusiness | FIN INV BUY POS CRM SUBS +farmSupply | `industry.retail.pointOfSale`, `business.inventory` | feedMix, chargeAccount | P0 | not looked up | 2 |
+| freightForwarder | Freight forwarder and ocean consolidator | 488510 | smallBusiness | FIN CRM PEOPLE DOCS LOG +forwarding | `business.shipment`, `common.document` | houseBill, consolidation | P0 | not looked up | 2 |
+| customsBroker | Customs broker | 488510 | smallBusiness | FIN CRM PEOPLE DOCS +customsEntries | `business.shipment`, `common.document`, `common.compliance` | entry, entryLine | P1 | not looked up | 2 |
+| coldStorageWarehouse | Cold storage warehouse | 493120 | smallBusiness enterprise | FIN INV PEOPLE ASSET LOG +coldStorage | `business.inventory`, `common.asset` | coldRoom, temperatureReading | P0 | not looked up | 2 |
+| motorcoachCharter | Motorcoach charter company | 485510 | smallBusiness | FIN CRM PEOPLE ASSET LOG BOOK +charters | `business.pricing`, `common.asset` | charter, charterQuote | P0 | not looked up | 3 |
+| repairStation | Aircraft repair station | 488190 | smallBusiness | FIN INV BUY CRM PEOPLE ASSET DOCS +repairStationWork | `common.asset`, `common.compliance` | taskCard, directive | P1 | not looked up | 2 |
+| helicopterTours | Helicopter tour operator | 487990 | smallBusiness | FIN CRM PEOPLE ASSET BOOK +tourFlights | `common.asset`, `business.appointment` | tourFlight, seatWeight | P0 | not looked up | 3 |
+| micromobilityOperator | Bike and scooter share operator | 485999 | smallBusiness | FIN CRM PEOPLE ASSET FIELD SUBS +micromobility | `common.asset`, `common.place` | vehicle, rebalanceTask | P0 | not looked up | 3 |
+| carHauler | Car hauler | 484220 | soleProprietor smallBusiness | FIN CRM ASSET LOG DOCS +carHauling | `business.shipment`, `common.asset` | vehicleShipment, loadPosition | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -2766,6 +2788,268 @@ the state securities exemption the co-op relies on. Users: `groceryCoop`.
 
 Models: `common.agreement`, `business.payment`, `business.accounting`; missing *loanCampaign*, *memberLoan* (sensitive),
 *preferredShare*, *loanRepayment*.
+
+### +seafoodTrade
+Receiving temperatures, the daily price list by species, country-of-origin labels and lot trace.
+Users: seafoodWholesaler.
+
+Screens:
+- receiving check with temperatures — mobile task — has: `universal.composed.receivingCheck`
+- daily price list — document view — has: `universal.composed.dailyPriceList`
+- origin and catch method labels — document view — has: `universal.composed.originLabel`
+- lot trace — hierarchy view — has: `universal.composed.lotTrace`
+
+Models: uses `business.inventory`, `business.pricing`; missing `seafoodLot`, `dailyPrice`.
+
+### +flowerWholesale
+Box lots received with stem counts, the daily availability sheet, florists' standing orders and holiday pre-books.
+Users: flowerWholesaler.
+
+Screens:
+- box lots received with stem counts — transaction entry — has: `universal.composed.stemReceiving`
+- daily availability sheet — document view — has: `universal.composed.availabilitySheet`
+- standing orders by florist — list report — pattern: list report
+- holiday pre-books — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `boxLot`, `prebook`.
+
+### +equipmentDealer
+Whole goods, trade-in appraisals, floor plan curtailments, parts and service.
+Users: farmEquipmentDealer.
+
+Screens:
+- whole goods in stock — list report — pattern: list report
+- trade-in appraisal — create and edit form — has: `universal.composed.equipmentAppraisal`
+- floor plan curtailments — list report — has: `universal.composed.floorPlanCurtailments`
+- parts — list report — has: `universal.composed.partsCatalog`
+
+Models: uses `business.inventory`; missing `wholeGood`, `tradeAppraisal`, `floorPlanNote`.
+
+### +rvSales
+Units, deals, the walk-through at delivery and warranty claims to the maker.
+Users: rvDealer.
+
+Screens:
+- units in stock — list report — pattern: list report
+- deal — transaction entry — has: `universal.composed.dealWorksheet`
+- delivery walk-through — checklist — has: `universal.composed.rvWalkthrough`
+- warranty claims to the maker — worklist — has: `universal.composed.warrantyClaims`
+
+Models: uses `business.order`; missing `rvUnit`, `walkthrough`, `warrantyClaim`.
+
+### +boatSales
+Boats in stock, deals, sea trials and boat show orders; slips and service from the marina apps.
+Users: boatDealer.
+
+Screens:
+- boats in stock — list report — pattern: list report
+- deal — transaction entry — has: `universal.composed.dealWorksheet`
+- sea trial — mobile task — has: `universal.composed.seaTrial`
+- boat show orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `boatUnit`, `seaTrial`.
+
+### +bikeShop
+Bike fits with measurements, repair tickets, rentals and serials registered.
+Users: bikeShop.
+
+Screens:
+- bike fit — create and edit form — has: `universal.composed.bikeFit`
+- repair tickets — worklist — pattern: worklist
+- rentals — list report — pattern: list report
+- serials registered — list report — has: `universal.composed.warrantyRegistrations`
+
+Models: uses `industry.retail.pointOfSale`; missing `bikeFit`, `repairTicket`.
+
+### +bookstore
+Special orders, author events, consigned local authors and returns to publishers.
+Users: bookstore.
+
+Screens:
+- special orders — worklist — pattern: worklist
+- author events — calendar — pattern: calendar
+- local author consignment — list report — pattern: list report
+- returns to publishers — transaction entry — has: `universal.composed.publisherReturns`
+
+Models: uses `business.inventory`; missing `specialOrder`, `authorEvent`, `publisherReturn`.
+
+### +hobbyStore
+The card buylist with cash and credit prices, game nights and preorders.
+Users: hobbyGameStore.
+
+Screens:
+- card buylist — transaction entry — has: `universal.composed.buylist`
+- game nights — calendar — pattern: calendar
+- preorders — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `buylistEntry`, `gameNight`, `preorder`.
+
+### +applianceDelivery
+Deliveries and haul-aways, installs, protection plans and maker rebates.
+Users: applianceStore.
+
+Screens:
+- delivery and haul-away route — map view — has: `universal.composed.driverRoute`
+- install checklist — checklist — pattern: checklist
+- protection plans sold — list report — pattern: list report
+- maker rebates — list report — has: `universal.composed.rebateClaims`
+
+Models: uses `business.shipment`; missing `delivery`, `rebateClaim`, `protectionPlan`.
+
+### +paintCounter
+Tint formulas, contractor job accounts and VOC limits by region.
+Users: paintStore.
+
+Screens:
+- tint formula — transaction entry — has: `universal.composed.colorMatch`
+- contractor job accounts — list report — has: `universal.composed.jobAccounts`
+- VOC limits by product and region — list report — has: `universal.composed.vocCompliance`
+
+Models: uses `business.inventory`; missing `tintFormula`, `vocLimit`.
+
+### +butcherCounter
+Whole animals broken down with their yield, custom cut orders and scale labels.
+Users: butcherShop.
+
+Screens:
+- carcass breakdown and yield — transaction entry — has: `universal.composed.carcassYield`
+- custom cut orders — create and edit form — has: `universal.composed.cutSheet`
+- scale labels — document view — has: `universal.composed.scaleLabel`
+
+Models: uses `business.inventory`; missing `carcassBreakdown`, `scaleLabel`.
+
+### +dispensary
+The customer's purchase limits today, the state tracking sync, the menu, ID checks and cash drops.
+Users: cannabisDispensary.
+
+Screens:
+- purchase limit check — mobile task — has: `universal.composed.purchaseLimit`
+- state tracking sync — list report — pattern: list report
+- menu — card list — has: `universal.composed.productMenu`
+- ID check — mobile task — has: `universal.composed.idCheck`
+- cash drops — transaction entry — has: `universal.composed.cashCount`
+
+Models: uses `industry.retail.pointOfSale`, `common.compliance`; missing `purchaseLimit`, `trackingPackage`.
+
+### +quiltShop
+Fabric cut from the bolt by the yard, the longarm quilting queue and the block-of-the-month club.
+Users: quiltShop.
+
+Screens:
+- cut from the bolt — mobile task — has: `universal.composed.fabricCut`
+- longarm quilting queue — worklist — pattern: worklist
+- block-of-the-month club — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `fabricBolt`, `longarmJob`.
+
+### +farmSupply
+Custom feed mixes, restricted-use pesticides, vaccines kept cold and charge accounts.
+Users: farmSupplyStore.
+
+Screens:
+- custom feed mix — transaction entry — has: `universal.composed.feedMix`
+- restricted-use pesticide sales — list report — has: `universal.composed.restrictedSaleLog`
+- vaccine cooler temperatures — transaction entry — pattern: transaction entry
+- charge accounts — list report — has: `universal.composed.jobAccounts`
+
+Models: uses `business.inventory`; missing `feedMix`, `chargeAccount`.
+
+### +forwarding
+House bills of lading, container bookings, consolidations and shipment milestones.
+Users: freightForwarder.
+
+Screens:
+- house bill of lading — document view — has: `universal.composed.houseBill`
+- container bookings — list report — pattern: list report
+- consolidation into a container — transaction entry — has: `universal.composed.consolidationPlan`
+- shipment milestones — list report — pattern: list report
+
+Models: uses `business.shipment`; missing `houseBill`, `consolidation`.
+
+### +customsEntries
+Entry summaries with duty by line, classification, security filings and bonds.
+Users: customsBroker.
+
+Screens:
+- entry summary with duty by line — transaction entry — has: `universal.composed.entrySummary`
+- classification — object page — has: `universal.classification.codePicker`
+- security filings — list report — pattern: list report
+- bonds — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `entry`, `entryLine`, `bond`.
+
+### +coldStorage
+Room temperatures and alarms, pallet positions, blast freezing and lot rotation.
+Users: coldStorageWarehouse.
+
+Screens:
+- room temperatures and alarms — overview — has: `universal.composed.roomTemps`
+- pallet positions — list report — has: `universal.composed.binCards`
+- blast freezing — worklist — pattern: worklist
+- lot rotation — hierarchy view — has: `universal.composed.lotTrace`
+
+Models: uses `business.inventory`; missing `coldRoom`, `temperatureReading`.
+
+### +charters
+Quotes from miles and hours, trip itineraries, drivers' duty and coach inspections.
+Users: motorcoachCharter.
+
+Screens:
+- charter quote — transaction entry — has: `universal.composed.charterQuote`
+- trip itinerary — object page — has: `universal.composed.tripPlan`
+- drivers' duty — list report — pattern: list report
+- coach inspections — checklist — pattern: checklist
+
+Models: uses `business.pricing`; missing `charter`, `charterQuote`.
+
+### +repairStationWork
+Work orders with task cards signed by mechanic and inspector, airworthiness directives, parts trace and return to service.
+Users: repairStation.
+
+Screens:
+- task cards — worklist — has: `universal.composed.taskCards`
+- airworthiness directives — list report — has: `universal.composed.adCompliance`
+- parts trace — hierarchy view — has: `universal.composed.lotTrace`
+- return to service — document view — pattern: document view
+- tool calibration — list report — pattern: list report
+
+Models: uses `common.asset`, `common.compliance`; missing `taskCard`, `directive`.
+
+### +tourFlights
+Weight and balance by seat, the manifest, flights today and safety briefings signed.
+Users: helicopterTours.
+
+Screens:
+- weight and balance by seat — transaction entry — has: `universal.composed.weightBalance`
+- manifest — list report — has: `universal.composed.passengerManifest`
+- flights today — list report — pattern: list report
+- safety briefing signed — mobile task — has: `universal.composed.signatureRequest`
+
+Models: uses `common.asset`; missing `tourFlight`, `seatWeight`.
+
+### +micromobility
+The fleet on the map, rebalancing tasks, battery swaps and parking complaints.
+Users: micromobilityOperator.
+
+Screens:
+- fleet on the map — map view — has: `universal.composed.fleetMap`
+- rebalancing tasks — worklist — pattern: worklist
+- battery swaps — worklist — pattern: worklist
+- parking complaints — list report — pattern: list report
+
+Models: uses `common.asset`, `common.place`; missing `vehicle`, `rebalanceTask`.
+
+### +carHauling
+The condition report at pickup, the load plan on the trailer, dispatch and delivery receipts.
+Users: carHauler.
+
+Screens:
+- condition report at pickup — mobile task — has: `universal.composed.conditionReport`
+- load plan on the trailer — document view — has: `universal.composed.haulerLoad`
+- dispatch board — kanban — pattern: kanban
+- delivery receipt — mobile task — has: `universal.composed.riderSignature`
+
+Models: uses `business.shipment`; missing `vehicleShipment`, `loadPosition`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

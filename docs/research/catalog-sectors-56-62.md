@@ -84,6 +84,32 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | creditCounseling | credit counseling and debt management agency: budget and credit counseling, debt management plans with creditor concessions, monthly disbursements to creditors, bankruptcy counseling certificates and HUD housing counseling | 812990, 541990 | nonprofit, LLC (in states that allow it) | FIN CRM PEOPLE BOOK DOCS MAIL +grants +fundraising +budgetCounseling +debtManagementPlans +dmpDisbursements +housingCounseling +counselorCertification | `business.customerRelationship`, `business.payment`, `industry.finance.account`, `common.agreement`, `common.consent`, `common.compliance` | counselingSession, clientBudget, debtManagementPlan, creditorProposal, clientDeposit, creditorDisbursement, housingCounselingCase, counselorCertificate | P2: client financial records and credit reports (GLBA, FCRA permissible purpose); state debt management licences and trust account rules, EOUST approval for bankruptcy certificates, HUD housing counseling program rules and 9902 reporting (detail unverified) | unverified (812990 counts many other services) | 2 |
 | bailBonds | bail bond agency: bonds written for defendants for a premium, collateral and indemnitors, check-ins and court dates, forfeitures with recovery agents, under a surety's powers and a state bail licence | 812990 | sole, LLC, S corp | FIN CRM PEOPLE DOCS MAIL ASSET +bondWriting +bondCollateral +defendantCheckIns +bondForfeitures +suretyPowers | `business.customerRelationship`, `business.payment`, `common.agreement`, `common.asset`, `common.event`, `common.compliance` | bailBond, defendant, indemnitor, collateralItem, checkIn, courtDate, forfeiture, recoveryAssignment, suretyPower | P2: defendant and indemnitor identity and financial records; state bail agent licences and premium rules, recovery agent rules by state, some states ban commercial bail (list unverified) | unverified (812990 counts many other services) | 3 |
 | recordsStorage | records storage center: client boxes stored by barcode and shelf, retrievals and refiles with delivery, scanning on demand, retention schedules, and destruction at the end of retention | 493190, 561990 | LLC, corp | FIN CRM SUBS FIELD DOCS LOG PEOPLE ASSET +routeService +shredCustody +shredCompliance +recordsBoxes +boxRetrievals +recordsRetention +recordsBilling | `common.asset`, `common.place`, `common.document`, `business.subscription`, `business.invoice`, `common.agreement` | recordsBox, shelfLocation, boxIndex, retrievalRequest, retentionSeries, legalHold, destructionAuthorization, activityFee | P1: client records held in custody, HIPAA BAAs with medical clients (unverified scope), NAID AAA certification for destruction | unverified (493190 counts other warehousing; records share unverified) | 2 |
+| septicService | Septic pumping, inspection and installation | 562991 | soleProprietor smallBusiness | FIN CRM BOOK FIELD DOCS +septicRoutes | `common.place`, `business.workEffort` | septicSystem, septicInspection | P0 | not looked up | 2 |
+| portableToilets | Portable toilet rental | 562991 | smallBusiness | FIN CRM FIELD ASSET LOG +unitRentals | `common.asset`, `common.place` | unitPlacement, eventOrder | P0 | not looked up | 3 |
+| snowRemoval | Snow plowing and removal | 561730 | soleProprietor smallBusiness | FIN CRM FIELD SUBS PEOPLE +snowEvents | `common.place`, `business.workEffort` | stormEvent, siteVisit | P0 | not looked up | 2 |
+| windowCleaning | Window cleaning | 561790 | soleProprietor smallBusiness | FIN CRM BOOK FIELD SUBS +windowJobs | `business.pricing` | paneCount | P0 | not looked up | 3 |
+| carpetCleaning | Carpet and upholstery cleaning | 561740 | soleProprietor smallBusiness | FIN CRM BOOK FIELD SUBS +carpetJobs | `business.pricing` | roomArea | P0 | not looked up | 3 |
+| chimneySweep | Chimney sweep and inspector | 561790 | soleProprietor | FIN CRM BOOK FIELD +chimneyInspections | `common.document` | chimney, chimneyInspection | P0 | not looked up | 3 |
+| eventStaffing | Event staffing agency | 561320 | smallBusiness | FIN CRM PEOPLE DOCS +eventShifts | `business.humanResources`, `common.event` | eventShift | P2 | not looked up | 3 |
+| tourOperator | Tour operator | 561520 | smallBusiness | FIN CRM PEOPLE DOCS BOOK MKT +tours | `common.event`, `business.appointment` | departure, supplierBooking | P0 | not looked up | 2 |
+| charterSchool | Charter school | 611110 | nonProfit | FIN CRM PEOPLE DOCS MAIL +registration +charterEnrolment | `industry.education.student`, `industry.education.enrolment` | lotteryApplication, seat | P2 | not looked up | 2 |
+| languageSchool | Language school | 611630 | smallBusiness | FIN CRM DOCS SUBS +classes +registration +languageLevels | `industry.education.student`, `industry.education.course` | placement, levelProgress | P1 | not looked up | 3 |
+| testPrepCenter | Test prep center | 611691 | soleProprietor smallBusiness | FIN CRM BOOK DOCS SUBS +testPrep | `industry.education.student` | practiceTest, hourPackage | P1 | not looked up | 3 |
+| swimSchool | Swim school | 611620 | smallBusiness | FIN POS CRM PEOPLE BOOK SUBS +classes +swimLessons | `industry.education.student`, `business.subscription` | swimSkill, makeUpCredit | P1 | not looked up | 2 |
+| codingBootcamp | Coding bootcamp | 611519 | smallBusiness | FIN CRM PEOPLE DOCS SUBS +classes +registration +bootcamp | `industry.education.student` | cohort, outcome | P1 | not looked up | 3 |
+| physicalTherapy | Physical therapy clinic | 621340 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +rehabTherapy | `industry.healthcare.patient`, `industry.healthcare.encounter` | planOfCare, exerciseSet, timedUnit | P3 | not looked up | 1 |
+| podiatryPractice | Podiatry practice | 621391 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +footCare | `industry.healthcare.patient`, `industry.healthcare.encounter` | footExam | P3 | not looked up | 2 |
+| dermatologyPractice | Dermatology practice | 621111 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +skinChecks | `industry.healthcare.patient`, `industry.healthcare.encounter` | lesion, biopsy | P3 | not looked up | 1 |
+| occupationalHealth | Occupational health clinic | 621999 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +employerServices | `industry.healthcare.patient`, `common.party` | dotExam, drugTest, employerAccount | P3 | not looked up | 2 |
+| sleepCenter | Sleep center | 621512 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +sleepStudies | `industry.healthcare.patient`, `industry.healthcare.encounter` | sleepStudy, cpapUsage | P3 | not looked up | 3 |
+| speechTherapy | Speech and language therapy practice | 621340 | soleProprietor smallBusiness | FIN CRM BOOK DOCS +speechSessions | `industry.healthcare.patient`, `industry.healthcare.encounter` | goal, trial | P3 | not looked up | 2 |
+| abaProvider | Applied behaviour analysis provider | 621330 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +abaSessions | `industry.healthcare.patient`, `industry.healthcare.encounter` | target, trial, authorization | P3 | not looked up | 2 |
+| mobilePhlebotomy | Mobile phlebotomy | 621511 | soleProprietor smallBusiness | FIN CRM BOOK FIELD DOCS +mobileDraws | `industry.healthcare.patient` | drawOrder, tube | P3 | not looked up | 3 |
+| oralSurgery | Oral surgery practice | 621210 | smallBusiness | FIN INV CRM PEOPLE BOOK DOCS +oralSurgeryCases | `industry.healthcare.patient`, `industry.healthcare.encounter` | implant, sedation | P3 | not looked up | 2 |
+| groupHome | Group home for adults with disabilities | 623210 | nonProfit smallBusiness | FIN CRM PEOPLE DOCS LOG +residentialSupports | `industry.healthcare.patient`, `business.humanResources` | supportPlan, fireDrill | P3 | not looked up | 2 |
+| prostheticsClinic | Orthotics and prosthetics clinic | 621399 | smallBusiness | FIN INV CRM BOOK DOCS +orthoticsProsthetics | `industry.healthcare.patient`, `industry.healthcare.encounter` | limbMeasurement, device | P3 | not looked up | 3 |
+| refractiveSurgery | Laser eye surgery center | 621493 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +refractiveCases | `industry.healthcare.patient`, `industry.healthcare.encounter` | eyeMeasurement, procedure | P3 | not looked up | 3 |
+| schoolDistrict | Small school district | 611110 | government | FIN BUY PEOPLE DOCS MAIL ASSET +registration +districtOps | `industry.education.student`, `business.humanResources` | busRoute, substituteRequest | P2 | not looked up | 3 |
 
 ## Industry apps
 
@@ -2898,6 +2924,302 @@ permanent withdrawal, new box and intake charges, and the monthly invoice with i
 - monthly invoice with activity detail — document view — has: `business.invoice.printableInvoice`
 
 Models: `business.pricing`, `business.subscription`, `business.invoice`; missing *storageRate*, *activityFee*.
+
+### +septicRoutes
+The pumping route, tank inspections, manifests to the treatment plant and system permits.
+Users: septicService.
+
+Screens:
+- pumping route — mobile task — has: `universal.composed.pumperRoute`
+- tank inspection report — document view — has: `universal.composed.septicInspection`
+- manifests to the treatment plant — document view — has: `universal.composed.wasteManifest`
+- system permits — list report — pattern: list report
+
+Models: uses `common.place`; missing `septicSystem`, `septicInspection`.
+
+### +unitRentals
+Units placed and serviced on a route, event orders and units needed for the crowd.
+Users: portableToilets.
+
+Screens:
+- service route — map view — has: `universal.composed.driverRoute`
+- event orders — list report — pattern: list report
+- units for an event — transaction entry — has: `universal.composed.unitCalculator`
+
+Models: uses `common.asset`; missing `unitPlacement`, `eventOrder`.
+
+### +snowEvents
+The storm log by site with times, depth and salt, routes, photo proof and billing per push.
+Users: snowRemoval.
+
+Screens:
+- storm log by site — transaction entry — has: `universal.composed.stormLog`
+- routes — map view — has: `universal.composed.driverRoute`
+- photo proof — mobile task — has: `universal.composed.visitProof`
+- billing per push — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `stormEvent`, `siteVisit`.
+
+### +windowJobs
+Estimates from pane counts, rope access plans and routes.
+Users: windowCleaning.
+
+Screens:
+- estimate from pane counts — transaction entry — has: `universal.composed.paneEstimate`
+- rope access plan — checklist — pattern: checklist
+- routes — list report — pattern: list report
+
+Models: uses `business.pricing`; missing `paneCount`.
+
+### +carpetJobs
+Rooms measured, stain notes and recurring cleanings.
+Users: carpetCleaning.
+
+Screens:
+- rooms measured — document view — has: `universal.composed.floorSketch`
+- stain and fabric notes — list report — pattern: list report
+- recurring cleanings — list report — pattern: list report
+
+Models: uses `business.pricing`; missing `roomArea`.
+
+### +chimneyInspections
+Inspection reports by level, camera photos and repair quotes.
+Users: chimneySweep.
+
+Screens:
+- chimney inspection report — document view — has: `universal.composed.chimneyReport`
+- camera photos — card list — pattern: card list
+- repair quote — transaction entry — has: `universal.composed.estimateSend`
+
+Models: uses `common.document`; missing `chimney`, `chimneyInspection`.
+
+### +eventShifts
+Shifts filled, staff checked in at the event, uniforms and client billing by hours.
+Users: eventStaffing.
+
+Screens:
+- shift fill board — calendar — has: `universal.composed.shiftRoster`
+- check-in at the event — mobile task — has: `universal.composed.phoneCheckIn`
+- uniform issue — list report — pattern: list report
+- client billing by hours — transaction entry — pattern: transaction entry
+
+Models: uses `business.humanResources`; missing `eventShift`.
+
+### +tours
+Departures with their manifests, itineraries, guide assignments and supplier bookings.
+Users: tourOperator.
+
+Screens:
+- departure manifest — list report — has: `universal.composed.passengerManifest`
+- itinerary — object page — has: `universal.composed.guestItinerary`
+- guide assignments — calendar — pattern: calendar
+- supplier bookings — list report — pattern: list report
+
+Models: uses `common.event`; missing `departure`, `supplierBooking`.
+
+### +charterEnrolment
+The enrolment lottery, state reporting, attendance and student plans.
+Users: charterSchool.
+
+Screens:
+- enrolment lottery — transaction entry — has: `universal.composed.enrollmentLottery`
+- state reporting — list report — pattern: list report
+- attendance — transaction entry — pattern: transaction entry
+- student plans — list report — pattern: list report
+
+Models: uses `industry.education.student`; missing `lotteryApplication`, `seat`.
+
+### +languageLevels
+Placement tests, progress by level and international students' records.
+Users: languageSchool.
+
+Screens:
+- placement test — wizard — has: `universal.composed.questionLogic`
+- progress by level — document view — has: `universal.composed.termReportCard`
+- international students — list report — pattern: list report
+
+Models: uses `industry.education.student`; missing `placement`, `levelProgress`.
+
+### +testPrep
+Practice test scores over time, hour packages and tutors.
+Users: testPrepCenter.
+
+Screens:
+- practice test scores over time — analytical list — has: `universal.composed.scoreTrend`
+- hour packages — list report — pattern: list report
+- tutors — list report — pattern: list report
+
+Models: uses `industry.education.student`; missing `practiceTest`, `hourPackage`.
+
+### +swimLessons
+Skills checked off by level, lanes booked and make-up credits.
+Users: swimSchool.
+
+Screens:
+- skills by level — checklist — has: `universal.composed.swimLevels`
+- lanes by hour — calendar — has: `universal.composed.resourceDay`
+- make-up credits — list report — pattern: list report
+
+Models: uses `industry.education.student`; missing `swimSkill`, `makeUpCredit`.
+
+### +bootcamp
+Cohort progress by skill, projects and job outcomes reported by cohort.
+Users: codingBootcamp.
+
+Screens:
+- cohort progress by skill — analytical list — has: `universal.composed.trainingMatrix`
+- job outcomes by cohort — document view — has: `universal.composed.outcomesReport`
+- projects — list report — pattern: list report
+
+Models: uses `industry.education.student`; missing `cohort`, `outcome`.
+
+### +rehabTherapy
+The plan of care with goals, the exercise flowsheet by visit, timed billing units and progress reports.
+Users: physicalTherapy.
+
+Screens:
+- plan of care with goals — document view — has: `universal.composed.planOfCare`
+- exercise flowsheet by visit — analytical list — has: `universal.composed.exerciseFlowsheet`
+- timed billing units — transaction entry — has: `universal.composed.therapyUnits`
+- progress reports — document view — pattern: document view
+
+Models: uses `industry.healthcare.encounter`; missing `planOfCare`, `exerciseSet`, `timedUnit`.
+
+### +footCare
+The foot exam on a diagram, diabetic shoe certifications and routine foot care visits.
+Users: podiatryPractice.
+
+Screens:
+- foot exam on a diagram — document view — has: `universal.composed.footExam`
+- diabetic shoe certifications — list report — pattern: list report
+- routine foot care visits — list report — pattern: list report
+
+Models: uses `industry.healthcare.encounter`; missing `footExam`.
+
+### +skinChecks
+Lesions mapped on the body, biopsies from specimen to result and patient notification, and cosmetic visits.
+Users: dermatologyPractice.
+
+Screens:
+- lesion map — document view — has: `universal.composed.lesionMap`
+- biopsy log to result — worklist — has: `universal.composed.biopsyLog`
+- cosmetic visits — list report — pattern: list report
+
+Models: uses `industry.healthcare.encounter`; missing `lesion`, `biopsy`.
+
+### +employerServices
+Commercial driver exams, drug test custody, results for employers and injury cases.
+Users: occupationalHealth.
+
+Screens:
+- commercial driver exam — create and edit form — has: `universal.composed.dotPhysical`
+- drug test custody — mobile task — has: `universal.composed.custodyScan`
+- results for employers — list report — pattern: list report
+- injury cases — list report — pattern: list report
+
+Models: uses `industry.healthcare.patient`; missing `dotExam`, `drugTest`, `employerAccount`.
+
+### +sleepStudies
+The study summary with its indices, beds booked by night and CPAP use over the first months.
+Users: sleepCenter.
+
+Screens:
+- sleep study summary — document view — has: `universal.composed.sleepStudySummary`
+- study beds by night — overview — has: `universal.composed.roomGrid`
+- CPAP use — analytical list — has: `universal.composed.cpapCompliance`
+
+Models: uses `industry.healthcare.encounter`; missing `sleepStudy`, `cpapUsage`.
+
+### +speechSessions
+Goals with trial data by session, school contracts and teletherapy.
+Users: speechTherapy.
+
+Screens:
+- trial data by goal — transaction entry — has: `universal.composed.trialData`
+- school contracts — list report — pattern: list report
+- teletherapy — object page — has: `universal.composed.videoVisit`
+
+Models: uses `industry.healthcare.encounter`; missing `goal`, `trial`.
+
+### +abaSessions
+Session data by target, authorized hours against used and supervision.
+Users: abaProvider.
+
+Screens:
+- session data by target — transaction entry — has: `universal.composed.abaTargets`
+- authorized hours against used — analytical list — has: `universal.composed.authorizationHours`
+- supervision — list report — pattern: list report
+
+Models: uses `industry.healthcare.encounter`; missing `target`, `trial`, `authorization`.
+
+### +mobileDraws
+The draw route, the requisition with its tubes in order of draw, and specimen custody.
+Users: mobilePhlebotomy.
+
+Screens:
+- draw route — map view — has: `universal.composed.driverRoute`
+- requisition and tubes — mobile task — has: `universal.composed.drawRequisition`
+- specimen custody — mobile task — has: `universal.composed.custodyScan`
+
+Models: uses `industry.healthcare.patient`; missing `drawOrder`, `tube`.
+
+### +oralSurgeryCases
+Implants placed by site with lot and torque, the sedation record and the tooth chart.
+Users: oralSurgery.
+
+Screens:
+- implant record — create and edit form — has: `universal.composed.implantRecord`
+- sedation record — transaction entry — has: `universal.composed.anesthesiaRecord`
+- tooth chart — document view — has: `universal.composed.toothChart`
+
+Models: uses `industry.healthcare.encounter`; missing `implant`, `sedation`.
+
+### +residentialSupports
+Support plan goals, the medication record, incidents, shift notes and fire drills.
+Users: groupHome.
+
+Screens:
+- support plan goals — list report — pattern: list report
+- medication record — transaction entry — has: `universal.composed.treatmentSheet`
+- incident reports — worklist — pattern: worklist
+- shift notes — transaction entry — pattern: transaction entry
+- fire drills — list report — has: `universal.composed.fireDrillLog`
+
+Models: uses `industry.healthcare.patient`; missing `supportPlan`, `fireDrill`.
+
+### +orthoticsProsthetics
+Limb measurements, fittings, device delivery and billing codes.
+Users: prostheticsClinic.
+
+Screens:
+- limb measurements — create and edit form — has: `universal.composed.limbMeasurements`
+- fittings — calendar — pattern: calendar
+- device delivery — list report — pattern: list report
+
+Models: uses `industry.healthcare.encounter`; missing `limbMeasurement`, `device`.
+
+### +refractiveCases
+Candidacy measurements by eye, the surgery day and post-op visits.
+Users: refractiveSurgery.
+
+Screens:
+- candidacy measurements by eye — create and edit form — has: `universal.composed.corneaMeasurements`
+- surgery day — calendar — pattern: calendar
+- post-op visits — list report — pattern: list report
+
+Models: uses `industry.healthcare.encounter`; missing `eyeMeasurement`, `procedure`.
+
+### +districtOps
+Bus routes, lunch counts, substitute requests and enrolment.
+Users: schoolDistrict.
+
+Screens:
+- bus routes — map view — has: `universal.composed.driverRoute`
+- lunch counts — transaction entry — pattern: transaction entry
+- substitute requests — worklist — has: `universal.composed.substituteRequests`
+- enrolment — list report — pattern: list report
+
+Models: uses `industry.education.student`; missing `busRoute`, `substituteRequest`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders
