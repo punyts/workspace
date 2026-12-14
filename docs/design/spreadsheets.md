@@ -1,7 +1,7 @@
 # Spreadsheets
 
 Status: built (2026-12-12; sort, filter, frozen panes, import and export, the context menu, borders by side and the
-Format menu 2026-12-13).
+Format menu 2026-12-13; the editor as a composed part 2026-12-13).
 
 Asked for on 2026-12-12:
 
@@ -199,10 +199,16 @@ columns rewrites the references of every formula.
   25,569 days between the two day zeros. The file is named `_exportName`.
 
 ### Library (`universal.sheets`)
-The screen pattern `universal.sheets.editor`: undo and redo buttons, the toolbar (with sort, filter, clear filter,
-freeze, import CSV, export CSV and export workbook), the formula bar and a sheet with `@id sheet` inside a
-context menu (`menu`, `anchor: pointer`, slot `menu`). The
-`ui_guide` topic `spreadsheets` says how to build one.
+Asked on 2026-12-13: "Do we make this a component rather than a demo app?", then "Make it a composed part". The editor
+is the composed part `universal.sheets.spreadsheet`: undo and redo buttons, the toolbar (with sort, filter, clear
+filter, freeze, import CSV, export CSV and export workbook), the formula bar and a sheet inside a context menu (`menu`,
+`anchor: pointer`). It is one node to place in any screen or panel, linked by version, so a fix reaches every app that
+places it. A placing node lays the workbook over it at `children.grid.trigger` (cells, columns, rows, counts, frozen
+panes, `_exportName`). Its own nodes reach the sheet as `#spreadsheet.children.grid.trigger`, never by an `@id`:
+`#spreadsheet` names the nearest instance, so two editors on one screen each reach their own sheet, where one
+`@id` would name two nodes. The screen pattern `universal.sheets.editor` is a screen whose root is the part, with
+slots `toolbar`, `cells` and `menu` at the same paths as before. The `ui_guide` topic `spreadsheets` says how to
+build one.
 
 ## Rules and Constraints
 - A formula is evaluated only by `@punyts/expression`; no other evaluation is added.
@@ -238,7 +244,8 @@ context menu (`menu`, `anchor: pointer`, slot `menu`). The
 - stateui-components: `src/shared/sheet/border.ts` (`borderWrites`). Test: `src/shared/sheet/sheet.test.ts` ("sheet
   borders"), `test/composites/sheet.browser.test.ts` ("should draw one outline around a range …").
 - stateui-folio: `src/spreadsheet.ts` (`writeSpreadsheet`, `FolioSheet`). Test: `src/spreadsheet.test.ts`.
-- stateui-mcp: `scripts/library/sheets/editor.pattern.json` and the `sheets` bundle in `scripts/library/screens.mjs`; the
-  showcase example in `showcase/examples/data.json`.
+- stateui-mcp: `scripts/library/sheets/spreadsheet.composed.json` (the composed part), `editor.pattern.json` (the screen
+  that places it) and the `sheets` bundle in `scripts/library/screens.mjs`; the showcase example in
+  `showcase/examples/data.json`.
 - statenet: the `spreadsheets` guide topic (`src/stateui/infrastructure/mcp/guide.ts`) and library seed 4
-  (`universal.sheets.editor`, `universal.sheets.preview`, `universal.sheets.bundle`).
+  (`universal.sheets.spreadsheet`, `universal.sheets.editor`, `universal.sheets.preview`, `universal.sheets.bundle`).
