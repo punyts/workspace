@@ -120,6 +120,25 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | photoBoothRental | Photo booth rental | 812990 | soleProprietor smallBusiness | FIN CRM BOOK ASSET +photoBooth | `common.event`, `common.asset` | boothEvent, printTemplate | P0 | not looked up | 3 |
 | animalControl | Animal control agency | 924120 | government | FIN PEOPLE DOCS FIELD +animalControlCalls | `personal.pets`, `common.place` | call, bite, impound | P1 | not looked up | 3 |
 | vfwPost | Veterans post or fraternal lodge | 813410 | nonProfit | FIN POS CRM SUBS MAIL +meetings +lodgeHall | `common.membership` | member, hallRental | P0 | not looked up | 3 |
+| escapeRoom | Escape room | 713990 | soleProprietor smallBusiness | FIN POS CRM BOOK MKT +escapeRooms | `business.appointment` | roomSession, hint | P0 | not looked up | 3 |
+| trampolinePark | Trampoline park | 713990 | smallBusiness | FIN POS CRM PEOPLE BOOK +jumpSessions | `business.appointment` | jumpSession, waiver | P0 | not looked up | 3 |
+| paintballPark | Paintball and airsoft field | 713990 | smallBusiness | FIN INV POS CRM BOOK +fieldGames | `common.asset` | field, rentalKit | P0 | not looked up | 3 |
+| dryStackStorage | Dry stack boat storage | 713930 | smallBusiness | FIN CRM ASSET BOOK +siteRental +dryStack | `common.asset` | rack, launchRequest | P0 | not looked up | 3 |
+| huntingOutfitter | Hunting outfitter and lodge | 721214 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +hunts | `business.appointment`, `common.compliance` | hunt, harvest | P1 | not looked up | 3 |
+| pumpkinPatch | Pumpkin patch and corn maze | 713990 | soleProprietor | FIN POS CRM MKT +fallFestival | `common.event`, `industry.retail.pointOfSale` | ticketSlot | P0 | not looked up | 3 |
+| communityTheatre | Community theatre | 711110 | nonProfit | FIN CRM PEOPLE MKT +ticketing +stageProductions | `common.event` | production, castCall | P0 | not looked up | 3 |
+| rodeo | Rodeo producer | 711310 | smallBusiness | FIN CRM PEOPLE DOCS +ticketing +rodeoEvents | `common.event` | entry, draw, score | P0 | not looked up | 3 |
+| dinerRestaurant | Diner | 722511 | soleProprietor smallBusiness | FIN INV BUY POS PEOPLE +kitchenDisplay +dinerLine | `industry.retail.pointOfSale` | prepItem, specialBoard | P0 | not looked up | 3 |
+| pizzaDelivery | Pizza delivery shop | 722513 | smallBusiness | FIN INV POS PEOPLE +kitchenDisplay +pizzaDelivery | `industry.retail.pointOfSale`, `business.shipment` | delivery, driverBank | P0 | not looked up | 2 |
+| bakeryCafeWholesale | Bakery café with wholesale | 722515 | smallBusiness | FIN INV POS SHOP +kitchenDisplay +cafeWholesale | `business.order` | wholesaleStanding | P0 | not looked up | 3 |
+| barbecueCaterer | Barbecue restaurant and caterer | 722511 | smallBusiness | FIN INV POS PEOPLE BOOK +kitchenDisplay +pitRoom | `business.inventory` | smokerLoad | P0 | not looked up | 3 |
+| motelOperator | Roadside motel | 721110 | soleProprietor smallBusiness | FIN CRM PEOPLE BOOK +motelDesk | `business.appointment` | room, nightAudit | P0 | not looked up | 3 |
+| fleetWashing | Mobile car wash fleet service | 811192 | smallBusiness | FIN CRM FIELD SUBS +fleetWashing | `common.asset` | fleetVehicle, washVisit | P0 | not looked up | 3 |
+| applianceRepair | Appliance repair | 811412 | soleProprietor smallBusiness | FIN INV CRM FIELD BOOK +applianceService | `business.support` | repairCall, part | P0 | not looked up | 2 |
+| electionsOffice | County elections office | 921190 | government | FIN PEOPLE DOCS MAIL +elections | `common.party`, `common.compliance` | ballot, pollWorker | P2 | not looked up | 2 |
+| courtClerk | County court clerk | 922110 | government | FIN PEOPLE DOCS +courtDocket | `industry.legal.filing` | case, docketEntry | P2 | not looked up | 3 |
+| roadDepartment | County road department | 926120 | government | FIN BUY PEOPLE ASSET +roads | `common.asset`, `common.place` | roadSegment, potholeReport | P1 | not looked up | 2 |
+| communityGarden | Community garden | 813990 | nonProfit | FIN CRM SUBS +gardenPlots | `common.place`, `common.membership` | plot, workHour | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3134,6 +3153,206 @@ Screens:
 - canteen sales — point of sale register — pattern: point of sale register
 
 Models: uses `common.membership`; missing `member`, `hallRental`.
+
+### +escapeRooms
+Rooms booked by slot, the game master's hint log and the reset checklist.
+Users: escapeRoom.
+
+Screens:
+- hint log during a game — transaction entry — has: `universal.composed.hintLog`
+- room reset — checklist — has: `universal.composed.roomReset`
+- rooms by slot — calendar — has: `universal.composed.resourceDay`
+
+Models: uses `business.appointment`; missing `roomSession`, `hint`.
+
+### +jumpSessions
+Jump sessions with capacity, waivers and court safety checks.
+Users: trampolinePark.
+
+Screens:
+- sessions against capacity — overview — has: `universal.composed.sessionCapacity`
+- waivers — list report — has: `universal.composed.signatureRequest`
+- court safety checks — checklist — pattern: checklist
+
+Models: uses `business.appointment`; missing `jumpSession`, `waiver`.
+
+### +fieldGames
+Fields booked by group, rental kits and chronograph checks.
+Users: paintballPark.
+
+Screens:
+- chronograph checks — transaction entry — has: `universal.composed.chronoChecks`
+- rental kits — mobile task — has: `universal.composed.assetCheckout`
+
+Models: uses `common.asset`; missing `field`, `rentalKit`.
+
+### +dryStack
+Racks by boat size and launch requests for the forklift.
+Users: dryStackStorage.
+
+Screens:
+- racks by boat size — overview — has: `universal.composed.rackMap`
+- launch requests — worklist — has: `universal.composed.launchQueue`
+
+Models: uses `common.asset`; missing `rack`, `launchRequest`.
+
+### +hunts
+Hunts by week with guides, tags and harvest records.
+Users: huntingOutfitter.
+
+Screens:
+- harvest records — transaction entry — has: `universal.composed.harvestRecord`
+- tags by hunter — list report — pattern: list report
+- hunts by week — calendar — pattern: calendar
+
+Models: uses `business.appointment`; missing `hunt`, `harvest`.
+
+### +fallFestival
+Timed entry by weekend and the attractions' attendance.
+Users: pumpkinPatch.
+
+Screens:
+- timed entry by weekend — calendar — has: `universal.composed.timedEntry`
+- attractions attendance — analytical list — pattern: analytical list
+
+Models: uses `common.event`; missing `ticketSlot`.
+
+### +stageProductions
+The rehearsal calendar by scene, who is called and the props list.
+Users: communityTheatre.
+
+Screens:
+- rehearsal calls by scene — calendar — has: `universal.composed.rehearsalCalls`
+- props list — checklist — has: `universal.composed.propsList`
+
+Models: uses `common.event`; missing `production`, `castCall`.
+
+### +rodeoEvents
+Entries, the draw of stock and the scores and times by event.
+Users: rodeo.
+
+Screens:
+- draw of stock — list report — has: `universal.composed.stockDraw`
+- scores and times by event — analytical list — has: `universal.composed.rodeoResults`
+
+Models: uses `common.event`; missing `entry`, `draw`, `score`.
+
+### +dinerLine
+The line's prep list by par and the specials board.
+Users: dinerRestaurant.
+
+Screens:
+- prep list by par — checklist — has: `universal.composed.prepPar`
+- specials board — document view — has: `universal.composed.specialsBoard`
+
+Models: uses `industry.retail.pointOfSale`; missing `prepItem`, `specialBoard`.
+
+### +pizzaDelivery
+Deliveries by driver and zone, the driver's bank at close and the dough plan.
+Users: pizzaDelivery.
+
+Screens:
+- driver bank at close — transaction entry — has: `universal.composed.driverBank`
+- dough plan by forecast — transaction entry — has: `universal.composed.doughPlan`
+- deliveries by zone — map view — has: `universal.composed.driverRoute`
+
+Models: uses `business.shipment`; missing `delivery`, `driverBank`.
+
+### +cafeWholesale
+Standing wholesale orders and the bake list made from them.
+Users: bakeryCafeWholesale.
+
+Screens:
+- bake list from standing orders — list report — has: `universal.composed.bakeList`
+- standing orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `wholesaleStanding`.
+
+### +pitRoom
+Smoker loads with meat temperatures and the yield after the cook.
+Users: barbecueCaterer.
+
+Screens:
+- smoker loads with temperatures — transaction entry — has: `universal.composed.smokerLog`
+- yield after the cook — analytical list — has: `universal.composed.cookYield`
+
+Models: uses `business.inventory`; missing `smokerLoad`.
+
+### +motelDesk
+Rooms by status, housekeeping and the night audit.
+Users: motelOperator.
+
+Screens:
+- night audit — document view — has: `universal.composed.nightAudit`
+- rooms by status — overview — has: `universal.composed.roomGrid`
+- housekeeping — worklist — pattern: worklist
+
+Models: uses `business.appointment`; missing `room`, `nightAudit`.
+
+### +fleetWashing
+Fleet vehicles washed by visit and billed per unit.
+Users: fleetWashing.
+
+Screens:
+- fleet units washed per visit — transaction entry — has: `universal.composed.fleetWashVisit`
+- route — map view — has: `universal.composed.driverRoute`
+
+Models: uses `common.asset`; missing `fleetVehicle`, `washVisit`.
+
+### +applianceService
+Calls with the model and fault code, parts ordered and warranty claims to the maker.
+Users: applianceRepair.
+
+Screens:
+- model and fault code — object page — has: `universal.composed.faultCodes`
+- parts on order — list report — pattern: list report
+- warranty claims — worklist — has: `universal.composed.warrantyClaims`
+
+Models: uses `business.support`; missing `repairCall`, `part`.
+
+### +elections
+Mail ballots tracked by status, poll workers by precinct and the canvass.
+Users: electionsOffice.
+
+Screens:
+- mail ballot tracking — list report — has: `universal.composed.ballotTracking`
+- poll workers by precinct — list report — has: `universal.composed.pollWorkers`
+- canvass report — document view — pattern: document view
+
+Models: uses `common.compliance`; missing `ballot`, `pollWorker`.
+
+### +courtDocket
+The docket by courtroom, filings received and fines collected.
+Users: courtClerk.
+
+Screens:
+- docket by courtroom — list report — has: `universal.composed.courtDocket`
+- fines collected — transaction entry — pattern: transaction entry
+- filings received — worklist — pattern: worklist
+
+Models: uses `industry.legal.filing`; missing `case`, `docketEntry`.
+
+### +roads
+Road segments by condition, pothole reports and the plow routes.
+Users: roadDepartment.
+
+Screens:
+- road condition by segment — map view — has: `universal.composed.roadCondition`
+- pothole reports — worklist — has: `universal.composed.potholeReports`
+- plow routes — map view — has: `universal.composed.driverRoute`
+
+Models: uses `common.place`; missing `roadSegment`, `potholeReport`.
+
+### +gardenPlots
+Plots on the map with their gardeners, the waitlist and work hours.
+Users: communityGarden.
+
+Screens:
+- plots on the map — map view — has: `universal.composed.plotMap`
+- work hours — list report — pattern: list report
+- waitlist — list report — pattern: list report
+
+Models: uses `common.place`; missing `plot`, `workHour`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

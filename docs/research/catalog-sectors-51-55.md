@@ -89,6 +89,21 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | landSurveyor | Land surveyor | 541370 | soleProprietor smallBusiness | FIN CRM DOCS FIELD +surveys | `common.place`, `common.document` | survey, controlPoint | P0 | not looked up | 2 |
 | ediscoveryVendor | E-discovery vendor | 541199 | smallBusiness | FIN CRM PEOPLE DOCS +reviewPlatform | `common.document` | reviewDocument, production | P2 | not looked up | 3 |
 | calibrationLab | Calibration laboratory | 541380 | smallBusiness | FIN CRM DOCS ASSET +calibrations | `common.asset`, `common.document` | calibration, standard | P0 | not looked up | 3 |
+| wideFormatPrinter | Wide-format print bureau | 323111 | smallBusiness | FIN INV CRM DOCS +wideFormat | `business.order` | printJob, mediaRoll | P0 | not looked up | 3 |
+| stockPhotoAgency | Stock photo and footage agency | 519130 | smallBusiness | FIN CRM DOCS SUBS +stockLicensing | `common.media`, `common.agreement` | asset, licence, release | P1 | not looked up | 3 |
+| cableTvProducer | Local access TV producer | 516210 | nonProfit | FIN CRM PEOPLE ASSET DOCS +accessTv | `common.media`, `common.event` | program, playout | P0 | not looked up | 3 |
+| bankBranch | Community bank | 522110 | smallBusiness | FIN CRM PEOPLE DOCS MAIL +bankOps | `business.payment`, `common.compliance` | deposit, loan, hold | P3 | not looked up | 2 |
+| autoLender | Buy-here-pay-here auto lender | 522220 | smallBusiness | FIN CRM DOCS +autoNotes | `business.payment`, `common.asset` | note, repossession | P2 | not looked up | 3 |
+| crowdfundingPortal | Crowdfunding portal | 523999 | smallBusiness | FIN CRM DOCS +offerings | `business.payment`, `common.compliance` | offering, commitment | P2 | not looked up | 3 |
+| taxPreparerSeasonal | Seasonal tax preparation office | 541213 | soleProprietor smallBusiness | FIN CRM BOOK DOCS +taxSeason | `common.document` | return, efileAck | P1 | not looked up | 2 |
+| reverseMortgage | Reverse mortgage lender | 522292 | smallBusiness | FIN CRM DOCS +homeEquity | `business.payment`, `common.agreement` | loan, setAside | P2 | not looked up | 3 |
+| hoaManager | Homeowners association management | 531311 | smallBusiness | FIN CRM DOCS MAIL +hoaOps | `industry.realEstate.property`, `common.membership` | violation, architecturalRequest | P1 | not looked up | 2 |
+| shortTermRentalManager | Vacation rental manager | 531311 | smallBusiness | FIN CRM BOOK FIELD DOCS +rentalTurnovers | `industry.realEstate.property`, `business.appointment` | turnover, ownerStatement | P1 | not looked up | 3 |
+| courtInterpreters | Court interpreter agency | 541930 | smallBusiness | FIN CRM PEOPLE BOOK +interpreting | `business.appointment` | assignment, certification | P1 | not looked up | 3 |
+| patentDraftsman | Patent illustrator | 541340 | soleProprietor | FIN CRM DOCS +patentFigures | `common.document` | figure, sheet | P0 | not looked up | 3 |
+| materialsTestingLab | Construction materials testing lab | 541380 | smallBusiness | FIN CRM PEOPLE DOCS +fieldTesting | `common.document` | compactionTest, proctor | P1 | not looked up | 3 |
+| mysteryShopper | Mystery shopping company | 541910 | smallBusiness | FIN CRM PEOPLE +mysteryShops | `business.marketing` | shop, score | P0 | not looked up | 3 |
+| kitchenDesigner | Kitchen and bath design firm | 541410 | soleProprietor smallBusiness | FIN CRM DOCS BOOK +kitchenDesign | `business.pricing` | cabinetRun, elevation | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -3166,6 +3181,168 @@ Screens:
 - reference standards — list report — pattern: list report
 
 Models: uses `common.asset`; missing `calibration`, `standard`.
+
+### +wideFormat
+Print jobs ganged on a roll and media use.
+Users: wideFormatPrinter.
+
+Screens:
+- jobs ganged on a roll — document view — has: `universal.composed.rollGang`
+- media use — analytical list — pattern: analytical list
+
+Models: uses `business.order`; missing `printJob`, `mediaRoll`.
+
+### +stockLicensing
+Assets with their model releases, licences sold and contributor royalties.
+Users: stockPhotoAgency.
+
+Screens:
+- releases by asset — list report — has: `universal.composed.modelReleases`
+- licences sold — list report — pattern: list report
+- contributor royalties — analytical list — has: `universal.composed.contributorRoyalties`
+
+Models: uses `common.media`; missing `asset`, `licence`, `release`.
+
+### +accessTv
+The playout schedule, equipment checked out to producers and program submissions.
+Users: cableTvProducer.
+
+Screens:
+- playout schedule — calendar — has: `universal.composed.playoutSchedule`
+- equipment checkout — mobile task — has: `universal.composed.assetCheckout`
+- program submissions — worklist — pattern: worklist
+
+Models: uses `common.media`; missing `program`, `playout`.
+
+### +bankOps
+Deposit holds, loan pipeline and the teller's drawer.
+Users: bankBranch.
+
+Screens:
+- deposit holds — worklist — has: `universal.composed.depositHolds`
+- loan pipeline — kanban — pattern: kanban
+- teller drawer — transaction entry — has: `universal.composed.cashCount`
+
+Models: uses `business.payment`; missing `deposit`, `loan`, `hold`.
+
+### +autoNotes
+Notes with their payment schedule, collections and repossessions.
+Users: autoLender.
+
+Screens:
+- payment schedule — list report — has: `universal.composed.amortizationSchedule`
+- collections — worklist — has: `universal.composed.accountsToWork`
+- repossessions — list report — pattern: list report
+
+Models: uses `business.payment`; missing `note`, `repossession`.
+
+### +offerings
+Offerings with their raise against target, investor commitments and limits.
+Users: crowdfundingPortal.
+
+Screens:
+- raise against target — overview — has: `universal.composed.raiseProgress`
+- investor limits — list report — has: `universal.composed.investorLimits`
+- offering documents — document view — pattern: document view
+
+Models: uses `common.compliance`; missing `offering`, `commitment`.
+
+### +taxSeason
+Returns by stage, e-file acknowledgements and refunds advanced.
+Users: taxPreparerSeasonal.
+
+Screens:
+- returns by stage — kanban — pattern: kanban
+- e-file acknowledgements — list report — has: `universal.composed.efileAcks`
+- document checklist — checklist — pattern: checklist
+
+Models: uses `common.document`; missing `return`, `efileAck`.
+
+### +homeEquity
+The principal limit worked out from age and value, set-asides and counselling.
+Users: reverseMortgage.
+
+Screens:
+- principal limit from age and value — transaction entry — has: `universal.composed.principalLimit`
+- counselling certificates — list report — pattern: list report
+- loan pipeline — kanban — pattern: kanban
+
+Models: uses `business.payment`; missing `loan`, `setAside`.
+
+### +hoaOps
+Violations with photos and letters, architectural requests and board votes.
+Users: hoaManager.
+
+Screens:
+- violations with letters — worklist — has: `universal.composed.violationLetters`
+- architectural requests — worklist — has: `universal.composed.archRequests`
+- board votes — list report — pattern: list report
+
+Models: uses `industry.realEstate.property`; missing `violation`, `architecturalRequest`.
+
+### +rentalTurnovers
+Turnovers between stays, owner statements and occupancy taxes.
+Users: shortTermRentalManager.
+
+Screens:
+- turnovers between stays — worklist — has: `universal.composed.turnovers`
+- owner statement — document view — has: `universal.composed.ownerStatement`
+- occupancy taxes — list report — pattern: list report
+
+Models: uses `industry.realEstate.property`; missing `turnover`, `ownerStatement`.
+
+### +interpreting
+Assignments by court and language, interpreters' certifications and vouchers.
+Users: courtInterpreters.
+
+Screens:
+- assignments by court and language — calendar — pattern: calendar
+- interpreter certifications — list report — has: `universal.composed.interpreterCerts`
+- vouchers — transaction entry — pattern: transaction entry
+
+Models: uses `business.appointment`; missing `assignment`, `certification`.
+
+### +patentFigures
+Figures by sheet with their reference numerals.
+Users: patentDraftsman.
+
+Screens:
+- sheets and reference numerals — list report — has: `universal.composed.referenceNumerals`
+- drawing review — document view — has: `universal.composed.proofPins`
+
+Models: uses `common.document`; missing `figure`, `sheet`.
+
+### +fieldTesting
+Nuclear gauge compaction tests against the proctor, and reports.
+Users: materialsTestingLab.
+
+Screens:
+- compaction tests against the proctor — transaction entry — has: `universal.composed.compactionTests`
+- cylinder breaks — analytical list — has: `universal.composed.cylinderBreaks`
+- test reports — document view — pattern: document view
+
+Models: uses `common.document`; missing `compactionTest`, `proctor`.
+
+### +mysteryShops
+Shops assigned, the shopper's scored form and client scores by location.
+Users: mysteryShopper.
+
+Screens:
+- scored shop form — mobile task — has: `universal.composed.shopScoreForm`
+- scores by location — analytical list — pattern: analytical list
+- shops assigned — map view — has: `universal.composed.driverRoute`
+
+Models: uses `business.marketing`; missing `shop`, `score`.
+
+### +kitchenDesign
+Cabinet runs on the plan with elevations and the cabinet order.
+Users: kitchenDesigner.
+
+Screens:
+- cabinet runs on the plan — document view — has: `universal.composed.cabinetPlan`
+- cabinet order — transaction entry — has: `universal.composed.lineItemEditor`
+
+Models: uses `business.pricing`; missing `cabinetRun`, `elevation`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

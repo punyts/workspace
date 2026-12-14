@@ -110,6 +110,26 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | prostheticsClinic | Orthotics and prosthetics clinic | 621399 | smallBusiness | FIN INV CRM BOOK DOCS +orthoticsProsthetics | `industry.healthcare.patient`, `industry.healthcare.encounter` | limbMeasurement, device | P3 | not looked up | 3 |
 | refractiveSurgery | Laser eye surgery center | 621493 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +refractiveCases | `industry.healthcare.patient`, `industry.healthcare.encounter` | eyeMeasurement, procedure | P3 | not looked up | 3 |
 | schoolDistrict | Small school district | 611110 | government | FIN BUY PEOPLE DOCS MAIL ASSET +registration +districtOps | `industry.education.student`, `business.humanResources` | busRoute, substituteRequest | P2 | not looked up | 3 |
+| pressureWashing | Pressure washing | 561790 | soleProprietor | FIN CRM BOOK FIELD +washJobs | `business.pricing` | surface | P0 | not looked up | 3 |
+| hoodCleaning | Kitchen exhaust hood cleaning | 561790 | smallBusiness | FIN CRM BOOK FIELD DOCS +hoodService | `common.compliance` | hoodSystem, cleaningReport | P0 | not looked up | 3 |
+| mailingHouse | Direct mail house | 561431 | smallBusiness | FIN INV CRM LOG +mailings | `business.marketing`, `business.shipment` | mailing, postageStatement | P0 | not looked up | 3 |
+| courtReportingSchool | Court reporting school | 611519 | smallBusiness | FIN CRM DOCS +classes +speedBuilding | `industry.education.student` | speedTest | P1 | not looked up | 3 |
+| cdlSchool | Truck driving school | 611519 | smallBusiness | FIN CRM PEOPLE ASSET DOCS +registration +cdlTraining | `industry.education.student`, `common.asset` | skillsTest, behindWheelHour | P1 | not looked up | 2 |
+| nursingSchool | Practical nursing school | 611519 | smallBusiness | FIN CRM PEOPLE DOCS +classes +registration +clinicals | `industry.education.student` | clinicalHour, competency | P2 | not looked up | 3 |
+| homeschoolCoop | Homeschool co-op | 611710 | nonProfit | FIN CRM DOCS +classes +homeschool | `industry.education.student` | portfolio, attendanceDay | P0 | not looked up | 3 |
+| midwifery | Home birth midwifery practice | 621399 | soleProprietor smallBusiness | FIN CRM BOOK DOCS +homeBirth | `industry.healthcare.patient`, `industry.healthcare.encounter` | prenatalVisit, birthRecord | P3 | not looked up | 3 |
+| allergyClinic | Allergy and asthma clinic | 621111 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +allergyCare | `industry.healthcare.patient`, `industry.healthcare.encounter` | skinTest, vialSet | P3 | not looked up | 3 |
+| woundCareClinic | Wound care center | 621498 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +woundCare | `industry.healthcare.patient`, `industry.healthcare.encounter` | wound, measurement | P3 | not looked up | 3 |
+| cardiacRehab | Cardiac rehabilitation program | 621498 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +cardiacSessions | `industry.healthcare.patient` | session, vitals | P3 | not looked up | 3 |
+| infusionCenter | Infusion center | 621498 | smallBusiness | FIN INV CRM PEOPLE BOOK DOCS +infusions | `industry.healthcare.patient` | infusion, chair | P3 | not looked up | 3 |
+| audiologyPractice | Audiology practice | 621340 | smallBusiness | FIN INV CRM BOOK DOCS +hearingTests | `industry.healthcare.patient`, `industry.healthcare.encounter` | audiogram | P3 | not looked up | 3 |
+| medicalTranscription | Medical scribe service | 561410 | smallBusiness | FIN CRM PEOPLE DOCS +scribing | `common.document` | note, turnaround | P2 | not looked up | 3 |
+| doulaPractice | Doula practice | 621399 | soleProprietor | FIN CRM BOOK DOCS +doulaCare | `industry.healthcare.patient` | birthPlan, onCall | P1 | not looked up | 3 |
+| memoryCare | Memory care community | 623312 | smallBusiness | FIN CRM PEOPLE DOCS LOG +memoryCareUnit | `industry.healthcare.patient` | behaviorLog, wanderRisk | P3 | not looked up | 3 |
+| fosterAgency | Foster care agency | 624110 | nonProfit | FIN CRM PEOPLE DOCS +fosterCare | `common.party`, `common.compliance` | placement, homeStudy | P3 | not looked up | 3 |
+| mealsOnWheels | Home-delivered meals program | 624120 | nonProfit | FIN PEOPLE LOG +mealRoutes | `common.party` | client, mealRoute | P1 | not looked up | 2 |
+| refugeeResettlement | Refugee resettlement office | 624190 | nonProfit | FIN PEOPLE DOCS +resettlement | `common.party`, `common.compliance` | arrival, coreService | P3 | not looked up | 3 |
+| blindsInstaller | Window blinds and shutters | 238390 | soleProprietor | FIN INV CRM BOOK FIELD +windowTreatments | `business.order` | windowMeasure | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3220,6 +3240,217 @@ Screens:
 - enrolment — list report — pattern: list report
 
 Models: uses `industry.education.student`; missing `busRoute`, `substituteRequest`.
+
+### +washJobs
+Surfaces measured with the price per square foot, and wastewater handling.
+Users: pressureWashing.
+
+Screens:
+- surfaces and price per sq ft — transaction entry — has: `universal.composed.surfaceQuote`
+- wastewater handling — checklist — pattern: checklist
+
+Models: uses `business.pricing`; missing `surface`.
+
+### +hoodService
+The service report with before and after, the sticker date and the next cleaning by cooking volume.
+Users: hoodCleaning.
+
+Screens:
+- hood service report — document view — has: `universal.composed.hoodReport`
+- next cleaning by cooking volume — worklist — pattern: worklist
+- photos — mobile task — has: `universal.composed.visitProof`
+
+Models: uses `common.compliance`; missing `hoodSystem`, `cleaningReport`.
+
+### +mailings
+Lists cleaned and sorted, the postage statement and drops at the post office.
+Users: mailingHouse.
+
+Screens:
+- postage statement — document view — has: `universal.composed.postageStatement`
+- list hygiene — list report — has: `universal.composed.listHygiene`
+- drops — calendar — pattern: calendar
+
+Models: uses `business.marketing`; missing `mailing`, `postageStatement`.
+
+### +speedBuilding
+Speed tests at words per minute and accuracy, toward certification.
+Users: courtReportingSchool.
+
+Screens:
+- speed tests by wpm and accuracy — analytical list — has: `universal.composed.speedTests`
+- certification progress — document view — has: `universal.composed.termReportCard`
+
+Models: uses `industry.education.student`; missing `speedTest`.
+
+### +cdlTraining
+Behind-the-wheel hours, the skills test scored by maneuver and trucks booked.
+Users: cdlSchool.
+
+Screens:
+- skills test by maneuver — transaction entry — has: `universal.composed.skillsTest`
+- behind-the-wheel hours — list report — has: `universal.composed.bthHours`
+- trucks booked — calendar — has: `universal.composed.resourceDay`
+
+Models: uses `industry.education.student`; missing `skillsTest`, `behindWheelHour`.
+
+### +clinicals
+Clinical rotations by site, competency checkoffs and hours.
+Users: nursingSchool.
+
+Screens:
+- clinical rotations — calendar — pattern: calendar
+- competency checkoffs — checklist — has: `universal.composed.competencyCheckoff`
+- clinical hours — list report — pattern: list report
+
+Models: uses `industry.education.student`; missing `clinicalHour`, `competency`.
+
+### +homeschool
+Each student's portfolio by subject and the days of instruction the state asks for.
+Users: homeschoolCoop.
+
+Screens:
+- portfolio by subject — document view — has: `universal.composed.studentPortfolio`
+- days of instruction — analytical list — has: `universal.composed.instructionDays`
+
+Models: uses `industry.education.student`; missing `portfolio`, `attendanceDay`.
+
+### +homeBirth
+Prenatal visits with fundal height and weeks, the birth record and newborn checks.
+Users: midwifery.
+
+Screens:
+- prenatal flowsheet — analytical list — has: `universal.composed.prenatalFlowsheet`
+- birth record — create and edit form — has: `universal.composed.birthRecord`
+- newborn checks — checklist — pattern: checklist
+
+Models: uses `industry.healthcare.encounter`; missing `prenatalVisit`, `birthRecord`.
+
+### +allergyCare
+Skin test grids with wheal sizes, allergy shot vials and dose build-up.
+Users: allergyClinic.
+
+Screens:
+- skin test grid — document view — has: `universal.composed.skinTestGrid`
+- shot build-up by vial — transaction entry — has: `universal.composed.immunotherapyDoses`
+- reactions — worklist — pattern: worklist
+
+Models: uses `industry.healthcare.encounter`; missing `skinTest`, `vialSet`.
+
+### +woundCare
+Wounds measured each visit with their area over time, and hyperbaric sessions.
+Users: woundCareClinic.
+
+Screens:
+- wound area over time — analytical list — has: `universal.composed.woundMeasurements`
+- hyperbaric sessions — calendar — has: `universal.composed.resourceDay`
+- wound photos — card list — has: `universal.composed.clinicalImages`
+
+Models: uses `industry.healthcare.encounter`; missing `wound`, `measurement`.
+
+### +cardiacSessions
+Each session's exercise with heart rate, blood pressure and perceived effort.
+Users: cardiacRehab.
+
+Screens:
+- session vitals and effort — transaction entry — has: `universal.composed.rehabSession`
+- sessions remaining — list report — pattern: list report
+
+Models: uses `industry.healthcare.patient`; missing `session`, `vitals`.
+
+### +infusions
+Chairs booked by hour, the infusion record with rate steps and prior authorizations.
+Users: infusionCenter.
+
+Screens:
+- chairs by hour — calendar — has: `universal.composed.resourceDay`
+- infusion record with rate steps — transaction entry — has: `universal.composed.infusionRecord`
+- prior authorizations — worklist — has: `universal.composed.authorizationHours`
+
+Models: uses `industry.healthcare.patient`; missing `infusion`, `chair`.
+
+### +hearingTests
+The audiogram by ear and frequency, and hearing aid trials.
+Users: audiologyPractice.
+
+Screens:
+- audiogram — document view — has: `universal.composed.audiogram`
+- hearing aid trials — list report — pattern: list report
+
+Models: uses `industry.healthcare.encounter`; missing `audiogram`.
+
+### +scribing
+Notes in the queue with turnaround time and quality audits.
+Users: medicalTranscription.
+
+Screens:
+- notes with turnaround — worklist — has: `universal.composed.noteTurnaround`
+- quality audits — list report — pattern: list report
+
+Models: uses `common.document`; missing `note`, `turnaround`.
+
+### +doulaCare
+The birth plan and the on-call calendar around due dates.
+Users: doulaPractice.
+
+Screens:
+- birth plan — document view — has: `universal.composed.birthPlan`
+- on call around due dates — calendar — has: `universal.composed.onCallDueDates`
+
+Models: uses `industry.healthcare.patient`; missing `birthPlan`, `onCall`.
+
+### +memoryCareUnit
+Behaviour logs by shift, wander risk and door alarms, and activity attendance.
+Users: memoryCare.
+
+Screens:
+- behaviour log by shift — transaction entry — has: `universal.composed.behaviorLog`
+- door alarms — list report — has: `universal.composed.doorAlarms`
+- activities — calendar — pattern: calendar
+
+Models: uses `industry.healthcare.patient`; missing `behaviorLog`, `wanderRisk`.
+
+### +fosterCare
+Placements with home capacity, home study steps and monthly visits.
+Users: fosterAgency.
+
+Screens:
+- placements by home capacity — list report — has: `universal.composed.homeCapacity`
+- home study steps — checklist — has: `universal.composed.homeStudy`
+- monthly visits — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `placement`, `homeStudy`.
+
+### +mealRoutes
+Routes with meals by diet, wellness checks at the door and volunteers.
+Users: mealsOnWheels.
+
+Screens:
+- routes with meals by diet — mobile task — has: `universal.composed.mealRoute`
+- wellness checks — worklist — pattern: worklist
+- volunteer drivers — calendar — has: `universal.composed.shiftRoster`
+
+Models: uses `common.party`; missing `client`, `mealRoute`.
+
+### +resettlement
+Arrivals and the core services due within their deadlines.
+Users: refugeeResettlement.
+
+Screens:
+- core services by deadline — checklist — has: `universal.composed.coreServices`
+- arrivals — calendar — pattern: calendar
+
+Models: uses `common.party`; missing `arrival`, `coreService`.
+
+### +windowTreatments
+Windows measured inside or outside mount, and the order to the maker.
+Users: blindsInstaller.
+
+Screens:
+- window measurements — create and edit form — has: `universal.composed.windowMeasure`
+- maker orders — list report — has: `universal.composed.dealerOrders`
+
+Models: uses `business.order`; missing `windowMeasure`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

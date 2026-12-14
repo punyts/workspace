@@ -104,6 +104,27 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | helicopterTours | Helicopter tour operator | 487990 | smallBusiness | FIN CRM PEOPLE ASSET BOOK +tourFlights | `common.asset`, `business.appointment` | tourFlight, seatWeight | P0 | not looked up | 3 |
 | micromobilityOperator | Bike and scooter share operator | 485999 | smallBusiness | FIN CRM PEOPLE ASSET FIELD SUBS +micromobility | `common.asset`, `common.place` | vehicle, rebalanceTask | P0 | not looked up | 3 |
 | carHauler | Car hauler | 484220 | soleProprietor smallBusiness | FIN CRM ASSET LOG DOCS +carHauling | `business.shipment`, `common.asset` | vehicleShipment, loadPosition | P0 | not looked up | 3 |
+| grainElevator | Country grain elevator | 424510 | smallBusiness | FIN INV PEOPLE LOG ASSET +grainCenter | `business.inventory`, `business.payment` | loadIn, bin, contract | P1 | not looked up | 2 |
+| produceWholesaler | Produce wholesaler on a terminal market | 424480 | smallBusiness | FIN INV BUY CRM LOG +produceTerminal | `business.inventory`, `business.pricing` | lotReceipt, inspection | P0 | not looked up | 3 |
+| scrapMetalBuyer | Industrial scrap metal broker | 423930 | smallBusiness | FIN INV CRM LOG +scrapAccounts | `business.inventory`, `business.pricing` | scrapGrade, rollOff | P0 | not looked up | 3 |
+| textbookDistributor | School book and supply distributor | 424920 | smallBusiness | FIN INV BUY CRM LOG +schoolOrders | `business.order`, `business.shipment` | adoption, schoolOrder | P0 | not looked up | 3 |
+| motorcycleDealer | Motorcycle and powersports dealer | 441227 | smallBusiness | FIN INV BUY POS CRM PEOPLE +powersports | `business.inventory`, `business.order` | unit, prepCheck | P0 | not looked up | 3 |
+| mattressStore | Mattress store | 449110 | smallBusiness | FIN INV POS CRM SHOP +sleepShop | `industry.retail.pointOfSale`, `business.shipment` | comfortTrial, delivery | P0 | not looked up | 3 |
+| opticalShop | Optical shop | 456130 | soleProprietor smallBusiness | FIN INV POS CRM BOOK +eyewear | `industry.retail.pointOfSale`, `industry.healthcare.patient` | lensOrder, measurement | P1 | not looked up | 3 |
+| vapeShop | Vape and tobacco shop | 459991 | soleProprietor smallBusiness | FIN INV BUY POS +tobaccoCounter | `industry.retail.pointOfSale`, `common.compliance` | ageCheck, flavorBan | P1 | not looked up | 3 |
+| goldBuyer | Gold and coin buyer | 423940 | soleProprietor smallBusiness | FIN INV POS CRM +goldBuys | `industry.retail.pointOfSale`, `business.pricing` | meltLot, spotPrice | P1 | not looked up | 3 |
+| nurseryWholesale | Wholesale plant nursery | 424930 | smallBusiness | FIN INV CRM PEOPLE LOG +plantAvailability | `business.inventory`, `business.order` | plantLot, cartLoad | P0 | not looked up | 3 |
+| fuelJobber | Petroleum jobber supplying stations | 424720 | smallBusiness | FIN INV PEOPLE LOG ASSET +stationSupply | `business.inventory`, `business.shipment` | tankReading, rack | P1 | not looked up | 3 |
+| airportShuttle | Airport shuttle | 485999 | smallBusiness | FIN CRM PEOPLE ASSET BOOK +shuttleRuns | `business.appointment`, `common.place` | shuttleRun, flightWatch | P0 | not looked up | 3 |
+| containerDrayage | Container drayage | 484110 | smallBusiness | FIN PEOPLE ASSET LOG DOCS +drayage | `business.shipment` | container, freeTime | P1 | not looked up | 3 |
+| pipelineOperator | Small pipeline operator | 486210 | smallBusiness enterprise | FIN PEOPLE ASSET DOCS +pipelineIntegrity | `common.asset`, `common.compliance` | segment, patrol | P2 | not looked up | 3 |
+| parcelLocker | Parcel locker network | 492110 | smallBusiness | FIN CRM ASSET LOG +lockers | `business.shipment`, `common.asset` | locker, pickupCode | P0 | not looked up | 3 |
+| bareboatCharter | Bareboat charter base | 487210 | smallBusiness | FIN CRM ASSET BOOK DOCS +yachtCharters | `common.asset`, `business.appointment` | yacht, checkOut | P0 | not looked up | 3 |
+| avionicsShop | Avionics installation shop | 488190 | smallBusiness | FIN INV BUY CRM DOCS +avionicsInstalls | `common.asset` | install, wiring | P1 | not looked up | 3 |
+| feedMill | Feed mill selling to farms | 311119 | smallBusiness | FIN INV BUY PEOPLE LOG +feedMilling | `business.inventory`, `business.order` | formula, medicatedFeed | P1 | not looked up | 3 |
+| propaneDealer | Propane dealer | 457210 | smallBusiness | FIN INV CRM PEOPLE ASSET LOG +propaneRoutes | `common.asset`, `business.shipment` | tank, degreeDay | P0 | not looked up | 2 |
+| autoAuction | Auto auction | 423110 | smallBusiness | FIN CRM PEOPLE DOCS +autoAuctions | `business.order` | lane, runList | P1 | not looked up | 3 |
+| swapMeet | Flea market and swap meet | 531120 | smallBusiness | FIN POS CRM +stallRentals | `common.place` | stall, vendorDay | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3050,6 +3071,236 @@ Screens:
 - delivery receipt — mobile task — has: `universal.composed.riderSignature`
 
 Models: uses `business.shipment`; missing `vehicleShipment`, `loadPosition`.
+
+### +grainCenter
+Loads in with moisture and discounts, bins by grade, contracts and settlements.
+Users: grainElevator.
+
+Screens:
+- load in with moisture and discounts — transaction entry — has: `universal.composed.grainShrink`
+- bins by grade — list report — has: `universal.composed.binLevels`
+- grower contracts — list report — pattern: list report
+- settlements — document view — has: `universal.composed.grainSettlement`
+
+Models: uses `business.inventory`; missing `loadIn`, `bin`, `contract`.
+
+### +produceTerminal
+Lots received with condition, the day's prices by count and grade, and federal inspections.
+Users: produceWholesaler.
+
+Screens:
+- lots received with condition — transaction entry — has: `universal.composed.receivingCheck`
+- prices by count and grade — document view — has: `universal.composed.producePrices`
+- federal inspections — list report — has: `universal.composed.produceInspections`
+
+Models: uses `business.pricing`; missing `lotReceipt`, `inspection`.
+
+### +scrapAccounts
+Roll-offs at industrial accounts, grades priced off the market, and mill shipments.
+Users: scrapMetalBuyer.
+
+Screens:
+- roll-offs at accounts — map view — has: `universal.composed.rollOffs`
+- grade prices off the market — list report — has: `universal.composed.scrapPrices`
+- mill shipments — list report — pattern: list report
+
+Models: uses `business.pricing`; missing `scrapGrade`, `rollOff`.
+
+### +schoolOrders
+Adoptions by school and course, orders built from them, and back-to-school shipping.
+Users: textbookDistributor.
+
+Screens:
+- adoptions by school and course — list report — has: `universal.composed.adoptions`
+- back-to-school shipping — list report — pattern: list report
+
+Models: uses `business.order`; missing `adoption`, `schoolOrder`.
+
+### +powersports
+Units with their pre-delivery inspection, deals and accessories.
+Users: motorcycleDealer.
+
+Screens:
+- pre-delivery inspection — checklist — has: `universal.composed.pdiChecklist`
+- deal — transaction entry — has: `universal.composed.dealWorksheet`
+- accessories — list report — has: `universal.composed.partsCatalog`
+
+Models: uses `business.order`; missing `unit`, `prepCheck`.
+
+### +sleepShop
+Comfort trials and returns, deliveries with haul-away and the sleep profile that picks a model.
+Users: mattressStore.
+
+Screens:
+- sleep profile — wizard — has: `universal.composed.sleepProfile`
+- comfort trials and returns — worklist — has: `universal.composed.comfortTrials`
+- deliveries — map view — has: `universal.composed.driverRoute`
+
+Models: uses `industry.retail.pointOfSale`; missing `comfortTrial`, `delivery`.
+
+### +eyewear
+Lens orders with the prescription and fit measurements, lab jobs and dispensing.
+Users: opticalShop.
+
+Screens:
+- lens order with fit measurements — create and edit form — has: `universal.composed.lensOrder`
+- lab jobs — worklist — pattern: worklist
+- frame boards — list report — pattern: list report
+
+Models: uses `industry.retail.pointOfSale`; missing `lensOrder`, `measurement`.
+
+### +tobaccoCounter
+Age checks at the register, products allowed by local rules and the licence.
+Users: vapeShop.
+
+Screens:
+- age check — mobile task — has: `universal.composed.idCheck`
+- products allowed by local rule — list report — has: `universal.composed.productRestrictions`
+- licences — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `ageCheck`, `flavorBan`.
+
+### +goldBuys
+Gold bought by karat and weight against spot, holds for the police and melt lots.
+Users: goldBuyer.
+
+Screens:
+- buy by karat and weight — transaction entry — has: `universal.composed.goldBuy`
+- police holds — list report — has: `universal.composed.policeHolds`
+- melt lots — list report — pattern: list report
+
+Models: uses `business.pricing`; missing `meltLot`, `spotPrice`.
+
+### +plantAvailability
+Plant lots by size and block, the availability list and Danish cart loads.
+Users: nurseryWholesale.
+
+Screens:
+- availability by size — list report — pattern: list report
+- cart loads — document view — has: `universal.composed.cartLoad`
+- lots by block — map view — has: `universal.composed.spotMap`
+
+Models: uses `business.inventory`; missing `plantLot`, `cartLoad`.
+
+### +stationSupply
+Station tank readings, loads lifted at the rack and the delivery forecast.
+Users: fuelJobber.
+
+Screens:
+- station tank readings — analytical list — has: `universal.composed.tankReadings`
+- rack liftings — list report — pattern: list report
+- fuel orders — list report — has: `universal.composed.fuelOrders`
+
+Models: uses `business.inventory`; missing `tankReading`, `rack`.
+
+### +shuttleRuns
+Runs grouped by flight times, flight delays watched and the driver's manifest.
+Users: airportShuttle.
+
+Screens:
+- runs grouped by flight — list report — has: `universal.composed.shuttleRuns`
+- manifest — list report — has: `universal.composed.passengerManifest`
+- flights watched — list report — pattern: list report
+
+Models: uses `business.appointment`; missing `shuttleRun`, `flightWatch`.
+
+### +drayage
+Containers out with their free time ending, chassis and terminal appointments.
+Users: containerDrayage.
+
+Screens:
+- containers by last free day — worklist — has: `universal.composed.freeTime`
+- terminal appointments — calendar — pattern: calendar
+- chassis — list report — pattern: list report
+
+Models: uses `business.shipment`; missing `container`, `freeTime`.
+
+### +pipelineIntegrity
+Segments with their patrol and leak surveys, digs and the integrity plan.
+Users: pipelineOperator.
+
+Screens:
+- segments and patrols — map view — has: `universal.composed.pipelinePatrols`
+- leak surveys — list report — has: `universal.composed.leakSurvey`
+- excavation digs — worklist — pattern: worklist
+
+Models: uses `common.asset`; missing `segment`, `patrol`.
+
+### +lockers
+Lockers and door use by site, parcels waiting and expired returns.
+Users: parcelLocker.
+
+Screens:
+- doors free by locker — overview — has: `universal.composed.lockerDoors`
+- parcels waiting — list report — pattern: list report
+- expired returns — worklist — pattern: worklist
+
+Models: uses `business.shipment`; missing `locker`, `pickupCode`.
+
+### +yachtCharters
+Yachts booked by week, the check-out walkthrough and the skipper's résumé.
+Users: bareboatCharter.
+
+Screens:
+- yachts by week — calendar — has: `universal.composed.resourceDay`
+- check-out walkthrough — checklist — has: `universal.composed.yachtCheckout`
+- skipper résumé — create and edit form — has: `universal.composed.sailingResume`
+
+Models: uses `common.asset`; missing `yacht`, `checkOut`.
+
+### +avionicsInstalls
+Panel layouts for installs, wiring checks and the weight and balance change.
+Users: avionicsShop.
+
+Screens:
+- panel layout — document view — has: `universal.composed.panelLayout`
+- wiring checks — checklist — pattern: checklist
+- weight and balance change — transaction entry — has: `universal.composed.weightBalance`
+
+Models: uses `common.asset`; missing `install`, `wiring`.
+
+### +feedMilling
+Formulas with the medicated feed records, mixes and bulk deliveries.
+Users: feedMill.
+
+Screens:
+- medicated feed record — transaction entry — has: `universal.composed.medicatedFeed`
+- formulas — transaction entry — has: `universal.composed.feedMix`
+- bulk deliveries — map view — has: `universal.composed.driverRoute`
+
+Models: uses `business.order`; missing `formula`, `medicatedFeed`.
+
+### +propaneRoutes
+Tanks forecast by degree days, delivery routes and tank leak checks.
+Users: propaneDealer.
+
+Screens:
+- tanks forecast by degree days — analytical list — has: `universal.composed.degreeDayForecast`
+- delivery routes — map view — has: `universal.composed.driverRoute`
+- leak checks — checklist — pattern: checklist
+
+Models: uses `common.asset`; missing `tank`, `degreeDay`.
+
+### +autoAuctions
+Run lists by lane, condition grades and arbitration claims after the sale.
+Users: autoAuction.
+
+Screens:
+- run list by lane — list report — has: `universal.composed.runList`
+- condition report — mobile task — has: `universal.composed.conditionReport`
+- arbitration claims — worklist — has: `universal.composed.arbitrationClaims`
+
+Models: uses `business.order`; missing `lane`, `runList`.
+
+### +stallRentals
+Stalls rented by day on the map and vendors' tax permits.
+Users: swapMeet.
+
+Screens:
+- stalls by day — map view — has: `universal.composed.stallMap`
+- vendor tax permits — list report — pattern: list report
+
+Models: uses `common.place`; missing `stall`, `vendorDay`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

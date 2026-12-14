@@ -102,6 +102,31 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | meatProcessor | Meat processor, custom and inspected | 311612 | smallBusiness | FIN INV CRM PEOPLE LOG BOOK +meatPlant | `business.inventory`, `business.order` | carcass, cutSheet, ccpReading | P1 | not looked up | 2 |
 | candleSoapMaker | Candle and soap maker | 325611 | soleProprietor | FIN INV SHOP POS CRM +craftBatches | `business.product`, `business.inventory` | recipe, curingBatch | P0 | not looked up | 3 |
 | signMaker | Sign shop | 339950 | soleProprietor smallBusiness | FIN INV CRM FIELD DOCS +signJobs | `business.order`, `common.document` | signJob, signPermit | P0 | not looked up | 2 |
+| appleOrchard | Apple orchard with pick-your-own and a cider press | 111331 | soleProprietor smallBusiness | FIN POS CRM PEOPLE MKT SHOP +orchardRows | `common.place`, `industry.retail.pointOfSale` | orchardBlock, pickDay, pressRun | P0 | not looked up | 3 |
+| sodFarm | Sod and turf farm | 111421 | smallBusiness | FIN INV CRM PEOPLE LOG ASSET +turfFields | `common.place`, `business.order`, `business.shipment` | turfField, harvestCut | P0 | not looked up | 3 |
+| hempFarm | Licensed hemp farm | 111998 | soleProprietor smallBusiness | FIN INV CRM DOCS LOG +hempCompliance | `common.place`, `common.compliance` | hempLot, thcTest | P1 | not looked up | 3 |
+| goatDairy | Goat dairy and creamery | 112420 | soleProprietor smallBusiness | FIN INV CRM SHOP LOG +goatHerd | `business.inventory`, `personal.pets` | doe, kidding, milkTest | P0 | not looked up | 3 |
+| feedlot | Cattle feedlot | 112112 | smallBusiness | FIN INV BUY PEOPLE LOG ASSET +feedlotPens | `business.inventory`, `common.place` | pen, ration, closeout | P1 | not looked up | 2 |
+| hogFarm | Hog farm, farrow to finish | 112210 | smallBusiness | FIN INV BUY PEOPLE LOG +swineBarns | `business.inventory` | sow, litter, barnGroup | P1 | not looked up | 3 |
+| pecanOrchard | Pecan and nut orchard | 111335 | smallBusiness | FIN INV CRM PEOPLE LOG +nutHarvest | `common.place`, `business.inventory` | nutLot, crackout | P0 | not looked up | 3 |
+| cottonGin | Cotton gin | 115111 | smallBusiness | FIN INV PEOPLE LOG ASSET +ginning | `business.inventory`, `business.payment` | module, bale, classing | P1 | not looked up | 3 |
+| drywallContractor | Drywall and plaster contractor | 238310 | smallBusiness | FIN CRM PEOPLE FIELD DOCS +drywallJobs | `business.pricing`, `business.workEffort` | boardTakeoff, finishLevel | P0 | not looked up | 3 |
+| flooringInstaller | Flooring store and installer | 238330 | smallBusiness | FIN INV CRM FIELD POS DOCS +flooringJobs | `business.pricing`, `business.order` | roomMeasure, seamPlan | P0 | not looked up | 2 |
+| insulationContractor | Insulation contractor | 238310 | smallBusiness | FIN INV CRM FIELD DOCS +insulationJobs | `business.pricing` | insulationArea, blowerDoorTest | P0 | not looked up | 3 |
+| masonryContractor | Masonry contractor | 238140 | smallBusiness | FIN CRM PEOPLE FIELD DOCS +masonryJobs | `business.pricing` | wallArea, mortarTest | P0 | not looked up | 3 |
+| steelErector | Structural steel erector | 238120 | smallBusiness | FIN PEOPLE FIELD DOCS ASSET +steelErection | `business.workEffort`, `common.compliance` | pick, boltCheck | P1 | not looked up | 3 |
+| garageDoorCompany | Garage door sales and service | 238290 | soleProprietor smallBusiness | FIN INV CRM FIELD BOOK +doorService | `business.order`, `business.support` | doorOpening, springCycle | P0 | not looked up | 3 |
+| deckBuilder | Deck and patio builder | 238990 | soleProprietor smallBusiness | FIN CRM FIELD DOCS BOOK +deckBuilds | `business.pricing` | deckPlan, framingMember | P0 | not looked up | 3 |
+| kombuchaBrewer | Kombucha and fermented drinks brewer | 312111 | smallBusiness | FIN INV BUY CRM SHOP LOG +fermentation | `business.inventory`, `business.product` | fermentVessel, abvTest | P0 | not looked up | 3 |
+| cidery | Cidery and meadery | 312130 | smallBusiness | FIN INV BUY POS CRM SHOP +ciderCellar | `business.inventory`, `common.compliance` | tank, excise | P1 | not looked up | 3 |
+| chocolateMaker | Bean-to-bar chocolate maker | 311351 | soleProprietor smallBusiness | FIN INV BUY SHOP CRM +chocolateBatches | `business.product`, `business.inventory` | beanLot, roastProfile, temperCurve | P0 | not looked up | 3 |
+| tortilleria | Tortilla factory | 311830 | smallBusiness | FIN INV BUY CRM LOG +tortillaPlant | `business.inventory`, `business.shipment` | masaBatch, routeOrder | P0 | not looked up | 3 |
+| guitarMaker | Guitar and instrument maker | 339992 | soleProprietor smallBusiness | FIN INV CRM SHOP DOCS +luthierBuilds | `business.order`, `business.product` | buildSpec, woodSet | P0 | not looked up | 3 |
+| potteryStudio | Pottery studio and ceramics maker | 327110 | soleProprietor smallBusiness | FIN INV POS SHOP CRM +classes +kilnFirings | `business.product` | kilnLoad, glaze | P0 | not looked up | 3 |
+| palletMaker | Pallet maker and recycler | 321920 | smallBusiness | FIN INV BUY CRM LOG +palletShop | `business.product`, `business.inventory` | palletSpec, heatTreatment | P0 | not looked up | 3 |
+| readyMixPlant | Ready-mix concrete plant | 327320 | smallBusiness | FIN INV CRM PEOPLE LOG ASSET +concreteDispatch | `business.order`, `business.shipment` | mixDesign, batchTicket | P1 | not looked up | 2 |
+| trailerManufacturer | Utility and cargo trailer maker | 336214 | smallBusiness | FIN INV BUY CRM PEOPLE DOCS +trailerBuilds | `business.product`, `common.compliance` | trailerBuild, vinPlate | P1 | not looked up | 3 |
+| jewelryMaker | Jewelry maker and goldsmith | 339910 | soleProprietor smallBusiness | FIN INV POS SHOP CRM +benchWork | `business.product`, `business.inventory` | metalLot, casting | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -2547,6 +2572,284 @@ Screens:
 - install schedule — calendar — pattern: calendar
 
 Models: uses `business.order`; missing `signJob`, `signPermit`.
+
+### +orchardRows
+Rows by variety and rootstock, picking days by variety, pressing runs and the farm stand.
+Users: appleOrchard.
+
+Screens:
+- rows by variety and rootstock — map view — has: `universal.composed.orchardRows`
+- what is ripe to pick this week — list report — has: `universal.composed.ripeningCalendar`
+- cider pressing runs — transaction entry — has: `universal.composed.pressRun`
+- farm stand sales — point of sale register — pattern: point of sale register
+
+Models: uses `common.place`; missing `orchardBlock`, `pickDay`, `pressRun`.
+
+### +turfFields
+Fields by grass and readiness, the harvest cut by pallet and delivery loads to landscapers.
+Users: sodFarm.
+
+Screens:
+- fields by grass and readiness — list report — has: `universal.composed.turfFields`
+- harvest by pallet — transaction entry — pattern: transaction entry
+- delivery loads — map view — has: `universal.composed.driverRoute`
+
+Models: uses `business.order`; missing `turfField`, `harvestCut`.
+
+### +hempCompliance
+Lots planted under the licence, pre-harvest THC sampling and lot disposition.
+Users: hempFarm.
+
+Screens:
+- lots under the licence — list report — pattern: list report
+- pre-harvest THC tests — analytical list — has: `universal.composed.thcTests`
+- lot disposition — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `hempLot`, `thcTest`.
+
+### +goatHerd
+Does by milk yield, kidding season and the bulk tank tests.
+Users: goatDairy.
+
+Screens:
+- milk yield by doe — analytical list — has: `universal.composed.doeMilkYield`
+- kidding season — calendar — pattern: calendar
+- bulk tank tests — list report — has: `universal.composed.bulkTankTests`
+
+Models: uses `business.inventory`; missing `doe`, `kidding`, `milkTest`.
+
+### +feedlotPens
+Pens with head counts and days on feed, the feed call, ration mixes and closeouts by lot.
+Users: feedlot.
+
+Screens:
+- pens with head and days on feed — list report — has: `universal.composed.penSheet`
+- the morning feed call — mobile task — has: `universal.composed.feedCall`
+- closeout by lot — document view — has: `universal.composed.lotCloseout`
+- ration mixes — transaction entry — has: `universal.composed.feedMix`
+
+Models: uses `business.inventory`; missing `pen`, `ration`, `closeout`.
+
+### +swineBarns
+Sows by parity and litter, barn groups through nursery and finishing, and loads to the packer.
+Users: hogFarm.
+
+Screens:
+- sow cards by parity — object page — has: `universal.composed.sowCard`
+- barn groups and mortality — analytical list — has: `universal.composed.barnGroups`
+- loads to the packer — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `sow`, `litter`, `barnGroup`.
+
+### +nutHarvest
+Harvest lots by variety with the crack-out yield, the buyer's price and the orchard spray log.
+Users: pecanOrchard.
+
+Screens:
+- harvest lots with crack-out yield — transaction entry — has: `universal.composed.crackoutTest`
+- spray log — transaction entry — pattern: transaction entry
+- buyers — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `nutLot`, `crackout`.
+
+### +ginning
+Modules received by grower, bales ginned and their classing, and the grower's settlement.
+Users: cottonGin.
+
+Screens:
+- modules received by grower — list report — has: `universal.composed.scaleTicket`
+- bales and classing — list report — has: `universal.composed.baleClassing`
+- grower settlement — document view — has: `universal.composed.ginSettlement`
+
+Models: uses `business.payment`; missing `module`, `bale`, `classing`.
+
+### +drywallJobs
+Board takeoff by room, finish levels and the crews hanging and finishing.
+Users: drywallContractor.
+
+Screens:
+- board takeoff by room — transaction entry — has: `universal.composed.boardTakeoff`
+- finish level by area — list report — pattern: list report
+- crews — calendar — has: `universal.composed.shiftRoster`
+
+Models: uses `business.pricing`; missing `boardTakeoff`, `finishLevel`.
+
+### +flooringJobs
+Rooms measured with the seam plan and waste, moisture tests and installs.
+Users: flooringInstaller.
+
+Screens:
+- seam plan and waste — document view — has: `universal.composed.seamPlan`
+- moisture tests — transaction entry — has: `universal.composed.moistureTests`
+- rooms measured — document view — has: `universal.composed.floorSketch`
+- installs — calendar — pattern: calendar
+
+Models: uses `business.pricing`; missing `roomMeasure`, `seamPlan`.
+
+### +insulationJobs
+Areas by R-value and depth, the certificate left in the attic and blower door tests.
+Users: insulationContractor.
+
+Screens:
+- areas by R-value — transaction entry — has: `universal.composed.insulationEstimate`
+- insulation certificate — document view — has: `universal.composed.insulationCertificate`
+- blower door tests — list report — pattern: list report
+
+Models: uses `business.pricing`; missing `insulationArea`, `blowerDoorTest`.
+
+### +masonryJobs
+Units and mortar from the wall area, the daily pour of grout and the mason's scaffold checks.
+Users: masonryContractor.
+
+Screens:
+- units and mortar from wall area — transaction entry — has: `universal.composed.masonryTakeoff`
+- scaffold checks — checklist — pattern: checklist
+- crews — calendar — pattern: calendar
+
+Models: uses `business.pricing`; missing `wallArea`, `mortarTest`.
+
+### +steelErection
+The pick list for the crane by piece and weight, bolt tension checks and the erection sequence.
+Users: steelErector.
+
+Screens:
+- crane picks by piece and weight — list report — has: `universal.composed.pickPlan`
+- bolt tension checks — checklist — pattern: checklist
+- erection sequence — calendar — has: `universal.composed.ganttChart`
+
+Models: uses `business.workEffort`; missing `pick`, `boltCheck`.
+
+### +doorService
+Door openings measured with the spring worked out from door weight, and service calls.
+Users: garageDoorCompany.
+
+Screens:
+- opening and spring sizing — transaction entry — has: `universal.composed.springSizing`
+- service calls — worklist — pattern: worklist
+- quotes — transaction entry — has: `universal.composed.estimateSend`
+
+Models: uses `business.order`; missing `doorOpening`, `springCycle`.
+
+### +deckBuilds
+The deck framing plan with joists and footings, the material list and permits.
+Users: deckBuilder.
+
+Screens:
+- framing plan — document view — has: `universal.composed.deckFraming`
+- material list from the plan — transaction entry — has: `universal.composed.takeoffQuote`
+- permits — list report — has: `universal.composed.authoritySubmissions`
+
+Models: uses `business.pricing`; missing `deckPlan`, `framingMember`.
+
+### +fermentation
+Vessels with day, pH and brix, alcohol tests before release and kegs out to accounts.
+Users: kombuchaBrewer.
+
+Screens:
+- vessels by day, pH and brix — list report — has: `universal.composed.fermentVessels`
+- alcohol test before release — transaction entry — has: `universal.composed.abvRelease`
+- kegs at accounts — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `fermentVessel`, `abvTest`.
+
+### +ciderCellar
+Tanks from juice to bottling, the excise tax return and the tasting room.
+Users: cidery.
+
+Screens:
+- tanks from juice to bottle — list report — has: `universal.composed.cellarOperation`
+- excise tax return — document view — has: `universal.composed.exciseReturn`
+- tasting room — point of sale register — pattern: point of sale register
+
+Models: uses `common.compliance`; missing `tank`, `excise`.
+
+### +chocolateBatches
+Bean lots by origin, roast and conche runs, the temper curve and bars wrapped.
+Users: chocolateMaker.
+
+Screens:
+- bean lots by origin — list report — pattern: list report
+- roast and conche runs — transaction entry — has: `universal.composed.concheRuns`
+- temper curve — analytical list — has: `universal.composed.temperCurve`
+
+Models: uses `business.product`; missing `beanLot`, `roastProfile`, `temperCurve`.
+
+### +tortillaPlant
+Masa batches by nixtamal cook, dozens packed by line and route orders to stores.
+Users: tortilleria.
+
+Screens:
+- nixtamal cooks — transaction entry — has: `universal.composed.nixtamalLog`
+- dozens packed by line — analytical list — pattern: analytical list
+- route orders — list report — has: `universal.composed.dealerOrders`
+
+Models: uses `business.inventory`; missing `masaBatch`, `routeOrder`.
+
+### +luthierBuilds
+Each commission's build spec, wood sets by species and grade, and builds in the shop.
+Users: guitarMaker.
+
+Screens:
+- build spec of a commission — create and edit form — has: `universal.composed.instrumentSpec`
+- wood sets by species and grade — list report — has: `universal.composed.tonewoodSets`
+- builds in the shop — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `buildSpec`, `woodSet`.
+
+### +kilnFirings
+Kiln loads with the firing schedule, glaze recipes and the shelves of work waiting to fire.
+Users: potteryStudio.
+
+Screens:
+- kiln firing schedule — transaction entry — has: `universal.composed.kilnFiring`
+- glaze recipes — list report — has: `universal.composed.glazeRecipes`
+- work waiting to fire — list report — pattern: list report
+
+Models: uses `business.product`; missing `kilnLoad`, `glaze`.
+
+### +palletShop
+Pallet specs by customer, heat treatment for export and cores bought back.
+Users: palletMaker.
+
+Screens:
+- pallet spec by customer — document view — has: `universal.composed.palletSpec`
+- heat treatment log — transaction entry — has: `universal.composed.heatTreatLog`
+- cores bought back — transaction entry — pattern: transaction entry
+
+Models: uses `business.product`; missing `palletSpec`, `heatTreatment`.
+
+### +concreteDispatch
+Mix designs, batch tickets with water added, and trucks dispatched to pours.
+Users: readyMixPlant.
+
+Screens:
+- mix designs — list report — has: `universal.composed.mixDesigns`
+- batch ticket — document view — has: `universal.composed.batchTicket`
+- truck dispatch board — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `mixDesign`, `batchTicket`.
+
+### +trailerBuilds
+Build sheets by model, the VIN and certification label, and dealer orders.
+Users: trailerManufacturer.
+
+Screens:
+- certification label — document view — has: `universal.composed.vinCertLabel`
+- build sheet — document view — has: `universal.composed.buildSheet`
+- dealer orders — list report — has: `universal.composed.dealerOrders`
+
+Models: uses `common.compliance`; missing `trailerBuild`, `vinPlate`.
+
+### +benchWork
+Metal by weight in and out of the bench, castings and custom commissions.
+Users: jewelryMaker.
+
+Screens:
+- metal by weight at the bench — transaction entry — has: `universal.composed.metalLedger`
+- casting tree — transaction entry — pattern: transaction entry
+- custom commissions — kanban — pattern: kanban
+
+Models: uses `business.inventory`; missing `metalLot`, `casting`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices
