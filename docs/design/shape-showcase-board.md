@@ -19,7 +19,8 @@ notation's title and count, and its shapes six to a row, each in a 150 × 132 ce
 under it. The drawing's size is its viewBox in pixels (8584 × 4996 units today), set by its placement and its node
 theme's height, so the viewport pans and zooms it at 1 unit to 1 pixel.
 
-**The header** floats over the board: the title, a select of the diagram schemes (the app's six themes), the effect
+**The header** floats over the board: the title, a select of the diagram schemes (the app's six themes, its value
+linked to `$.theme.active.theme`, so it names the active one and a pick switches it), the effect
 and clip art colours pickers (`shape-own-colours.md`), whose values every shape links, zoom out, zoom in and fit
 (the viewport's commands, `target: "#shapeBoard"`) and a link to the drawing controls. The wheel and a drag pan,
 ctrl+wheel and a pinch zoom, as on the editor's canvas.
