@@ -102,7 +102,8 @@ and Ctrl+, step the decimals and Ctrl+Shift+> and < the text size; Ctrl+O import
 arrow draws all, inside, thick outline, thick bottom or one side's borders; with C or F it steps to the next text
 colour or fill (no spreadsheet has a key per colour, so one key steps through the list); with 1, 2, 3 and 9 it sizes
 rows and with 4, 5, 6 and 0 columns. Then "Add the alignment keys to the toolbar tooltips": a segmented option
-takes a `shortcut` for its tip, and the core bundle stays under its gate.
+takes a `shortcut` for its tip, and the core bundle stays under its gate. Then "Add keys for the text sizes
+ too": Ctrl+Alt+Shift+S, N and G set small, medium (normal) and large text, since L and M already align.
 
 ### Formulas
 A formula is an expression of `@punyts/expression`, the language every StateUI binding and logic rule uses. The sheet
