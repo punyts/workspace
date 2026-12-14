@@ -28,15 +28,32 @@ of the free area the canvas fits in.
   and required by stateui-components' catalog test). Layouts have their own icons. Screens, data and logic show one icon
   per layer (`layout-dashboard`, `database`, `git-branch`), themes `palette`. Path data for icons the core set lacks goes
   to the page with the rows that name them, in the panel's `write` message (`$.runtime.icons`).
-- **Pressing a card.**
-  - A component is placed, as before: pressed, then clicked into place, or dragged. Either way the modal closes first.
+- **Pressing a card** closes the modal and starts placing the block. Its drop zones are outlined, and they depend on
+  what the block is (owner, 2026-12-13). Asked for on 2026-12-13: "Let's make it so when you choose a block, the modal
+  goes away and the drop zones are highlighted. The drop zones depend on the subject".
+  - A component goes in a layout section of the screen, as before: pressed, then clicked into place, or dragged.
+  - A dataset goes on a part of the screen that shows records: a table, list, chart, record grid, select and the like,
+    found by its shape (`recordsProperty`: the first property that takes a list or a keyed map of records). The
+    screen's info lists them (`records` of `GET views/screen`). A screen with none takes the dataset on the board.
+  - A theme or a logic module goes on the board: one zone over all of it.
+  - A screen goes in a gap of the board: before the first card, or after any card.
+  - The zones of the board are a layer of the board page (`zone-layer`), which follows it as it pans and zooms. Each
+    takes the press that drops the block there. A dataset's zones are drawn in the inspector's overlay over the live
+    app.
+  - The blank app's hint goes while anything is placed, so the zones under it show.
+  - The placing line names what to do. Escape, Cancel or another tool lets go of the block. Placing a block returns
+    to the tool it was picked with; placing a component selects it.
+- **Dropping a block.**
   - A theme preset becomes a theme of the owner's under a free kebab-case name, made the app's default theme
     (`POST views/blocks {layer: 'themes'}`).
   - A library dataset becomes a dataset of the owner's with the sample's records, and its model is linked from the
     library. It is bound in the app under the name the library's screens read (`sampleCashEntries` as `cashEntries`).
-    A second press finds that binding and binds nothing new (`POST views/blocks {layer: 'data'}`).
-  - A screen pattern or a logic module is sent to the agent as a request that names it. A screen reads datasets and a
-    module needs bindings, which only the agent sets up.
+    A second drop finds that binding and binds nothing new (`POST views/blocks {layer: 'data'}`). Dropped on a part,
+    that part's records property is linked to the binding, in place of the records it held. Its columns or series
+    stay as they were.
+  - A screen pattern or a logic module is sent to the agent as a request that names it. A screen's request also says
+    where it goes: first, or after the screen whose gap it was dropped in. A screen reads datasets and a module needs
+    bindings, which only the agent sets up.
 - Both writes go through the shell's write queue at the revision the page holds. A stale revision gets 409.
 - Escape closes the modal before anything else (`shell.escape`). The page handles Escape itself and calls
   `preventDefault`, which stops the dialog's own cancel.
@@ -56,6 +73,8 @@ of the free area the canvas fits in.
 ## Decisions
 - The tabs are all business-block layers that have library parts (owner, 2026-12-13).
 - A card's image is an icon per component (owner, 2026-12-13).
+- A dataset drops on the parts that show records, a screen in a gap between the screens' cards, a theme or a logic
+  module on the whole board (owner, 2026-12-13).
 
 ## As built
 - stateui-app: `icon` on a component shape (`src/core/shape/types.ts`, `table.ts`), carried in the catalog
@@ -69,7 +88,10 @@ of the free area the canvas fits in.
   - `src/edge/server/startEdge.ts` sends component icons and their path data on `/components`.
   - `src/stateui/browser/host.ts` sends icons with a panel's writes.
   - `src/edge/http/shell.ts` holds the modal's open state and adds `request` and `showBlocks`.
-  - `src/edge/http/inspect.ts` holds the layers, groups, cards and presses.
+  - `src/edge/http/inspect.ts` holds the layers, groups, cards and presses, and places a block in its zones
+    (`pickBlock`, `showZones`, `zonesNow`, `partAt`, `commitBlock`); `src/edge/http/shell.ts` styles the zones.
+  - `src/edge/inspector/editInfo.ts` `recordsProperty` and `src/edge/inspector/viewInfo.ts` the screen's `records`.
+    Tests: `editInfo.test.ts`, `viewInfo.test.ts`.
   - `src/edge/http/text.ts` holds `blocks.*`.
   - `src/edge/editor/EditorApp.ts` and `src/edge/pages/ownMaps.ts` hold the `blocks` records, `libraryPane.open`,
     the placing line's `placingHint` and `notPlacing` (`placingPart.hidden`) and the `placingCancel` hearing.
@@ -83,6 +105,6 @@ of the free area the canvas fits in.
   - `src/server/inspectRoutes.test.ts` covers the modal's tree.
 - e2e: `e2e/editor.spec.ts` "The component library" opens and closes the modal, narrows by search and category,
   places and drags components, and checks a tab for each layer, the hint per layer, and a theme pressed made the app's
-  theme. The place test checks the placing line shows and goes, and another presses its Cancel. The suite's server
+  theme once it is dropped on the board's zone. The place test checks the placing line shows and goes, and another presses its Cancel. The suite's server
   installs no library, so its screens, data and logic come from the route tests. Helpers are in `e2e/fixtures.ts`
-  (`blocks`, `placingLine`, `openLibrary`, `closeLibrary`).
+  (`blocks`, `placingLine`, `zone`, `openLibrary`, `closeLibrary`).

@@ -214,14 +214,14 @@ test.describe('The component library', () => {
     });
 
     // The suite's server installs no library, so its screens, data and logic tabs are empty; the theme presets are always there
-    test("has a tab for each layer of blocks, and makes a theme pressed the app's theme", async ({ page }) => {
+    test("has a tab for each layer of blocks, and makes a theme pressed and dropped on the board the app's theme", async ({ page }) => {
         await editor.openLibrary();
         // The layers' tabs, apart from the groups' chips under them (a component category is also called Data)
         const layers = editor.blocks.locator('ui-segmented').first();
         for (const layer of ['Components', 'Screens', 'Themes', 'Data', 'Logic']) await expect(layers.getByRole('radio', { name: layer })).toBeVisible();
         await expect(editor.blocks.getByText('Drag a component onto the app', { exact: false })).toBeVisible();
         await layers.getByRole('radio', { name: 'Screens' }).click();
-        await expect(editor.blocks.getByText('Press a block to use it', { exact: false })).toBeVisible();
+        await expect(editor.blocks.getByText('Press a block, then click where it goes', { exact: false })).toBeVisible();
         await layers.getByRole('radio', { name: 'Themes' }).click();
         // The theme presets, narrowed by the search (on a phone the grid shows a few cards at a time)
         await editor.librarySearch.fill('night');
@@ -229,6 +229,12 @@ test.describe('The component library', () => {
         await expect(nightOwl).toBeVisible();
         await nightOwl.click();
         await expect(editor.librarySearch).toBeHidden();
+        // The modal closes and the board is the theme's one zone, until it is pressed
+        await expect(editor.placingLine).toContainText('Click the board to use the Night Owl theme.');
+        // The empty app's hint goes while the theme is placed, so the zone under it can be pressed
+        await editor.zone('This app').click();
+        await expect(editor.placingLine).toBeHidden();
+        await expect(editor.zone('This app')).toHaveCount(0);
         // The owner's theme takes a free name: an earlier run on the same server may have made night-owl
         await expect.poll(() => page.evaluate(async () => (await (await fetch(location.pathname.replace(/^(\/edit\/[^/]+).*$/, '$1') + '/views/theme')).json()).themes[0].name)).toMatch(/^night-owl(-\d+)?$/);
     });

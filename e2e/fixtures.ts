@@ -302,6 +302,10 @@ export class EditorPage {
     get placingLine(): Locator {
         return this.editor.locator('ui-panel[state="$.screens.home.children.stage.children.placing"]');
     }
+    /** A zone of a block being placed on the board (the whole board, or a gap between screens), by its tag */
+    zone(label: string): Locator {
+        return this.page.locator('.zone-layer .zone', { hasText: label });
+    }
     /** A component's card in the library, by its name */
     card(name: string): Locator {
         return this.editor.getByText(name, { exact: true }).first();
