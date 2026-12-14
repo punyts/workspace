@@ -2,7 +2,8 @@
 
 Status: built (2026-12-12; sort, filter, frozen panes, import and export, the context menu, borders by side and the
 Format menu 2026-12-13; the editor as a composed part 2026-12-13; workbooks of sheets in tabs, references across
-sheets and the viewer 2026-12-14; more functions, conditional formats and charts of a range 2026-12-14; pages over a dataset 2026-12-14).
+sheets and the viewer 2026-12-14; more functions, conditional formats and charts of a range 2026-12-14; pages over a dataset 2026-12-14; who may edit, protected ranges and the viewer's Edit
+link 2026-12-14; the edge does not yet send `$.runtime.access`).
 
 Asked for on 2026-12-12:
 
@@ -28,6 +29,12 @@ and range charts".
 Asked on 2026-12-14: "What if we want to put the spreadsheet over an existing dataset?" The owner chose that edits
 write back to the records, "and the system will take care of authorization", and "We will need to keep track": a
 row stays with its record.
+
+Asked on 2026-12-14: "If the viewer of the document has edit rights on the spreadsheet we can add a edit link on the
+right side", then "Per record, open the spreadsheet editor app on that record, or even per cell. Databases have
+columnar data so should we?" To rights per record and per field, with protected ranges as sheet data instead of
+rights per cell: "Yes, record and field, plus protected ranges". The server's enforcement of record and field
+entries is designed apart (owner: "Yes, split it").
 
 ## The design
 As with the slide deck and the document (docs/design/composed-slide-deck.md, docs/design/documents.md), one root
@@ -288,6 +295,30 @@ record row grows (`shiftFormula`'s `grow`), so a total under the records counts 
 sheets and conditional formats move with the rows. Two views that follow the same change write the same result.
 Columns inserted or deleted move the source's letters.
 
+### Who may edit
+The host tells the app what the person may write in `$.runtime.access`: `{ write: [pattern, ...] }`, path patterns in
+the app's names (`$.data.workbooks.{key}`, `$.data.orders.*.amount`), each covering its matches and everything below
+them, and `bound`, the dataset bindings those rights are about (a `$.data` path outside them is the app's own state). stateui-app's runtime takes a host write there as it takes `$.runtime.sync`; it never syncs. With no access
+written (a preview, a standalone app) the page decides nothing. The sheet follows the links of its `sheets` and
+`sources` (`store.resolve`) and checks the real paths (`src/shared/access.ts`):
+
+- `canEdit` is true when the person may write the workbook, even in a sheet with `editable: false`; `viewOnly` is its
+  opposite, for a link's `<-hidden`. A sheet takes edits only when it is editable and the person may write it.
+- On a page over a dataset, a cell whose record field the person may not write is locked: it takes no input or style
+  and is marked (`data-locked`). `locked` tells whether the active cell is.
+- A page's `protectedRanges` maps keys (`p1`) to `{ range }`. A protected cell takes no input or style from anyone,
+  its lines are not deleted, and a sort that covers it is refused; the ranges move with inserted and deleted lines as
+  conditional formats do. The commands `protect` (the selection) and `unprotect` (those on the selection, or `all`)
+  need the right to write `protectedRanges`, so a range protects against people who may write the cells but not the
+  ranges once the server holds field entries.
+
+The page checks for feedback only; the authority checks every write. Today an app session holds one entry per
+dataset, so the patterns the edge would send are whole bindings; the page already honours narrower ones.
+
+The viewer's tab row holds the tabs on the left and an Edit link on the right (`children.bar.children.edit`), hidden
+by `viewOnly`. It opens the screen and params the app gives it, such as a screen made from `universal.sheets.editor`
+on the same workbook. Opening another app on the record needs a host message no app has yet.
+
 ### Library (`universal.sheets`)
 Asked on 2026-12-13: "Do we make this a component rather than a demo app?", then "Make it a composed part". The editor
 is the composed part `universal.sheets.spreadsheet`: undo and redo buttons, the toolbar (with sort, filter, clear
@@ -330,6 +361,8 @@ references across sheets now: "Yes, now" (2026-12-14).
 - `canUndo`, `canRedo` and the history are runtime, per view; the history never syncs.
 - The context menu is a StateUI composition of `menu` and `menuItem`; the sheet only selects on a right press and
   never prevents the browser's menu itself.
+- What the person may write comes from the host (`$.runtime.access`), never from the app document; the page uses it
+  for feedback, and the authority decides every write.
 - A component command never takes a runtime system command's name (`undo`, `redo`, `set`, `navigate`).
 - Frozen offsets are sums of the tracks the sheet already writes; the sheet reads no layout to freeze. The only
   computed style it reads is for an export: the theme colours of fills and text, and the body font.
@@ -380,3 +413,10 @@ references across sheets now: "Yes, now" (2026-12-14).
   (`grow`), the controller's `sources`, `overlayFor`, `writeField`, `reconcile`, `changeRecords` and the history's
   fields; statenet's `spreadsheets` topic. Tests: `src/shared/sheet/sheet.test.ts` ("sheet pages over a dataset"),
   `test/composites/sheet.browser.test.ts` ("should show a dataset as rows …").
+- Who may edit (2026-12-14): stateui-app `src/runtime/validate.ts` (`$.runtime.access` writable by the host);
+  stateui-components `src/shared/access.ts`, `conditional.ts` (`shiftRange`), the controller's `writable`,
+  `mayEditBook`, `locker`, `protect`, `unprotect` and the exposed `canEdit`, `viewOnly`, `locked`; stateui-mcp
+  `scripts/library/sheets/viewer.composed.json` (the tab row and Edit link); statenet's `spreadsheets` and
+  `sheet-commands` topics. Tests: `src/shared/access.test.ts`, `src/shared/sheet/sheet.test.ts` ("sheet ranges moved
+  by lines"), `test/composites/sheet.browser.test.ts` ("should follow what the person may write …"), stateui-app
+  `src/runtime/validate.test.ts`.
