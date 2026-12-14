@@ -49,8 +49,11 @@ of the free area the canvas fits in.
   - A library dataset becomes a dataset of the owner's with the sample's records, and its model is linked from the
     library. It is bound in the app under the name the library's screens read (`sampleCashEntries` as `cashEntries`).
     A second drop finds that binding and binds nothing new (`POST views/blocks {layer: 'data'}`). Dropped on a part,
-    that part's records property is linked to the binding, in place of the records it held. Its columns or series
-    stay as they were.
+    that part's records property is linked to the binding, in place of the records it held. A table without columns
+    or a chart without series takes them from the model's fields (`fieldsFill`, returned as `fill` when the drop
+    names the part's `component`): a column for each field a table shows as it is, up to six, in the model's order;
+    a chart's first text or date field as x and up to three number fields as series. A part that names its fields
+    keeps them.
   - A screen pattern or a logic module is sent to the agent as a request that names it. A screen's request also says
     where it goes: first, or after the screen whose gap it was dropped in. A screen reads datasets and a module needs
     bindings, which only the agent sets up.
@@ -90,7 +93,8 @@ of the free area the canvas fits in.
   - `src/edge/http/shell.ts` holds the modal's open state and adds `request` and `showBlocks`.
   - `src/edge/http/inspect.ts` holds the layers, groups, cards and presses, and places a block in its zones
     (`pickBlock`, `showZones`, `zonesNow`, `partAt`, `commitBlock`); `src/edge/http/shell.ts` styles the zones.
-  - `src/edge/inspector/editInfo.ts` `recordsProperty` and `src/edge/inspector/viewInfo.ts` the screen's `records`.
+  - `src/edge/inspector/editInfo.ts` `recordsProperty` and `namesNoFields`, and `src/edge/inspector/viewInfo.ts`
+    the screen's `records` with each part's `bare`; `src/edge/server/blocks.ts` `fieldsFill` (test: `blocks.test.ts`).
     Tests: `editInfo.test.ts`, `viewInfo.test.ts`.
   - `src/edge/http/text.ts` holds `blocks.*`.
   - `src/edge/editor/EditorApp.ts` and `src/edge/pages/ownMaps.ts` hold the `blocks` records, `libraryPane.open`,
@@ -101,7 +105,7 @@ of the free area the canvas fits in.
   new `seed/model/magnetic-editor-blocks.json`.
 - statenet-server tests:
   - `src/server/blocksRoutes.test.ts` covers the layers' blocks with their icons, a theme preset made the default,
-    and a dataset bound once.
+    and a dataset bound once with the columns a table takes from it.
   - `src/server/inspectRoutes.test.ts` covers the modal's tree.
 - e2e: `e2e/editor.spec.ts` "The component library" opens and closes the modal, narrows by search and category,
   places and drags components, and checks a tab for each layer, the hint per layer, and a theme pressed made the app's
