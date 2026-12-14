@@ -36,6 +36,10 @@ Asked for on 2026-12-14: "How about a hair salon, auto repair shop, bakery, acco
 lacked 13, filled by twelve new parts: `documentRequests` serves both the practice's document requests and the audit's
 PBC list.
 
+Asked for on 2026-12-14: "How about a florist, dry cleaner, pharmacy, hotel". The florist, pharmacy and hotel had no
+missing screen. The dry cleaner lacked 4: the garments on a ticket, assembly to tickets, the driver's route with bag
+scans and the solvent register, one new part each.
+
 ## Design
 Each is a composed part of the library: a `composed/<name>.composed.json` file in `stateui-mcp/scripts/library`, shipped
 in `universal.composed.bundle` (owner 4) beside the record table, master and detail, wizard and the rest. None adds
@@ -74,7 +78,7 @@ The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name the
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, and the auto repair shop's, bakery's and accountant's to 12 more. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, and the dry cleaner's to 4 more. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -168,6 +172,10 @@ using those apps gains them.
 | `documentRequests` | document requests; PBC list | documents asked of clients, due dates, received or not, reminders |
 | `accountMapping` | import and map a client trial balance | the file checked in balance, each client account mapped to the firm's grouping |
 | `leadSchedule` | lead schedules | an audit area's accounts: prior year, unadjusted, adjustments, final and change, tied to the trial balance |
+| `garmentTicket` | garments on a ticket | each garment tagged with its service, upcharges and stains, the customer's preferences and the total |
+| `ticketAssembly` | assembly to tickets | a tag scanned, the ticket's pieces here or missing, the conveyor slot, bagging when complete |
+| `driverRoute` | driver's route with bag scans | the stop now with its instructions, bags scanned at pickup and drop-off, the stops left |
+| `solventLog` | solvent purchases and usage | purchases, machine top-ups and waste with the gallons on hand, the year's use and the permit limit |
 | `ratioSchedule` | staffing against ratios by room | each room's children and staff by hour against its ratio, the hours short, and the shifts |
 | `reportCard` | a pet's report card | a photo, meals, potty breaks, play and naps, and the staff's note to send to the owner |
 
@@ -188,17 +196,18 @@ knows.
 A table column's `total` is shown on group rows only, so the parts' totals appear when an app groups the table.
 
 ## As built
-- `stateui-mcp/scripts/library/composed/`: the 103 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
-  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, and 12 for the auto repair shop, bakery and accountant); `scripts/library/screens.mjs`: the
+- `stateui-mcp/scripts/library/composed/`: the 107 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
+  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, 12 for the auto repair shop, bakery and accountant, and 4 for the dry cleaner); `scripts/library/screens.mjs`: the
   bundle's summary.
-- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.9.0):
+- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.10.0):
   `npm run library:build -w @punyts/stateui-mcp` writes them.
 - `bin/catalog.mjs`: `TYPE_COMPONENTS` names the parts; `docs/research/catalog.json` has no planned component left.
 - `docs/research/catalog-*.md`: the screens these parts fill name them; the `resort` row and `+resortActivities`;
   `bin/catalog.mjs` places `resort` under Lodging. The liquor store, car dealership, realtor, pharmacy, hotel,
   resort, dental office, orthodontist, veterinary clinic, pet groomer, cattle ranch, grain and produce farms, vending operator, uniform service,
   coffee shop, nail salon, barbershop, plumber, food truck, gym, fitness studio, daycare,
-  hair salon, auto repair shop, mobile mechanic, retail bakery, bookkeeping and tax firm and CPA firm have no missing
+  hair salon, auto repair shop, mobile mechanic, retail bakery, bookkeeping and tax firm, CPA firm, florist, dry cleaner, laundromat,
+  pharmacy and hotel have no missing
   screen, and the shared DESK app has none.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").

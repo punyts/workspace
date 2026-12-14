@@ -637,7 +637,7 @@ Models: uses `business.order`, `business.shipment`; missing `garmentTicket`, `ga
 Each garment at the counter: prices by garment type and service, upcharges for delicate fabrics and trims, stains and
 damage noted with photos, the customer's starch, hanger or box preferences, and a barcode or heat-seal tag per
 garment. Users: dryCleaner.
-- garments on a ticket — transaction entry — missing
+- garments on a ticket — transaction entry — has: `universal.composed.garmentTicket`
 - prices by garment and service — list report — has: `business.pricing.priceListGrid`
 - upcharges — list report — pattern: list report
 - stain and damage photos — gallery — pattern: gallery
@@ -653,7 +653,7 @@ re-cleans, assembly that matches garments to their ticket with conveyor slots, a
 - machine loads — kanban — pattern: kanban
 - pieces by station and presser — report — pattern: report
 - inspection and re-cleans — worklist — pattern: worklist
-- assembly to tickets — mobile task — missing
+- assembly to tickets — mobile task — has: `universal.composed.ticketAssembly`
 - conveyor slots — list report — pattern: list report
 - bagging — worklist — pattern: worklist
 
@@ -663,7 +663,7 @@ Models: `business.workEffort`; missing *machineLoad*, *stationCount*, *reclean*,
 Pickup and delivery: route customers with standing weekly pickups, a driver screen that scans bags at pickup and
 drop-off, 24-hour drop lockers, and hotel valet and corporate accounts. Users: dryCleaner, laundromat.
 - route customers and standing pickups — list report — pattern: list report
-- driver's route with bag scans — mobile task — missing
+- driver's route with bag scans — mobile task — has: `universal.composed.driverRoute`
 - drop lockers — list report — pattern: list report
 - hotel and corporate accounts — list report — pattern: list report
 
@@ -685,7 +685,7 @@ Models: missing *alterationTicket*, *measurement*, *fitting*, *outsideCleaning*,
 ### +cleanerCompliance
 Solvents and equipment: perc purchases and usage, weekly leak checks under EPA's dry cleaning rules, hazardous waste
 manifests for still bottoms and filters, boiler inspections and machine maintenance. Users: dryCleaner.
-- solvent purchases and usage — register — missing
+- solvent purchases and usage — register — has: `universal.composed.solventLog`
 - weekly leak checks — checklist — pattern: checklist
 - hazardous waste manifests — list report — pattern: list report
 - boiler inspections — calendar — pattern: calendar
