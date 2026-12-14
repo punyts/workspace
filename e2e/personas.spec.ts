@@ -7,7 +7,10 @@ test.describe('Personas on the Profile tab', () => {
         await home.goto();
         await home.openTab('Profile');
         await expect(home.notice('No personas yet.')).toBeVisible();
-        await expect(home.app.getByRole('combobox', { name: 'Motion' })).toBeVisible();
+        // The settings menus name the look and language in use, the system's for a new person
+        await expect(home.app.getByRole('combobox', { name: 'Appearance' }).first()).toHaveValue('system');
+        await expect(home.app.getByRole('combobox', { name: 'Motion' }).first()).toHaveValue('system');
+        await expect(home.app.getByRole('combobox', { name: 'Language' }).first()).toHaveValue('en');
         const form = home.app.getByRole('dialog');
 
         // A name the route refuses is said in the form
