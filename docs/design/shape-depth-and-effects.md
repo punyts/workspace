@@ -57,7 +57,7 @@ offset with a blur of 4. Without `effectColor`, shadow and lift take `{diagram.d
 and colour in the drawing's `defs`; the canvas renderer sets the context's shadow, scaled by the current transform.
 
 Every shape exposes `children.body.effect`, `children.body.effectColor` and `children.body.shading`. Each showcase header has an effect picker
-(Flat, Shadow, Lift, Glow) beside the colour picker; it writes `$.app.shapeEffect`, which every tile's shape reads.
+(Flat, Shadow, Lift, Glow) beside the colour picker. Every tile's shape links the picker of its screen, and a pick sets the picker of every screen, so the effect carries as the menu moves between them (a link may not target app-wide state other than `$.data`, and the shapes seed holds no datasets).
 
 ## Rules and Constraints
 - Effects are a closed list; a new one is added to `DRAW_EFFECTS` and both renderers, never written as a filter by a
