@@ -54,6 +54,9 @@ of the free area the canvas fits in.
     names the part's `component`): a column for each field a table shows as it is, up to six, in the model's order;
     a chart's first text or date field as x and up to three number fields as series. A part that names its fields
     keeps them.
+  - The live app shows the dataset's records at once: the link waits for the binding's records to reach the app,
+    and a node written again keeps what its components hold in their runtime properties (stateui-app's `writeNode`),
+    so the table's record list keeps its row template.
   - A screen pattern or a logic module is sent to the agent as a request that names it. A screen's request also says
     where it goes: first, or after the screen whose gap it was dropped in. A screen reads datasets and a module needs
     bindings, which only the agent sets up.
