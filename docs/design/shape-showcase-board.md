@@ -36,6 +36,10 @@ under `MAX_NODES`, now 10000 (stateui-app `limits.ts`). Assembled, it is 1.9 MB,
 message: the assembler no longer copies a composed part's `exposes` into the document (they are checked when the part
 is written, and nothing at run time reads them), which had made it 3.8 MB.
 
+**Speed.** A style change re-reads the board's drawing. The drawing used to read every property of every shape through
+the store, about a second for 8,000 nodes, since the store's path caches hold 20,000 paths. It now walks the map as the
+store holds it (`peek`) and reads only the aliases (`aliases`) through the store: a change paints in about 90 ms.
+
 ## Rules and Constraints
 
 - The board is built from catalog components and commands only; no component, controller or CSS for the showcase.
@@ -52,6 +56,8 @@ is written, and nothing at run time reads them), which had made it 3.8 MB.
 - `stateui-mcp/scripts/shapes/showcase.mjs`: `SHOWCASE_APP`, `FIELDS`, `boardDrawing`, `shapeShowcase`;
   `showcase.d.mts`; `buildShapeSeed.mjs` builds the one app.
 - `stateui-2d/seed`: the board app in place of the eight.
+- `state/src/Store.ts`: `aliases` and `peek` (`Links.test.ts`); `stateui-2d/src/drawing/tree.ts`: the `aliases` option
+  (`tree.test.ts`); stateui-components `drawing.controller.ts` reads the stored map.
 - Tests: stateui-mcp `test/shapes.test.ts` (one app; every shape drawn once; a frame per notation; the board and the
   controls screens), `test/showcase.test.ts` (the board installs and validates); statenet-server
   `src/server/startEdge.test.ts` (the home lists the board).
