@@ -136,7 +136,7 @@ Screens:
 - will-call pickup — point of sale register — pattern: register
 - claims — list report — has: `industry.healthcare.claim.claimList`
 - refill due — calendar — pattern: calendar
-- drug utilization review (interactions, allergies, duplicates, dose) — worklist — missing
+- drug utilization review (interactions, allergies, duplicates, dose) — worklist — has: `universal.composed.drugReview`
 - PDMP lookup before a controlled fill — object page — pattern: object page
 - prescriber check (DEA, NPI) — object page — pattern: object page
 - prior authorizations — worklist — pattern: worklist
@@ -152,12 +152,12 @@ Models: `industry.healthcare.patient.patient`, `industry.healthcare.claim.claim`
 The DEA records and the board of pharmacy: the Schedule II perpetual inventory, CSOS and Form 222 orders, the
 biennial inventory, theft and loss reports, destruction through a reverse distributor, the pseudoephedrine logbook at
 the counter, licences of pharmacists and technicians, and the board's inspection self-assessment. Users: pharmacy.
-- Schedule II perpetual inventory — register — missing
+- Schedule II perpetual inventory — register — has: `universal.composed.controlledRegister`
 - CSOS and Form 222 orders — list report — pattern: list report
 - biennial inventory — transaction entry — pattern: transaction entry
 - theft or loss report (DEA 106) — wizard — pattern: wizard
 - destruction through a reverse distributor — list report — pattern: list report
-- pseudoephedrine logbook (CMEA) — register — missing
+- pseudoephedrine logbook (CMEA) — register — has: `universal.composed.restrictedSaleLog`
 - pharmacist and technician licences — list report — pattern: list report
 - board inspection self-assessment — checklist — pattern: checklist
 
@@ -167,7 +167,7 @@ Models: `business.inventory`; missing *controlledSubstanceEntry*, *deaOrderForm*
 ### +rxReconciliation
 Getting paid by the benefit managers: remittances (835) checked against claims, DIR fees, MAC underpayment appeals,
 PBM audits and the payer contracts with their rates. Users: pharmacy.
-- remittances against claims (835) — reconciliation — missing
+- remittances against claims (835) — reconciliation — has: `universal.composed.reconciliationMatcher`
 - DIR fees by payer — report — pattern: report
 - underpaid claims and MAC appeals — worklist — pattern: worklist
 - PBM audits — worklist — pattern: worklist
@@ -181,7 +181,7 @@ Drugs from the wholesaler to the shelf: the daily order with cost and AWP from t
 records, suspect product quarantine, recalls, expired stock pulls and returns for credit. Users: pharmacy.
 - daily wholesaler order — transaction entry — pattern: transaction entry
 - drug price file (cost, AWP) — list report — pattern: list report
-- DSCSA transaction records (T3) — list report — missing
+- DSCSA transaction records (T3) — list report — has: `universal.composed.provenanceLedger`
 - suspect product quarantine — worklist — pattern: worklist
 - recalls — worklist — pattern: worklist
 - expired stock pulls and returns for credit — list report — pattern: list report
@@ -198,7 +198,7 @@ pharmacy.
 - medication therapy management — object page — pattern: object page
 - medication synchronization — calendar — pattern: calendar
 - compounding master formulas — list report — pattern: list report
-- compounding batch record (USP 795, 797) — transaction entry — missing
+- compounding batch record (USP 795, 797) — transaction entry — has: `universal.composed.batchRecord`
 - point-of-care tests — list report — pattern: list report
 
 Models: `personal.health` (immunization); missing *immunizationConsent*, *registryReport*, *mtmReview*,
@@ -263,7 +263,8 @@ floor plan payoffs, the FTC buyer's guide. Users: vehicleDealer.
 Screens:
 - units — card list — has: `business.product.catalogGrid`
 - unit — object page — pattern: object page
-- deal desk — transaction entry — pattern: transaction entry
+- deal desk — transaction entry — has: `universal.composed.dealWorksheet`
+- F&I menu of add-on products — card list — has: `universal.composed.productMenu`
 - payment calculator — create and edit form — has: `business.pricing.priceSimulator`
 - deals by stage — kanban — has: `business.customerRelationship.pipelineBoard`
 - deal documents — document view — has: `common.agreement.signaturePanel`
@@ -985,7 +986,7 @@ vendor under an authorisation number, and invoice cost changes that move the ret
 `gardenCenter`, `petStore`, `musicStore`, `firearmsDealer`, `bridalShop`, `tireShop`, `autoPartsStore`,
 `electronicsStore`, `jewelryStore`, `sportingGoods`, `groceryCoop`.
 - deliveries due today by vendor — worklist — pattern: worklist
-- check-in case by case against the invoice — mobile task — missing
+- check-in case by case against the invoice — mobile task — has: `universal.composed.receivingCheck`
 - shorts, damages and credits owed — list report — pattern: list report
 - return to vendor with an authorisation — create and edit form — pattern: create and edit form
 - cost changes to approve — worklist — has: `universal.rule.approvalInbox`
@@ -1060,7 +1061,7 @@ Models: `retail.pointOfSale`, `business.payment`; missing *tillCount*, *safeDrop
 What goes where on the shelves: planograms by section and fixture, resets with the tasks that do them, shelf tags
 printed for each change, holes and facings found on a store walk, end caps and displays sold to vendors, and new and
 discontinued items. Users: `hardwareStore`, `liquorStore`, `convenienceStore`, `groceryStore`, `petStore`, `groceryCoop`.
-- planogram by fixture — drawing — missing
+- planogram by fixture — drawing — has: `universal.composed.planogram`
 - resets and their tasks — task list — has: `business.workEffort.taskBoard`
 - shelf tags to print — document view — has: `common.asset.labelPrint`
 - holes and out-of-stocks on a store walk — mobile task — pattern: mobile task
@@ -1094,7 +1095,7 @@ for alcohol and tobacco. Users: `groceryStore`, `liquorStore`, `convenienceStore
 - substitutions to approve — worklist — pattern: worklist
 - curbside arrivals — kanban — pattern: kanban
 - delivery windows — calendar — pattern: calendar
-- driver's handoff with an ID check — mobile task — missing
+- driver's handoff with an ID check — mobile task — has: `universal.composed.idCheck`
 
 Models: `retail.cart`, `business.order.order`, `business.shipment.shipment`; missing *pickTask*, *substitution*,
 *deliveryWindow*, *handoffCheck* (sensitive).
@@ -1121,7 +1122,7 @@ kept and the image not, refusals and manager overrides, seller training and its 
 or the state. Users: `liquorStore`, `convenienceStore`, `groceryStore`, `hardwareStore`, `gardenCenter`,
 `firearmsDealer` (ammunition and handgun ages), `sportingGoods`, `musicVenue`, `weddingVenue`, `foodHall`, `minorLeagueTeam`, `groceryCoop`.
 - restricted items and their rules — list report — has: `universal.rule.decisionTableEditor`
-- ID check at the register — mobile task — missing
+- ID check at the register — mobile task — has: `universal.composed.idCheck`
 - refusals and overrides — list report — pattern: list report
 - seller training and expiry — list report — has: `industry.publicSector.license.licenseList`
 - compliance checks and results — list report — pattern: list report

@@ -118,7 +118,7 @@ const VERTICALS = {
     'Auctions': ['auctionHouse'],
     'Planning and travel': ['eventPlanner', 'travelAgency'],
     'Restaurants and bars': ['cafeCoffeeShop', 'quickServiceRestaurant', 'fullServiceRestaurant', 'foodTruck', 'caterer', 'barNightclub', 'ghostKitchen', 'foodHall'],
-    'Lodging': ['bedAndBreakfast', 'hotel', 'campgroundRvPark', 'summerCamp', 'vacationClub'],
+    'Lodging': ['bedAndBreakfast', 'hotel', 'resort', 'campgroundRvPark', 'summerCamp', 'vacationClub'],
     'Parking': ['parkingOperator'],
     'Local government': ['smallMunicipality', 'specialDistrict', 'parksDepartment', 'volunteerFireDepartment'],
 };

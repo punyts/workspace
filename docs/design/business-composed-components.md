@@ -7,6 +7,11 @@ Asked for on 2026-12-13: "Build the missing components next", after the catalog
 built: a filter bar, an object header, a KPI tile, an activity timeline, an approval panel, a line-item editor, a POS
 keypad, a slot picker, a barcode field, a pivot table, a reconciliation matcher, a gantt chart and an import mapper.
 
+Asked for on 2026-12-13, business by business: "liquor store", then "All 23" for the screens the catalog marked missing
+for it, then "And then do these and fix the issues. I'm going to bed. Don't stop until it's done": a car dealership, a
+resort, a realtor and a chemist. They are the catalog's `vehicleDealer`, a new `resort` row, `realEstateBrokerage`
+and `pharmacy` (a chemist in the British sense).
+
 ## Design
 Each is a composed part of the library: a `composed/<name>.composed.json` file in `stateui-mcp/scripts/library`, shipped
 in `universal.composed.bundle` (owner 4) beside the record table, master and detail, wizard and the rest. None adds
@@ -44,12 +49,86 @@ value to link and which rule writes it. The approval panel needs none: approve a
 The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name these parts instead of planned
 components, so its diagram shows them as composed.
 
+### The parts for single businesses
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts. Most also
+fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
+using those apps gains them.
+
+| Part | Fills | Made of |
+|---|---|---|
+| `idCheck` | ID check at the register, driver's handoff | the buyer's age from their ID, the result and any refusal |
+| `receivingCheck` | store receiving | expected, received and damaged per line against the order, and the differences |
+| `lotTrace` | lot tracing | a lot or serial number from its source to who received it, as a tree with each step's record |
+| `purchaseOrderDocument` | purchase order | buyer, vendor, delivery, lines, totals and terms on a page |
+| `tenderPanel` | taking payment | the amount due, a tip, splitting the bill, the tenders taken and what is left |
+| `openTickets` | open tickets | the tickets open at a register or bar: name, server, items, total, age |
+| `cashCount` | drawer count | counts by denomination, the expected cash and the difference |
+| `saleReceipt` | receipt | the store, items, totals, tender and change, print and email |
+| `facetedSearch` | shop search | facet filters, the count and sort, results as cards with paging |
+| `customerAccount` | the shopper's account | orders, addresses, profile and payment methods in tabs |
+| `shippingRates` | shipping settings | the zones, the places in each and their rates |
+| `contactLog` | logging a call or meeting | when, how long, the outcome, notes and a follow-up |
+| `shiftRoster` | shifts, staffing for an event | each person's shifts by day, open shifts and hours scheduled |
+| `availabilityGrid` | staff availability | day parts across the week, time off and the most hours a week |
+| `timeClock` | clocking in and out | the time, whether you are in, today's punches and hours |
+| `expenseClaim` | expense claims | the receipt, merchant, date, category, amount, tax and purpose, submit |
+| `memberPortal` | the member's own page | plan and next bill, change plan, payment method, pause, cancel, history |
+| `segmentBuilder` | audiences | conditions matching all or any, and how many customers match |
+| `mailDesigner` | campaign mail | subject, preview text and body, how it looks on a phone and a desktop |
+| `signupFormBuilder` | sign-up forms | the fields, consent text, button, a preview and the embed code |
+| `planogram` | shelf plans | a fixture's shelves drawn with each product's facings |
+| `templateFill` | DOCS fill a template | the template's fields beside the document with the answers in place |
+| `signatureRequest` | DOCS send for signature | a stepper of signers and their order, fields, review |
+| `signingStatus` | DOCS signing status | each signer's status, progress and the audit log |
+| `assetCheckout` | ASSET check out and in | the scanned asset, who and until when, condition, photos, acceptance |
+| `maintenanceCalendar` | ASSET maintenance | a month of jobs by kind, and the overdue ones |
+| `depreciationSchedule` | ASSET depreciation | cost, method and life, and the schedule by year |
+| `assetAudit` | ASSET audit | a location, a scan field, found, missing and not expected |
+| `mailRules` | MAIL filter rules | the rules in order, and one rule's conditions and actions |
+| `bookingChange` | BOOK reschedule or cancel | the booking, a new day and time, or the policy and a reason |
+| `resourceDay` | BOOK a day across staff and resources | a timeline calendar by hour with a row per resource |
+| `staffHours` | BOOK staff hours | weekly hours by day, and the dates that differ |
+| `listingEditor` | realtor listing input | photos, the listing's fields, features, the MLS's missing fields |
+| `threeWayReconciliation` | realtor trust account | bank, trust ledger and client ledgers side by side, sign-off |
+| `offerComparison` | realtor offers | a table of terms with a column per offer, accept, counter, decline |
+| `agreementDocument` | compensation disclosure, disbursement authorization | parties, text, amounts and signature lines on a page |
+| `commissionSplits` | commission by closing | the closings' splits, and an agent's progress to their cap |
+| `drugReview` | pharmacy drug utilization review | the flagged prescriptions beside the alert, outcome and note |
+| `controlledRegister` | Schedule II perpetual inventory | a drug's entries with a running balance, counts and adjustments |
+| `restrictedSaleLog` | pseudoephedrine logbook | the buyer and ID, the grams against the daily and 30-day limits, the log |
+| `provenanceLedger` | DSCSA transaction records | received shipments with whether their records are complete |
+| `batchRecord` | compounding batch record | the formula, ingredients by lot and weight, steps, sign-off |
+| `roomGrid` | hotel room grid, campground site grid | a timeline calendar by day with a row per room, and stays with no room |
+| `rateCalendar` | hotel rate calendar | rates by room type and night, rooms left and stay rules |
+| `kitchenTickets` | kitchen display | tickets on a board from new to ready, by station or all |
+| `eventOrderDocument` | banquet event order | the event, schedule, menu, drinks, equipment, billing, signatures |
+| `guestItinerary` | spa day, a resort guest's stay | the day's bookings in a timeline |
+| `spotMap` | cabanas and beach chairs | a drawing of numbered spots coloured free or taken, and the spot chosen |
+| `dealWorksheet` | vehicle deal desk | the unit, price, trade, fees and tax, the financing and the payment |
+| `productMenu` | F&I menu | packages as cards, the add-on products, the payment with them |
+
+The resort had no row: it is `resort` under Lodging, with the hotel's apps and the spa, golf, rentals and the new
+`+resortActivities` (an activity schedule, booking, the guest's itinerary, the spot map and charges to the room).
+The deal desk was a pattern and now names `dealWorksheet`; `+vehicleSales` gains the F&I menu screen. Remittances
+against claims use `reconciliationMatcher`, and staffing for an event `shiftRoster`.
+
+Building them found one fault in a component: a table column with `format: 'date'` or `'dateTime'` showed the ISO
+text, because the table passed only the number formats to its cells. It now passes every format the shared formatter
+knows.
+
+A table column's `total` is shown on group rows only, so the parts' totals appear when an app groups the table.
+
 ## As built
-- `stateui-mcp/scripts/library/composed/`: the 13 `*.composed.json` files; `scripts/library/screens.mjs`: the
+- `stateui-mcp/scripts/library/composed/`: the 63 `*.composed.json` files (13, then 50 for single businesses); `scripts/library/screens.mjs`: the
   bundle's summary.
 - `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.2.0):
   `npm run library:build -w @punyts/stateui-mcp` writes them.
 - `bin/catalog.mjs`: `TYPE_COMPONENTS` names the parts; `docs/research/catalog.json` has no planned component left.
+- `docs/research/catalog-*.md`: the screens these parts fill name them; the `resort` row and `+resortActivities`;
+  `bin/catalog.mjs` places `resort` under Lodging. The liquor store, car dealership, realtor, pharmacy, hotel and
+  resort have no missing screen.
+- stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
+  `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
 - Tests: stateui-mcp `test/library.test.ts`, `test/libraryTake.test.ts`, `test/libraryTools.test.ts`; statenet
   `src/seed.test.ts`.
 

@@ -56,7 +56,7 @@ Screens:
 - transfer between locations — transaction entry — pattern: transaction entry — for: warehouse
 - locations and bins — hierarchy — has: `common.place.placeTree` — for: warehouse
 - warehouse floor — map — has: `business.inventory.warehouseFloor` — for: warehouse
-- lot and serial trace — hierarchy — missing — for: lots
+- lot and serial trace — hierarchy — has: `universal.composed.lotTrace` — for: lots
 - valuation — report — pattern: report
 - item import — import — has: `universal.collection.importExport`
 - inventory settings (per place, lots, negative stock, valuation) — settings — has: `universal.composed.settingsPanel`
@@ -85,8 +85,8 @@ Screens:
 - purchase orders by status — kanban — has: `business.order.ordersBoard`
 - purchase orders — list report — pattern: list report
 - purchase order with lines — transaction entry — pattern: transaction entry
-- printable purchase order — document view — missing
-- receiving against an order — mobile task — missing
+- printable purchase order — document view — has: `universal.composed.purchaseOrderDocument`
+- receiving against an order — mobile task — has: `universal.composed.receivingCheck`
 - three-way match of order, receipt and bill — reconciliation — pattern: reconciliation — for: procurement
 - approval thresholds and approvers — settings — has: `universal.rule.decisionTableEditor` — for: procurement
 - spend by supplier — report — pattern: report
@@ -102,12 +102,12 @@ Point of sale: selling at a counter or table, tenders and tips, refunds, gift ca
 
 Screens:
 - register (tiles, basket, keypad) — register — pattern: register
-- tender, split and tip — checkout — missing
-- open tickets — card list — missing
+- tender, split and tip — checkout — has: `universal.composed.tenderPanel`
+- open tickets — card list — has: `universal.composed.openTickets`
 - tables — map — has: `industry.hospitality.dining.floorBoard` — for: tables
-- register open with float — form — missing
+- register open with float — form — has: `universal.composed.cashCount`
 - receipts — list report — has: `industry.retail.pointOfSale.receiptList`
-- receipt — document view — missing
+- receipt — document view — has: `universal.composed.saleReceipt`
 - refund of receipt lines — transaction entry — pattern: transaction entry
 - voids, comps and discounts (reason, manager approval) — worklist — pattern: worklist
 - order by seat and course (hold and fire) — transaction entry — pattern: transaction entry — for: tables
@@ -137,12 +137,12 @@ POS.
 Screens:
 - storefront home — overview — has: `universal.screen.marketing`
 - product grid — card list — has: `universal.screen.productGrid`
-- search results with facets — card list — missing
+- search results with facets — card list — has: `universal.composed.facetedSearch`
 - product detail — object page — has: `universal.screen.productDetail`
 - bag — checkout — has: `business.order.bag`
 - checkout — checkout — has: `business.order.checkoutWizard`
 - order confirmation — result — has: `business.order.confirmation`
-- customer account (orders, addresses) — object page — missing
+- customer account (orders, addresses) — object page — has: `universal.composed.customerAccount`
 - shipment tracking for the shopper — activity — has: `business.shipment.tracking` — for: ships
 - orders by status — kanban — has: `business.order.ordersBoard`
 - order history — activity — has: `business.order.orderTimeline`
@@ -151,7 +151,7 @@ Screens:
 - abandoned carts — list report — has: `industry.retail.cart.cartList` (filtered to abandoned)
 - discount codes — form — has: `business.pricing.promotionEditor`
 - pickup locations — map — has: `industry.retail.storefront.storeLocator`
-- shipping zones and rates — settings — missing — for: ships
+- shipping zones and rates — settings — has: `universal.composed.shippingRates` — for: ships
 - store settings — settings — has: `universal.screen.settings`
 
 Models: `business.product.product`, `business.product.variant`, `business.pricing.priceList`,
@@ -176,7 +176,7 @@ Screens:
 - deal — object page — has: `business.customerRelationship.dealCard` — for: pipeline
 - funnel — report — has: `business.customerRelationship.funnelChart` — for: pipeline
 - contact timeline — activity — has: `common.communication.contactTimeline`
-- log a call or meeting — form — missing
+- log a call or meeting — form — has: `universal.composed.contactLog`
 - follow-ups — task list — pattern: task list
 - quote builder — transaction entry — pattern: transaction entry — for: quotes
 - consents per contact — list report — pattern: list report
@@ -202,13 +202,13 @@ Screens:
 - reporting chart — hierarchy — has: `business.humanResources.reportingChart`
 - onboarding — wizard — has: `business.humanResources.onboardingWizard`
 - my home (shifts, leave, payslips) — overview — pattern: overview
-- shift roster — calendar — missing — for: not office
-- staff availability — calendar — missing — for: not office
-- clock in and out — mobile task — missing — for: not office
+- shift roster — calendar — has: `universal.composed.shiftRoster` — for: not office
+- staff availability — calendar — has: `universal.composed.availabilityGrid` — for: not office
+- clock in and out — mobile task — has: `universal.composed.timeClock` — for: not office
 - timesheets — transaction entry — has: `business.workEffort.timesheet`
 - leave calendar — calendar — has: `business.humanResources.leaveCalendar`
 - approvals (leave, timesheets, swaps, expenses) — task list — has: `universal.rule.approvalInbox`
-- expense claim with receipt — transaction entry — missing
+- expense claim with receipt — transaction entry — has: `universal.composed.expenseClaim`
 - pay runs — list report — has: `business.payroll.payRunsList`
 - pay run — wizard — has: `business.payroll.payRunWizard`
 - payslip — document view — has: `business.payroll.payslipView`
@@ -236,8 +236,8 @@ deposits and no-show rules.
 Screens:
 - online booking (service, staff, slot, details) — booking — has: `universal.screen.booking`
 - booking confirmation — result — pattern: result
-- reschedule or cancel — booking — missing
-- day across staff and resources — calendar — missing
+- reschedule or cancel — booking — has: `universal.composed.bookingChange`
+- day across staff and resources — calendar — has: `universal.composed.resourceDay`
 - week — calendar — has: `personal.calendar.weekView`
 - month — calendar — has: `personal.calendar.monthView`
 - agenda — list report — has: `common.event.agenda`
@@ -249,7 +249,7 @@ Screens:
 - rebook at checkout — wizard — pattern: wizard — for: salon
 - walk-in queue (wait time, next free staff) — worklist — pattern: worklist — for: walkIns
 - services (duration, buffer, price) — list report — pattern: list report
-- staff hours and exceptions — form — missing
+- staff hours and exceptions — form — has: `universal.composed.staffHours`
 - resources (rooms, chairs, bays) — list report — pattern: list report
 - recurring appointment — form — has: `universal.timePeriod.recurrenceEditor`
 - reminders — list report — has: `personal.calendar.reminders`
@@ -371,12 +371,12 @@ Screens:
 - upload — import — has: `common.media.uploader`
 - sharing — settings — has: `common.access.shareDialog`
 - templates — list report — pattern: list report
-- fill a template — form — missing
+- fill a template — form — has: `universal.composed.templateFill`
 - agreements — list report — has: `common.agreement.agreementsList`
 - agreement terms — object page — has: `common.agreement.termTable`
-- send for signature (signers, order, fields) — wizard — missing
+- send for signature (signers, order, fields) — wizard — has: `universal.composed.signatureRequest`
 - sign — document view — has: `common.agreement.signaturePanel`
-- signing status and audit log — activity — missing
+- signing status and audit log — activity — has: `universal.composed.signingStatus`
 - renewals — calendar — has: `common.agreement.renewalCalendar`
 - obligations — task list — pattern: task list
 - consents and waivers per person — list report — pattern: list report
@@ -400,7 +400,7 @@ Screens:
 - subscription — object page — pattern: object page
 - usage — analytical list — has: `business.subscription.usageChart`
 - plan change with proration preview — wizard — pattern: wizard
-- member portal (change plan, payment method, pause, cancel) — object page — missing
+- member portal (change plan, payment method, pause, cancel) — object page — has: `universal.composed.memberPortal`
 - renewal invoices — list report — has: `business.invoice.invoicesList`
 - failed payments and dunning — list report — pattern: list report
 - coupons — form — has: `business.pricing.promotionEditor`
@@ -425,9 +425,9 @@ Screens:
 - campaign calendar — calendar — has: `business.marketing.campaignCalendar`
 - campaign results — report — has: `business.marketing.campaignResults`
 - segments — list report — has: `business.marketing.segments`
-- segment builder — form — missing
-- mail designer with phone and desktop preview — document view — missing
-- sign-up form builder — form — missing
+- segment builder — form — has: `universal.composed.segmentBuilder`
+- mail designer with phone and desktop preview — document view — has: `universal.composed.mailDesigner`
+- sign-up form builder — form — has: `universal.composed.signupFormBuilder`
 - form submissions — list report — pattern: list report
 - consents and unsubscribes — list report — pattern: list report
 - landing page — document view — has: `universal.screen.marketing`
@@ -454,7 +454,7 @@ Screens:
 - folders and labels — hierarchy — has: `universal.hierarchy.tree`
 - search results — list report — pattern: list report
 - templates and signatures — list report — pattern: list report
-- filter rules — settings — missing
+- filter rules — settings — has: `universal.composed.mailRules`
 - mailbox connection and sync — settings — has: `universal.composed.settingsPanel`
 
 Models: `common.communication.message`, `common.communication.thread`, `common.party.party`,
@@ -473,15 +473,15 @@ Screens:
 - asset map — map — has: `common.asset.assetMap`
 - places — hierarchy — has: `common.place.placeTree`
 - labels — document view — has: `common.asset.labelPrint`
-- check out and check in with acceptance — mobile task — missing
+- check out and check in with acceptance — mobile task — has: `universal.composed.assetCheckout`
 - expiring warranties and licences — list report — pattern: list report
-- maintenance calendar — calendar — missing
+- maintenance calendar — calendar — has: `universal.composed.maintenanceCalendar`
 - work orders by status — kanban — has: `universal.status.statusBoard`
 - work order with parts and labour — transaction entry — pattern: transaction entry
 - preventive plans — list report — pattern: list report
 - meter readings — list report — pattern: list report
-- depreciation schedule — report — missing
-- asset audit — mobile task — missing
+- depreciation schedule — report — has: `universal.composed.depreciationSchedule`
+- asset audit — mobile task — has: `universal.composed.assetAudit`
 - asset import — import — has: `universal.collection.importExport`
 
 Models: `common.asset.asset`, `common.asset.assetEvent`, `business.workEffort.workEffort`, `common.place.place`,
@@ -525,7 +525,7 @@ is used by every business that takes the app.
 - `warehouse`: keeps stock in several places or bins: transfers, locations and bins, warehouse floor. Businesses: `foodDistributor`, `durableGoodsDistributor`, `consumerGoodsWholesaler`, `itReseller`, `importExportTrader`, `medicalSupplyDistributor`, `warehouse3pl`, `machineShop`, `foodManufacturer`, `specialtyVehicleBuilder`, `printShop`, `contractAssembler`, `panelBuilder`, `machineryBuilder`, `furnitureMaker`, `plasticsMolder`, `sawmill`, `apparelMaker`, `electronicsMaker`, `foundry`, `brewery`, `craftDistillery`, `onlineStore`, `autoPartsStore`, `lumberYard`, `hardwareStore`, `furnitureStore`, `equipmentRental`, `contractPackager`, `foodBank`, `aggregateQuarry`, `dmeSupplier`, `mobileMechanic`, `steelServiceCenter`, `productManufacturer`, `buildingMaterialsDistributor`.
 - `lots`: tracks lots, batches or serial numbers: lot and serial trace. Businesses: `foodManufacturer`, `brewery`, `craftDistillery`, `vineyardWinery`, `smallBatchMaker`, `electronicsMaker`, `machineryBuilder`, `specialtyVehicleBuilder`, `contractAssembler`, `panelBuilder`, `plasticsMolder`, `foundry`, `dentalLab`, `foodDistributor`, `medicalSupplyDistributor`, `durableGoodsDistributor`, `itReseller`, `pharmacy`, `dmeSupplier`, `contractPackager`, `testingLab`, `medicalLab`, `vehicleDealer`, `electronicsStore`, `jewelryStore`, `pawnShop`, `poultryFarm`, `dairyFarm`, `produceFarm`, `commercialFishing`, `vetClinic`, `doctorOffice`, `urgentCare`, `dentalOffice`, `equipmentRental`, `deviceRepair`, `steelServiceCenter`, `productManufacturer`.
 - `assembles`: builds products, kits or bundles from parts: kits and assemblies. Businesses: `machineShop`, `foodManufacturer`, `specialtyVehicleBuilder`, `printShop`, `contractAssembler`, `panelBuilder`, `machineryBuilder`, `furnitureMaker`, `plasticsMolder`, `apparelMaker`, `electronicsMaker`, `smallBatchMaker`, `foundry`, `onlineStore`, `florist`, `contractPackager`, `itReseller`, `durableGoodsDistributor`, `consumerGoodsWholesaler`, `productManufacturer`.
-- `tables`: serves at tables: the table map, ordering by seat and course, and splitting checks in POS. Businesses: `fullServiceRestaurant`, `barNightclub`, `hotel`, `golfCourse`, `brewery`, `craftDistillery`, `vineyardWinery`.
+- `tables`: serves at tables: the table map, ordering by seat and course, and splitting checks in POS. Businesses: `fullServiceRestaurant`, `barNightclub`, `hotel`, `resort`, `golfCourse`, `brewery`, `craftDistillery`, `vineyardWinery`.
 - `procurement`: buys through requisitions, approvals and competing quotes: requisitions, approvals, requests for quotes, quote comparison, three-way match and approval thresholds. Businesses: `smallMunicipality`, `specialDistrict`, `publicLibrary`, `machineShop`, `machineryBuilder`, `contractAssembler`, `panelBuilder`, `electronicsMaker`, `foundry`, `plasticsMolder`, `hotel`, `itReseller`, `durableGoodsDistributor`, `medicalSupplyDistributor`, `foodDistributor`, `importExportTrader`, `testingLab`, `productManufacturer`.
 - `tips`: pays tips or commission: the tips and commission report. Businesses: `cafeCoffeeShop`, `quickServiceRestaurant`, `fullServiceRestaurant`, `barNightclub`, `foodTruck`, `caterer`, `hotel`, `retailBakery`, `barbershop`, `hairSalon`, `nailSalon`, `daySpa`, `medSpa`, `tattooStudio`, `carWash`, `petGroomingBoarding`, `vehicleDealer`, `realEstateBrokerage`, `clothingBoutique`, `jewelryStore`, `furnitureStore`, `electronicsStore`, `insuranceAgency`, `limoAndCharter`, `taxiFleet`, `golfCourse`, `bowlingCenter`, `musicVenue`, `fitnessStudio`, `gym`, `plumbingHvac`, `electrician`.
 - `office`: works office hours, without shifts or a time clock: the shift roster, staff availability and clock in and out are hidden. Businesses: `bookkeepingTaxFirm`, `lawFirm`, `softwareCompany`, `itServicesMsp`, `webAgency`, `publisher`, `mediaProducer`, `cpaFirm`, `franchisor`, `architectureFirm`, `engineeringFirm`, `chipDesignFirm`, `marketingAgency`, `managementConsultancy`, `translationAgency`, `holdingCompany`, `staffingAgency`, `collectionAgency`.

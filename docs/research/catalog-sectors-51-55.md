@@ -572,7 +572,7 @@ comparative market analysis, showings with feedback and open houses with visitor
 - listings — card list — has: `industry.realEstate.listing.listingCards`
 - listing map — map — has: `industry.realEstate.listing.listingMap`
 - listing agreement (price, term, expiration) — document view — has: `common.agreement.signaturePanel`
-- listing input with photos, sent to the MLS — create and edit form — missing
+- listing input with photos, sent to the MLS — create and edit form — has: `universal.composed.listingEditor`
 - price changes — list report — pattern: list report
 - comparative market analysis — report — pattern: report
 - showings — calendar — has: `industry.realEstate.listing.showingCalendar`
@@ -589,7 +589,7 @@ each file before close. Users: `realEstateBrokerage`.
 - transactions by stage — kanban — pattern: kanban
 - transaction page — object page — pattern: object page
 - contract dates and contingency deadlines — calendar — pattern: calendar
-- offers compared side by side — analytical list — missing
+- offers compared side by side — analytical list — has: `universal.composed.offerComparison`
 - counteroffer — transaction entry — pattern: transaction entry
 - disclosure package — document view — has: `common.document.editor`
 - transaction checklist — task list — pattern: task list
@@ -605,7 +605,7 @@ the buyer's searches and alerts, and tour requests. Users: `realEstateBrokerage`
 - sign a buyer agreement before touring — wizard — pattern: wizard
 - buyer searches and alerts — list report — pattern: list report
 - tour requests — worklist — pattern: worklist
-- compensation disclosure — document view — missing
+- compensation disclosure — document view — has: `universal.composed.agreementDocument`
 
 Models: `common.agreement`; missing *buyerAgreement*, *savedSearch*, *tourRequest*.
 
@@ -614,9 +614,9 @@ The money between the brokerage and its agents, who are contractors: commission 
 teams, the split on each closing, referral fees paid and received, the commission disbursement authorization sent to
 title, agent billing for desk, transaction and E&O fees, and 1099-NEC at year end. Users: `realEstateBrokerage`.
 - commission plans (split, cap, tiers, team) — settings — pattern: settings
-- commission splits by closing — report — missing
+- commission splits by closing — report — has: `universal.composed.commissionSplits`
 - referral fees paid and received — list report — pattern: list report
-- commission disbursement authorization — document view — missing
+- commission disbursement authorization — document view — has: `universal.composed.agreementDocument`
 - agent billing (desk, transaction, E&O fees) — list report — has: `business.invoice.invoicesList`
 - agent statements — document view — has: `business.invoice.statement`
 - 1099-NEC by agent — report — pattern: report
@@ -771,7 +771,7 @@ Users: `lawFirm`, `titleCompany`, `propertyManager`, `realEstateBrokerage`, `imm
 - client ledger — register — has: `business.accounting.ledger`
 - trust entry — transaction entry — has: `business.accounting.entryForm`
 - bank reconciliation — reconciliation — has: `business.accounting.bankReconciliation`
-- three-way reconciliation — reconciliation — missing
+- three-way reconciliation — reconciliation — has: `universal.composed.threeWayReconciliation`
 - trust statement per client — document view — has: `business.invoice.statement`
 - transfer earned funds to operating — wizard — pattern: wizard
 - negative and stale client balances — worklist — pattern: worklist

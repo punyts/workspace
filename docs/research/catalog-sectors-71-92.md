@@ -29,6 +29,7 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | barNightclub | Bar, tavern, brewpub taproom or nightclub | 722410 | soleProprietor smallBusiness | FIN INV BUY POS PEOPLE LOG MKT +recipes +ticketing +venueEvents +reservations +restaurantOps | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `business.inventory`, `business.procurement`, `common.event` | tab (open check with card on file), pourSpec, idCheck, incident, shift, tipPool | P0 | 42,680 | 2 |
 | foodTruck | Mobile food vendor | 722330 | soleProprietor smallBusiness | FIN INV POS SHOP LOG MKT PEOPLE +truckStops +catering +recipes +kitchenDisplay +offPremise | `industry.hospitality.dining`, `industry.retail.pointOfSale`, `industry.retail.storefront` (opening hours), `common.place` | stop (place, window), commissaryVisit, permitHeld (credential), recipe | P0 | 10,918 (employers; most are nonemployers) | 2 |
 | caterer | Off-site caterer and banquet kitchen | 722320 | soleProprietor smallBusiness | FIN INV BUY CRM PEOPLE DOCS LOG BOOK +catering +recipes +cateringProduction +cateringStaff | `common.event`, `business.pricing` (quotes), `business.invoice`, `business.inventory`, `common.agreement` | eventOrder (banquet event order), eventOrderLine, headcountChange, depositSchedule, staffingRequest | P0 | 13,639 | 2 |
+| resort | Resort: rooms with spa, golf, dining, pools and beaches, rentals and guest activities | 721110 | smallBusiness enterprise | FIN INV BUY POS SHOP CRM PEOPLE BOOK ASSET DOCS LOG MAIL MKT SUBS +frontDesk +kitchenDisplay +catering +spaRooms +spaPackages +spaTherapists +teeSheet +rentalCounter +resortActivities | `industry.hospitality.room`, `industry.hospitality.stay`, `industry.hospitality.reservation`, `industry.hospitality.dining`, `business.pricing`, `common.asset` | ratePlan, rateCalendar (inventory by night), guestProfile, groupBlock, activity, activitySession, spotBooking, guestItinerary | P2 | counted with hotels and motels (721110) | 2 |
 | hotel | Independent hotel or motel | 721110 | smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE ASSET LOG MAIL +frontDesk +kitchenDisplay +catering | `industry.hospitality.room`, `industry.hospitality.stay`, `industry.hospitality.reservation`, `business.pricing`, `common.asset` | ratePlan, rateCalendar (inventory by night), channelBooking, guestProfile, groupBlock, nightAudit, lostItem | P1 | 61,273 (hotels and motels) | 2 |
 | bedAndBreakfast | Bed and breakfast inn, guesthouse, hostel | 721191 | soleProprietor smallBusiness | FIN CRM BOOK MAIL MKT +frontDesk +recipes | `industry.hospitality.room`, `industry.hospitality.stay`, `industry.hospitality.reservation` | ratePlan, channelBooking, guestProfile, bed (for hostel dorms), dietaryNote | P1 | 2,454 | 2 |
 | campgroundRvPark | Campground, RV park, cabin resort | 721211 | soleProprietor smallBusiness | FIN INV POS CRM BOOK PEOPLE ASSET DOCS LOG MKT +siteRental +rentalCounter +campGate +campCabins +seasonalSites +campActivities +workampers | `industry.hospitality.reservation`, `industry.realEstate.property` (sites as units), `common.place`, `industry.retail.pointOfSale` | site (hookups, length, pets), seasonalContract, meterReading, siteRule | P0 | 5,529 | 2 |
@@ -133,13 +134,12 @@ Models: uses `common.agreement.agreement`, `business.invoice.invoice`, `business
 
 ### +kitchenDisplay
 Routes fired order lines to kitchen and bar stations, times them, bumps them when done, and keeps the 86 list.
-Users: fullServiceRestaurant, quickServiceRestaurant, cafeCoffeeShop, foodTruck, hotel, golfCourse, bowlingCenter,
+Users: fullServiceRestaurant, quickServiceRestaurant, cafeCoffeeShop, foodTruck, hotel, resort, golfCourse, bowlingCenter,
 musicVenue, familyEntertainmentCenter, `amusementPark`, `skiResort`, `casino`, `movieTheater`, `zooAquarium`,
 `retailBakery`, `ghostKitchen`, `foodHall`, `minorLeagueTeam`.
 
 Screens:
-- station tickets — kanban — missing
-- expo view (all stations, by check) — kanban — missing
+- station tickets, and the expo view of all stations by check — kanban — has: `universal.composed.kitchenTickets`
 - 86 list (items out of stock) — list report — pattern: list report
 - ticket times report — report — pattern: report
 - stations and routing settings — settings — has: universal.composed.settingsPanel
@@ -222,15 +222,15 @@ Models: uses `industry.hospitality.dining.menuItem`, `business.order.order`; mis
 ### +catering
 Event orders for off-site and private events: quote, menu per head, headcount changes, deposits, staffing and the
 banquet event order sheet.
-Users: caterer, foodTruck (private events and catering), fullServiceRestaurant, hotel, golfCourse, `groceryStore`,
+Users: caterer, foodTruck (private events and catering), fullServiceRestaurant, hotel, resort, golfCourse, `groceryStore`,
 `weddingVenue`.
 
 Screens:
 - event orders — calendar — has: common.event.eventCalendar
 - event order with lines — transaction entry — pattern: transaction entry
-- banquet event order sheet — document view — missing
+- banquet event order sheet — document view — has: `universal.composed.eventOrderDocument`
 - deposit and payment schedule — list report — has: business.payment.payoutSchedule (as a start; needs inbound)
-- staffing for an event — calendar — missing
+- staffing for an event — calendar — has: `universal.composed.shiftRoster`
 - pipeline of inquiries — kanban — has: business.customerRelationship.pipelineBoard
 
 Models: uses `common.event.event`, `business.pricing.priceQuote`, `business.invoice.invoice`, `common.agreement`;
@@ -256,10 +256,10 @@ Models: uses `common.place`, `common.event.event`; missing `stop`, `commissaryVi
 ### +frontDesk
 A property management system for rooms and beds: reservations by night, rate plans, check-in and out, folios, night
 audit, housekeeping, and channel bookings from online travel agencies.
-Users: hotel, bedAndBreakfast, `skiResort`, `vacationClub`.
+Users: hotel, resort, bedAndBreakfast, `skiResort`, `vacationClub`.
 
 Screens:
-- room grid (rooms by night) — gantt — missing
+- room grid (rooms by night) — gantt — has: `universal.composed.roomGrid`
 - reservations — list report — has: industry.hospitality.reservation.reservationList
 - reservation — object page — has: industry.hospitality.reservation.reservationDetail
 - arrivals calendar — calendar — has: industry.hospitality.reservation.reservationCalendar
@@ -268,12 +268,27 @@ Screens:
 - in-house guests — list report — has: industry.hospitality.stay.stayList
 - housekeeping board — kanban — has: industry.hospitality.room.housekeepingBoard
 - rooms and room types — list report — has: industry.hospitality.room.roomList, industry.hospitality.room.roomTypes
-- rate calendar — report — missing
+- rate calendar — report — has: `universal.composed.rateCalendar`
 - night audit — task list — pattern: task list
 - booking engine for guests — booking — has: universal.screen.booking
 
 Models: uses `industry.hospitality.room` and `stay`, `reservation` (room subtype); missing `ratePlan`,
 `rateCalendar`, `channelBooking`, `guestProfile`, `groupBlock`, `nightAudit`, `bed`.
+
+### +resortActivities
+What guests do at a resort besides sleep: scheduled activities and classes with places to book, cabanas, beach chairs and
+other numbered spots by day, each guest's plan for the stay, and the charges posted to the room.
+Users: resort.
+
+Screens:
+- activity schedule — calendar — pattern: calendar
+- book an activity — booking — has: universal.screen.booking
+- guest itinerary — gantt — has: `universal.composed.guestItinerary`
+- cabanas and beach chairs by day — drawing — has: `universal.composed.spotMap`
+- charges to the room — transaction entry — has: industry.hospitality.stay.folio
+
+Models: uses `industry.hospitality.stay` and `reservation`; missing `activity`, `activitySession`, `spotBooking`,
+`guestItinerary`.
 
 ### +siteRental
 Rentable sites on a map with transient stays and seasonal contracts, and metered utilities billed per site.
@@ -281,7 +296,7 @@ Users: campgroundRvPark, marina.
 
 Screens:
 - site map with availability — map — has: common.place.floorPlan (as a start; needs availability by date)
-- site grid (sites by night) — gantt — missing
+- site grid (sites by night) — gantt — has: `universal.composed.roomGrid`
 - booking a site — booking — has: universal.screen.booking
 - seasonal contracts — list report — has: industry.realEstate.lease.leaseList
 - meter reads round — mobile task — pattern: mobile task
@@ -391,7 +406,7 @@ Models: uses `common.event`, `common.agreement`, `business.payment.payout`; miss
 
 ### +teeSheet
 Tee times with players, carts and rates, member and guest rules, outings and rounds.
-Users: golfCourse (and municipal courses run by a parksDepartment).
+Users: golfCourse, resort (and municipal courses run by a parksDepartment).
 
 Screens:
 - tee sheet for a day — calendar — missing (a slot grid by interval and course)
@@ -1032,7 +1047,7 @@ Models: `business.appointment` (`resource`), `common.asset`; missing *treatmentR
 Spa days, parties and gift cards: packages that chain treatments into an itinerary, bridal and group bookings with a
 deposit and a host, membership credits banked each month, and gift cards sold online and redeemed in part. Users:
 `daySpa`, `medSpa`.
-- spa day itinerary — gantt — missing
+- spa day itinerary — gantt — has: `universal.composed.guestItinerary`
 - group and bridal bookings — object page — pattern: object page
 - membership credits banked — list report — has: `business.subscription.usageChart`
 - gift cards sold and redeemed — list report — pattern: list report
