@@ -26,6 +26,11 @@ missing screen. The other four lacked 21: three plain list reports (the crews, H
 are the list report pattern, three were filled by parts already built (`shiftRoster` for assignments by grower,
 `resourceDay` for the schedule by crew and `tenderPanel` for payment at the door), and eleven by new parts.
 
+Asked for on 2026-12-14: "How about a plumber, food truck, gym, daycare". They are `plumbingHvac`, `foodTruck`, `gym`
+(and `fitnessStudio`) and `childCare`. The food truck and gym had no missing screen. The plumber lacked the takeoff on a
+plan and the daycare the staffing schedule against ratios by room: two new parts, the second also filling the assisted
+living community's staffing per shift against what is required.
+
 ## Design
 Each is a composed part of the library: a `composed/<name>.composed.json` file in `stateui-mcp/scripts/library`, shipped
 in `universal.composed.bundle` (owner 4) beside the record table, master and detail, wizard and the rest. None adds
@@ -64,7 +69,7 @@ The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name the
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, and the plumber's and daycare's to 2 more. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -145,6 +150,8 @@ using those apps gains them.
 | `floorPlan` | market layout with fixtures | a drawing of the room with fixtures coloured by kind, and the fixture list |
 | `visitProof` | photos and signature at the visit (FIELD) | before and after photos, what was done, notes, the customer's name and signature |
 | `scanInOut` | garment scanned in and out | the direction and account, a tag scanned and its match, the counts, and the scans |
+| `planTakeoff` | takeoff on a plan | a plan drawing with runs measured, fixtures counted and an area traced, and the quantities by cost code |
+| `ratioSchedule` | staffing against ratios by room | each room's children and staff by hour against its ratio, the hours short, and the shifts |
 | `reportCard` | a pet's report card | a photo, meals, potty breaks, play and naps, and the staff's note to send to the owner |
 
 The resort had no row: it is `resort` under Lodging, with the hotel's apps and the spa, golf, rentals and the new
@@ -164,16 +171,16 @@ knows.
 A table column's `total` is shown on group rows only, so the parts' totals appear when an app groups the table.
 
 ## As built
-- `stateui-mcp/scripts/library/composed/`: the 89 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
-  veterinary clinic and 11 for the farms, vending operator and uniform service); `scripts/library/screens.mjs`: the
+- `stateui-mcp/scripts/library/composed/`: the 91 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
+  veterinary clinic, 11 for the farms, vending operator and uniform service, and 2 for the plumber and daycare); `scripts/library/screens.mjs`: the
   bundle's summary.
-- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.7.0):
+- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.8.0):
   `npm run library:build -w @punyts/stateui-mcp` writes them.
 - `bin/catalog.mjs`: `TYPE_COMPONENTS` names the parts; `docs/research/catalog.json` has no planned component left.
 - `docs/research/catalog-*.md`: the screens these parts fill name them; the `resort` row and `+resortActivities`;
   `bin/catalog.mjs` places `resort` under Lodging. The liquor store, car dealership, realtor, pharmacy, hotel,
   resort, dental office, orthodontist, veterinary clinic, pet groomer, cattle ranch, grain and produce farms, vending operator, uniform service,
-  coffee shop, nail salon and barbershop have no missing screen.
+  coffee shop, nail salon, barbershop, plumber, food truck, gym, fitness studio and daycare have no missing screen.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
 - Tests: stateui-mcp `test/library.test.ts`, `test/libraryTake.test.ts`, `test/libraryTools.test.ts`; statenet

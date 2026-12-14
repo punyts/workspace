@@ -242,7 +242,7 @@ Screens:
 - estimate lines — transaction entry — has: `industry.construction.bid.bidSheet`
 - breakdown by division — report — has: `industry.construction.bid.bidBreakdown`
 - assemblies — hierarchy — has: `business.product.billOfMaterials`
-- takeoff on a plan — missing
+- takeoff on a plan — has: `universal.composed.planTakeoff`
 - proposal — document view — has: `universal.docs.letter`
 
 Models: `industry.construction.bid.bidPackage`, `bidLine`, `bidSummary`, `business.pricing.priceQuote`; missing

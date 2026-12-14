@@ -956,7 +956,7 @@ schedule against ratios by room, fire and emergency drills, licensing inspection
 reports signed by a parent. Users: `childCare`.
 - staff training hours — list report — pattern: list report
 - background check clearances — list report — pattern: list report
-- staffing schedule against ratios by room — calendar — missing
+- staffing schedule against ratios by room — calendar — has: `universal.composed.ratioSchedule`
 - fire and emergency drills — list report — pattern: list report
 - licensing inspections and corrections — worklist — has: `industry.publicSector.inspection.violationList`
 - incident report signed by a parent — create and edit form — has: `common.agreement.signaturePanel`
@@ -1088,7 +1088,7 @@ required. Users: `assistedLiving`.
 - incidents reported to the state — list report — pattern: list report
 - resident grievances — worklist — pattern: worklist
 - elopement risk (memory care) — worklist — pattern: worklist
-- staffing per shift against required — analytical list — missing
+- staffing per shift against required — analytical list — has: `universal.composed.ratioSchedule`
 
 Models: `common.compliance`; missing *stateSurvey*, *correctionPlan*, *fireDrill*, *stateIncidentReport*, *grievance*,
 *elopementRisk* (sensitive).
