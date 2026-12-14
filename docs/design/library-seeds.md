@@ -34,35 +34,26 @@ The builders stay in stateui-mcp, since they build through the tools: `showcase:
 (`installSeed`, `installStarters`) or the MCP server; it is StateUI parts, so it needs stateui-components' catalog to draw.
 
 ### The shapes showcase
-Apps of the shapes org built by `shapes:build` after the shapes are released, through the tools (`ui_app_create`,
-`ui_screen_create`, `ui_nodes_write`, `ui_validate`), in place of the sheet apps the build made and deleted. An app
-document holds at most 2000 nodes (`MAX_NODES`), the composed trees of the shapes it draws included, and the 387 shapes'
-trees alone are 2039, so the notations are shared out among three apps by field:
+One app of the shapes org, `shape-showcase-board`, built by `shapes:build` after the shapes are released, through the
+tools (`ui_app_create`, `ui_screen_create`, `ui_nodes_write`, `ui_validate`): a pannable, zoomable board of every
+shape, a frame per notation in a column per field, and a screen of the drawing's own controls
+(`shape-showcase-board.md`):
 
-- `shape-showcase-software`: flowchart, BPMN, UML, C4, entity relationship, data flow, statechart, and the drawing controls;
-- `shape-showcase-engineering`: IT and network, electrical, logic gates, process and instrumentation;
-- `shape-showcase-places`: floor plan, seating, organization, genogram, lean, thinking, safety.
-
-They use no composed part of their own, so the shapes org's components stay shapes: each screen places the same `nav`
-inline, the app's title on top. Each has:
-
-- **home**: what the app holds, the other two apps by name, a card per notation (its title, purposes, count and a
-  link), and in the first the drawing controls' card.
-- **a screen per notation**: the notation's sheet, every shape scaled to a cell of a `drawing` and named below it.
-- **controls** (the first app only): the drawing's own controls, each live:
+- **controls**: the drawing's own controls, each live:
   - connectors: the three routes between the same two shapes, and the line ends, one connector each;
   - arrangement: one flow arranged `layered`, `tree`, `grid` and `circle`, from its connectors;
   - snapping and connecting: shapes that drag on a grid with shape alignment, and connectors whose ends drag to
     anchors (`snap: { grid: 10, shapes: true }`).
 
-Every screen's menu links to the others, so the build makes each screen with a placeholder root and then writes the real
-roots with `ui_nodes_write`. `--sheets <dir>` screenshots each screen, light and dark. The apps are not released, and the
-shapes' bundles do not list them.
+It uses no composed part of its own, so the shapes org's components stay shapes. The board links to the controls and
+back, so the build makes each screen with a placeholder root and then writes the real roots with `ui_nodes_write`.
+`--sheets <dir>` screenshots each screen, light and dark. The app is not released, and the shapes' bundles do not list
+it.
 
 ### The shapes showcase as starters
-A person's workspace gets the three apps beside the component showcase and the demo (owner, 2026-12-12), without copies
-of the 387 shapes. `shapeStarters()` makes that seed from the shapes org's: the three apps, and for each shape they
-draw (and each shape such a shape draws) a link to the shapes org's release, `{ "@part": <the shape's>, "@link": {
+A person's workspace gets the board beside the component showcase and the demo (owner, 2026-12-12), without copies
+of the 387 shapes. `shapeStarters()` makes that seed from the shapes org's: the board, and for each shape it
+draws (and each shape such a shape draws) a link to the shapes org's release, `{ "@part": <the shape's>, "@link": {
 owner: the shapes org, id, name, range: "^<version>" } }`, the part a `ui_version take` with `link` makes. The links
 keep the shapes' starter ids, which a seed part must have.
 

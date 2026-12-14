@@ -56,11 +56,8 @@ finance), `office` (Office and communication), `education` (Education and school
 adds shapes to infographic, pictogram, medical, devices, transport, food, nature, buildings, geometry and safety:
 331 shapes in 23 notations here, 841 in the org.
 
-Two showcase apps hold them: `shape-showcase-clipart` ("Clip art": objects, nature, transport, buildings, food, games)
-and `shape-showcase-infographics` ("Infographics and subjects": infographic, pictogram, decorative, science, medical,
-devices, energy), and `shape-showcase-work` ("Layouts, people and work": layouts, people, business, office,
-education) and `shape-showcase-world` ("Maps, animals, tools and pastimes": maps, animals, construction, sports,
-music), installed as starters with the other four.
+The showcase board (`shape-showcase-board.md`) draws them in the clip art, infographics and subjects, layouts and
+work, and maps and pastimes columns.
 
 `scripts/shapes/render.mjs` renders one notation to a PNG contact sheet in the tritone colours (Playwright's Chromium),
 to look at shapes while drawing them: `node stateui-mcp/scripts/shapes/render.mjs <notation.mjs> <out.png> [mono]`.
@@ -80,12 +77,11 @@ It draws a text slot's box dashed and its key as the text.
   `infographic.mjs`, `pictogram.mjs`, `decorative.mjs`, `science.mjs`, `medical.mjs`, `devices.mjs`, `energy.mjs`,
   `layouts.mjs`, `people.mjs`, `business.mjs`, `office.mjs`, `education.mjs`, `maps.mjs`, `animals.mjs`,
   `construction.mjs`, `sports.mjs`, `music.mjs`;
-  `index.mjs` (the notations), `slots.mjs` (their default slots), `showcase.mjs` (the four apps, the text slots in tiles
-  and details), `render.mjs`; `kit.mjs` `text`, `PLACES` and the text slots of `shapePart`.
+  `index.mjs` (the notations), `slots.mjs` (their default slots), `showcase.mjs` (the text slots on the board and in the
+  details), `render.mjs`; `kit.mjs` `text`, `PLACES` and the text slots of `shapePart`.
 - stateui-2d `src/drawing/geometry.ts` (`placeOnBox`, `placedTextOf`), `svgRenderer.ts`, `canvasRenderer.ts`, `tree.ts`;
   stateui-components `draw-text.state.json` (`box`, `place`).
-- `stateui-2d/seed`: the shapes, their bundles and the four apps.
+- `stateui-2d/seed`: the shapes and their bundles.
 - Tests: stateui-2d `src/drawing/geometry.test.ts` (placed text); stateui-mcp `test/shapes.test.ts` (45 notations, the
-  seed is the build, the text slots), `test/showcase.test.ts` (the eight apps
-  install and validate); statenet `src/stateui/config/seeds.test.ts` and statenet-server
-  `src/server/startEdge.test.ts` (the eight apps as starters).
+  seed is the build, the text slots); statenet `src/stateui/config/seeds.test.ts` (the
+  showcase as starters).
