@@ -2,7 +2,7 @@
 
 Status: built (2026-12-12; sort, filter, frozen panes, import and export, the context menu, borders by side and the
 Format menu 2026-12-13; the editor as a composed part 2026-12-13; workbooks of sheets in tabs, references across
-sheets and the viewer 2026-12-14).
+sheets and the viewer 2026-12-14; more functions, conditional formats and charts of a range 2026-12-14).
 
 Asked for on 2026-12-12:
 
@@ -21,6 +21,9 @@ Asked for on 2026-12-13: "Could we get a context menu of options when right clic
 Asked for on 2026-12-14: "Let's make it so we can have multiple spreadsheets in tabs (at the bottom of the editor)",
 and "Also, a way to link in a spreadsheet in view mode so we can add the spreadsheets to screens, docs, slides, and not
 have the editor in the doc."
+
+Asked for on 2026-12-14, after a list of what spreadsheets still lacked: "Build the functions, conditional formats
+and range charts".
 
 ## The design
 As with the slide deck and the document (docs/design/composed-slide-deck.md, docs/design/documents.md), one root
@@ -136,7 +139,15 @@ and the sheet's own: `sum`, `min` and `max` over any number of cells and ranges,
 `averageif`, `averageifs` (a criterion is a value, or a text that compares, `'>100'`, negates, `'<>done'`, or matches
 with `*` and `?`, case-blind); the lookups `vlookup` (sorted by default, exact with `false`), `xlookup` (exact, with
 an optional value when nothing matches), `match` (1, 0 or -1, as a spreadsheet's) and `index`; and the dates `today`,
-`date`, `year`, `month`, `day`, `weekday`, `days`, `edate`, `eomonth`. A date is a whole number of days since
+`date`, `year`, `month`, `day`, `weekday`, `days`, `edate`, `eomonth`. Added on 2026-12-14: `hlookup`; the traps
+`iferror`, `ifna`, `iserror`, `isna` and the tests `isblank`, `isnumber`, `istext`, `islogical`; the texts `left`,
+`right`, `mid`, `len`, `find`, `search` (wildcards), `substitute`, `replace`, `proper`, `rept`, `exact`, `value`,
+`text` (date and number codes such as `yyyy-mm-dd` and `#,##0.00`) and `textjoin`; `sumproduct`, `roundup`,
+`rounddown`, `int`, `rank`, `countblank`; and `now`, `time`, `hour`, `minute` and `networkdays`. `TRUE` and `FALSE`
+are read in any case. The expression language evaluates every argument first, so a trap cannot catch an error by
+running its argument: the sheet evaluates each innermost trap's first argument on its own, from the inside out, and
+hands the trap its value or the error it gave. A reference to a cell that holds an error gives that error unless a
+trap reads it. A date is a whole number of days since
 1970-01-01, which the date format shows, or an ISO date text. A range value is a flat list; the sheet notes each
 range's width beside it (a `WeakMap`) so `vlookup` and `index` read it as a table. Function names are read without regard to case, so `=SUM(A1:A3)` works. Operators are the
 expression language's: `**` raises a power, `+` joins texts, comparisons need no spaces, and `=` and `<>` are read as `==` and `!=`; `@punyts/expression` gains a unary `-`
@@ -222,6 +233,35 @@ columns rewrites the references of every formula.
   them, read from a probe cell's computed style), number formats, widths, heights and frozen panes. Dates add the
   25,569 days between the two day zeros. The file is named `_exportName`.
 
+### Conditional formats
+A page's `conditionalFormats` maps a key (`f1`, `f2`) to `{ range, kind, … , style }`, first key first. `compare`
+tests each cell's value (`test`: `greater`, `greaterOrEqual`, `less`, `lessOrEqual`, `equal`, `notEqual`, `between`,
+`notBetween` with `value` and `to`; `contains`, `notContains`, `startsWith`, `endsWith` without regard to case;
+`blank`, `notBlank`, `error`, `notError`; `top` and `bottom` with a count; `aboveAverage`, `belowAverage`,
+`duplicate`, `unique`). `formula` runs a formula written for the range's first cell, moved to every other cell as a
+paste moves it (`=A1>B1` reads `A2>B2` on the next row); the checks run in `computeWorkbook` after the cells, at most
+26,000 per sheet. `style` sets `bold`, `italic`, `underline`, `strike`, `color` and `fill` from the closed lists, by
+default a danger text and fill; for each key the first format that sets it wins, and it lays over the cell's own
+style. `scale` tints each number between two or three fill tones (`colors`), `bar` draws a bar of a tone (`color`) as
+long as the number's share of the range's span; the sheet writes them as data attributes and custom properties, and
+its CSS mixes the tone colours. Inserted and deleted rows and columns move, grow, shrink or drop each range
+(`shiftFormats`). The command `highlight` adds a format over the selection, first: a test name, `{ test, value, to,
+style }`, `{ formula, style }`, `{ scale: [tones] }` or `{ bar: tone }`; a value test with no value takes the active
+cell's. `clearHighlights` removes those that touch the selection, or all. Both are undone. A workbook export writes
+them as the spreadsheet program's conditional formatting (`cellIs`, text, blank, error, duplicate, `top10`,
+`aboveAverage`, `expression`, `colorScale`, `dataBar`), a style as a differential format in the theme's colours.
+The editor's toolbar has a Conditional format menu.
+
+### Charts of a range
+A chart reads records, a series map and the field of its x. The sheet offers one range as those: `dataRange` (`B2:D9`
+or `Costs!A1:C7`) and `dataHeader` (true: the first row labels the series). Exposed runtime `rangeRecords` holds a
+record per row, the first column under its letter and every other column's number under its own (null for a text or
+an error); `rangeSeries` a series `{ field, _label }` per column after the first, labelled by the header; `rangeX` the
+first column's letter. A chart links `<-records`, `<-series` and `<-x` to them, so it follows every recalculation.
+The composed part `universal.sheets.chart` is a hidden, read-only sheet and a chart linked to it: a placing node links
+`children.data` `<-sheets` to a workbook record and sets `dataRange` and the chart's `type`. The sheet stays the one
+place a formula is calculated; the chart needs no change.
+
 ### Library (`universal.sheets`)
 Asked on 2026-12-13: "Do we make this a component rather than a demo app?", then "Make it a composed part". The editor
 is the composed part `universal.sheets.spreadsheet`: undo and redo buttons, the toolbar (with sort, filter, clear
@@ -253,7 +293,9 @@ references across sheets now: "Yes, now" (2026-12-14).
 - A formula is evaluated only by `@punyts/expression`; no other evaluation is added.
 - Cell text is written as text content, never markup; style values are closed lists of theme tokens.
 - `values`, `input`, `style`, `active`, `range`, `selection`, `editing`, `wholeRows`, `wholeColumns`, `sheetTabs`,
-  `shownSheet`, `sheetName`, `sheetCount` and `singleSheet` are runtime and never sync.
+  `shownSheet`, `sheetName`, `sheetCount`, `singleSheet`, `rangeRecords`, `rangeSeries` and `rangeX` are runtime and
+  never sync; `conditionalFormats` is page data, synced with the cells.
+- A conditional format's style takes the cell style's closed lists only; its formula is evaluated as a cell's is.
 - Sheet keys are `s<number>`, never integer-like; a sheet's name is not its key, so a rename moves nothing.
 - Widths and heights come from the sheet's state. The only layout it reads is the header a resize drag starts on,
   once, when the drag starts.
@@ -278,7 +320,8 @@ references across sheets now: "Yes, now" (2026-12-14).
   `display.ts` (formats), `shape.ts` (moving cells, rows and columns), `fill.ts` (a fill's inputs and series);
   `formula.ts` `moveFormula` moves a copied formula's references; `table.ts` (the current region, sort order),
   `csv.ts` (reading and writing CSV), `office.ts` (formulas, number formats, errors and colours for a workbook). Tests: `src/shared/sheet/sheet.test.ts`,
-  `test/composites/sheet.browser.test.ts`; the catalog and bundle size tests count it (measure 426,428 bytes).
+  `test/composites/sheet.browser.test.ts`; the catalog and bundle size tests count it (measure 426,428 bytes; 453,173 with workbooks, the added functions and
+  conditional formats).
 - stateui-components: `components/composites/menu/` (a pointer menu's trigger fills it; submenus). Test:
   `test/composites/menu.browser.test.ts`.
 - stateui-components: `src/shared/sheet/border.ts` (`borderWrites`). Test: `src/shared/sheet/sheet.test.ts` ("sheet
@@ -297,3 +340,12 @@ references across sheets now: "Yes, now" (2026-12-14).
 - statenet: the `spreadsheets` guide topic (`src/stateui/infrastructure/mcp/guide.ts`) and library seed 4
   (`universal.sheets.spreadsheet`, `universal.sheets.viewer`, `universal.sheets.workbook`,
   `universal.sheets.sampleWorkbooks`, `universal.sheets.editor`, `universal.sheets.preview`, `universal.sheets.bundle`).
+- Functions, conditional formats and range charts (2026-12-14): stateui-components `calc.ts` (the new functions,
+  `TrappedError`, the traps in `formulaValue`, checks in `computeWorkbook`), `formula.ts` (`TRUE`/`FALSE`),
+  `conditional.ts` (`highlightsOf`, `formulaChecks`, `shiftFormats`), `office.ts` (`officeConditionalFormats`), the
+  controller's `highlight`, `clearHighlights` and `dataRange`, and the view's scale and bar styles; stateui-folio
+  `src/spreadsheet.ts` (`conditionalFormats`, differential formats); stateui-mcp `sheets/spreadsheet.composed.json`
+  (the Conditional format menu) and `sheets/chart.composed.json`; statenet's `spreadsheets` and `sheet-commands`
+  topics. Tests: `src/shared/sheet/sheet.test.ts` ("sheet error, text and math functions", "sheet conditional
+  formats"), `test/composites/sheet.browser.test.ts` ("should highlight the selection …", "should offer a range of
+  another sheet as chart records …"), stateui-folio `src/spreadsheet.test.ts` (conditional formats).
