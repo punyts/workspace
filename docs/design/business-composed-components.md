@@ -31,6 +31,11 @@ Asked for on 2026-12-14: "How about a plumber, food truck, gym, daycare". They a
 plan and the daycare the staffing schedule against ratios by room: two new parts, the second also filling the assisted
 living community's staffing per shift against what is required.
 
+Asked for on 2026-12-14: "How about a hair salon, auto repair shop, bakery, accountant". They are `hairSalon`,
+`autoRepair`, `retailBakery`, and `bookkeepingTaxFirm` and `cpaFirm`. The hair salon had no missing screen. The others
+lacked 13, filled by twelve new parts: `documentRequests` serves both the practice's document requests and the audit's
+PBC list.
+
 ## Design
 Each is a composed part of the library: a `composed/<name>.composed.json` file in `stateui-mcp/scripts/library`, shipped
 in `universal.composed.bundle` (owner 4) beside the record table, master and detail, wizard and the rest. None adds
@@ -69,7 +74,7 @@ The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name the
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, and the plumber's and daycare's to 2 more. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, and the auto repair shop's, bakery's and accountant's to 12 more. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -151,6 +156,18 @@ using those apps gains them.
 | `visitProof` | photos and signature at the visit (FIELD) | before and after photos, what was done, notes, the customer's name and signature |
 | `scanInOut` | garment scanned in and out | the direction and account, a tag scanned and its match, the counts, and the scans |
 | `planTakeoff` | takeoff on a plan | a plan drawing with runs measured, fixtures counted and an area traced, and the quantities by cost code |
+| `vinDecode` | decode a VIN or plate at check-in | the VIN or plate, the vehicle decoded, the mileage, customer and concern |
+| `laborGuide` | labor times by vehicle and job | a vehicle's operations with book hours, skill level, labor price and what each includes |
+| `partsCatalog` | parts catalog by vehicle | categories in a tree and the parts that fit, with brand, number, price and stock |
+| `partsQuotes` | parts quotes from suppliers | each part priced by several suppliers with delivery, the totals, and the supplier chosen |
+| `estimateSend` | send the inspection and estimate | the findings by urgency, the work priced, and the text or email with the approval link |
+| `repairAuthorizations` | repair act record | each repair order's written estimate, authorisations with time and method, and old parts |
+| `pickupSchedule` | pre-orders by pickup time | a day's pickup slots, each with its orders, what is in them and whether they are ready |
+| `helpCenter` | knowledge base home (DESK) | a search, topic cards with article counts, and the most read articles |
+| `myCases` | customer portal, my cases (DESK) | a customer's own requests with status, last update and who has them |
+| `documentRequests` | document requests; PBC list | documents asked of clients, due dates, received or not, reminders |
+| `accountMapping` | import and map a client trial balance | the file checked in balance, each client account mapped to the firm's grouping |
+| `leadSchedule` | lead schedules | an audit area's accounts: prior year, unadjusted, adjustments, final and change, tied to the trial balance |
 | `ratioSchedule` | staffing against ratios by room | each room's children and staff by hour against its ratio, the hours short, and the shifts |
 | `reportCard` | a pet's report card | a photo, meals, potty breaks, play and naps, and the staff's note to send to the owner |
 
@@ -171,16 +188,18 @@ knows.
 A table column's `total` is shown on group rows only, so the parts' totals appear when an app groups the table.
 
 ## As built
-- `stateui-mcp/scripts/library/composed/`: the 91 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
-  veterinary clinic, 11 for the farms, vending operator and uniform service, and 2 for the plumber and daycare); `scripts/library/screens.mjs`: the
+- `stateui-mcp/scripts/library/composed/`: the 103 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
+  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, and 12 for the auto repair shop, bakery and accountant); `scripts/library/screens.mjs`: the
   bundle's summary.
-- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.8.0):
+- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.9.0):
   `npm run library:build -w @punyts/stateui-mcp` writes them.
 - `bin/catalog.mjs`: `TYPE_COMPONENTS` names the parts; `docs/research/catalog.json` has no planned component left.
 - `docs/research/catalog-*.md`: the screens these parts fill name them; the `resort` row and `+resortActivities`;
   `bin/catalog.mjs` places `resort` under Lodging. The liquor store, car dealership, realtor, pharmacy, hotel,
   resort, dental office, orthodontist, veterinary clinic, pet groomer, cattle ranch, grain and produce farms, vending operator, uniform service,
-  coffee shop, nail salon, barbershop, plumber, food truck, gym, fitness studio and daycare have no missing screen.
+  coffee shop, nail salon, barbershop, plumber, food truck, gym, fitness studio, daycare,
+  hair salon, auto repair shop, mobile mechanic, retail bakery, bookkeeping and tax firm and CPA firm have no missing
+  screen, and the shared DESK app has none.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
 - Tests: stateui-mcp `test/library.test.ts`, `test/libraryTake.test.ts`, `test/libraryTools.test.ts`; statenet

@@ -870,7 +870,7 @@ wholesale orders, pre-orders for dozens and trays with pickup times, standing or
 delivery run, day-old markdowns and waste, and allergen and ingredient labels. Users: `retailBakery`.
 - bake sheet for a day — task list — pattern: task list
 - par levels by weekday — transaction entry — pattern: transaction entry
-- pre-orders by pickup time — calendar — missing
+- pre-orders by pickup time — calendar — has: `universal.composed.pickupSchedule`
 - pre-order (dozens, trays, pickup time) — create and edit form — pattern: create and edit form
 - standing orders — list report — pattern: list report
 - delivery run — mobile task — pattern: mobile task

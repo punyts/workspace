@@ -343,11 +343,11 @@ Screens:
 - feedback board — kanban — has: `business.support.feedbackBoard`
 - web form — form — has: `business.support.feedbackForm`
 - saved replies and macros — list report — pattern: list report
-- knowledge base home — card list — missing
+- knowledge base home — card list — has: `universal.composed.helpCenter`
 - article — document view — has: `common.document.reader`
 - article editor — document view — has: `common.document.editor`
 - CSAT results — report — pattern: report
-- customer portal (my cases) — list report — missing
+- customer portal (my cases) — list report — has: `universal.composed.myCases`
 - routing and automation rules — settings — has: `universal.rule.decisionTableEditor`
 - SLA policies and business hours — settings — has: `universal.composed.settingsPanel`
 

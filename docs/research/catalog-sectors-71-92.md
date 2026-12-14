@@ -730,12 +730,12 @@ Screens:
 - customer vehicles — list report — pattern: list report
 - vehicle with service history — object page — pattern: object page
 - parts on the repair order (quoted, ordered, received) — worklist — pattern: worklist
-- parts quotes from suppliers for a job — transaction entry — missing
+- parts quotes from suppliers for a job — transaction entry — has: `universal.composed.partsQuotes`
 - cores owed and returned — list report — pattern: list report
 - parts returns and warranty parts claims — list report — pattern: list report
 - sublet work sent out — list report — pattern: list report
 - flagged against clocked hours by technician — analytical list — pattern: analytical list
-- send the inspection and estimate to the customer — wizard — missing
+- send the inspection and estimate to the customer — wizard — has: `universal.composed.estimateSend`
 - customer approval by text or link — result — pattern: result
 - status updates and pickup notice — list report — has: `common.communication.threadView`
 - pay by link — checkout — pattern: checkout
@@ -752,9 +752,9 @@ missing `repairOrder`, `jobLine`, `inspectionItem`, `authorization`, `cannedJob`
 What a vehicle shop looks up instead of typing: the VIN decoded at check-in, the plate looked up, labor times from a
 guide, parts from a catalog by vehicle, and the maker's maintenance schedule by mileage. Users: autoRepair,
 mobileMechanic, autoBody, `tireShop`.
-- decode a VIN or plate at check-in — create and edit form — missing
-- labor times by vehicle and job — list report — missing
-- parts catalog by vehicle — list report — missing
+- decode a VIN or plate at check-in — create and edit form — has: `universal.composed.vinDecode`
+- labor times by vehicle and job — list report — has: `universal.composed.laborGuide`
+- parts catalog by vehicle — list report — has: `universal.composed.partsCatalog`
 - maintenance schedule by mileage — report — pattern: report
 
 Models: missing *vinDecode*, *laborGuideEntry*, *catalogPart*, *maintenanceSchedule* (from licensed data sources).
@@ -764,7 +764,7 @@ A repair shop's legal records: the state repair act record of each job (the writ
 its time and method, replaced parts offered back), refrigerant recovered under EPA Section 609, waste oil, filter,
 coolant and tire manifests, and state safety and emissions inspections where the shop is licensed for them.
 Technician certifications (ASE, EPA 609) are LOG credentials. Users: autoRepair, mobileMechanic, autoBody, `tireShop`.
-- repair act record by repair order — register — missing
+- repair act record by repair order — register — has: `universal.composed.repairAuthorizations`
 - refrigerant recovered and recycled — register — pattern: register
 - waste manifests (oil, filters, coolant, tires) — list report — pattern: list report
 - state safety and emissions inspections — transaction entry — pattern: transaction entry

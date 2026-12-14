@@ -443,7 +443,7 @@ sign-off and independence. Users: `bookkeepingTaxFirm`, `cpaFirm`.
 - clients — overview — has: `business.customerRelationship.customerOverview`
 - jobs by period — kanban — has: `business.workEffort.taskBoard`
 - due dates — calendar — has: `industry.legal.filing.deadlineCalendar` (through a lens)
-- document requests — worklist — missing
+- document requests — worklist — has: `universal.composed.documentRequests`
 - client upload — wizard — has: `common.media.uploader`
 - organizer — wizard — has: `universal.composed.wizard`
 - engagement letters — list report — has: `common.agreement.agreementsList`
@@ -464,7 +464,7 @@ Clients' books kept by the firm: the close across clients, bank feeds reviewed p
 imported and mapped, adjusting entries and the client's financial statements. Users: `bookkeepingTaxFirm`, `cpaFirm`.
 - month-end close by client — worklist — pattern: worklist
 - bank feed review — reconciliation — has: `business.accounting.bankReconciliation`
-- import and map a client trial balance — wizard — missing
+- import and map a client trial balance — wizard — has: `universal.composed.accountMapping`
 - client trial balance — report — has: `business.accounting.trialBalance`
 - adjusting journal entries — transaction entry — has: `business.accounting.entryForm`
 - client financial statements — report — has: `business.accounting.incomeStatement`
@@ -502,8 +502,8 @@ Audits and reviews: planning with risk and materiality, the PBC list the client 
 trial balance, sampling, review notes and their clearing, the report issued, engagement quality review and the firm's
 peer review. Users: `cpaFirm`.
 - planning (risks, materiality) — create and edit form — pattern: create and edit form
-- PBC list by client status — worklist — missing
-- lead schedules — report — missing
+- PBC list by client status — worklist — has: `universal.composed.documentRequests`
+- lead schedules — report — has: `universal.composed.leadSchedule`
 - samples and their results — list report — pattern: list report
 - review notes — worklist — pattern: worklist
 - report issuance — wizard — pattern: wizard
