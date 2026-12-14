@@ -66,6 +66,11 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
 - No backwards compatibility: replace an API, don't keep the old one beside it.
 - Error codes live in one catalog (`stateui-app/src/core/errors/catalog.ts`); messages take paths and names, never
   values.
+- Where code runs (owner, 2026-12-14): the server is the authority. It persists and finally checks writes, and holds
+  secrets, `$.server`, server-lane logic, other owners' and users' data, custom code, billing, mail and the agent.
+  Whatever the browser can compute from what it already holds runs in the browser: reading and inspecting the app
+  document, scopes, names, layouts, validation for feedback, and a change shown before it is confirmed. A new route
+  that only reads the app's own document is a mistake (`docs/design/editor-browser-first.md`).
 - Design docs in `docs/design/` carry "Rules and Constraints" sections; read
   the one for the area before changing it. `docs/design/statenet-direction.md` is direction new work must not
   contradict.
