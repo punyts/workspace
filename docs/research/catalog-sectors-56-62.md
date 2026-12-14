@@ -103,7 +103,7 @@ substanceUseTreatment, urgentCare, homeHealth, hospice, nursingHome, medSpa, `am
 - medication list — list report — pattern: list report
 - immunizations and registry reporting — list report — pattern: list report — for: vaccinates
 - note templates by visit type — settings — pattern: settings
-- sign a note, and addenda — wizard — missing
+- sign a note, and addenda — wizard — has: `universal.composed.noteSigning`
 - clinic day — calendar — has: industry.healthcare.encounter.clinicCalendar
 - visit note — transaction entry — has: industry.healthcare.encounter.encounterDetail
 - encounter list — list report — has: industry.healthcare.encounter.encounterList
@@ -124,9 +124,9 @@ mentalHealthPractice, substanceUseTreatment, urgentCare, medicalLab, ambulance, 
 - claims overview — overview — has: industry.healthcare.claim.claimsOverview
 - claim list — list report — has: industry.healthcare.claim.claimList
 - claim — object page — has: industry.healthcare.claim.claimDetail
-- code the visit (E/M level, ICD-10, CPT) — transaction entry — missing
+- code the visit (E/M level, ICD-10, CPT) — transaction entry — has: `universal.composed.visitCoding`
 - charge entry — transaction entry — pattern: transaction entry
-- eligibility check — create and edit form — missing
+- eligibility check — create and edit form — has: `universal.composed.eligibilityCheck`
 - remittance posting — reconciliation — has: business.payment.applyPayment (835 lines and adjustment codes: missing)
 - denial queue — worklist — pattern: worklist
 - aging by payer — analytical list — has: business.invoice.agingChart
@@ -157,8 +157,8 @@ Prescriptions and the medication record: new prescriptions sent electronically, 
 two-factor signing, the state PDMP check, refill and renewal requests, and drug and allergy interaction alerts. Users:
 doctorOffice, urgentCare, mentalHealthPractice, substanceUseTreatment, dentalOffice, optometrist, `birthCenter`,
 `fertilityClinic`.
-- prescribe — transaction entry — missing
-- sign a controlled substance prescription (EPCS) — wizard — missing
+- prescribe — transaction entry — has: `universal.composed.prescriptionEntry`
+- sign a controlled substance prescription (EPCS) — wizard — has: `universal.composed.controlledSigning`
 - PDMP check — create and edit form — pattern: create and edit form
 - refill and renewal requests — worklist — has: `universal.rule.approvalInbox`
 - interaction alerts — worklist — pattern: worklist
@@ -210,7 +210,7 @@ agreements, breaches and privacy incidents, and each provider's licences, creden
 doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHealthPractice,
 substanceUseTreatment, urgentCare, `ambulatorySurgery`, `imagingCenter`, `dialysisCenter`, `hearingClinic`, `ambulance`,
 `medicalLab`, `acupunctureClinic`, `birthCenter`, `fertilityClinic`.
-- chart access audit — list report — missing
+- chart access audit — list report — has: `universal.composed.accessAudit`
 - records requests (right of access) — worklist — pattern: worklist
 - business associate agreements — list report — has: `common.agreement.agreementsList`
 - breaches and privacy incidents — list report — pattern: list report
@@ -224,11 +224,11 @@ Models: `industry.healthcare.encounter.practitionerRole`, `common.agreement`; mi
 The dental record and the work it plans: the tooth chart and perio chart, a phased treatment plan with a fee per
 procedure, the plan presented and signed, the X-rays and photos, and the lab cases that go out for crowns, bridges,
 dentures and aligners and come back for a seating visit. Users: dentalOffice, orthodontist.
-- tooth chart (conditions and work by tooth and surface) — document view — missing
-- perio chart (pocket depths, bleeding, recession) — transaction entry — missing
+- tooth chart (conditions and work by tooth and surface) — document view — has: `universal.composed.toothChart`
+- perio chart (pocket depths, bleeding, recession) — transaction entry — has: `universal.composed.perioChart`
 - treatment plan (phases, procedures by CDT code, fees) — object page — pattern: object page
 - case presentation and acceptance — wizard — pattern: wizard
-- X-rays and intraoral photos — gallery — missing
+- X-rays and intraoral photos — gallery — has: `universal.composed.clinicalImages`
 - procedure codes and fees (CDT) — list report — pattern: list report
 - lab cases out and due back — worklist — pattern: worklist
 - lab case (prescription, shade, lab, due date, seating visit) — object page — pattern: object page
