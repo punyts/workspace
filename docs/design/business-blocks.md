@@ -182,8 +182,8 @@ business replaces.
 The catalog lists what the blocks add up to, top down. Five sector catalogs cover every NAICS sector
 (`docs/research/catalog-sectors-*.md`) and `catalog-shared-apps.md` gives the 17 shared apps' screens. Together they
 name 20 industries, 69 verticals, 317 businesses, 1012 apps (17 shared, 995 industry), 3714 screens (354 in the library, 2994 from a new pattern, 366
-new) and 105 components (13 still to build: import mapper, filter bar, barcode field, line-item editor, activity timeline, object
-header, approval panel, pivot table, KPI tile, reconciliation matcher, POS keypad, gantt chart, slot picker). The apps'
+new) and 105 components, 13 of them the composed parts of [business-composed-components.md](business-composed-components.md)
+(a filter bar, an object header, an approval panel and ten more), built on 2026-12-13. The apps'
 Models lines and the businesses' new-model columns name 4411 models: 269 in the library (`statenet/seed/4/model`)
 and 4142 new. A retail bakery
 (`retailBakery`, 311811 and 722515: bagel, bread and donut shops) takes the cafe's apps plus `+bakePlan` (pars, the
@@ -253,7 +253,7 @@ none of them.
 | Apps | the library | subject bundles only (`business.order`, `industry.hospitality.dining`) | the `app` role |
 | Models | the library | 524 models with subtypes, roles (`roleOf`) and references between them; 399 reference sets; 52 lenses; one model per organization form where forms differ ([statenet-library.md](statenet-library.md)) | profiles in code; scaling up and down; an app names the models it is built on |
 | Screens | the library | list, detail and form screens for every model, the subjects' own screens, 22 universal screen patterns | screens an app or business needs that no subject owns |
-| Components | code, and the library for composed ones | 125 in code, 8 composed | composed components for business screens, as the apps need them |
+| Components | code, and the library for composed ones | 125 in code, 22 composed | more composed components as the apps need them; camera barcode reading |
 | Themes | the theme org (5) | 23 themes from 103 facets ([shared-themes.md](shared-themes.md)) | a brand step in setup; a contrast check per theme |
 | Data | the library | 424 sample datasets, one set of seed records per subject | the data org (10) of open datasets; import of an owner's existing records |
 | Logic | the library | 158 logic modules: status machines, rules, computes; request effects over connections | flows: logic that runs across the apps of a business |
