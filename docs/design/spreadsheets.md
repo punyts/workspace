@@ -103,7 +103,8 @@ arrow draws all, inside, thick outline, thick bottom or one side's borders; with
 colour or fill (no spreadsheet has a key per colour, so one key steps through the list); with 1, 2, 3 and 9 it sizes
 rows and with 4, 5, 6 and 0 columns. Then "Add the alignment keys to the toolbar tooltips": a segmented option
 takes a `shortcut` for its tip, and the core bundle stays under its gate. Then "Add keys for the text sizes
- too": Ctrl+Alt+Shift+S, N and G set small, medium (normal) and large text, since L and M already align.
+ too": Ctrl+Alt+Shift+S, N and G set small, medium (normal) and large text, since L and M already align. Then "There are 2 vertical scroll bars why?": the grid was a fixed
+36rem; it now starts at 16rem and grows into the rest of the screen, so only the sheet scrolls.
 
 ### Formulas
 A formula is an expression of `@punyts/expression`, the language every StateUI binding and logic rule uses. The sheet
