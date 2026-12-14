@@ -101,8 +101,8 @@ spreadsheets; alignment takes Ctrl+Alt+Shift and its initial (L, E, R, T, M, B, 
 and Ctrl+, step the decimals and Ctrl+Shift+> and < the text size; Ctrl+O imports and Ctrl+S exports. Then "Add all the shortcuts": Ctrl+Alt+Shift with A, I, 7, U or an
 arrow draws all, inside, thick outline, thick bottom or one side's borders; with C or F it steps to the next text
 colour or fill (no spreadsheet has a key per colour, so one key steps through the list); with 1, 2, 3 and 9 it sizes
-rows and with 4, 5, 6 and 0 columns. The segmented alignment controls still show no keys: segmented sits in the core
-bundle at its size gate, which cannot be measured while the bundle does not build.
+rows and with 4, 5, 6 and 0 columns. Then "Add the alignment keys to the toolbar tooltips": a segmented option
+takes a `shortcut` for its tip, and the core bundle stays under its gate.
 
 ### Formulas
 A formula is an expression of `@punyts/expression`, the language every StateUI binding and logic rule uses. The sheet
