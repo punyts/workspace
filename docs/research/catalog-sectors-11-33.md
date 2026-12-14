@@ -104,7 +104,7 @@ Screens:
 - soil tests — report — has: `industry.agriculture.field.soilChart`
 - crop plan — calendar — has: `industry.agriculture.crop.plantingCalendar`
 - plantings by stage — kanban — has: `industry.agriculture.crop.plantingBoard`
-- record an operation or application — mobile task — missing
+- record an operation or application — mobile task — has: `universal.composed.fieldOperation`
 - application log for the regulator — report — pattern: report
 - yields — report — has: `industry.agriculture.crop.yieldReport`
 - enterprise costs per field — analytical list — pattern: analytical list
@@ -122,10 +122,10 @@ Screens:
 - animal list — list report — has: `industry.agriculture.livestock.animalList`
 - animal record — object page — has: `industry.agriculture.livestock.animalDetail`
 - health calendar — calendar — has: `industry.agriculture.livestock.healthCalendar`
-- chute-side entry (weight, treatment, tag scan) — mobile task — missing
+- chute-side entry (weight, treatment, tag scan) — mobile task — has: `universal.composed.chuteSide`
 - breeding and calving — calendar — pattern: calendar
 - withdrawal holds — worklist — pattern: worklist
-- milk shipments and components — report — missing
+- milk shipments and components — report — has: `universal.composed.milkShipments`
 - flock daily sheet — transaction entry — pattern: transaction entry
 - pedigree — hierarchy — has: `universal.hierarchy.tree`
 
@@ -138,7 +138,7 @@ Grain in bins, sales contracts (cash, forward, basis, hedge-to-arrive) and deliv
 mixedFarm.
 
 Screens:
-- bins — card list — missing
+- bins — card list — has: `universal.composed.binCards`
 - contracts — list report — pattern: list report
 - contract — object page — pattern: object page
 - deliveries against contracts — reconciliation — pattern: reconciliation
@@ -528,9 +528,9 @@ The scale house: weigh trucks in and out, ticket each load with material, custom
 send tickets to invoices or settlements. Users: aggregateQuarry, logging, grainFarm (at its own scale), `metalMine`, `sawmill`, `scrapYard`.
 
 Screens:
-- weigh in and out — transaction entry — missing
+- weigh in and out — transaction entry — has: `universal.composed.scaleWeighing`
 - today's tickets — list report — pattern: list report
-- ticket — document view — missing
+- ticket — document view — has: `universal.composed.scaleTicket`
 - trucks and haulers — list report — has: `business.procurement.supplierCard`
 - loads by customer and material — analytical list — pattern: analytical list
 
@@ -816,13 +816,13 @@ Models: `business.inventory`, `manufacturing.productionRun`; missing *logDeck*, 
 ### +fieldCrews
 Runs a farm labor contractor's crews: crews and their leaders, assignments by grower and field, piece-rate and hourly
 tickets, H-2A job orders, worker housing and transport. Users: `farmLaborContractor`, `produceFarm`.
-- crews — list report — missing
-- assignments by grower — calendar — missing
+- crews — list report — pattern: list report
+- assignments by grower — calendar — has: `universal.composed.shiftRoster`
 - fields — map — has: `common.place.placeMap`
-- piece-rate tickets — transaction entry — missing
+- piece-rate tickets — transaction entry — has: `universal.composed.pieceRateTickets`
 - time by crew — analytical list — has: `business.workEffort.timesheet`
-- H-2A job orders — list report — missing
-- worker housing — list report — missing
+- H-2A job orders — list report — pattern: list report
+- worker housing — list report — pattern: list report
 
 Models: `business.workEffort`, `common.place`, `common.agreement`; missing *crew*, *crewAssignment*, *pieceRateTicket*,
 *h2aJobOrder*, *workerHousing*.

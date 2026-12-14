@@ -1775,7 +1775,7 @@ Models: `business.payment`, `business.accounting`; missing *cashCollection*, *co
 Unattended markets in break rooms: the self-checkout kiosk, the market's layout and fixtures, fresh food with use-by
 dates, shrink found at each visit's count, and theft reports from the cameras. Users: `vendingOperator`.
 - markets and kiosks — list report — pattern: list report
-- market layout with fixtures — drawing — missing
+- market layout with fixtures — drawing — has: `universal.composed.floorPlan`
 - fresh food by use-by date — worklist — pattern: worklist
 - count and shrink at a visit — mobile task — has: `business.inventory.countSheet`
 - sales and shrink by market — analytical list — pattern: analytical list

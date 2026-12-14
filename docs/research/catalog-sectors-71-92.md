@@ -2606,7 +2606,7 @@ Uniforms by wearer: each garment barcoded or RFID-tagged to a wearer at an accou
 customer's site, garments scanned in and out of the plant, repairs and replacements, and lost garments charged when a
 wearer leaves. Users: `linenSupply`.
 - wearers and their garments by account — master-detail — pattern: master-detail
-- garment scanned in and out — mobile task — missing
+- garment scanned in and out — mobile task — has: `universal.composed.scanInOut`
 - garment history — object page — has: `universal.provenance.historyTimeline`
 - repairs and replacements — worklist — pattern: worklist
 - lost garments to charge — list report — pattern: list report

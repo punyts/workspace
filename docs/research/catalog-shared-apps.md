@@ -283,7 +283,7 @@ Screens:
 - risks — report — has: `business.project.riskMatrix`
 - notes and files — activity — has: `universal.note.notesThread`
 - timesheet — transaction entry — has: `business.workEffort.timesheet`
-- timer — mobile task — missing
+- timer — mobile task — has: `universal.composed.taskTimer`
 - time approval — task list — has: `universal.rule.approvalInbox`
 - unbilled time to invoice — wizard — pattern: wizard
 - job costing (budget against actual) — report — pattern: report
@@ -301,13 +301,13 @@ signatures at each visit.
 
 Screens:
 - dispatch board — kanban — has: `business.shipment.dispatchBoard` (over shipments; needs visits)
-- schedule by crew — calendar — missing
+- schedule by crew — calendar — has: `universal.composed.resourceDay`
 - route map — map — has: `business.shipment.deliveryMap`
 - visits — list report — pattern: list report
 - visit — object page — pattern: object page
 - today's visits — mobile task — pattern: mobile task
 - visit checklist — task list — pattern: task list
-- photos and signature at the visit — mobile task — missing
+- photos and signature at the visit — mobile task — has: `universal.composed.visitProof`
 - on-my-way notice — activity — has: `business.shipment.trackingCard`
 - service locations — map — pattern: map
 - service location — object page — has: `common.place.placeCard`
@@ -316,7 +316,7 @@ Screens:
 - crews — list report — pattern: list report
 - quote by property size — transaction entry — pattern: transaction entry
 - visit to invoice — wizard — pattern: wizard
-- payment at the door — checkout — missing
+- payment at the door — checkout — has: `universal.composed.tenderPanel`
 - book a job from a call (caller, address, problem, slot) — create and edit form — pattern: wizard — for: serviceTrade
 - customer equipment at a location (model, serial, install date, warranty) — list report — pattern: list report — for: serviceTrade
 - equipment service history — activity view — pattern: object page — for: serviceTrade
