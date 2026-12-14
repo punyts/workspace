@@ -101,7 +101,7 @@ integrations and feature requests. Users: `softwareCompany`.
 - beta waitlist — list report — has: `industry.software.betaProgram.waitlist`
 - integrations — list report — has: `industry.software.connection.connectionList`
 - incidents — worklist — pattern: worklist
-- status page — overview — missing
+- status page — overview — has: `universal.composed.statusPage`
 
 Models: `business.project.milestone`, `business.support.feedback`, `industry.software.betaProgram.waitlistEntry`,
 `industry.software.connection.connection`; missing release, releaseNote, incident, statusComponent, featureFlag.
@@ -182,7 +182,7 @@ contributors and their payments, rights, and royalty statements for books. Users
 - versions — document view — has: `common.document.compare`
 - contributors — list report — has: `science.publication.authorList`
 - submissions — gantt — has: `science.publication.submissionTimeline`
-- issue plan (flatplan) — missing
+- issue plan (flatplan) — has: `universal.composed.flatplan`
 - contributor payments — list report — pattern: listReport
 - rights and permissions — list report — pattern: listReport
 - royalty statements — report — pattern: report
@@ -725,7 +725,7 @@ reconciliation, percentage rent, and tenants' insurance certificates. Users: `pr
 - lease abstracts — list report — pattern: list report
 - rent escalations — calendar — pattern: calendar
 - CAM budget by property — transaction entry — pattern: transaction entry
-- CAM reconciliation by tenant — reconciliation — missing
+- CAM reconciliation by tenant — reconciliation — has: `universal.composed.camReconciliation`
 - percentage rent from tenant sales — transaction entry — pattern: transaction entry
 - tenant insurance certificates — worklist — pattern: worklist
 
@@ -895,7 +895,7 @@ submittals, transmittals, site observations; specifications and client approvals
 - site observations — mobile task — has: `industry.construction.site.dailyLogForm`
 - punch list — list report — has: `industry.construction.inspection.punchList`
 - change orders — worklist — has: `industry.construction.changeOrder.changeOrderApproval`
-- specifications and selections — list report — missing
+- specifications and selections — list report — has: `universal.composed.selections`
 
 Models: `business.project`, `business.workEffort`, `industry.construction` (jobSite, dailyLog, siteInspection,
 punchItem, changeOrder, approval); missing projectPhase, drawingSheet, sheetRevision, rfi, submittal, transmittal,
@@ -910,7 +910,7 @@ template, delivery with the pre-inspection agreement. Users: `homeInspector`.
 - findings — list report — has: `industry.publicSector.inspection.violationList`
 - report — document view — has: `universal.docs.report`
 - agreement signing — document view — has: `common.agreement.signaturePanel`
-- report templates — settings — missing
+- report templates — settings — has: `universal.composed.reportTemplates`
 
 Models: `industry.construction.inspection` (siteInspection, punchItem), `industry.publicSector.inspection`,
 `common.media.mediaItem`, *`common.compliance`* checklistTemplate and checklistRun (missing); missing inspectionFinding,
@@ -941,7 +941,7 @@ assignments and purchase orders, a term base, QA review, interpreting bookings. 
 - linguist purchase orders — list report — has: `business.procurement.requisitions`
 - interpreting schedule — calendar — has: `common.event.eventCalendar`
 - QA review — worklist — pattern: worklist
-- term base — list report — missing
+- term base — list report — has: `universal.composed.termBase`
 
 Models: `business.humanResources.partySkill` (language pairs), `business.workEffort`,
 `business.procurement.supplier`; missing translationJob, languagePair, wordCountAnalysis, termEntry,
@@ -990,7 +990,7 @@ with condition reports, delivery and pickup, damage, fleet upkeep. Users: `equip
 - availability — calendar — has: `science.instrument.bookingCalendar` (through a lens)
 - rental contract — transaction entry — pattern: transactionEntry
 - check-out and check-in — mobile task — pattern: mobileTask
-- condition report with photos — mobile task — missing
+- condition report with photos — mobile task — has: `universal.composed.conditionReport`
 - deliveries — calendar — has: `business.shipment.dispatchBoard`
 - delivery map — map — has: `business.shipment.deliveryMap`
 - fleet — list report — has: `common.asset.register`
@@ -1015,7 +1015,7 @@ currency translation, consolidated statements, management fee allocations. Users
 - trial balance by entity — report — has: `business.accounting.trialBalance`
 - consolidated income statement — report — has: `business.accounting.incomeStatement`
 - exchange rates — settings — has: `universal.quantity.rateTable`
-- allocations — settings — missing
+- allocations — settings — has: `universal.composed.allocationRules`
 
 Models: `business.accounting` (ledgerAccount, journalEntry, journalLine, accountingPeriod), `common.party`
 (partyRelationship, enterpriseParty), `universal.quantity.exchangeRate`; missing legalEntity, ownershipStake,
@@ -1282,7 +1282,7 @@ What a show needs before it airs: music licensed for sync and master use, archiv
 for locations, the clearance log by episode, the music cue sheet sent to the performing rights organizations, and the
 errors and omissions insurance the distributor asks for. Users: `mediaProducer`, `podcastNetwork`, `creatorBusiness`.
 - clearance log by episode — list report — pattern: list report
-- music cue sheet — transaction entry — missing
+- music cue sheet — transaction entry — has: `universal.composed.cueSheet`
 - licences and filming permits — list report — has: `common.agreement.agreementsList`
 - licence expiries — calendar — has: `common.agreement.renewalCalendar`
 - errors and omissions insurance file — library — has: `common.document.library`
@@ -1406,7 +1406,7 @@ Rounds of proofs to a client: each concept and revision posted, comments pinned 
 rounds counted against those the contract includes, and final files and brand assets handed over. Users:
 `freelanceDesigner`, `marketingAgency`, `webAgency`.
 - proofs by project and round — gallery — has: `common.media.gallery`
-- comments pinned on artwork — document view — missing
+- comments pinned on artwork — document view — has: `universal.composed.proofPins`
 - round approval — worklist — has: `universal.rule.approvalInbox`
 - revision rounds against the contract — report — pattern: report
 - final files and brand assets — library — has: `common.document.library`
@@ -1440,7 +1440,7 @@ Models: `business.customerRelationship`, `common.document`; missing *pursuit*, *
 Expenses incurred for clients: receipts captured on the road, expense reports approved, expenses by engagement, and
 expenses rebilled at cost or with a markup on the next invoice. Users: `managementConsultancy`, `freelanceDesigner`,
 `marketingAgency`, `executiveSearch`.
-- receipt capture — mobile task — missing
+- receipt capture — mobile task — has: `universal.composed.expenseClaim`
 - expense reports for approval — worklist — has: `universal.rule.approvalInbox`
 - expenses by engagement — list report — pattern: list report
 - rebill to the client invoice — transaction entry — pattern: transaction entry
@@ -1570,7 +1570,7 @@ matched to subjects, package orders by family, and yearbook files. Users: `photo
 - rosters by school and team — list report — pattern: list report
 - subject cards with codes — document view — pattern: document view
 - picture day schedule — calendar — has: `common.event.eventCalendar`
-- images matched to subjects — worklist — missing
+- images matched to subjects — worklist — has: `universal.composed.photoMatch`
 - family package orders — kanban — has: `business.order.ordersBoard`
 - yearbook export — task list — pattern: task list
 
@@ -1682,7 +1682,7 @@ Models: `common.asset`, `business.inventory`; missing *serviceInterval*, *meterR
 Event rentals: event orders with tents, tables and linens, the tent and table layout, setup and teardown crews by event
 date, linen laundry and counts, and permits for large tents. Users: `equipmentRental`.
 - event orders — kanban — has: `business.order.ordersBoard`
-- tent and table layout — drawing — missing
+- tent and table layout — drawing — has: `universal.composed.tentLayout`
 - setup and teardown schedule — calendar — has: `business.shipment.dispatchBoard`
 - linen laundry and counts — list report — has: `business.inventory.countSheet`
 - tent permits — kanban — has: `industry.publicSector.permit.permitBoard`
@@ -1696,7 +1696,7 @@ insurance and waivers offered and declined, additional drivers and one-way drops
 Users: `carRental`.
 - reservations by class — list report — has: `industry.travel.reservation.bookingList`
 - rates by class and season — list report — has: `business.pricing.priceListGrid`
-- driver licence and age check — wizard — missing
+- driver licence and age check — wizard — has: `universal.composed.idCheck`
 - waivers and insurance offered — document view — has: `common.agreement.signaturePanel`
 - fleet available by class — analytical list — has: `industry.travel.carrier.fleetBoard`
 
@@ -2243,7 +2243,7 @@ Models: `business.project`, `industry.construction.site`; missing *regulatoryCas
 ### +surveyProjects
 Running a survey for a client: the questionnaire with its skip logic, sample and quotas by segment, fielding with
 completes against quota, cleaning out speeders and straight-liners, and crosstabs. Users: `marketResearchFirm`.
-- questionnaire with skip logic — create and edit form — missing
+- questionnaire with skip logic — create and edit form — has: `universal.composed.questionLogic`
 - quotas by segment — list report — pattern: list report
 - completes against quota — analytical list — pattern: analytical list
 - response cleaning — worklist — pattern: worklist
@@ -2302,7 +2302,7 @@ The site visit: inspection appointments with the occupant, the photo checklist r
 its gross living area, and condition and quality ratings. Users: `appraisalFirm`.
 - inspection appointments — calendar — has: `universal.screen.booking`
 - photo checklist by room — mobile task — pattern: mobile task
-- floor plan sketch and living area — drawing — missing
+- floor plan sketch and living area — drawing — has: `universal.composed.floorSketch`
 - condition and quality ratings — create and edit form — pattern: create and edit form
 
 Models: `industry.realEstate.property`, `common.media`; missing *appraisalInspection*, *floorPlanSketch*,
@@ -2536,7 +2536,7 @@ Models: `common.asset`, `business.subscription`, `common.agreement`; missing *cl
 Takes a site from build to live: content migrated page by page, the redirect map from old addresses to new,
 accessibility and performance checks with their findings, the launch checklist, and client sign-off. Users: `webAgency`.
 - content migration by page — list report — pattern: list report
-- redirect map — list report — missing
+- redirect map — list report — has: `universal.composed.redirectMap`
 - accessibility and performance findings — worklist — pattern: worklist
 - launch checklist — checklist — pattern: checklist
 - client sign-off — document view — has: `common.agreement.signaturePanel`
@@ -2693,7 +2693,7 @@ The journal of notarial acts: one entry per act with date and time, the kind of 
 certification), the document, each signer's name and address and how they were identified, the ID's number and expiry, a
 signature and, where the state requires one, a thumbprint, the fee charged against the state's cap, and the journal's
 retention and copy requests. Users: `notarySigningAgency`.
-- journal entry for a notarial act at the signing table — mobile task — missing
+- journal entry for a notarial act at the signing table — mobile task — has: `universal.composed.notaryJournal`
 - journal of notarial acts by notary — list report — pattern: list report
 - signer identification and credible witnesses — create and edit form — pattern: create and edit form
 - fees charged against the state cap by kind of act — report — pattern: report
@@ -2791,7 +2791,7 @@ Realtime and remote depositions: the realtime text feed to attorneys' devices du
 the remote deposition room and its tech host, video synced to the transcript, and realtime fees billed per page per
 connection. Users: `courtReportingFirm`.
 - realtime sessions and connections by attorney — list report — pattern: list report
-- live realtime feed during testimony — document view — missing
+- live realtime feed during testimony — document view — has: `universal.composed.realtimeFeed`
 - remote deposition rooms and tech hosts — calendar — pattern: calendar
 - video synced to the transcript — document view — has: `common.media.player`
 - realtime connection fees by job — report — pattern: report

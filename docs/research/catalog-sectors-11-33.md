@@ -902,7 +902,7 @@ and swath, drift and sensitive-site checks (hives, organic fields, schools) befo
 requires. Users: `customAgServices`.
 - aircraft and drones with inspections due — list report — has: `common.asset.register`
 - pilot and remote pilot certificates — list report — has: `industry.publicSector.license.licenseList`
-- sensitive sites near a job (hives, organic fields, schools) — map — missing
+- sensitive sites near a job (hives, organic fields, schools) — map — has: `universal.composed.sensitiveSites`
 - flight log by field (product, swath, acres, weather) — transaction entry — pattern: transaction entry
 - pre-job drift checklist — checklist — pattern: checklist
 - Part 137 records for the year — report — pattern: report
@@ -970,7 +970,7 @@ Models: `business.order`, `business.pricing`, `business.subscription`, `science.
 Traps, pots, nets and lines: gear in the water by location and soak time, trap tags bought each year against the
 allocation, buoy markings and the whale rules for gear (weak links, trawl lengths), gear lost and replaced, and gear
 stock and repair. Users: `commercialFishing`.
-- gear in the water by location — map — missing
+- gear in the water by location — map — has: `universal.composed.gearMap`
 - trap tags against the allocation — list report — pattern: list report
 - gear marking and rule checks — checklist — pattern: checklist
 - lost gear reports — worklist — pattern: worklist
@@ -1346,7 +1346,7 @@ Finding and fixing leaks: leak surveys by area on their required cycles (busines
 few years), leaks found and graded 1 to 3 with their repair or recheck deadlines, odorant level checks across the
 system, and the leak record kept for the life of the pipe. Users: `gasUtility`.
 - leak survey areas due — calendar — pattern: calendar
-- walk a leak survey with detector readings — mobile task — missing
+- walk a leak survey with detector readings — mobile task — has: `universal.composed.leakSurvey`
 - graded leaks by repair deadline — worklist — pattern: worklist
 - leaks on the system map — map — has: `common.asset.assetMap`
 - odorant level checks — list report — has: `science.measurement.seriesTable`
@@ -1530,7 +1530,7 @@ Roasting by the profile: a profile per coffee and roast level, each batch logged
 out, charge and drop temperatures and development time, roast curves imported from the roaster's logging software, and
 production cupping that approves or rejects the batch. Users: `coffeeRoaster`.
 - roast profiles by coffee — library — pattern: library
-- roast curve against its profile — analytical list — missing
+- roast curve against its profile — analytical list — has: `universal.composed.roastCurve`
 - batch log at the roaster — transaction entry — pattern: transaction entry
 - production cupping and approval — worklist — has: `universal.rule.approvalInbox`
 - weight loss by coffee — report — pattern: report
@@ -1581,7 +1581,7 @@ Models: `business.customerRelationship`, `industry.insurance.claim`, `common.agr
 Drying a structure to standard: drying chambers by room, moisture readings on each mapped point every day until it
 reaches the dry standard, temperature and humidity inside and out, dehumidifiers and air movers placed and removed with
 the days each ran for billing, and the drying report for the adjuster. Users: `restorationContractor`.
-- moisture map of the affected rooms — drawing — missing
+- moisture map of the affected rooms — drawing — has: `universal.composed.moistureMap`
 - daily readings by drying chamber — transaction entry — has: `science.measurement.seriesTable`
 - drying progress against the dry standard — analytical list — has: `science.measurement.liveChart`
 - drying equipment placed by job — list report — has: `common.asset.register`
@@ -1634,7 +1634,7 @@ Models: `science.sample`, `science.assay`, `common.compliance.credential`; missi
 Selling a pool by its design: the site measured with setbacks, easements and access, the pool's shape, depths and
 features drawn on the plan, options priced from the builder's list (spa, water features, lighting, decking, automation),
 the proposal with financing, and the signed contract. Users: `poolBuilder`.
-- pool drawn on the site plan — drawing — missing
+- pool drawn on the site plan — drawing — has: `universal.composed.poolPlan`
 - site visit with measurements and photos — mobile task — pattern: mobile task
 - pool options priced — create and edit form — has: `business.pricing.priceListGrid`
 - pool proposal with financing — document view — pattern: document view
@@ -1867,7 +1867,7 @@ From the roof to the material order: the aerial or drone measurement report with
 roof drawn with its penetrations and flashing, the material list for the chosen system (shingles, underlayment, drip
 edge, vents), the supplier order with rooftop delivery, and the dumpster for the tear-off. Users: `roofer`.
 - aerial measurement reports — library — has: `common.document.library`
-- roof diagram with facets and pitch — drawing — missing
+- roof diagram with facets and pitch — drawing — has: `universal.composed.roofPlan`
 - material list for the roof system — transaction entry — pattern: transaction entry
 - supplier orders with rooftop delivery — list report — pattern: list report
 - dumpster drops by job — calendar — pattern: calendar
@@ -1905,7 +1905,7 @@ and forms filled in by employees on a locked template, a manager's approval, ord
 kept in stock for the client and released on order. Users: `printShop`.
 - storefronts by client — list report — pattern: list report
 - approved items and templates — gallery — has: `business.product.catalogGrid`
-- business card on a locked template — create and edit form — missing
+- business card on a locked template — create and edit form — has: `universal.composed.templateCard`
 - orders waiting for a manager's approval — worklist — has: `universal.rule.approvalInbox`
 - print spend by cost center — analytical list — pattern: analytical list
 - client-owned stock released on order — list report — has: `business.inventory.stockList`
@@ -1995,7 +1995,7 @@ The attractions on a farm: the corn maze, hayrides, petting barn, jumping pillow
 opening inspection of wagons, hitches, tractors and play equipment each day, handwash checks at the animal contact
 areas, the agritourism warning signs posted where the law asks, and lost guests and weather closures logged. Users:
 `agritourismFarm`.
-- corn maze design and its paths — drawing — missing
+- corn maze design and its paths — drawing — has: `universal.composed.mazePlan`
 - attractions open today and their capacity — overview — pattern: overview
 - opening inspection of wagons and play equipment — checklist — pattern: checklist
 - animal contact areas and handwash checks — mobile task — pattern: mobile task
@@ -2103,7 +2103,7 @@ The record of each well drilled: the permit and its setbacks from septic systems
 strata by depth, casing and screen set, grout and seal, the static water level and the yield test, the location, and
 the completion report filed with the state; old wells plugged with their plugging reports. Users: `wellDriller`.
 - wells drilled on a map — map — has: `common.place.placeMap`
-- drilling log of strata by depth — drawing — missing
+- drilling log of strata by depth — drawing — has: `universal.composed.wellLog`
 - casing, grout and yield test — create and edit form — pattern: create and edit form
 - completion reports due to the state — calendar — has: `industry.legal.filing.deadlineCalendar`
 - wells plugged and their reports — list report — pattern: list report
@@ -2272,7 +2272,7 @@ Kitchen and bath design: the room measured on site, the cabinet layout drawn in 
 finish and hardware chosen, design revisions with their prices, and the client's sign-off before shop drawings.
 Users: `millworkShop`.
 - field measure of the room — mobile task — pattern: mobile task
-- cabinet layout in plan and elevation — drawing — missing
+- cabinet layout in plan and elevation — drawing — has: `universal.composed.cabinetPlan`
 - door style, wood and finish choices — gallery — has: `business.product.catalogGrid`
 - design revisions with prices — list report — pattern: list report
 - client sign-off on the design — document view — has: `common.agreement.signaturePanel`

@@ -336,7 +336,7 @@ Screens:
 - registrations — list report — has: industry.education.enrolment.enrolmentBoard
 - roster placement — kanban — pattern: list report (missing drag-free placement board)
 - waitlist — worklist — pattern: worklist
-- form builder — settings — missing
+- form builder — settings — has: `universal.composed.formBuilder`
 
 Models: uses `industry.education.enrolment`, `industry.education.student` (`guardian`), `business.invoice`; missing
 `registrationForm`, `formSubmission` (shared with MKT's forms), `scholarship`, `waitlistEntry`, `consent`.
@@ -350,8 +350,8 @@ Screens:
 - team roster — object page — pattern: object page
 - fixture schedule — calendar — has: common.event.eventCalendar
 - enter result or score — mobile task — pattern: mobile task
-- standings — report — missing
-- field and lane allocation — gantt — missing
+- standings — report — has: `universal.composed.leagueStandings`
+- field and lane allocation — gantt — has: `universal.composed.resourceDay`
 
 Models: uses `common.event`, `common.place`, `common.party`; missing `league`, `season`, `division`, `team`,
 `rosterSpot`, `fixture`, `result`, `standing`, `official`.
@@ -364,7 +364,7 @@ sportsClub, parksDepartment, `amusementPark`, `movieTheater`, `zooAquarium`, `mi
 
 Screens:
 - performances — calendar — has: common.event.eventCalendar
-- seat map selection — booking — missing
+- seat map selection — booking — has: `universal.composed.seatPicker`
 - buy tickets (public) — checkout — has: business.order.checkoutWizard
 - box office sale — register — pattern: register
 - scan at the door — mobile task — pattern: mobile task
@@ -382,7 +382,7 @@ Screens:
 - season — gantt — has: business.workEffort.gantt
 - production — object page — pattern: object page
 - cast and crew — list report — has: business.humanResources.staffDirectory (as a start)
-- rehearsal calendar with conflicts — calendar — missing
+- rehearsal calendar with conflicts — calendar — has: `universal.composed.rehearsalConflicts`
 - run sheet — document view — has: universal.docs.report (as a start)
 - production budget — report — has: business.budget.budgetGrid
 
@@ -399,7 +399,7 @@ Screens:
 - offers pipeline — kanban — has: business.customerRelationship.pipelineBoard
 - deal — object page — pattern: object page
 - settlement — transaction entry — pattern: transaction entry
-- advance sheet — document view — missing
+- advance sheet — document view — has: `universal.composed.advanceSheet`
 
 Models: uses `common.event`, `common.agreement`, `business.payment.payout`; missing `hold`, `offer`, `deal`,
 `settlement`, `settlementLine`, `advanceSheet`.
@@ -429,7 +429,7 @@ Screens:
 - gift entry batch — transaction entry — pattern: transaction entry
 - campaign progress — overview — has: business.fundraising.campaignThermometer, business.fundraising.campaignCard
 - acknowledgements — worklist — has: business.fundraising.acknowledgements
-- year-end giving statement — document view — missing
+- year-end giving statement — document view — has: `universal.composed.givingStatement`
 - pledges due — list report — pattern: list report
 
 Models: uses `business.fundraising` (all), `business.accounting.fund`, `common.membership.householdMembership`;
@@ -702,7 +702,7 @@ Screens:
 - cases — list report — pattern: list report
 - case — object page — pattern: object page
 - arrangement conference — wizard — has: universal.composed.wizard
-- General Price List — document view — missing
+- General Price List — document view — has: `universal.composed.generalPriceList`
 - statement of funeral goods and services selected — transaction entry — pattern: transaction entry
 - service schedule — calendar — has: common.event.eventCalendar
 - case tasks — task list — pattern: task list
@@ -975,7 +975,7 @@ billing with failed card retries, plate changes, cancellations with save offers 
 churn and visits per member. Users: `carWash`.
 - club members and vehicles — list report — has: `business.subscription.subscriptionsList`
 - sign up at the pay station — wizard — pattern: wizard
-- plate reads matched to members — list report — missing
+- plate reads matched to members — list report — has: `universal.composed.plateMembers`
 - failed payments and retries — worklist — pattern: worklist
 - cancellation with save offer — wizard — pattern: wizard
 - churn and visits per member — analytical list — pattern: analytical list
@@ -1112,7 +1112,7 @@ Walks and drop-in visits: the visit plan per client, the walker's day in route o
 walk tracked on a map, the visit report with photos, pee and poo and notes, the meet and greet before the first visit,
 and keys held. Users: `dogWalkerPetSitter`.
 - walker's day in route order — mobile task — pattern: mobile task
-- walk tracked on a map — map — missing
+- walk tracked on a map — map — has: `universal.composed.walkTrack`
 - visit report with photos — create and edit form — pattern: create and edit form
 - meet and greets — calendar — pattern: calendar
 - keys held and lockbox codes — list report — pattern: list report
@@ -1161,7 +1161,7 @@ Release and age before the needle: the release form with health questions, photo
 checked, a guardian's consent and ID for a minor's piercing where the state allows, and each record kept for the years
 the state requires. Users: `tattooStudio`.
 - release with health questions — wizard — has: `universal.composed.wizard`
-- photo ID and date of birth check — mobile task — missing
+- photo ID and date of birth check — mobile task — has: `universal.composed.idCheck`
 - guardian consent for a minor's piercing — document view — has: `common.agreement.signaturePanel`
 - releases by client and date — list report — pattern: list report
 - records past their retention date — worklist — pattern: worklist
@@ -1429,7 +1429,7 @@ Models: `business.appointment` (`resource`), `business.inventory`; missing *lane
 The league secretary's work: weekly scores imported from the scoring system, averages and handicaps, the prize fund
 with its weekly dues and payout, USBC sanctioning and member fees, lineage owed to the center, and bowlers' awards.
 Users: `bowlingCenter`.
-- weekly scores from the scoring system — list report — missing
+- weekly scores from the scoring system — list report — has: `universal.composed.leagueScores`
 - averages and handicaps — report — pattern: report
 - prize fund dues and payout — transaction entry — pattern: transaction entry
 - USBC sanctioning and member fees — list report — pattern: list report
@@ -1465,7 +1465,7 @@ an early price. Users: `amusementPark`, `skiResort`, `agritourismFarm`.
 - pass products, tiers and blackout dates — list report — has: `business.pricing.priceListGrid`
 - pass holder with photo and visits — object page — pattern: object page
 - dated ticket capacity by day — calendar — pattern: calendar
-- gate and lift scans — mobile task — missing
+- gate and lift scans — mobile task — has: `universal.composed.passScan`
 - renewals with the early price — worklist — has: `business.subscription.subscriptionsList`
 
 Models: `business.subscription`, `business.pricing`, `common.media`; missing *seasonPass*, *datedTicket*,
@@ -1552,7 +1552,7 @@ Models: `common.place`, `science.measurement`; missing *trailStatus*, *groomingP
 Ski patrol: the patrol roster by day, accident reports with the location on the mountain, transports to the clinic,
 the end-of-day sweep by trail, closures and hazards marked, and patrol certifications. Users: `skiResort`.
 - patrol roster by day — calendar — pattern: calendar
-- accident report with location — create and edit form — missing
+- accident report with location — create and edit form — has: `universal.composed.incidentLocation`
 - transports to the clinic — list report — pattern: list report
 - end-of-day sweep by trail — checklist — pattern: checklist
 - patrol certifications — list report — has: `business.humanResources.staffDirectory`
@@ -1786,7 +1786,7 @@ Models: `business.subscription`, `business.invoice`; missing *monthlyPermit*, *a
 ### +parkingEnforcement
 Enforcing private lots: patrol rounds, plates checked against permits and paid sessions, notices and citations with
 photos, boots and tows ordered, and appeals with their decision. Users: `parkingOperator`.
-- patrol round with plate checks — mobile task — missing
+- patrol round with plate checks — mobile task — has: `universal.composed.plateCheck`
 - citations with photos — list report — pattern: list report
 - boots and tows ordered — worklist — pattern: worklist
 - appeals and decisions — worklist — has: `universal.rule.approvalInbox`
@@ -1876,7 +1876,7 @@ Models: `personal.pets`, `business.inventory`; missing *shelterTreatment*, *surg
 ### +cemeteryPlots
 The grounds: sections and plots on a map, plot owners and the rights of interment they hold, deeds issued and
 transferred, niches and crypts, and plots available by price. Users: `cemetery`.
-- plot map by section — map — missing
+- plot map by section — map — has: `universal.composed.plotMap`
 - plot with owner and rights — object page — pattern: object page
 - deeds issued and transferred — list report — has: `common.agreement.agreementsList`
 - niches and crypts — list report — pattern: list report
@@ -1993,7 +1993,7 @@ Models: `business.accounting`, `common.document`; missing *expenditure*, *financ
 ### +voterContact
 Talking to voters: the voter file by district, walk lists cut by turf, phone and text banks, each contact's result and
 support score, and contacts by volunteer and day. Users: `politicalCampaign`.
-- turf map — map — missing
+- turf map — map — has: `universal.composed.turfMap`
 - walk list for a canvasser — mobile task — pattern: mobile task
 - phone bank script and results — transaction entry — pattern: transaction entry
 - voter with contact history — object page — pattern: object page
@@ -2245,7 +2245,7 @@ sponsor, the exhibitor service kit with its deadlines, and badges and leads scan
 - booth assignment by priority points — worklist — pattern: worklist
 - sponsorship packages and benefits owed — object page — pattern: object page
 - exhibitor deadlines and service kit — checklist — pattern: checklist
-- leads scanned at booths — mobile task — missing
+- leads scanned at booths — mobile task — has: `universal.composed.leadScan`
 
 Models: `common.event`, `common.agreement`, `common.place`; missing *booth*, *exhibitorContract*,
 *sponsorshipPackage*, *sponsorBenefit*, *leadScan*.
@@ -2680,7 +2680,7 @@ The chain of custody for every body and pet from pickup to return: a numbered ta
 scanned at each handoff, the cooler bay it rests in, the retort and processor it passed through, the packaging of the
 remains, and any break in the chain worked as an exception. Users: `petCrematory`.
 - custody timeline for one case — object page — has: `universal.provenance.historyTimeline`
-- tag scan at each handoff — mobile task — missing
+- tag scan at each handoff — mobile task — has: `universal.composed.custodyScan`
 - cooler bays with cases waiting — list report — pattern: list report
 - custody exceptions and missing scans — worklist — pattern: worklist
 - custody certificate for the family or partner — document view — has: `universal.docs.letter`
@@ -2751,7 +2751,7 @@ Models: `common.event`, `common.document`; missing *song*, *setList*, *clientSon
 ### +stageRiders
 What the act needs at the venue: the stage plot, the input list for the sound engineer, the hospitality rider, load-in
 and parking details, and the advance done with the venue or planner before each gig. Users: `workingBand`.
-- stage plot — drawing — missing
+- stage plot — drawing — has: `universal.composed.stagePlot`
 - input list by channel — list report — pattern: list report
 - hospitality rider — document view — has: `common.document.editor`
 - advance checklist per gig — checklist — pattern: checklist

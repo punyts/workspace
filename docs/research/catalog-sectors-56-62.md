@@ -198,7 +198,7 @@ Visits by video: the virtual waiting room, the video visit beside the note, tele
 for the visit. Users: doctorOffice, urgentCare, mentalHealthPractice, substanceUseTreatment, therapyPractice,
 `fertilityClinic`.
 - virtual waiting room — worklist — pattern: worklist
-- video visit — object page — missing
+- video visit — object page — has: `universal.composed.videoVisit`
 - telehealth consent — document view — has: `common.agreement.signaturePanel`
 - telehealth visits — list report — pattern: list report
 
@@ -306,7 +306,7 @@ An ambulance run from call to claim: dispatch, crew and unit, patient care repor
 physician certification statement, hand-off to billing. Users: ambulance.
 - dispatch board — kanban — has: business.shipment.dispatchBoard
 - units — map — has: industry.travel.carrier.fleetBoard
-- patient care report — transaction entry — missing
+- patient care report — transaction entry — has: `universal.composed.patientCareReport`
 - vehicle check — task list — pattern: task list
 - run list — list report — pattern: list report
 Models: existing `common.asset.asset`, `industry.travel.carrier.vehicle`, `industry.healthcare.encounter.encounter`;
@@ -413,7 +413,7 @@ privateSchool, vocationalSchool, `privateCollege`.
 - take attendance — mobile task — has: industry.education.enrolment.takeAttendance
 - gradebook — transaction entry — has: industry.education.grade.gradebook
 - transcript — document view — has: industry.education.grade.transcript
-- report card — document view — missing
+- report card — document view — has: `universal.composed.termReportCard`
 Models: existing `industry.education.student.*`, `course.*`, `enrolment.*`, `grade.*`; missing application, reportCard,
 immunizationRecord, clockHours (vocational), tuitionPlan.
 
@@ -464,7 +464,7 @@ funder reports; a bed board for shelters. Users: substanceUseTreatment, adultDay
 - case — object page — has: industry.publicSector.caseManagement.caseDetail
 - caseload — kanban — has: industry.publicSector.caseManagement.caseBoard
 - case plan — object page — has: industry.healthcare.carePlan.carePlanDetail
-- bed board (shelter) — kanban — missing
+- bed board (shelter) — kanban — has: `universal.composed.shelterBeds`
 - funder report and HMIS export — report — pattern: report
 Models: existing `industry.publicSector.caseManagement.case`, `caseActivity`, `industry.healthcare.carePlan.*`;
 missing intakeAssessment, eligibility, referral, serviceRecord, outcome, bed, stay, grant, hmisExport.
@@ -535,7 +535,7 @@ Models: `business.subscription`, `common.agreement`; missing *seasonalContract*,
 ### +designBuild
 Installs from design to handover: a site plan with a plant list, a proposal with good, better and best options, and
 install phases. Takeoffs and estimate lines are in `+estimating`. Users: `landscaping`, `gardenCenter`.
-- site plan — drawing — missing
+- site plan — drawing — has: `universal.composed.sitePlan`
 - plant list — list report — pattern: list report
 - proposal with options — document view — pattern: document view
 - install phases — gantt — has: `industry.manufacturing.productionRun.runSchedule` (as a start)
@@ -928,7 +928,7 @@ Models: `industry.education.student`; missing *immunizationRecord* (sensitive), 
 ### +schoolDismissal
 The school day around classes: dismissal by carpool number, dismissal changes from parents, after-care sign-out and its
 charges, lunch orders, and behaviour incidents with notes home. Users: `privateSchool`.
-- carpool dismissal line — mobile task — missing
+- carpool dismissal line — mobile task — has: `universal.composed.carpoolLine`
 - dismissal changes from parents — worklist — pattern: worklist
 - after-care sign-out and charges — task list — has: `industry.education.enrolment.takeAttendance`
 - lunch orders by day — transaction entry — pattern: transaction entry
@@ -1199,7 +1199,7 @@ Models: `common.compliance`, `common.communication`; missing *collectionLicence*
 Accounts reported to the credit bureaus and the people found: accounts to report each month, the Metro 2 file, credit
 disputes from the bureaus, deletions and corrections, and skip tracing results. Users: `collectionAgency`, `communityLender`.
 - accounts to report this month — worklist — pattern: worklist
-- Metro 2 file — wizard — missing
+- Metro 2 file — wizard — has: `universal.composed.metroExport`
 - credit disputes from the bureaus — worklist — pattern: worklist
 - deletions and corrections — list report — pattern: list report
 - skip tracing results — list report — pattern: list report
@@ -1235,7 +1235,7 @@ Models: `business.payroll`, `business.payment`; missing *collectorGoal*, *paymen
 Custody from pickup to destruction: bins and boxes scanned at pickup, on-site shred jobs with a witness, the chain of
 custody of each container, hard drives and media by serial number, one-time purges and drop-offs, and certificates of
 destruction. Users: `documentShredding`, `recordsStorage`.
-- bin and box scans at pickup — mobile task — missing
+- bin and box scans at pickup — mobile task — has: `universal.composed.custodyScan`
 - on-site shred job with a witness — mobile task — pattern: mobile task
 - chain of custody by container — object page — has: `universal.provenance.historyTimeline`
 - hard drives and media by serial number — list report — pattern: list report
@@ -1319,7 +1319,7 @@ the post with its location, and the visitor and vehicle log at a gate post. User
 - open shifts and call-offs — worklist — pattern: worklist
 - guard availability — calendar — pattern: calendar
 - overtime watch — analytical list — pattern: analytical list
-- clock in at the post — mobile task — missing
+- clock in at the post — mobile task — has: `universal.composed.timeClock`
 - visitor and vehicle log at a gate — transaction entry — pattern: transaction entry
 
 Models: `business.workEffort`, `business.humanResources`; missing *openShift*, *callOff*, *guardAvailability*,
@@ -1471,7 +1471,7 @@ criteria with a responsible adult, and the next-day phone call. Users: `ambulato
 - pre-op call, history and instructions — mobile task — pattern: mobile task
 - consents and site marking — document view — has: `common.agreement.signaturePanel`
 - surgical safety checklist and time-out — checklist — pattern: checklist
-- intra-op record with counts and implants — transaction entry — missing
+- intra-op record with counts and implants — transaction entry — has: `universal.composed.intraopRecord`
 - PACU recovery and discharge criteria — object page — has: `personal.health.vitalsChart`
 - next-day follow-up calls — worklist — pattern: worklist
 
@@ -1612,7 +1612,7 @@ Models: `industry.healthcare.carePlan`, `industry.healthcare.patient`; missing *
 Hearing tests: pure-tone and speech audiometry drawn as the audiogram, tympanometry, hearing screenings for employers
 and schools, results compared with earlier tests, and referrals to an ear doctor when a result needs it. Users:
 `hearingClinic`.
-- audiogram entry and chart — drawing — missing
+- audiogram entry and chart — drawing — has: `universal.composed.audiogram`
 - tympanometry and speech scores — transaction entry — pattern: transaction entry
 - results against earlier tests — analytical list — pattern: analytical list
 - employer and school screenings — list report — pattern: list report
@@ -2023,7 +2023,7 @@ Sale day: bidder registration with ID and a card on file, paddle numbers, absent
 recording each hammer price and buyer, online bids merged from the platform, and passed lots. Users: `auctionHouse`.
 - bidder registration and paddles — create and edit form — pattern: create and edit form
 - absentee and phone bids — list report — pattern: list report
-- clerking sheet with hammer prices — transaction entry — missing
+- clerking sheet with hammer prices — transaction entry — has: `universal.composed.clerkingSheet`
 - online bids merged from the platform — worklist — pattern: worklist
 - passed and unsold lots — list report — pattern: list report
 
@@ -2097,7 +2097,7 @@ Hours a career school must count: students clocking in and out by badge or finge
 services counted toward the state board's minimums (haircuts, chemical services, welds), make-up hours, satisfactory
 academic progress checked at each evaluation point, and withdrawals with the last day attended and the state's pro rata
 refund. Users: `vocationalSchool`.
-- student clock in and out — mobile task — missing
+- student clock in and out — mobile task — has: `universal.composed.timeClock`
 - hours and practical services against state minimums — analytical list — pattern: analytical list
 - absences and make-up hours — worklist — pattern: worklist
 - satisfactory academic progress by evaluation point — list report — pattern: list report
@@ -2287,7 +2287,7 @@ Models: `business.customerRelationship`, `business.invoice`, `industry.travel.ro
 Injectables and devices charted: units of neurotoxin and syringes of filler by area on a face map, the product lot and
 expiry of each injection, before and after photos taken at the same angles, laser and device settings by skin type, and
 treatment series with the next session due. Users: `medSpa`.
-- injection map by area with units — drawing — missing
+- injection map by area with units — drawing — has: `universal.composed.injectionMap`
 - injectable lots and expiry used — list report — has: `business.inventory.stockList`
 - before and after photos at set angles — gallery — has: `common.media.gallery`
 - laser and device settings by skin type — create and edit form — pattern: create and edit form
@@ -2822,7 +2822,7 @@ Keeping the defendant in court: the check-in schedule set at release, check-ins 
 court dates on a calendar with reminders, missed check-ins worked the same day, and changes of address and employment.
 Users: `bailBonds`.
 - check-in schedule by defendant — calendar — has: `common.event.eventCalendar`
-- check-in by phone with photo and location — mobile task — missing
+- check-in by phone with photo and location — mobile task — has: `universal.composed.phoneCheckIn`
 - court dates and reminders — calendar — has: `industry.legal.filing.deadlineCalendar`
 - missed check-ins — worklist — pattern: worklist
 - address and employment changes — list report — pattern: list report
@@ -2857,7 +2857,7 @@ Models: `business.inventory`, `common.compliance`; missing *suretyPower*, *build
 ### +recordsBoxes
 Client boxes in the warehouse: boxes received and barcoded, the aisle, shelf and position of each, the index of what
 each box holds, the client's own inventory view, and boxes withdrawn permanently. Users: `recordsStorage`.
-- boxes received and barcoded — mobile task — missing
+- boxes received and barcoded — mobile task — has: `universal.composed.scanInOut`
 - box locations by aisle and shelf — hierarchy view — has: `common.place.placeTree`
 - box contents index — list report — has: `common.asset.register`
 - client inventory by department — list report — pattern: list report

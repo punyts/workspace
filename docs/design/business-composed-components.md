@@ -46,6 +46,20 @@ The airport services desk (`aviationServices`, `airCharter`) lacked 2, home heal
 mine and quarry OEE and grade control, and the courier the custody scan. The warehouse, flight school and hotel lacked
 none. Twelve new parts fill the 13 screens; `oeeBoard` serves the machine shop and the mines.
 
+Asked for on 2026-12-14: "Please come up with 100 more businesses that we haven't already checked. Work through each
+one." The hundred are the rows not asked about before with the fewest missing screens, spread over every sector: farm
+and fishing services, trades and makers, stores and rentals, professional firms, schools, health practices, social
+services, the arts, recreation, venues, the dead's care and public bodies (the list is under As built). Between them
+they lacked 138 screens, 73 of them distinct, because businesses share apps. Nine were met by parts the library had:
+the custody scan for shredding pickups and cremation hand-offs, the scan in and out for records boxes, the time clock
+for guards at a post and students, the expense claim for receipt capture, the ID check for tattoo consent and car
+rental, and the resource day for fields and lanes. Sixty-four new parts fill the other 64: forms and records (the
+notary journal, the patient care report, the intra-op record), documents (the giving statement, the General Price
+List, the cue sheet), lists and boards (the shelter bed board, the redirect map, the preliminary notices), maps
+(sensitive sites near a spray job, gear in the water, the canvassing turf) and drawings (the roof diagram, the
+audiogram, the well log, the stage plot, the cemetery plot map). The catalog had the dance studio in two places; the
+bowling center makes the hundredth.
+
 ## Design
 Each is a composed part of the library: a `composed/<name>.composed.json` file in `stateui-mcp/scripts/library`, shipped
 in `universal.composed.bundle` (owner 4) beside the record table, master and detail, wizard and the rest. None adds
@@ -84,7 +98,7 @@ The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name the
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, and the machine shop's, airport desk's, home health's, mine's and courier's to 12 more. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, and the hundred businesses' to 64 more. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -194,6 +208,70 @@ using those apps gains them.
 | `oasisAssessment` | OASIS assessment | the steps of a start of care assessment, the functional items scored |
 | `gradeControl` | grade control blocks on the pit plan | a bench plan with blocks coloured by destination and labelled with grade, and tonnes by destination |
 | `custodyScan` | custody scan at each hand-off | the item and seal scanned, temperature against range, the receiver, and earlier hand-offs |
+| `leakSurvey` | walk a leak survey with detector readings | the route section, detector readings at each point, and leaks graded as found |
+| `tireRegistration` | tire numbers captured at mounting | each tire's DOT number captured by position, the customer, and sending the registration |
+| `tradeInCheck` | trade-in check of IMEI, locks and blacklist | the IMEI looked up, activation lock and blacklist, the condition graded and the offer |
+| `passScan` | gate and lift scans | the pass holder's photo and pass, valid or refused and why, and the scans today |
+| `leadScan` | leads scanned at booths | the badge scanned, the visitor, interest and notes, and the leads so far |
+| `carpoolLine` | carpool dismissal line | the car tag called, the students for it sent to the cone, and who is still waiting |
+| `phoneCheckIn` | check-in by phone with photo and location | a selfie and the location sent at the time asked, matched to the person, with the check-ins so far |
+| `notaryJournal` | journal entry for a notarial act at the signing table | the act, document, signer and ID, the fee, thumbprint and signature |
+| `plateCheck` | patrol round with plate checks | each plate checked against permits and paid sessions, and citations written |
+| `conditionReport` | condition report with photos | each item's condition with photos, meter and fuel, and the signature |
+| `incidentLocation` | accident report with location | the injured guest, where it happened on the trail map, the injury, care and transport |
+| `colorMatch` | color match and formula | the sample read, the closest colors, and the formula by colorant for the can size and base |
+| `templateCard` | business card on a locked template | the fields a person may fill, the card previewed, quantity and approval |
+| `questionLogic` | questionnaire with skip logic | questions in order, their answer types, and the rule that skips or shows each |
+| `formBuilder` | form builder | the fields asked, which are required, choices and prices per option, and a preview |
+| `metroExport` | Metro 2 file | the period, accounts checked for errors, then the file to send |
+| `givingStatement` | year-end giving statement | each gift by date and fund, the total, and the tax acknowledgment |
+| `advanceSheet` | advance sheet | the times of the day, the contacts, the stage and backline, hospitality and the settlement terms |
+| `termReportCard` | report card | grades by subject with comments, attendance and the teacher's note |
+| `generalPriceList` | General Price List | each service and merchandise item with its price, and the required disclosures |
+| `patientCareReport` | patient care report | the call times, the patient, assessment and vitals over time, treatments and the hand-off |
+| `intraopRecord` | intra-op record with counts and implants | times, staff, sponge and instrument counts that must agree, and the implants with lots |
+| `clerkingSheet` | clerking sheet with hammer prices | each lot as it sells, the bidder number and hammer price, passed lots and the running total |
+| `cueSheet` | music cue sheet | each cue with its timing, use, title, writers, publishers and their society shares |
+| `videoVisit` | video visit | the patient on video with the clinician's own view, the visit's chart beside it, and controls |
+| `realtimeFeed` | live realtime feed during testimony | the lines as they are written, speakers, marks and the reader's notes |
+| `proofPins` | comments pinned on artwork | the proof with numbered pins, each pin's comment thread, and approve or ask for changes |
+| `photoMatch` | images matched to subjects | each image with the subject it is matched to, and the unmatched |
+| `reportTemplates` | report templates | the templates, and one template's sections and items with their answer types |
+| `statusPage` | status page | the overall state, each component's status, uptime over 90 days and incident updates |
+| `flatplan` | issue plan (flatplan) | the issue's pages as spreads, each page's story or ad, and how far each has got |
+| `rehearsalConflicts` | rehearsal calendar with conflicts | each call with who is called, and the cast members who said they cannot come |
+| `shelterBeds` | bed board (shelter) | beds by room as cards, who is in each, who is expected, and beds held or free tonight |
+| `seatPicker` | seat map selection | the rows facing the stage with seats open, sold or chosen, the price and the order |
+| `leagueStandings` | standings | each team's games, wins, losses, ties, points for and against, and the points that rank them |
+| `flightWatch` | flights tracked for airport pickups | each booked pickup's flight with its live arrival, the driver and when to leave |
+| `skuForecast` | forecast by SKU | the history, the forecast by month, the planner's override, and the error of the last forecast |
+| `roastCurve` | roast curve against its profile | bean temperature over time, dry end and first crack, and the rate of rise |
+| `camReconciliation` | CAM reconciliation by tenant | the year's costs shared by square feet, what each paid in estimates, and the balance |
+| `allocationRules` | allocations | each shared cost, the basis it is spread on, and the entities' percentages that sum to 100 |
+| `termBase` | term base | each term with its approved translation, part of speech, forbidden variants and notes |
+| `redirectMap` | redirect map | each old address, where it goes, the type, and whether the check passed |
+| `selections` | specifications and selections | each item by room with maker, finish, price and who approved it |
+| `plateMembers` | plate reads matched to members | each read with its plate, the member and plan, and reads not matched |
+| `noticeDeadlines` | preliminary notices due | each job with the date first furnished, the notice deadline, who it goes to and its state |
+| `sensitiveSites` | sensitive sites near a job (hives, organic fields, schools) | hives, organic fields, schools and water, with buffers and who to notify |
+| `gearMap` | gear in the water by location | each string of traps or nets with where it was set, its soak time and haul status |
+| `noGoZones` | area map with no-go zones | where they may go, the no-go and no-wake zones, fuel and return, and today's limits |
+| `walkTrack` | walk tracked on a map | the route's points, distance and time, potty breaks and a photo note |
+| `turfMap` | turf map | the doors in the turf, who is assigned, doors knocked and the results so far |
+| `leagueScores` | weekly scores from the scoring system | each bowler's games, series, handicap and games to check |
+| `roofPlan` | roof diagram with facets and pitch | the facets with pitch and area, ridges, valleys and eaves, and the totals for the bid |
+| `moistureMap` | moisture map of the affected rooms | each reading on the floor plan colored wet or dry, the drying goal and equipment |
+| `poolPlan` | pool drawn on the site plan | the lot, the house, setbacks, the pool and deck with sizes, equipment and the fence |
+| `mazePlan` | corn maze design and its paths | the paths cut through the field, the entrance, exit, checkpoints and dead ends, with the path length |
+| `wellLog` | drilling log of strata by depth | strata by depth with the casing, screen and static water level, and the well's test results |
+| `cabinetPlan` | cabinet layout in plan and elevation | the run of cabinets with widths, the appliances, and the cut list it makes |
+| `sitePlan` | site plan | the lot and setbacks, the building footprint, drive, utilities and grades |
+| `tentLayout` | tent and table layout | the tent with its size, the tables and seats, dance floor, bars and exits |
+| `injectionMap` | injection map by area with units | the face with each site and its units, the product, lot and totals |
+| `audiogram` | audiogram entry and chart | air-conduction thresholds for each ear by frequency on the standard chart, with the entry grid |
+| `floorSketch` | floor plan sketch and living area | the outline with its dimensions, the areas it makes, and the gross living area |
+| `stagePlot` | stage plot | where each player stands, the backline, monitors, inputs and power on the stage |
+| `plotMap` | plot map by section | rows of plots colored sold, occupied, reserved or open, with the selected plot's record |
 | `ratioSchedule` | staffing against ratios by room | each room's children and staff by hour against its ratio, the hours short, and the shifts |
 | `reportCard` | a pet's report card | a photo, meals, potty breaks, play and naps, and the staff's note to send to the owner |
 
@@ -214,10 +292,10 @@ knows.
 A table column's `total` is shown on group rows only, so the parts' totals appear when an app groups the table.
 
 ## As built
-- `stateui-mcp/scripts/library/composed/`: the 119 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
-  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, 12 for the auto repair shop, bakery and accountant, 4 for the dry cleaner, and 12 for the machine shop, airport desk, home health, mine and courier); `scripts/library/screens.mjs`: the
+- `stateui-mcp/scripts/library/composed/`: the 183 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
+  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, 12 for the auto repair shop, bakery and accountant, 4 for the dry cleaner, 12 for the machine shop, airport desk, home health, mine and courier, and 64 for the hundred businesses); `scripts/library/screens.mjs`: the
   bundle's summary.
-- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.11.0):
+- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.12.0):
   `npm run library:build -w @punyts/stateui-mcp` writes them.
 - `bin/catalog.mjs`: `TYPE_COMPONENTS` names the parts; `docs/research/catalog.json` has no planned component left.
 - `docs/research/catalog-*.md`: the screens these parts fill name them; the `resort` row and `+resortActivities`;
@@ -227,7 +305,7 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
   hair salon, auto repair shop, mobile mechanic, retail bakery, bookkeeping and tax firm, CPA firm, florist, dry cleaner, laundromat,
   pharmacy, hotel, machine shop, air charter, airport services, flight school, 3PL warehouse, home health, hospice, metal
   mine, aggregate quarry and courier have no missing
-  screen, and the shared DESK app has none.
+  screen, and the shared DESK app has none. Nor have the hundred businesses of the last ask: `customAgServices`, `commercialFishing`, `roofer`, `specialtyTrade`, `printShop`, `gasUtility`, `coffeeRoaster`, `restorationContractor`, `poolBuilder`, `equestrianCenter`, `eventPlanner`, `sportsInstruction`, `martialArtsSchool`, `danceStudio`, `familyEntertainmentCenter`, `movieTheater`, `minorLeagueTeam`, `theaterCompany`, `museum`, `zooAquarium`, `summerCamp`, `foodBank`, `creditCounseling`, `religiousCongregation`, `smallCharity`, `publicLibrary`, `volunteerFireDepartment`, `animalShelter`, `eventOrganizer`, `barNightclub`, `musicVenue`, `membershipAssociation`, `homelessShelter`, `socialServices`, `privateCollege`, `privateSchool`, `vocationalSchool`, `amusementPark`, `agritourismFarm`, `skiResort`, `wellDriller`, `millworkShop`, `hardwareStore`, `gardenCenter`, `electronicsStore`, `importExportTrader`, `limoAndCharter`, `tireShop`, `boatCharter`, `softwareCompany`, `publisher`, `photoStudio`, `communityLender`, `architectureFirm`, `engineeringFirm`, `interiorDesigner`, `homeInspector`, `managementConsultancy`, `executiveSearch`, `marketingAgency`, `freelanceDesigner`, `webAgency`, `translationAgency`, `holdingCompany`, `fundManager`, `realEstateDeveloper`, `foodHall`, `marketResearchFirm`, `appraisalFirm`, `notarySigningAgency`, `courtReportingFirm`, `securityGuard`, `documentShredding`, `recordsStorage`, `musicLessons`, `equipmentRental`, `carRental`, `doctorOffice`, `therapyPractice`, `mentalHealthPractice`, `urgentCare`, `ambulance`, `medSpa`, `ambulatorySurgery`, `hearingClinic`, `auctionHouse`, `bailBonds`, `tattooStudio`, `dogWalkerPetSitter`, `funeralHome`, `carWash`, `parkingOperator`, `cemetery`, `politicalCampaign`, `creatorBusiness`, `petCrematory`, `workingBand`, `sportsClub`, `parksDepartment`, `bowlingCenter`.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
 - Tests: stateui-mcp `test/library.test.ts`, `test/libraryTake.test.ts`, `test/libraryTools.test.ts`; statenet

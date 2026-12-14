@@ -386,7 +386,7 @@ Models: `business.product`; missing *productAttribute*, *productReadiness*, *bun
 Buying ahead of demand: a forecast by SKU with supplier lead times and minimum order quantities, purchase orders and
 containers in transit from overseas, and stockout and overstock by weeks of cover. Users: onlineStore,
 `importExportTrader`, `subscriptionBox`.
-- forecast by SKU — analytical list — missing
+- forecast by SKU — analytical list — has: `universal.composed.skuForecast`
 - suggested orders with lead times and MOQs — worklist — pattern: worklist
 - containers in transit — list report — pattern: list report
 - stockout and overstock by weeks of cover — report — pattern: report
@@ -883,7 +883,7 @@ notice deadlines by state and job, lien waivers exchanged for payments, joint ch
 jobs and lien filing deadlines. Users: `lumberYard`, `buildingMaterialsDistributor`, `steelServiceCenter`, `specialtyTrade`.
 - credit application with guarantee — wizard — pattern: wizard
 - credit limits by job — list report — pattern: list report
-- preliminary notices due — worklist — missing
+- preliminary notices due — worklist — has: `universal.composed.noticeDeadlines`
 - lien waivers (conditional, unconditional) — document view — has: `common.agreement.signaturePanel`
 - joint check agreements — list report — pattern: list report
 - bond claims on public jobs — list report — pattern: list report
@@ -1214,7 +1214,7 @@ Models: `business.support.supportCase`, `business.procurement`; missing *service
 The paint counter: color matches from a chip or sample, formulas tinted and kept by customer and job so a gallon can be
 matched again, mistints marked down, base and colorant stock, and contractors' color schedules. Users:
 `hardwareStore`.
-- color match and formula — create and edit form — missing
+- color match and formula — create and edit form — has: `universal.composed.colorMatch`
 - formulas by customer and job — list report — pattern: list report
 - mistints for sale — list report — pattern: list report
 - base and colorant stock — overview — has: `business.inventory.stockTile`
@@ -1612,7 +1612,7 @@ Models: `business.product.product`, `business.pricing.priceQuote`, `business.inv
 The tire identification number of each tire sold, registered with the maker as federal rules require of independent
 dealers (the registration form given or the number sent electronically), recall lookups by number, customers to contact
 under a recall, and tires too old by their DOT date to sell. Users: `tireShop`.
-- tire numbers captured at mounting — mobile task — missing
+- tire numbers captured at mounting — mobile task — has: `universal.composed.tireRegistration`
 - registrations to send — worklist — pattern: worklist
 - recall lookup by tire number — list report — pattern: list report
 - customers under a recall — list report — has: `common.party.directory`
@@ -2024,7 +2024,7 @@ Models: `retail.pointOfSale`, `business.product.product`, `common.agreement`; mi
 Phones, tablets and laptops bought back or traded in: the IMEI or serial checked for a blacklist, a carrier lock and an
 activation lock, the device graded by condition, the offer from the grade table, the data wiped with a certificate kept,
 and devices refurbished for the shelf or sold in lots to wholesale buyers. Users: `electronicsStore`.
-- trade-in check of IMEI, locks and blacklist — mobile task — missing
+- trade-in check of IMEI, locks and blacklist — mobile task — has: `universal.composed.tradeInCheck`
 - grade table and offers by model — transaction entry — has: `business.pricing.priceListGrid`
 - data wipe certificates — list report — pattern: list report
 - devices to refurbish or sell in lots — kanban — pattern: kanban
@@ -2266,7 +2266,7 @@ with delays, the chauffeur's status from on the way to on location, passenger on
 stops added to the bill, names for the greeter sign, and rides farmed in from partner operators. Users:
 `limoAndCharter`.
 - today's runs by chauffeur — gantt — has: `business.workEffort.gantt`
-- flights tracked for airport pickups — worklist — missing
+- flights tracked for airport pickups — worklist — has: `universal.composed.flightWatch`
 - chauffeur's ride with status — mobile task — pattern: mobile task
 - vehicles on a live map — map — has: `business.shipment.deliveryMap`
 - wait time and extra stops to bill — worklist — pattern: worklist
@@ -2641,7 +2641,7 @@ dock, the area map with no-go zones, boats out on the water with their due-back 
 Users: `boatCharter`.
 - boater card check — create and edit form — pattern: create and edit form
 - orientation checklist before departure — checklist — pattern: checklist
-- area map with no-go zones — map — missing
+- area map with no-go zones — map — has: `universal.composed.noGoZones`
 - boats out and due back — worklist — has: `universal.status.statusBoard`
 - return with damage and fuel — mobile task — pattern: mobile task
 
