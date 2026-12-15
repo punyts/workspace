@@ -139,6 +139,27 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | courtClerk | County court clerk | 922110 | government | FIN PEOPLE DOCS +courtDocket | `industry.legal.filing` | case, docketEntry | P2 | not looked up | 3 |
 | roadDepartment | County road department | 926120 | government | FIN BUY PEOPLE ASSET +roads | `common.asset`, `common.place` | roadSegment, potholeReport | P1 | not looked up | 2 |
 | communityGarden | Community garden | 813990 | nonProfit | FIN CRM SUBS +gardenPlots | `common.place`, `common.membership` | plot, workHour | P0 | not looked up | 3 |
+| cityClerk | City clerk's office | 921190 | government | FIN PEOPLE DOCS MAIL +clerkOffice | `common.document`, `common.compliance` | agenda, request | P2 | not looked up | 3 |
+| countyAssessor | County assessor | 921130 | government | FIN PEOPLE DOCS +assessment | `common.place`, `industry.realEstate.property` | parcel, sale | P2 | not looked up | 3 |
+| coroner | County coroner | 922190 | government | PEOPLE DOCS +deathInvestigation | `common.document` | case, property | P2 | not looked up | 3 |
+| sharpeningShop | Lawn mower and saw sharpening shop | 811411 | soleProprietor | FIN POS CRM +sharpening | `business.order` | ticket | P0 | not looked up | 3 |
+| hostel | Hostel | 721199 | smallBusiness | FIN POS CRM BOOK +hostelBeds | `business.appointment` | bed, locker | P0 | not looked up | 3 |
+| axeThrowing | Axe throwing venue | 713990 | smallBusiness | FIN POS CRM BOOK +throwLanes | `business.appointment` | lane, briefing | P0 | not looked up | 3 |
+| waterPark | Water park | 713110 | smallBusiness | FIN POS CRM PEOPLE +guardRotation | `common.place` | stand, rotation | P1 | not looked up | 3 |
+| rvPark | RV park and campground | 721211 | smallBusiness | FIN POS CRM BOOK +siteRental +campsites | `common.place` | site, meter | P0 | not looked up | 3 |
+| banquetHall | Banquet hall | 722320 | smallBusiness | FIN INV POS CRM PEOPLE BOOK +banquets | `common.event` | event, order | P1 | not looked up | 3 |
+| cocktailBar | Cocktail bar | 722410 | smallBusiness | FIN INV POS PEOPLE +barProgram | `industry.retail.pointOfSale`, `business.pricing` | spec, pourCost | P0 | not looked up | 3 |
+| shoeRepair | Shoe repair | 811430 | soleProprietor | FIN POS CRM +cobbler | `business.order` | tag, repair | P0 | not looked up | 3 |
+| watchRepair | Watch and clock repair | 811490 | soleProprietor | FIN INV POS CRM +watchBench | `business.order` | movement, service | P0 | not looked up | 3 |
+| computerRepair | Computer repair shop | 811212 | soleProprietor smallBusiness | FIN INV POS CRM +benchRepairs | `business.support` | intake, diagnostic | P0 | not looked up | 3 |
+| fireMarshal | Fire marshal's office | 922160 | government | PEOPLE DOCS +fireCodeCases | `common.place`, `common.compliance` | inspection, citation | P2 | not looked up | 3 |
+| policeEvidence | Police department property room | 922120 | government | PEOPLE DOCS +evidenceRoom | `common.compliance` | item, custody | P2 | not looked up | 3 |
+| probationOffice | County probation office | 922150 | government | PEOPLE DOCS +supervision | `common.party`, `common.compliance` | contact, condition | P2 | not looked up | 3 |
+| zoningOffice | Planning and zoning office | 925120 | government | PEOPLE DOCS MAIL +zoning | `common.place`, `common.compliance` | case, hearing | P2 | not looked up | 3 |
+| taxidermist | Taxidermist | 811490 | soleProprietor | FIN CRM DOCS +specimens | `business.order`, `common.compliance` | specimen, tag | P0 | not looked up | 3 |
+| goKartTrack | Go-kart track | 713990 | smallBusiness | FIN POS CRM PEOPLE +kartHeats | `business.appointment` | heat, kart | P0 | not looked up | 3 |
+| arcade | Pinball and arcade bar | 713120 | smallBusiness | FIN POS PEOPLE ASSET +machineMeters | `common.asset` | machine, meter | P0 | not looked up | 3 |
+| horseBoarding | Horse boarding stable | 713990 | smallBusiness | FIN CRM PEOPLE +stallBoard | `personal.pets`, `common.place` | stall, feed | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3353,6 +3374,215 @@ Screens:
 - waitlist — list report — pattern: list report
 
 Models: uses `common.place`; missing `plot`, `workHour`.
+
+### +clerkOffice
+The council agenda and public records requests with their deadlines.
+Users: cityClerk.
+
+Screens:
+- council agenda — document view — has: `universal.composed.councilAgenda`
+- records requests — worklist — has: `universal.composed.recordsRequests`
+
+Models: uses `common.document`; missing `agenda`, `request`.
+
+### +assessment
+Parcels on the map and comparable sales behind a value.
+Users: countyAssessor.
+
+Screens:
+- parcel map — map view — has: `universal.composed.parcelMap`
+- sales comparison — document view — has: `universal.composed.salesComparison`
+
+Models: uses `industry.realEstate.property`; missing `parcel`, `sale`.
+
+### +deathInvestigation
+Cases by status and the decedent's property inventory.
+Users: coroner.
+
+Screens:
+- property inventory — transaction entry — has: `universal.composed.propertyInventory`
+- cases — list report — has: `universal.composed.deathCases`
+
+Models: uses `common.document`; missing `case`, `property`.
+
+### +sharpening
+Tickets by item and the blades on the rack waiting.
+Users: sharpeningShop.
+
+Screens:
+- sharpening tickets — list report — has: `universal.composed.sharpenTickets`
+
+Models: uses `business.order`; missing `ticket`.
+
+### +hostelBeds
+Beds by dorm and night and lockers assigned.
+Users: hostel.
+
+Screens:
+- beds by dorm and night — calendar — has: `universal.composed.dormBeds`
+- lockers — list report — pattern: list report
+
+Models: uses `business.appointment`; missing `bed`, `locker`.
+
+### +throwLanes
+Lanes by hour, waivers and the coach's safety briefing.
+Users: axeThrowing.
+
+Screens:
+- safety briefing — checklist — has: `universal.composed.safetyBriefing`
+- lanes by hour — calendar — has: `universal.composed.resourceDay`
+- waivers — list report — has: `universal.composed.signatureRequest`
+
+Models: uses `business.appointment`; missing `lane`, `briefing`.
+
+### +guardRotation
+Lifeguard stands with the rotation every quarter hour.
+Users: waterPark.
+
+Screens:
+- lifeguard rotation — calendar — has: `universal.composed.lifeguardRotation`
+- water tests — list report — pattern: list report
+
+Models: uses `common.place`; missing `stand`, `rotation`.
+
+### +campsites
+Sites on the map and electric meters read at monthly sites.
+Users: rvPark.
+
+Screens:
+- electric meters by site — transaction entry — has: `universal.composed.hookupMeters`
+- sites on the map — map view — has: `universal.composed.spotMap`
+
+Models: uses `common.place`; missing `site`, `meter`.
+
+### +banquets
+The banquet event order with menu, room and timings.
+Users: banquetHall.
+
+Screens:
+- banquet event order — document view — has: `universal.composed.banquetEventOrder`
+- rooms by date — calendar — has: `universal.composed.resourceDay`
+
+Models: uses `common.event`; missing `event`, `order`.
+
+### +barProgram
+Each cocktail's spec with its pour cost and price.
+Users: cocktailBar.
+
+Screens:
+- pour cost by cocktail — analytical list — has: `universal.composed.pourCost`
+- specs — list report — pattern: list report
+
+Models: uses `business.pricing`; missing `spec`, `pourCost`.
+
+### +cobbler
+Repair tags by pair and work done.
+Users: shoeRepair.
+
+Screens:
+- repair tags — list report — has: `universal.composed.repairTags`
+
+Models: uses `business.order`; missing `tag`, `repair`.
+
+### +watchBench
+Each movement's service with timing before and after.
+Users: watchRepair.
+
+Screens:
+- movement service — transaction entry — has: `universal.composed.movementService`
+- jobs — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `movement`, `service`.
+
+### +benchRepairs
+Intake with passwords kept off the ticket and the diagnostics.
+Users: computerRepair.
+
+Screens:
+- intake and diagnostics — create and edit form — has: `universal.composed.intakeDiagnostics`
+- bench queue — kanban — pattern: kanban
+
+Models: uses `business.support`; missing `intake`, `diagnostic`.
+
+### +fireCodeCases
+Inspections with violations and their re-inspection dates.
+Users: fireMarshal.
+
+Screens:
+- violations and re-inspections — worklist — has: `universal.composed.inspectionCitations`
+- inspections by district — map view — pattern: map view
+
+Models: uses `common.compliance`; missing `inspection`, `citation`.
+
+### +evidenceRoom
+Evidence items by location and their custody.
+Users: policeEvidence.
+
+Screens:
+- evidence log — list report — has: `universal.composed.evidenceLog`
+- custody transfers — mobile task — has: `universal.composed.custodyScan`
+
+Models: uses `common.compliance`; missing `item`, `custody`.
+
+### +supervision
+Contacts due by supervision level and conditions met.
+Users: probationOffice.
+
+Screens:
+- contacts due — worklist — has: `universal.composed.supervisionContacts`
+- conditions — checklist — pattern: checklist
+
+Models: uses `common.compliance`; missing `contact`, `condition`.
+
+### +zoning
+Zoning cases by stage to their hearing.
+Users: zoningOffice.
+
+Screens:
+- zoning cases — kanban — has: `universal.composed.zoningCases`
+- hearing notices — list report — has: `universal.composed.legalNotices`
+
+Models: uses `common.compliance`; missing `case`, `hearing`.
+
+### +specimens
+Specimens in by tag and licence, and their mount.
+Users: taxidermist.
+
+Screens:
+- specimen log — list report — has: `universal.composed.specimenLog`
+- mounts in progress — kanban — pattern: kanban
+
+Models: uses `common.compliance`; missing `specimen`, `tag`.
+
+### +kartHeats
+Heats by time with drivers and karts.
+Users: goKartTrack.
+
+Screens:
+- heat schedule — list report — has: `universal.composed.heatSchedule`
+- waivers — list report — has: `universal.composed.signatureRequest`
+
+Models: uses `business.appointment`; missing `heat`, `kart`.
+
+### +machineMeters
+Coin and play meters by machine and its repairs.
+Users: arcade.
+
+Screens:
+- meters by machine — transaction entry — has: `universal.composed.machineMeters`
+- repairs — worklist — pattern: worklist
+
+Models: uses `common.asset`; missing `machine`, `meter`.
+
+### +stallBoard
+Stalls with each horse's feed and turnout.
+Users: horseBoarding.
+
+Screens:
+- stall board — overview — has: `universal.composed.stallBoard`
+- board billing — list report — pattern: list report
+
+Models: uses `personal.pets`; missing `stall`, `feed`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

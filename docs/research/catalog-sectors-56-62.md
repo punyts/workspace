@@ -130,6 +130,19 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | mealsOnWheels | Home-delivered meals program | 624120 | nonProfit | FIN PEOPLE LOG +mealRoutes | `common.party` | client, mealRoute | P1 | not looked up | 2 |
 | refugeeResettlement | Refugee resettlement office | 624190 | nonProfit | FIN PEOPLE DOCS +resettlement | `common.party`, `common.compliance` | arrival, coreService | P3 | not looked up | 3 |
 | blindsInstaller | Window blinds and shutters | 238390 | soleProprietor | FIN INV CRM BOOK FIELD +windowTreatments | `business.order` | windowMeasure | P0 | not looked up | 3 |
+| processServer | Process server | 561990 | soleProprietor | FIN CRM FIELD DOCS +serviceOfProcess | `industry.legal.filing` | attempt, affidavit | P1 | not looked up | 3 |
+| chessClub | Chess school and club | 611699 | soleProprietor | FIN CRM SUBS +classes +chessEvents | `industry.education.student`, `common.event` | rating, pairing | P0 | not looked up | 3 |
+| medicalWaste | Medical waste hauler | 562112 | smallBusiness | FIN PEOPLE ASSET LOG DOCS +sharpsRoutes | `common.compliance`, `business.shipment` | pickup, container | P1 | not looked up | 3 |
+| drugTesting | Drug testing collection site | 621511 | smallBusiness | FIN CRM PEOPLE DOCS +specimenCollections | `common.compliance` | specimen, custody | P2 | not looked up | 3 |
+| cosmetologySchool | Cosmetology school | 611511 | smallBusiness | FIN CRM PEOPLE DOCS +classes +cosmetologyHours | `industry.education.student` | clockHour, service | P1 | not looked up | 3 |
+| afterSchool | After-school program | 624410 | smallBusiness | FIN CRM PEOPLE SUBS +afterSchool | `industry.education.student` | pickup, authorization | P1 | not looked up | 3 |
+| pediatricPractice | Pediatric practice | 621111 | smallBusiness | FIN CRM PEOPLE BOOK DOCS +pediatrics | `industry.healthcare.patient`, `industry.healthcare.encounter` | growth, immunization | P3 | not looked up | 3 |
+| personalCareAgency | Personal care agency | 624120 | smallBusiness | FIN CRM PEOPLE DOCS +personalCare | `industry.healthcare.patient` | visit, task | P2 | not looked up | 3 |
+| soberLiving | Sober living home | 623220 | smallBusiness | FIN CRM DOCS +recoveryHouse | `common.party` | resident, chore | P1 | not looked up | 3 |
+| workforceBoard | Workforce development center | 624310 | nonProfit | FIN CRM PEOPLE DOCS +placements | `common.party` | participant, placement | P1 | not looked up | 3 |
+| lactationConsultant | Lactation consultant | 621399 | soleProprietor | FIN CRM BOOK DOCS +lactation | `industry.healthcare.patient` | feeding, weight | P1 | not looked up | 3 |
+| occupationalTherapy | Occupational therapy practice | 621340 | smallBusiness | FIN CRM BOOK DOCS +otGoals | `industry.healthcare.patient` | goal, attainment | P2 | not looked up | 3 |
+| dumpsterRental | Roll-off dumpster rental | 562111 | smallBusiness | FIN CRM ASSET LOG +dumpsterSwaps | `common.asset`, `business.shipment` | container, swap | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3451,6 +3464,136 @@ Screens:
 - maker orders — list report — has: `universal.composed.dealerOrders`
 
 Models: uses `business.order`; missing `windowMeasure`.
+
+### +serviceOfProcess
+Attempts with time and place, and the affidavit of service.
+Users: processServer.
+
+Screens:
+- service attempts — list report — has: `universal.composed.serveAttempts`
+- affidavit of service — document view — has: `universal.composed.affidavitOfService`
+
+Models: uses `industry.legal.filing`; missing `attempt`, `affidavit`.
+
+### +chessEvents
+Pairings by round and ratings over time.
+Users: chessClub.
+
+Screens:
+- pairings by round — list report — has: `universal.composed.swissPairings`
+- ratings over time — analytical list — pattern: analytical list
+
+Models: uses `common.event`; missing `rating`, `pairing`.
+
+### +sharpsRoutes
+Pickups by container at clinics and the manifest.
+Users: medicalWaste.
+
+Screens:
+- containers by pickup — mobile task — has: `universal.composed.sharpsPickups`
+- manifests — document view — has: `universal.composed.wasteManifest`
+
+Models: uses `common.compliance`; missing `pickup`, `container`.
+
+### +specimenCollections
+The custody and control form of each specimen.
+Users: drugTesting.
+
+Screens:
+- custody and control form — create and edit form — has: `universal.composed.custodyForm`
+- results — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `specimen`, `custody`.
+
+### +cosmetologyHours
+Clock hours and services by area toward the licence.
+Users: cosmetologySchool.
+
+Screens:
+- clock hours by area — analytical list — has: `universal.composed.clockHours`
+- clinic floor — calendar — pattern: calendar
+
+Models: uses `industry.education.student`; missing `clockHour`, `service`.
+
+### +afterSchool
+Who may pick up each child, and sign-out.
+Users: afterSchool.
+
+Screens:
+- pickup authorizations — list report — has: `universal.composed.pickupAuthorizations`
+- sign-out — mobile task — has: `universal.composed.idCheck`
+
+Models: uses `industry.education.student`; missing `pickup`, `authorization`.
+
+### +pediatrics
+Growth charts against percentiles and immunizations due.
+Users: pediatricPractice.
+
+Screens:
+- growth chart — analytical list — has: `universal.composed.growthChart`
+- immunizations due — list report — has: `universal.composed.immunizationSchedule`
+
+Models: uses `industry.healthcare.patient`; missing `growth`, `immunization`.
+
+### +personalCare
+Care plan tasks done at each visit.
+Users: personalCareAgency.
+
+Screens:
+- care plan tasks by visit — checklist — has: `universal.composed.carePlanTasks`
+- visit proof — mobile task — has: `universal.composed.visitProof`
+
+Models: uses `industry.healthcare.patient`; missing `visit`, `task`.
+
+### +recoveryHouse
+House chores by resident and meetings attended.
+Users: soberLiving.
+
+Screens:
+- chores by resident — checklist — has: `universal.composed.houseChores`
+- meetings attended — list report — pattern: list report
+
+Models: uses `common.party`; missing `resident`, `chore`.
+
+### +placements
+Participants placed in jobs with wage and retention.
+Users: workforceBoard.
+
+Screens:
+- job placements — list report — has: `universal.composed.jobPlacements`
+- training — list report — has: `universal.composed.trainingMatrix`
+
+Models: uses `common.party`; missing `participant`, `placement`.
+
+### +lactation
+Feedings and diapers by day and the weighted feed.
+Users: lactationConsultant.
+
+Screens:
+- feeding log — analytical list — has: `universal.composed.feedingLog`
+- visits — calendar — pattern: calendar
+
+Models: uses `industry.healthcare.patient`; missing `feeding`, `weight`.
+
+### +otGoals
+Goals by patient with progress toward them.
+Users: occupationalTherapy.
+
+Screens:
+- goal attainment — analytical list — has: `universal.composed.goalAttainment`
+- sessions — calendar — pattern: calendar
+
+Models: uses `industry.healthcare.patient`; missing `goal`, `attainment`.
+
+### +dumpsterSwaps
+Containers out, swaps and dumps requested and tonnage billed.
+Users: dumpsterRental.
+
+Screens:
+- swaps and dumps — worklist — has: `universal.composed.containerSwaps`
+- dump tickets — list report — has: `universal.composed.scaleTicket`
+
+Models: uses `common.asset`; missing `container`, `swap`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

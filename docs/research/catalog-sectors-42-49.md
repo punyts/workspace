@@ -125,6 +125,24 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | propaneDealer | Propane dealer | 457210 | smallBusiness | FIN INV CRM PEOPLE ASSET LOG +propaneRoutes | `common.asset`, `business.shipment` | tank, degreeDay | P0 | not looked up | 2 |
 | autoAuction | Auto auction | 423110 | smallBusiness | FIN CRM PEOPLE DOCS +autoAuctions | `business.order` | lane, runList | P1 | not looked up | 3 |
 | swapMeet | Flea market and swap meet | 531120 | smallBusiness | FIN POS CRM +stallRentals | `common.place` | stall, vendorDay | P0 | not looked up | 3 |
+| tankTruckCarrier | Tank truck carrier | 484230 | smallBusiness | FIN PEOPLE ASSET LOG DOCS +tankerLoads | `business.shipment`, `common.compliance` | compartment, washout | P1 | not looked up | 3 |
+| heavyHaul | Heavy haul and oversize carrier | 484230 | smallBusiness | FIN PEOPLE ASSET DOCS +oversizeLoads | `business.shipment`, `common.compliance` | permit, axle | P1 | not looked up | 3 |
+| livestockHauler | Livestock hauler | 484220 | soleProprietor smallBusiness | FIN PEOPLE ASSET LOG +livestockLoads | `business.shipment` | load, head | P0 | not looked up | 3 |
+| taxiCompany | Taxi company | 485310 | smallBusiness | FIN PEOPLE ASSET +cabShifts | `common.asset` | shift, lease | P0 | not looked up | 3 |
+| bargeLine | Inland barge line | 483211 | smallBusiness | FIN PEOPLE ASSET LOG +towboats | `business.shipment`, `common.asset` | tow, barge | P1 | not looked up | 3 |
+| shortLineRailroad | Short line railroad | 482112 | smallBusiness | FIN PEOPLE ASSET LOG +railOps | `business.shipment`, `common.asset` | car, switch | P1 | not looked up | 3 |
+| marineTerminal | Marine cargo terminal | 488310 | smallBusiness | FIN PEOPLE ASSET LOG +berths | `common.place`, `business.shipment` | berth, vessel | P1 | not looked up | 3 |
+| fboOperator | Airport FBO | 488119 | smallBusiness | FIN POS CRM PEOPLE ASSET +fboRamp | `common.place` | aircraft, uplift | P0 | not looked up | 3 |
+| salvageYard | Auto salvage yard | 423140 | smallBusiness | FIN INV POS CRM +salvageRows | `business.inventory`, `common.place` | vehicle, row | P0 | not looked up | 3 |
+| thriftStore | Thrift store | 459510 | nonProfit | FIN INV POS PEOPLE +thriftFloor | `industry.retail.pointOfSale` | donation, tag | P0 | not looked up | 3 |
+| packagingDistributor | Packaging distributor | 424130 | smallBusiness | FIN INV BUY CRM LOG +packagingSupply | `business.inventory`, `business.order` | item, reorder | P0 | not looked up | 3 |
+| seedCompany | Seed company | 424910 | smallBusiness | FIN INV CRM LOG +seedLots | `business.inventory`, `common.compliance` | seedLot, germination | P1 | not looked up | 3 |
+| beerDistributor | Beer distributor | 424810 | smallBusiness | FIN INV PEOPLE LOG +beerRoutes | `business.pricing`, `business.inventory` | posting, keg | P1 | not looked up | 3 |
+| electricalSupply | Electrical supply house | 423610 | smallBusiness | FIN INV BUY CRM LOG +counterSupply | `business.inventory` | reel, quote | P0 | not looked up | 3 |
+| consignmentBoutique | Consignment boutique | 459510 | soleProprietor smallBusiness | FIN INV POS CRM +consignment | `industry.retail.pointOfSale` | consignor, payout | P0 | not looked up | 3 |
+| framingShop | Picture framing shop | 459999 | soleProprietor smallBusiness | FIN INV POS CRM +frameOrders | `business.order` | frame, mat | P0 | not looked up | 3 |
+| portableStorage | Portable storage containers | 493190 | smallBusiness | FIN CRM ASSET LOG +containerPlacements | `common.asset`, `common.place` | container, placement | P0 | not looked up | 3 |
+| hotShotCarrier | Hot shot carrier | 484110 | soleProprietor | FIN ASSET LOG DOCS +hotShotLoads | `business.shipment` | load, deadhead | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3301,6 +3319,187 @@ Screens:
 - vendor tax permits — list report — pattern: list report
 
 Models: uses `common.place`; missing `stall`, `vendorDay`.
+
+### +tankerLoads
+Compartments loaded by product, the hazmat bill of lading and washout certificates.
+Users: tankTruckCarrier.
+
+Screens:
+- compartment loading — document view — has: `universal.composed.compartmentLoad`
+- hazmat bill of lading — document view — has: `universal.composed.hazmatBol`
+- washout certificates — list report — has: `universal.composed.washoutCertificates`
+
+Models: uses `business.shipment`; missing `compartment`, `washout`.
+
+### +oversizeLoads
+State permits along the route and the load diagram with axle weights.
+Users: heavyHaul.
+
+Screens:
+- permits by state — list report — has: `universal.composed.routePermits`
+- load diagram — document view — has: `universal.composed.loadDiagram`
+
+Models: uses `business.shipment`; missing `permit`, `axle`.
+
+### +livestockLoads
+Loads by head and weight with the hours on the trailer.
+Users: livestockHauler.
+
+Screens:
+- haul manifest — transaction entry — has: `universal.composed.haulManifest`
+- routes — map view — has: `universal.composed.driverRoute`
+
+Models: uses `business.shipment`; missing `load`, `head`.
+
+### +cabShifts
+Each shift with the meter, the lease and fuel.
+Users: taxiCompany.
+
+Screens:
+- shift with meter and lease — transaction entry — has: `universal.composed.cabShift`
+- cabs — list report — pattern: list report
+
+Models: uses `common.asset`; missing `shift`, `lease`.
+
+### +towboats
+The tow made up by barge and cargo, and the trip log.
+Users: bargeLine.
+
+Screens:
+- tow make-up — document view — has: `universal.composed.towMakeup`
+- trip log — list report — pattern: list report
+
+Models: uses `business.shipment`; missing `tow`, `barge`.
+
+### +railOps
+The switch list for the crew and car hire by day.
+Users: shortLineRailroad.
+
+Screens:
+- switch list — list report — has: `universal.composed.switchList`
+- car hire — analytical list — has: `universal.composed.carHire`
+
+Models: uses `business.shipment`; missing `car`, `switch`.
+
+### +berths
+Vessels by berth and day with their gangs.
+Users: marineTerminal.
+
+Screens:
+- berth schedule — calendar — has: `universal.composed.berthSchedule`
+- gangs ordered — list report — pattern: list report
+
+Models: uses `common.place`; missing `berth`, `vessel`.
+
+### +fboRamp
+Aircraft parked on the ramp and fuel uplifts.
+Users: fboOperator.
+
+Screens:
+- aircraft on the ramp — overview — has: `universal.composed.rampMap`
+- fuel uplifts — list report — has: `universal.composed.fuelOrders`
+
+Models: uses `common.place`; missing `aircraft`, `uplift`.
+
+### +salvageRows
+Vehicles set by row in the yard and parts pulled.
+Users: salvageYard.
+
+Screens:
+- vehicles by row — map view — has: `universal.composed.yardRows`
+- parts pulled — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `vehicle`, `row`.
+
+### +thriftFloor
+Donations taken in by weight and the colour tag rotation.
+Users: thriftStore.
+
+Screens:
+- donations taken in — transaction entry — has: `universal.composed.donationIntake`
+- colour tag rotation — calendar — has: `universal.composed.tagRotation`
+
+Models: uses `industry.retail.pointOfSale`; missing `donation`, `tag`.
+
+### +packagingSupply
+Items held for each customer below their reorder point.
+Users: packagingDistributor.
+
+Screens:
+- reorder points — analytical list — has: `universal.composed.reorderPoints`
+- customer orders — list report — has: `universal.composed.dealerOrders`
+
+Models: uses `business.inventory`; missing `item`, `reorder`.
+
+### +seedLots
+Seed lots with germination tests and the tag.
+Users: seedCompany.
+
+Screens:
+- germination tests — list report — has: `universal.composed.germinationTests`
+- lots — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `seedLot`, `germination`.
+
+### +beerRoutes
+State price postings and keg deposits out at accounts.
+Users: beerDistributor.
+
+Screens:
+- price postings — list report — has: `universal.composed.pricePostings`
+- keg deposits — list report — has: `universal.composed.kegDeposits`
+
+Models: uses `business.pricing`; missing `posting`, `keg`.
+
+### +counterSupply
+Wire reels with the length left and job quotes.
+Users: electricalSupply.
+
+Screens:
+- wire reels — list report — has: `universal.composed.wireReels`
+- job quotes — transaction entry — has: `universal.composed.takeoffQuote`
+
+Models: uses `business.inventory`; missing `reel`, `quote`.
+
+### +consignment
+Items by consignor with their split and payouts.
+Users: consignmentBoutique.
+
+Screens:
+- consignor payouts — document view — has: `universal.composed.consignorPayouts`
+- items by consignor — list report — pattern: list report
+
+Models: uses `industry.retail.pointOfSale`; missing `consignor`, `payout`.
+
+### +frameOrders
+The frame, mats and glass picked for a piece, drawn to scale.
+Users: framingShop.
+
+Screens:
+- frame design — document view — has: `universal.composed.frameDesign`
+- orders — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `frame`, `mat`.
+
+### +containerPlacements
+Containers by customer site and the moves booked.
+Users: portableStorage.
+
+Screens:
+- containers by site — map view — has: `universal.composed.containerPlacements`
+- moves — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `container`, `placement`.
+
+### +hotShotLoads
+Loads with loaded and empty miles and the rate per mile.
+Users: hotShotCarrier.
+
+Screens:
+- loads with deadhead — list report — has: `universal.composed.hotShotLoads`
+- rate confirmations — document view — has: `universal.composed.agreementDocument`
+
+Models: uses `business.shipment`; missing `load`, `deadhead`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

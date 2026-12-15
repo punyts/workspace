@@ -104,6 +104,26 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | materialsTestingLab | Construction materials testing lab | 541380 | smallBusiness | FIN CRM PEOPLE DOCS +fieldTesting | `common.document` | compactionTest, proctor | P1 | not looked up | 3 |
 | mysteryShopper | Mystery shopping company | 541910 | smallBusiness | FIN CRM PEOPLE +mysteryShops | `business.marketing` | shop, score | P0 | not looked up | 3 |
 | kitchenDesigner | Kitchen and bath design firm | 541410 | soleProprietor smallBusiness | FIN CRM DOCS BOOK +kitchenDesign | `business.pricing` | cabinetRun, elevation | P0 | not looked up | 3 |
+| tvStation | Local TV station | 516120 | smallBusiness | FIN CRM PEOPLE ASSET DOCS +tvNewsroom | `common.media` | rundown, alert | P1 | not looked up | 3 |
+| benefitsTpa | Benefits administrator | 524292 | smallBusiness | FIN CRM PEOPLE DOCS +claimsAdmin | `business.payment` | claim, eob | P2 | not looked up | 3 |
+| backgroundScreening | Background screening company | 561611 | smallBusiness | FIN CRM DOCS +screening | `common.party`, `common.compliance` | order, adverseAction | P2 | not looked up | 3 |
+| payrollBureau | Payroll bureau | 541214 | smallBusiness | FIN CRM DOCS +payrollRuns | `business.payment` | payRun | P2 | not looked up | 3 |
+| clinicalResearchSite | Clinical research site | 541715 | smallBusiness | FIN CRM PEOPLE DOCS +studyVisits | `industry.healthcare.patient` | visit, payment | P3 | not looked up | 3 |
+| escrowCompany | Escrow company | 531390 | smallBusiness | FIN CRM DOCS +escrow | `business.payment`, `common.agreement` | escrow, disbursement | P2 | not looked up | 3 |
+| lossControl | Insurance loss control inspector | 524298 | soleProprietor smallBusiness | FIN CRM DOCS +lossControl | `common.place` | survey, recommendation | P1 | not looked up | 3 |
+| suretyAgency | Surety bond agency | 524210 | smallBusiness | FIN CRM DOCS +bonds | `common.agreement` | bond, obligee | P1 | not looked up | 3 |
+| cropInsuranceAgency | Crop insurance agency | 524210 | smallBusiness | FIN CRM DOCS +cropPolicies | `common.place`, `common.agreement` | acreage, policy | P1 | not looked up | 3 |
+| medicalBilling | Medical billing service | 561499 | smallBusiness | FIN CRM DOCS +denials | `business.payment` | claim, denial | P2 | not looked up | 3 |
+| localMagazine | City magazine | 513120 | smallBusiness | FIN CRM DOCS +adBook | `common.media`, `business.marketing` | ad, issue | P0 | not looked up | 3 |
+| genealogist | Genealogy researcher | 541990 | soleProprietor | FIN CRM DOCS +familyResearch | `common.party`, `common.document` | ancestor, source | P0 | not looked up | 3 |
+| environmentalConsultant | Environmental consultant | 541620 | smallBusiness | FIN CRM PEOPLE DOCS +envSampling | `common.place`, `common.document` | sample, custody | P1 | not looked up | 3 |
+| equipmentLessor | Equipment leasing company | 532490 | smallBusiness | FIN CRM DOCS +leases | `common.asset`, `common.agreement` | lease, residual | P1 | not looked up | 3 |
+| transferAgent | Stock transfer agent | 523991 | smallBusiness | FIN CRM DOCS +shareRegister | `common.party` | holder, certificate | P2 | not looked up | 3 |
+| trustCompany | Trust company | 523991 | smallBusiness | FIN CRM DOCS +trusts | `common.agreement`, `business.payment` | trust, distribution | P2 | not looked up | 3 |
+| domainRegistrar | Domain and hosting reseller | 518210 | smallBusiness | FIN CRM SUBS +domains | `common.asset` | domain, renewal | P0 | not looked up | 3 |
+| toolLibrary | Tool lending library | 519210 | nonProfit | CRM ASSET SUBS +toolLending | `common.asset`, `common.membership` | tool, loan | P0 | not looked up | 3 |
+| craneRental | Crane rental | 532412 | smallBusiness | FIN CRM PEOPLE ASSET DOCS +craneJobs | `common.asset` | crane, chart | P1 | not looked up | 3 |
+| partyRental | Party and tent rental | 532289 | smallBusiness | FIN INV CRM PEOPLE LOG +partyOrders | `common.asset`, `business.order` | order, pull | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -3343,6 +3363,206 @@ Screens:
 - cabinet order — transaction entry — has: `universal.composed.lineItemEditor`
 
 Models: uses `business.pricing`; missing `cabinetRun`, `elevation`.
+
+### +tvNewsroom
+The newscast rundown and the emergency alert log.
+Users: tvStation.
+
+Screens:
+- newscast rundown — list report — has: `universal.composed.newsRundown`
+- emergency alert log — list report — has: `universal.composed.easLog`
+
+Models: uses `common.media`; missing `rundown`, `alert`.
+
+### +claimsAdmin
+Claims adjudicated line by line and the explanation of benefits.
+Users: benefitsTpa.
+
+Screens:
+- claim adjudication — transaction entry — has: `universal.composed.claimAdjudication`
+- explanation of benefits — document view — has: `universal.composed.eobDocument`
+
+Models: uses `business.payment`; missing `claim`, `eob`.
+
+### +screening
+Screening orders by search and the adverse action notices.
+Users: backgroundScreening.
+
+Screens:
+- screening order — object page — has: `universal.composed.screeningOrder`
+- adverse action notices — worklist — has: `universal.composed.adverseAction`
+
+Models: uses `common.compliance`; missing `order`, `adverseAction`.
+
+### +payrollRuns
+The pay register of each run before it is approved.
+Users: payrollBureau.
+
+Screens:
+- pay register — list report — has: `universal.composed.payRegister`
+- runs by client — calendar — pattern: calendar
+
+Models: uses `business.payment`; missing `payRun`.
+
+### +studyVisits
+Visit windows by subject and payments due from the sponsor.
+Users: clinicalResearchSite.
+
+Screens:
+- visit windows — list report — has: `universal.composed.visitWindows`
+- sponsor payments — analytical list — has: `universal.composed.sitePayments`
+
+Models: uses `industry.healthcare.patient`; missing `visit`, `payment`.
+
+### +escrow
+Money in and out of each escrow with the balance.
+Users: escrowCompany.
+
+Screens:
+- escrow ledger — list report — has: `universal.composed.escrowLedger`
+- closings — calendar — pattern: calendar
+
+Models: uses `business.payment`; missing `escrow`, `disbursement`.
+
+### +lossControl
+The risk survey of a site with recommendations.
+Users: lossControl.
+
+Screens:
+- risk survey — mobile task — has: `universal.composed.riskSurvey`
+- recommendations — worklist — pattern: worklist
+
+Models: uses `common.place`; missing `survey`, `recommendation`.
+
+### +bonds
+Bonds by principal with their penal sum and renewal.
+Users: suretyAgency.
+
+Screens:
+- bonds by principal — list report — has: `universal.composed.suretyBonds`
+- applications — worklist — pattern: worklist
+
+Models: uses `common.agreement`; missing `bond`, `obligee`.
+
+### +cropPolicies
+The acreage report by field and crop before the deadline.
+Users: cropInsuranceAgency.
+
+Screens:
+- acreage report — transaction entry — has: `universal.composed.acreageReport`
+- claims — worklist — pattern: worklist
+
+Models: uses `common.agreement`; missing `acreage`, `policy`.
+
+### +denials
+Denied claims by reason with appeal deadlines.
+Users: medicalBilling.
+
+Screens:
+- denied claims — worklist — has: `universal.composed.claimDenials`
+- aging — analytical list — pattern: analytical list
+
+Models: uses `business.payment`; missing `claim`, `denial`.
+
+### +adBook
+Ads booked by issue and size, and the flatplan.
+Users: localMagazine.
+
+Screens:
+- ads booked by issue — list report — has: `universal.composed.adBookings`
+- flatplan — document view — has: `universal.composed.flatplan`
+
+Models: uses `business.marketing`; missing `ad`, `issue`.
+
+### +familyResearch
+The family tree with sources by person.
+Users: genealogist.
+
+Screens:
+- family tree — document view — has: `universal.composed.familyTree`
+- sources — list report — pattern: list report
+
+Models: uses `common.document`; missing `ancestor`, `source`.
+
+### +envSampling
+Samples with the chain of custody to the lab and site reports.
+Users: environmentalConsultant.
+
+Screens:
+- chain of custody — document view — has: `universal.composed.sampleChain`
+- site reports — document view — pattern: document view
+
+Models: uses `common.document`; missing `sample`, `custody`.
+
+### +leases
+Leases with their residual values and end-of-term options.
+Users: equipmentLessor.
+
+Screens:
+- residuals by lease — analytical list — has: `universal.composed.residualValues`
+- payment schedule — list report — has: `universal.composed.amortizationSchedule`
+
+Models: uses `common.agreement`; missing `lease`, `residual`.
+
+### +shareRegister
+The register of holders and transfers by class.
+Users: transferAgent.
+
+Screens:
+- share register — list report — has: `universal.composed.shareRegister`
+- transfers — worklist — pattern: worklist
+
+Models: uses `common.party`; missing `holder`, `certificate`.
+
+### +trusts
+Distributions by trust and beneficiary.
+Users: trustCompany.
+
+Screens:
+- distributions — list report — has: `universal.composed.trustDistributions`
+- trusts — list report — pattern: list report
+
+Models: uses `business.payment`; missing `trust`, `distribution`.
+
+### +domains
+Domains by expiry with auto-renew and DNS.
+Users: domainRegistrar.
+
+Screens:
+- renewals by expiry — worklist — has: `universal.composed.domainRenewals`
+- DNS records — list report — pattern: list report
+
+Models: uses `common.asset`; missing `domain`, `renewal`.
+
+### +toolLending
+Tools on loan with due dates and repairs.
+Users: toolLibrary.
+
+Screens:
+- tools on loan — list report — has: `universal.composed.assetCheckout`
+- tool repairs — worklist — has: `universal.composed.toolRepairs`
+
+Models: uses `common.asset`; missing `tool`, `loan`.
+
+### +craneJobs
+The crane's load chart by radius and boom, and jobs booked.
+Users: craneRental.
+
+Screens:
+- load chart — document view — has: `universal.composed.craneLoadChart`
+- cranes by day — calendar — has: `universal.composed.resourceDay`
+
+Models: uses `common.asset`; missing `crane`, `chart`.
+
+### +partyOrders
+The pull sheet for the warehouse and delivery by truck.
+Users: partyRental.
+
+Screens:
+- pull sheet — checklist — has: `universal.composed.pullSheet`
+- deliveries — map view — has: `universal.composed.driverRoute`
+
+Models: uses `business.order`; missing `order`, `pull`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in
