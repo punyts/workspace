@@ -235,6 +235,26 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | platingShop | Electroplating shop | 332813 | smallBusiness | FIN INV DOCS +platingTanks | `business.order`, `common.compliance` | tank, titration | P1 | not looked up | 3 |
 | concreteBlockPlant | Concrete block plant | 327331 | smallBusiness | FIN INV PEOPLE +blockCuring | `business.product`, `common.compliance` | kiln, strength | P1 | not looked up | 3 |
 | eyeglassLab | Optical lab | 339115 | smallBusiness | FIN INV +opticalLabJobs | `business.order` | job, trace | P1 | not looked up | 3 |
+| rabbitry | Rabbitry | 112930 | soleProprietor smallBusiness | FIN ASSET +rabbitHerd | `common.asset`, `business.product` | hutch, litter | P0 | not looked up | 3 |
+| ginsengGrower | Ginseng grower | 111998 | soleProprietor smallBusiness | FIN INV +ginsengBeds | `common.place`, `business.product` | shade bed, dig | P0 | not looked up | 3 |
+| tobaccoFarm | Tobacco farm | 111910 | smallBusiness | FIN PEOPLE INV +tobaccoCure | `common.place`, `business.product` | barn tier, grade | P1 | not looked up | 3 |
+| embryoTransfer | Cattle embryo transfer service | 115210 | smallBusiness | FIN BOOK ASSET +embryoFlushes | `common.asset`, `business.appointment` | flush, recipient | P1 | not looked up | 3 |
+| spawnLab | Mushroom spawn lab | 111411 | soleProprietor smallBusiness | FIN INV SHOP +spawnRuns | `business.product`, `business.inventory` | culture, bag | P0 | not looked up | 3 |
+| logHomeBuilder | Log home builder | 236115 | smallBusiness | FIN PEOPLE CRM +logHomes | `business.order`, `common.place` | log, course | P1 | not looked up | 3 |
+| poleBarnBuilder | Pole barn builder | 236220 | smallBusiness | FIN PEOPLE CRM +poleBarns | `business.order` | post, truss | P1 | not looked up | 3 |
+| stairBuilder | Stair and railing builder | 238350 | soleProprietor smallBusiness | FIN CRM +stairJobs | `business.order` | rise, tread | P0 | not looked up | 3 |
+| epoxyFloors | Epoxy floor coating contractor | 238330 | soleProprietor smallBusiness | FIN CRM FIELD +floorCoats | `business.work`, `common.place` | coat, moisture | P0 | not looked up | 3 |
+| directionalBoring | Directional boring contractor | 237130 | smallBusiness | FIN ASSET PEOPLE +boreJobs | `business.work`, `common.place` | bore, locate | P1 | not looked up | 3 |
+| towerCrew | Tower erection crew | 237130 | smallBusiness | FIN PEOPLE ASSET +towerWork | `business.work`, `common.compliance` | climb, antenna | P1 | not looked up | 3 |
+| brickPlant | Brick plant | 327121 | smallBusiness | FIN INV PEOPLE +brickFiring | `business.product`, `common.compliance` | kiln car, firing | P1 | not looked up | 3 |
+| fishSmokehouse | Fish smokehouse | 311710 | smallBusiness | FIN INV SHOP +smokeRuns | `business.product`, `common.compliance` | rack, temperature | P1 | not looked up | 3 |
+| sakeBrewery | Sake brewery | 312120 | smallBusiness | FIN INV SHOP +sakeBatches | `business.product`, `common.compliance` | polish, mash | P1 | not looked up | 3 |
+| candyKitchen | Candy kitchen | 311340 | soleProprietor smallBusiness | FIN INV POS +candyBatches | `business.product` | batch, temperature | P0 | not looked up | 3 |
+| woodenToyMaker | Wooden toy maker | 339930 | soleProprietor smallBusiness | FIN INV SHOP +toyBench | `business.product`, `business.order` | part, finish | P0 | not looked up | 3 |
+| rodBuilder | Fishing rod builder | 339920 | soleProprietor smallBusiness | FIN CRM +rodBuilds | `business.order`, `business.product` | guide spacing | P0 | not looked up | 3 |
+| milliner | Milliner | 315990 | soleProprietor smallBusiness | FIN CRM SHOP +hatOrders | `business.order`, `common.party` | fitting, block | P0 | not looked up | 3 |
+| bootMaker | Custom boot maker | 316210 | soleProprietor smallBusiness | FIN CRM +bootOrders | `business.order`, `common.party` | last, measure | P0 | not looked up | 3 |
+| smallHydro | Small hydro plant | 221111 | smallBusiness | FIN ASSET DOCS +hydroPlant | `common.asset`, `common.compliance` | flow, head | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4021,6 +4041,205 @@ Screens:
 - frame trace — document view — has: `universal.composed.frameTrace`
 
 Models: uses `business.order`; missing `job`, `trace`.
+
+### +rabbitHerd
+Hutches in the barn by doe and the litters due.
+Users: rabbitry.
+
+Screens:
+- hutch rows — document view — has: `universal.composed.hutchRows`
+- kindling dates — calendar — has: `universal.composed.kindlingDates`
+
+Models: uses `common.asset`; missing `hutch`, `litter`.
+
+### +ginsengBeds
+Beds under shade cloth by planting year and the roots dug.
+Users: ginsengGrower.
+
+Screens:
+- shade beds — map view — has: `universal.composed.shadeBeds`
+- root dig — list report — has: `universal.composed.rootDig`
+
+Models: uses `common.place`; missing `shade`, `bed`, `dig`.
+
+### +tobaccoCure
+Sticks hung in the curing barn by tier and the leaf grades sold.
+Users: tobaccoFarm.
+
+Screens:
+- barn tiers — document view — has: `universal.composed.tobaccoBarnTiers`
+- leaf grades — transaction entry — has: `universal.composed.leafGrades`
+
+Models: uses `business.product`; missing `barn`, `tier`, `grade`.
+
+### +embryoFlushes
+The flush results of each donor cow and the recipients synced for transfer.
+Users: embryoTransfer.
+
+Screens:
+- flush results — list report — has: `universal.composed.flushResults`
+- recipient sync — calendar — has: `universal.composed.recipientSync`
+
+Models: uses `common.asset`; missing `flush`, `recipient`.
+
+### +spawnRuns
+Spawn bags on the shelves by stage and the lineage of each culture.
+Users: spawnLab.
+
+Screens:
+- spawn shelves — document view — has: `universal.composed.spawnShelves`
+- culture lineage — list report — has: `universal.composed.cultureLineage`
+
+Models: uses `business.inventory`; missing `culture`, `bag`.
+
+### +logHomes
+A wall's logs course by course and the build stage of each home.
+Users: logHomeBuilder.
+
+Screens:
+- wall courses — document view — has: `universal.composed.logCourses`
+- build stages — kanban — has: `universal.composed.logHomeStages`
+
+Models: uses `business.order`; missing `log`, `course`.
+
+### +poleBarns
+The post layout of a barn and the quote by size and options.
+Users: poleBarnBuilder.
+
+Screens:
+- post layout — document view — has: `universal.composed.postLayout`
+- barn quote — create and edit form — has: `universal.composed.poleBarnQuote`
+
+Models: uses `business.order`; missing `post`, `truss`.
+
+### +stairJobs
+The stair in section with rise and tread and the railing parts list.
+Users: stairBuilder.
+
+Screens:
+- stair section — document view — has: `universal.composed.stairSection`
+- railing parts — list report — has: `universal.composed.railingParts`
+
+Models: uses `business.order`; missing `rise`, `tread`.
+
+### +floorCoats
+A garage floor job by coat with cure times and the slab moisture test.
+Users: epoxyFloors.
+
+Screens:
+- coat schedule — list report — has: `universal.composed.coatSchedule`
+- moisture test — transaction entry — has: `universal.composed.slabMoistureTest`
+
+Models: uses `business.work`; missing `coat`, `moisture`.
+
+### +boreJobs
+The bore profile under a road with depth by rod and the locate tickets.
+Users: directionalBoring.
+
+Screens:
+- bore profile — document view — has: `universal.composed.boreProfile`
+- locate tickets — list report — has: `universal.composed.boreLocateTickets`
+
+Models: uses `business.work`; missing `bore`, `locate`.
+
+### +towerWork
+The tower elevation with antennas by height and the climb safety checklist.
+Users: towerCrew.
+
+Screens:
+- tower elevation — document view — has: `universal.composed.towerAntennaStack`
+- climb checklist — checklist — has: `universal.composed.climbChecklist`
+
+Models: uses `business.work`; missing `climb`, `antenna`.
+
+### +brickFiring
+The setting of bricks on a kiln car and the firing curve of a kiln.
+Users: brickPlant.
+
+Screens:
+- kiln car setting — document view — has: `universal.composed.kilnCarSetting`
+- firing curve — analytical list — has: `universal.composed.firingCurve`
+
+Models: uses `business.product`; missing `kiln`, `car`, `firing`.
+
+### +smokeRuns
+Racks in the smoker by lot and the temperature log of a run.
+Users: fishSmokehouse.
+
+Screens:
+- smoker racks — document view — has: `universal.composed.smokerRacks`
+- smoke temperatures — analytical list — has: `universal.composed.smokeTemperatures`
+
+Models: uses `common.compliance`; missing `rack`, `temperature`.
+
+### +sakeBatches
+Rice polishing by lot and the mash readings by day.
+Users: sakeBrewery.
+
+Screens:
+- rice polishing — list report — has: `universal.composed.ricePolishing`
+- mash readings — analytical list — has: `universal.composed.moromiReadings`
+
+Models: uses `business.product`; missing `polish`, `mash`.
+
+### +candyBatches
+Batches by candy with their cook temperatures and the pieces made.
+Users: candyKitchen.
+
+Screens:
+- cook batches — list report — has: `universal.composed.candyCookBatches`
+
+Models: uses `business.product`; missing `batch`, `temperature`.
+
+### +toyBench
+The cut list of a toy and the orders by finish stage.
+Users: woodenToyMaker.
+
+Screens:
+- toy cut list — document view — has: `universal.composed.toyCutList`
+- finish stages — kanban — has: `universal.composed.toyFinishStages`
+
+Models: uses `business.order`; missing `part`, `finish`.
+
+### +rodBuilds
+The guide spacing of a custom rod and the builds on order.
+Users: rodBuilder.
+
+Screens:
+- guide spacing — document view — has: `universal.composed.guideSpacing`
+- rod orders — list report — has: `universal.composed.rodOrders`
+
+Models: uses `business.order`; missing `guide`, `spacing`.
+
+### +hatOrders
+A client's head measurements and the hats by blocking stage.
+Users: milliner.
+
+Screens:
+- head fitting — create and edit form — has: `universal.composed.headFitting`
+- blocking stages — kanban — has: `universal.composed.hatBlockingStages`
+
+Models: uses `business.order`; missing `fitting`, `block`.
+
+### +bootOrders
+A foot tracing with its measurements and the boots on the bench.
+Users: bootMaker.
+
+Screens:
+- foot tracing — document view — has: `universal.composed.footTracing`
+- boot bench — kanban — has: `universal.composed.bootBench`
+
+Models: uses `business.order`; missing `last`, `measure`.
+
+### +hydroPlant
+River flow and output by day and the intake to turbine profile.
+Users: smallHydro.
+
+Screens:
+- flow and output — analytical list — has: `universal.composed.flowAndOutput`
+- penstock profile — document view — has: `universal.composed.penstockProfile`
+
+Models: uses `common.asset`; missing `flow`, `head`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

@@ -240,6 +240,26 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | harborMaster | Harbor master office | 926120 | government | FIN ASSET +mooringPermits | `common.place`, `common.asset` | mooring | P1 | not looked up | 3 |
 | bookmobile | Library bookmobile | 519210 | government | FIN +bookmobileRoute | `common.place`, `common.event` | stop | P0 | not looked up | 3 |
 | extensionOffice | Cooperative extension office | 926140 | government | FIN DOCS +soilLab | `common.place`, `common.document` | soil | P1 | not looked up | 3 |
+| rageRoom | Rage room | 713990 | soleProprietor smallBusiness | FIN BOOK POS +smashRooms | `business.appointment` | room, crate | P0 | not looked up | 3 |
+| snowTubing | Snow tubing park | 713920 | smallBusiness | FIN POS PEOPLE +tubingHill | `common.place`, `business.appointment` | lane, session | P1 | not looked up | 3 |
+| dogShow | Dog show organizer | 711310 | smallBusiness | FIN PEOPLE DOCS +showRings | `common.event`, `common.party` | ring, entry | P1 | not looked up | 3 |
+| butterflyHouse | Butterfly house | 712130 | smallBusiness | FIN POS INV +pupaRoom | `business.inventory`, `common.place` | pupa, release | P1 | not looked up | 3 |
+| payLake | Pay fishing lake | 713990 | soleProprietor smallBusiness | FIN POS +payPonds | `common.place` | stocking, catch | P0 | not looked up | 3 |
+| bubbleTea | Bubble tea shop | 722515 | soleProprietor smallBusiness | FIN POS INV +teaBar | `business.order`, `business.product` | pearl, queue | P0 | not looked up | 3 |
+| oysterBar | Oyster bar | 722511 | smallBusiness | FIN POS INV +shellfishTags | `business.inventory`, `common.compliance` | tag, harvest | P1 | not looked up | 3 |
+| dimSum | Dim sum restaurant | 722511 | smallBusiness | FIN POS PEOPLE +dimSumFloor | `business.order` | cart, card | P1 | not looked up | 3 |
+| cottageColony | Lake cottage colony | 721199 | soleProprietor smallBusiness | FIN BOOK +cottageWeeks | `common.place`, `business.appointment` | cottage, week | P0 | not looked up | 3 |
+| dollHospital | Doll hospital | 811490 | soleProprietor smallBusiness | FIN CRM +dollRepairs | `business.work` | repair, part | P0 | not looked up | 3 |
+| outboardShop | Outboard motor shop | 811490 | smallBusiness | FIN INV CRM +outboardService | `business.work`, `common.asset` | motor, winterizing | P1 | not looked up | 3 |
+| aquariumService | Aquarium maintenance service | 561790 | soleProprietor smallBusiness | FIN FIELD SUBS +tankRoutes | `common.asset`, `business.appointment` | tank, water | P0 | not looked up | 3 |
+| diaperService | Cloth diaper service | 812332 | soleProprietor smallBusiness | FIN SUBS LOG +diaperRoutes | `business.shipment`, `common.membership` | swap, count | P0 | not looked up | 3 |
+| floatSpa | Float spa | 812199 | soleProprietor smallBusiness | FIN BOOK POS +floatRooms | `business.appointment` | room, clean | P0 | not looked up | 3 |
+| naturalBurial | Natural burial ground | 812220 | smallBusiness | FIN DOCS +burialMeadow | `common.place`, `common.agreement` | plot, marker | P1 | not looked up | 3 |
+| chamberOfCommerce | Chamber of commerce | 813910 | nonProfit | FIN PEOPLE CRM SUBS +chamberMembers | `common.membership`, `common.event` | renewal, sponsor | P1 | not looked up | 3 |
+| dispatchCenter | Emergency dispatch center | 922190 | government | PEOPLE DOCS +dispatchBoard | `common.place`, `common.event` | call, unit | P1 | not looked up | 3 |
+| wildlifeOffice | Fish and wildlife office | 924120 | government | PEOPLE DOCS FIELD +wardenPatrols | `common.place`, `common.compliance` | patrol, license check | P1 | not looked up | 3 |
+| weedDistrict | Weed control district | 924110 | government | PEOPLE FIELD +weedMapping | `common.place`, `common.compliance` | infestation, treatment | P1 | not looked up | 3 |
+| vitalRecords | Vital records office | 921190 | government | PEOPLE DOCS POS +vitalCertificates | `common.document`, `common.party` | request, certificate | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4419,6 +4439,201 @@ Screens:
 - soil tests — list report — has: `universal.composed.soilTests`
 
 Models: uses `common.document`; missing `soil`.
+
+### +smashRooms
+Rooms booked by session with the crates of breakables chosen.
+Users: rageRoom.
+
+Screens:
+- room sessions — calendar — has: `universal.composed.smashSessions`
+
+Models: uses `business.appointment`; missing `room`, `crate`.
+
+### +tubingHill
+Lanes on the hill with their status and the session tickets sold.
+Users: snowTubing.
+
+Screens:
+- lane status — document view — has: `universal.composed.tubingLanes`
+- session tickets — analytical list — has: `universal.composed.tubingSessions`
+
+Models: uses `common.place`; missing `lane`, `session`.
+
+### +showRings
+Rings by time with the breeds judged and the entries.
+Users: dogShow.
+
+Screens:
+- ring schedule — calendar — has: `universal.composed.ringSchedule`
+- show entries — list report — has: `universal.composed.showEntries`
+
+Models: uses `common.event`; missing `ring`, `entry`.
+
+### +pupaRoom
+Pupae in the emergence case by species and the release log.
+Users: butterflyHouse.
+
+Screens:
+- emergence case — document view — has: `universal.composed.emergenceCase`
+- release log — list report — has: `universal.composed.butterflyReleases`
+
+Models: uses `business.inventory`; missing `pupa`, `release`.
+
+### +payPonds
+Ponds with their stocking and the catch weighed out.
+Users: payLake.
+
+Screens:
+- pond map — map view — has: `universal.composed.payPondMap`
+- catch weigh-out — transaction entry — has: `universal.composed.catchWeighOut`
+
+Models: uses `common.place`; missing `stocking`, `catch`.
+
+### +teaBar
+Tapioca pearl batches with their hold times and the drink queue.
+Users: bubbleTea.
+
+Screens:
+- pearl batches — list report — has: `universal.composed.pearlBatches`
+- drink queue — kanban — has: `universal.composed.drinkQueue`
+
+Models: uses `business.order`; missing `pearl`, `queue`.
+
+### +shellfishTags
+Shellfish tags kept by harvest area and date and today's oyster board.
+Users: oysterBar.
+
+Screens:
+- shellfish tags — list report — has: `universal.composed.shellfishTagLog`
+- oyster board — document view — has: `universal.composed.oysterMenuBoard`
+
+Models: uses `common.compliance`; missing `tag`, `harvest`.
+
+### +dimSumFloor
+Carts on the floor and the stamps on each table's card.
+Users: dimSum.
+
+Screens:
+- cart floor — document view — has: `universal.composed.dimSumCarts`
+- table cards — transaction entry — has: `universal.composed.tableStampCards`
+
+Models: uses `business.order`; missing `cart`, `card`.
+
+### +cottageWeeks
+Cottages around the lake and the summer weeks booked.
+Users: cottageColony.
+
+Screens:
+- cottage map — map view — has: `universal.composed.cottageMap`
+- summer weeks — calendar — has: `universal.composed.summerWeeks`
+
+Models: uses `common.place`; missing `cottage`, `week`.
+
+### +dollRepairs
+Dolls admitted with their repairs by stage.
+Users: dollHospital.
+
+Screens:
+- repair ward — kanban — has: `universal.composed.dollRepairWard`
+
+Models: uses `business.work`; missing `repair`, `part`.
+
+### +outboardService
+Motors in for service by stage and the winterizing checklist.
+Users: outboardShop.
+
+Screens:
+- motor service — kanban — has: `universal.composed.outboardServiceBoard`
+- winterizing — checklist — has: `universal.composed.winterizingChecklist`
+
+Models: uses `business.work`; missing `motor`, `winterizing`.
+
+### +tankRoutes
+Client tanks on the route and each visit's water readings.
+Users: aquariumService.
+
+Screens:
+- tank route — list report — has: `universal.composed.aquariumTankRoute`
+- water readings — analytical list — has: `universal.composed.aquariumReadings`
+
+Models: uses `common.asset`; missing `tank`, `water`.
+
+### +diaperRoutes
+Weekly swaps by family with diaper counts.
+Users: diaperService.
+
+Screens:
+- weekly swaps — list report — has: `universal.composed.diaperSwaps`
+
+Models: uses `business.shipment`; missing `swap`, `count`.
+
+### +floatRooms
+Float rooms by session with the clean between.
+Users: floatSpa.
+
+Screens:
+- float rooms — calendar — has: `universal.composed.floatRoomSessions`
+
+Models: uses `business.appointment`; missing `room`, `clean`.
+
+### +burialMeadow
+Plots in the meadow with their markers and the interment record.
+Users: naturalBurial.
+
+Screens:
+- meadow plots — map view — has: `universal.composed.meadowPlots`
+- interment record — create and edit form — has: `universal.composed.intermentRecord`
+
+Models: uses `common.place`; missing `plot`, `marker`.
+
+### +chamberMembers
+Members by renewal month and the events with sponsors.
+Users: chamberOfCommerce.
+
+Screens:
+- renewals — list report — has: `universal.composed.memberRenewals`
+- event sponsors — list report — has: `universal.composed.eventSponsors`
+
+Models: uses `common.membership`; missing `renewal`, `sponsor`.
+
+### +dispatchBoard
+Units by status on the map and the call log.
+Users: dispatchCenter.
+
+Screens:
+- unit map — map view — has: `universal.composed.unitStatusMap`
+- call log — list report — has: `universal.composed.dispatchCallLog`
+
+Models: uses `common.event`; missing `call`, `unit`.
+
+### +wardenPatrols
+Patrol zones and the license checks made.
+Users: wildlifeOffice.
+
+Screens:
+- patrol zones — map view — has: `universal.composed.wardenZones`
+- license checks — list report — has: `universal.composed.licenseChecks`
+
+Models: uses `common.compliance`; missing `patrol`, `license`, `check`.
+
+### +weedMapping
+Infestations by species on the district map and the treatments done.
+Users: weedDistrict.
+
+Screens:
+- infestation map — map view — has: `universal.composed.infestationMap`
+- treatments — list report — has: `universal.composed.weedTreatments`
+
+Models: uses `common.place`; missing `infestation`, `treatment`.
+
+### +vitalCertificates
+Certificate requests by kind with identity checks and issue.
+Users: vitalRecords.
+
+Screens:
+- request queue — worklist — has: `universal.composed.certificateRequests`
+
+Models: uses `common.document`; missing `request`, `certificate`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

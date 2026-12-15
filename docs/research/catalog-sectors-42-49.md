@@ -223,6 +223,26 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | poolSupplyStore | Pool supply store | 459999 | soleProprietor smallBusiness | FIN POS INV +poolWaterLab | `business.order` | water test | P0 | not looked up | 3 |
 | fireplaceStore | Fireplace and stove store | 444180 | smallBusiness | FIN POS INV FIELD +stoveInstalls | `business.order` | venting | P1 | not looked up | 3 |
 | vacuumStore | Vacuum and sewing store | 449210 | soleProprietor smallBusiness | FIN POS INV +machineRepairs | `business.support` | repair | P0 | not looked up | 3 |
+| lightingShowroom | Lighting showroom | 444180 | smallBusiness | FIN INV POS CRM +lightingQuotes | `business.product`, `business.order` | fixture, quote | P1 | not looked up | 3 |
+| beautySupply | Beauty supply store | 456120 | smallBusiness | FIN INV POS +beautyStock | `business.product`, `business.inventory` | shade, reorder | P1 | not looked up | 3 |
+| dancewearShop | Dancewear shop | 458110 | soleProprietor smallBusiness | FIN INV POS +studioOrders | `business.order`, `common.party` | studio order, size | P0 | not looked up | 3 |
+| runningStore | Running store | 459110 | smallBusiness | FIN INV POS CRM +shoeFitting | `business.product`, `common.party` | gait, fit | P1 | not looked up | 3 |
+| tackShop | Tack shop | 459110 | soleProprietor smallBusiness | FIN INV POS +tackRoom | `business.product`, `business.inventory` | saddle, fitting | P0 | not looked up | 3 |
+| beadShop | Bead shop | 459130 | soleProprietor smallBusiness | FIN INV POS +beadCounter | `business.product`, `business.appointment` | bin, class | P0 | not looked up | 3 |
+| rugGallery | Rug gallery | 449121 | smallBusiness | FIN INV POS +rugStock | `business.product` | origin, trial | P1 | not looked up | 3 |
+| homeDealer | Manufactured home dealer | 459930 | smallBusiness | FIN INV CRM DOCS +homeLot | `business.product`, `common.place` | lot, floor plan | P1 | not looked up | 3 |
+| refillShop | Refill shop | 445298 | soleProprietor smallBusiness | FIN INV POS +refillCounter | `business.product`, `business.inventory` | dispenser, weight | P0 | not looked up | 3 |
+| kitchenStore | Kitchenware store | 449129 | smallBusiness | FIN INV POS BOOK +kitchenShop | `business.product`, `business.appointment` | class, sharpening | P1 | not looked up | 3 |
+| seaplaneOperator | Seaplane operator | 481219 | smallBusiness | FIN BOOK ASSET +floatFlights | `common.asset`, `business.appointment` | hop, balance | P1 | not looked up | 3 |
+| balloonRides | Hot air balloon rides | 487990 | smallBusiness | FIN BOOK +balloonFlights | `business.appointment`, `common.place` | launch, wind | P1 | not looked up | 3 |
+| carriageTours | Horse-drawn carriage tours | 487110 | soleProprietor smallBusiness | FIN BOOK ASSET +carriageRides | `common.asset`, `business.appointment` | horse, route | P0 | not looked up | 3 |
+| whaleWatch | Whale watching cruise | 487210 | smallBusiness | FIN BOOK POS +whaleTrips | `common.event`, `common.place` | sighting | P1 | not looked up | 3 |
+| mobileFueling | Mobile fueling service | 457210 | smallBusiness | FIN ASSET LOG +fuelRoutes | `business.order`, `business.shipment` | route, gallons | P1 | not looked up | 3 |
+| foodImporter | Specialty food importer | 424490 | smallBusiness | FIN INV LOG DOCS +specialtyImports | `business.shipment`, `business.inventory` | container, best-by | P1 | not looked up | 3 |
+| eggGrader | Egg grader and distributor | 424440 | smallBusiness | FIN INV LOG +eggGrading | `business.inventory`, `business.shipment` | grade, pallet | P1 | not looked up | 3 |
+| jewelryWholesaler | Jewelry wholesaler | 423940 | smallBusiness | FIN INV CRM +jewelryMemo | `business.order`, `business.product` | memo, line | P1 | not looked up | 3 |
+| clothingGrader | Used clothing grader | 424310 | smallBusiness | FIN INV PEOPLE LOG +ragSort | `business.inventory` | grade, bale | P1 | not looked up | 3 |
+| skateShop | Skate shop | 459110 | soleProprietor smallBusiness | FIN INV POS +skateBuilds | `business.product`, `business.order` | deck, setup | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4340,6 +4360,204 @@ Screens:
 - repair tickets — worklist — has: `universal.composed.machineRepairTickets`
 
 Models: uses `business.support`; missing `repair`.
+
+### +lightingQuotes
+Fixtures chosen room by room for a builder's house and the quote.
+Users: lightingShowroom.
+
+Screens:
+- room fixtures — list report — has: `universal.composed.roomFixtures`
+- lighting quote — document view — has: `universal.composed.lightingQuote`
+
+Models: uses `business.order`; missing `fixture`, `quote`.
+
+### +beautyStock
+Hair color by shade on the wall and the reorder list.
+Users: beautySupply.
+
+Screens:
+- color wall — document view — has: `universal.composed.hairColorWall`
+- reorder list — list report — has: `universal.composed.beautyReorder`
+
+Models: uses `business.inventory`; missing `shade`, `reorder`.
+
+### +studioOrders
+Recital costume orders by studio and class with sizes.
+Users: dancewearShop.
+
+Screens:
+- costume orders — list report — has: `universal.composed.recitalCostumeOrders`
+
+Models: uses `business.order`; missing `studio`, `order`, `size`.
+
+### +shoeFitting
+A runner's fit session and the foot pressure scan.
+Users: runningStore.
+
+Screens:
+- fit session — create and edit form — has: `universal.composed.runnerFitSession`
+- foot scan — document view — has: `universal.composed.footPressureScan`
+
+Models: uses `common.party`; missing `gait`, `fit`.
+
+### +tackRoom
+Consigned saddles by seat size and the saddle fittings booked.
+Users: tackShop.
+
+Screens:
+- consigned saddles — list report — has: `universal.composed.consignedSaddles`
+- saddle fittings — calendar — has: `universal.composed.saddleFittings`
+
+Models: uses `business.inventory`; missing `saddle`, `fitting`.
+
+### +beadCounter
+The bead wall by color and size and the classes this month.
+Users: beadShop.
+
+Screens:
+- bead wall — document view — has: `universal.composed.beadWall`
+- class calendar — calendar — has: `universal.composed.beadClasses`
+
+Models: uses `business.inventory`; missing `bin`, `class`.
+
+### +rugStock
+Rugs by origin and size and the rugs out on home trial.
+Users: rugGallery.
+
+Screens:
+- rug stock — list report — has: `universal.composed.rugStock`
+- home trials — list report — has: `universal.composed.rugHomeTrials`
+
+Models: uses `business.inventory`; missing `origin`, `trial`.
+
+### +homeLot
+Homes on the sales lot and the floor plan of a model.
+Users: homeDealer.
+
+Screens:
+- sales lot — map view — has: `universal.composed.homeSalesLot`
+- floor plan — document view — has: `universal.composed.modelFloorPlan`
+
+Models: uses `business.product`; missing `lot`, `floor`, `plan`.
+
+### +refillCounter
+Bulk dispensers by fill level and the refill sales by weight.
+Users: refillShop.
+
+Screens:
+- dispenser levels — document view — has: `universal.composed.dispenserLevels`
+- refill sales — transaction entry — has: `universal.composed.refillSales`
+
+Models: uses `business.inventory`; missing `dispenser`, `weight`.
+
+### +kitchenShop
+Cooking demo classes and the knife sharpening tickets.
+Users: kitchenStore.
+
+Screens:
+- demo classes — calendar — has: `universal.composed.cookingDemos`
+- sharpening tickets — list report — has: `universal.composed.sharpeningTickets`
+
+Models: uses `business.appointment`; missing `class`, `sharpening`.
+
+### +floatFlights
+Scheduled hops between lakes and the weight and balance of a flight.
+Users: seaplaneOperator.
+
+Screens:
+- lake hops — map view — has: `universal.composed.lakeHops`
+- weight and balance — document view — has: `universal.composed.weightAndBalance`
+
+Models: uses `business.appointment`; missing `hop`, `balance`.
+
+### +balloonFlights
+Launch sites with the morning winds and the passenger manifest.
+Users: balloonRides.
+
+Screens:
+- launch sites — map view — has: `universal.composed.launchSites`
+- balloon manifest — list report — has: `universal.composed.balloonManifest`
+
+Models: uses `business.appointment`; missing `launch`, `wind`.
+
+### +carriageRides
+Each horse's working hours against limits and the tour route.
+Users: carriageTours.
+
+Screens:
+- horse hours — analytical list — has: `universal.composed.horseWorkHours`
+- carriage route — map view — has: `universal.composed.carriageRoute`
+
+Models: uses `common.asset`; missing `horse`, `route`.
+
+### +whaleTrips
+Sightings plotted for a trip and the season tally by species.
+Users: whaleWatch.
+
+Screens:
+- sighting chart — map view — has: `universal.composed.sightingChart`
+- species tally — analytical list — has: `universal.composed.speciesTally`
+
+Models: uses `common.event`; missing `sighting`.
+
+### +fuelRoutes
+The night's fueling route of fleet yards and gallons by truck.
+Users: mobileFueling.
+
+Screens:
+- fueling route — map view — has: `universal.composed.fuelingRoute`
+- gallons delivered — list report — has: `universal.composed.gallonsDelivered`
+
+Models: uses `business.shipment`; missing `route`, `gallons`.
+
+### +specialtyImports
+Containers on the water and the lots with best-by dates.
+Users: foodImporter.
+
+Screens:
+- container tracker — list report — has: `universal.composed.containerTracker`
+- best-by lots — list report — has: `universal.composed.bestByLots`
+
+Models: uses `business.shipment`; missing `container`, `best-by`.
+
+### +eggGrading
+Eggs graded by size from each farm and the pallets packed.
+Users: eggGrader.
+
+Screens:
+- grading results — analytical list — has: `universal.composed.eggGradeResults`
+- pallet pack — document view — has: `universal.composed.eggPalletPack`
+
+Models: uses `business.inventory`; missing `grade`, `pallet`.
+
+### +jewelryMemo
+Pieces out on memo to stores and the line sheet.
+Users: jewelryWholesaler.
+
+Screens:
+- memo goods — list report — has: `universal.composed.memoGoods`
+- line sheet — document view — has: `universal.composed.jewelryLineSheet`
+
+Models: uses `business.order`; missing `memo`, `line`.
+
+### +ragSort
+Bales in the yard by grade and the sort line's output by station.
+Users: clothingGrader.
+
+Screens:
+- bale yard — document view — has: `universal.composed.baleYard`
+- sort stations — analytical list — has: `universal.composed.sortStations`
+
+Models: uses `business.inventory`; missing `grade`, `bale`.
+
+### +skateBuilds
+Complete setups built to order with deck, trucks and wheels.
+Users: skateShop.
+
+Screens:
+- setup builder — create and edit form — has: `universal.composed.skateSetupBuilder`
+
+Models: uses `business.order`; missing `deck`, `setup`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

@@ -223,6 +223,26 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | travelClinic | Travel health clinic | 621999 | soleProprietor smallBusiness | FIN BOOK +tripPrep | `industry.healthcare.encounter` | trip | P0 | not looked up | 3 |
 | rentalAssistance | Emergency rental assistance | 624229 | nonProfit | FIN DOCS +rentRelief | `common.party`, `business.payment` | application | P1 | not looked up | 3 |
 | jobTraining | Job training program | 624310 | nonProfit | FIN PEOPLE +jobPlacements | `common.party` | placement | P1 | not looked up | 3 |
+| mattressRecycler | Mattress recycler | 562920 | smallBusiness | FIN PEOPLE LOG +teardownLine | `business.inventory` | teardown, material | P1 | not looked up | 3 |
+| ewasteRecycler | Electronics recycler | 562920 | smallBusiness | FIN INV LOG DOCS +ewasteIntake | `business.inventory`, `common.compliance` | gaylord, commodity | P1 | not looked up | 3 |
+| greaseTrapPumping | Grease trap pumping | 562991 | smallBusiness | FIN FIELD LOG +trapRoutes | `common.place`, `common.compliance` | trap, manifest | P1 | not looked up | 3 |
+| mosquitoService | Mosquito control service | 561710 | soleProprietor smallBusiness | FIN FIELD SUBS +yardSprays | `common.place`, `business.appointment` | yard, treatment | P0 | not looked up | 3 |
+| binCleaning | Trash bin cleaning | 561790 | soleProprietor smallBusiness | FIN FIELD SUBS +binWash | `business.appointment` | route, bin | P0 | not looked up | 3 |
+| fingerprinting | Fingerprinting service | 561990 | soleProprietor smallBusiness | FIN BOOK +printAppointments | `business.appointment`, `common.party` | appointment, submission | P0 | not looked up | 3 |
+| barberSchool | Barber school | 611511 | smallBusiness | FIN PEOPLE DOCS +barberHours | `common.party`, `common.compliance` | hours, clinic floor | P1 | not looked up | 3 |
+| groomingSchool | Dog grooming school | 611519 | soleProprietor smallBusiness | FIN PEOPLE BOOK +groomCourse | `common.party` | skill, dog | P0 | not looked up | 3 |
+| hvacSchool | HVAC trade school | 611519 | smallBusiness | FIN PEOPLE DOCS +hvacTraining | `common.party`, `common.compliance` | lab, certification | P1 | not looked up | 3 |
+| firearmsTraining | Firearms safety school | 611699 | soleProprietor smallBusiness | FIN BOOK DOCS +qualCourse | `common.party`, `common.compliance` | course, qualification | P0 | not looked up | 3 |
+| droneSchool | Drone pilot school | 611519 | soleProprietor smallBusiness | FIN BOOK PEOPLE +droneTraining | `common.party` | flight, maneuver | P0 | not looked up | 3 |
+| stemCenter | STEM learning center | 611699 | smallBusiness | FIN BOOK PEOPLE +stemSessions | `business.appointment`, `common.party` | session, robot | P1 | not looked up | 3 |
+| pediatricDentist | Pediatric dentist | 621210 | smallBusiness | FIN BOOK DOCS +kidsDental | `business.appointment`, `common.party` | chart, recall | P1 | not looked up | 3 |
+| naturopath | Naturopathic clinic | 621399 | soleProprietor smallBusiness | FIN BOOK DOCS +naturopathVisits | `business.appointment`, `common.party` | intake | P0 | not looked up | 3 |
+| ivHydration | IV hydration lounge | 621399 | soleProprietor smallBusiness | FIN BOOK POS +ivLounge | `business.appointment` | chair, session | P0 | not looked up | 3 |
+| hairRestoration | Hair restoration clinic | 621111 | smallBusiness | FIN BOOK DOCS +graftPlans | `business.appointment`, `common.party` | graft, zone | P1 | not looked up | 3 |
+| seniorRides | Volunteer senior ride program | 624120 | nonProfit | FIN PEOPLE BOOK +rideMatching | `business.appointment`, `common.party` | ride, driver | P0 | not looked up | 3 |
+| literacyCouncil | Literacy council | 624190 | nonProfit | FIN PEOPLE +tutorPairs | `common.party` | tutor, learner | P0 | not looked up | 3 |
+| advocateProgram | Court appointed advocate program | 624110 | nonProfit | FIN PEOPLE DOCS +advocateCases | `common.party`, `common.document` | case, visit | P1 | not looked up | 3 |
+| furnitureBank | Furniture bank | 624221 | nonProfit | FIN INV PEOPLE LOG +furnitureShowroom | `business.inventory`, `business.appointment` | donation, referral | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4434,6 +4454,201 @@ Screens:
 - placement board — kanban — has: `universal.composed.placementBoard`
 
 Models: uses `common.party`; missing `placement`.
+
+### +teardownLine
+Units torn down by station and the material out by kind.
+Users: mattressRecycler.
+
+Screens:
+- teardown stations — document view — has: `universal.composed.teardownStations`
+- material out — analytical list — has: `universal.composed.mattressMaterials`
+
+Models: uses `business.inventory`; missing `teardown`, `material`.
+
+### +ewasteIntake
+Gaylords received by client and the commodities sold.
+Users: ewasteRecycler.
+
+Screens:
+- gaylord intake — list report — has: `universal.composed.gaylordIntake`
+- commodity sales — analytical list — has: `universal.composed.commoditySales`
+
+Models: uses `business.inventory`; missing `gaylord`, `commodity`.
+
+### +trapRoutes
+Restaurants due for pumping and the manifest of each pump-out.
+Users: greaseTrapPumping.
+
+Screens:
+- pumping due — worklist — has: `universal.composed.trapsDue`
+- pump-out manifest — transaction entry — has: `universal.composed.pumpOutManifest`
+
+Models: uses `common.compliance`; missing `trap`, `manifest`.
+
+### +yardSprays
+Yards on this week's spray route and the treatment record.
+Users: mosquitoService.
+
+Screens:
+- spray route — map view — has: `universal.composed.yardSprayRoute`
+- treatment record — transaction entry — has: `universal.composed.barrierTreatment`
+
+Models: uses `business.appointment`; missing `yard`, `treatment`.
+
+### +binWash
+Bins washed by street on pickup day.
+Users: binCleaning.
+
+Screens:
+- wash route — list report — has: `universal.composed.binWashRoute`
+
+Models: uses `business.appointment`; missing `route`, `bin`.
+
+### +printAppointments
+Appointments by reason and the submissions awaiting results.
+Users: fingerprinting.
+
+Screens:
+- print appointments — calendar — has: `universal.composed.fingerprintAppointments`
+- submissions — list report — has: `universal.composed.printSubmissions`
+
+Models: uses `business.appointment`; missing `appointment`, `submission`.
+
+### +barberHours
+Each student's hours by subject toward licensing and the clinic floor chairs.
+Users: barberSchool.
+
+Screens:
+- student hours — analytical list — has: `universal.composed.barberStudentHours`
+- clinic floor — document view — has: `universal.composed.clinicFloorChairs`
+
+Models: uses `common.party`; missing `hours`, `clinic`, `floor`.
+
+### +groomCourse
+Each student's skill sign-offs and the practice dogs booked.
+Users: groomingSchool.
+
+Screens:
+- skill sign-offs — checklist — has: `universal.composed.groomSkillSignoffs`
+- practice dogs — calendar — has: `universal.composed.practiceDogs`
+
+Models: uses `common.party`; missing `skill`, `dog`.
+
+### +hvacTraining
+Lab stations by trainer unit and the certification exam results.
+Users: hvacSchool.
+
+Screens:
+- lab stations — document view — has: `universal.composed.hvacLabStations`
+- exam results — list report — has: `universal.composed.certExamResults`
+
+Models: uses `common.party`; missing `lab`, `certification`.
+
+### +qualCourse
+The qualification scores of a class.
+Users: firearmsTraining.
+
+Screens:
+- qualification scores — transaction entry — has: `universal.composed.qualificationScores`
+
+Models: uses `common.compliance`; missing `course`, `qualification`.
+
+### +droneTraining
+The practice field with its maneuver course and each student's logged flights.
+Users: droneSchool.
+
+Screens:
+- practice field — document view — has: `universal.composed.droneCourseField`
+- logged flights — list report — has: `universal.composed.studentFlightLog`
+
+Models: uses `common.party`; missing `flight`, `maneuver`.
+
+### +stemSessions
+The week's sessions by room and each team's robot build stages.
+Users: stemCenter.
+
+Screens:
+- session rooms — calendar — has: `universal.composed.stemSessionRooms`
+- robot builds — kanban — has: `universal.composed.robotBuilds`
+
+Models: uses `business.appointment`; missing `session`, `robot`.
+
+### +kidsDental
+A child's primary tooth chart and the recall list.
+Users: pediatricDentist.
+
+Screens:
+- primary tooth chart — document view — has: `universal.composed.primaryToothChart`
+- recall list — worklist — has: `universal.composed.dentalRecalls`
+
+Models: uses `common.party`; missing `chart`, `recall`.
+
+### +naturopathVisits
+A new patient's intake.
+Users: naturopath.
+
+Screens:
+- patient intake — create and edit form — has: `universal.composed.naturopathIntake`
+
+Models: uses `common.party`; missing `intake`.
+
+### +ivLounge
+Chairs in the lounge by session.
+Users: ivHydration.
+
+Screens:
+- lounge chairs — document view — has: `universal.composed.loungeChairs`
+
+Models: uses `business.appointment`; missing `chair`, `session`.
+
+### +graftPlans
+The graft plan by scalp zone and the follow-up visits.
+Users: hairRestoration.
+
+Screens:
+- graft zones — document view — has: `universal.composed.graftZones`
+- follow-up visits — calendar — has: `universal.composed.graftFollowUps`
+
+Models: uses `common.party`; missing `graft`, `zone`.
+
+### +rideMatching
+Ride requests matched to volunteer drivers.
+Users: seniorRides.
+
+Screens:
+- ride matching — worklist — has: `universal.composed.volunteerRideMatching`
+
+Models: uses `business.appointment`; missing `ride`, `driver`.
+
+### +tutorPairs
+Tutor and learner pairs with hours and the reading level gains.
+Users: literacyCouncil.
+
+Screens:
+- tutor pairs — list report — has: `universal.composed.literacyTutorPairs`
+- level gains — analytical list — has: `universal.composed.readingLevelGains`
+
+Models: uses `common.party`; missing `tutor`, `learner`.
+
+### +advocateCases
+Cases by advocate with visits due and the court dates.
+Users: advocateProgram.
+
+Screens:
+- advocate caseload — worklist — has: `universal.composed.advocateCaseload`
+- court dates — calendar — has: `universal.composed.hearingDates`
+
+Models: uses `common.party`; missing `case`, `visit`.
+
+### +furnitureShowroom
+The warehouse floor by item kind and client appointments by referral.
+Users: furnitureBank.
+
+Screens:
+- warehouse floor — document view — has: `universal.composed.furnitureFloor`
+- client appointments — calendar — has: `universal.composed.furnitureAppointments`
+
+Models: uses `business.inventory`; missing `donation`, `referral`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

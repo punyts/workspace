@@ -204,6 +204,26 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | arboristConsultant | Consulting arborist | 541690 | soleProprietor smallBusiness | FIN FIELD DOCS +treeInventories | `common.place`, `common.document` | tree | P0 | not looked up | 3 |
 | usabilityLab | Usability testing lab | 541910 | smallBusiness | FIN BOOK +usabilityStudies | `common.document` | task | P1 | not looked up | 3 |
 | sportsAgent | Sports agency | 711410 | smallBusiness | FIN CRM DOCS +athleteContracts | `common.agreement`, `common.party` | contract | P1 | not looked up | 3 |
+| boardGamePublisher | Board game publisher | 513199 | smallBusiness | FIN INV CRM +gameProduction | `business.product`, `common.media` | component, print run | P1 | not looked up | 3 |
+| musicLibrary | Production music library | 512230 | smallBusiness | FIN DOCS CRM +cueLicensing | `common.media`, `common.agreement` | cue, license | P1 | not looked up | 3 |
+| scanningBureau | Document scanning bureau | 518210 | smallBusiness | FIN PEOPLE DOCS +scanJobs | `common.document`, `business.order` | batch, pages | P1 | not looked up | 3 |
+| taxLienInvestor | Tax lien investor | 523999 | smallBusiness | FIN DOCS +lienBook | `common.place`, `business.payment` | lien, redemption | P1 | not looked up | 3 |
+| fixFlipLender | Hard money lender | 522292 | smallBusiness | FIN DOCS CRM +fixFlipLoans | `common.agreement`, `common.place` | draw, loan to value | P1 | not looked up | 3 |
+| rentToOwn | Rent-to-own store | 532310 | smallBusiness | FIN INV POS CRM +leaseAccounts | `common.agreement`, `business.payment` | payment, pickup | P1 | not looked up | 3 |
+| rvStorage | RV and boat storage lot | 531130 | soleProprietor smallBusiness | FIN BOOK SUBS +storageLot | `common.place`, `common.agreement` | space, gate | P0 | not looked up | 3 |
+| bounceHouseRental | Bounce house rental | 532284 | soleProprietor smallBusiness | FIN BOOK ASSET +bounceBookings | `common.asset`, `business.appointment` | delivery, setup | P0 | not looked up | 3 |
+| bikeRental | Bike rental shop | 532284 | smallBusiness | FIN POS ASSET +bikeFleet | `common.asset` | fleet, return | P0 | not looked up | 3 |
+| huntingLeaseBroker | Hunting lease broker | 531210 | soleProprietor smallBusiness | FIN DOCS CRM +leaseTracts | `common.place`, `common.agreement` | tract, lease | P0 | not looked up | 3 |
+| injuryPractice | Personal injury practice | 541110 | smallBusiness | FIN DOCS CRM +injuryClaims | `business.support`, `common.document` | treatment, specials | P1 | not looked up | 3 |
+| elderLaw | Elder law practice | 541110 | soleProprietor smallBusiness | FIN DOCS +elderPlans | `common.party`, `common.document` | look-back, benefits | P0 | not looked up | 3 |
+| modelMaker | Architectural model maker | 541490 | soleProprietor smallBusiness | FIN CRM +modelBuilds | `business.order` | scale, part | P0 | not looked up | 3 |
+| forensicEngineer | Forensic engineer | 541330 | smallBusiness | FIN DOCS PEOPLE +failureCases | `business.support`, `common.document` | site, evidence | P1 | not looked up | 3 |
+| wetlandConsultant | Wetland delineation consultant | 541620 | soleProprietor smallBusiness | FIN DOCS FIELD +wetlandDelineation | `common.place`, `common.compliance` | plot, boundary | P0 | not looked up | 3 |
+| archaeologyFirm | Archaeology consulting firm | 541720 | smallBusiness | FIN PEOPLE DOCS FIELD +surveyPits | `common.place`, `common.compliance` | test pit, artifact | P1 | not looked up | 3 |
+| reserveStudy | Reserve study firm | 541219 | soleProprietor smallBusiness | FIN DOCS +reservePlans | `common.asset`, `business.payment` | component, funding | P0 | not looked up | 3 |
+| costSegregation | Cost segregation firm | 541219 | smallBusiness | FIN DOCS +costSegStudies | `common.asset` | class, life | P1 | not looked up | 3 |
+| waterLab | Water testing lab | 541380 | smallBusiness | FIN DOCS PEOPLE +waterSamples | `common.compliance`, `business.order` | sample, analyte | P1 | not looked up | 3 |
+| mobileVet | Mobile veterinarian | 541940 | soleProprietor smallBusiness | FIN BOOK FIELD +houseCalls | `business.appointment`, `common.party` | route, visit | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -4411,6 +4431,204 @@ Screens:
 - client contracts — list report — has: `universal.composed.clientContracts`
 
 Models: uses `common.agreement`; missing `contract`.
+
+### +gameProduction
+The component sheet of a game and the print run by factory stage.
+Users: boardGamePublisher.
+
+Screens:
+- component sheet — document view — has: `universal.composed.gameComponentSheet`
+- print run — kanban — has: `universal.composed.gamePrintRun`
+
+Models: uses `business.product`; missing `component`, `print`, `run`.
+
+### +cueLicensing
+Cues by mood and tempo and the licenses issued.
+Users: musicLibrary.
+
+Screens:
+- cue browser — list report — has: `universal.composed.cueBrowser`
+- sync licenses — list report — has: `universal.composed.syncLicenses`
+
+Models: uses `common.media`; missing `cue`, `license`.
+
+### +scanJobs
+Client boxes through prep, scan and QC and the pages scanned by day.
+Users: scanningBureau.
+
+Screens:
+- scan batches — kanban — has: `universal.composed.scanBatches`
+- page counts — analytical list — has: `universal.composed.scanPageCounts`
+
+Models: uses `business.order`; missing `batch`, `pages`.
+
+### +lienBook
+Liens bought by parcel with rate and the redemptions by month.
+Users: taxLienInvestor.
+
+Screens:
+- lien book — list report — has: `universal.composed.lienBook`
+- redemptions — analytical list — has: `universal.composed.lienRedemptions`
+
+Models: uses `business.payment`; missing `lien`, `redemption`.
+
+### +fixFlipLoans
+Loans by property with loan to value and the rehab draws.
+Users: fixFlipLender.
+
+Screens:
+- loan book — list report — has: `universal.composed.hardMoneyLoans`
+- rehab draws — list report — has: `universal.composed.rehabDraws`
+
+Models: uses `common.agreement`; missing `draw`, `loan`, `to`, `value`.
+
+### +leaseAccounts
+Agreements with payments due this week.
+Users: rentToOwn.
+
+Screens:
+- payments due — worklist — has: `universal.composed.rtoPaymentsDue`
+
+Models: uses `common.agreement`; missing `payment`, `pickup`.
+
+### +storageLot
+Spaces on the lot by length and the gate log.
+Users: rvStorage.
+
+Screens:
+- space map — map view — has: `universal.composed.rvSpaceMap`
+- gate log — list report — has: `universal.composed.gateLog`
+
+Models: uses `common.place`; missing `space`, `gate`.
+
+### +bounceBookings
+The weekend's deliveries by unit and the setup checklist.
+Users: bounceHouseRental.
+
+Screens:
+- weekend deliveries — calendar — has: `universal.composed.inflatableDeliveries`
+- setup checklist — checklist — has: `universal.composed.inflatableSetup`
+
+Models: uses `business.appointment`; missing `delivery`, `setup`.
+
+### +bikeFleet
+Bikes out by size and the return check of each bike.
+Users: bikeRental.
+
+Screens:
+- bikes out — overview — has: `universal.composed.bikesOut`
+- return check — transaction entry — has: `universal.composed.bikeReturnCheck`
+
+Models: uses `common.asset`; missing `fleet`, `return`.
+
+### +leaseTracts
+A tract with its stands and boundaries and the leases by season.
+Users: huntingLeaseBroker.
+
+Screens:
+- tract map — map view — has: `universal.composed.huntingTractMap`
+- season leases — list report — has: `universal.composed.huntingSeasonLeases`
+
+Models: uses `common.place`; missing `tract`, `lease`.
+
+### +injuryClaims
+A client's treatment timeline and the medical specials.
+Users: injuryPractice.
+
+Screens:
+- treatment timeline — calendar — has: `universal.composed.treatmentTimeline`
+- medical specials — list report — has: `universal.composed.medicalSpecials`
+
+Models: uses `common.document`; missing `treatment`, `specials`.
+
+### +elderPlans
+The asset transfer look-back of a client and the benefits checklist.
+Users: elderLaw.
+
+Screens:
+- look-back — list report — has: `universal.composed.transferLookBack`
+- benefits checklist — checklist — has: `universal.composed.benefitsChecklist`
+
+Models: uses `common.document`; missing `look-back`, `benefits`.
+
+### +modelBuilds
+The site base of a model at scale and the build list by part.
+Users: modelMaker.
+
+Screens:
+- model base — document view — has: `universal.composed.modelSiteBase`
+- model parts — list report — has: `universal.composed.modelParts`
+
+Models: uses `business.order`; missing `scale`, `part`.
+
+### +failureCases
+The site sketch of a failure with evidence tags and the evidence log.
+Users: forensicEngineer.
+
+Screens:
+- site sketch — document view — has: `universal.composed.failureSiteSketch`
+- evidence log — list report — has: `universal.composed.failureEvidenceLog`
+
+Models: uses `common.document`; missing `site`, `evidence`.
+
+### +wetlandDelineation
+Sample plots and the flagged boundary on a parcel and each plot's data form.
+Users: wetlandConsultant.
+
+Screens:
+- delineation map — map view — has: `universal.composed.delineationMap`
+- plot data form — create and edit form — has: `universal.composed.wetlandPlotForm`
+
+Models: uses `common.compliance`; missing `plot`, `boundary`.
+
+### +surveyPits
+Shovel test pits on a grid and the artifact catalog.
+Users: archaeologyFirm.
+
+Screens:
+- test pit grid — map view — has: `universal.composed.testPitGrid`
+- artifact catalog — list report — has: `universal.composed.artifactCatalog`
+
+Models: uses `common.compliance`; missing `test`, `pit`, `artifact`.
+
+### +reservePlans
+Components with life and cost and the funding plan over thirty years.
+Users: reserveStudy.
+
+Screens:
+- component inventory — list report — has: `universal.composed.reserveComponents`
+- funding plan — analytical list — has: `universal.composed.reserveFundingPlan`
+
+Models: uses `common.asset`; missing `component`, `funding`.
+
+### +costSegStudies
+A building's costs split by recovery class.
+Users: costSegregation.
+
+Screens:
+- class split — analytical list — has: `universal.composed.recoveryClassSplit`
+
+Models: uses `common.asset`; missing `class`, `life`.
+
+### +waterSamples
+Samples received with chain of custody and results against limits.
+Users: waterLab.
+
+Screens:
+- sample receiving — list report — has: `universal.composed.sampleReceiving`
+- results against limits — analytical list — has: `universal.composed.analyteResults`
+
+Models: uses `common.compliance`; missing `sample`, `analyte`.
+
+### +houseCalls
+The day's house calls on a map and the visit record.
+Users: mobileVet.
+
+Screens:
+- house call route — map view — has: `universal.composed.houseCallRoute`
+- visit record — create and edit form — has: `universal.composed.vetVisitRecord`
+
+Models: uses `business.appointment`; missing `route`, `visit`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in
