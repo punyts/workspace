@@ -56,6 +56,13 @@ finance), `office` (Office and communication), `education` (Education and school
 adds shapes to infographic, pictogram, medical, devices, transport, food, nature, buildings, geometry and safety:
 331 shapes in 23 notations here, 841 in the org.
 
+Asked for on 2026-12-14: "Let's do another pass for each shape category and add more if possible", for clip art and
+diagrams, about five new shapes each (owner). The third round traces clip art from Pinhead (CC0) and Twemoji (CC-BY
+4.0) as path data in the source's box, placed by `centre` in `trace.mjs`, each file's header naming its icons and
+stateui-2d's `NOTICE` the Twemoji ones: people, animals and sports are redrawn whole, the other clip art notations
+gain five or more traced shapes and keep their drawings unless weak. The diagram notations gain the standard symbols
+they lacked. The org holds 1091 shapes.
+
 The showcase board (`shape-showcase-board.md`) draws them in the clip art, infographics and subjects, layouts and
 work, and maps and pastimes columns.
 

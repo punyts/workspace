@@ -32,8 +32,9 @@ the old selection rules are gone.
 **The drawing controls** are the app's second screen, as they were in the software showcase, with a header of the
 scheme select and a link back to the board.
 
-**Limits.** The board's document holds 841 composed shape trees (6504 nodes) and about 1700 nodes of its own: 8600,
-under `MAX_NODES`, now 10000 (stateui-app `limits.ts`). Assembled, it is 1.9 MB, under the runtime's 3 MiB `load`
+**Limits.** The board's document holds 1091 composed shape trees (about 8100 nodes) and about 2600 nodes of its own:
+over 10000, so `MAX_NODES` (stateui-app `limits.ts`) is 20000 (owner, 2026-12-14: "Raise the node limit", over
+splitting the board in two). Assembled, it is about 2.5 MB, under the runtime's 3 MiB `load`
 message: the assembler no longer copies a composed part's `exposes` into the document (they are checked when the part
 is written, and nothing at run time reads them), which had made it 3.8 MB.
 
