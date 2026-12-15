@@ -160,6 +160,26 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | goKartTrack | Go-kart track | 713990 | smallBusiness | FIN POS CRM PEOPLE +kartHeats | `business.appointment` | heat, kart | P0 | not looked up | 3 |
 | arcade | Pinball and arcade bar | 713120 | smallBusiness | FIN POS PEOPLE ASSET +machineMeters | `common.asset` | machine, meter | P0 | not looked up | 3 |
 | horseBoarding | Horse boarding stable | 713990 | smallBusiness | FIN CRM PEOPLE +stallBoard | `personal.pets`, `common.place` | stall, feed | P0 | not looked up | 3 |
+| dogDaycare | Dog daycare | 812910 | smallBusiness | FIN BOOK POS +dogPlaygroups | `personal.pets`, `business.appointment` | playgroup, vaccine | P0 | not looked up | 3 |
+| cigarLounge | Cigar lounge | 722410 | smallBusiness | FIN POS INV SUBS +humidorLockers | `common.membership`, `business.inventory` | locker, humidor | P0 | not looked up | 3 |
+| brewpub | Brewpub | 722511 | smallBusiness | FIN POS INV PEOPLE +brewpubTaps | `business.product`, `industry.retail.pointOfSale` | tap, vessel | P0 | not looked up | 3 |
+| sailingSchool | Sailing school | 611620 | smallBusiness | FIN BOOK ASSET +sailingLessons | `industry.education.student`, `common.asset` | level, checkout | P0 | not looked up | 3 |
+| discGolf | Disc golf course | 713990 | nonProfit | FIN POS +discLeagues | `common.place`, `common.event` | hole, league | P0 | not looked up | 3 |
+| racquetClub | Racquet club | 713940 | smallBusiness | FIN BOOK SUBS +courtBookings | `business.appointment`, `common.membership` | court, ladder | P0 | not looked up | 3 |
+| laserTag | Laser tag arena | 713990 | smallBusiness | FIN POS BOOK +laserMissions | `common.event`, `common.place` | arena, score | P0 | not looked up | 3 |
+| hauntedAttraction | Haunted attraction | 713990 | smallBusiness | FIN POS PEOPLE +hauntNights | `common.event`, `common.place` | zone, actor | P0 | not looked up | 3 |
+| botanicalGarden | Botanical garden | 712130 | nonProfit | FIN POS SUBS PEOPLE +livingCollections | `common.place`, `common.asset` | bed, accession | P1 | not looked up | 3 |
+| natureCenter | Nature center | 712190 | nonProfit | FIN BOOK PEOPLE +trailPrograms | `common.place`, `common.event` | trail, program | P0 | not looked up | 3 |
+| fairgrounds | County fair and fairgrounds | 711310 | nonProfit | FIN POS PEOPLE +fairWeek | `common.event`, `common.place` | entry, midway | P1 | not looked up | 3 |
+| massageStudio | Massage studio | 812199 | smallBusiness | FIN BOOK POS +massageBookings | `business.appointment`, `industry.healthcare.patient` | body, note | P0 | not looked up | 3 |
+| carAudio | Car audio installer | 811198 | smallBusiness | FIN POS INV BOOK +audioInstalls | `business.order`, `business.support` | wiring, authorization | P0 | not looked up | 3 |
+| instrumentRepair | Musical instrument repair | 811490 | soleProprietor smallBusiness | FIN POS +instrumentBench | `business.support`, `business.order` | tag, setup | P0 | not looked up | 3 |
+| countyRecorder | County recorder | 921190 | government | FIN DOCS +recordings | `common.document`, `industry.legal.filing` | recording, index | P1 | not looked up | 3 |
+| weightsMeasures | Weights and measures office | 926150 | government | FIN DOCS FIELD +deviceInspections | `common.compliance`, `common.asset` | scale, citation | P1 | not looked up | 3 |
+| codeEnforcement | Code enforcement office | 921190 | government | FIN DOCS FIELD +codeCases | `common.compliance`, `common.place` | complaint, letter | P1 | not looked up | 3 |
+| emergencyManagement | Emergency management office | 922190 | government | FIN DOCS PEOPLE +eocActivations | `common.event`, `common.asset` | request, shelter | P2 | not looked up | 3 |
+| mosquitoControl | Mosquito control district | 926140 | government | FIN FIELD ASSET +sprayRuns | `common.place`, `common.compliance` | trap, spray | P1 | not looked up | 3 |
+| publicDefender | Public defender office | 922130 | government | FIN DOCS PEOPLE +defenderCaseload | `industry.legal.filing`, `common.party` | case, deadline | P2 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3583,6 +3603,206 @@ Screens:
 - board billing — list report — pattern: list report
 
 Models: uses `personal.pets`; missing `stall`, `feed`.
+
+### +dogPlaygroups
+Dogs in each playgroup today and the vaccines on file.
+Users: dogDaycare.
+
+Screens:
+- playgroup board — overview — has: `universal.composed.playgroupBoard`
+- vaccine certificates — list report — has: `universal.composed.vaccineCertificate`
+
+Models: uses `personal.pets`; missing `playgroup`, `vaccine`.
+
+### +humidorLockers
+Member lockers in the humidor and the cigars in stock.
+Users: cigarLounge.
+
+Screens:
+- locker map — document view — has: `universal.composed.lockerMap`
+- humidor inventory — list report — has: `universal.composed.humidorInventory`
+
+Models: uses `common.membership`; missing `locker`, `humidor`.
+
+### +brewpubTaps
+The tap board by line and keg level and the vessels behind it.
+Users: brewpub.
+
+Screens:
+- tap board — overview — has: `universal.composed.tapBoard`
+- fermenting vessels — overview — has: `universal.composed.fermentVessels`
+
+Models: uses `business.product`; missing `tap`, `vessel`.
+
+### +sailingLessons
+Each student's sailing levels and the checkout of a boat.
+Users: sailingSchool.
+
+Screens:
+- sailing levels — list report — has: `universal.composed.sailingLevels`
+- boat checkout — checklist — has: `universal.composed.yachtCheckout`
+
+Models: uses `industry.education.student`; missing `level`, `checkout`.
+
+### +discLeagues
+The course map with tees and baskets and weekly league scores.
+Users: discGolf.
+
+Screens:
+- course map — map view — has: `universal.composed.discCourseMap`
+- league scores — list report — has: `universal.composed.leagueScores`
+
+Models: uses `common.place`; missing `hole`, `league`.
+
+### +courtBookings
+Courts by hour and the members' challenge ladder.
+Users: racquetClub.
+
+Screens:
+- court grid — calendar — has: `universal.composed.courtGrid`
+- challenge ladder — list report — has: `universal.composed.challengeLadder`
+
+Models: uses `business.appointment`; missing `court`, `ladder`.
+
+### +laserMissions
+The arena map with bases and the scores of each mission.
+Users: laserTag.
+
+Screens:
+- arena map — document view — has: `universal.composed.arenaMap`
+- mission scores — list report — has: `universal.composed.missionScores`
+
+Models: uses `common.event`; missing `arena`, `score`.
+
+### +hauntNights
+The route through the scare zones and the actors' call sheet.
+Users: hauntedAttraction.
+
+Screens:
+- scare zones — document view — has: `universal.composed.scareZones`
+- actor call sheet — list report — has: `universal.composed.callSheet`
+
+Models: uses `common.event`; missing `zone`, `actor`.
+
+### +livingCollections
+Accessions planted by bed and the tree inventory.
+Users: botanicalGarden.
+
+Screens:
+- bed plantings — map view — has: `universal.composed.bedPlantings`
+- tree inventory — list report — has: `universal.composed.treeInventory`
+
+Models: uses `common.place`; missing `bed`, `accession`.
+
+### +trailPrograms
+The trail map with stations and the roster of each program.
+Users: natureCenter.
+
+Screens:
+- trail map — map view — has: `universal.composed.trailMap`
+- program roster — list report — has: `universal.composed.programRoster`
+
+Models: uses `common.event`; missing `trail`, `program`.
+
+### +fairWeek
+Exhibit entries by class and the midway map with rides and vendors.
+Users: fairgrounds.
+
+Screens:
+- exhibit entries — list report — has: `universal.composed.exhibitEntries`
+- midway map — map view — has: `universal.composed.midwayMap`
+
+Models: uses `common.event`; missing `entry`, `midway`.
+
+### +massageBookings
+Areas to work and avoid on a body chart and the session note.
+Users: massageStudio.
+
+Screens:
+- body chart — document view — has: `universal.composed.bodyChart`
+- session note — create and edit form — has: `universal.composed.soapBodyNote`
+
+Models: uses `business.appointment`; missing `body`, `note`.
+
+### +audioInstalls
+The wiring diagram of an install and the customer's authorization.
+Users: carAudio.
+
+Screens:
+- wiring diagram — document view — has: `universal.composed.audioWiring`
+- repair authorization — create and edit form — has: `universal.composed.repairAuthorizations`
+
+Models: uses `business.order`; missing `wiring`, `authorization`.
+
+### +instrumentBench
+Repair tags on the bench and the setup sheet of each instrument.
+Users: instrumentRepair.
+
+Screens:
+- repair tags — list report — has: `universal.composed.repairTags`
+- setup sheet — document view — has: `universal.composed.setupSheet`
+
+Models: uses `business.support`; missing `tag`, `setup`.
+
+### +recordings
+Documents waiting to record and the grantor and grantee index.
+Users: countyRecorder.
+
+Screens:
+- recording queue — worklist — has: `universal.composed.recordingQueue`
+- grantor and grantee index — list report — has: `universal.composed.indexBook`
+
+Models: uses `common.document`; missing `recording`, `index`.
+
+### +deviceInspections
+Scale tests by device and the citations written.
+Users: weightsMeasures.
+
+Screens:
+- scale tests — transaction entry — has: `universal.composed.scaleTests`
+- citations — list report — has: `universal.composed.inspectionCitations`
+
+Models: uses `common.compliance`; missing `scale`, `citation`.
+
+### +codeCases
+Complaints on the map by status and the violation letters sent.
+Users: codeEnforcement.
+
+Screens:
+- complaint map — map view — has: `universal.composed.complaintMap`
+- violation letters — list report — has: `universal.composed.violationLetters`
+
+Models: uses `common.compliance`; missing `complaint`, `letter`.
+
+### +eocActivations
+Resource requests during an activation and shelter beds open.
+Users: emergencyManagement.
+
+Screens:
+- resource requests — worklist — has: `universal.composed.resourceRequests`
+- shelter beds — overview — has: `universal.composed.shelterBeds`
+
+Models: uses `common.event`; missing `request`, `shelter`.
+
+### +sprayRuns
+Trap counts by week and the spray zones on the map.
+Users: mosquitoControl.
+
+Screens:
+- trap counts — analytical list — has: `universal.composed.trapCounts`
+- spray zones — map view — has: `universal.composed.sprayZones`
+
+Models: uses `common.place`; missing `trap`, `spray`.
+
+### +defenderCaseload
+Each attorney's caseload and the court deadlines.
+Users: publicDefender.
+
+Screens:
+- caseload board — list report — has: `universal.composed.caseloadBoard`
+- court deadlines — calendar — has: `universal.composed.courtDeadlines`
+
+Models: uses `industry.legal.filing`; missing `case`, `deadline`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

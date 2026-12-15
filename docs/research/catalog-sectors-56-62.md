@@ -143,6 +143,26 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | lactationConsultant | Lactation consultant | 621399 | soleProprietor | FIN CRM BOOK DOCS +lactation | `industry.healthcare.patient` | feeding, weight | P1 | not looked up | 3 |
 | occupationalTherapy | Occupational therapy practice | 621340 | smallBusiness | FIN CRM BOOK DOCS +otGoals | `industry.healthcare.patient` | goal, attainment | P2 | not looked up | 3 |
 | dumpsterRental | Roll-off dumpster rental | 562111 | smallBusiness | FIN CRM ASSET LOG +dumpsterSwaps | `common.asset`, `business.shipment` | container, swap | P0 | not looked up | 3 |
+| moldRemediation | Mold remediation contractor | 562910 | smallBusiness | FIN FIELD DOCS +moldJobs | `common.compliance`, `common.place` | containment, clearance | P1 | not looked up | 3 |
+| asbestosAbatement | Asbestos abatement contractor | 562910 | smallBusiness | FIN FIELD DOCS PEOPLE +abatementJobs | `common.compliance`, `business.workEffort` | air, waste | P1 | not looked up | 3 |
+| traumaCleanup | Trauma scene cleanup | 561790 | smallBusiness | FIN FIELD DOCS +sceneJobs | `business.workEffort`, `common.compliance` | scene, waste | P1 | not looked up | 3 |
+| professionalGuardian | Professional guardian | 624190 | soleProprietor smallBusiness | FIN DOCS +wardCare | `common.party`, `business.payment` | accounting, visit | P1 | not looked up | 3 |
+| aslInterpreting | Sign language interpreting agency | 541930 | smallBusiness | FIN PEOPLE BOOK +aslAssignments | `business.appointment`, `common.party` | assignment, certification | P1 | not looked up | 3 |
+| respiteCare | Respite care provider | 624120 | nonProfit | FIN PEOPLE BOOK +respiteStays | `business.appointment`, `industry.healthcare.patient` | stay, care | P1 | not looked up | 3 |
+| supervisedVisitation | Supervised visitation center | 624190 | nonProfit | FIN PEOPLE BOOK DOCS +familyVisits | `common.party`, `business.appointment` | visit, observation | P1 | not looked up | 3 |
+| orthoPractice | Orthopedic practice | 621111 | smallBusiness | FIN BOOK PEOPLE DOCS +orthoClinic | `industry.healthcare.patient`, `industry.healthcare.encounter` | motion, injection | P2 | not looked up | 3 |
+| equineVet | Equine veterinarian | 541940 | soleProprietor smallBusiness | FIN BOOK INV +farmCalls | `personal.pets`, `industry.healthcare.encounter` | lameness, coggins | P1 | not looked up | 3 |
+| diabetesEducation | Diabetes education program | 621999 | smallBusiness | FIN BOOK PEOPLE +glucoseClasses | `industry.healthcare.patient`, `industry.education.student` | glucose, class | P1 | not looked up | 3 |
+| radiationOncology | Radiation oncology center | 621111 | smallBusiness | FIN BOOK PEOPLE DOCS +treatmentCourses | `industry.healthcare.patient`, `industry.healthcare.encounter` | fraction, simulation | P2 | not looked up | 3 |
+| cordBloodBank | Cord blood bank | 621991 | smallBusiness | FIN INV CRM DOCS +cordUnits | `business.inventory`, `common.compliance` | kit, dewar | P2 | not looked up | 3 |
+| weightClinic | Medical weight loss clinic | 621399 | smallBusiness | FIN BOOK POS +weightPrograms | `industry.healthcare.patient`, `industry.healthcare.encounter` | composition, visit | P1 | not looked up | 3 |
+| concussionClinic | Concussion clinic | 621340 | smallBusiness | FIN BOOK DOCS +concussionCare | `industry.healthcare.patient`, `industry.healthcare.encounter` | symptom, return | P1 | not looked up | 3 |
+| mobileXray | Mobile X-ray service | 621512 | smallBusiness | FIN PEOPLE ASSET +portableExams | `industry.healthcare.encounter`, `business.workEffort` | request, route | P1 | not looked up | 3 |
+| adultEducation | Adult education center | 611710 | nonProfit | FIN PEOPLE BOOK +gedClasses | `industry.education.student`, `business.appointment` | readiness, hours | P1 | not looked up | 3 |
+| montessoriSchool | Montessori school | 611110 | smallBusiness | FIN PEOPLE BOOK +classroomWork | `industry.education.student` | lesson, report | P1 | not looked up | 3 |
+| bartendingSchool | Bartending school | 611519 | soleProprietor smallBusiness | FIN BOOK +mixologyClasses | `industry.education.student` | practical, test | P0 | not looked up | 3 |
+| amtSchool | Aviation maintenance school | 611512 | smallBusiness | FIN PEOPLE DOCS +amtHours | `industry.education.student`, `common.compliance` | signoff, hours | P1 | not looked up | 3 |
+| graffitiRemoval | Graffiti removal service | 561790 | smallBusiness | FIN FIELD +graffitiCalls | `business.workEffort`, `common.place` | report, photo | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3594,6 +3614,205 @@ Screens:
 - dump tickets — list report — has: `universal.composed.scaleTicket`
 
 Models: uses `common.asset`; missing `container`, `swap`.
+
+### +moldJobs
+The containment drawn on the floor plan and clearance tests by room.
+Users: moldRemediation.
+
+Screens:
+- containment plan — document view — has: `universal.composed.containmentPlan`
+- clearance tests — list report — has: `universal.composed.clearanceTests`
+
+Models: uses `common.compliance`; missing `containment`, `clearance`.
+
+### +abatementJobs
+Air samples during and after the work and the waste manifest.
+Users: asbestosAbatement.
+
+Screens:
+- air samples — list report — has: `universal.composed.airSamples`
+- waste manifest — document view — has: `universal.composed.wasteManifest`
+
+Models: uses `common.compliance`; missing `air`, `waste`.
+
+### +sceneJobs
+The work order of a scene and the medical waste it produced.
+Users: traumaCleanup.
+
+Screens:
+- scene work order — document view — has: `universal.composed.sceneWorkOrder`
+- waste manifest — document view — has: `universal.composed.wasteManifest`
+
+Models: uses `business.workEffort`; missing `scene`, `waste`.
+
+### +wardCare
+The court accounting for each ward and visits made.
+Users: professionalGuardian.
+
+Screens:
+- ward accounting — document view — has: `universal.composed.wardAccounting`
+- visits — list report — has: `universal.composed.fieldVisits`
+
+Models: uses `common.party`; missing `accounting`, `visit`.
+
+### +aslAssignments
+Assignments by interpreter and day and the certifications each holds.
+Users: aslInterpreting.
+
+Screens:
+- interpreter assignments — calendar — has: `universal.composed.interpreterAssignments`
+- interpreter certifications — list report — has: `universal.composed.interpreterCerts`
+
+Models: uses `business.appointment`; missing `assignment`, `certification`.
+
+### +respiteStays
+Respite stays booked by bed and the care tasks of each guest.
+Users: respiteCare.
+
+Screens:
+- respite bookings — calendar — has: `universal.composed.respiteBookings`
+- care plan tasks — checklist — has: `universal.composed.carePlanTasks`
+
+Models: uses `business.appointment`; missing `stay`, `care`.
+
+### +familyVisits
+The observation of each visit for the court and the visit windows.
+Users: supervisedVisitation.
+
+Screens:
+- visit observation — create and edit form — has: `universal.composed.visitObservation`
+- visit windows — calendar — has: `universal.composed.visitWindows`
+
+Models: uses `common.party`; missing `visit`, `observation`.
+
+### +orthoClinic
+Range of motion by visit and the joint injections given.
+Users: orthoPractice.
+
+Screens:
+- range of motion — analytical list — has: `universal.composed.rangeOfMotion`
+- injection sites — document view — has: `universal.composed.injectionMap`
+
+Models: uses `industry.healthcare.patient`; missing `motion`, `injection`.
+
+### +farmCalls
+The lameness exam of a horse and Coggins tests by horse and expiry.
+Users: equineVet.
+
+Screens:
+- lameness exam — create and edit form — has: `universal.composed.lamenessExam`
+- Coggins tests — list report — has: `universal.composed.cogginsTests`
+
+Models: uses `personal.pets`; missing `lameness`, `coggins`.
+
+### +glucoseClasses
+Each participant's glucose log and the class sessions with attendance.
+Users: diabetesEducation.
+
+Screens:
+- glucose log — analytical list — has: `universal.composed.glucoseLog`
+- class sessions — list report — has: `universal.composed.classSessions`
+
+Models: uses `industry.healthcare.patient`; missing `glucose`, `class`.
+
+### +treatmentCourses
+The simulation order of a course and the fractions delivered.
+Users: radiationOncology.
+
+Screens:
+- simulation order — document view — has: `universal.composed.simulationOrder`
+- fractions delivered — list report — has: `universal.composed.fractionLog`
+
+Models: uses `industry.healthcare.patient`; missing `fraction`, `simulation`.
+
+### +cordUnits
+Collection kits sent to parents and units by position in the dewar.
+Users: cordBloodBank.
+
+Screens:
+- collection kits — list report — has: `universal.composed.collectionKits`
+- dewar map — document view — has: `universal.composed.dewarMap`
+
+Models: uses `business.inventory`; missing `kit`, `dewar`.
+
+### +weightPrograms
+Body composition by weigh-in over the program.
+Users: weightClinic.
+
+Screens:
+- body composition — analytical list — has: `universal.composed.bodyComposition`
+
+Models: uses `industry.healthcare.patient`; missing `composition`, `visit`.
+
+### +concussionCare
+Symptom scores by visit and the return-to-play steps.
+Users: concussionClinic.
+
+Screens:
+- symptom scores — analytical list — has: `universal.composed.symptomScores`
+- return to play — checklist — has: `universal.composed.returnToPlay`
+
+Models: uses `industry.healthcare.patient`; missing `symptom`, `return`.
+
+### +portableExams
+Exam requests from facilities and the tech's route between them.
+Users: mobileXray.
+
+Screens:
+- exam requests — worklist — has: `universal.composed.examRequests`
+- route — map view — has: `universal.composed.driverRoute`
+
+Models: uses `industry.healthcare.encounter`; missing `request`, `route`.
+
+### +gedClasses
+Test readiness by subject and each student's class hours.
+Users: adultEducation.
+
+Screens:
+- test readiness — analytical list — has: `universal.composed.testReadiness`
+- class hours — analytical list — has: `universal.composed.clockHours`
+
+Models: uses `industry.education.student`; missing `readiness`, `hours`.
+
+### +classroomWork
+Lessons presented to each child by area and the report card.
+Users: montessoriSchool.
+
+Screens:
+- lesson records — list report — has: `universal.composed.lessonRecords`
+- report card — document view — has: `universal.composed.reportCard`
+
+Models: uses `industry.education.student`; missing `lesson`, `report`.
+
+### +mixologyClasses
+The drink practical by recipe and the written skills test.
+Users: bartendingSchool.
+
+Screens:
+- drink practical — checklist — has: `universal.composed.drinkPractical`
+- skills test — create and edit form — has: `universal.composed.skillsTest`
+
+Models: uses `industry.education.student`; missing `practical`, `test`.
+
+### +amtHours
+Project sign-offs by subject and the hours each student has.
+Users: amtSchool.
+
+Screens:
+- project sign-offs — list report — has: `universal.composed.projectSignoffs`
+- student hours — analytical list — has: `universal.composed.clockHours`
+
+Models: uses `industry.education.student`; missing `signoff`, `hours`.
+
+### +graffitiCalls
+Graffiti reports on the map and before and after photos.
+Users: graffitiRemoval.
+
+Screens:
+- graffiti reports — map view — has: `universal.composed.graffitiReports`
+- photo points — list report — has: `universal.composed.photoPoints`
+
+Models: uses `business.workEffort`; missing `report`, `photo`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

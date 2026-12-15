@@ -155,6 +155,26 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | saddlery | Saddle maker | 316998 | soleProprietor | FIN INV CRM SHOP +saddleOrders | `business.order` | fit, tree | P0 | not looked up | 3 |
 | dockBuilder | Dock and seawall builder | 237990 | smallBusiness | FIN CRM FIELD DOCS +dockJobs | `business.pricing`, `common.compliance` | dock, permit | P0 | not looked up | 3 |
 | farrier | Farrier | 115210 | soleProprietor | FIN CRM BOOK +shoeingRounds | `personal.pets` | horse, shoeing | P0 | not looked up | 3 |
+| cranberryGrower | Cranberry grower | 111334 | smallBusiness | FIN PEOPLE ASSET +cranberryBog | `common.place`, `business.workEffort` | bed, harvest | P1 | not looked up | 3 |
+| hopFarm | Hop farm | 111998 | soleProprietor smallBusiness | FIN PEOPLE ASSET SHOP +hopYard | `common.place`, `business.product` | trellis, kiln | P1 | not looked up | 3 |
+| hydroponicGrower | Hydroponic leafy greens grower | 111419 | smallBusiness | FIN INV CRM LOG +greensTowers | `business.product`, `common.place` | tower, dosing | P1 | not looked up | 3 |
+| riceFarm | Rice farm | 111160 | smallBusiness | FIN ASSET PEOPLE +paddyFields | `common.place`, `business.workEffort` | flood, dryer | P1 | not looked up | 3 |
+| sheepRanch | Sheep ranch | 112410 | soleProprietor smallBusiness | FIN ASSET +lambingShed | `common.asset`, `business.product` | lambing, fleece | P0 | not looked up | 3 |
+| knifeMaker | Custom knife maker | 332215 | soleProprietor smallBusiness | FIN INV SHOP CRM +bladeOrders | `business.product`, `business.order` | blade, heatTreat | P0 | not looked up | 3 |
+| stainedGlassStudio | Stained glass studio | 327215 | soleProprietor smallBusiness | FIN INV CRM +glassPanels | `business.order`, `business.product` | cartoon, cut | P0 | not looked up | 3 |
+| bicycleFrameBuilder | Bicycle frame builder | 336991 | soleProprietor smallBusiness | FIN INV CRM +frameBuilds | `business.order`, `business.product` | geometry, fit | P0 | not looked up | 3 |
+| hotSauceMaker | Hot sauce maker | 311941 | soleProprietor smallBusiness | FIN INV SHOP +sauceBatches | `business.product`, `common.compliance` | ph, process | P1 | not looked up | 3 |
+| pastaMaker | Fresh pasta maker | 311824 | soleProprietor smallBusiness | FIN INV SHOP CRM +pastaRuns | `business.product`, `business.inventory` | drying, allergen | P0 | not looked up | 3 |
+| rugMaker | Hand-tufted rug maker | 314110 | soleProprietor smallBusiness | FIN INV CRM +rugOrders | `business.order`, `business.product` | design, yarn | P0 | not looked up | 3 |
+| leatherGoodsMaker | Leather goods maker | 316990 | soleProprietor smallBusiness | FIN INV SHOP +leatherCuts | `business.product`, `business.inventory` | hide, pattern | P0 | not looked up | 3 |
+| orthoticsLab | Orthotics lab | 339113 | smallBusiness | FIN INV CRM DOCS +orthoticOrders | `business.order`, `industry.healthcare.patient` | prescription, cast | P1 | not looked up | 3 |
+| bookBindery | Book bindery | 323120 | smallBusiness | FIN INV CRM +bindingJobs | `business.order`, `business.workEffort` | binding, job | P1 | not looked up | 3 |
+| modularHomePlant | Modular home plant | 321991 | smallBusiness | FIN INV BUY PEOPLE +modulePlant | `business.workEffort`, `business.product` | module, station | P2 | not looked up | 3 |
+| ornamentalIron | Ornamental iron shop | 332323 | smallBusiness | FIN INV FIELD +railingJobs | `business.order`, `business.product` | railing, install | P1 | not looked up | 3 |
+| cooperage | Barrel cooperage | 321920 | smallBusiness | FIN INV CRM LOG +barrelBuilds | `business.product`, `business.order` | barrel, toast | P1 | not looked up | 3 |
+| windFarmOperator | Wind farm operator | 221115 | smallBusiness | FIN ASSET PEOPLE DOCS +turbineFleet | `common.asset`, `common.place` | turbine, availability | P2 | not looked up | 3 |
+| waterproofingContractor | Basement waterproofing contractor | 238390 | smallBusiness | FIN FIELD CRM +basementJobs | `business.order`, `common.place` | drain, moisture | P1 | not looked up | 3 |
+| testAndBalance | Test and balance contractor | 238220 | smallBusiness | FIN FIELD DOCS +airBalance | `common.compliance`, `common.place` | airflow, diffuser | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3160,6 +3180,205 @@ Screens:
 - barn rounds — map view — has: `universal.composed.driverRoute`
 
 Models: uses `personal.pets`; missing `horse`, `shoeing`.
+
+### +cranberryBog
+The beds of the marsh on a map and the harvest of each bed by barrel.
+Users: cranberryGrower.
+
+Screens:
+- bog bed map — map view — has: `universal.composed.bogMap`
+- harvest by bed — list report — has: `universal.composed.bedHarvest`
+
+Models: uses `common.place`; missing `bed`, `harvest`.
+
+### +hopYard
+Varieties on the trellis rows and each kiln load dried to moisture.
+Users: hopFarm.
+
+Screens:
+- trellis rows — map view — has: `universal.composed.trellisMap`
+- kiln drying log — transaction entry — has: `universal.composed.kilnLog`
+
+Models: uses `business.product`; missing `trellis`, `kiln`.
+
+### +greensTowers
+Nutrient dosing by reservoir and the grow towers by crop and harvest day.
+Users: hydroponicGrower.
+
+Screens:
+- nutrient dosing — transaction entry — has: `universal.composed.nutrientDosing`
+- grow towers — overview — has: `universal.composed.towerGrid`
+
+Models: uses `business.product`; missing `tower`, `dosing`.
+
+### +paddyFields
+Flood depth by field and the dryer receipts of each load.
+Users: riceFarm.
+
+Screens:
+- flood levels by field — analytical list — has: `universal.composed.floodLevels`
+- dryer receipts — list report — has: `universal.composed.dryerReceipts`
+
+Models: uses `common.place`; missing `flood`, `dryer`.
+
+### +lambingShed
+Each ewe's lambing in the shed and the fleece of each shearing.
+Users: sheepRanch.
+
+Screens:
+- lambing record — transaction entry — has: `universal.composed.lambingRecord`
+- fleece records — list report — has: `universal.composed.fleeceRecords`
+
+Models: uses `common.asset`; missing `lambing`, `fleece`.
+
+### +bladeOrders
+The blade drawn to the order and the heat treat of each steel.
+Users: knifeMaker.
+
+Screens:
+- blade specification — document view — has: `universal.composed.bladeSpec`
+- heat treat log — transaction entry — has: `universal.composed.heatTreatLog`
+
+Models: uses `business.order`; missing `blade`, `heatTreat`.
+
+### +glassPanels
+The cartoon of each panel and the glass cut list by colour.
+Users: stainedGlassStudio.
+
+Screens:
+- panel cartoon — document view — has: `universal.composed.panelCartoon`
+- glass cut list — list report — has: `universal.composed.glassCutList`
+
+Models: uses `business.order`; missing `cartoon`, `cut`.
+
+### +frameBuilds
+The frame geometry drawn to the rider and the fit it came from.
+Users: bicycleFrameBuilder.
+
+Screens:
+- frame geometry — document view — has: `universal.composed.frameGeometry`
+- rider fit — create and edit form — has: `universal.composed.bikeFit`
+
+Models: uses `business.order`; missing `geometry`, `fit`.
+
+### +sauceBatches
+The pH of each batch and the scheduled process the label is filed under.
+Users: hotSauceMaker.
+
+Screens:
+- pH log — transaction entry — has: `universal.composed.phLog`
+- scheduled process — document view — has: `universal.composed.scheduledProcess`
+
+Models: uses `common.compliance`; missing `ph`, `process`.
+
+### +pastaRuns
+Pasta in the drying room by shape and the allergens of each recipe.
+Users: pastaMaker.
+
+Screens:
+- drying room — analytical list — has: `universal.composed.dryingRoom`
+- allergen matrix — analytical list — has: `universal.composed.allergenMatrix`
+
+Models: uses `business.product`; missing `drying`, `allergen`.
+
+### +rugOrders
+The rug design with its colours and the yarn each colour needs.
+Users: rugMaker.
+
+Screens:
+- rug design — document view — has: `universal.composed.rugDesign`
+- yarn by colour — list report — has: `universal.composed.yarnColors`
+
+Models: uses `business.order`; missing `design`, `yarn`.
+
+### +leatherCuts
+Pattern pieces nested on a hide and hides in stock by weight.
+Users: leatherGoodsMaker.
+
+Screens:
+- pieces nested on a hide — document view — has: `universal.composed.hideNesting`
+- hides in stock — list report — has: `universal.composed.hideStock`
+
+Models: uses `business.product`; missing `hide`, `pattern`.
+
+### +orthoticOrders
+The orthotic prescription from the clinic and casts waiting to be milled.
+Users: orthoticsLab.
+
+Screens:
+- orthotic prescription — document view — has: `universal.composed.orthoticPrescription`
+- casts to mill — worklist — has: `universal.composed.castQueue`
+
+Models: uses `business.order`; missing `prescription`, `cast`.
+
+### +bindingJobs
+The binding specification of each job and its traveler through the bindery.
+Users: bookBindery.
+
+Screens:
+- binding specification — document view — has: `universal.composed.bindingSpec`
+- job traveler — document view — has: `universal.composed.jobTraveler`
+
+Models: uses `business.order`; missing `binding`, `job`.
+
+### +modulePlant
+Modules moving through the line by station and the shop drawings of each.
+Users: modularHomePlant.
+
+Screens:
+- modules by station — kanban — has: `universal.composed.moduleStations`
+- shop drawings — list report — has: `universal.composed.shopDrawings`
+
+Models: uses `business.workEffort`; missing `module`, `station`.
+
+### +railingJobs
+The railing elevation measured on site, with pickets and posts.
+Users: ornamentalIron.
+
+Screens:
+- railing elevation — document view — has: `universal.composed.railingElevation`
+
+Models: uses `business.order`; missing `railing`, `install`.
+
+### +barrelBuilds
+The specification of each barrel and toast levels by order.
+Users: cooperage.
+
+Screens:
+- barrel specification — document view — has: `universal.composed.barrelSpec`
+- toast levels by order — list report — has: `universal.composed.toastLevels`
+
+Models: uses `business.order`; missing `barrel`, `toast`.
+
+### +turbineFleet
+The turbines on the site plan by status and availability by month.
+Users: windFarmOperator.
+
+Screens:
+- turbine layout — map view — has: `universal.composed.turbineLayout`
+- turbine availability — analytical list — has: `universal.composed.turbineAvailability`
+
+Models: uses `common.asset`; missing `turbine`, `availability`.
+
+### +basementJobs
+The basement plan with the drain and sump and moisture readings before and after.
+Users: waterproofingContractor.
+
+Screens:
+- basement plan — document view — has: `universal.composed.basementPlan`
+- moisture tests — list report — has: `universal.composed.moistureTests`
+
+Models: uses `business.order`; missing `drain`, `moisture`.
+
+### +airBalance
+The diffusers on the floor plan and the airflow report against design.
+Users: testAndBalance.
+
+Screens:
+- diffuser plan — document view — has: `universal.composed.diffuserPlan`
+- airflow report — document view — has: `universal.composed.airflowReport`
+
+Models: uses `common.compliance`; missing `airflow`, `diffuser`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

@@ -124,6 +124,26 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | toolLibrary | Tool lending library | 519210 | nonProfit | CRM ASSET SUBS +toolLending | `common.asset`, `common.membership` | tool, loan | P0 | not looked up | 3 |
 | craneRental | Crane rental | 532412 | smallBusiness | FIN CRM PEOPLE ASSET DOCS +craneJobs | `common.asset` | crane, chart | P1 | not looked up | 3 |
 | partyRental | Party and tent rental | 532289 | smallBusiness | FIN INV CRM PEOPLE LOG +partyOrders | `common.asset`, `business.order` | order, pull | P0 | not looked up | 3 |
+| locationScout | Film location scout | 512199 | soleProprietor smallBusiness | FIN CRM DOCS +locationFiles | `common.place`, `common.agreement` | location, agreement | P0 | not looked up | 3 |
+| postHouse | Post-production house | 512191 | smallBusiness | FIN PEOPLE CRM +postJobs | `common.media`, `business.workEffort` | edl, notes | P1 | not looked up | 3 |
+| musicPublisher | Music publisher | 512230 | smallBusiness | FIN CRM DOCS +catalogRights | `common.media`, `common.agreement` | split, royalty | P1 | not looked up | 3 |
+| yearbookPublisher | Yearbook publisher | 513130 | smallBusiness | FIN CRM DOCS +yearbookPages | `common.media`, `business.order` | ladder, proof | P1 | not looked up | 3 |
+| towerCompany | Wireless tower owner | 517112 | smallBusiness | FIN ASSET DOCS +towerSites | `common.asset`, `common.agreement` | antenna, lease | P2 | not looked up | 3 |
+| dataRecovery | Data recovery lab | 518210 | soleProprietor smallBusiness | FIN CRM +recoveryCases | `business.support`, `business.order` | drive, recovery | P0 | not looked up | 3 |
+| mortgageServicer | Mortgage servicer | 522390 | smallBusiness | FIN DOCS CRM +servicingDesk | `common.agreement`, `business.payment` | escrow, delinquency | P2 | not looked up | 3 |
+| captiveManager | Captive insurance manager | 524298 | smallBusiness | FIN DOCS +captiveCells | `common.agreement`, `business.payment` | loss, cell | P2 | not looked up | 3 |
+| publicAdjuster | Public adjuster | 524291 | soleProprietor smallBusiness | FIN CRM DOCS +adjusterClaims | `common.agreement`, `common.place` | contents, sketch | P1 | not looked up | 3 |
+| farmCredit | Farm credit association | 522292 | smallBusiness | FIN DOCS CRM +farmLoans | `common.agreement`, `common.asset` | collateral, line | P2 | not looked up | 3 |
+| microlender | Microfinance lender | 522298 | nonProfit | FIN CRM +microloans | `common.agreement`, `business.payment` | group, repayment | P1 | not looked up | 3 |
+| creBroker | Commercial real estate broker | 531210 | smallBusiness | FIN CRM DOCS +leasingDeals | `industry.realEstate.property`, `business.marketing` | stack, tour | P1 | not looked up | 3 |
+| farmlandManager | Farmland manager | 531390 | smallBusiness | FIN DOCS +farmLeases | `common.agreement`, `industry.realEstate.property` | lease, share | P1 | not looked up | 3 |
+| mineralRights | Mineral rights manager | 533110 | smallBusiness | FIN DOCS +royaltyDecks | `common.agreement`, `business.payment` | division, deck | P1 | not looked up | 3 |
+| licensingAgency | Brand licensing agency | 533110 | smallBusiness | FIN CRM DOCS +licenseDeals | `common.agreement`, `business.product` | approval, guarantee | P1 | not looked up | 3 |
+| avRental | Event AV rental house | 532490 | smallBusiness | FIN INV ASSET CRM +gigKits | `common.asset`, `common.event` | kit, signal | P1 | not looked up | 3 |
+| costumeRental | Costume rental | 532281 | soleProprietor smallBusiness | FIN INV CRM +costumeFittings | `business.order`, `common.asset` | costume, fitting | P0 | not looked up | 3 |
+| boatRental | Boat rental | 532284 | smallBusiness | FIN ASSET POS +boatRentals | `common.asset`, `business.appointment` | boat, waiver | P0 | not looked up | 3 |
+| patentSearch | Patent search firm | 541199 | soleProprietor smallBusiness | FIN CRM DOCS +priorArt | `industry.legal.filing`, `common.document` | art, claim | P0 | not looked up | 3 |
+| acousticsConsultant | Acoustical consultant | 541330 | soleProprietor smallBusiness | FIN CRM DOCS +noiseStudies | `common.place`, `common.compliance` | noise, reading | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -3563,6 +3583,206 @@ Screens:
 - deliveries — map view — has: `universal.composed.driverRoute`
 
 Models: uses `business.order`; missing `order`, `pull`.
+
+### +locationFiles
+The location library with photos and the agreement for each shoot.
+Users: locationScout.
+
+Screens:
+- location library — list report — has: `universal.composed.locationLibrary`
+- location agreement — document view — has: `universal.composed.agreementDocument`
+
+Models: uses `common.place`; missing `location`, `agreement`.
+
+### +postJobs
+The edit decision list of a cut and timecoded notes from review.
+Users: postHouse.
+
+Screens:
+- edit decision list — document view — has: `universal.composed.editDecisionList`
+- timecode notes — list report — has: `universal.composed.timecodeNotes`
+
+Models: uses `common.media`; missing `edl`, `notes`.
+
+### +catalogRights
+The split sheet of each song and royalty reports by writer.
+Users: musicPublisher.
+
+Screens:
+- split sheet — document view — has: `universal.composed.splitSheet`
+- royalty reports — list report — has: `universal.composed.royaltyReports`
+
+Models: uses `common.agreement`; missing `split`, `royalty`.
+
+### +yearbookPages
+The page ladder of a book and proof pins from the school.
+Users: yearbookPublisher.
+
+Screens:
+- page ladder — document view — has: `universal.composed.ladderDiagram`
+- proof pins — document view — has: `universal.composed.proofPins`
+
+Models: uses `common.media`; missing `ladder`, `proof`.
+
+### +towerSites
+The tower elevation with each tenant's antennas and the tenant leases.
+Users: towerCompany.
+
+Screens:
+- tower elevation — document view — has: `universal.composed.towerElevation`
+- tenant leases — list report — has: `universal.composed.tenantLeases`
+
+Models: uses `common.asset`; missing `antenna`, `lease`.
+
+### +recoveryCases
+The intake of each drive and the report of what was recovered.
+Users: dataRecovery.
+
+Screens:
+- drive intake — create and edit form — has: `universal.composed.intakeDiagnostics`
+- recovery report — document view — has: `universal.composed.recoveryReport`
+
+Models: uses `business.support`; missing `drive`, `recovery`.
+
+### +servicingDesk
+The yearly escrow analysis of a loan and the delinquent loans to work.
+Users: mortgageServicer.
+
+Screens:
+- escrow analysis — document view — has: `universal.composed.escrowAnalysis`
+- delinquent loans — worklist — has: `universal.composed.delinquencyQueue`
+
+Models: uses `common.agreement`; missing `escrow`, `delinquency`.
+
+### +captiveCells
+The loss development triangle and balances by cell.
+Users: captiveManager.
+
+Screens:
+- loss triangle — analytical list — has: `universal.composed.lossTriangle`
+- cell balances — list report — has: `universal.composed.cellBalances`
+
+Models: uses `common.agreement`; missing `loss`, `cell`.
+
+### +adjusterClaims
+The contents inventory of a loss and the sketch of the damaged rooms.
+Users: publicAdjuster.
+
+Screens:
+- contents inventory — list report — has: `universal.composed.contentsInventory`
+- damage sketch — document view — has: `universal.composed.floorSketch`
+
+Models: uses `common.agreement`; missing `contents`, `sketch`.
+
+### +farmLoans
+The collateral inspection on the farm and the use of each operating line.
+Users: farmCredit.
+
+Screens:
+- collateral inspection — mobile task — has: `universal.composed.collateralInspection`
+- operating lines — analytical list — has: `universal.composed.operatingLine`
+
+Models: uses `common.agreement`; missing `collateral`, `line`.
+
+### +microloans
+Loans by borrower group and the repayment schedule of each.
+Users: microlender.
+
+Screens:
+- group loans — list report — has: `universal.composed.groupLoans`
+- repayment schedule — document view — has: `universal.composed.amortizationSchedule`
+
+Models: uses `common.agreement`; missing `group`, `repayment`.
+
+### +leasingDeals
+The stacking plan of a building by tenant and the tour book of a search.
+Users: creBroker.
+
+Screens:
+- stacking plan — document view — has: `universal.composed.stackingPlan`
+- tour book — document view — has: `universal.composed.tourBook`
+
+Models: uses `industry.realEstate.property`; missing `stack`, `tour`.
+
+### +farmLeases
+Land leases by farm and the crop share settlement of each.
+Users: farmlandManager.
+
+Screens:
+- land leases — list report — has: `universal.composed.landLeases`
+- crop share settlement — document view — has: `universal.composed.cropShare`
+
+Models: uses `common.agreement`; missing `lease`, `share`.
+
+### +royaltyDecks
+The division order of a well and the interest deck it pays from.
+Users: mineralRights.
+
+Screens:
+- division order — document view — has: `universal.composed.divisionOrder`
+- interest deck — list report — has: `universal.composed.interestDeck`
+
+Models: uses `common.agreement`; missing `division`, `deck`.
+
+### +licenseDeals
+Product approvals from licensees and minimum guarantees by deal.
+Users: licensingAgency.
+
+Screens:
+- licensee approvals — worklist — has: `universal.composed.licenseeApprovals`
+- minimum guarantees — list report — has: `universal.composed.minimumGuarantees`
+
+Models: uses `common.agreement`; missing `approval`, `guarantee`.
+
+### +gigKits
+The pull sheet of a show and its signal flow from stage to speakers.
+Users: avRental.
+
+Screens:
+- pull sheet — list report — has: `universal.composed.pullSheet`
+- signal flow — document view — has: `universal.composed.signalFlow`
+
+Models: uses `common.event`; missing `kit`, `signal`.
+
+### +costumeFittings
+Measurements for a fitting and costumes out and checked back in.
+Users: costumeRental.
+
+Screens:
+- measurements — create and edit form — has: `universal.composed.bodyMeasurements`
+- costume check-in — list report — has: `universal.composed.costumeChecks`
+
+Models: uses `business.order`; missing `costume`, `fitting`.
+
+### +boatRentals
+Boats out, due back and ready, and the renter's signature.
+Users: boatRental.
+
+Screens:
+- rental fleet board — overview — has: `universal.composed.rentalFleetBoard`
+- renter signature — create and edit form — has: `universal.composed.riderSignature`
+
+Models: uses `common.asset`; missing `boat`, `waiver`.
+
+### +priorArt
+Prior art against each claim element and documents in review.
+Users: patentSearch.
+
+Screens:
+- prior art matrix — analytical list — has: `universal.composed.priorArtMatrix`
+- document review — list report — has: `universal.composed.docReview`
+
+Models: uses `industry.legal.filing`; missing `art`, `claim`.
+
+### +noiseStudies
+Noise contours around a site and the sound readings at each point.
+Users: acousticsConsultant.
+
+Screens:
+- noise contours — map view — has: `universal.composed.noiseContours`
+- sound readings — list report — has: `universal.composed.soundReadings`
+
+Models: uses `common.compliance`; missing `noise`, `reading`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

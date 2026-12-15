@@ -143,6 +143,26 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | framingShop | Picture framing shop | 459999 | soleProprietor smallBusiness | FIN INV POS CRM +frameOrders | `business.order` | frame, mat | P0 | not looked up | 3 |
 | portableStorage | Portable storage containers | 493190 | smallBusiness | FIN CRM ASSET LOG +containerPlacements | `common.asset`, `common.place` | container, placement | P0 | not looked up | 3 |
 | hotShotCarrier | Hot shot carrier | 484110 | soleProprietor | FIN ASSET LOG DOCS +hotShotLoads | `business.shipment` | load, deadhead | P0 | not looked up | 3 |
+| crossDock | Cross-dock operator | 493110 | smallBusiness | FIN PEOPLE LOG ASSET +crossDockDoors | `business.shipment`, `common.place` | door, transfer | P1 | not looked up | 3 |
+| medicalCourier | Medical specimen courier | 492110 | smallBusiness | FIN PEOPLE LOG +specimenRuns | `business.shipment`, `common.compliance` | specimen, cooler | P1 | not looked up | 3 |
+| airCargoAgent | Air cargo handling agent | 488119 | smallBusiness | FIN PEOPLE LOG DOCS +cargoBuildup | `business.shipment`, `common.compliance` | uld, waybill | P2 | not looked up | 3 |
+| harborTug | Harbor tug company | 488330 | smallBusiness | FIN PEOPLE ASSET +tugJobs | `common.asset`, `business.workEffort` | assist, berth | P1 | not looked up | 3 |
+| aircraftFerry | Aircraft ferry service | 481219 | soleProprietor smallBusiness | FIN DOCS +ferryFlights | `business.shipment`, `common.asset` | leg, weight | P0 | not looked up | 3 |
+| intermodalRamp | Intermodal ramp | 488210 | smallBusiness | FIN PEOPLE ASSET LOG +rampLots | `business.shipment`, `common.asset` | chassis, gate | P2 | not looked up | 3 |
+| wineImporter | Wine importer | 424820 | smallBusiness | FIN INV BUY LOG DOCS +importLots | `business.inventory`, `common.compliance` | label, entry | P1 | not looked up | 3 |
+| coffeeImporter | Green coffee importer | 424490 | smallBusiness | FIN INV BUY LOG CRM +greenLots | `business.inventory`, `business.product` | cupping, position | P1 | not looked up | 3 |
+| candyTobaccoWholesaler | Candy and tobacco wholesaler | 424940 | smallBusiness | FIN INV BUY LOG +routeSales | `business.inventory`, `common.compliance` | stamp, route | P1 | not looked up | 3 |
+| restaurantEquipmentDealer | Restaurant equipment dealer | 423440 | smallBusiness | FIN INV BUY CRM +kitchenProjects | `business.order`, `business.product` | layout, schedule | P1 | not looked up | 3 |
+| hvacDistributor | HVAC parts distributor | 423730 | smallBusiness | FIN INV BUY POS +counterSales | `business.product`, `business.support` | crossRef, warranty | P1 | not looked up | 3 |
+| antiqueMall | Antique mall | 459510 | smallBusiness | FIN POS INV +boothRent | `common.place`, `business.payment` | booth, dealer | P1 | not looked up | 3 |
+| fabricStore | Fabric store | 459130 | smallBusiness | FIN POS INV +cuttingCounter | `business.inventory`, `industry.retail.pointOfSale` | bolt, cut | P0 | not looked up | 3 |
+| uniformStore | Scrubs and uniform store | 458110 | smallBusiness | FIN POS INV CRM +groupAccounts | `business.order`, `common.party` | allowance, size | P1 | not looked up | 3 |
+| fireworksStand | Fireworks stand operator | 459999 | smallBusiness | FIN POS INV +fireworksStands | `common.compliance`, `business.inventory` | permit, magazine | P1 | not looked up | 3 |
+| monumentDealer | Headstone and monument dealer | 459999 | smallBusiness | FIN CRM +monumentOrders | `business.order`, `common.agreement` | stone, approval | P0 | not looked up | 3 |
+| hairReplacementStudio | Wig and hair replacement studio | 456199 | soleProprietor smallBusiness | FIN POS CRM BOOK +hairSystems | `business.order`, `business.appointment` | fitting, system | P0 | not looked up | 3 |
+| popupRetailer | Seasonal pop-up retailer | 455219 | smallBusiness | FIN POS INV +popupLeases | `common.place`, `common.agreement` | site, lease | P1 | not looked up | 3 |
+| livestockAuction | Livestock auction market | 424520 | smallBusiness | FIN PEOPLE CRM +saleBarn | `business.order`, `business.payment` | consignment, buyer | P1 | not looked up | 3 |
+| shipChandler | Ship chandler | 423860 | smallBusiness | FIN INV BUY LOG +vesselOrders | `business.order`, `business.shipment` | provision, delivery | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3500,6 +3520,204 @@ Screens:
 - rate confirmations — document view — has: `universal.composed.agreementDocument`
 
 Models: uses `business.shipment`; missing `load`, `deadhead`.
+
+### +crossDockDoors
+Inbound and outbound trailers by dock door and the check of each receipt.
+Users: crossDock.
+
+Screens:
+- dock door board — overview — has: `universal.composed.dockDoorBoard`
+- receiving check — checklist — has: `universal.composed.receivingCheck`
+
+Models: uses `business.shipment`; missing `door`, `transfer`.
+
+### +specimenRuns
+Each hand-off scanned and the cooler temperatures along the run.
+Users: medicalCourier.
+
+Screens:
+- custody scan — mobile task — has: `universal.composed.custodyScan`
+- cooler temperatures — analytical list — has: `universal.composed.coolerTemps`
+
+Models: uses `business.shipment`; missing `specimen`, `cooler`.
+
+### +cargoBuildup
+The pallet built for the flight and the air waybills on it.
+Users: airCargoAgent.
+
+Screens:
+- ULD build-up — document view — has: `universal.composed.uldPlan`
+- air waybills — list report — has: `universal.composed.airWaybills`
+
+Models: uses `business.shipment`; missing `uld`, `waybill`.
+
+### +tugJobs
+Ship assists by tug and time and the berths they serve.
+Users: harborTug.
+
+Screens:
+- ship assists — worklist — has: `universal.composed.shipAssists`
+- berth schedule — calendar — has: `universal.composed.berthSchedule`
+
+Models: uses `business.workEffort`; missing `assist`, `berth`.
+
+### +ferryFlights
+The legs of each delivery flight and the weight and balance of the aircraft.
+Users: aircraftFerry.
+
+Screens:
+- ferry legs — list report — has: `universal.composed.ferryLegs`
+- weight and balance — document view — has: `universal.composed.weightBalance`
+
+Models: uses `business.shipment`; missing `leg`, `weight`.
+
+### +rampLots
+Chassis in the pool by condition and each in-gate of a container.
+Users: intermodalRamp.
+
+Screens:
+- chassis pool — list report — has: `universal.composed.chassisInventory`
+- in-gate — transaction entry — has: `universal.composed.ingateLog`
+
+Models: uses `business.shipment`; missing `chassis`, `gate`.
+
+### +importLots
+Label approvals by wine and the customs entry of each container.
+Users: wineImporter.
+
+Screens:
+- label approvals — list report — has: `universal.composed.labelApprovals`
+- entry summary — document view — has: `universal.composed.entrySummary`
+
+Models: uses `common.compliance`; missing `label`, `entry`.
+
+### +greenLots
+The cupping scores of each lot and lots by position, afloat or in the warehouse.
+Users: coffeeImporter.
+
+Screens:
+- cupping scores — transaction entry — has: `universal.composed.cuppingScores`
+- lot positions — list report — has: `universal.composed.lotPositions`
+
+Models: uses `business.inventory`; missing `cupping`, `position`.
+
+### +routeSales
+Tax stamps on hand by roll and restricted sales by store.
+Users: candyTobaccoWholesaler.
+
+Screens:
+- tax stamp inventory — list report — has: `universal.composed.stampInventory`
+- restricted sale log — list report — has: `universal.composed.restrictedSaleLog`
+
+Models: uses `common.compliance`; missing `stamp`, `route`.
+
+### +kitchenProjects
+The kitchen layout of a project and its equipment schedule.
+Users: restaurantEquipmentDealer.
+
+Screens:
+- kitchen layout — document view — has: `universal.composed.kitchenLayout`
+- equipment schedule — list report — has: `universal.composed.equipmentSchedule`
+
+Models: uses `business.order`; missing `layout`, `schedule`.
+
+### +counterSales
+Part cross references by brand and the warranty claims at the counter.
+Users: hvacDistributor.
+
+Screens:
+- part cross reference — list report — has: `universal.composed.crossReference`
+- warranty claims — list report — has: `universal.composed.warrantyClaims`
+
+Models: uses `business.product`; missing `crossRef`, `warranty`.
+
+### +boothRent
+Booths on the floor plan by dealer and each dealer's sales and rent.
+Users: antiqueMall.
+
+Screens:
+- booth map — map view — has: `universal.composed.boothMap`
+- dealer sales — list report — has: `universal.composed.dealerSales`
+
+Models: uses `common.place`; missing `booth`, `dealer`.
+
+### +cuttingCounter
+Cuts at the counter and the yards left on each bolt.
+Users: fabricStore.
+
+Screens:
+- fabric cut — transaction entry — has: `universal.composed.fabricCut`
+- bolt inventory — list report — has: `universal.composed.boltInventory`
+
+Models: uses `business.inventory`; missing `bolt`, `cut`.
+
+### +groupAccounts
+Employer allowances by employee and the measurements for a fitting.
+Users: uniformStore.
+
+Screens:
+- employer allowances — list report — has: `universal.composed.employerAllowances`
+- body measurements — create and edit form — has: `universal.composed.bodyMeasurements`
+
+Models: uses `business.order`; missing `allowance`, `size`.
+
+### +fireworksStands
+The permit of each stand and what goes in and out of the magazine.
+Users: fireworksStand.
+
+Screens:
+- stand permits — list report — has: `universal.composed.standPermits`
+- magazine log — transaction entry — has: `universal.composed.magazineLog`
+
+Models: uses `common.compliance`; missing `permit`, `magazine`.
+
+### +monumentOrders
+The stone layout with its lettering and cemetery approvals by order.
+Users: monumentDealer.
+
+Screens:
+- stone layout — document view — has: `universal.composed.stoneLayout`
+- cemetery approvals — worklist — has: `universal.composed.cemeteryApprovals`
+
+Models: uses `business.order`; missing `stone`, `approval`.
+
+### +hairSystems
+The fitting of each wig or hair system, with the head measurements.
+Users: hairReplacementStudio.
+
+Screens:
+- wig fitting — create and edit form — has: `universal.composed.wigFitting`
+
+Models: uses `business.order`; missing `fitting`, `system`.
+
+### +popupLeases
+Pop-up sites by season with the lease and its dates.
+Users: popupRetailer.
+
+Screens:
+- pop-up sites — list report — has: `universal.composed.popupSites`
+
+Models: uses `common.place`; missing `site`, `lease`.
+
+### +saleBarn
+The sale order of the day's consignments and each buyer's invoice.
+Users: livestockAuction.
+
+Screens:
+- consignment sale order — document view — has: `universal.composed.consignmentSale`
+- buyer invoices — list report — has: `universal.composed.buyerInvoices`
+
+Models: uses `business.order`; missing `consignment`, `buyer`.
+
+### +vesselOrders
+The provision order of a vessel and deliveries alongside.
+Users: shipChandler.
+
+Screens:
+- provision order — transaction entry — has: `universal.composed.provisionOrder`
+- deliveries alongside — list report — has: `universal.composed.truckDeliveries`
+
+Models: uses `business.order`; missing `provision`, `delivery`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer
