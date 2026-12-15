@@ -260,6 +260,26 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | wildlifeOffice | Fish and wildlife office | 924120 | government | PEOPLE DOCS FIELD +wardenPatrols | `common.place`, `common.compliance` | patrol, license check | P1 | not looked up | 3 |
 | weedDistrict | Weed control district | 924110 | government | PEOPLE FIELD +weedMapping | `common.place`, `common.compliance` | infestation, treatment | P1 | not looked up | 3 |
 | vitalRecords | Vital records office | 921190 | government | PEOPLE DOCS POS +vitalCertificates | `common.document`, `common.party` | request, certificate | P1 | not looked up | 3 |
+| pinballArcade | Pinball arcade | 713120 | soleProprietor smallBusiness | FIN ASSET POS +pinballMachines | `common.asset`, `common.place` | machine, fault | P0 | not looked up | 3 |
+| dragStrip | Drag strip | 711212 | smallBusiness | FIN BOOK POS +testAndTune | `business.event` | time slip, elapsed | P1 | not looked up | 3 |
+| dogPark | Membership dog park | 812910 | soleProprietor smallBusiness | FIN CRM +dogParkMembers | `common.party`, `common.place` | yard, vaccine | P0 | not looked up | 3 |
+| pettingFarm | Petting farm | 712190 | soleProprietor smallBusiness | FIN BOOK POS +farmVisits | `common.asset`, `business.appointment` | barn, visit | P0 | not looked up | 3 |
+| communityOrchestra | Community orchestra | 711130 | nonProfit | FIN PEOPLE BOOK +orchestraSeason | `common.party`, `business.event` | seat, rehearsal | P1 | not looked up | 3 |
+| jazzClub | Jazz club | 722410 | smallBusiness | FIN BOOK POS PEOPLE +jazzNights | `business.event`, `business.appointment` | set, table | P1 | not looked up | 3 |
+| wineBar | Wine bar | 722410 | smallBusiness | FIN INV POS +wineList | `business.product`, `business.inventory` | glass, open bottle | P1 | not looked up | 3 |
+| taqueria | Taqueria | 722513 | soleProprietor smallBusiness | FIN INV POS +taqueriaLine | `business.product` | salsa, tortilla | P0 | not looked up | 3 |
+| hotDogCart | Hot dog cart | 722330 | soleProprietor smallBusiness | FIN POS +cartDays | `common.place`, `business.product` | spot, tally | P0 | not looked up | 3 |
+| supperClub | Supper club | 722511 | smallBusiness | FIN BOOK POS +supperNights | `business.appointment`, `business.product` | seating, fish fry | P1 | not looked up | 3 |
+| treehouseRentals | Treehouse rentals | 721199 | soleProprietor smallBusiness | FIN BOOK +treehouseStays | `common.place`, `business.appointment` | treehouse, inspection | P0 | not looked up | 3 |
+| houseboatRentals | Houseboat rentals | 721199 | smallBusiness | FIN BOOK ASSET +houseboatStays | `common.asset`, `business.appointment` | slip, checkout | P1 | not looked up | 3 |
+| sewingMachineRepair | Sewing machine repair | 811412 | soleProprietor smallBusiness | FIN CRM +sewingRepairs | `business.work` | timing, repair | P0 | not looked up | 3 |
+| phoneRepair | Phone repair shop | 811210 | soleProprietor smallBusiness | FIN INV POS +deviceRepairs | `business.work`, `business.inventory` | intake, part | P0 | not looked up | 3 |
+| jewelryRepair | Jewelry repair | 811490 | soleProprietor smallBusiness | FIN CRM POS +jewelryJobs | `business.work` | sizing, envelope | P0 | not looked up | 3 |
+| browBar | Brow bar | 812112 | soleProprietor smallBusiness | FIN BOOK POS +browClients | `business.appointment`, `common.party` | brow map | P0 | not looked up | 3 |
+| petCemetery | Pet cemetery | 812220 | soleProprietor smallBusiness | FIN CRM +petPlots | `common.place`, `business.order` | plot, memorial | P0 | not looked up | 3 |
+| historicalSociety | Historical society | 813410 | nonProfit | FIN PEOPLE DOCS +societyCollection | `common.asset`, `common.place` | artifact, tour | P1 | not looked up | 3 |
+| landTrust | Land trust | 813312 | nonProfit | FIN DOCS PEOPLE +easements | `common.place`, `common.compliance` | easement, monitoring | P1 | not looked up | 3 |
+| sheriffOffice | Sheriff's office | 922120 | government | PEOPLE DOCS +sheriffCivil | `common.party`, `common.place` | paper, patrol | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4634,6 +4654,205 @@ Screens:
 - request queue — worklist — has: `universal.composed.certificateRequests`
 
 Models: uses `common.document`; missing `request`, `certificate`.
+
+### +pinballMachines
+Machines on the floor by plays and the faults logged.
+Users: pinballArcade.
+
+Screens:
+- machine floor — document view — has: `universal.composed.pinballFloor`
+- machine faults — list report — has: `universal.composed.pinballFaults`
+
+Models: uses `common.asset`; missing `machine`, `fault`.
+
+### +testAndTune
+Time slips from the tower and elapsed times by round.
+Users: dragStrip.
+
+Screens:
+- time slips — transaction entry — has: `universal.composed.dragTimeSlips`
+- elapsed times — analytical list — has: `universal.composed.dragElapsedTimes`
+
+Models: uses `business.event`; missing `time`, `slip`, `elapsed`.
+
+### +dogParkMembers
+The park's yards by dog size and the vaccine records due.
+Users: dogPark.
+
+Screens:
+- park yards — document view — has: `universal.composed.dogParkYards`
+- vaccine check — worklist — has: `universal.composed.dogVaccineCheck`
+
+Models: uses `common.party`; missing `yard`, `vaccine`.
+
+### +farmVisits
+The barns and pens with their animals and the school visits booked.
+Users: pettingFarm.
+
+Screens:
+- animal barns — document view — has: `universal.composed.pettingBarns`
+- school visits — calendar — has: `universal.composed.farmSchoolVisits`
+
+Models: uses `business.appointment`; missing `barn`, `visit`.
+
+### +orchestraSeason
+The seating of the orchestra by section and the rehearsal plan.
+Users: communityOrchestra.
+
+Screens:
+- seating chart — document view — has: `universal.composed.orchestraSeating`
+- rehearsal plan — calendar — has: `universal.composed.orchestraRehearsals`
+
+Models: uses `business.event`; missing `seat`, `rehearsal`.
+
+### +jazzNights
+The tables by reservation and the sets of each night.
+Users: jazzClub.
+
+Screens:
+- table map — document view — has: `universal.composed.jazzTables`
+- set times — calendar — has: `universal.composed.jazzSetTimes`
+
+Models: uses `business.event`; missing `set`, `table`.
+
+### +wineList
+Wines by the glass and the open bottles by days open.
+Users: wineBar.
+
+Screens:
+- by the glass — list report — has: `universal.composed.wineByGlass`
+- open bottles — worklist — has: `universal.composed.openBottleTracker`
+
+Models: uses `business.inventory`; missing `glass`, `open`, `bottle`.
+
+### +taqueriaLine
+The salsa bar wells to refill and the tortillas pressed by hour.
+Users: taqueria.
+
+Screens:
+- salsa bar — document view — has: `universal.composed.salsaBarWells`
+- tortilla counts — analytical list — has: `universal.composed.tortillaCounts`
+
+Models: uses `business.product`; missing `salsa`, `tortilla`.
+
+### +cartDays
+The cart's spots by day and the day's tally.
+Users: hotDogCart.
+
+Screens:
+- cart spots — map view — has: `universal.composed.hotDogCartSpots`
+- daily tally — transaction entry — has: `universal.composed.cartDailyTally`
+
+Models: uses `business.product`; missing `spot`, `tally`.
+
+### +supperNights
+The evening's seatings and the Friday fish fry counts.
+Users: supperClub.
+
+Screens:
+- seatings — calendar — has: `universal.composed.supperSeatings`
+- fish fry counts — analytical list — has: `universal.composed.fishFryCounts`
+
+Models: uses `business.appointment`; missing `seating`, `fish`, `fry`.
+
+### +treehouseStays
+The treehouses on the property and the tree inspections.
+Users: treehouseRentals.
+
+Screens:
+- site map — map view — has: `universal.composed.treehouseMap`
+- tree inspections — checklist — has: `universal.composed.treeInspections`
+
+Models: uses `common.place`; missing `treehouse`, `inspection`.
+
+### +houseboatStays
+Houseboats by slip at the dock and the checkout walk-through.
+Users: houseboatRentals.
+
+Screens:
+- dock slips — document view — has: `universal.composed.houseboatDock`
+- checkout — checklist — has: `universal.composed.houseboatCheckout`
+
+Models: uses `common.asset`; missing `slip`, `checkout`.
+
+### +sewingRepairs
+Hook timing and tension measured on a machine and the repair queue.
+Users: sewingMachineRepair.
+
+Screens:
+- timing check — transaction entry — has: `universal.composed.hookTimingCheck`
+- repair queue — kanban — has: `universal.composed.sewingRepairQueue`
+
+Models: uses `business.work`; missing `timing`, `repair`.
+
+### +deviceRepairs
+A device taken in with its faults and the replacement parts on hand.
+Users: phoneRepair.
+
+Screens:
+- device intake — create and edit form — has: `universal.composed.phoneIntake`
+- parts stock — list report — has: `universal.composed.phonePartsStock`
+
+Models: uses `business.work`; missing `intake`, `part`.
+
+### +jewelryJobs
+A ring sizing worked out and the job envelopes by stage.
+Users: jewelryRepair.
+
+Screens:
+- ring sizing — create and edit form — has: `universal.composed.ringResize`
+- job envelopes — list report — has: `universal.composed.jewelryEnvelopes`
+
+Models: uses `business.work`; missing `sizing`, `envelope`.
+
+### +browClients
+A client's brow mapped from face points.
+Users: browBar.
+
+Screens:
+- brow map — document view — has: `universal.composed.browMapping`
+
+Models: uses `common.party`; missing `brow`, `map`.
+
+### +petPlots
+Plots by section and the memorial stones ordered.
+Users: petCemetery.
+
+Screens:
+- plot map — map view — has: `universal.composed.petPlotMap`
+- memorial orders — list report — has: `universal.composed.petMemorials`
+
+Models: uses `common.place`; missing `plot`, `memorial`.
+
+### +societyCollection
+Artifacts in the collection and the stops of the walking tour.
+Users: historicalSociety.
+
+Screens:
+- collection catalog — list report — has: `universal.composed.societyArtifacts`
+- walking tour — map view — has: `universal.composed.historyWalkTour`
+
+Models: uses `common.asset`; missing `artifact`, `tour`.
+
+### +easements
+Conserved parcels on the map and the yearly monitoring visit.
+Users: landTrust.
+
+Screens:
+- easement map — map view — has: `universal.composed.easementMap`
+- monitoring visit — create and edit form — has: `universal.composed.easementMonitoring`
+
+Models: uses `common.place`; missing `easement`, `monitoring`.
+
+### +sheriffCivil
+Civil papers to serve by deadline and the patrol zones of the county.
+Users: sheriffOffice.
+
+Screens:
+- civil papers — worklist — has: `universal.composed.civilProcessPapers`
+- patrol zones — map view — has: `universal.composed.sheriffPatrolZones`
+
+Models: uses `common.place`; missing `paper`, `patrol`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

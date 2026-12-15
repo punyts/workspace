@@ -243,6 +243,26 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | literacyCouncil | Literacy council | 624190 | nonProfit | FIN PEOPLE +tutorPairs | `common.party` | tutor, learner | P0 | not looked up | 3 |
 | advocateProgram | Court appointed advocate program | 624110 | nonProfit | FIN PEOPLE DOCS +advocateCases | `common.party`, `common.document` | case, visit | P1 | not looked up | 3 |
 | furnitureBank | Furniture bank | 624221 | nonProfit | FIN INV PEOPLE LOG +furnitureShowroom | `business.inventory`, `business.appointment` | donation, referral | P0 | not looked up | 3 |
+| birdControl | Bird control service | 561710 | smallBusiness | FIN FIELD CRM +birdJobs | `business.work`, `common.place` | netting, visit | P1 | not looked up | 3 |
+| lotSweeper | Parking lot sweeping service | 561790 | smallBusiness | FIN FIELD ASSET +lotSweeps | `business.work`, `common.place` | lot, debris | P1 | not looked up | 3 |
+| dryerVentCleaning | Dryer vent cleaner | 561790 | soleProprietor smallBusiness | FIN FIELD +ventJobs | `business.work` | airflow | P0 | not looked up | 3 |
+| solarPanelCleaning | Solar panel cleaner | 561790 | soleProprietor smallBusiness | FIN FIELD CRM +panelWash | `business.work`, `common.asset` | array, output | P0 | not looked up | 3 |
+| sharpsMailback | Sharps mail-back service | 562112 | smallBusiness | FIN PEOPLE DOCS +sharpsReturns | `business.work`, `common.compliance` | kiosk, container | P1 | not looked up | 3 |
+| hoardingCleanout | Hoarding cleanout | 562119 | smallBusiness | FIN PEOPLE CRM +cleanouts | `business.work`, `common.party` | room, keep | P1 | not looked up | 3 |
+| nannyAgency | Nanny agency | 561311 | smallBusiness | FIN CRM PEOPLE +nannyPlacements | `common.party`, `business.order` | match, placement | P1 | not looked up | 3 |
+| linemanSchool | Line worker school | 611519 | smallBusiness | FIN PEOPLE BOOK +lineworkTraining | `common.party`, `common.compliance` | climb, pole | P1 | not looked up | 3 |
+| culinarySchool | Culinary school | 611519 | smallBusiness | FIN PEOPLE BOOK INV +kitchenClasses | `common.party` | practical, station | P1 | not looked up | 3 |
+| englishSchool | English language school | 611630 | smallBusiness | FIN BOOK PEOPLE +eslClasses | `common.party` | placement, level | P1 | not looked up | 3 |
+| reentryHouse | Reentry house | 623220 | nonProfit | FIN PEOPLE DOCS +reentryResidents | `common.party`, `common.compliance` | curfew, goal | P1 | not looked up | 3 |
+| foodPantry | Food pantry | 624210 | nonProfit | FIN INV PEOPLE +pantryDays | `business.inventory`, `common.party` | shelf, visit | P1 | not looked up | 3 |
+| handTherapy | Hand therapy clinic | 621340 | smallBusiness | FIN BOOK +handTherapyCases | `common.party`, `business.appointment` | splint, grip | P1 | not looked up | 3 |
+| prosthetist | Prosthetics and orthotics clinic | 621399 | smallBusiness | FIN BOOK CRM +limbFittings | `common.party`, `business.order` | limb, socket | P1 | not looked up | 3 |
+| laserEyeCenter | Laser eye surgery center | 621320 | smallBusiness | FIN BOOK DOCS +lasikCases | `common.party`, `business.appointment` | cornea, surgery day | P1 | not looked up | 3 |
+| geneticCounselor | Genetic counseling practice | 621999 | soleProprietor smallBusiness | FIN BOOK DOCS +pedigreeCases | `common.party` | pedigree, result | P0 | not looked up | 3 |
+| lymphedemaClinic | Lymphedema clinic | 621340 | smallBusiness | FIN BOOK INV +lymphedemaCases | `common.party`, `business.order` | volume, garment | P1 | not looked up | 3 |
+| mohsSurgery | Skin cancer surgery practice | 621111 | smallBusiness | FIN BOOK +mohsCases | `common.party` | stage, margin | P1 | not looked up | 3 |
+| equipmentLoanCloset | Medical equipment loan closet | 624120 | nonProfit | INV PEOPLE +equipmentLoans | `common.asset`, `common.party` | loan, return | P0 | not looked up | 3 |
+| travelNurseAgency | Travel nurse agency | 561320 | smallBusiness | FIN PEOPLE CRM DOCS +nurseAssignments | `common.party`, `common.compliance` | assignment, credential | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4649,6 +4669,204 @@ Screens:
 - client appointments — calendar — has: `universal.composed.furnitureAppointments`
 
 Models: uses `business.inventory`; missing `donation`, `referral`.
+
+### +birdJobs
+The netting and spikes planned on a building and the site visits.
+Users: birdControl.
+
+Screens:
+- netting plan — document view — has: `universal.composed.birdNettingPlan`
+- site visits — list report — has: `universal.composed.birdSiteVisits`
+
+Models: uses `business.work`; missing `netting`, `visit`.
+
+### +lotSweeps
+The night route through the lots swept and the debris dumped by lot.
+Users: lotSweeper.
+
+Screens:
+- sweep route — map view — has: `universal.composed.lotSweepRoute`
+- debris log — transaction entry — has: `universal.composed.sweepDebrisLog`
+
+Models: uses `business.work`; missing `lot`, `debris`.
+
+### +ventJobs
+Airflow before and after cleaning at each vent.
+Users: dryerVentCleaning.
+
+Screens:
+- airflow readings — transaction entry — has: `universal.composed.ventAirflowReadings`
+
+Models: uses `business.work`; missing `airflow`.
+
+### +panelWash
+The array panel by panel as cleaned and the output gained.
+Users: solarPanelCleaning.
+
+Screens:
+- array map — document view — has: `universal.composed.panelArrayCleaning`
+- output gain — analytical list — has: `universal.composed.cleaningOutputGain`
+
+Models: uses `business.work`; missing `array`, `output`.
+
+### +sharpsReturns
+Kiosk pickups by pharmacy and the containers out with customers.
+Users: sharpsMailback.
+
+Screens:
+- kiosk pickups — list report — has: `universal.composed.sharpsKioskPickups`
+- containers out — worklist — has: `universal.composed.sharpsContainers`
+
+Models: uses `common.compliance`; missing `kiosk`, `container`.
+
+### +cleanouts
+Rooms by cleanout stage and the items the client keeps.
+Users: hoardingCleanout.
+
+Screens:
+- room progress — kanban — has: `universal.composed.cleanoutRooms`
+- keep list — list report — has: `universal.composed.keepItems`
+
+Models: uses `business.work`; missing `room`, `keep`.
+
+### +nannyPlacements
+Families matched to nannies and the placement checklist.
+Users: nannyAgency.
+
+Screens:
+- family matches — list report — has: `universal.composed.nannyMatches`
+- placement checklist — checklist — has: `universal.composed.nannyPlacementSteps`
+
+Models: uses `common.party`; missing `match`, `placement`.
+
+### +lineworkTraining
+Each student's climbs logged and the poles of the training yard.
+Users: linemanSchool.
+
+Screens:
+- climb log — transaction entry — has: `universal.composed.poleClimbLog`
+- pole yard — document view — has: `universal.composed.poleYard`
+
+Models: uses `common.party`; missing `climb`, `pole`.
+
+### +kitchenClasses
+Practical exam scores by student and the kitchen stations of a class.
+Users: culinarySchool.
+
+Screens:
+- practical scores — transaction entry — has: `universal.composed.culinaryPracticals`
+- kitchen stations — document view — has: `universal.composed.culinaryStations`
+
+Models: uses `common.party`; missing `practical`, `station`.
+
+### +eslClasses
+A placement test for a new student and the classes by level.
+Users: englishSchool.
+
+Screens:
+- placement test — create and edit form — has: `universal.composed.eslPlacement`
+- class levels — list report — has: `universal.composed.eslLevels`
+
+Models: uses `common.party`; missing `placement`, `level`.
+
+### +reentryResidents
+Residents signed in against curfew and each resident's goals.
+Users: reentryHouse.
+
+Screens:
+- curfew log — transaction entry — has: `universal.composed.curfewLog`
+- resident goals — list report — has: `universal.composed.reentryGoals`
+
+Models: uses `common.party`; missing `curfew`, `goal`.
+
+### +pantryDays
+The pantry shelves by food group and the household visits.
+Users: foodPantry.
+
+Screens:
+- pantry shelves — document view — has: `universal.composed.pantryShelves`
+- household visits — transaction entry — has: `universal.composed.pantryVisits`
+
+Models: uses `business.inventory`; missing `shelf`, `visit`.
+
+### +handTherapyCases
+A hand traced for a custom splint and grip strength by visit.
+Users: handTherapy.
+
+Screens:
+- splint measurements — document view — has: `universal.composed.handSplintMeasure`
+- grip strength — analytical list — has: `universal.composed.gripStrengthChart`
+
+Models: uses `common.party`; missing `splint`, `grip`.
+
+### +limbFittings
+A residual limb's measurements and the devices by fitting stage.
+Users: prosthetist.
+
+Screens:
+- limb measurements — document view — has: `universal.composed.residualLimbMeasure`
+- fitting stages — kanban — has: `universal.composed.prostheticFittings`
+
+Models: uses `business.order`; missing `limb`, `socket`.
+
+### +lasikCases
+A patient's corneal thickness map and the surgery day list.
+Users: laserEyeCenter.
+
+Screens:
+- corneal map — document view — has: `universal.composed.cornealMap`
+- surgery day — worklist — has: `universal.composed.lasikDayList`
+
+Models: uses `common.party`; missing `cornea`, `surgery`, `day`.
+
+### +pedigreeCases
+A family pedigree over three generations and the test results returned.
+Users: geneticCounselor.
+
+Screens:
+- family pedigree — document view — has: `universal.composed.familyPedigree`
+- test results — list report — has: `universal.composed.geneticTestResults`
+
+Models: uses `common.party`; missing `pedigree`, `result`.
+
+### +lymphedemaCases
+Limb volume by visit against the other limb and the compression garments ordered.
+Users: lymphedemaClinic.
+
+Screens:
+- limb volume — analytical list — has: `universal.composed.limbVolumeChart`
+- garment orders — list report — has: `universal.composed.compressionGarmentOrders`
+
+Models: uses `common.party`; missing `volume`, `garment`.
+
+### +mohsCases
+The lesion map stage by stage with clear margins and the day's cases.
+Users: mohsSurgery.
+
+Screens:
+- lesion map — document view — has: `universal.composed.mohsStageMap`
+- day cases — worklist — has: `universal.composed.mohsDayCases`
+
+Models: uses `common.party`; missing `stage`, `margin`.
+
+### +equipmentLoans
+Wheelchairs, walkers and beds lent out and due back.
+Users: equipmentLoanCloset.
+
+Screens:
+- loans — list report — has: `universal.composed.medicalEquipmentLoans`
+
+Models: uses `common.asset`; missing `loan`, `return`.
+
+### +nurseAssignments
+Nurses by assignment stage and the credentials about to lapse.
+Users: travelNurseAgency.
+
+Screens:
+- assignment board — kanban — has: `universal.composed.nurseAssignmentBoard`
+- credentials — worklist — has: `universal.composed.nurseCredentials`
+
+Models: uses `common.party`; missing `assignment`, `credential`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

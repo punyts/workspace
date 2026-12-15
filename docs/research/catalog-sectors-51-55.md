@@ -224,6 +224,26 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | costSegregation | Cost segregation firm | 541219 | smallBusiness | FIN DOCS +costSegStudies | `common.asset` | class, life | P1 | not looked up | 3 |
 | waterLab | Water testing lab | 541380 | smallBusiness | FIN DOCS PEOPLE +waterSamples | `common.compliance`, `business.order` | sample, analyte | P1 | not looked up | 3 |
 | mobileVet | Mobile veterinarian | 541940 | soleProprietor smallBusiness | FIN BOOK FIELD +houseCalls | `business.appointment`, `common.party` | route, visit | P0 | not looked up | 3 |
+| greetingCardPublisher | Greeting card publisher | 511191 | smallBusiness | FIN INV CRM +cardLine | `business.product`, `business.order` | fold, rack | P1 | not looked up | 3 |
+| sheetMusicPublisher | Sheet music publisher | 512230 | smallBusiness | FIN CRM DOCS +scoreCatalog | `business.product` | engraving, royalty | P1 | not looked up | 3 |
+| foleyStudio | Foley studio | 512240 | soleProprietor smallBusiness | FIN BOOK CRM +foleySessions | `business.order`, `business.work` | cue, pit | P0 | not looked up | 3 |
+| castingOffice | Casting office | 512191 | smallBusiness | FIN BOOK CRM +castingCalls | `common.party`, `business.appointment` | role, audition | P1 | not looked up | 3 |
+| fundraisingConsultant | Fundraising consultant | 541611 | soleProprietor smallBusiness | FIN CRM +capitalCampaigns | `business.project`, `common.party` | gift, campaign | P0 | not looked up | 3 |
+| focusGroupFacility | Focus group facility | 541910 | smallBusiness | FIN BOOK CRM +focusSessions | `business.appointment`, `common.place` | room, screener | P1 | not looked up | 3 |
+| valuationFirm | Business valuation firm | 541219 | smallBusiness | FIN CRM DOCS +valuations | `business.project` | value, comparable | P1 | not looked up | 3 |
+| royaltyFund | Music royalty fund | 523940 | smallBusiness | FIN DOCS +catalogHoldings | `common.asset` | catalog, earnings | P1 | not looked up | 3 |
+| enrolledAgent | Enrolled agent | 541213 | soleProprietor smallBusiness | FIN CRM DOCS +taxResolution | `common.party`, `common.compliance` | notice, installment | P0 | not looked up | 3 |
+| apostilleService | Apostille service | 541199 | soleProprietor smallBusiness | FIN CRM DOCS +apostilleOrders | `business.order` | document, route | P0 | not looked up | 3 |
+| trademarkFirm | Trademark law firm | 541110 | smallBusiness | FIN CRM DOCS +markPortfolio | `common.compliance`, `business.project` | mark, deadline | P1 | not looked up | 3 |
+| towerLeaseAdvisor | Cell tower lease advisor | 531190 | soleProprietor smallBusiness | FIN CRM DOCS +towerLeases | `common.place`, `common.asset` | rent, site | P0 | not looked up | 3 |
+| hangarRental | Aircraft hangar rental | 531120 | smallBusiness | FIN CRM +hangarRows | `common.place`, `common.party` | hangar, waitlist | P1 | not looked up | 3 |
+| soilLab | Soil testing lab | 541380 | smallBusiness | FIN INV PEOPLE +soilTesting | `business.order`, `common.compliance` | nutrient, sample | P1 | not looked up | 3 |
+| assayOffice | Assay office | 541380 | smallBusiness | FIN PEOPLE DOCS +assays | `business.order`, `common.compliance` | fire assay, certificate | P1 | not looked up | 3 |
+| timeshareResale | Timeshare resale broker | 531210 | soleProprietor smallBusiness | FIN CRM +resaleWeeks | `common.asset`, `common.party` | week, listing | P0 | not looked up | 3 |
+| propertyTaxConsultant | Property tax consultant | 541219 | soleProprietor smallBusiness | FIN CRM DOCS +taxAppeals | `common.place`, `common.compliance` | appeal, assessment | P0 | not looked up | 3 |
+| aerialMapping | Drone mapping firm | 541370 | smallBusiness | FIN ASSET CRM +mappingJobs | `business.project`, `common.place` | flight grid, deliverable | P1 | not looked up | 3 |
+| subtitleStudio | Subtitle studio | 512191 | smallBusiness | FIN PEOPLE CRM +subtitleJobs | `business.work`, `business.order` | timing, language | P1 | not looked up | 3 |
+| pollingFirm | Polling firm | 541910 | smallBusiness | FIN PEOPLE +pollFieldwork | `business.project` | quota, shift | P1 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -4629,6 +4649,206 @@ Screens:
 - visit record — create and edit form — has: `universal.composed.vetVisitRecord`
 
 Models: uses `business.appointment`; missing `route`, `visit`.
+
+### +cardLine
+A card's fold layout with panels and the store rack reorders.
+Users: greetingCardPublisher.
+
+Screens:
+- card layout — document view — has: `universal.composed.cardFoldLayout`
+- rack reorders — list report — has: `universal.composed.cardRackReorders`
+
+Models: uses `business.product`; missing `fold`, `rack`.
+
+### +scoreCatalog
+Scores in the engraving queue and the royalties by title.
+Users: sheetMusicPublisher.
+
+Screens:
+- engraving queue — kanban — has: `universal.composed.engravingQueue`
+- print royalties — list report — has: `universal.composed.sheetRoyalties`
+
+Models: uses `business.product`; missing `engraving`, `royalty`.
+
+### +foleySessions
+The cue sheet of a reel and the surface pits of the stage.
+Users: foleyStudio.
+
+Screens:
+- cue sheet — list report — has: `universal.composed.foleyCueSheet`
+- stage pits — document view — has: `universal.composed.foleyPits`
+
+Models: uses `business.work`; missing `cue`, `pit`.
+
+### +castingCalls
+The roles of a production and the audition slots by day.
+Users: castingOffice.
+
+Screens:
+- role breakdown — list report — has: `universal.composed.roleBreakdown`
+- audition slots — calendar — has: `universal.composed.auditionSlots`
+
+Models: uses `common.party`; missing `role`, `audition`.
+
+### +capitalCampaigns
+The gift range chart of a campaign and its milestones.
+Users: fundraisingConsultant.
+
+Screens:
+- gift chart — analytical list — has: `universal.composed.giftRangeChart`
+- campaign milestones — calendar — has: `universal.composed.campaignMilestones`
+
+Models: uses `business.project`; missing `gift`, `campaign`.
+
+### +focusSessions
+The room and viewing room set up for a group and the recruit screener.
+Users: focusGroupFacility.
+
+Screens:
+- room setup — document view — has: `universal.composed.focusRoomSetup`
+- recruit screener — create and edit form — has: `universal.composed.recruitScreener`
+
+Models: uses `business.appointment`; missing `room`, `screener`.
+
+### +valuations
+The bridge from earnings to value and the comparable deals used.
+Users: valuationFirm.
+
+Screens:
+- value bridge — analytical list — has: `universal.composed.valuationBridge`
+- comparable deals — list report — has: `universal.composed.comparableDeals`
+
+Models: uses `business.project`; missing `value`, `comparable`.
+
+### +catalogHoldings
+Earnings of each catalog held by source and the catalogs bid on.
+Users: royaltyFund.
+
+Screens:
+- catalog earnings — analytical list — has: `universal.composed.catalogEarnings`
+- catalog bids — list report — has: `universal.composed.catalogBids`
+
+Models: uses `common.asset`; missing `catalog`, `earnings`.
+
+### +taxResolution
+Tax notices by client and due date and an installment plan worked out.
+Users: enrolledAgent.
+
+Screens:
+- notice tracker — worklist — has: `universal.composed.taxNoticeTracker`
+- installment plan — create and edit form — has: `universal.composed.installmentPlanCalc`
+
+Models: uses `common.compliance`; missing `notice`, `installment`.
+
+### +apostilleOrders
+An order taken in and each document's route through the offices.
+Users: apostilleService.
+
+Screens:
+- order intake — create and edit form — has: `universal.composed.apostilleOrder`
+- document route — list report — has: `universal.composed.apostilleRoute`
+
+Models: uses `business.order`; missing `document`, `route`.
+
+### +markPortfolio
+The deadlines of the marks under care and a clearance search.
+Users: trademarkFirm.
+
+Screens:
+- deadline docket — calendar — has: `universal.composed.trademarkDocket`
+- mark clearance — list report — has: `universal.composed.markClearance`
+
+Models: uses `common.compliance`; missing `mark`, `deadline`.
+
+### +towerLeases
+The rent of a ground lease by year with escalators and the sites advised.
+Users: towerLeaseAdvisor.
+
+Screens:
+- rent ladder — analytical list — has: `universal.composed.towerRentLadder`
+- lease sites — map view — has: `universal.composed.leasedTowerSites`
+
+Models: uses `common.asset`; missing `rent`, `site`.
+
+### +hangarRows
+A row of T-hangars by tenant and the waitlist.
+Users: hangarRental.
+
+Screens:
+- hangar row — document view — has: `universal.composed.hangarRow`
+- waitlist — list report — has: `universal.composed.hangarWaitlist`
+
+Models: uses `common.place`; missing `hangar`, `waitlist`.
+
+### +soilTesting
+Sample bags logged in and the nutrient report sent to a grower.
+Users: soilLab.
+
+Screens:
+- sample intake — list report — has: `universal.composed.soilSampleIntake`
+- nutrient report — document view — has: `universal.composed.soilNutrientReport`
+
+Models: uses `business.order`; missing `nutrient`, `sample`.
+
+### +assays
+A fire assay batch by crucible and the certificate of a sample.
+Users: assayOffice.
+
+Screens:
+- assay batch — transaction entry — has: `universal.composed.fireAssayBatch`
+- assay certificate — document view — has: `universal.composed.assayCertificate`
+
+Models: uses `business.order`; missing `fire`, `assay`, `certificate`.
+
+### +resaleWeeks
+The weeks owned in each resort and a listing sheet.
+Users: timeshareResale.
+
+Screens:
+- owned weeks — calendar — has: `universal.composed.timeshareWeeks`
+- listing sheet — document view — has: `universal.composed.timeshareListing`
+
+Models: uses `common.asset`; missing `week`, `listing`.
+
+### +taxAppeals
+Appeals by county and hearing date and the assessment against comparables.
+Users: propertyTaxConsultant.
+
+Screens:
+- appeal tracker — worklist — has: `universal.composed.taxAppealTracker`
+- assessment comparison — analytical list — has: `universal.composed.assessedValueCompare`
+
+Models: uses `common.compliance`; missing `appeal`, `assessment`.
+
+### +mappingJobs
+The flight grid over a site with overlap and the deliverables per job.
+Users: aerialMapping.
+
+Screens:
+- flight grid — document view — has: `universal.composed.droneFlightGrid`
+- deliverables — list report — has: `universal.composed.mappingDeliverables`
+
+Models: uses `business.project`; missing `flight`, `grid`, `deliverable`.
+
+### +subtitleJobs
+Subtitle lines by timecode with reading speed and the jobs by language.
+Users: subtitleStudio.
+
+Screens:
+- subtitle timing — list report — has: `universal.composed.subtitleTiming`
+- language queue — kanban — has: `universal.composed.subtitleQueue`
+
+Models: uses `business.work`; missing `timing`, `language`.
+
+### +pollFieldwork
+Completed interviews against quotas and the call center shifts.
+Users: pollingFirm.
+
+Screens:
+- sample quotas — analytical list — has: `universal.composed.pollQuotas`
+- call shifts — calendar — has: `universal.composed.pollCallShifts`
+
+Models: uses `business.project`; missing `quota`, `shift`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

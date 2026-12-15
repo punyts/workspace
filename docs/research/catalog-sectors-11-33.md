@@ -255,6 +255,26 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | milliner | Milliner | 315990 | soleProprietor smallBusiness | FIN CRM SHOP +hatOrders | `business.order`, `common.party` | fitting, block | P0 | not looked up | 3 |
 | bootMaker | Custom boot maker | 316210 | soleProprietor smallBusiness | FIN CRM +bootOrders | `business.order`, `common.party` | last, measure | P0 | not looked up | 3 |
 | smallHydro | Small hydro plant | 221111 | smallBusiness | FIN ASSET DOCS +hydroPlant | `common.asset`, `common.compliance` | flow, head | P1 | not looked up | 3 |
+| quailFarm | Quail farm | 112390 | soleProprietor smallBusiness | FIN ASSET SHOP +quailFlock | `common.asset`, `business.product` | brooder, hatch | P0 | not looked up | 3 |
+| elkRanch | Elk ranch | 112990 | smallBusiness | FIN ASSET +elkHerd | `common.asset`, `common.place` | velvet, pasture | P1 | not looked up | 3 |
+| shrimpFarm | Inland shrimp farm | 112512 | smallBusiness | FIN ASSET INV +shrimpTanks | `common.asset`, `business.product` | tank, water | P1 | not looked up | 3 |
+| truffleOrchard | Truffle orchard | 111339 | soleProprietor smallBusiness | FIN ASSET +truffleGround | `common.place`, `business.product` | tree, hunt | P0 | not looked up | 3 |
+| wildRiceHarvester | Wild rice harvester | 111199 | soleProprietor smallBusiness | FIN INV +wildRice | `common.place`, `business.product` | bed, green rice | P0 | not looked up | 3 |
+| sorghumMill | Sorghum syrup mill | 311999 | soleProprietor smallBusiness | FIN INV SHOP +sorghumCooks | `business.product` | pan, brix | P0 | not looked up | 3 |
+| canoeBuilder | Wooden canoe builder | 336612 | soleProprietor smallBusiness | FIN CRM +canoeBuilds | `business.order` | station, plank | P0 | not looked up | 3 |
+| gunsmith | Gunsmith | 332994 | soleProprietor smallBusiness | FIN CRM DOCS +gunsmithBench | `business.work`, `common.compliance` | job, barrel | P1 | not looked up | 3 |
+| mosaicStudio | Mosaic studio | 339999 | soleProprietor smallBusiness | FIN CRM +mosaicWork | `business.order` | cartoon, tessera | P0 | not looked up | 3 |
+| letterpressPrinter | Letterpress printer | 323111 | soleProprietor smallBusiness | FIN CRM +pressJobs | `business.order` | form, run | P0 | not looked up | 3 |
+| patternShop | Foundry pattern shop | 333511 | smallBusiness | FIN CRM INV +patternWork | `business.order`, `business.product` | pattern, shrink | P1 | not looked up | 3 |
+| pcbAssembler | Circuit board assembler | 334418 | smallBusiness | FIN INV PEOPLE +boardBuilds | `business.order`, `business.product` | placement, reflow | P1 | not looked up | 3 |
+| saunaBuilder | Barrel sauna maker | 321992 | soleProprietor smallBusiness | FIN CRM SHOP +saunaKits | `business.order`, `business.product` | bench, heater | P0 | not looked up | 3 |
+| playgroundInstaller | Playground installer | 238990 | smallBusiness | FIN CRM PEOPLE +playgroundJobs | `business.work`, `common.compliance` | fall zone, audit | P1 | not looked up | 3 |
+| seawallContractor | Seawall contractor | 237990 | smallBusiness | FIN PEOPLE ASSET +seawallJobs | `business.work`, `common.place` | section, tide | P1 | not looked up | 3 |
+| cleanroomBuilder | Cleanroom builder | 236210 | smallBusiness | FIN PEOPLE DOCS +cleanroomJobs | `business.work`, `common.compliance` | class, particle | P1 | not looked up | 3 |
+| sprayFoamInsulator | Spray foam insulator | 238310 | soleProprietor smallBusiness | FIN CRM FIELD +foamJobs | `business.work` | takeoff, thickness | P0 | not looked up | 3 |
+| sidingContractor | Siding contractor | 238170 | smallBusiness | FIN CRM PEOPLE +sidingJobs | `business.work`, `business.order` | elevation, square | P1 | not looked up | 3 |
+| tannery | Tannery | 316110 | smallBusiness | FIN INV PEOPLE +hideLots | `business.product`, `common.compliance` | hide, drum | P1 | not looked up | 3 |
+| bellFoundry | Bell foundry | 331529 | soleProprietor smallBusiness | FIN CRM +bellCasting | `business.order`, `business.product` | profile, partial | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4240,6 +4260,206 @@ Screens:
 - penstock profile — document view — has: `universal.composed.penstockProfile`
 
 Models: uses `common.asset`; missing `flow`, `head`.
+
+### +quailFlock
+Brooder pens by hatch week and the hatch rate of each setting.
+Users: quailFarm.
+
+Screens:
+- brooder pens — document view — has: `universal.composed.quailBrooderPens`
+- hatch rates — analytical list — has: `universal.composed.quailHatchRates`
+
+Models: uses `common.asset`; missing `brooder`, `hatch`.
+
+### +elkHerd
+Velvet antler cut by bull and the pastures the herd moves through.
+Users: elkRanch.
+
+Screens:
+- velvet harvest — transaction entry — has: `universal.composed.velvetAntlerHarvest`
+- pasture rotation — map view — has: `universal.composed.elkPastureRotation`
+
+Models: uses `common.asset`; missing `velvet`, `pasture`.
+
+### +shrimpTanks
+Raceway tanks by stocking date and the water readings of each tank.
+Users: shrimpFarm.
+
+Screens:
+- raceway tanks — document view — has: `universal.composed.shrimpRaceways`
+- tank water — analytical list — has: `universal.composed.shrimpTankWater`
+
+Models: uses `common.asset`; missing `tank`, `water`.
+
+### +truffleGround
+Inoculated trees in their grid and the dog hunts with the finds.
+Users: truffleOrchard.
+
+Screens:
+- tree grid — document view — has: `universal.composed.truffleTreeGrid`
+- dog hunts — list report — has: `universal.composed.truffleHunts`
+
+Models: uses `common.place`; missing `tree`, `hunt`.
+
+### +wildRice
+The lake beds by ripeness and the green rice bought from ricers.
+Users: wildRiceHarvester.
+
+Screens:
+- lake beds — map view — has: `universal.composed.wildRiceBeds`
+- green rice buys — transaction entry — has: `universal.composed.greenRiceBuys`
+
+Models: uses `business.product`; missing `bed`, `green`, `rice`.
+
+### +sorghumCooks
+The evaporator pan from juice to syrup and the brix by cook.
+Users: sorghumMill.
+
+Screens:
+- evaporator pan — document view — has: `universal.composed.sorghumEvaporator`
+- juice brix — analytical list — has: `universal.composed.sorghumBrix`
+
+Models: uses `business.product`; missing `pan`, `brix`.
+
+### +canoeBuilds
+The station molds along a hull and the build log of each canoe.
+Users: canoeBuilder.
+
+Screens:
+- hull stations — document view — has: `universal.composed.canoeStations`
+- build log — list report — has: `universal.composed.canoeBuildLog`
+
+Models: uses `business.order`; missing `station`, `plank`.
+
+### +gunsmithBench
+Repair and build jobs by stage and the barrel measurements of a job.
+Users: gunsmith.
+
+Screens:
+- bench jobs — kanban — has: `universal.composed.gunsmithJobs`
+- barrel measurements — create and edit form — has: `universal.composed.barrelMeasurements`
+
+Models: uses `business.work`; missing `job`, `barrel`.
+
+### +mosaicWork
+The full-size cartoon of a mosaic by color and the commissions by stage.
+Users: mosaicStudio.
+
+Screens:
+- mosaic cartoon — document view — has: `universal.composed.mosaicCartoon`
+- commissions — kanban — has: `universal.composed.mosaicCommissions`
+
+Models: uses `business.order`; missing `cartoon`, `tessera`.
+
+### +pressJobs
+A locked-up form in the chase and the job ticket of a run.
+Users: letterpressPrinter.
+
+Screens:
+- press form — document view — has: `universal.composed.letterpressForm`
+- job ticket — create and edit form — has: `universal.composed.letterpressTicket`
+
+Models: uses `business.order`; missing `form`, `run`.
+
+### +patternWork
+A pattern with shrink and draft allowances and the patterns kept for customers.
+Users: patternShop.
+
+Screens:
+- pattern drawing — document view — has: `universal.composed.castingPattern`
+- pattern storage — list report — has: `universal.composed.patternStorage`
+
+Models: uses `business.product`; missing `pattern`, `shrink`.
+
+### +boardBuilds
+Parts placed on a board by reference and the reflow oven profile.
+Users: pcbAssembler.
+
+Screens:
+- board placement — document view — has: `universal.composed.pcbPlacement`
+- reflow profile — analytical list — has: `universal.composed.reflowProfile`
+
+Models: uses `business.order`; missing `placement`, `reflow`.
+
+### +saunaKits
+A sauna plan with benches and heater clearance and the kits on order.
+Users: saunaBuilder.
+
+Screens:
+- sauna plan — document view — has: `universal.composed.saunaPlan`
+- kit orders — list report — has: `universal.composed.saunaKitOrders`
+
+Models: uses `business.order`; missing `bench`, `heater`.
+
+### +playgroundJobs
+Play equipment with its fall zones and the safety audit of a site.
+Users: playgroundInstaller.
+
+Screens:
+- fall zones — document view — has: `universal.composed.playgroundFallZones`
+- safety audit — checklist — has: `universal.composed.playgroundAudit`
+
+Models: uses `business.work`; missing `fall`, `zone`, `audit`.
+
+### +seawallJobs
+The wall in section with tie-backs and the low-tide work windows.
+Users: seawallContractor.
+
+Screens:
+- wall section — document view — has: `universal.composed.seawallSection`
+- tide windows — calendar — has: `universal.composed.tideWorkWindows`
+
+Models: uses `business.work`; missing `section`, `tide`.
+
+### +cleanroomJobs
+Rooms by cleanliness class with pressures and the particle counts at sign-off.
+Users: cleanroomBuilder.
+
+Screens:
+- room classes — document view — has: `universal.composed.cleanroomLayout`
+- particle counts — analytical list — has: `universal.composed.particleCounts`
+
+Models: uses `business.work`; missing `class`, `particle`.
+
+### +foamJobs
+The board feet of foam by area and the thickness checks on the wall.
+Users: sprayFoamInsulator.
+
+Screens:
+- foam takeoff — create and edit form — has: `universal.composed.foamTakeoff`
+- thickness checks — transaction entry — has: `universal.composed.foamThicknessCheck`
+
+Models: uses `business.work`; missing `takeoff`, `thickness`.
+
+### +sidingJobs
+Each wall of the house with its openings and the material order.
+Users: sidingContractor.
+
+Screens:
+- wall elevations — document view — has: `universal.composed.sidingElevation`
+- material order — list report — has: `universal.composed.sidingOrder`
+
+Models: uses `business.order`; missing `elevation`, `square`.
+
+### +hideLots
+Hide lots by source and the drums by tanning stage.
+Users: tannery.
+
+Screens:
+- hide lots — list report — has: `universal.composed.hideLots`
+- drum stages — kanban — has: `universal.composed.tanningDrums`
+
+Models: uses `business.product`; missing `hide`, `drum`.
+
+### +bellCasting
+The profile of a bell in section and the partials heard at tuning.
+Users: bellFoundry.
+
+Screens:
+- bell profile — document view — has: `universal.composed.bellProfile`
+- tuning partials — analytical list — has: `universal.composed.bellPartials`
+
+Models: uses `business.product`; missing `profile`, `partial`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

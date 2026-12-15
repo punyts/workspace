@@ -243,6 +243,26 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | jewelryWholesaler | Jewelry wholesaler | 423940 | smallBusiness | FIN INV CRM +jewelryMemo | `business.order`, `business.product` | memo, line | P1 | not looked up | 3 |
 | clothingGrader | Used clothing grader | 424310 | smallBusiness | FIN INV PEOPLE LOG +ragSort | `business.inventory` | grade, bale | P1 | not looked up | 3 |
 | skateShop | Skate shop | 459110 | soleProprietor smallBusiness | FIN INV POS +skateBuilds | `business.product`, `business.order` | deck, setup | P0 | not looked up | 3 |
+| coinDealer | Coin dealer | 459999 | soleProprietor smallBusiness | FIN INV POS +coinDesk | `business.product`, `business.inventory` | grade, offer | P0 | not looked up | 3 |
+| stampDealer | Stamp dealer | 459999 | soleProprietor smallBusiness | FIN INV SHOP +stampStock | `business.product`, `business.inventory` | album, approval | P0 | not looked up | 3 |
+| reptileStore | Reptile store | 459910 | soleProprietor smallBusiness | FIN INV POS +reptileRoom | `common.asset`, `business.inventory` | enclosure, feeding | P0 | not looked up | 3 |
+| fishMarket | Fish market | 445250 | smallBusiness | FIN INV POS +fishCounter | `business.product`, `business.inventory` | ice case, landing | P1 | not looked up | 3 |
+| farmStand | Farm stand | 445230 | soleProprietor smallBusiness | FIN INV +standDay | `business.product` | harvest, honor box | P0 | not looked up | 3 |
+| kiteShop | Kite shop | 459120 | soleProprietor smallBusiness | FIN INV POS +kiteBench | `business.product`, `business.work` | frame, repair | P0 | not looked up | 3 |
+| flyShop | Fly fishing shop | 459110 | soleProprietor smallBusiness | FIN INV POS +flyCounter | `business.product`, `common.place` | fly bin, river | P0 | not looked up | 3 |
+| hearingAidCenter | Hearing aid dispenser | 456199 | smallBusiness | FIN BOOK CRM +hearingFits | `common.party`, `business.appointment` | audiogram, fitting | P1 | not looked up | 3 |
+| wigShop | Wig and hairpiece shop | 456120 | soleProprietor smallBusiness | FIN BOOK CRM +wigFitting | `business.order`, `common.party` | head, cap | P0 | not looked up | 3 |
+| scrubsShop | Medical scrubs shop | 458110 | soleProprietor smallBusiness | FIN INV POS +scrubOrders | `business.order` | facility, embroidery | P0 | not looked up | 3 |
+| trophyShop | Trophy and award shop | 459999 | soleProprietor smallBusiness | FIN INV POS +awardOrders | `business.order` | plate, team | P0 | not looked up | 3 |
+| horseTrailerDealer | Horse trailer dealer | 441228 | smallBusiness | FIN INV CRM +trailerLot | `business.product`, `business.inventory` | floor plan, lot | P1 | not looked up | 3 |
+| forkliftDealer | Forklift dealer | 423830 | smallBusiness | FIN INV CRM FIELD +forkliftFleet | `business.product`, `common.asset` | capacity, service | P1 | not looked up | 3 |
+| usedTruckDealer | Used truck dealer | 441120 | smallBusiness | FIN INV CRM +truckLot | `business.product`, `business.inventory` | spec, recon | P1 | not looked up | 3 |
+| horseTransport | Horse transport | 484220 | smallBusiness | FIN PEOPLE ASSET +horseHauls | `business.order`, `common.place` | stall, stop | P1 | not looked up | 3 |
+| hazmatCarrier | Hazardous materials carrier | 484230 | smallBusiness | FIN PEOPLE ASSET DOCS +hazmatLoads | `business.order`, `common.compliance` | placard, paper | P1 | not looked up | 3 |
+| boatTransporter | Boat transporter | 484220 | smallBusiness | FIN PEOPLE ASSET +boatHauls | `business.order`, `common.place` | trailer, route | P1 | not looked up | 3 |
+| exportCrating | Export crating service | 488991 | smallBusiness | FIN PEOPLE CRM +crateBuilds | `business.order` | crate, quote | P1 | not looked up | 3 |
+| heatingOilDealer | Heating oil dealer | 457210 | smallBusiness | FIN PEOPLE CRM +oilDeliveries | `business.order`, `common.place` | degree day, route | P1 | not looked up | 3 |
+| mailboxStore | Mailbox and shipping store | 492110 | soleProprietor smallBusiness | FIN POS CRM +mailboxes | `business.order`, `common.party` | box, package | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4558,6 +4578,206 @@ Screens:
 - setup builder — create and edit form — has: `universal.composed.skateSetupBuilder`
 
 Models: uses `business.order`; missing `deck`, `setup`.
+
+### +coinDesk
+Coins graded at the counter and the offers made on collections.
+Users: coinDealer.
+
+Screens:
+- coin grading — transaction entry — has: `universal.composed.coinGrading`
+- buy offers — list report — has: `universal.composed.coinBuyOffers`
+
+Models: uses `business.inventory`; missing `grade`, `offer`.
+
+### +stampStock
+An album page with its spaces filled and the approval books sent out.
+Users: stampDealer.
+
+Screens:
+- album page — document view — has: `universal.composed.stampAlbumPage`
+- approval books — list report — has: `universal.composed.stampApprovals`
+
+Models: uses `business.inventory`; missing `album`, `approval`.
+
+### +reptileRoom
+Enclosures on the rack with heat and humidity and the feeding log.
+Users: reptileStore.
+
+Screens:
+- enclosure rack — document view — has: `universal.composed.reptileRack`
+- feeding log — transaction entry — has: `universal.composed.reptileFeeding`
+
+Models: uses `common.asset`; missing `enclosure`, `feeding`.
+
+### +fishCounter
+Fish laid out in the ice case and the boat landings bought.
+Users: fishMarket.
+
+Screens:
+- ice case — document view — has: `universal.composed.fishIceCase`
+- boat landings — list report — has: `universal.composed.fishLandings`
+
+Models: uses `business.inventory`; missing `ice`, `case`, `landing`.
+
+### +standDay
+What was picked for the stand today and the honor box takings.
+Users: farmStand.
+
+Screens:
+- harvest board — list report — has: `universal.composed.standHarvestBoard`
+- honor box tally — transaction entry — has: `universal.composed.honorBoxTally`
+
+Models: uses `business.product`; missing `harvest`, `honor`, `box`.
+
+### +kiteBench
+A kite's frame and sail with its measurements and the repairs in the shop.
+Users: kiteShop.
+
+Screens:
+- kite frame — document view — has: `universal.composed.kiteFrame`
+- kite repairs — list report — has: `universal.composed.kiteRepairs`
+
+Models: uses `business.product`; missing `frame`, `repair`.
+
+### +flyCounter
+The fly bins by pattern and size and the river flows this week.
+Users: flyShop.
+
+Screens:
+- fly bins — document view — has: `universal.composed.flyBins`
+- river report — analytical list — has: `universal.composed.riverFlowReport`
+
+Models: uses `business.inventory`; missing `fly`, `bin`, `river`.
+
+### +hearingFits
+A client's audiogram by ear and the fitting follow-ups due.
+Users: hearingAidCenter.
+
+Screens:
+- audiogram — analytical list — has: `universal.composed.audiogramChart`
+- fitting follow-ups — worklist — has: `universal.composed.hearingFollowUps`
+
+Models: uses `common.party`; missing `audiogram`, `fitting`.
+
+### +wigFitting
+A client's head measurements for a cap and the wigs on order.
+Users: wigShop.
+
+Screens:
+- head measurements — create and edit form — has: `universal.composed.wigHeadMeasure`
+- wig orders — kanban — has: `universal.composed.wigOrders`
+
+Models: uses `business.order`; missing `head`, `cap`.
+
+### +scrubOrders
+Group orders by facility and the embroidery proof of a logo and name.
+Users: scrubsShop.
+
+Screens:
+- facility orders — list report — has: `universal.composed.scrubOrders`
+- embroidery proof — document view — has: `universal.composed.scrubEmbroideryProof`
+
+Models: uses `business.order`; missing `facility`, `embroidery`.
+
+### +awardOrders
+The engraved plate layout and the team orders by season.
+Users: trophyShop.
+
+Screens:
+- plate layout — document view — has: `universal.composed.trophyPlateLayout`
+- team orders — list report — has: `universal.composed.trophyTeamOrders`
+
+Models: uses `business.order`; missing `plate`, `team`.
+
+### +trailerLot
+A trailer's floor plan with stalls and tack room and the trailers on the lot.
+Users: horseTrailerDealer.
+
+Screens:
+- trailer floor plan — document view — has: `universal.composed.horseTrailerPlan`
+- lot stock — list report — has: `universal.composed.trailerLotStock`
+
+Models: uses `business.inventory`; missing `floor`, `plan`, `lot`.
+
+### +forkliftFleet
+The load chart of a truck by load center and the service contracts.
+Users: forkliftDealer.
+
+Screens:
+- load chart — analytical list — has: `universal.composed.forkliftLoadChart`
+- service plans — list report — has: `universal.composed.forkliftServicePlans`
+
+Models: uses `common.asset`; missing `capacity`, `service`.
+
+### +truckLot
+A truck's spec sheet and the trucks by reconditioning stage.
+Users: usedTruckDealer.
+
+Screens:
+- spec sheet — document view — has: `universal.composed.truckSpecSheet`
+- recon stages — kanban — has: `universal.composed.truckRecon`
+
+Models: uses `business.inventory`; missing `spec`, `recon`.
+
+### +horseHauls
+Horses in the van stall by stall and the stops of a haul.
+Users: horseTransport.
+
+Screens:
+- van stalls — document view — has: `universal.composed.horseVanStalls`
+- haul stops — map view — has: `universal.composed.horseHaulStops`
+
+Models: uses `business.order`; missing `stall`, `stop`.
+
+### +hazmatLoads
+The placard check before a load and its shipping paper.
+Users: hazmatCarrier.
+
+Screens:
+- placard check — checklist — has: `universal.composed.placardCheck`
+- shipping paper — document view — has: `universal.composed.hazmatShippingPaper`
+
+Models: uses `common.compliance`; missing `placard`, `paper`.
+
+### +boatHauls
+A boat on the hydraulic trailer with its overall height and width and the route of a haul.
+Users: boatTransporter.
+
+Screens:
+- trailer load — document view — has: `universal.composed.boatTrailerLoad`
+- transport route — map view — has: `universal.composed.boatTransportRoute`
+
+Models: uses `business.order`; missing `trailer`, `route`.
+
+### +crateBuilds
+A crate drawing around the machine and the quote by size and wood.
+Users: exportCrating.
+
+Screens:
+- crate drawing — document view — has: `universal.composed.exportCrateDrawing`
+- crate quote — create and edit form — has: `universal.composed.crateQuote`
+
+Models: uses `business.order`; missing `crate`, `quote`.
+
+### +oilDeliveries
+Degree days that drive automatic deliveries and the day's route.
+Users: heatingOilDealer.
+
+Screens:
+- degree days — analytical list — has: `universal.composed.oilDegreeDays`
+- delivery route — map view — has: `universal.composed.oilDeliveryRoute`
+
+Models: uses `business.order`; missing `degree`, `day`, `route`.
+
+### +mailboxes
+The wall of rented boxes and the packages held for box holders.
+Users: mailboxStore.
+
+Screens:
+- mailbox wall — document view — has: `universal.composed.mailboxWall`
+- package log — list report — has: `universal.composed.packageHoldLog`
+
+Models: uses `common.party`; missing `box`, `package`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer
