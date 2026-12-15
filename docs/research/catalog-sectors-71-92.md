@@ -180,6 +180,26 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | emergencyManagement | Emergency management office | 922190 | government | FIN DOCS PEOPLE +eocActivations | `common.event`, `common.asset` | request, shelter | P2 | not looked up | 3 |
 | mosquitoControl | Mosquito control district | 926140 | government | FIN FIELD ASSET +sprayRuns | `common.place`, `common.compliance` | trap, spray | P1 | not looked up | 3 |
 | publicDefender | Public defender office | 922130 | government | FIN DOCS PEOPLE +defenderCaseload | `industry.legal.filing`, `common.party` | case, deadline | P2 | not looked up | 3 |
+| bingoHall | Charity bingo hall | 713290 | nonProfit | FIN POS +bingoSessions | `common.event`, `business.payment` | pack, payout | P1 | not looked up | 3 |
+| horseRacetrack | Horse racetrack | 711212 | smallBusiness | FIN PEOPLE POS +raceCards | `common.event` | entry, claim | P2 | not looked up | 3 |
+| archeryRange | Archery range | 713990 | soleProprietor smallBusiness | FIN POS BOOK +laneRental | `common.event`, `business.appointment` | score | P0 | not looked up | 3 |
+| battingCages | Batting cages | 713990 | soleProprietor smallBusiness | FIN POS BOOK +cageRentals | `business.appointment` | cage | P0 | not looked up | 3 |
+| billiardHall | Billiard hall | 713990 | soleProprietor smallBusiness | FIN POS +tableTime | `common.place`, `business.payment` | table, timer | P0 | not looked up | 3 |
+| ropesCourse | Ropes course and zipline | 713990 | smallBusiness | FIN POS BOOK +courseBelays | `common.compliance`, `common.place` | element, inspection | P1 | not looked up | 3 |
+| comedyClub | Comedy club | 711110 | smallBusiness | FIN POS BOOK +showLineups | `common.event`, `common.place` | lineup, table | P0 | not looked up | 3 |
+| driveIn | Drive-in theater | 512132 | soleProprietor smallBusiness | FIN POS +carLot | `common.place`, `common.event` | spot | P0 | not looked up | 3 |
+| cookingSchool | Cooking school | 611610 | smallBusiness | FIN BOOK INV +cookingClasses | `industry.education.student`, `business.inventory` | station, shopping | P0 | not looked up | 3 |
+| soupKitchen | Soup kitchen | 624210 | nonProfit | FIN INV PEOPLE +mealService | `common.event`, `business.inventory` | guest | P0 | not looked up | 3 |
+| juiceBar | Juice bar | 722515 | soleProprietor smallBusiness | FIN POS INV +juiceRecipes | `business.product` | blend | P0 | not looked up | 3 |
+| iceCreamParlor | Ice cream parlor | 722515 | soleProprietor smallBusiness | FIN POS INV +scoopShop | `business.inventory` | cabinet | P0 | not looked up | 3 |
+| dinnerTheater | Dinner theater | 711110 | smallBusiness | FIN POS BOOK +showDinners | `common.event` | meal | P0 | not looked up | 3 |
+| engravingShop | Engraving shop | 811490 | soleProprietor smallBusiness | FIN POS +engravingJobs | `business.order` | proof | P0 | not looked up | 3 |
+| rugCleaning | Rug cleaning plant | 812320 | smallBusiness | FIN LOG +rugPlant | `business.order`, `business.support` | intake | P0 | not looked up | 3 |
+| petWasteRemoval | Pet waste removal | 562111 | soleProprietor smallBusiness | FIN FIELD SUBS +yardRoutes | `business.workEffort` | visit | P0 | not looked up | 3 |
+| gutterCleaning | Gutter cleaning service | 561790 | soleProprietor smallBusiness | FIN FIELD +gutterJobs | `business.workEffort`, `common.place` | run | P0 | not looked up | 3 |
+| taxCollector | County tax collector | 921130 | government | FIN DOCS +taxBills | `business.payment`, `common.compliance` | roll, notice | P2 | not looked up | 3 |
+| buildingInspections | Building inspection department | 926150 | government | FIN DOCS FIELD +permitInspections | `common.compliance`, `common.place` | route, result | P1 | not looked up | 3 |
+| irrigationDistrict | Irrigation district | 221310 | government | FIN FIELD ASSET +waterOrders | `common.place`, `business.order` | canal, order | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3803,6 +3823,195 @@ Screens:
 - court deadlines — calendar — has: `universal.composed.courtDeadlines`
 
 Models: uses `industry.legal.filing`; missing `case`, `deadline`.
+
+### +bingoSessions
+Card packs sold by session and prize payouts.
+Users: bingoHall.
+
+Screens:
+- card packs — list report — has: `universal.composed.cardPacks`
+- payout log — transaction entry — has: `universal.composed.payoutLog`
+
+Models: uses `common.event`; missing `pack`, `payout`.
+
+### +raceCards
+Entries of each race and claiming slips.
+Users: horseRacetrack.
+
+Screens:
+- race entries — list report — has: `universal.composed.raceEntries`
+- claiming slip — create and edit form — has: `universal.composed.claimingSlips`
+
+Models: uses `common.event`; missing `entry`, `claim`.
+
+### +laneRental
+Scores of a round by end and arrow.
+Users: archeryRange.
+
+Screens:
+- target scores — transaction entry — has: `universal.composed.targetScores`
+
+Models: uses `common.event`; missing `score`.
+
+### +cageRentals
+Cages by half hour.
+Users: battingCages.
+
+Screens:
+- cage grid — calendar — has: `universal.composed.cageGrid`
+
+Models: uses `business.appointment`; missing `cage`.
+
+### +tableTime
+Tables on the floor with their running timers.
+Users: billiardHall.
+
+Screens:
+- table floor — document view — has: `universal.composed.tableFloor`
+- table timers — overview — has: `universal.composed.tableTimers`
+
+Models: uses `common.place`; missing `table`, `timer`.
+
+### +courseBelays
+The course layout of elements and the daily element inspection.
+Users: ropesCourse.
+
+Screens:
+- course layout — document view — has: `universal.composed.ropesLayout`
+- element inspection — checklist — has: `universal.composed.elementInspection`
+
+Models: uses `common.compliance`; missing `element`, `inspection`.
+
+### +showLineups
+The lineup of a show and tables seated.
+Users: comedyClub.
+
+Screens:
+- lineup sheet — document view — has: `universal.composed.lineupSheet`
+- table seating — document view — has: `universal.composed.tableSeating`
+
+Models: uses `common.event`; missing `lineup`, `table`.
+
+### +carLot
+Car spots on the field facing the screens.
+Users: driveIn.
+
+Screens:
+- car spots — document view — has: `universal.composed.carSpots`
+
+Models: uses `common.place`; missing `spot`.
+
+### +cookingClasses
+Students at their kitchen stations and the shopping list of a class.
+Users: cookingSchool.
+
+Screens:
+- station assignments — document view — has: `universal.composed.stationAssignments`
+- class shopping list — list report — has: `universal.composed.classShopping`
+
+Models: uses `industry.education.student`; missing `station`, `shopping`.
+
+### +mealService
+Guests served by meal and day.
+Users: soupKitchen.
+
+Screens:
+- guest counts — analytical list — has: `universal.composed.guestCounts`
+
+Models: uses `common.event`; missing `guest`.
+
+### +juiceRecipes
+Blend cards with their produce by weight.
+Users: juiceBar.
+
+Screens:
+- blend cards — list report — has: `universal.composed.blendCards`
+
+Models: uses `business.product`; missing `blend`.
+
+### +scoopShop
+Flavours in the dipping cabinet by pan and level.
+Users: iceCreamParlor.
+
+Screens:
+- dipping cabinet — document view — has: `universal.composed.dippingCabinet`
+
+Models: uses `business.inventory`; missing `cabinet`.
+
+### +showDinners
+Meal choices by table for a performance.
+Users: dinnerTheater.
+
+Screens:
+- meal choices — list report — has: `universal.composed.mealChoices`
+
+Models: uses `common.event`; missing `meal`.
+
+### +engravingJobs
+The proof of an engraving for the customer.
+Users: engravingShop.
+
+Screens:
+- engraving proof — document view — has: `universal.composed.engravingProof`
+
+Models: uses `business.order`; missing `proof`.
+
+### +rugPlant
+The intake of each rug with its size, fibre and condition.
+Users: rugCleaning.
+
+Screens:
+- rug intake — create and edit form — has: `universal.composed.rugIntake`
+
+Models: uses `business.order`; missing `intake`.
+
+### +yardRoutes
+Yard visits by route day.
+Users: petWasteRemoval.
+
+Screens:
+- yard visits — list report — has: `universal.composed.yardVisits`
+
+Models: uses `business.workEffort`; missing `visit`.
+
+### +gutterJobs
+Gutter runs and downspouts on the roof outline.
+Users: gutterCleaning.
+
+Screens:
+- gutter runs — document view — has: `universal.composed.gutterRun`
+
+Models: uses `business.workEffort`; missing `run`.
+
+### +taxBills
+The tax roll by parcel and delinquent notices to send.
+Users: taxCollector.
+
+Screens:
+- tax roll — list report — has: `universal.composed.taxRoll`
+- delinquent notices — worklist — has: `universal.composed.delinquentNotices`
+
+Models: uses `business.payment`; missing `roll`, `notice`.
+
+### +permitInspections
+An inspector's route for the day and the result of each inspection.
+Users: buildingInspections.
+
+Screens:
+- inspection route — map view — has: `universal.composed.inspectionRoute`
+- inspection result — create and edit form — has: `universal.composed.inspectionResult`
+
+Models: uses `common.compliance`; missing `route`, `result`.
+
+### +waterOrders
+Canals and headgates on the map and water delivery orders.
+Users: irrigationDistrict.
+
+Screens:
+- canal map — map view — has: `universal.composed.canalMap`
+- delivery orders — list report — has: `universal.composed.deliveryOrders`
+
+Models: uses `common.place`; missing `canal`, `order`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

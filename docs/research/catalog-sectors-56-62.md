@@ -163,6 +163,26 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | bartendingSchool | Bartending school | 611519 | soleProprietor smallBusiness | FIN BOOK +mixologyClasses | `industry.education.student` | practical, test | P0 | not looked up | 3 |
 | amtSchool | Aviation maintenance school | 611512 | smallBusiness | FIN PEOPLE DOCS +amtHours | `industry.education.student`, `common.compliance` | signoff, hours | P1 | not looked up | 3 |
 | graffitiRemoval | Graffiti removal service | 561790 | smallBusiness | FIN FIELD +graffitiCalls | `business.workEffort`, `common.place` | report, photo | P0 | not looked up | 3 |
+| answeringService | Telephone answering service | 561421 | smallBusiness | FIN PEOPLE +callTaking | `business.support`, `common.party` | message, script | P1 | not looked up | 3 |
+| duiSchool | DUI education program | 611699 | smallBusiness | FIN BOOK DOCS +duiClasses | `industry.education.student`, `common.compliance` | certificate | P1 | not looked up | 3 |
+| corporateTrainer | Corporate training company | 611430 | smallBusiness | FIN BOOK CRM +trainingRuns | `industry.education.student` | cohort | P1 | not looked up | 3 |
+| cprTraining | CPR and first aid training | 611699 | soleProprietor smallBusiness | FIN BOOK +cprClasses | `industry.education.student`, `common.compliance` | skills, card | P0 | not looked up | 3 |
+| testingCenter | Exam testing center | 611710 | smallBusiness | FIN BOOK PEOPLE +examSeats | `industry.education.student`, `business.appointment` | seat, proctor | P1 | not looked up | 3 |
+| musicTherapy | Music therapy practice | 621340 | soleProprietor smallBusiness | FIN BOOK +therapySessions | `industry.healthcare.patient` | session, goal | P0 | not looked up | 3 |
+| endodontist | Endodontist | 621210 | smallBusiness | FIN BOOK PEOPLE +rootCanals | `industry.healthcare.patient`, `industry.healthcare.encounter` | length, tooth | P1 | not looked up | 3 |
+| visionTherapy | Vision therapy clinic | 621320 | soleProprietor smallBusiness | FIN BOOK +visionExercises | `industry.healthcare.patient` | homework | P0 | not looked up | 3 |
+| hyperbaricCenter | Hyperbaric medicine center | 621498 | smallBusiness | FIN BOOK PEOPLE +diveSessions | `industry.healthcare.encounter`, `business.appointment` | dive, chamber | P1 | not looked up | 3 |
+| veinClinic | Vein clinic | 621111 | smallBusiness | FIN BOOK +veinTreatments | `industry.healthcare.patient`, `industry.healthcare.encounter` | map, trial | P1 | not looked up | 3 |
+| cardiology | Cardiology practice | 621111 | smallBusiness | FIN BOOK PEOPLE DOCS +heartClinic | `industry.healthcare.patient`, `industry.healthcare.encounter` | holter, echo | P2 | not looked up | 3 |
+| painClinic | Pain management clinic | 621111 | smallBusiness | FIN BOOK DOCS +painCare | `industry.healthcare.patient`, `common.agreement` | diary, agreement | P1 | not looked up | 3 |
+| seniorCenter | Senior center | 624120 | nonProfit | FIN PEOPLE BOOK +seniorActivities | `common.event`, `common.party` | activity, meal | P1 | not looked up | 3 |
+| mentoringProgram | Youth mentoring program | 624110 | nonProfit | FIN PEOPLE +mentorMatches | `common.party` | match | P1 | not looked up | 3 |
+| diaperBank | Diaper bank | 624210 | nonProfit | FIN INV LOG +diaperDistribution | `business.inventory`, `business.order` | partner | P0 | not looked up | 3 |
+| legalAid | Legal aid society | 541110 | nonProfit | FIN DOCS PEOPLE +legalAidIntake | `industry.legal.filing`, `common.party` | conflict, eligibility | P1 | not looked up | 3 |
+| headStart | Head Start program | 624410 | nonProfit | FIN PEOPLE BOOK DOCS +headStartClasses | `industry.education.student`, `common.party` | visit, screening | P1 | not looked up | 3 |
+| transitionalHousing | Transitional housing program | 624229 | nonProfit | FIN PEOPLE +housingUnits | `common.party`, `industry.realEstate.property` | goal, unit | P1 | not looked up | 3 |
+| representativePayee | Representative payee service | 624190 | nonProfit | FIN DOCS +payeeAccounts | `common.party`, `business.payment` | budget | P1 | not looked up | 3 |
+| parkingEnforcement | Parking enforcement contractor | 561990 | smallBusiness | FIN PEOPLE FIELD +parkingCitations | `common.compliance`, `common.place` | chalk, appeal | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3813,6 +3833,200 @@ Screens:
 - photo points — list report — has: `universal.composed.photoPoints`
 
 Models: uses `business.workEffort`; missing `report`, `photo`.
+
+### +callTaking
+Messages taken for each client and the call script operators follow.
+Users: answeringService.
+
+Screens:
+- client messages — list report — has: `universal.composed.onCallMessages`
+- call script — create and edit form — has: `universal.composed.messageScripts`
+
+Models: uses `business.support`; missing `message`, `script`.
+
+### +duiClasses
+Completion certificates sent to the court.
+Users: duiSchool.
+
+Screens:
+- completion certificates — list report — has: `universal.composed.completionCertificates`
+
+Models: uses `industry.education.student`; missing `certificate`.
+
+### +trainingRuns
+Each cohort's progress through a program.
+Users: corporateTrainer.
+
+Screens:
+- cohort tracker — analytical list — has: `universal.composed.cohortTracker`
+
+Models: uses `industry.education.student`; missing `cohort`.
+
+### +cprClasses
+The skills check-off of each student and cards issued.
+Users: cprTraining.
+
+Screens:
+- skills check-off — checklist — has: `universal.composed.competencyCheckoff`
+- cards issued — list report — has: `universal.composed.cardIssuance`
+
+Models: uses `industry.education.student`; missing `skills`, `card`.
+
+### +examSeats
+Candidates by seat in the testing room and the proctor's log.
+Users: testingCenter.
+
+Screens:
+- seat assignments — document view — has: `universal.composed.seatAssignments`
+- proctor log — transaction entry — has: `universal.composed.proctorLog`
+
+Models: uses `business.appointment`; missing `seat`, `proctor`.
+
+### +therapySessions
+The session plan with its songs and goals.
+Users: musicTherapy.
+
+Screens:
+- session plan — list report — has: `universal.composed.sessionPlaylist`
+- goal attainment — analytical list — has: `universal.composed.goalAttainment`
+
+Models: uses `industry.healthcare.patient`; missing `session`, `goal`.
+
+### +rootCanals
+The working length of each canal and the tooth chart.
+Users: endodontist.
+
+Screens:
+- working lengths — transaction entry — has: `universal.composed.workingLengths`
+- tooth chart — document view — has: `universal.composed.toothChart`
+
+Models: uses `industry.healthcare.encounter`; missing `length`, `tooth`.
+
+### +visionExercises
+Home exercises by week for each patient.
+Users: visionTherapy.
+
+Screens:
+- exercise homework — checklist — has: `universal.composed.exerciseHomework`
+
+Models: uses `industry.healthcare.patient`; missing `homework`.
+
+### +diveSessions
+The dive log of each treatment and chambers by hour.
+Users: hyperbaricCenter.
+
+Screens:
+- dive log — transaction entry — has: `universal.composed.diveLog`
+- chamber schedule — calendar — has: `universal.composed.chamberSchedule`
+
+Models: uses `industry.healthcare.encounter`; missing `dive`, `chamber`.
+
+### +veinTreatments
+Treated veins marked on a leg diagram and the compression stocking trial.
+Users: veinClinic.
+
+Screens:
+- vein map — document view — has: `universal.composed.veinMap`
+- compression trial — document view — has: `universal.composed.compressionTrial`
+
+Models: uses `industry.healthcare.patient`; missing `map`, `trial`.
+
+### +heartClinic
+The Holter monitor summary and echos waiting to read.
+Users: cardiology.
+
+Screens:
+- Holter summary — document view — has: `universal.composed.holterSummary`
+- echo worklist — worklist — has: `universal.composed.echoWorklist`
+
+Models: uses `industry.healthcare.encounter`; missing `holter`, `echo`.
+
+### +painCare
+The patient's pain diary and the treatment agreement.
+Users: painClinic.
+
+Screens:
+- pain diary — analytical list — has: `universal.composed.painDiary`
+- treatment agreement — document view — has: `universal.composed.opioidAgreement`
+
+Models: uses `industry.healthcare.patient`; missing `diary`, `agreement`.
+
+### +seniorActivities
+Activities on the month's calendar and lunch counts by day.
+Users: seniorCenter.
+
+Screens:
+- activity calendar — calendar — has: `universal.composed.activityCalendar`
+- lunch counts — analytical list — has: `universal.composed.lunchCounts`
+
+Models: uses `common.event`; missing `activity`, `meal`.
+
+### +mentorMatches
+Matches with their support check-ins.
+Users: mentoringProgram.
+
+Screens:
+- match support — list report — has: `universal.composed.matchSupport`
+
+Models: uses `common.party`; missing `match`.
+
+### +diaperDistribution
+Partner agency orders by size and month.
+Users: diaperBank.
+
+Screens:
+- partner orders — list report — has: `universal.composed.partnerOrders`
+
+Models: uses `business.order`; missing `partner`.
+
+### +legalAidIntake
+The conflict check of an applicant and the eligibility check.
+Users: legalAid.
+
+Screens:
+- conflict check — create and edit form — has: `universal.composed.conflictCheck`
+- eligibility check — create and edit form — has: `universal.composed.eligibilityCheck`
+
+Models: uses `industry.legal.filing`; missing `conflict`, `eligibility`.
+
+### +headStartClasses
+Home visits by family and the developmental screenings.
+Users: headStart.
+
+Screens:
+- home visits — list report — has: `universal.composed.homeVisits`
+- screenings — list report — has: `universal.composed.screeningResult`
+
+Models: uses `industry.education.student`; missing `visit`, `screening`.
+
+### +housingUnits
+Each resident's goals toward moving on and units turned over.
+Users: transitionalHousing.
+
+Screens:
+- resident goals — checklist — has: `universal.composed.residentGoals`
+- unit turnovers — list report — has: `universal.composed.turnovers`
+
+Models: uses `common.party`; missing `goal`, `unit`.
+
+### +payeeAccounts
+The monthly budget of each beneficiary.
+Users: representativePayee.
+
+Screens:
+- beneficiary budget — document view — has: `universal.composed.beneficiaryBudget`
+
+Models: uses `business.payment`; missing `budget`.
+
+### +parkingCitations
+Chalk rounds on a block and citation appeals to decide.
+Users: parkingEnforcement.
+
+Screens:
+- chalk rounds — mobile task — has: `universal.composed.chalkRounds`
+- citation appeals — worklist — has: `universal.composed.citationAppeals`
+
+Models: uses `common.compliance`; missing `chalk`, `appeal`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

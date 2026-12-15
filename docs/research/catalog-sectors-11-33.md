@@ -175,6 +175,26 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | windFarmOperator | Wind farm operator | 221115 | smallBusiness | FIN ASSET PEOPLE DOCS +turbineFleet | `common.asset`, `common.place` | turbine, availability | P2 | not looked up | 3 |
 | waterproofingContractor | Basement waterproofing contractor | 238390 | smallBusiness | FIN FIELD CRM +basementJobs | `business.order`, `common.place` | drain, moisture | P1 | not looked up | 3 |
 | testAndBalance | Test and balance contractor | 238220 | smallBusiness | FIN FIELD DOCS +airBalance | `common.compliance`, `common.place` | airflow, diffuser | P1 | not looked up | 3 |
+| blueberryFarm | Blueberry farm | 111334 | soleProprietor smallBusiness | FIN PEOPLE SHOP +berryPicking | `common.place`, `business.workEffort` | row, picker | P0 | not looked up | 3 |
+| citrusGrove | Citrus grove | 111310 | smallBusiness | FIN PEOPLE ASSET +groveBlocks | `common.place`, `business.product` | freeze, packout | P1 | not looked up | 3 |
+| bisonRanch | Bison ranch | 112990 | soleProprietor smallBusiness | FIN ASSET +bisonHerd | `common.asset` | roundup | P0 | not looked up | 3 |
+| wormFarm | Vermicompost worm farm | 112990 | soleProprietor smallBusiness | FIN SHOP +wormBeds | `business.product`, `common.asset` | bed, feeding | P0 | not looked up | 3 |
+| microgreensGrower | Microgreens grower | 111419 | soleProprietor smallBusiness | FIN SHOP CRM +trayRacks | `business.product`, `business.order` | tray, standing | P0 | not looked up | 3 |
+| vineyardManager | Vineyard management company | 115112 | smallBusiness | FIN PEOPLE FIELD +vineBlocks | `common.place`, `business.workEffort` | prune, brix | P1 | not looked up | 3 |
+| hayProducer | Hay producer | 111940 | soleProprietor smallBusiness | FIN ASSET CRM +hayBales | `business.inventory`, `business.product` | stack, test | P0 | not looked up | 3 |
+| firewoodDealer | Firewood dealer | 113310 | soleProprietor smallBusiness | FIN LOG +cordDeliveries | `business.order`, `business.shipment` | cord, delivery | P0 | not looked up | 3 |
+| neonShop | Neon sign shop | 339950 | soleProprietor smallBusiness | FIN INV CRM +neonJobs | `business.order`, `business.product` | tube, transformer | P0 | not looked up | 3 |
+| kayakBuilder | Kayak builder | 336612 | smallBusiness | FIN INV CRM +kayakBuilds | `business.product`, `business.order` | layup, deck | P1 | not looked up | 3 |
+| sailLoft | Sail loft | 314910 | soleProprietor smallBusiness | FIN INV CRM +sailOrders | `business.order` | sail, measurement | P0 | not looked up | 3 |
+| artFoundry | Art bronze foundry | 331525 | smallBusiness | FIN INV CRM +castings | `business.order`, `business.workEffort` | wax, patina | P1 | not looked up | 3 |
+| lureMaker | Fishing lure maker | 339920 | soleProprietor smallBusiness | FIN INV SHOP +lureRuns | `business.product` | scheme | P0 | not looked up | 3 |
+| labelConverter | Label printer and converter | 323111 | smallBusiness | FIN INV CRM +labelPress | `business.order`, `business.product` | die, press | P1 | not looked up | 3 |
+| precastPlant | Precast concrete plant | 327390 | smallBusiness | FIN INV PEOPLE +precastPours | `business.workEffort`, `business.product` | form, cylinder | P1 | not looked up | 3 |
+| gearShop | Gear cutting shop | 333612 | smallBusiness | FIN INV BUY +gearJobs | `business.product`, `common.compliance` | inspection | P1 | not looked up | 3 |
+| harnessMaker | Wire harness maker | 335931 | smallBusiness | FIN INV BUY +harnessBuilds | `business.product` | board, test | P1 | not looked up | 3 |
+| contractSterilizer | Contract sterilizer | 561990 | smallBusiness | FIN LOG DOCS +sterileLoads | `common.compliance`, `business.order` | cycle, indicator | P2 | not looked up | 3 |
+| renderingPlant | Rendering plant | 311613 | smallBusiness | FIN PEOPLE LOG +renderRoutes | `business.shipment`, `business.workEffort` | barrel, route | P1 | not looked up | 3 |
+| binErector | Grain bin erector | 238290 | smallBusiness | FIN FIELD +binBuilds | `business.order`, `business.workEffort` | ring, anchor | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3379,6 +3399,200 @@ Screens:
 - airflow report — document view — has: `universal.composed.airflowReport`
 
 Models: uses `common.compliance`; missing `airflow`, `diffuser`.
+
+### +berryPicking
+Rows by ripeness for the pickers and each picker's tickets.
+Users: blueberryFarm.
+
+Screens:
+- rows by ripeness — map view — has: `universal.composed.berryRows`
+- picker tickets — list report — has: `universal.composed.pieceRateTickets`
+
+Models: uses `common.place`; missing `row`, `picker`.
+
+### +groveBlocks
+Freeze watch temperatures by block and the packout report of each pick.
+Users: citrusGrove.
+
+Screens:
+- freeze watch — analytical list — has: `universal.composed.freezeWatch`
+- packout report — document view — has: `universal.composed.packoutReport`
+
+Models: uses `common.place`; missing `freeze`, `packout`.
+
+### +bisonHerd
+The roundup sheet of each animal through the chute.
+Users: bisonRanch.
+
+Screens:
+- roundup sheet — transaction entry — has: `universal.composed.roundupSheet`
+
+Models: uses `common.asset`; missing `roundup`.
+
+### +wormBeds
+Feedings and harvests by worm bed.
+Users: wormFarm.
+
+Screens:
+- bed feedings — list report — has: `universal.composed.bedFeedings`
+
+Models: uses `business.product`; missing `bed`, `feeding`.
+
+### +trayRacks
+Trays on the racks by crop and harvest day and the standing orders of restaurants.
+Users: microgreensGrower.
+
+Screens:
+- tray racks — overview — has: `universal.composed.trayRack`
+- standing orders — list report — has: `universal.composed.standingOrders`
+
+Models: uses `business.product`; missing `tray`, `standing`.
+
+### +vineBlocks
+Pruning progress by block and the brix samples toward harvest.
+Users: vineyardManager.
+
+Screens:
+- pruning progress — analytical list — has: `universal.composed.pruneProgress`
+- brix samples — transaction entry — has: `universal.composed.brixSamples`
+
+Models: uses `common.place`; missing `prune`, `brix`.
+
+### +hayBales
+Bale stacks in the barns by cutting and the forage tests of each lot.
+Users: hayProducer.
+
+Screens:
+- bale stacks — map view — has: `universal.composed.baleStack`
+- forage tests — list report — has: `universal.composed.hayTests`
+
+Models: uses `business.inventory`; missing `stack`, `test`.
+
+### +cordDeliveries
+Cord orders by delivery day and wood.
+Users: firewoodDealer.
+
+Screens:
+- cord orders — list report — has: `universal.composed.cordOrders`
+
+Models: uses `business.order`; missing `cord`, `delivery`.
+
+### +neonJobs
+The tube layout of a sign with its colours, lengths and transformers.
+Users: neonShop.
+
+Screens:
+- tube layout — document view — has: `universal.composed.tubeLayout`
+
+Models: uses `business.order`; missing `tube`, `transformer`.
+
+### +kayakBuilds
+The layup of each hull and the deck layout with hatches and fittings.
+Users: kayakBuilder.
+
+Screens:
+- hull layup — transaction entry — has: `universal.composed.hullLayup`
+- deck layout — document view — has: `universal.composed.deckLayout`
+
+Models: uses `business.product`; missing `layup`, `deck`.
+
+### +sailOrders
+The sail plan of an order and the boat's rig measurements.
+Users: sailLoft.
+
+Screens:
+- sail plan — document view — has: `universal.composed.sailPlan`
+- rig measurements — create and edit form — has: `universal.composed.sailMeasurements`
+
+Models: uses `business.order`; missing `sail`, `measurement`.
+
+### +castings
+Each sculpture from wax to bronze by stage and the patina recorded.
+Users: artFoundry.
+
+Screens:
+- wax to bronze — kanban — has: `universal.composed.waxToBronze`
+- patina record — create and edit form — has: `universal.composed.patinaRecord`
+
+Models: uses `business.workEffort`; missing `wax`, `patina`.
+
+### +lureRuns
+Paint schemes by lure body and run.
+Users: lureMaker.
+
+Screens:
+- paint schemes — list report — has: `universal.composed.paintSchemes`
+
+Models: uses `business.product`; missing `scheme`.
+
+### +labelPress
+The die layout across the web and the press check of a run.
+Users: labelConverter.
+
+Screens:
+- die layout — document view — has: `universal.composed.dieLayout`
+- press check — checklist — has: `universal.composed.pressCheck`
+
+Models: uses `business.order`; missing `die`, `press`.
+
+### +precastPours
+Forms booked by pour day and the cylinder breaks of each pour.
+Users: precastPlant.
+
+Screens:
+- form schedule — calendar — has: `universal.composed.formSchedule`
+- cylinder breaks — list report — has: `universal.composed.cylinderBreaks`
+
+Models: uses `business.workEffort`; missing `form`, `cylinder`.
+
+### +gearJobs
+The inspection of a cut gear against its drawing.
+Users: gearShop.
+
+Screens:
+- gear inspection — transaction entry — has: `universal.composed.gearInspection`
+
+Models: uses `common.compliance`; missing `inspection`.
+
+### +harnessBuilds
+The formboard of a harness and the continuity test of each build.
+Users: harnessMaker.
+
+Screens:
+- harness formboard — document view — has: `universal.composed.harnessBoard`
+- continuity test — checklist — has: `universal.composed.wireVerification`
+
+Models: uses `business.product`; missing `board`, `test`.
+
+### +sterileLoads
+The cycle record of each load and biological indicators by lot.
+Users: contractSterilizer.
+
+Screens:
+- cycle record — document view — has: `universal.composed.cycleRecord`
+- biological indicators — list report — has: `universal.composed.biIndicators`
+
+Models: uses `common.compliance`; missing `cycle`, `indicator`.
+
+### +renderRoutes
+Grease barrels by restaurant and fill and the driver's route.
+Users: renderingPlant.
+
+Screens:
+- grease barrels — list report — has: `universal.composed.pickupBarrels`
+- route — map view — has: `universal.composed.driverRoute`
+
+Models: uses `business.shipment`; missing `barrel`, `route`.
+
+### +binBuilds
+The bin elevation with its rings and the anchor bolt check.
+Users: binErector.
+
+Screens:
+- bin elevation — document view — has: `universal.composed.ringCourses`
+- anchor bolt check — checklist — has: `universal.composed.anchorBolts`
+
+Models: uses `business.workEffort`; missing `ring`, `anchor`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

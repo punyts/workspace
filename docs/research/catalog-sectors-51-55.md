@@ -144,6 +144,26 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | boatRental | Boat rental | 532284 | smallBusiness | FIN ASSET POS +boatRentals | `common.asset`, `business.appointment` | boat, waiver | P0 | not looked up | 3 |
 | patentSearch | Patent search firm | 541199 | soleProprietor smallBusiness | FIN CRM DOCS +priorArt | `industry.legal.filing`, `common.document` | art, claim | P0 | not looked up | 3 |
 | acousticsConsultant | Acoustical consultant | 541330 | soleProprietor smallBusiness | FIN CRM DOCS +noiseStudies | `common.place`, `common.compliance` | noise, reading | P0 | not looked up | 3 |
+| audiobookStudio | Audiobook production studio | 512240 | smallBusiness | FIN CRM +narrationSessions | `common.media`, `business.workEffort` | pickup, qc | P1 | not looked up | 3 |
+| soundDesign | Sound design studio | 512240 | soleProprietor smallBusiness | FIN CRM +soundSessions | `common.media` | cue | P0 | not looked up | 3 |
+| cardPublisher | Greeting card publisher | 513191 | smallBusiness | FIN INV CRM +cardLines | `common.media`, `business.product` | line | P1 | not looked up | 3 |
+| bulletinPublisher | Church bulletin publisher | 513199 | smallBusiness | FIN CRM +bulletinAds | `common.media`, `business.marketing` | ad, page | P1 | not looked up | 3 |
+| merchantIso | Merchant services agent | 522320 | smallBusiness | FIN CRM DOCS +merchantBoarding | `common.agreement`, `business.payment` | application, residual | P1 | not looked up | 3 |
+| factoringCompany | Invoice factoring company | 522299 | smallBusiness | FIN CRM DOCS +invoiceFactoring | `business.payment`, `common.agreement` | schedule, reserve | P1 | not looked up | 3 |
+| businessBroker | Business broker | 523910 | soleProprietor smallBusiness | FIN CRM DOCS +businessListings | `common.agreement`, `business.marketing` | financials, nda | P1 | not looked up | 3 |
+| mga | Managing general agency | 524210 | smallBusiness | FIN DOCS CRM +mgaSubmissions | `common.agreement` | authority, submission | P2 | not looked up | 3 |
+| compGroup | Workers comp self-insured group | 524298 | nonProfit | FIN DOCS +groupClaims | `common.agreement`, `common.compliance` | mod | P2 | not looked up | 3 |
+| aptLocator | Apartment locator | 531210 | soleProprietor smallBusiness | FIN CRM +renterSearches | `industry.realEstate.property` | tour, referral | P0 | not looked up | 3 |
+| relocationCompany | Relocation management company | 531390 | smallBusiness | FIN CRM DOCS +transferees | `common.party`, `business.appointment` | budget, tour | P1 | not looked up | 3 |
+| trailerRental | Utility trailer rental | 532120 | smallBusiness | FIN ASSET POS +trailerFleet | `common.asset` | hitch, yard | P0 | not looked up | 3 |
+| scaffoldRental | Scaffold rental and erection | 532412 | smallBusiness | FIN ASSET FIELD +scaffoldJobs | `common.asset`, `common.compliance` | tag, elevation | P1 | not looked up | 3 |
+| expertWitness | Expert witness practice | 541990 | soleProprietor smallBusiness | FIN DOCS +expertEngagements | `industry.legal.filing` | deposition, exhibit | P0 | not looked up | 3 |
+| forensicAccountant | Forensic accountant | 541211 | soleProprietor smallBusiness | FIN DOCS +tracingCases | `industry.legal.filing`, `business.payment` | tracing, loss | P1 | not looked up | 3 |
+| landscapeArchitect | Landscape architect | 541320 | smallBusiness | FIN CRM DOCS +plantingPlans | `common.place`, `business.order` | planting, schedule | P1 | not looked up | 3 |
+| trafficEngineer | Traffic engineering firm | 541330 | smallBusiness | FIN DOCS +trafficStudies | `common.place` | count, timing | P1 | not looked up | 3 |
+| geotechLab | Geotechnical engineer | 541330 | smallBusiness | FIN DOCS FIELD +boreholes | `common.place`, `common.compliance` | boring | P1 | not looked up | 3 |
+| lightingDesigner | Lighting designer | 541490 | soleProprietor smallBusiness | FIN CRM DOCS +lightingPlots | `common.place`, `business.product` | photometric, fixture | P0 | not looked up | 3 |
+| grantWriter | Grant writer | 541990 | soleProprietor smallBusiness | FIN DOCS CRM +grantPipeline | `common.document`, `common.agreement` | deadline, budget | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -3783,6 +3803,202 @@ Screens:
 - sound readings — list report — has: `universal.composed.soundReadings`
 
 Models: uses `common.compliance`; missing `noise`, `reading`.
+
+### +narrationSessions
+Pickups to record by chapter and the quality check of each chapter.
+Users: audiobookStudio.
+
+Screens:
+- pickup list — list report — has: `universal.composed.pickupList`
+- chapter quality check — analytical list — has: `universal.composed.chapterQc`
+
+Models: uses `common.media`; missing `pickup`, `qc`.
+
+### +soundSessions
+Sound cues spotted by timecode.
+Users: soundDesign.
+
+Screens:
+- cue spotting — list report — has: `universal.composed.cueSpotting`
+
+Models: uses `common.media`; missing `cue`.
+
+### +cardLines
+Cards in a new line by review stage.
+Users: cardPublisher.
+
+Screens:
+- line review — kanban — has: `universal.composed.lineReview`
+
+Models: uses `business.product`; missing `line`.
+
+### +bulletinAds
+Local ads placed on the bulletin's back page.
+Users: bulletinPublisher.
+
+Screens:
+- ad placement — document view — has: `universal.composed.adPlacement`
+
+Models: uses `business.marketing`; missing `ad`, `page`.
+
+### +merchantBoarding
+The merchant application and the residual splits paid each month.
+Users: merchantIso.
+
+Screens:
+- merchant application — create and edit form — has: `universal.composed.merchantApplication`
+- residual splits — list report — has: `universal.composed.residualSplits`
+
+Models: uses `common.agreement`; missing `application`, `residual`.
+
+### +invoiceFactoring
+The schedule of accounts a client sells and reserve releases.
+Users: factoringCompany.
+
+Screens:
+- schedule of accounts — document view — has: `universal.composed.scheduleOfAccounts`
+- reserve releases — list report — has: `universal.composed.reserveReleases`
+
+Models: uses `business.payment`; missing `schedule`, `reserve`.
+
+### +businessListings
+The seller's recast financials and buyers who signed the NDA.
+Users: businessBroker.
+
+Screens:
+- seller financials — analytical list — has: `universal.composed.sellerFinancials`
+- NDA log — list report — has: `universal.composed.ndaLog`
+
+Models: uses `common.agreement`; missing `financials`, `nda`.
+
+### +mgaSubmissions
+Submissions to quote and the binding authority they fall under.
+Users: mga.
+
+Screens:
+- submission queue — worklist — has: `universal.composed.submissionQueue`
+- binding authority — document view — has: `universal.composed.bindingAuthority`
+
+Models: uses `common.agreement`; missing `authority`, `submission`.
+
+### +groupClaims
+The experience modification of each member.
+Users: compGroup.
+
+Screens:
+- experience mod — document view — has: `universal.composed.experienceMod`
+
+Models: uses `common.agreement`; missing `mod`.
+
+### +renterSearches
+A renter's tour route of properties and referral fees owed.
+Users: aptLocator.
+
+Screens:
+- tour route — map view — has: `universal.composed.tourRoute`
+- referral fees — list report — has: `universal.composed.referralFees`
+
+Models: uses `industry.realEstate.property`; missing `tour`, `referral`.
+
+### +transferees
+A transferee's relocation budget and home-finding tours.
+Users: relocationCompany.
+
+Screens:
+- relocation budget — document view — has: `universal.composed.relocationBudget`
+- home-finding tours — calendar — has: `universal.composed.homefindingTours`
+
+Models: uses `common.party`; missing `budget`, `tour`.
+
+### +trailerFleet
+The hitch check at pickup and trailers on the yard.
+Users: trailerRental.
+
+Screens:
+- hitch check — checklist — has: `universal.composed.hitchCheck`
+- trailer yard — map view — has: `universal.composed.trailerYard`
+
+Models: uses `common.asset`; missing `hitch`, `yard`.
+
+### +scaffoldJobs
+The scaffold elevation on a building and its inspection tag.
+Users: scaffoldRental.
+
+Screens:
+- scaffold elevation — document view — has: `universal.composed.scaffoldElevation`
+- scaffold tag — document view — has: `universal.composed.scaffoldTag`
+
+Models: uses `common.asset`; missing `tag`, `elevation`.
+
+### +expertEngagements
+Depositions and trials on the calendar and the exhibits of a report.
+Users: expertWitness.
+
+Screens:
+- deposition calendar — calendar — has: `universal.composed.depositionCalendar`
+- exhibit list — list report — has: `universal.composed.exhibitList`
+
+Models: uses `industry.legal.filing`; missing `deposition`, `exhibit`.
+
+### +tracingCases
+Funds traced between accounts and the schedule of loss.
+Users: forensicAccountant.
+
+Screens:
+- funds tracing — document view — has: `universal.composed.fundsTracing`
+- schedule of loss — document view — has: `universal.composed.scheduleOfLoss`
+
+Models: uses `industry.legal.filing`; missing `tracing`, `loss`.
+
+### +plantingPlans
+The planting plan of a site and its plant schedule.
+Users: landscapeArchitect.
+
+Screens:
+- planting plan — document view — has: `universal.composed.plantingPlan`
+- plant schedule — list report — has: `universal.composed.plantSchedule`
+
+Models: uses `common.place`; missing `planting`, `schedule`.
+
+### +trafficStudies
+Turning movement counts at an intersection and the signal timing.
+Users: trafficEngineer.
+
+Screens:
+- turning movement counts — document view — has: `universal.composed.turningCounts`
+- signal timing — document view — has: `universal.composed.signalTiming`
+
+Models: uses `common.place`; missing `count`, `timing`.
+
+### +boreholes
+Borings located on the site and the log of each.
+Users: geotechLab.
+
+Screens:
+- boring plan — document view — has: `universal.composed.boringPlan`
+- boring log — document view — has: `universal.composed.boringLog`
+
+Models: uses `common.place`; missing `boring`.
+
+### +lightingPlots
+Light levels across a room and the fixtures specified.
+Users: lightingDesigner.
+
+Screens:
+- photometric grid — document view — has: `universal.composed.photometricGrid`
+- fixture cut sheets — list report — has: `universal.composed.fixtureCutsheets`
+
+Models: uses `common.place`; missing `photometric`, `fixture`.
+
+### +grantPipeline
+Grant deadlines on the calendar and the budget justification of a proposal.
+Users: grantWriter.
+
+Screens:
+- grant calendar — calendar — has: `universal.composed.grantCalendar`
+- budget justification — document view — has: `universal.composed.budgetJustification`
+
+Models: uses `common.document`; missing `deadline`, `budget`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

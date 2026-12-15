@@ -163,6 +163,26 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | popupRetailer | Seasonal pop-up retailer | 455219 | smallBusiness | FIN POS INV +popupLeases | `common.place`, `common.agreement` | site, lease | P1 | not looked up | 3 |
 | livestockAuction | Livestock auction market | 424520 | smallBusiness | FIN PEOPLE CRM +saleBarn | `business.order`, `business.payment` | consignment, buyer | P1 | not looked up | 3 |
 | shipChandler | Ship chandler | 423860 | smallBusiness | FIN INV BUY LOG +vesselOrders | `business.order`, `business.shipment` | provision, delivery | P1 | not looked up | 3 |
+| airAmbulance | Air ambulance | 481219 | smallBusiness | FIN PEOPLE ASSET DOCS +flightMissions | `industry.healthcare.encounter`, `common.asset` | mission, weight | P2 | not looked up | 3 |
+| intercityBus | Intercity bus line | 485210 | smallBusiness | FIN PEOPLE ASSET POS +busRuns | `business.appointment`, `common.asset` | seat, baggage | P1 | not looked up | 3 |
+| railcarRepair | Railcar repair shop | 488210 | smallBusiness | FIN INV PEOPLE +carRepairs | `common.asset`, `business.support` | badOrder, billing | P1 | not looked up | 3 |
+| starRoute | Contract mail route | 491110 | soleProprietor smallBusiness | FIN ASSET +mailRoutes | `business.shipment` | route, trip | P0 | not looked up | 3 |
+| logHauler | Log trucking | 484220 | smallBusiness | FIN ASSET PEOPLE +logLoads | `business.shipment` | load, scale | P1 | not looked up | 3 |
+| pilotCar | Pilot car escort service | 488490 | soleProprietor smallBusiness | FIN DOCS +escortJobs | `business.shipment`, `common.compliance` | route, permit | P0 | not looked up | 3 |
+| bondedWarehouse | Bonded warehouse | 493190 | smallBusiness | FIN INV LOG DOCS +bondedGoods | `business.inventory`, `common.compliance` | bond, withdrawal | P2 | not looked up | 3 |
+| wineStorage | Wine storage warehouse | 493190 | smallBusiness | FIN INV SUBS +wineLockers | `business.inventory`, `common.membership` | locker, pull | P0 | not looked up | 3 |
+| fastenerDistributor | Fastener distributor | 423710 | smallBusiness | FIN INV BUY LOG +binService | `business.inventory`, `business.order` | bin, vmi | P1 | not looked up | 3 |
+| bakerySupply | Bakery supply distributor | 424490 | smallBusiness | FIN INV BUY LOG +bakeryRoutes | `business.order` | standing | P1 | not looked up | 3 |
+| plumbingSupply | Plumbing supply house | 423720 | smallBusiness | FIN INV BUY POS +branchCounter | `business.order`, `business.shipment` | drop, return | P1 | not looked up | 3 |
+| rxLab | Wholesale optical lab | 423460 | smallBusiness | FIN INV CRM +lensJobs | `business.order`, `business.workEffort` | surfacing | P1 | not looked up | 3 |
+| petSupply | Pet supply distributor | 424990 | smallBusiness | FIN INV BUY LOG +petRoutes | `business.inventory`, `industry.retail.pointOfSale` | audit | P1 | not looked up | 3 |
+| skiShop | Ski and snowboard shop | 459110 | smallBusiness | FIN POS INV +tuneBench | `business.support`, `business.order` | binding, lease | P0 | not looked up | 3 |
+| aquariumStore | Aquarium store | 459910 | smallBusiness | FIN POS INV +tankRoom | `business.inventory`, `personal.pets` | tank, water | P0 | not looked up | 3 |
+| yarnShop | Yarn shop | 459130 | soleProprietor smallBusiness | FIN POS INV +yarnKits | `business.product` | kit | P0 | not looked up | 3 |
+| mobilityDealer | Mobility scooter and lift dealer | 456199 | smallBusiness | FIN POS INV CRM +mobilityFittings | `business.order`, `industry.healthcare.patient` | seating | P1 | not looked up | 3 |
+| hotTubDealer | Hot tub dealer | 459999 | smallBusiness | FIN POS INV FIELD +spaDeliveries | `business.order`, `business.shipment` | site, path | P0 | not looked up | 3 |
+| kitchenBathShowroom | Kitchen and bath showroom | 444180 | smallBusiness | FIN INV CRM +showroomSelections | `business.order`, `business.product` | selection, fixture | P1 | not looked up | 3 |
+| comicShop | Comic book shop | 459120 | soleProprietor smallBusiness | FIN POS INV SUBS +pullBoxes | `common.membership`, `business.inventory` | pull | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3718,6 +3738,199 @@ Screens:
 - deliveries alongside — list report — has: `universal.composed.truckDeliveries`
 
 Models: uses `business.order`; missing `provision`, `delivery`.
+
+### +flightMissions
+Missions flown by aircraft and the weight and balance of each.
+Users: airAmbulance.
+
+Screens:
+- mission log — list report — has: `universal.composed.missionLog`
+- weight and balance — document view — has: `universal.composed.weightBalance`
+
+Models: uses `common.asset`; missing `mission`, `weight`.
+
+### +busRuns
+Seats sold on a coach and the baggage tags of a run.
+Users: intercityBus.
+
+Screens:
+- coach seat map — document view — has: `universal.composed.seatMap`
+- baggage tags — list report — has: `universal.composed.baggageTags`
+
+Models: uses `business.appointment`; missing `seat`, `baggage`.
+
+### +carRepairs
+Bad-ordered cars to repair and the repair billing of each.
+Users: railcarRepair.
+
+Screens:
+- bad-ordered cars — worklist — has: `universal.composed.badOrders`
+- repair billing — document view — has: `universal.composed.repairBilling`
+
+Models: uses `business.support`; missing `badOrder`, `billing`.
+
+### +mailRoutes
+Trip times against the contract schedule.
+Users: starRoute.
+
+Screens:
+- trip times — list report — has: `universal.composed.tripTimes`
+
+Models: uses `business.shipment`; missing `route`, `trip`.
+
+### +logLoads
+Load tickets by landing and mill and each scale ticket.
+Users: logHauler.
+
+Screens:
+- load tickets — list report — has: `universal.composed.loadTickets`
+- scale ticket — document view — has: `universal.composed.scaleTicket`
+
+Models: uses `business.shipment`; missing `load`, `scale`.
+
+### +escortJobs
+The escort route with its clearances and the route permits.
+Users: pilotCar.
+
+Screens:
+- escort route — map view — has: `universal.composed.escortRoutes`
+- route permits — list report — has: `universal.composed.routePermits`
+
+Models: uses `business.shipment`; missing `route`, `permit`.
+
+### +bondedGoods
+Goods in bond by entry and each withdrawal.
+Users: bondedWarehouse.
+
+Screens:
+- in-bond log — list report — has: `universal.composed.inBondLog`
+- withdrawal — transaction entry — has: `universal.composed.bondWithdrawals`
+
+Models: uses `common.compliance`; missing `bond`, `withdrawal`.
+
+### +wineLockers
+Pull requests from members and the racks they come from.
+Users: wineStorage.
+
+Screens:
+- pull requests — worklist — has: `universal.composed.pullRequests`
+- rack map — map view — has: `universal.composed.rackMap`
+
+Models: uses `business.inventory`; missing `locker`, `pull`.
+
+### +binService
+Customer bins managed by the distributor and their counts.
+Users: fastenerDistributor.
+
+Screens:
+- managed bins — list report — has: `universal.composed.vmiBins`
+- bin cards — list report — has: `universal.composed.binCards`
+
+Models: uses `business.inventory`; missing `bin`, `vmi`.
+
+### +bakeryRoutes
+Standing orders by customer and weekday.
+Users: bakerySupply.
+
+Screens:
+- standing order grid — analytical list — has: `universal.composed.standingOrderGrid`
+
+Models: uses `business.order`; missing `standing`.
+
+### +branchCounter
+Jobsite drops by contractor and returns credited at the counter.
+Users: plumbingSupply.
+
+Screens:
+- jobsite drops — list report — has: `universal.composed.jobsiteDrops`
+- return credit — transaction entry — has: `universal.composed.returnCredit`
+
+Models: uses `business.order`; missing `drop`, `return`.
+
+### +lensJobs
+Lens jobs waiting by surfacing step.
+Users: rxLab.
+
+Screens:
+- surfacing queue — worklist — has: `universal.composed.surfacingQueue`
+
+Models: uses `business.workEffort`; missing `surfacing`.
+
+### +petRoutes
+The shelf audit of a store on the route.
+Users: petSupply.
+
+Screens:
+- shelf audit — mobile task — has: `universal.composed.shelfAudits`
+
+Models: uses `business.inventory`; missing `audit`.
+
+### +tuneBench
+The binding release check of a skier and season leases.
+Users: skiShop.
+
+Screens:
+- binding release check — create and edit form — has: `universal.composed.bindingRelease`
+- season leases — list report — has: `universal.composed.seasonLeases`
+
+Models: uses `business.support`; missing `binding`, `lease`.
+
+### +tankRoom
+Livestock tanks in the fish room and the water tests of each.
+Users: aquariumStore.
+
+Screens:
+- livestock tanks — overview — has: `universal.composed.livestockTanks`
+- water tests — transaction entry — has: `universal.composed.aquariumWater`
+
+Models: uses `business.inventory`; missing `tank`, `water`.
+
+### +yarnKits
+Project kits with their yarn and pattern.
+Users: yarnShop.
+
+Screens:
+- project kits — list report — has: `universal.composed.projectKits`
+
+Models: uses `business.product`; missing `kit`.
+
+### +mobilityFittings
+The seating assessment of a customer.
+Users: mobilityDealer.
+
+Screens:
+- seating assessment — create and edit form — has: `universal.composed.seatingAssessment`
+
+Models: uses `business.order`; missing `seating`.
+
+### +spaDeliveries
+The site check before delivery and the path from the truck to the pad.
+Users: hotTubDealer.
+
+Screens:
+- site check — checklist — has: `universal.composed.spaSiteCheck`
+- delivery path — document view — has: `universal.composed.deliveryPath`
+
+Models: uses `business.order`; missing `site`, `path`.
+
+### +showroomSelections
+The client's selections and the fixture schedule of the job.
+Users: kitchenBathShowroom.
+
+Screens:
+- selections — list report — has: `universal.composed.selections`
+- fixture schedule — list report — has: `universal.composed.fixtureSchedule`
+
+Models: uses `business.order`; missing `selection`, `fixture`.
+
+### +pullBoxes
+Each subscriber's pull list and this week's books.
+Users: comicShop.
+
+Screens:
+- subscriber pulls — list report — has: `universal.composed.subscriberPulls`
+
+Models: uses `common.membership`; missing `pull`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer
