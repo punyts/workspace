@@ -5,7 +5,8 @@ Status: built (2026-12-11).
 Asked for on 2026-12-11: "Shall we create a showcase app with all of the shapes and the controls? We can add a seed file
 to the 2d library so anyone that uses that library can use the seed. Same thing with the component showcase, a seed file
 in that repo." Then "Design them" and "Implement the plan fully". On 2026-12-12, once the deploy showed no person
-could open the shapes showcase apps: "Install them as starters".
+could open the shapes showcase apps: "Install them as starters". On 2026-12-14, once a redrawn seed reached the shapes
+org but not the copy in a person's workspace: "Open the seed's showcase".
 
 ## Design
 Every seed was in `statenet/seed/<owner>`. Two of them belong to a library rather than to the statenet: the component
@@ -50,8 +51,16 @@ back, so the build makes each screen with a placeholder root and then writes the
 `--sheets <dir>` screenshots each screen, light and dark. The app is not released, and the shapes' bundles do not list
 it.
 
-### The shapes showcase as starters
-A person's workspace gets the board beside the component showcase and the demo (owner, 2026-12-12), without copies
+### The shapes org's own showcase on the edge
+On the edge every signed-in person opens the shapes org's own board (owner, 2026-12-14), which the start brings up to its
+seed, so a rebuilt seed reaches everyone with the next deploy. `reach` looks in the shapes org's workspace first and
+answers `use` there; the tenant serves it as an org app the person may use, with their own instance in that workspace,
+and its editor sends them to the app. Your apps lists the org's apps as "Shapes · use", and leaves out a copy a workspace
+took before, which opens the org's board too, as it has the same starter id. The edge installs the starters with
+`shapeShowcase: false`, so a new workspace gets no copy.
+
+### The shapes showcase as starters (stateui-mcp)
+A stateui-mcp owner's workspace gets the board beside the component showcase and the demo (owner, 2026-12-12), without copies
 of the 387 shapes. `shapeStarters()` makes that seed from the shapes org's: the board, and for each shape it
 draws (and each shape such a shape draws) a link to the shapes org's release, `{ "@part": <the shape's>, "@link": {
 owner: the shapes org, id, name, range: "^<version>" } }`, the part a `ui_version take` with `link` makes. The links
@@ -76,6 +85,7 @@ it deletes them; the starters do not reinstall a written app.
   document's node limit.
 - Owner numbers and workspace ids do not change: only where the folders are.
 - A workspace holds links to the shapes, never copies; only the three apps are its own parts.
+- On the edge nobody edits the shapes org's apps: a person has `use`, and a change reaches them only through the seed.
 
 ## As built
 - statenet: `src/seed.ts` (`SEED_PACKAGES`, `seedDirOf` resolving a package's `seed`, `seedEmbeddingsFileOf`),
@@ -96,6 +106,11 @@ it deletes them; the starters do not reinstall a written app.
   hold the shapes showcase apps and a link to the shapes org for every shape they draw", "should add the shapes
   showcase to a workspace that holds parts, and leave a deleted one deleted"); stateui-mcp `test/showcase.test.ts`
   (the three apps valid in a new workspace, the log line, added beside a part).
+- The edge's own showcase: statenet `src/edge/server/startEdge.ts` (`shapeShowcase`, `reach`, the tenant, Your apps),
+  `src/stateui/config/seeds.ts` (`InstallStartersOptions.shapeShowcase`). Tests: statenet-server
+  `src/server/startEdge.test.ts` ("should install the seed owners, … open the shapes org showcase board to everyone, …"),
+  statenet `src/stateui/config/seeds.test.ts` ("should leave the shapes showcase out of a workspace when shapeShowcase
+  is off").
 - The sheets' sizing: stateui-components `drawing` (`fit: "width"`: `drawing.view.html`'s inline `aspect-ratio`), test
   `test/composites/drawing-view.browser.test.ts` ("should span its width at its viewBox's aspect ratio with fit
   width…"); stateui-mcp `scripts/shapes/showcase.mjs` (`sheetOf` and the controls drawings).
