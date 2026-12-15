@@ -220,6 +220,26 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | youthSportsLeague | Youth sports league | 813410 | nonProfit | FIN PEOPLE BOOK +leagueSeason | `common.event`, `common.party` | game, field | P1 | not looked up | 3 |
 | dmvOffice | Motor vehicle office | 926120 | government | FIN DOCS PEOPLE +dmvCounter | `common.party`, `common.compliance` | queue, title | P1 | not looked up | 3 |
 | solidWasteDistrict | Solid waste district | 924110 | government | FIN ASSET +landfillScale | `business.payment`, `common.place` | scale, cell | P1 | not looked up | 3 |
+| cornMaze | Corn maze | 713990 | soleProprietor smallBusiness | FIN POS +mazeSeason | `common.place`, `common.event` | maze | P0 | not looked up | 3 |
+| skydivingCenter | Skydiving center | 713990 | smallBusiness | FIN BOOK ASSET +jumpManifest | `business.appointment`, `common.compliance` | load | P1 | not looked up | 3 |
+| zipline | Zipline park | 713990 | smallBusiness | FIN BOOK +zipCourse | `common.place`, `common.compliance` | course | P1 | not looked up | 3 |
+| triathlonOrganizer | Triathlon organizer | 711310 | smallBusiness | FIN PEOPLE +raceDay | `common.event` | wave, course | P1 | not looked up | 3 |
+| fishingTournament | Fishing tournament | 711310 | soleProprietor smallBusiness | FIN +weighStation | `common.event` | weigh-in | P0 | not looked up | 3 |
+| bridgeClub | Bridge club | 713990 | nonProfit | FIN SUBS +duplicateGames | `common.membership`, `common.event` | movement, score | P0 | not looked up | 3 |
+| karaokeBar | Karaoke bar | 722410 | soleProprietor smallBusiness | FIN POS BOOK +karaokeNights | `business.appointment` | room | P0 | not looked up | 3 |
+| ramenShop | Ramen shop | 722511 | soleProprietor smallBusiness | FIN POS INV +brothKitchen | `business.product` | broth | P0 | not looked up | 3 |
+| steakhouse | Steakhouse | 722511 | smallBusiness | FIN POS INV +dryAging | `business.inventory` | aging | P1 | not looked up | 3 |
+| beerGarden | Beer garden | 722410 | soleProprietor smallBusiness | FIN POS INV +tapWall | `business.inventory` | tap | P0 | not looked up | 3 |
+| fishingLodge | Fishing lodge | 721214 | smallBusiness | FIN BOOK ASSET PEOPLE +lodgeDays | `business.appointment`, `common.asset` | guide | P1 | not looked up | 3 |
+| extendedStay | Extended stay hotel | 721110 | smallBusiness | FIN BOOK PEOPLE +weeklyHousekeeping | `common.place`, `business.workEffort` | housekeeping | P1 | not looked up | 3 |
+| clockRepair | Clock repair shop | 811490 | soleProprietor smallBusiness | FIN POS +clockWork | `business.support` | bench | P0 | not looked up | 3 |
+| golfCartRepair | Golf cart service | 811310 | smallBusiness | FIN ASSET FIELD +cartService | `common.asset`, `business.support` | fleet | P1 | not looked up | 3 |
+| catHotel | Cat boarding hotel | 812910 | soleProprietor smallBusiness | FIN BOOK +catSuites | `personal.pets`, `business.appointment` | suite | P0 | not looked up | 3 |
+| dogWash | Self-serve dog wash | 812910 | soleProprietor smallBusiness | FIN POS BOOK +washBays | `personal.pets`, `business.appointment` | station | P0 | not looked up | 3 |
+| detentionCenter | County detention center | 922140 | government | FIN PEOPLE DOCS +unitCounts | `common.party`, `common.place` | count | P2 | not looked up | 3 |
+| harborMaster | Harbor master office | 926120 | government | FIN ASSET +mooringPermits | `common.place`, `common.asset` | mooring | P1 | not looked up | 3 |
+| bookmobile | Library bookmobile | 519210 | government | FIN +bookmobileRoute | `common.place`, `common.event` | stop | P0 | not looked up | 3 |
+| extensionOffice | Cooperative extension office | 926140 | government | FIN DOCS +soilLab | `common.place`, `common.document` | soil | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4217,6 +4237,188 @@ Screens:
 - cell map — map view — has: `universal.composed.landfillCells`
 
 Models: uses `business.payment`; missing `scale`, `cell`.
+
+### +mazeSeason
+The maze with its checkpoints and exits.
+Users: cornMaze.
+
+Screens:
+- maze map — map view — has: `universal.composed.mazeMap`
+
+Models: uses `common.place`; missing `maze`.
+
+### +jumpManifest
+Loads by aircraft with jumpers and their weights.
+Users: skydivingCenter.
+
+Screens:
+- jump loads — list report — has: `universal.composed.jumpLoads`
+
+Models: uses `business.appointment`; missing `load`.
+
+### +zipCourse
+The course of lines and platforms with each line's status.
+Users: zipline.
+
+Screens:
+- zip course — document view — has: `universal.composed.ziplineCourse`
+
+Models: uses `common.place`; missing `course`.
+
+### +raceDay
+Swim waves by start time and the course of the three legs.
+Users: triathlonOrganizer.
+
+Screens:
+- wave starts — list report — has: `universal.composed.waveStarts`
+- course map — map view — has: `universal.composed.triCourse`
+
+Models: uses `common.event`; missing `wave`, `course`.
+
+### +weighStation
+Boats weighed in with their bags and standing.
+Users: fishingTournament.
+
+Screens:
+- weigh-ins — list report — has: `universal.composed.weighIns`
+
+Models: uses `common.event`; missing `weigh-in`.
+
+### +duplicateGames
+The table movement of a game and the scores by board.
+Users: bridgeClub.
+
+Screens:
+- movement — document view — has: `universal.composed.boardMovement`
+- board scores — transaction entry — has: `universal.composed.boardScores`
+
+Models: uses `common.event`; missing `movement`, `score`.
+
+### +karaokeNights
+Private rooms by hour.
+Users: karaokeBar.
+
+Screens:
+- room bookings — calendar — has: `universal.composed.karaokeRooms`
+
+Models: uses `business.appointment`; missing `room`.
+
+### +brothKitchen
+Broth batches by pot with start time and bowls left.
+Users: ramenShop.
+
+Screens:
+- broth batches — list report — has: `universal.composed.brothBatches`
+
+Models: uses `business.product`; missing `broth`.
+
+### +dryAging
+The dry-aging cabinet with each cut's days.
+Users: steakhouse.
+
+Screens:
+- aging cabinet — document view — has: `universal.composed.agingCabinet`
+
+Models: uses `business.inventory`; missing `aging`.
+
+### +tapWall
+Taps by line with the keg level.
+Users: beerGarden.
+
+Screens:
+- tap list — list report — has: `universal.composed.tapList`
+
+Models: uses `business.inventory`; missing `tap`.
+
+### +lodgeDays
+Guests matched to guides and boats for the day.
+Users: fishingLodge.
+
+Screens:
+- guide assignments — list report — has: `universal.composed.guideAssignments`
+
+Models: uses `business.appointment`; missing `guide`.
+
+### +weeklyHousekeeping
+Rooms due service by housekeeper.
+Users: extendedStay.
+
+Screens:
+- housekeeping board — kanban — has: `universal.composed.housekeepingBoard`
+
+Models: uses `business.workEffort`; missing `housekeeping`.
+
+### +clockWork
+Clocks on the bench by stage.
+Users: clockRepair.
+
+Screens:
+- clock bench — kanban — has: `universal.composed.clockBench`
+
+Models: uses `business.support`; missing `bench`.
+
+### +cartService
+A course's cart fleet by battery and service.
+Users: golfCartRepair.
+
+Screens:
+- cart fleet — overview — has: `universal.composed.cartFleet`
+
+Models: uses `common.asset`; missing `fleet`.
+
+### +catSuites
+Suites with the cat staying in each.
+Users: catHotel.
+
+Screens:
+- suite board — document view — has: `universal.composed.catSuiteBoard`
+
+Models: uses `personal.pets`; missing `suite`.
+
+### +washBays
+Wash stations booked by hour.
+Users: dogWash.
+
+Screens:
+- wash stations — calendar — has: `universal.composed.washStations`
+
+Models: uses `business.appointment`; missing `station`.
+
+### +unitCounts
+Headcount by housing unit against capacity.
+Users: detentionCenter.
+
+Screens:
+- unit headcount — overview — has: `universal.composed.unitHeadcount`
+
+Models: uses `common.place`; missing `count`.
+
+### +mooringPermits
+Moorings in the field with their permit holders.
+Users: harborMaster.
+
+Screens:
+- mooring field — map view — has: `universal.composed.mooringField`
+
+Models: uses `common.place`; missing `mooring`.
+
+### +bookmobileRoute
+Stops on the bookmobile's route by day.
+Users: bookmobile.
+
+Screens:
+- stops map — map view — has: `universal.composed.bookmobileStops`
+
+Models: uses `common.place`; missing `stop`.
+
+### +soilLab
+Soil tests received with their results.
+Users: extensionOffice.
+
+Screens:
+- soil tests — list report — has: `universal.composed.soilTests`
+
+Models: uses `common.document`; missing `soil`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

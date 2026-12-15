@@ -203,6 +203,26 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | veteransServices | Veterans service organization | 624190 | nonProfit | FIN DOCS +vetClaims | `common.party`, `common.document` | claim | P1 | not looked up | 3 |
 | dayHabilitation | Day habilitation program | 624120 | nonProfit | FIN PEOPLE BOOK +dayProgram | `common.party`, `business.appointment` | activity | P1 | not looked up | 3 |
 | clothingCloset | Community clothing closet | 624210 | nonProfit | FIN INV +closetVisits | `business.inventory`, `common.party` | visit | P0 | not looked up | 3 |
+| parkingValet | Valet parking service | 812930 | smallBusiness | FIN PEOPLE POS +valetKeys | `common.asset`, `business.workEffort` | key, ticket | P1 | not looked up | 3 |
+| k9Detection | Detection dog service | 561612 | soleProprietor smallBusiness | FIN PEOPLE +k9Sweeps | `business.workEffort`, `common.compliance` | sweep | P0 | not looked up | 3 |
+| tenantScreening | Tenant screening service | 561450 | smallBusiness | FIN DOCS +screenings | `common.party`, `common.document` | report | P1 | not looked up | 3 |
+| holidayLighting | Holiday lighting installer | 561790 | smallBusiness | FIN FIELD PEOPLE +lightingJobs | `business.workEffort`, `common.place` | plan, takedown | P1 | not looked up | 3 |
+| beeRemoval | Bee removal service | 561710 | soleProprietor smallBusiness | FIN FIELD +hiveCalls | `business.workEffort` | removal | P0 | not looked up | 3 |
+| wildlifeRemoval | Wildlife removal service | 561710 | soleProprietor smallBusiness | FIN FIELD +trapRuns | `business.workEffort`, `common.compliance` | trap | P0 | not looked up | 3 |
+| phlebotomySchool | Phlebotomy school | 611519 | soleProprietor smallBusiness | FIN BOOK +clinicalSticks | `industry.education.student` | stick | P0 | not looked up | 3 |
+| motorcycleSchool | Motorcycle training school | 611692 | smallBusiness | FIN BOOK ASSET +rangeCourses | `industry.education.student` | range | P1 | not looked up | 3 |
+| scubaSchool | Scuba school | 611620 | soleProprietor smallBusiness | FIN BOOK ASSET +diveCerts | `industry.education.student` | skills | P0 | not looked up | 3 |
+| artSchool | Community art school | 611610 | nonProfit | FIN BOOK +studioClasses | `industry.education.student`, `common.place` | studio | P0 | not looked up | 3 |
+| preschool | Preschool | 624410 | smallBusiness | FIN BOOK PEOPLE +preschoolDay | `industry.education.student`, `common.party` | daily sheet | P1 | not looked up | 3 |
+| urologyPractice | Urology practice | 621111 | smallBusiness | FIN BOOK +urologyVisits | `industry.healthcare.encounter` | diary | P1 | not looked up | 3 |
+| neurologyPractice | Neurology practice | 621111 | smallBusiness | FIN BOOK +neuroFollowUp | `industry.healthcare.encounter` | seizure | P1 | not looked up | 3 |
+| plasticSurgery | Plastic surgery practice | 621111 | smallBusiness | FIN BOOK +surgeryQuotes | `industry.healthcare.encounter`, `business.order` | quote | P1 | not looked up | 3 |
+| obgynPractice | Obstetrics practice | 621111 | smallBusiness | FIN BOOK +prenatalVisits | `industry.healthcare.patient`, `industry.healthcare.encounter` | prenatal | P1 | not looked up | 3 |
+| denturist | Denture clinic | 621210 | soleProprietor smallBusiness | FIN BOOK +dentureWork | `industry.healthcare.patient`, `business.order` | case | P0 | not looked up | 3 |
+| sportsMedicine | Sports medicine clinic | 621111 | smallBusiness | FIN BOOK +returnToSport | `industry.healthcare.encounter` | return | P1 | not looked up | 3 |
+| travelClinic | Travel health clinic | 621999 | soleProprietor smallBusiness | FIN BOOK +tripPrep | `industry.healthcare.encounter` | trip | P0 | not looked up | 3 |
+| rentalAssistance | Emergency rental assistance | 624229 | nonProfit | FIN DOCS +rentRelief | `common.party`, `business.payment` | application | P1 | not looked up | 3 |
+| jobTraining | Job training program | 624310 | nonProfit | FIN PEOPLE +jobPlacements | `common.party` | placement | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4232,6 +4252,188 @@ Screens:
 - closet visits — list report — has: `universal.composed.closetVisits`
 
 Models: uses `common.party`; missing `visit`.
+
+### +valetKeys
+The key board at the stand and the tickets open.
+Users: parkingValet.
+
+Screens:
+- key board — document view — has: `universal.composed.keyBoard`
+- valet tickets — list report — has: `universal.composed.valetTickets`
+
+Models: uses `common.asset`; missing `key`, `ticket`.
+
+### +k9Sweeps
+Sweeps by site with the dog, handler and result.
+Users: k9Detection.
+
+Screens:
+- sweep log — list report — has: `universal.composed.sweepLog`
+
+Models: uses `business.workEffort`; missing `sweep`.
+
+### +screenings
+The screening report of an applicant.
+Users: tenantScreening.
+
+Screens:
+- screening report — document view — has: `universal.composed.screeningReport`
+
+Models: uses `common.party`; missing `report`.
+
+### +lightingJobs
+The light plan of a house and the takedown schedule.
+Users: holidayLighting.
+
+Screens:
+- light plan — document view — has: `universal.composed.lightPlan`
+- takedown schedule — calendar — has: `universal.composed.takedownSchedule`
+
+Models: uses `business.workEffort`; missing `plan`, `takedown`.
+
+### +hiveCalls
+Hive removals with where the bees went.
+Users: beeRemoval.
+
+Screens:
+- removals — list report — has: `universal.composed.hiveRemovals`
+
+Models: uses `business.workEffort`; missing `removal`.
+
+### +trapRuns
+Traps set at customers' homes due a check.
+Users: wildlifeRemoval.
+
+Screens:
+- trap checks — worklist — has: `universal.composed.trapChecks`
+
+Models: uses `business.workEffort`; missing `trap`.
+
+### +clinicalSticks
+Each student's successful sticks toward the required count.
+Users: phlebotomySchool.
+
+Screens:
+- stick log — transaction entry — has: `universal.composed.stickLog`
+
+Models: uses `industry.education.student`; missing `stick`.
+
+### +rangeCourses
+The range layout of an exercise with cones and paths.
+Users: motorcycleSchool.
+
+Screens:
+- range layout — document view — has: `universal.composed.rangeLayout`
+
+Models: uses `industry.education.student`; missing `range`.
+
+### +diveCerts
+The open water skills a student has shown.
+Users: scubaSchool.
+
+Screens:
+- open water skills — checklist — has: `universal.composed.openWaterSkills`
+
+Models: uses `industry.education.student`; missing `skills`.
+
+### +studioClasses
+Classes by studio through the week.
+Users: artSchool.
+
+Screens:
+- studio rotation — calendar — has: `universal.composed.studioRotation`
+
+Models: uses `common.place`; missing `studio`.
+
+### +preschoolDay
+A child's daily sheet of meals, nap and activities.
+Users: preschool.
+
+Screens:
+- daily sheet — create and edit form — has: `universal.composed.dailySheet`
+
+Models: uses `industry.education.student`; missing `daily`, `sheet`.
+
+### +urologyVisits
+A patient's bladder diary across the day.
+Users: urologyPractice.
+
+Screens:
+- bladder diary — analytical list — has: `universal.composed.voidingDiary`
+
+Models: uses `industry.healthcare.encounter`; missing `diary`.
+
+### +neuroFollowUp
+A patient's seizure log by week.
+Users: neurologyPractice.
+
+Screens:
+- seizure log — analytical list — has: `universal.composed.seizureLog`
+
+Models: uses `industry.healthcare.encounter`; missing `seizure`.
+
+### +surgeryQuotes
+The quote of a procedure with its fees.
+Users: plasticSurgery.
+
+Screens:
+- procedure quote — document view — has: `universal.composed.procedureQuote`
+
+Models: uses `business.order`; missing `quote`.
+
+### +prenatalVisits
+The prenatal flow sheet of a pregnancy by visit.
+Users: obgynPractice.
+
+Screens:
+- prenatal flow sheet — analytical list — has: `universal.composed.prenatalFlow`
+
+Models: uses `industry.healthcare.encounter`; missing `prenatal`.
+
+### +dentureWork
+Denture cases by stage from impression to delivery.
+Users: denturist.
+
+Screens:
+- denture cases — kanban — has: `universal.composed.dentureCases`
+
+Models: uses `business.order`; missing `case`.
+
+### +returnToSport
+The return-to-play steps an athlete has cleared.
+Users: sportsMedicine.
+
+Screens:
+- return to play — checklist — has: `universal.composed.returnToPlaySteps`
+
+Models: uses `industry.healthcare.encounter`; missing `return`.
+
+### +tripPrep
+The vaccines and advice for a traveler's trip.
+Users: travelClinic.
+
+Screens:
+- trip vaccines — list report — has: `universal.composed.tripVaccines`
+
+Models: uses `industry.healthcare.encounter`; missing `trip`.
+
+### +rentRelief
+Applications for help by stage and amount.
+Users: rentalAssistance.
+
+Screens:
+- applications — worklist — has: `universal.composed.rentalAssistanceQueue`
+
+Models: uses `common.party`; missing `application`.
+
+### +jobPlacements
+Participants by step toward a job.
+Users: jobTraining.
+
+Screens:
+- placement board — kanban — has: `universal.composed.placementBoard`
+
+Models: uses `common.party`; missing `placement`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

@@ -215,6 +215,26 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | sheetMetalShop | Sheet metal shop | 332322 | smallBusiness | FIN INV BUY +ductFittings | `business.order`, `business.product` | flat, brake | P1 | not looked up | 3 |
 | seedCleaner | Seed cleaning plant | 115114 | smallBusiness | FIN INV LOG +seedCleaning | `business.inventory`, `common.compliance` | lot, germ | P1 | not looked up | 3 |
 | windowMaker | Window manufacturer | 321911 | smallBusiness | FIN INV PEOPLE +windowOrders | `business.order`, `business.product` | cut list, glass | P1 | not looked up | 3 |
+| garlicFarm | Garlic farm | 111219 | soleProprietor smallBusiness | FIN SHOP +garlicCuring | `business.product`, `business.inventory` | cure, seed | P0 | not looked up | 3 |
+| strawberryFarm | Strawberry farm | 111333 | soleProprietor smallBusiness | FIN POS PEOPLE +berryField | `common.place`, `business.product` | frost, picking | P0 | not looked up | 3 |
+| tomatoGreenhouse | Greenhouse tomato grower | 111419 | smallBusiness | FIN PEOPLE INV +greenhouseRows | `common.place`, `business.product` | bay, truss | P1 | not looked up | 3 |
+| turkeyFarm | Turkey farm | 112330 | smallBusiness | FIN ASSET +turkeyFlocks | `common.asset`, `business.order` | flock, processing | P1 | not looked up | 3 |
+| alpacaFarm | Alpaca farm | 112990 | soleProprietor smallBusiness | FIN SHOP ASSET +alpacaHerd | `common.asset`, `business.product` | shearing, fleece | P0 | not looked up | 3 |
+| deerFarm | Deer farm | 112990 | soleProprietor smallBusiness | FIN ASSET +deerPaddocks | `common.asset`, `common.place` | paddock, velvet | P0 | not looked up | 3 |
+| peanutSheller | Peanut buying point | 115114 | smallBusiness | FIN INV LOG +peanutBuying | `business.inventory`, `business.payment` | grade | P1 | not looked up | 3 |
+| tofuMaker | Tofu maker | 311999 | smallBusiness | FIN INV SHOP +tofuBatches | `business.product`, `common.compliance` | batch | P1 | not looked up | 3 |
+| charcuterieMaker | Charcuterie maker | 311612 | smallBusiness | FIN INV SHOP +dryingRoom | `business.product`, `common.compliance` | drying, loss | P1 | not looked up | 3 |
+| pickleMaker | Pickle maker | 311421 | soleProprietor smallBusiness | FIN INV SHOP +brineCrocks | `business.product`, `common.compliance` | brine, ph | P0 | not looked up | 3 |
+| saltMaker | Sea salt maker | 311942 | soleProprietor smallBusiness | FIN INV SHOP +saltWorks | `business.product` | pan | P0 | not looked up | 3 |
+| archeryBowMaker | Bow maker | 339920 | soleProprietor smallBusiness | FIN INV CRM +bowBuilds | `business.order`, `business.product` | build, draw | P0 | not looked up | 3 |
+| pipeOrganBuilder | Pipe organ builder | 339992 | smallBusiness | FIN PEOPLE CRM +organWork | `business.order`, `business.product` | stop, voicing | P1 | not looked up | 3 |
+| shedBuilder | Storage shed builder | 321992 | smallBusiness | FIN INV CRM +shedOrders | `business.order`, `business.product` | elevation | P1 | not looked up | 3 |
+| cardboardBoxPlant | Corrugated box plant | 322211 | smallBusiness | FIN INV PEOPLE +boxOrders | `business.order`, `business.product` | blank, corrugator | P1 | not looked up | 3 |
+| hydraulicHoseShop | Hydraulic hose shop | 332999 | soleProprietor smallBusiness | FIN INV POS +hoseBuilds | `business.order` | assembly | P0 | not looked up | 3 |
+| powderCoater | Powder coating shop | 332812 | smallBusiness | FIN INV CRM +coatJobs | `business.order`, `common.compliance` | rack, cure | P1 | not looked up | 3 |
+| platingShop | Electroplating shop | 332813 | smallBusiness | FIN INV DOCS +platingTanks | `business.order`, `common.compliance` | tank, titration | P1 | not looked up | 3 |
+| concreteBlockPlant | Concrete block plant | 327331 | smallBusiness | FIN INV PEOPLE +blockCuring | `business.product`, `common.compliance` | kiln, strength | P1 | not looked up | 3 |
+| eyeglassLab | Optical lab | 339115 | smallBusiness | FIN INV +opticalLabJobs | `business.order` | job, trace | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3805,6 +3825,202 @@ Screens:
 - glass order — list report — has: `universal.composed.glassOrder`
 
 Models: uses `business.order`; missing `cut`, `list`, `glass`.
+
+### +garlicCuring
+Racks in the curing barn by variety and the seed garlic kept back.
+Users: garlicFarm.
+
+Screens:
+- curing barn — document view — has: `universal.composed.curingBarn`
+- seed stock — list report — has: `universal.composed.seedStockLots`
+
+Models: uses `business.inventory`; missing `cure`, `seed`.
+
+### +berryField
+Overnight temperatures against the frost sprinklers and the u-pick tally by field.
+Users: strawberryFarm.
+
+Screens:
+- frost watch — analytical list — has: `universal.composed.frostProtection`
+- u-pick tally — transaction entry — has: `universal.composed.uPickTally`
+
+Models: uses `common.place`; missing `frost`, `picking`.
+
+### +greenhouseRows
+Bays and rows of the greenhouse and the trusses picked in each.
+Users: tomatoGreenhouse.
+
+Screens:
+- bay map — map view — has: `universal.composed.greenhouseBays`
+- truss harvest — list report — has: `universal.composed.trussHarvest`
+
+Models: uses `common.place`; missing `bay`, `truss`.
+
+### +turkeyFlocks
+A barn's flock weights against target and the processing slots booked.
+Users: turkeyFarm.
+
+Screens:
+- flock record — analytical list — has: `universal.composed.flockRecord`
+- processing slots — calendar — has: `universal.composed.processingSlots`
+
+Models: uses `common.asset`; missing `flock`, `processing`.
+
+### +alpacaHerd
+The shearing day order and each fleece's grade.
+Users: alpacaFarm.
+
+Screens:
+- shearing day — list report — has: `universal.composed.shearingDay`
+- fleece grades — transaction entry — has: `universal.composed.fleeceGrades`
+
+Models: uses `common.asset`; missing `shearing`, `fleece`.
+
+### +deerPaddocks
+Paddocks in rotation and the velvet harvested by stag.
+Users: deerFarm.
+
+Screens:
+- paddock rotation — map view — has: `universal.composed.paddockRotation`
+- velvet harvest — list report — has: `universal.composed.velvetHarvest`
+
+Models: uses `common.place`; missing `paddock`, `velvet`.
+
+### +peanutBuying
+The grade sheet of each load bought.
+Users: peanutSheller.
+
+Screens:
+- load grades — transaction entry — has: `universal.composed.peanutGrades`
+
+Models: uses `business.inventory`; missing `grade`.
+
+### +tofuBatches
+Each batch from soak to press with its yield.
+Users: tofuMaker.
+
+Screens:
+- batch log — list report — has: `universal.composed.tofuBatchLog`
+
+Models: uses `business.product`; missing `batch`.
+
+### +dryingRoom
+Salami hung in the drying room and each lot's weight loss toward target.
+Users: charcuterieMaker.
+
+Screens:
+- drying room — document view — has: `universal.composed.charcuterieRoom`
+- weight loss — analytical list — has: `universal.composed.weightLoss`
+
+Models: uses `common.compliance`; missing `drying`, `loss`.
+
+### +brineCrocks
+Fermenting tanks with their brine and the pH trace of each.
+Users: pickleMaker.
+
+Screens:
+- brine tanks — overview — has: `universal.composed.brineTanks`
+- ferment log — analytical list — has: `universal.composed.fermentLog`
+
+Models: uses `common.compliance`; missing `brine`, `ph`.
+
+### +saltWorks
+The evaporation pans with brine depth and days to harvest.
+Users: saltMaker.
+
+Screens:
+- evaporation pans — document view — has: `universal.composed.saltPans`
+
+Models: uses `business.product`; missing `pan`.
+
+### +bowBuilds
+Bows by build stage and the draw weight test of each.
+Users: archeryBowMaker.
+
+Screens:
+- bow bench — kanban — has: `universal.composed.bowBench`
+- draw weight test — analytical list — has: `universal.composed.drawWeightTest`
+
+Models: uses `business.order`; missing `build`, `draw`.
+
+### +organWork
+The stop list of an instrument and the voicing of each rank.
+Users: pipeOrganBuilder.
+
+Screens:
+- stop list — document view — has: `universal.composed.stopList`
+- pipe voicing — transaction entry — has: `universal.composed.pipeVoicing`
+
+Models: uses `business.order`; missing `stop`, `voicing`.
+
+### +shedOrders
+The elevation of a shed as ordered and the build queue.
+Users: shedBuilder.
+
+Screens:
+- shed elevation — document view — has: `universal.composed.shedElevation`
+- build queue — list report — has: `universal.composed.shedQueue`
+
+Models: uses `business.order`; missing `elevation`.
+
+### +boxOrders
+The die-cut blank of a box and the corrugator schedule.
+Users: cardboardBoxPlant.
+
+Screens:
+- box blank — document view — has: `universal.composed.boxBlank`
+- corrugator schedule — list report — has: `universal.composed.corrugatorSchedule`
+
+Models: uses `business.order`; missing `blank`, `corrugator`.
+
+### +hoseBuilds
+The spec of a hose assembly with fittings and crimp.
+Users: hydraulicHoseShop.
+
+Screens:
+- hose assembly — create and edit form — has: `universal.composed.hoseAssembly`
+
+Models: uses `business.order`; missing `assembly`.
+
+### +coatJobs
+Parts hung on racks in the oven and the cure profile of a run.
+Users: powderCoater.
+
+Screens:
+- oven racks — document view — has: `universal.composed.ovenRacks`
+- cure profile — analytical list — has: `universal.composed.cureProfile`
+
+Models: uses `business.order`; missing `rack`, `cure`.
+
+### +platingTanks
+The tank line with each bath and the titrations due.
+Users: platingShop.
+
+Screens:
+- tank line — document view — has: `universal.composed.platingLine`
+- titrations — list report — has: `universal.composed.tankTitrations`
+
+Models: uses `common.compliance`; missing `tank`, `titration`.
+
+### +blockCuring
+Kiln loads and the strength of each lot over its curing days.
+Users: concreteBlockPlant.
+
+Screens:
+- kiln loads — list report — has: `universal.composed.kilnLoads`
+- strength gain — analytical list — has: `universal.composed.strengthGain`
+
+Models: uses `business.product`; missing `kiln`, `strength`.
+
+### +opticalLabJobs
+Lens jobs by stage and the frame tracing of a job.
+Users: eyeglassLab.
+
+Screens:
+- lens jobs — kanban — has: `universal.composed.lensJobs`
+- frame trace — document view — has: `universal.composed.frameTrace`
+
+Models: uses `business.order`; missing `job`, `trace`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

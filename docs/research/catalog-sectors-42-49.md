@@ -203,6 +203,26 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | flooringStore | Flooring store | 449121 | smallBusiness | FIN POS INV CRM +floorMeasures | `business.order` | measure, seam | P1 | not looked up | 3 |
 | teaShop | Tea shop | 445298 | soleProprietor smallBusiness | FIN POS INV +tinWall | `business.inventory` | tin | P0 | not looked up | 3 |
 | proShop | Golf pro shop and fitting | 459110 | soleProprietor smallBusiness | FIN POS INV +clubFittings | `business.order` | fitting | P0 | not looked up | 3 |
+| dumpTruckHauler | Dump truck hauler | 484220 | smallBusiness | FIN ASSET PEOPLE +haulDay | `business.shipment` | ticket | P1 | not looked up | 3 |
+| paratransit | Paratransit provider | 485991 | smallBusiness | FIN PEOPLE ASSET +demandRides | `business.appointment`, `common.party` | manifest, run | P1 | not looked up | 3 |
+| waterTaxi | Water taxi | 487210 | soleProprietor smallBusiness | FIN POS ASSET +harborTaxi | `common.place` | landing | P0 | not looked up | 3 |
+| sightseeingTrolley | Sightseeing trolley | 487110 | smallBusiness | FIN POS ASSET +trolleyTours | `common.place`, `common.event` | loop, departure | P1 | not looked up | 3 |
+| truckStop | Truck stop | 457110 | smallBusiness | FIN POS INV PEOPLE +travelCenter | `common.place`, `business.inventory` | island, parking | P1 | not looked up | 3 |
+| pianoMover | Piano mover | 484210 | soleProprietor smallBusiness | FIN PEOPLE +pianoMoves | `business.shipment` | survey | P0 | not looked up | 3 |
+| packAndShip | Pack and ship store | 561431 | soleProprietor smallBusiness | FIN POS +shipCounter | `business.shipment` | package | P0 | not looked up | 3 |
+| giftWholesaler | Gift wholesaler | 424990 | smallBusiness | FIN INV CRM LOG +giftMarket | `business.order` | market, showroom | P1 | not looked up | 3 |
+| toyWholesaler | Toy wholesaler | 423920 | smallBusiness | FIN INV LOG +toyCases | `business.inventory` | case pack | P1 | not looked up | 3 |
+| industrialSupply | Industrial supply house | 423840 | smallBusiness | FIN INV CRM LOG +cribBins | `business.inventory`, `business.order` | bin | P1 | not looked up | 3 |
+| computerRefurbisher | Computer refurbisher | 423430 | smallBusiness | FIN INV DOCS +refurbLots | `business.inventory`, `common.compliance` | wipe, grade | P1 | not looked up | 3 |
+| meatWholesaler | Meat wholesaler | 424470 | smallBusiness | FIN INV LOG +boxedBeef | `business.inventory` | box | P1 | not looked up | 3 |
+| dairyDistributor | Dairy distributor | 424430 | smallBusiness | FIN INV LOG +dairyRoutes | `business.shipment` | crate | P1 | not looked up | 3 |
+| cheeseShop | Cheese shop | 445298 | soleProprietor smallBusiness | FIN POS INV +cheeseCounter | `business.inventory` | case | P0 | not looked up | 3 |
+| wineShop | Wine shop | 445320 | soleProprietor smallBusiness | FIN POS INV +wineBins | `business.inventory` | bin | P0 | not looked up | 3 |
+| giftShop | Gift shop with local makers | 459420 | soleProprietor smallBusiness | FIN POS INV +makerConsignment | `business.payment` | payout | P0 | not looked up | 3 |
+| babyStore | Baby store | 458110 | soleProprietor smallBusiness | FIN POS INV CRM +babyRegistries | `business.order` | registry | P0 | not looked up | 3 |
+| poolSupplyStore | Pool supply store | 459999 | soleProprietor smallBusiness | FIN POS INV +poolWaterLab | `business.order` | water test | P0 | not looked up | 3 |
+| fireplaceStore | Fireplace and stove store | 444180 | smallBusiness | FIN POS INV FIELD +stoveInstalls | `business.order` | venting | P1 | not looked up | 3 |
+| vacuumStore | Vacuum and sewing store | 449210 | soleProprietor smallBusiness | FIN POS INV +machineRepairs | `business.support` | repair | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4135,6 +4155,191 @@ Screens:
 - fitting results — analytical list — has: `universal.composed.fittingResults`
 
 Models: uses `business.order`; missing `fitting`.
+
+### +haulDay
+Haul tickets by truck and job with tons and loads.
+Users: dumpTruckHauler.
+
+Screens:
+- haul tickets — list report — has: `universal.composed.haulTickets`
+
+Models: uses `business.shipment`; missing `ticket`.
+
+### +demandRides
+The day's manifest of rides and the runs by vehicle.
+Users: paratransit.
+
+Screens:
+- ride manifest — list report — has: `universal.composed.paratransitManifest`
+- vehicle runs — calendar — has: `universal.composed.vehicleRuns`
+
+Models: uses `business.appointment`; missing `manifest`, `run`.
+
+### +harborTaxi
+Landings around the harbor with the next boat at each.
+Users: waterTaxi.
+
+Screens:
+- landings map — map view — has: `universal.composed.waterTaxiStops`
+
+Models: uses `common.place`; missing `landing`.
+
+### +trolleyTours
+The trolley loop with its stops and the departures of the day.
+Users: sightseeingTrolley.
+
+Screens:
+- trolley loop — map view — has: `universal.composed.trolleyLoop`
+- departures — list report — has: `universal.composed.trolleyDepartures`
+
+Models: uses `common.place`; missing `loop`, `departure`.
+
+### +travelCenter
+Fuel islands by lane and the truck parking reserved for the night.
+Users: truckStop.
+
+Screens:
+- fuel islands — document view — has: `universal.composed.fuelIslands`
+- truck parking — list report — has: `universal.composed.truckParking`
+
+Models: uses `common.place`; missing `island`, `parking`.
+
+### +pianoMoves
+The move survey of a piano with stairs, turns and crew.
+Users: pianoMover.
+
+Screens:
+- move survey — create and edit form — has: `universal.composed.moveSurvey`
+
+Models: uses `business.shipment`; missing `survey`.
+
+### +shipCounter
+Packages shipped today by carrier and service.
+Users: packAndShip.
+
+Screens:
+- shipment log — list report — has: `universal.composed.shipmentLog`
+
+Models: uses `business.shipment`; missing `package`.
+
+### +giftMarket
+Orders written at market and the showroom layout.
+Users: giftWholesaler.
+
+Screens:
+- market orders — list report — has: `universal.composed.marketOrders`
+- showroom layout — document view — has: `universal.composed.showroomLayout`
+
+Models: uses `business.order`; missing `market`, `showroom`.
+
+### +toyCases
+Items by case pack with stock and inner packs.
+Users: toyWholesaler.
+
+Screens:
+- case packs — list report — has: `universal.composed.casePacks`
+
+Models: uses `business.inventory`; missing `case`, `pack`.
+
+### +cribBins
+The bins of a customer's tool crib with their levels.
+Users: industrialSupply.
+
+Screens:
+- tool crib bins — document view — has: `universal.composed.toolCribBins`
+
+Models: uses `business.inventory`; missing `bin`.
+
+### +refurbLots
+Drives wiped with their certificates and the cosmetic grade of each unit.
+Users: computerRefurbisher.
+
+Screens:
+- wipe certificates — list report — has: `universal.composed.wipeCertificates`
+- unit grading — transaction entry — has: `universal.composed.refurbGrades`
+
+Models: uses `common.compliance`; missing `wipe`, `grade`.
+
+### +boxedBeef
+Boxed cuts in the cooler by weight and pack date.
+Users: meatWholesaler.
+
+Screens:
+- boxed cuts — list report — has: `universal.composed.boxedCuts`
+
+Models: uses `business.inventory`; missing `box`.
+
+### +dairyRoutes
+The crates out and back by stop.
+Users: dairyDistributor.
+
+Screens:
+- crate returns — transaction entry — has: `universal.composed.crateReturns`
+
+Models: uses `business.shipment`; missing `crate`.
+
+### +cheeseCounter
+The cheese case with each wheel's place and age.
+Users: cheeseShop.
+
+Screens:
+- cheese case — document view — has: `universal.composed.cheeseCase`
+
+Models: uses `business.inventory`; missing `case`.
+
+### +wineBins
+The bins of the shop by region with bottles left.
+Users: wineShop.
+
+Screens:
+- wine bins — document view — has: `universal.composed.cellarBins`
+
+Models: uses `business.inventory`; missing `bin`.
+
+### +makerConsignment
+Each maker's sales and payout for the month.
+Users: giftShop.
+
+Screens:
+- maker payouts — list report — has: `universal.composed.vendorPayouts`
+
+Models: uses `business.payment`; missing `payout`.
+
+### +babyRegistries
+A registry with items wanted and bought.
+Users: babyStore.
+
+Screens:
+- registry — list report — has: `universal.composed.babyRegistry`
+
+Models: uses `business.order`; missing `registry`.
+
+### +poolWaterLab
+The water test of a customer's sample with what to add.
+Users: poolSupplyStore.
+
+Screens:
+- water test — create and edit form — has: `universal.composed.poolWaterTest`
+
+Models: uses `business.order`; missing `water`, `test`.
+
+### +stoveInstalls
+The venting layout of an install with clearances.
+Users: fireplaceStore.
+
+Screens:
+- venting layout — document view — has: `universal.composed.ventingLayout`
+
+Models: uses `business.order`; missing `venting`.
+
+### +machineRepairs
+Machines in for repair by status.
+Users: vacuumStore.
+
+Screens:
+- repair tickets — worklist — has: `universal.composed.machineRepairTickets`
+
+Models: uses `business.support`; missing `repair`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

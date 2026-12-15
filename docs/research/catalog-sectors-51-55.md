@@ -184,6 +184,26 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | radonTester | Radon testing service | 541380 | soleProprietor smallBusiness | FIN FIELD +radonTests | `common.place`, `common.compliance` | test | P0 | not looked up | 3 |
 | foodSafetyConsultant | Food safety consultant | 541690 | soleProprietor smallBusiness | FIN DOCS +haccpPlans | `common.compliance` | haccp | P1 | not looked up | 3 |
 | mediationPractice | Mediation practice | 541199 | soleProprietor smallBusiness | FIN DOCS BOOK +mediations | `industry.legal.filing`, `business.appointment` | session, term | P0 | not looked up | 3 |
+| newsletterPublisher | Newsletter publisher | 513199 | soleProprietor smallBusiness | FIN SUBS +issueCalendar | `common.media` | issue | P0 | not looked up | 3 |
+| captioningService | Captioning service | 512191 | smallBusiness | FIN PEOPLE +captionJobs | `common.media`, `business.workEffort` | job | P1 | not looked up | 3 |
+| voiceoverStudio | Voiceover studio | 512240 | soleProprietor smallBusiness | FIN BOOK +boothBookings | `business.appointment`, `common.media` | booth | P0 | not looked up | 3 |
+| fontFoundry | Type foundry | 513210 | soleProprietor smallBusiness | FIN CRM +fontSales | `common.agreement`, `business.product` | license | P0 | not looked up | 3 |
+| webHosting | Web hosting company | 518210 | smallBusiness | FIN SUBS ASSET +hostingRacks | `common.asset` | rack | P1 | not looked up | 3 |
+| fiberBuilder | Fiber network builder | 517111 | smallBusiness | FIN FIELD ASSET +fiberRollout | `common.place`, `business.workEffort` | splice, drop | P1 | not looked up | 3 |
+| taxResolution | Tax resolution firm | 541213 | smallBusiness | FIN DOCS CRM +taxCases | `common.document`, `common.party` | case | P1 | not looked up | 3 |
+| estatePlanner | Estate planning practice | 541110 | soleProprietor smallBusiness | FIN DOCS BOOK +estatePlans | `industry.legal.filing`, `common.document` | binder | P0 | not looked up | 3 |
+| floodZoneDetermination | Flood zone determination | 541990 | smallBusiness | FIN DOCS +floodCerts | `common.place`, `common.document` | zone, cert | P1 | not looked up | 3 |
+| bankruptcyFirm | Bankruptcy practice | 541110 | smallBusiness | FIN DOCS +chapterPlans | `industry.legal.filing`, `business.payment` | plan | P1 | not looked up | 3 |
+| familyLawFirm | Family law practice | 541110 | smallBusiness | FIN DOCS BOOK +parentingPlans | `industry.legal.filing`, `common.party` | schedule | P1 | not looked up | 3 |
+| realEstatePhotographer | Real estate photographer | 541922 | soleProprietor smallBusiness | FIN BOOK +listingShoots | `business.appointment` | shoot | P0 | not looked up | 3 |
+| medicalEquipmentRental | Medical equipment rental | 532283 | smallBusiness | FIN ASSET +rentalUnits | `common.asset`, `business.order` | unit | P1 | not looked up | 3 |
+| stagingCompany | Home staging company | 541410 | smallBusiness | FIN INV +stagingJobs | `business.inventory`, `common.place` | inventory, room | P1 | not looked up | 3 |
+| gisConsultant | GIS consultant | 541370 | smallBusiness | FIN DOCS +parcelMapping | `common.place` | layer | P1 | not looked up | 3 |
+| accessibilityConsultant | Accessibility consultant | 541690 | soleProprietor smallBusiness | FIN DOCS +accessSurveys | `common.compliance`, `common.place` | finding, ramp | P0 | not looked up | 3 |
+| fireProtectionEngineer | Fire protection engineer | 541330 | smallBusiness | FIN DOCS +sprinklerDesigns | `common.compliance`, `common.place` | sprinkler | P1 | not looked up | 3 |
+| arboristConsultant | Consulting arborist | 541690 | soleProprietor smallBusiness | FIN FIELD DOCS +treeInventories | `common.place`, `common.document` | tree | P0 | not looked up | 3 |
+| usabilityLab | Usability testing lab | 541910 | smallBusiness | FIN BOOK +usabilityStudies | `common.document` | task | P1 | not looked up | 3 |
+| sportsAgent | Sports agency | 711410 | smallBusiness | FIN CRM DOCS +athleteContracts | `common.agreement`, `common.party` | contract | P1 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -4207,6 +4227,190 @@ Screens:
 - terms sheet — document view — has: `universal.composed.termsSheet`
 
 Models: uses `industry.legal.filing`; missing `session`, `term`.
+
+### +issueCalendar
+Issues by send date with their pieces.
+Users: newsletterPublisher.
+
+Screens:
+- issue plan — calendar — has: `universal.composed.issuePlan`
+
+Models: uses `common.media`; missing `issue`.
+
+### +captionJobs
+Caption jobs by due time and captioner.
+Users: captioningService.
+
+Screens:
+- caption queue — worklist — has: `universal.composed.captionQueue`
+
+Models: uses `business.workEffort`; missing `job`.
+
+### +boothBookings
+Booth sessions by day with talent and client.
+Users: voiceoverStudio.
+
+Screens:
+- booth sessions — calendar — has: `universal.composed.boothSessions`
+
+Models: uses `business.appointment`; missing `booth`.
+
+### +fontSales
+Font licenses sold by family and seats.
+Users: fontFoundry.
+
+Screens:
+- licenses — list report — has: `universal.composed.fontLicenses`
+
+Models: uses `common.agreement`; missing `license`.
+
+### +hostingRacks
+The rack elevation with each server's load.
+Users: webHosting.
+
+Screens:
+- rack elevation — document view — has: `universal.composed.serverRack`
+
+Models: uses `common.asset`; missing `rack`.
+
+### +fiberRollout
+Splice points along the route and the drops installed.
+Users: fiberBuilder.
+
+Screens:
+- splice map — map view — has: `universal.composed.spliceMap`
+- drop installs — list report — has: `universal.composed.dropInstalls`
+
+Models: uses `common.place`; missing `splice`, `drop`.
+
+### +taxCases
+Client cases by stage with the tax office.
+Users: taxResolution.
+
+Screens:
+- case board — kanban — has: `universal.composed.taxCaseBoard`
+
+Models: uses `common.party`; missing `case`.
+
+### +estatePlans
+The binder of a client's plan with each document's status.
+Users: estatePlanner.
+
+Screens:
+- estate binder — document view — has: `universal.composed.estateBinder`
+
+Models: uses `common.document`; missing `binder`.
+
+### +floodCerts
+The flood zone of a parcel on the map and its certificate.
+Users: floodZoneDetermination.
+
+Screens:
+- flood map — map view — has: `universal.composed.floodZoneMap`
+- flood certificate — document view — has: `universal.composed.floodCertificate`
+
+Models: uses `common.document`; missing `zone`, `cert`.
+
+### +chapterPlans
+A repayment plan's payments to each class of creditor.
+Users: bankruptcyFirm.
+
+Screens:
+- plan payments — document view — has: `universal.composed.planPayments`
+
+Models: uses `industry.legal.filing`; missing `plan`.
+
+### +parentingPlans
+The parenting time schedule of a plan by week.
+Users: familyLawFirm.
+
+Screens:
+- parenting calendar — calendar — has: `universal.composed.parentingCalendar`
+
+Models: uses `industry.legal.filing`; missing `schedule`.
+
+### +listingShoots
+The shot list of a listing by room.
+Users: realEstatePhotographer.
+
+Screens:
+- shot list — checklist — has: `universal.composed.listingShotList`
+
+Models: uses `business.appointment`; missing `shoot`.
+
+### +rentalUnits
+Rental units by status: out, cleaning, ready and in repair.
+Users: medicalEquipmentRental.
+
+Screens:
+- fleet status — overview — has: `universal.composed.rentalFleetStatus`
+
+Models: uses `common.asset`; missing `unit`.
+
+### +stagingJobs
+Furniture out on each job and the plan of a staged room.
+Users: stagingCompany.
+
+Screens:
+- job inventory — list report — has: `universal.composed.stagingInventory`
+- room staging — document view — has: `universal.composed.roomStaging`
+
+Models: uses `business.inventory`; missing `inventory`, `room`.
+
+### +parcelMapping
+Parcels on the map with the layers turned on.
+Users: gisConsultant.
+
+Screens:
+- parcel layers — map view — has: `universal.composed.parcelLayers`
+
+Models: uses `common.place`; missing `layer`.
+
+### +accessSurveys
+Findings of a site survey and the slope of its ramp.
+Users: accessibilityConsultant.
+
+Screens:
+- findings — list report — has: `universal.composed.adaFindings`
+- ramp check — document view — has: `universal.composed.rampSlope`
+
+Models: uses `common.compliance`; missing `finding`, `ramp`.
+
+### +sprinklerDesigns
+Sprinkler heads on a floor plan with their coverage.
+Users: fireProtectionEngineer.
+
+Screens:
+- sprinkler layout — document view — has: `universal.composed.sprinklerCoverage`
+
+Models: uses `common.compliance`; missing `sprinkler`.
+
+### +treeInventories
+Trees on a site with their species and condition.
+Users: arboristConsultant.
+
+Screens:
+- tree survey — map view — has: `universal.composed.treeSurvey`
+
+Models: uses `common.document`; missing `tree`.
+
+### +usabilityStudies
+Task success and time across a study's sessions.
+Users: usabilityLab.
+
+Screens:
+- task success — analytical list — has: `universal.composed.taskSuccess`
+
+Models: uses `common.document`; missing `task`.
+
+### +athleteContracts
+Client contracts with their terms and commission.
+Users: sportsAgent.
+
+Screens:
+- client contracts — list report — has: `universal.composed.clientContracts`
+
+Models: uses `common.agreement`; missing `contract`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in
