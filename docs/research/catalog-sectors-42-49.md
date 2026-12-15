@@ -183,6 +183,26 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | hotTubDealer | Hot tub dealer | 459999 | smallBusiness | FIN POS INV FIELD +spaDeliveries | `business.order`, `business.shipment` | site, path | P0 | not looked up | 3 |
 | kitchenBathShowroom | Kitchen and bath showroom | 444180 | smallBusiness | FIN INV CRM +showroomSelections | `business.order`, `business.product` | selection, fixture | P1 | not looked up | 3 |
 | comicShop | Comic book shop | 459120 | soleProprietor smallBusiness | FIN POS INV SUBS +pullBoxes | `common.membership`, `business.inventory` | pull | P0 | not looked up | 3 |
+| armoredCarrier | Armored car service | 492110 | smallBusiness | FIN PEOPLE ASSET +armoredRoutes | `business.shipment`, `common.compliance` | stop, bag | P2 | not looked up | 3 |
+| bikeCourier | Bike courier | 492210 | soleProprietor smallBusiness | FIN PEOPLE +bikeDispatch | `business.shipment` | dispatch | P0 | not looked up | 3 |
+| furnitureDelivery | White-glove furniture delivery | 484210 | smallBusiness | FIN PEOPLE ASSET +whiteGlove | `business.shipment` | load, stop | P1 | not looked up | 3 |
+| reeferCarrier | Refrigerated trucking | 484230 | smallBusiness | FIN ASSET PEOPLE +reeferLoads | `business.shipment`, `common.compliance` | temp | P1 | not looked up | 3 |
+| stevedoring | Stevedoring company | 488320 | smallBusiness | FIN PEOPLE ASSET +vesselWork | `business.shipment`, `business.workEffort` | stow, gang | P2 | not looked up | 3 |
+| lumberWholesaler | Lumber wholesaler | 423310 | smallBusiness | FIN INV LOG +lumberYardTally | `business.inventory` | tally | P1 | not looked up | 3 |
+| tileDistributor | Tile distributor | 423320 | smallBusiness | FIN INV CRM LOG +tileLots | `business.inventory`, `business.order` | lot, sample | P1 | not looked up | 3 |
+| beautySupplyDistributor | Salon supply distributor | 424210 | smallBusiness | FIN INV CRM LOG +salonRoutes | `business.order` | route, color | P1 | not looked up | 3 |
+| tireWholesaler | Tire wholesaler | 423130 | smallBusiness | FIN INV LOG +tireRacks | `business.inventory` | rack | P1 | not looked up | 3 |
+| paperDistributor | Paper distributor | 424110 | smallBusiness | FIN INV LOG +paperOrders | `business.order`, `business.inventory` | sheet, cut | P1 | not looked up | 3 |
+| dollarStore | Discount variety store | 455219 | smallBusiness | FIN POS INV +shelfPlans | `business.inventory` | planogram | P1 | not looked up | 3 |
+| tackleShop | Bait and tackle shop | 459110 | soleProprietor smallBusiness | FIN POS INV +baitTanks | `business.inventory` | bait, tank | P0 | not looked up | 3 |
+| partySupplyStore | Party supply store | 459420 | soleProprietor smallBusiness | FIN POS INV +balloonOrders | `business.order` | balloon | P0 | not looked up | 3 |
+| shoeStore | Shoe store | 458210 | smallBusiness | FIN POS INV +sizeRuns | `business.inventory` | size run | P0 | not looked up | 3 |
+| nutritionStore | Nutrition store | 456191 | soleProprietor smallBusiness | FIN POS INV SUBS +nutritionShelf | `business.inventory`, `common.membership` | expiry | P0 | not looked up | 3 |
+| cellPhoneStore | Cell phone store | 449210 | smallBusiness | FIN POS INV +phoneCounter | `business.order`, `business.product` | trade-in | P1 | not looked up | 3 |
+| surplusStore | Surplus and salvage store | 455219 | soleProprietor smallBusiness | FIN POS INV +palletLots | `business.inventory` | pallet | P0 | not looked up | 3 |
+| flooringStore | Flooring store | 449121 | smallBusiness | FIN POS INV CRM +floorMeasures | `business.order` | measure, seam | P1 | not looked up | 3 |
+| teaShop | Tea shop | 445298 | soleProprietor smallBusiness | FIN POS INV +tinWall | `business.inventory` | tin | P0 | not looked up | 3 |
+| proShop | Golf pro shop and fitting | 459110 | soleProprietor smallBusiness | FIN POS INV +clubFittings | `business.order` | fitting | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3931,6 +3951,190 @@ Screens:
 - subscriber pulls — list report — has: `universal.composed.subscriberPulls`
 
 Models: uses `common.membership`; missing `pull`.
+
+### +armoredRoutes
+Stops on a truck's route and the bag manifest of each.
+Users: armoredCarrier.
+
+Screens:
+- route stops — map view — has: `universal.composed.armoredStops`
+- bag manifest — list report — has: `universal.composed.bagManifest`
+
+Models: uses `business.shipment`; missing `stop`, `bag`.
+
+### +bikeDispatch
+Jobs by rider on the dispatch board.
+Users: bikeCourier.
+
+Screens:
+- dispatch board — kanban — has: `universal.composed.riderBoard`
+
+Models: uses `business.shipment`; missing `dispatch`.
+
+### +whiteGlove
+The truck's load plan and the stops of the day.
+Users: furnitureDelivery.
+
+Screens:
+- truck load plan — document view — has: `universal.composed.truckLoadPlan`
+- delivery stops — list report — has: `universal.composed.deliveryStops`
+
+Models: uses `business.shipment`; missing `load`, `stop`.
+
+### +reeferLoads
+The temperature trace of a load from pickup to delivery.
+Users: reeferCarrier.
+
+Screens:
+- reefer temperature trace — analytical list — has: `universal.composed.reeferTrace`
+
+Models: uses `common.compliance`; missing `temp`.
+
+### +vesselWork
+The stowage plan of a vessel's holds and the gangs ordered for a shift.
+Users: stevedoring.
+
+Screens:
+- stowage plan — document view — has: `universal.composed.stowagePlan`
+- gang orders — list report — has: `universal.composed.gangOrders`
+
+Models: uses `business.shipment`; missing `stow`, `gang`.
+
+### +lumberYardTally
+The tally of a unit by length and piece.
+Users: lumberWholesaler.
+
+Screens:
+- unit tally — transaction entry — has: `universal.composed.unitTally`
+
+Models: uses `business.inventory`; missing `tally`.
+
+### +tileLots
+Stock by shade lot and the samples checked out to designers.
+Users: tileDistributor.
+
+Screens:
+- shade lots — list report — has: `universal.composed.shadeLots`
+- sample checkouts — list report — has: `universal.composed.sampleCheckouts`
+
+Models: uses `business.inventory`; missing `lot`, `sample`.
+
+### +salonRoutes
+The color order of a salon by shade.
+Users: beautySupplyDistributor.
+
+Screens:
+- salon color order — transaction entry — has: `universal.composed.colorOrder`
+
+Models: uses `business.order`; missing `route`, `color`.
+
+### +tireRacks
+Tire sizes by rack in the warehouse.
+Users: tireWholesaler.
+
+Screens:
+- rack map — map view — has: `universal.composed.tireRackMap`
+
+Models: uses `business.inventory`; missing `rack`.
+
+### +paperOrders
+Press sheets cut down from parent sheets for an order.
+Users: paperDistributor.
+
+Screens:
+- cut-down sheet — document view — has: `universal.composed.paperCutDown`
+
+Models: uses `business.order`; missing `sheet`, `cut`.
+
+### +shelfPlans
+The planogram of a bay with its facings.
+Users: dollarStore.
+
+Screens:
+- bay planogram — document view — has: `universal.composed.bayPlanogram`
+
+Models: uses `business.inventory`; missing `planogram`.
+
+### +baitTanks
+Live bait by tank with counts and water checks.
+Users: tackleShop.
+
+Screens:
+- bait tanks — overview — has: `universal.composed.baitTanks`
+
+Models: uses `business.inventory`; missing `bait`, `tank`.
+
+### +balloonOrders
+Balloon orders by pickup time.
+Users: partySupplyStore.
+
+Screens:
+- balloon orders — list report — has: `universal.composed.balloonOrders`
+
+Models: uses `business.order`; missing `balloon`.
+
+### +sizeRuns
+A style's stock across its size run.
+Users: shoeStore.
+
+Screens:
+- size run — analytical list — has: `universal.composed.sizeRun`
+
+Models: uses `business.inventory`; missing `size`, `run`.
+
+### +nutritionShelf
+Products nearing their best-by date.
+Users: nutritionStore.
+
+Screens:
+- best-by list — worklist — has: `universal.composed.bestByList`
+
+Models: uses `business.inventory`; missing `expiry`.
+
+### +phoneCounter
+The trade-in grading of a phone.
+Users: cellPhoneStore.
+
+Screens:
+- trade-in grading — create and edit form — has: `universal.composed.tradeInGrading`
+
+Models: uses `business.order`; missing `trade-in`.
+
+### +palletLots
+Pallet lots bought with their cost and sell-through.
+Users: surplusStore.
+
+Screens:
+- pallet lots — list report — has: `universal.composed.palletLots`
+
+Models: uses `business.inventory`; missing `pallet`.
+
+### +floorMeasures
+The room measure of a job with its seams.
+Users: flooringStore.
+
+Screens:
+- room measure — document view — has: `universal.composed.roomMeasure`
+
+Models: uses `business.order`; missing `measure`, `seam`.
+
+### +tinWall
+Tins on the wall by tea and level.
+Users: teaShop.
+
+Screens:
+- tin wall — document view — has: `universal.composed.tinWall`
+
+Models: uses `business.inventory`; missing `tin`.
+
+### +clubFittings
+The launch numbers of a fitting by club.
+Users: proShop.
+
+Screens:
+- fitting results — analytical list — has: `universal.composed.fittingResults`
+
+Models: uses `business.order`; missing `fitting`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

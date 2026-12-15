@@ -200,6 +200,26 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | taxCollector | County tax collector | 921130 | government | FIN DOCS +taxBills | `business.payment`, `common.compliance` | roll, notice | P2 | not looked up | 3 |
 | buildingInspections | Building inspection department | 926150 | government | FIN DOCS FIELD +permitInspections | `common.compliance`, `common.place` | route, result | P1 | not looked up | 3 |
 | irrigationDistrict | Irrigation district | 221310 | government | FIN FIELD ASSET +waterOrders | `common.place`, `business.order` | canal, order | P1 | not looked up | 3 |
+| miniGolf | Miniature golf course | 713990 | soleProprietor smallBusiness | FIN POS +puttCourse | `common.place` | hole | P0 | not looked up | 3 |
+| skatePark | Indoor skate park | 713940 | soleProprietor smallBusiness | FIN POS BOOK +skateSessions | `common.compliance`, `business.appointment` | session, waiver | P0 | not looked up | 3 |
+| rollerRink | Roller skating rink | 713940 | soleProprietor smallBusiness | FIN POS BOOK +rinkParties | `common.event` | party | P0 | not looked up | 3 |
+| huntingPreserve | Hunting preserve | 713990 | smallBusiness | FIN BOOK ASSET +preserveHunts | `common.place`, `business.appointment` | field, release | P1 | not looked up | 3 |
+| planetarium | Planetarium | 712110 | nonProfit | FIN POS BOOK +domeShows | `common.event` | show | P1 | not looked up | 3 |
+| historicHouse | Historic house museum | 712120 | nonProfit | FIN POS PEOPLE +houseTours | `common.event`, `common.place` | tour, room | P1 | not looked up | 3 |
+| rowingClub | Rowing club | 713990 | nonProfit | FIN SUBS ASSET +boatLineups | `common.membership`, `common.asset` | lineup | P0 | not looked up | 3 |
+| curlingClub | Curling club | 713990 | nonProfit | FIN SUBS +leagueDraws | `common.membership`, `common.event` | draw, sheet | P0 | not looked up | 3 |
+| pickleballClub | Pickleball club | 713940 | smallBusiness | FIN SUBS BOOK +pickleCourts | `business.appointment`, `common.membership` | court | P0 | not looked up | 3 |
+| sushiRestaurant | Sushi restaurant | 722511 | smallBusiness | FIN POS INV +fishCase | `business.inventory`, `common.compliance` | fish | P1 | not looked up | 3 |
+| donutShop | Donut shop | 722515 | soleProprietor smallBusiness | FIN POS INV +fryPlan | `business.product` | fry | P0 | not looked up | 3 |
+| glampingSite | Glamping site | 721211 | smallBusiness | FIN BOOK +glampSites | `common.place`, `business.appointment` | site, turn | P0 | not looked up | 3 |
+| dudeRanch | Guest ranch | 721199 | smallBusiness | FIN BOOK ASSET +rideAssignments | `common.asset`, `business.appointment` | ride, horse | P1 | not looked up | 3 |
+| boatyard | Boatyard | 811490 | smallBusiness | FIN ASSET BOOK +haulOuts | `common.asset`, `business.support` | haul, rack | P1 | not looked up | 3 |
+| laundryPickup | Laundry pickup and delivery | 812320 | soleProprietor smallBusiness | FIN SUBS FIELD +washFoldRoutes | `business.order`, `business.shipment` | bag, route | P0 | not looked up | 3 |
+| tanningSalon | Tanning salon | 812199 | soleProprietor smallBusiness | FIN POS SUBS +bedSessions | `business.appointment`, `common.membership` | bed | P0 | not looked up | 3 |
+| lashStudio | Eyelash studio | 812112 | soleProprietor smallBusiness | FIN BOOK +lashSets | `business.appointment` | map | P0 | not looked up | 3 |
+| youthSportsLeague | Youth sports league | 813410 | nonProfit | FIN PEOPLE BOOK +leagueSeason | `common.event`, `common.party` | game, field | P1 | not looked up | 3 |
+| dmvOffice | Motor vehicle office | 926120 | government | FIN DOCS PEOPLE +dmvCounter | `common.party`, `common.compliance` | queue, title | P1 | not looked up | 3 |
+| solidWasteDistrict | Solid waste district | 924110 | government | FIN ASSET +landfillScale | `business.payment`, `common.place` | scale, cell | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4012,6 +4032,191 @@ Screens:
 - delivery orders — list report — has: `universal.composed.deliveryOrders`
 
 Models: uses `common.place`; missing `canal`, `order`.
+
+### +puttCourse
+The course layout with each hole's par and condition.
+Users: miniGolf.
+
+Screens:
+- course layout — document view — has: `universal.composed.puttingCourse`
+
+Models: uses `common.place`; missing `hole`.
+
+### +skateSessions
+Skaters checked in to a session with their waivers.
+Users: skatePark.
+
+Screens:
+- session check-in — list report — has: `universal.composed.sessionCheckIn`
+
+Models: uses `business.appointment`; missing `session`, `waiver`.
+
+### +rinkParties
+Birthday parties by room and time.
+Users: rollerRink.
+
+Screens:
+- party rooms — calendar — has: `universal.composed.partyRooms`
+
+Models: uses `common.event`; missing `party`.
+
+### +preserveHunts
+Fields on the preserve map with the birds released for each hunt.
+Users: huntingPreserve.
+
+Screens:
+- field map — map view — has: `universal.composed.preserveFields`
+
+Models: uses `common.place`; missing `field`, `release`.
+
+### +domeShows
+Shows in the dome by day and seats sold.
+Users: planetarium.
+
+Screens:
+- show schedule — calendar — has: `universal.composed.domeShows`
+
+Models: uses `common.event`; missing `show`.
+
+### +houseTours
+Docent tours by time and the rooms on the tour route.
+Users: historicHouse.
+
+Screens:
+- tour route — document view — has: `universal.composed.houseTourRoute`
+
+Models: uses `common.event`; missing `tour`, `room`.
+
+### +boatLineups
+Crews by seat in each boat for a practice.
+Users: rowingClub.
+
+Screens:
+- boat lineups — document view — has: `universal.composed.boatLineups`
+
+Models: uses `common.membership`; missing `lineup`.
+
+### +leagueDraws
+Teams drawn to sheets by game and the scores by end.
+Users: curlingClub.
+
+Screens:
+- draw board — document view — has: `universal.composed.curlingDraw`
+- end scores — transaction entry — has: `universal.composed.endScores`
+
+Models: uses `common.event`; missing `draw`, `sheet`.
+
+### +pickleCourts
+Courts by hour with open play and lessons.
+Users: pickleballClub.
+
+Screens:
+- court bookings — calendar — has: `universal.composed.courtBookings`
+
+Models: uses `business.appointment`; missing `court`.
+
+### +fishCase
+Fish received with its source, freeze date and use-by.
+Users: sushiRestaurant.
+
+Screens:
+- fish log — list report — has: `universal.composed.fishLog`
+
+Models: uses `common.compliance`; missing `fish`.
+
+### +fryPlan
+The fry plan of a morning by variety and dozen.
+Users: donutShop.
+
+Screens:
+- fry plan — list report — has: `universal.composed.fryPlan`
+
+Models: uses `business.product`; missing `fry`.
+
+### +glampSites
+Tents and cabins on the site map by stay and turnover.
+Users: glampingSite.
+
+Screens:
+- site map — map view — has: `universal.composed.glampMap`
+
+Models: uses `common.place`; missing `site`, `turn`.
+
+### +rideAssignments
+Guests matched to horses for each ride.
+Users: dudeRanch.
+
+Screens:
+- ride assignments — list report — has: `universal.composed.rideAssignments`
+
+Models: uses `common.asset`; missing `ride`, `horse`.
+
+### +haulOuts
+Haul-outs by tide and boats on the yard map.
+Users: boatyard.
+
+Screens:
+- haul-out board — calendar — has: `universal.composed.haulOutBoard`
+- yard map — map view — has: `universal.composed.boatYardMap`
+
+Models: uses `common.asset`; missing `haul`, `rack`.
+
+### +washFoldRoutes
+Bags picked up by route and weight.
+Users: laundryPickup.
+
+Screens:
+- bag pickups — list report — has: `universal.composed.bagPickups`
+
+Models: uses `business.order`; missing `bag`, `route`.
+
+### +bedSessions
+Bed sessions by hour.
+Users: tanningSalon.
+
+Screens:
+- bed schedule — calendar — has: `universal.composed.bedSessions`
+
+Models: uses `business.appointment`; missing `bed`.
+
+### +lashSets
+The lash map of a client's set by zone and length.
+Users: lashStudio.
+
+Screens:
+- lash map — document view — has: `universal.composed.lashMap`
+
+Models: uses `business.appointment`; missing `map`.
+
+### +leagueSeason
+Games by field and Saturday and the rosters of each team.
+Users: youthSportsLeague.
+
+Screens:
+- field schedule — calendar — has: `universal.composed.fieldSchedule`
+- team rosters — list report — has: `universal.composed.teamRosters`
+
+Models: uses `common.event`; missing `game`, `field`.
+
+### +dmvCounter
+Customers waiting by service and the title transfers to process.
+Users: dmvOffice.
+
+Screens:
+- counter queue — worklist — has: `universal.composed.counterQueue`
+- title transfers — list report — has: `universal.composed.titleTransfers`
+
+Models: uses `common.party`; missing `queue`, `title`.
+
+### +landfillScale
+Scale house tickets by hauler and the landfill cells being filled.
+Users: solidWasteDistrict.
+
+Screens:
+- scale tickets — list report — has: `universal.composed.scaleHouseTickets`
+- cell map — map view — has: `universal.composed.landfillCells`
+
+Models: uses `business.payment`; missing `scale`, `cell`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

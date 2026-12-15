@@ -195,6 +195,26 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | contractSterilizer | Contract sterilizer | 561990 | smallBusiness | FIN LOG DOCS +sterileLoads | `common.compliance`, `business.order` | cycle, indicator | P2 | not looked up | 3 |
 | renderingPlant | Rendering plant | 311613 | smallBusiness | FIN PEOPLE LOG +renderRoutes | `business.shipment`, `business.workEffort` | barrel, route | P1 | not looked up | 3 |
 | binErector | Grain bin erector | 238290 | smallBusiness | FIN FIELD +binBuilds | `business.order`, `business.workEffort` | ring, anchor | P1 | not looked up | 3 |
+| almondOrchard | Almond orchard | 111335 | smallBusiness | FIN PEOPLE ASSET +shakeBlocks | `common.place`, `business.workEffort` | shake, huller | P1 | not looked up | 3 |
+| potatoFarm | Potato farm | 111211 | smallBusiness | FIN ASSET PEOPLE +potatoStorage | `business.inventory`, `common.place` | storage, grade | P1 | not looked up | 3 |
+| lavenderFarm | Lavender farm | 111998 | soleProprietor smallBusiness | FIN SHOP +lavenderStill | `business.product` | still | P0 | not looked up | 3 |
+| gameBirdFarm | Game bird farm | 112390 | soleProprietor smallBusiness | FIN ASSET CRM +birdPens | `common.asset`, `business.order` | pen, hatch | P0 | not looked up | 3 |
+| crawfishFarm | Crawfish farm | 112512 | soleProprietor smallBusiness | FIN ASSET +pondTraps | `common.place`, `business.product` | trap, pond | P0 | not looked up | 3 |
+| peachOrchard | Peach orchard | 111339 | smallBusiness | FIN PEOPLE SHOP +peachBlocks | `common.place`, `business.workEffort` | chill, thinning | P1 | not looked up | 3 |
+| sugarbeetGrower | Sugar beet grower | 111991 | smallBusiness | FIN ASSET +beetHarvest | `business.shipment` | pile, tare | P1 | not looked up | 3 |
+| oliveGrove | Olive grove and mill | 111339 | smallBusiness | FIN SHOP INV +oliveMill | `business.product` | press, lot | P1 | not looked up | 3 |
+| jerkyMaker | Jerky maker | 311612 | smallBusiness | FIN INV SHOP DOCS +jerkyBatches | `business.product`, `common.compliance` | smokehouse | P1 | not looked up | 3 |
+| teaBlender | Tea blender | 311920 | soleProprietor smallBusiness | FIN INV SHOP +teaBlends | `business.product` | blend | P0 | not looked up | 3 |
+| violinWorkshop | Violin workshop | 339992 | soleProprietor smallBusiness | FIN INV CRM +violinBuilds | `business.product`, `business.order` | build, plate | P0 | not looked up | 3 |
+| glassblowingStudio | Glassblowing studio | 327212 | soleProprietor smallBusiness | FIN POS BOOK +hotShop | `business.appointment`, `business.product` | furnace, annealer | P0 | not looked up | 3 |
+| tentMaker | Event tent maker | 314910 | smallBusiness | FIN INV CRM +tentPanels | `business.order`, `business.product` | panel, cut | P1 | not looked up | 3 |
+| trussPlant | Roof truss plant | 321214 | smallBusiness | FIN INV PEOPLE +trussOrders | `business.order`, `business.product` | truss, bundle | P1 | not looked up | 3 |
+| springMaker | Spring maker | 332613 | smallBusiness | FIN INV BUY +springLots | `business.product`, `common.compliance` | load test | P1 | not looked up | 3 |
+| crateMaker | Export crate maker | 321920 | smallBusiness | FIN INV LOG +crateJobs | `business.order` | crate, stamp | P1 | not looked up | 3 |
+| embroideryShop | Embroidery shop | 314999 | soleProprietor smallBusiness | FIN INV CRM +stitchJobs | `business.order` | hoop, stitch | P0 | not looked up | 3 |
+| sheetMetalShop | Sheet metal shop | 332322 | smallBusiness | FIN INV BUY +ductFittings | `business.order`, `business.product` | flat, brake | P1 | not looked up | 3 |
+| seedCleaner | Seed cleaning plant | 115114 | smallBusiness | FIN INV LOG +seedCleaning | `business.inventory`, `common.compliance` | lot, germ | P1 | not looked up | 3 |
+| windowMaker | Window manufacturer | 321911 | smallBusiness | FIN INV PEOPLE +windowOrders | `business.order`, `business.product` | cut list, glass | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -3593,6 +3613,198 @@ Screens:
 - anchor bolt check — checklist — has: `universal.composed.anchorBolts`
 
 Models: uses `business.workEffort`; missing `ring`, `anchor`.
+
+### +shakeBlocks
+Blocks by shake and sweep day on the orchard map and the huller receipts of each load.
+Users: almondOrchard.
+
+Screens:
+- shake schedule map — map view — has: `universal.composed.shakeMap`
+- huller receipts — list report — has: `universal.composed.hullerReceipts`
+
+Models: uses `common.place`; missing `shake`, `huller`.
+
+### +potatoStorage
+Pile temperatures by storage bay and the grade-out of each truckload.
+Users: potatoFarm.
+
+Screens:
+- storage temperatures — analytical list — has: `universal.composed.storageTemps`
+- grade-out — transaction entry — has: `universal.composed.gradeOut`
+
+Models: uses `business.inventory`; missing `storage`, `grade`.
+
+### +lavenderStill
+Each still run with its bundles in and oil out.
+Users: lavenderFarm.
+
+Screens:
+- still runs — transaction entry — has: `universal.composed.stillRuns`
+
+Models: uses `business.product`; missing `still`.
+
+### +birdPens
+Flight pens by species and count and the hatch log of each setting.
+Users: gameBirdFarm.
+
+Screens:
+- flight pens — map view — has: `universal.composed.flightPens`
+- hatch log — list report — has: `universal.composed.hatchLog`
+
+Models: uses `common.asset`; missing `pen`, `hatch`.
+
+### +pondTraps
+Trap lines by pond and the catch of each run.
+Users: crawfishFarm.
+
+Screens:
+- trap lines — map view — has: `universal.composed.trapLines`
+- catch by run — list report — has: `universal.composed.catchByRun`
+
+Models: uses `common.place`; missing `trap`, `pond`.
+
+### +peachBlocks
+Chill hours toward bloom and the thinning crews by block.
+Users: peachOrchard.
+
+Screens:
+- chill hours — analytical list — has: `universal.composed.chillHours`
+- thinning crews — list report — has: `universal.composed.thinningCrews`
+
+Models: uses `common.place`; missing `chill`, `thinning`.
+
+### +beetHarvest
+Truck tickets at the receiving pile with their tare and sugar.
+Users: sugarbeetGrower.
+
+Screens:
+- pile tickets — list report — has: `universal.composed.pileTickets`
+
+Models: uses `business.shipment`; missing `pile`, `tare`.
+
+### +oliveMill
+Each pressing with its fruit, yield and free acidity.
+Users: oliveGrove.
+
+Screens:
+- press log — transaction entry — has: `universal.composed.pressLog`
+
+Models: uses `business.product`; missing `press`, `lot`.
+
+### +jerkyBatches
+The smokehouse log of each batch with its temperatures and water activity.
+Users: jerkyMaker.
+
+Screens:
+- smokehouse log — analytical list — has: `universal.composed.smokehouseLog`
+
+Models: uses `common.compliance`; missing `smokehouse`.
+
+### +teaBlends
+The blend sheet of a tea with its leaves and botanicals by weight.
+Users: teaBlender.
+
+Screens:
+- blend sheet — document view — has: `universal.composed.blendSheet`
+
+Models: uses `business.product`; missing `blend`.
+
+### +violinBuilds
+Instruments on the bench by build stage and the plate tuning of each.
+Users: violinWorkshop.
+
+Screens:
+- bench board — kanban — has: `universal.composed.violinBench`
+- plate tuning — transaction entry — has: `universal.composed.plateTuning`
+
+Models: uses `business.product`; missing `build`, `plate`.
+
+### +hotShop
+Bench time at the furnace by gaffer and the annealer loads.
+Users: glassblowingStudio.
+
+Screens:
+- bench schedule — calendar — has: `universal.composed.benchSchedule`
+- annealer loads — list report — has: `universal.composed.annealerLoads`
+
+Models: uses `business.appointment`; missing `furnace`, `annealer`.
+
+### +tentPanels
+The panel cutting layout of a tent top on the roll.
+Users: tentMaker.
+
+Screens:
+- panel cutting layout — document view — has: `universal.composed.panelNesting`
+
+Models: uses `business.order`; missing `panel`, `cut`.
+
+### +trussOrders
+The truss profile of an order and the bundles loaded for the job.
+Users: trussPlant.
+
+Screens:
+- truss profile — document view — has: `universal.composed.trussProfile`
+- bundle loads — list report — has: `universal.composed.trussBundles`
+
+Models: uses `business.order`; missing `truss`, `bundle`.
+
+### +springLots
+The load test of a spring lot against its rate.
+Users: springMaker.
+
+Screens:
+- load test — analytical list — has: `universal.composed.springLoadTest`
+
+Models: uses `common.compliance`; missing `load`, `test`.
+
+### +crateJobs
+The crate drawing of an order with its skids and stamp.
+Users: crateMaker.
+
+Screens:
+- crate drawing — document view — has: `universal.composed.crateDrawing`
+
+Models: uses `business.order`; missing `crate`, `stamp`.
+
+### +stitchJobs
+Logos placed in the hoop on a garment and the stitch-out sheet of a run.
+Users: embroideryShop.
+
+Screens:
+- hoop placement — document view — has: `universal.composed.hoopPlacement`
+- stitch-out sheet — document view — has: `universal.composed.stitchOut`
+
+Models: uses `business.order`; missing `hoop`, `stitch`.
+
+### +ductFittings
+The flat pattern of a fitting and the brake schedule of the shop.
+Users: sheetMetalShop.
+
+Screens:
+- flat pattern — document view — has: `universal.composed.flatPattern`
+- brake schedule — list report — has: `universal.composed.brakeSchedule`
+
+Models: uses `business.order`; missing `flat`, `brake`.
+
+### +seedCleaning
+Each lot cleaned with its shrink and the germination tests.
+Users: seedCleaner.
+
+Screens:
+- cleaning log — list report — has: `universal.composed.cleaningLog`
+- germination tests — list report — has: `universal.composed.germTests`
+
+Models: uses `business.inventory`; missing `lot`, `germ`.
+
+### +windowOrders
+The cut list of an order and the glass sizes to order.
+Users: windowMaker.
+
+Screens:
+- cut list — list report — has: `universal.composed.windowCutList`
+- glass order — list report — has: `universal.composed.glassOrder`
+
+Models: uses `business.order`; missing `cut`, `list`, `glass`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

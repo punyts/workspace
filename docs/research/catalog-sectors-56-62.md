@@ -183,6 +183,26 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | transitionalHousing | Transitional housing program | 624229 | nonProfit | FIN PEOPLE +housingUnits | `common.party`, `industry.realEstate.property` | goal, unit | P1 | not looked up | 3 |
 | representativePayee | Representative payee service | 624190 | nonProfit | FIN DOCS +payeeAccounts | `common.party`, `business.payment` | budget | P1 | not looked up | 3 |
 | parkingEnforcement | Parking enforcement contractor | 561990 | smallBusiness | FIN PEOPLE FIELD +parkingCitations | `common.compliance`, `common.place` | chalk, appeal | P1 | not looked up | 3 |
+| ductCleaning | Air duct cleaning | 561790 | soleProprietor smallBusiness | FIN FIELD +ductJobs | `business.workEffort`, `common.place` | register | P0 | not looked up | 3 |
+| lifeguardService | Lifeguard staffing service | 561990 | smallBusiness | FIN PEOPLE +guardDecks | `business.workEffort`, `common.compliance` | rotation, rescue | P1 | not looked up | 3 |
+| vehicleRepossession | Vehicle recovery agency | 561491 | smallBusiness | FIN PEOPLE DOCS +recoveries | `common.asset`, `business.support` | assignment, condition | P1 | not looked up | 3 |
+| weldingSchool | Welding school | 611519 | smallBusiness | FIN BOOK +weldCerts | `industry.education.student`, `common.compliance` | plate, bend | P1 | not looked up | 3 |
+| realEstateSchool | Real estate school | 611699 | soleProprietor smallBusiness | FIN BOOK +licensingCourses | `industry.education.student` | hours | P0 | not looked up | 3 |
+| musicConservatory | Community music conservatory | 611610 | nonProfit | FIN BOOK PEOPLE +juries | `industry.education.student`, `common.event` | jury | P1 | not looked up | 3 |
+| gymnasticsAcademy | Gymnastics academy | 611620 | smallBusiness | FIN BOOK SUBS +skillLevels | `industry.education.student` | skill | P0 | not looked up | 3 |
+| gastroenterology | Gastroenterology practice | 621111 | smallBusiness | FIN BOOK PEOPLE +scopeSuite | `industry.healthcare.encounter`, `business.appointment` | scope, prep | P1 | not looked up | 3 |
+| pulmonaryClinic | Pulmonary clinic | 621111 | smallBusiness | FIN BOOK +lungTests | `industry.healthcare.encounter` | spirometry | P1 | not looked up | 3 |
+| entClinic | Ear, nose and throat clinic | 621111 | smallBusiness | FIN BOOK +entVisits | `industry.healthcare.encounter` | tympanogram | P1 | not looked up | 3 |
+| rheumatology | Rheumatology practice | 621111 | smallBusiness | FIN BOOK +jointExams | `industry.healthcare.patient`, `industry.healthcare.encounter` | joint | P1 | not looked up | 3 |
+| telehealthPractice | Telehealth practice | 621111 | smallBusiness | FIN BOOK +virtualVisits | `industry.healthcare.encounter`, `business.appointment` | queue | P1 | not looked up | 3 |
+| mobileDentist | Mobile school dentistry | 621210 | smallBusiness | FIN BOOK PEOPLE +schoolDental | `industry.healthcare.patient` | roster, consent | P1 | not looked up | 3 |
+| periodontist | Periodontist | 621210 | smallBusiness | FIN BOOK +perioCharts | `industry.healthcare.patient`, `industry.healthcare.encounter` | pocket | P1 | not looked up | 3 |
+| bloodBank | Community blood center | 621991 | nonProfit | FIN INV PEOPLE +bloodSupply | `business.inventory`, `common.event` | type, drive | P2 | not looked up | 3 |
+| adoptionAgency | Adoption agency | 624110 | nonProfit | FIN DOCS +homeStudies | `common.party`, `common.compliance` | home study | P1 | not looked up | 3 |
+| habitatAffiliate | Home building affiliate | 624229 | nonProfit | FIN PEOPLE +buildDays | `business.workEffort`, `common.party` | build, sweat | P1 | not looked up | 3 |
+| veteransServices | Veterans service organization | 624190 | nonProfit | FIN DOCS +vetClaims | `common.party`, `common.document` | claim | P1 | not looked up | 3 |
+| dayHabilitation | Day habilitation program | 624120 | nonProfit | FIN PEOPLE BOOK +dayProgram | `common.party`, `business.appointment` | activity | P1 | not looked up | 3 |
+| clothingCloset | Community clothing closet | 624210 | nonProfit | FIN INV +closetVisits | `business.inventory`, `common.party` | visit | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4027,6 +4047,191 @@ Screens:
 - citation appeals — worklist — has: `universal.composed.citationAppeals`
 
 Models: uses `common.compliance`; missing `chalk`, `appeal`.
+
+### +ductJobs
+Registers cleaned on a house's floor plan.
+Users: ductCleaning.
+
+Screens:
+- register plan — document view — has: `universal.composed.registerPlan`
+
+Models: uses `business.workEffort`; missing `register`.
+
+### +guardDecks
+The stand rotation at a pool and the rescue reports.
+Users: lifeguardService.
+
+Screens:
+- stand rotation — calendar — has: `universal.composed.standRotation`
+- rescue report — create and edit form — has: `universal.composed.rescueReport`
+
+Models: uses `business.workEffort`; missing `rotation`, `rescue`.
+
+### +recoveries
+Open assignments from lenders and the condition report at recovery.
+Users: vehicleRepossession.
+
+Screens:
+- assignments — worklist — has: `universal.composed.recoveryAssignments`
+- condition report — create and edit form — has: `universal.composed.repoCondition`
+
+Models: uses `common.asset`; missing `assignment`, `condition`.
+
+### +weldCerts
+The bend test of each student's plates.
+Users: weldingSchool.
+
+Screens:
+- bend tests — list report — has: `universal.composed.bendTests`
+
+Models: uses `industry.education.student`; missing `plate`, `bend`.
+
+### +licensingCourses
+Each student's hours toward the license by course.
+Users: realEstateSchool.
+
+Screens:
+- hours toward license — analytical list — has: `universal.composed.licenseHours`
+
+Models: uses `industry.education.student`; missing `hours`.
+
+### +juries
+The jury schedule of a term by room and time.
+Users: musicConservatory.
+
+Screens:
+- jury schedule — calendar — has: `universal.composed.jurySchedule`
+
+Models: uses `common.event`; missing `jury`.
+
+### +skillLevels
+Skills checked off by event and level.
+Users: gymnasticsAcademy.
+
+Screens:
+- skill sheet — checklist — has: `universal.composed.skillSheet`
+
+Models: uses `industry.education.student`; missing `skill`.
+
+### +scopeSuite
+Procedures by room in the scope suite and the prep call list.
+Users: gastroenterology.
+
+Screens:
+- procedure board — calendar — has: `universal.composed.procedureBoard`
+- prep calls — worklist — has: `universal.composed.prepCalls`
+
+Models: uses `industry.healthcare.encounter`; missing `scope`, `prep`.
+
+### +lungTests
+The spirometry result of a visit against predicted.
+Users: pulmonaryClinic.
+
+Screens:
+- spirometry — analytical list — has: `universal.composed.spirometry`
+
+Models: uses `industry.healthcare.encounter`; missing `spirometry`.
+
+### +entVisits
+The tympanogram of each ear.
+Users: entClinic.
+
+Screens:
+- tympanogram — analytical list — has: `universal.composed.tympanogram`
+
+Models: uses `industry.healthcare.encounter`; missing `tympanogram`.
+
+### +jointExams
+Tender and swollen joints marked on a body diagram.
+Users: rheumatology.
+
+Screens:
+- joint count — document view — has: `universal.composed.jointCount`
+
+Models: uses `industry.healthcare.encounter`; missing `joint`.
+
+### +virtualVisits
+Patients waiting in the virtual room by provider.
+Users: telehealthPractice.
+
+Screens:
+- virtual waiting room — worklist — has: `universal.composed.virtualWaitingRoom`
+
+Models: uses `business.appointment`; missing `queue`.
+
+### +schoolDental
+The roster of a school visit with consent and treatment.
+Users: mobileDentist.
+
+Screens:
+- school visit roster — list report — has: `universal.composed.schoolVisitRoster`
+
+Models: uses `industry.healthcare.patient`; missing `roster`, `consent`.
+
+### +perioCharts
+Pocket depths by tooth and site.
+Users: periodontist.
+
+Screens:
+- perio chart — document view — has: `universal.composed.pocketChart`
+
+Models: uses `industry.healthcare.encounter`; missing `pocket`.
+
+### +bloodSupply
+Units on the shelf by type and the blood drives booked.
+Users: bloodBank.
+
+Screens:
+- supply by type — overview — has: `universal.composed.bloodSupply`
+- blood drives — calendar — has: `universal.composed.bloodDrives`
+
+Models: uses `business.inventory`; missing `type`, `drive`.
+
+### +homeStudies
+The home study checklist of a family.
+Users: adoptionAgency.
+
+Screens:
+- home study checklist — checklist — has: `universal.composed.homeStudyChecklist`
+
+Models: uses `common.party`; missing `home`, `study`.
+
+### +buildDays
+Volunteer crews by build day and the homeowner's sweat-equity hours.
+Users: habitatAffiliate.
+
+Screens:
+- build day crews — calendar — has: `universal.composed.buildCrews`
+- sweat-equity hours — analytical list — has: `universal.composed.sweatEquity`
+
+Models: uses `business.workEffort`; missing `build`, `sweat`.
+
+### +vetClaims
+Benefit claims filed by stage.
+Users: veteransServices.
+
+Screens:
+- claim tracker — kanban — has: `universal.composed.benefitClaims`
+
+Models: uses `common.party`; missing `claim`.
+
+### +dayProgram
+Each participant's activities through the day.
+Users: dayHabilitation.
+
+Screens:
+- participant day — calendar — has: `universal.composed.participantDay`
+
+Models: uses `common.party`; missing `activity`.
+
+### +closetVisits
+Visits with the items each family took.
+Users: clothingCloset.
+
+Screens:
+- closet visits — list report — has: `universal.composed.closetVisits`
+
+Models: uses `common.party`; missing `visit`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

@@ -234,11 +234,37 @@ grid, a testing room, a vein map, a target face, a billiard floor, a ropes cours
 stations, an ice cream cabinet, a plaque proof, gutters, an inspection route and a canal map. The catalog again has no
 missing screen.
 
+Asked for on 2026-12-14, a seventh time: "Do 100 more businesses we haven't checked". A seventh hundred businesses
+are added the same way, each with one new industry app of one or two screens: farms (almonds, potatoes, lavender, game
+birds, crawfish, peaches, sugar beets, olives, seed cleaning), makers (jerky, tea blends, violins, glassblowing, event
+tents, roof trusses, springs, export crates, embroidery, sheet metal, windows), transport and wholesale (an armored car
+service, a bike courier, white-glove delivery, refrigerated trucking, stevedoring, and lumber, tile, salon supply, tire
+and paper distributors), shops (discount variety, bait and tackle, party supplies, shoes, nutrition, cell phones,
+surplus, flooring, tea, a golf pro shop), media, finance and property (a map publisher, an animation studio, a film
+distributor, a satellite installer, a pension administrator, a construction lender, a pet insurer, a reinsurance
+broker, a 1031 exchange accommodator, tuxedo rental), professionals (actuaries, a trade show exhibit builder, public
+relations, a home energy auditor, historic preservation, structural and hydrographic engineers, radon testing, food
+safety, mediation), services, schools and care (duct cleaning, lifeguards, vehicle recovery, welding and real estate
+schools, a music conservatory, gymnastics, gastroenterology, pulmonary, ENT, rheumatology, telehealth, mobile school
+dentistry, a periodontist, a blood center, adoption, a home building affiliate, veterans services, day habilitation, a
+clothing closet) and recreation and local offices (mini golf, a skate park, a roller rink, a hunting preserve, a
+planetarium, a historic house, rowing, curling and pickleball clubs, sushi, donuts, glamping, a guest ranch, a
+boatyard, laundry pickup, tanning, lashes, a youth sports league, the motor vehicle office, a solid waste district).
+Their US establishment counts were not looked up. 134 new parts fill the screens, among them the grade-out, the still
+runs, the plate tuning, the spring load test, the reefer trace, the unit tally, the trade-in grading, the benefit
+estimate, the draw schedule, the placement slip, the rate indication, the blower door result, the spirometry, the
+tympanogram, the end scores and the scale house tickets, and drawings of a shake map, flight pens, trap lines, a tent
+panel nesting, a truss profile, a crate, a hoop placement, a flat pattern, an armored route, a truck load plan, a
+stowage plan, a tire rack map, a paper cut-down, a planogram, a room measure, a tin wall, a map sheet index, treaty
+layers, an exchange timeline, a booth plan, a façade survey, a beam check, soundings, a register plan, a joint count, a
+pocket chart, a putting course, preserve fields, a house tour route, boat lineups, a curling draw, a glamping map, a
+boat yard, a lash map and landfill cells. The catalog again has no missing screen.
+
 The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name these parts instead of planned
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, and the sixth hundred's to 150 more. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, and the seventh hundred's to 134 more. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -1250,6 +1276,140 @@ using those apps gains them.
 | `inspectionResult` | inspection result | the permit, the inspection type, pass or fail, the corrections and the sign-off |
 | `canalMap` | canal map | the main canal, its laterals and headgates, and each field's water today |
 | `deliveryOrders` | delivery orders | each farm's headgate, flow ordered, start and hours, and the acre-feet charged |
+| `shakeMap` | shake schedule map | each block with its variety and acres, shaken, drying on the ground or next up |
+| `hullerReceipts` | huller receipts | field weight, meat pounds, turnout and foreign material by load and block |
+| `storageTemps` | storage temperatures | pile temperature against the holding target charted, humidity and airflow |
+| `gradeOut` | grade-out | sample weights by grade, defects and the percent of US No. 1 |
+| `stillRuns` | still runs | bundles in, steam time and essential oil out for each run, with the yield by variety |
+| `flightPens` | flight pens | pheasant, chukar and quail pens with the birds in each and a pen out for repair |
+| `hatchLog` | hatch log | each incubator setting with eggs set, fertile, hatched and the hatch rate |
+| `trapLines` | trap lines | each pond with its lines of traps, the lines run today and those skipped |
+| `catchByRun` | catch by run | sacks and pounds from each pond and line, pounds per trap and the bait used |
+| `chillHours` | chill hours | hours banked charted against each variety's need and the forecast |
+| `thinningCrews` | thinning crews | crew, trees thinned of the block, fruit spacing checked and the day's pay |
+| `pileTickets` | pile tickets | each truck's gross, tare, dirt and net tons at the receiving pile with its sugar |
+| `pressLog` | press log | each pressing with the grower, fruit weight, oil out, yield and free acidity |
+| `smokehouseLog` | smokehouse log | internal and chamber temperatures through a batch charted, with each batch's water activity |
+| `blendSheet` | blend sheet | the leaves and botanicals by weight and share for one batch, with brewing notes and cost |
+| `violinBench` | bench board | instruments by build stage from plates to varnish and set-up, with the client |
+| `plateTuning` | plate tuning | tap tones and plate weights for the top and back, thickness at points, against the targets |
+| `benchSchedule` | bench schedule | each bench and furnace by hour, with classes, rentals and gaffer time |
+| `annealerLoads` | annealer loads | the pieces in each kiln, the anneal soak and cool-down schedule and the unload time |
+| `panelNesting` | panel cutting layout | walls, roof, door and floor nested on the canvas roll, with the length used and waste |
+| `trussProfile` | truss profile | chords, webs and plates of one truss with the span, pitch and overhang, and its lumber |
+| `trussBundles` | bundle loads | each bundle's trusses, count and weight, its truck and the job site |
+| `springLoadTest` | load test | load against deflection charted beside the rated rate, with each sample's rate and pass or fail |
+| `crateDrawing` | crate drawing | the side panel with skid, cleats and the heat-treatment stamp, and the outside sizes |
+| `hoopPlacement` | hoop placement | a shirt front with the logo in its hoop, offsets from center and shoulder |
+| `stitchOut` | stitch-out sheet | the design, its thread colors in sew order with stitches, and machine settings |
+| `flatPattern` | flat pattern | the blank with its bend lines, holes and sizes, and the gauge and bend deduction |
+| `brakeSchedule` | brake schedule | jobs by brake with bends per part, tooling, setup and run time, in the order to run |
+| `cleaningLog` | cleaning log | each lot run through the cleaner with weight in and out, shrink, screenings and purity |
+| `germTests` | germination tests | the cold and warm germ, days on test, hard seed and whether the lot can be labeled |
+| `windowCutList` | cut list | frame and sash pieces by profile for each window, with lengths, mitre and quantity |
+| `glassOrder` | glass order | each insulated unit's size, glass build, low-E and gas, quantity and due date |
+| `armoredStops` | route stops | the stops done, next and still to go, with each stop's window and bags |
+| `bagManifest` | bag manifest | each sealed bag's number, customer, declared amount and who signed for it |
+| `riderBoard` | dispatch board | jobs in columns by rider, with pickup, drop, the deadline and jobs waiting to assign |
+| `truckLoadPlan` | truck load plan | each piece placed by stop so the first delivery comes off the rear door first |
+| `deliveryStops` | delivery stops | customer, window, pieces, assembly and whether the customer confirmed |
+| `reeferTrace` | reefer temperature trace | return air against the setpoint each hour from pickup to delivery, with doors |
+| `stowagePlan` | stowage plan | each hold's cargo and tonnes filled, the holds still to load and the total stowed |
+| `gangOrders` | gang orders | each gang's vessel, hatch, cargo, crew size and the start time ordered |
+| `unitTally` | unit tally | pieces by length in one unit, with board feet worked out and the price on the tally ticket |
+| `shadeLots` | shade lots | each lot's caliber, boxes on hand and held, so one job ships from a single lot |
+| `sampleCheckouts` | sample checkouts | what each took, when it is due back and what is late |
+| `colorOrder` | salon color order | tubes by shade and line with developer, priced against the salon's tier |
+| `tireRackMap` | rack map | every bay's size and count on hand, with low and empty bays marked to restock |
+| `paperCutDown` | cut-down sheet | press sheets nested on the parent sheet, the grain, the count out and the parents to pull |
+| `bayPlanogram` | bay planogram | products on each shelf with their facings, the out-of-stock spots and the reset date |
+| `baitTanks` | bait tanks | what is in each, count on hand, water temperature and oxygen, and what to reorder |
+| `balloonOrders` | balloon orders | each order's balloons, colors, pickup or delivery time and its state |
+| `sizeRun` | size run | pairs on hand against pairs sold in each size, with the sizes to reorder |
+| `bestByList` | best-by list | products near their date, what to mark down and what to pull from the shelf |
+| `tradeInGrading` | trade-in grading | the device, checks on screen, body, battery and lock, the grade and the offer |
+| `palletLots` | pallet lots | where each came from, what is on it, the cost, items counted and its sale state |
+| `roomMeasure` | room measure | the room plan with its carpet cuts, the seam and door, the roll width and what to order |
+| `tinWall` | tin wall | every tea's tin and how full it is, with the tins to refill from the back stock |
+| `fittingResults` | fitting results | carry, ball speed and spin for each club tested against the golfer's current club |
+| `sheetIndex` | sheet index | every quadrangle sheet on a grid over the region, with its edition and whether it is due |
+| `mapRevisions` | revisions due | what changed on the ground, the compiler, the target date and the stage |
+| `shotBoard` | shot board | each shot of a sequence moving from layout through animation, lighting and comp |
+| `theaterBookings` | theater bookings | each title's runs, holdovers and screens held, on a calendar |
+| `filmSettlements` | settlements | weeks played, box office gross, terms, film rent due and what was paid |
+| `dishAim` | dish aim sheet | the site, the look angles for the satellite, the mount and the signal readings |
+| `benefitEstimate` | benefit estimate | salary, service and multiplier, the monthly benefit and each payment form's amount |
+| `benefitElections` | elections | the member, payment form chosen, spouse consent and missing papers |
+| `drawSchedule` | draw schedule | each budget line, the inspector's percent complete, drawn and still available |
+| `petClaims` | pet claims | the pet, the vet visit, the amount claimed, what the policy pays and why it waits |
+| `programLayers` | program layers | A reinsurance program's layers stacked by attachment over the retention, with each layer's limit and share placed |
+| `placementSlip` | placement slip | the terms, the reinsurers' signed lines and how much is still open |
+| `exchangeTimeline` | exchange timeline | the sale, the 45-day identification and 180-day closing marks, and today |
+| `partyFittings` | party fittings | each member's fitting, measurements in, and pickup date |
+| `rateIndication` | rate indication | on-level premium and trended losses by year, the loss ratio and the change indicated |
+| `boothPlan` | booth plan | storage, LED wall, meeting room, demo stations, lounge and reception |
+| `exhibitCrates` | crate list | each crate, what it holds, its size and weight, and where it is in transit |
+| `pitchTracker` | pitch tracker | each pitch to a journalist moving from drafted to pitched, interested, interview and published |
+| `coverageReport` | coverage report | placements by week, top-tier stories, reach and the list of articles that ran |
+| `blowerDoor` | blower door result | house volume, airflow at 50 pascals, air changes an hour and the target after sealing |
+| `energyUpgrades` | upgrade list | each measure, cost, rebate, yearly saving and payback |
+| `facadeSurvey` | façade survey | A historic façade elevation with each window coloured by condition, the brick and cornice, and the repairs found |
+| `beamCheck` | beam check | the span, supports and loads drawn, the moment and shear against capacity, and the result |
+| `soundingsMap` | soundings map | Depth soundings across a harbor channel between its limits, with spots shallower than project depth marked |
+| `radonResult` | radon test result | readings every two hours over 48 hours against the action level, the average and next step |
+| `haccpPoints` | control points | each step, the hazard, its critical limit, monitoring and corrective action |
+| `mediationAgenda` | session agenda | the parties, the order of joint and private sessions and the issues to settle |
+| `termsSheet` | terms sheet | each term the parties agreed, who does what by when, and the signatures |
+| `registerPlan` | register plan | A house floor plan with every supply register and return grille marked cleaned, still to do or blocked |
+| `standRotation` | stand rotation | who sits each stand, rotations and breaks, so no stand is left empty |
+| `rescueReport` | rescue report | where and when, the guard, what happened, the care given and whether EMS was called |
+| `recoveryAssignments` | assignments | vehicle, last known address, agent assigned, attempts and status |
+| `repoCondition` | condition report | odometer, damage by panel, keys and the personal property found inside |
+| `bendTests` | bend tests | process, position, plate, face and root bend results and the inspector |
+| `licenseHours` | hours toward license | hours done against those required, charted, and what is left |
+| `jurySchedule` | jury schedule | each student's instrument, accompanist and the faculty panel |
+| `skillSheet` | skill sheet | each skill checked off when shown clean, with the coach's note |
+| `procedureBoard` | procedure board | each patient's procedure, the doctor, turnover and cleaning |
+| `prepCalls` | prep calls | prep instructions reviewed, ride home confirmed and who to call back |
+| `spirometry` | spirometry | FEV1, FVC and their ratio charted, before and after a bronchodilator |
+| `tympanogram` | tympanogram | compliance against ear canal pressure charted, with each ear's peak, volume and type |
+| `jointCount` | joint count | tender and swollen joints marked at 16 sites, right and left |
+| `virtualWaitingRoom` | virtual waiting room | how long each has waited, device check and who is next |
+| `schoolVisitRoster` | school visit roster | grade, consent form, screening and the treatment given |
+| `pocketChart` | perio chart | each tooth as a box with probing depths at three sites a side, deep pockets in colour |
+| `bloodSupply` | supply by type | units on the shelf against target, charted, and the days each type will last |
+| `bloodDrives` | blood drives | host, place and booked donors on a calendar, with what each drive still needs |
+| `homeStudyChecklist` | home study checklist | documents, checks, interviews and the home visit, each ticked when done |
+| `buildCrews` | build day crews | crew, leader, task and size, so each house has a crew every build day |
+| `sweatEquity` | sweat-equity hours | built up month by month against the hours required, by kind of work |
+| `benefitClaims` | claim tracker | intake, evidence, filed, decision and appeal, with what each waits on |
+| `participantDay` | participant day | groups, outings, meals and therapy |
+| `closetVisits` | closet visits | each family, household size, the items they took and their next visit |
+| `puttingCourse` | course layout | each hole with its tee, cup, par and feature, and holes closed for repair |
+| `sessionCheckIn` | session check-in | each skater's waiver, pass and helmet check for one session, and who is still out |
+| `partyRooms` | party rooms | each birthday party, its skaters, setup and cleanup between them |
+| `preserveFields` | field map | each field's cover, the birds released and the party hunting it today |
+| `domeShows` | show schedule | each show, school group and live sky talk with seats sold |
+| `houseTourRoute` | tour route | the ground floor plan, the docent's path through the rooms and minutes at each stop |
+| `boatLineups` | boat lineups | each shell with its rowers by seat from bow to stroke and the coxswain |
+| `curlingDraw` | draw board | the teams on each sheet, the end they are playing and the score so far |
+| `endScores` | end scores | points for each team end by end, the hammer and the score of the end being played |
+| `courtBookings` | court bookings | court bookings, open play sessions, lessons and the courts left free |
+| `fishLog` | fish log | each fish with its source, the date it was frozen for parasites, received and use-by |
+| `fryPlan` | fry plan | dozens to fry of each variety by batch, against last week's sales, and the fryer order |
+| `glampMap` | site map | bell tents and cabins with the guests in each, today's turnovers, the bathhouse and parking |
+| `rideAssignments` | ride assignments | each guest matched to a horse for the ride, by riding level, and the wrangler |
+| `haulOutBoard` | haul-out board | the travel lift's hauls and launches for the day around high and low water |
+| `boatYardMap` | yard map | boats on their cradles row by row with the work on each, and the travel lift slip |
+| `bagPickups` | bag pickups | each customer's bags, weight, service and the driver's stop status |
+| `bedSessions` | bed schedule | each client's session and minutes, bed cleaning and lamp hours |
+| `lashMap` | lash map | the eye outline in five zones with the length of each zone, the style, diameter and curl |
+| `fieldSchedule` | field schedule | games by field and hour, the age division and referees |
+| `teamRosters` | team rosters | players with jersey numbers, forms on file and fees, and the coaches |
+| `counterQueue` | counter queue | tickets waiting by service, their wait, and the window serving each |
+| `titleTransfers` | title transfers | the vehicle, seller and buyer, lien release, odometer and fees |
+| `scaleHouseTickets` | scale tickets | each truck's gross and tare, net tons, waste type and fee, with tons by hour |
+| `landfillCells` | cell map | cells closed, the working face and its fill, the cell under construction and the next one |
 
 The resort had no row: it is `resort` under Lodging, with the hotel's apps and the spa, golf, rentals and the new
 `+resortActivities` (an activity schedule, booking, the guest's itinerary, the spot map and charges to the room).
@@ -1268,10 +1428,10 @@ knows.
 A table column's `total` is shown on group rows only, so the parts' totals appear when an app groups the table.
 
 ## As built
-- `stateui-mcp/scripts/library/composed/`: the 1019 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
-  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, 12 for the auto repair shop, bakery and accountant, 4 for the dry cleaner, 12 for the machine shop, airport desk, home health, mine and courier, 64 for the hundred businesses, 161 for the second hundred, 118 for the hundred new businesses, 140 for the third hundred, 126 for the fourth hundred, 141 for the fifth hundred, and 150 for the sixth hundred); `scripts/library/screens.mjs`: the
+- `stateui-mcp/scripts/library/composed/`: the 1153 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
+  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, 12 for the auto repair shop, bakery and accountant, 4 for the dry cleaner, 12 for the machine shop, airport desk, home health, mine and courier, 64 for the hundred businesses, 161 for the second hundred, 118 for the hundred new businesses, 140 for the third hundred, 126 for the fourth hundred, 141 for the fifth hundred, 150 for the sixth hundred, and 134 for the seventh hundred); `scripts/library/screens.mjs`: the
   bundle's summary.
-- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.18.0):
+- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.19.0):
   `npm run library:build -w @punyts/stateui-mcp` writes them.
 - `bin/catalog.mjs`: `TYPE_COMPONENTS` names the parts; `docs/research/catalog.json` has no planned component left.
 - `docs/research/catalog-*.md`: the screens these parts fill name them; the `resort` row and `+resortActivities`;
@@ -1284,7 +1444,7 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
   screen, and the shared DESK app has none. Nor have the hundred businesses of the last ask: `customAgServices`, `commercialFishing`, `roofer`, `specialtyTrade`, `printShop`, `gasUtility`, `coffeeRoaster`, `restorationContractor`, `poolBuilder`, `equestrianCenter`, `eventPlanner`, `sportsInstruction`, `martialArtsSchool`, `danceStudio`, `familyEntertainmentCenter`, `movieTheater`, `minorLeagueTeam`, `theaterCompany`, `museum`, `zooAquarium`, `summerCamp`, `foodBank`, `creditCounseling`, `religiousCongregation`, `smallCharity`, `publicLibrary`, `volunteerFireDepartment`, `animalShelter`, `eventOrganizer`, `barNightclub`, `musicVenue`, `membershipAssociation`, `homelessShelter`, `socialServices`, `privateCollege`, `privateSchool`, `vocationalSchool`, `amusementPark`, `agritourismFarm`, `skiResort`, `wellDriller`, `millworkShop`, `hardwareStore`, `gardenCenter`, `electronicsStore`, `importExportTrader`, `limoAndCharter`, `tireShop`, `boatCharter`, `softwareCompany`, `publisher`, `photoStudio`, `communityLender`, `architectureFirm`, `engineeringFirm`, `interiorDesigner`, `homeInspector`, `managementConsultancy`, `executiveSearch`, `marketingAgency`, `freelanceDesigner`, `webAgency`, `translationAgency`, `holdingCompany`, `fundManager`, `realEstateDeveloper`, `foodHall`, `marketResearchFirm`, `appraisalFirm`, `notarySigningAgency`, `courtReportingFirm`, `securityGuard`, `documentShredding`, `recordsStorage`, `musicLessons`, `equipmentRental`, `carRental`, `doctorOffice`, `therapyPractice`, `mentalHealthPractice`, `urgentCare`, `ambulance`, `medSpa`, `ambulatorySurgery`, `hearingClinic`, `auctionHouse`, `bailBonds`, `tattooStudio`, `dogWalkerPetSitter`, `funeralHome`, `carWash`, `parkingOperator`, `cemetery`, `politicalCampaign`, `creatorBusiness`, `petCrematory`, `workingBand`, `sportsClub`, `parksDepartment`, `bowlingCenter`. Nor have the second hundred: `vineyardWinery`, `oilGasOperator`, `electricCoop`, `cablingContractor`, `fireProtection`, `landDeveloper`, `foodManufacturer`, `brewery`, `craftDistillery`, `apparelMaker`, `electronicsMaker`, `dentalLab`, `productManufacturer`, `contractAssembler`, `machineryBuilder`, `panelBuilder`, `specialtyVehicleBuilder`, `plasticsMolder`, `foundry`, `countertopFabricator`, `sawmill`, `smallBatchMaker`, `supplementMaker`, `beverageBottler`, `dmeSupplier`, `lumberYard`, `onlineStore`, `steelServiceCenter`, `buildingMaterialsDistributor`, `itReseller`, `truckingCompany`, `ferryOperator`, `nemtProvider`, `marketplaceOperator`, `subscriptionBox`, `itServicesMsp`, `radioStation`, `mediaProducer`, `internetServiceProvider`, `dataCenterHost`, `regionalCarrier`, `insuranceAgency`, `pawnShop`, `propertyManager`, `landlord`, `franchisor`, `selfStorage`, `coworkingSpace`, `lawFirm`, `titleCompany`, `chipDesignFirm`, `podcastNetwork`, `immigrationPractice`, `droneServices`, `ipLawFirm`, `cleaningService`, `landscaping`, `pestControl`, `poolService`, `alarmCompany`, `collectionAgency`, `contractPackager`, `substanceUseTreatment`, `medicalLab`, `assistedLiving`, `nursingHome`, `adultDayCare`, `treeService`, `acupunctureClinic`, `fertilityClinic`, `regenAgNonprofit`, `mixedFarm`, `dairyFarm`, `poultryFarm`, `greenhouseNursery`, `logging`, `waterUtility`, `solarInstaller`, `electrician`, `homeBuilder`, `remodeler`, `aquacultureFarm`, `groceryStore`, `convenienceStore`, `jewelryStore`, `furnitureStore`, `petStore`, `sportingGoods`, `movingCompany`, `towingCompany`, `marina`, `bridalShop`, `artGallery`, `financialAdviser`, `mortgageBroker`, `staffingAgency`, `travelAgency`, `optometrist`, `chiropractor`, `fullServiceRestaurant`; no screen of the catalog is missing.
 - `docs/research/catalog-sectors-*.md`: the hundred new businesses' rows and their industry apps (`+treeLots` to
   `+lodgeHall`), written by a scratch generator; `bin/catalog.mjs` `VERTICALS` places them, with a new
-  "Aircraft maintenance" vertical for the repair station. `docs/research/catalog.json`: 818 businesses, no missing screen.
+  "Aircraft maintenance" vertical for the repair station. `docs/research/catalog.json`: 918 businesses, no missing screen.
 - `docs/research/catalog-sectors-*.md`: the third hundred's rows and their industry apps (`+orchardRows` to
   `+gardenPlots`); `bin/catalog.mjs` `VERTICALS` places them. Stat values in 76 parts, older ones among them, were
   text such as "60,500" or "$3.87", which the stat shows as a dash; they are now numbers with `format`, `currency`,
@@ -1295,6 +1455,8 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
   `+defenderCaseload`); `bin/catalog.mjs` `VERTICALS` places them.
 - `docs/research/catalog-sectors-*.md`: the sixth hundred's rows and their industry apps (`+berryPicking` to
   `+waterOrders`); `bin/catalog.mjs` `VERTICALS` places them.
+- `docs/research/catalog-sectors-*.md`: the seventh hundred's rows and their industry apps (`+shakeBlocks` to
+  `+landfillScale`); `bin/catalog.mjs` `VERTICALS` places them.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
 - Tests: stateui-mcp `test/library.test.ts`, `test/libraryTake.test.ts`, `test/libraryTools.test.ts`; statenet

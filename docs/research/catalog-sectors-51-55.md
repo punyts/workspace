@@ -164,6 +164,26 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | geotechLab | Geotechnical engineer | 541330 | smallBusiness | FIN DOCS FIELD +boreholes | `common.place`, `common.compliance` | boring | P1 | not looked up | 3 |
 | lightingDesigner | Lighting designer | 541490 | soleProprietor smallBusiness | FIN CRM DOCS +lightingPlots | `common.place`, `business.product` | photometric, fixture | P0 | not looked up | 3 |
 | grantWriter | Grant writer | 541990 | soleProprietor smallBusiness | FIN DOCS CRM +grantPipeline | `common.document`, `common.agreement` | deadline, budget | P0 | not looked up | 3 |
+| mapPublisher | Map publisher | 513199 | smallBusiness | FIN INV CRM +mapSheets | `common.media`, `business.product` | sheet, revision | P1 | not looked up | 3 |
+| animationStudio | Animation studio | 512110 | smallBusiness | FIN PEOPLE CRM +shotBoard | `common.media`, `business.workEffort` | shot | P1 | not looked up | 3 |
+| filmDistributor | Independent film distributor | 512120 | smallBusiness | FIN CRM DOCS +filmBookings | `common.agreement`, `common.media` | booking, settle | P1 | not looked up | 3 |
+| satelliteInstaller | Satellite and antenna installer | 517410 | soleProprietor smallBusiness | FIN FIELD +dishInstalls | `business.workEffort` | aim | P0 | not looked up | 3 |
+| pensionAdministrator | Pension plan administrator | 524292 | smallBusiness | FIN DOCS +pensionBenefits | `common.agreement`, `business.payment` | benefit, election | P2 | not looked up | 3 |
+| hardMoneyLender | Construction lender | 522292 | smallBusiness | FIN DOCS CRM +constructionDraws | `common.agreement`, `business.payment` | draw | P1 | not looked up | 3 |
+| petInsurer | Pet insurance company | 524126 | smallBusiness | FIN DOCS CRM +petClaims | `common.agreement`, `personal.pets` | claim | P1 | not looked up | 3 |
+| reinsuranceBroker | Reinsurance broker | 524210 | smallBusiness | FIN DOCS CRM +treatyPlacements | `common.agreement` | layer, slip | P2 | not looked up | 3 |
+| exchangeAccommodator | 1031 exchange accommodator | 531390 | smallBusiness | FIN DOCS +exchangeFiles | `common.agreement`, `industry.realEstate.property` | deadline | P1 | not looked up | 3 |
+| tuxedoRental | Tuxedo rental | 532281 | soleProprietor smallBusiness | FIN POS INV +formalwearParties | `business.order` | fitting, party | P0 | not looked up | 3 |
+| actuarialFirm | Actuarial consulting firm | 541612 | smallBusiness | FIN DOCS +actuarialStudies | `common.document` | rate, reserve | P2 | not looked up | 3 |
+| tradeShowExhibits | Trade show exhibit builder | 541850 | smallBusiness | FIN INV CRM +exhibitBuilds | `business.order`, `common.event` | booth, crate | P1 | not looked up | 3 |
+| prFirm | Public relations firm | 541820 | smallBusiness | FIN CRM +mediaPitches | `business.marketing` | pitch, coverage | P1 | not looked up | 3 |
+| energyAuditor | Home energy auditor | 541690 | soleProprietor smallBusiness | FIN FIELD +energyAudits | `common.place`, `common.document` | blower, upgrade | P0 | not looked up | 3 |
+| historicPreservation | Historic preservation consultant | 541310 | soleProprietor smallBusiness | FIN DOCS +facadeSurveys | `common.place`, `common.document` | survey | P1 | not looked up | 3 |
+| structuralEngineer | Structural engineer | 541330 | smallBusiness | FIN DOCS +beamChecks | `common.place`, `common.document` | beam | P1 | not looked up | 3 |
+| hydrographicSurvey | Hydrographic surveyor | 541370 | smallBusiness | FIN FIELD ASSET +soundingRuns | `common.place` | sounding | P1 | not looked up | 3 |
+| radonTester | Radon testing service | 541380 | soleProprietor smallBusiness | FIN FIELD +radonTests | `common.place`, `common.compliance` | test | P0 | not looked up | 3 |
+| foodSafetyConsultant | Food safety consultant | 541690 | soleProprietor smallBusiness | FIN DOCS +haccpPlans | `common.compliance` | haccp | P1 | not looked up | 3 |
+| mediationPractice | Mediation practice | 541199 | soleProprietor smallBusiness | FIN DOCS BOOK +mediations | `industry.legal.filing`, `business.appointment` | session, term | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -3999,6 +4019,194 @@ Screens:
 - budget justification — document view — has: `universal.composed.budgetJustification`
 
 Models: uses `common.document`; missing `deadline`, `budget`.
+
+### +mapSheets
+The sheet index of a series and revisions due.
+Users: mapPublisher.
+
+Screens:
+- sheet index — document view — has: `universal.composed.sheetIndex`
+- revisions due — list report — has: `universal.composed.mapRevisions`
+
+Models: uses `common.media`; missing `sheet`, `revision`.
+
+### +shotBoard
+Shots by pipeline stage and their frame counts.
+Users: animationStudio.
+
+Screens:
+- shot board — kanban — has: `universal.composed.shotBoard`
+
+Models: uses `business.workEffort`; missing `shot`.
+
+### +filmBookings
+Theater bookings by week and the settlement of each.
+Users: filmDistributor.
+
+Screens:
+- theater bookings — calendar — has: `universal.composed.theaterBookings`
+- settlements — list report — has: `universal.composed.filmSettlements`
+
+Models: uses `common.agreement`; missing `booking`, `settle`.
+
+### +dishInstalls
+The aim of a dish with its azimuth, elevation and signal.
+Users: satelliteInstaller.
+
+Screens:
+- dish aim sheet — create and edit form — has: `universal.composed.dishAim`
+
+Models: uses `business.workEffort`; missing `aim`.
+
+### +pensionBenefits
+The benefit estimate of a participant and the elections to process.
+Users: pensionAdministrator.
+
+Screens:
+- benefit estimate — document view — has: `universal.composed.benefitEstimate`
+- elections — worklist — has: `universal.composed.benefitElections`
+
+Models: uses `business.payment`; missing `benefit`, `election`.
+
+### +constructionDraws
+The draw schedule of a loan against the inspector's percent complete.
+Users: hardMoneyLender.
+
+Screens:
+- draw schedule — document view — has: `universal.composed.drawSchedule`
+
+Models: uses `business.payment`; missing `draw`.
+
+### +petClaims
+Pet claims to decide with their invoices.
+Users: petInsurer.
+
+Screens:
+- pet claims — worklist — has: `universal.composed.petClaims`
+
+Models: uses `common.agreement`; missing `claim`.
+
+### +treatyPlacements
+The layers of a treaty program and the slip of each placement.
+Users: reinsuranceBroker.
+
+Screens:
+- program layers — document view — has: `universal.composed.programLayers`
+- placement slip — document view — has: `universal.composed.placementSlip`
+
+Models: uses `common.agreement`; missing `layer`, `slip`.
+
+### +exchangeFiles
+The 45 and 180 day deadlines of each exchange.
+Users: exchangeAccommodator.
+
+Screens:
+- exchange timeline — document view — has: `universal.composed.exchangeTimeline`
+
+Models: uses `common.agreement`; missing `deadline`.
+
+### +formalwearParties
+A wedding party's fittings and pickup.
+Users: tuxedoRental.
+
+Screens:
+- party fittings — list report — has: `universal.composed.partyFittings`
+
+Models: uses `business.order`; missing `fitting`, `party`.
+
+### +actuarialStudies
+The rate indication of a study by coverage.
+Users: actuarialFirm.
+
+Screens:
+- rate indication — document view — has: `universal.composed.rateIndication`
+
+Models: uses `common.document`; missing `rate`, `reserve`.
+
+### +exhibitBuilds
+The booth plan of an exhibit and the crates shipped to the show.
+Users: tradeShowExhibits.
+
+Screens:
+- booth plan — document view — has: `universal.composed.boothPlan`
+- crate list — list report — has: `universal.composed.exhibitCrates`
+
+Models: uses `business.order`; missing `booth`, `crate`.
+
+### +mediaPitches
+Pitches to reporters by status and the coverage they won.
+Users: prFirm.
+
+Screens:
+- pitch tracker — kanban — has: `universal.composed.pitchTracker`
+- coverage report — analytical list — has: `universal.composed.coverageReport`
+
+Models: uses `business.marketing`; missing `pitch`, `coverage`.
+
+### +energyAudits
+The blower door result of a house and the upgrades it recommends.
+Users: energyAuditor.
+
+Screens:
+- blower door result — document view — has: `universal.composed.blowerDoor`
+- upgrade list — list report — has: `universal.composed.energyUpgrades`
+
+Models: uses `common.document`; missing `blower`, `upgrade`.
+
+### +facadeSurveys
+The condition of each window on a façade elevation.
+Users: historicPreservation.
+
+Screens:
+- façade survey — document view — has: `universal.composed.facadeSurvey`
+
+Models: uses `common.place`; missing `survey`.
+
+### +beamChecks
+The beam check of a member with its loads and result.
+Users: structuralEngineer.
+
+Screens:
+- beam check — document view — has: `universal.composed.beamCheck`
+
+Models: uses `common.document`; missing `beam`.
+
+### +soundingRuns
+Soundings of a channel by depth.
+Users: hydrographicSurvey.
+
+Screens:
+- soundings map — map view — has: `universal.composed.soundingsMap`
+
+Models: uses `common.place`; missing `sounding`.
+
+### +radonTests
+The hourly readings of a test against the action level.
+Users: radonTester.
+
+Screens:
+- radon test result — analytical list — has: `universal.composed.radonResult`
+
+Models: uses `common.compliance`; missing `test`.
+
+### +haccpPlans
+The critical control points of a client's plan.
+Users: foodSafetyConsultant.
+
+Screens:
+- control points — document view — has: `universal.composed.haccpPoints`
+
+Models: uses `common.compliance`; missing `haccp`.
+
+### +mediations
+The agenda of a session and the terms agreed.
+Users: mediationPractice.
+
+Screens:
+- session agenda — document view — has: `universal.composed.mediationAgenda`
+- terms sheet — document view — has: `universal.composed.termsSheet`
+
+Models: uses `industry.legal.filing`; missing `session`, `term`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in
