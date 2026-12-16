@@ -288,7 +288,7 @@ integrations and feature requests. Users: `softwareCompany`.
 - beta waitlist — list report — has: `industry.software.betaProgram.waitlist`
 - integrations — list report — has: `industry.software.connection.connectionList`
 - incidents — worklist — pattern: worklist
-- status page — overview — has: `universal.composed.statusPage`
+- status page — overview — pattern: overview
 
 Models: `business.project.milestone`, `business.support.feedback`, `industry.software.betaProgram.waitlistEntry`,
 `industry.software.connection.connection`; missing release, releaseNote, incident, statusComponent, featureFlag.
@@ -382,7 +382,7 @@ Produces shows and shoots: shows and episodes, shoot schedule, call sheets, medi
 location releases, sponsorships and ad reads, distribution. Users: `mediaProducer`, `podcastNetwork`.
 - productions — kanban — has: `business.workEffort.taskBoard`
 - shoot schedule — calendar — has: `common.event.eventCalendar`
-- call sheet — document view — has: `universal.composed.callSheet`
+- call sheet — document view — pattern: document view
 - asset library — card list — has: `common.media.gallery`
 - review and playback — document view — has: `common.media.player`
 - releases — document view — has: `common.agreement.signaturePanel`
@@ -483,11 +483,11 @@ affidavit, publicFileItem.
 
 ### +pawnLoans
 Runs pawn loans: the pledged item and the loan, interest and extensions, forfeits moved to sale stock, police hold reports and the customer identity record. Users: `pawnShop`.
-- new pawn — transaction entry — has: `universal.composed.newPawn`
+- new pawn — transaction entry — pattern: transaction entry
 - loans due — worklist — pattern: worklist
 - loan page — object page — pattern: objectPage
 - forfeits to stock — list report — has: `business.inventory.stockList`
-- police holds and reports — list report — has: `universal.composed.policeHolds`
+- police holds and reports — list report — pattern: list report
 - customer identity records — list report — pattern: list report
 
 Models: `business.inventory`, `business.payment`, `business.customerRelationship`; missing pawnLoan, pledgedItem,
@@ -538,7 +538,7 @@ Models: `common.party`; missing carrier, carrierAppointment, *marketAccess*.
 From a lead to a bound policy: rates compared for personal lines, ACORD applications, submissions and carriers'
 answers, the client proposal and the binder. Users: `insuranceAgency`.
 - comparative rater — transaction entry — pattern: transaction entry
-- ACORD application — create and edit form — has: `universal.composed.acordApplication`
+- ACORD application — create and edit form — pattern: create and edit form
 - submissions — list report — has: `industry.insurance.underwriting.submissionList`
 - carrier answers — object page — has: `industry.insurance.underwriting.riskDecision`
 - client proposal — document view — has: `common.document.editor`
@@ -555,7 +555,7 @@ Users: `insuranceAgency`.
 - cancellations and reinstatements — list report — pattern: list report
 - non-renewal notices — document view — pattern: document view
 - ID cards — document view — pattern: document view
-- certificate of insurance (holders, additional insureds) — document view — has: `universal.composed.certificateOfInsurance`
+- certificate of insurance (holders, additional insureds) — document view — pattern: document view
 - premium audits (workers comp, general liability) — worklist — pattern: worklist
 - first notice of loss — wizard — pattern: wizard
 - claim file — object page — has: `industry.insurance.claim.claimFile`
@@ -630,7 +630,7 @@ sign-off and independence. Users: `bookkeepingTaxFirm`, `cpaFirm`.
 - clients — overview — has: `business.customerRelationship.customerOverview`
 - jobs by period — kanban — has: `business.workEffort.taskBoard`
 - due dates — calendar — has: `industry.legal.filing.deadlineCalendar` (through a lens)
-- document requests — worklist — has: `universal.composed.documentRequests`
+- document requests — worklist — pattern: worklist
 - client upload — wizard — has: `common.media.uploader`
 - organizer — wizard — has: `universal.composed.wizard`
 - engagement letters — list report — has: `common.agreement.agreementsList`
@@ -689,7 +689,7 @@ Audits and reviews: planning with risk and materiality, the PBC list the client 
 trial balance, sampling, review notes and their clearing, the report issued, engagement quality review and the firm's
 peer review. Users: `cpaFirm`.
 - planning (risks, materiality) — create and edit form — pattern: create and edit form
-- PBC list by client status — worklist — has: `universal.composed.documentRequests`
+- PBC list by client status — worklist — pattern: worklist
 - lead schedules — report — pattern: report
 - samples and their results — list report — pattern: list report
 - review notes — worklist — pattern: worklist
@@ -851,9 +851,9 @@ renewals and rent increases, the deposit ledger and move-out deductions, mainten
 - leases — list report — has: `industry.realEstate.lease.leaseList`
 - lease page — object page — has: `industry.realEstate.lease.leaseDetail`
 - lease expirations — calendar — pattern: calendar
-- renewal offer and rent increase (notice period, local cap) — wizard — has: `universal.composed.renewalOffer`
+- renewal offer and rent increase (notice period, local cap) — wizard — pattern: create and edit form
 - security deposits held — register — pattern: register
-- move-out deductions, itemized by the state deadline — transaction entry — has: `universal.composed.moveOutDeductions`
+- move-out deductions, itemized by the state deadline — transaction entry — pattern: transaction entry
 - tenants — list report — has: `industry.realEstate.lease.tenantList`
 - rent calendar — calendar — has: `industry.realEstate.lease.rentCalendar`
 - maintenance requests — kanban — has: `industry.realEstate.maintenance.requestBoard`
@@ -912,7 +912,7 @@ reconciliation, percentage rent, and tenants' insurance certificates. Users: `pr
 - lease abstracts — list report — pattern: list report
 - rent escalations — calendar — pattern: calendar
 - CAM budget by property — transaction entry — pattern: transaction entry
-- CAM reconciliation by tenant — reconciliation — has: `universal.composed.camReconciliation`
+- CAM reconciliation by tenant — reconciliation — pattern: list report
 - percentage rent from tenant sales — transaction entry — pattern: transaction entry
 - tenant insurance certificates — worklist — pattern: worklist
 
@@ -958,7 +958,7 @@ Users: `lawFirm`, `titleCompany`, `propertyManager`, `realEstateBrokerage`, `imm
 - client ledger — register — has: `business.accounting.ledger`
 - trust entry — transaction entry — has: `business.accounting.entryForm`
 - bank reconciliation — reconciliation — has: `business.accounting.bankReconciliation`
-- three-way reconciliation — reconciliation — has: `universal.composed.threeWayReconciliation`
+- three-way reconciliation — reconciliation — pattern: object page
 - trust statement per client — document view — has: `business.invoice.statement`
 - transfer earned funds to operating — wizard — pattern: wizard
 - negative and stale client balances — worklist — pattern: worklist
@@ -992,7 +992,7 @@ costs, rates and fee arrangements, pre-bills, write-downs, invoices paid from tr
 - pre-bill review — worklist — pattern: worklist
 - write-downs and realization by timekeeper — analytical list — pattern: analytical list
 - LEDES and UTBMS e-billing — transaction entry — pattern: transaction entry
-- pay an invoice from trust — wizard — has: `universal.composed.trustPayment`
+- pay an invoice from trust — wizard — pattern: object page
 - evergreen retainers below their floor — worklist — pattern: worklist
 - collections by matter — analytical list — has: `business.invoice.agingChart`
 - invoices — list report — has: `industry.legal.timeBilling.invoiceList`
@@ -1059,9 +1059,9 @@ disbursements, wire verification, recording, the notary journal. Users: `titleCo
 - title commitment — document view — has: `common.document.editor`
 - curative items — task list — pattern: taskList
 - closing calendar — calendar — has: `common.event.eventCalendar`
-- settlement statement — transaction entry — has: `universal.composed.closingStatement`
+- settlement statement — transaction entry — pattern: transaction entry
 - disbursements — list report — has: `business.payment.paymentsList`
-- wire verification log — list report — has: `universal.composed.wireVerification`
+- wire verification log — list report — pattern: list report
 - recordings — list report — pattern: listReport
 - notary journal — register — has: `universal.composed.notaryJournal`
 
@@ -1097,7 +1097,7 @@ template, delivery with the pre-inspection agreement. Users: `homeInspector`.
 - findings — list report — has: `industry.publicSector.inspection.violationList`
 - report — document view — has: `universal.docs.report`
 - agreement signing — document view — has: `common.agreement.signaturePanel`
-- report templates — settings — has: `universal.composed.reportTemplates`
+- report templates — settings — pattern: list report
 
 Models: `industry.construction.inspection` (siteInspection, punchItem), `industry.publicSector.inspection`,
 `common.media.mediaItem`, *`common.compliance`* checklistTemplate and checklistRun (missing); missing inspectionFinding,
@@ -1128,7 +1128,7 @@ assignments and purchase orders, a term base, QA review, interpreting bookings. 
 - linguist purchase orders — list report — has: `business.procurement.requisitions`
 - interpreting schedule — calendar — has: `common.event.eventCalendar`
 - QA review — worklist — pattern: worklist
-- term base — list report — has: `universal.composed.termBase`
+- term base — list report — pattern: list report
 
 Models: `business.humanResources.partySkill` (language pairs), `business.workEffort`,
 `business.procurement.supplier`; missing translationJob, languagePair, wordCountAnalysis, termEntry,
@@ -1202,7 +1202,7 @@ currency translation, consolidated statements, management fee allocations. Users
 - trial balance by entity — report — has: `business.accounting.trialBalance`
 - consolidated income statement — report — has: `business.accounting.incomeStatement`
 - exchange rates — settings — has: `universal.quantity.rateTable`
-- allocations — settings — has: `universal.composed.allocationRules`
+- allocations — settings — pattern: transaction entry
 
 Models: `business.accounting` (ledgerAccount, journalEntry, journalLine, accountingPeriod), `common.party`
 (partyRelationship, enterpriseParty), `universal.quantity.exchangeRate`; missing legalEntity, ownershipStake,
@@ -1286,7 +1286,7 @@ microchip), soapNote, vaccineCertificate (rabies), treatmentEstimate, *visitChar
 Medicines and controlled drugs: prescriptions with dispensing labels, refill requests, authorizations for outside and
 online pharmacies, the vet-client-patient relationship each prescription needs, the controlled drug log, DEA Form 222
 orders and the biennial inventory. Users: `vetClinic`.
-- prescribe and print a dispensing label — transaction entry — has: `universal.composed.dispensingLabel`
+- prescribe and print a dispensing label — transaction entry — pattern: transaction entry
 - refill requests — worklist — has: `universal.rule.approvalInbox`
 - outside pharmacy authorizations — list report — pattern: list report
 - patients without a current VCPR — worklist — pattern: worklist
@@ -1301,7 +1301,7 @@ Models: `business.inventory`; missing prescription, controlledSubstanceEntry, *r
 Patients kept in: the treatment sheet by hour, the anesthesia record, the surgery log, signed consent for surgery and
 anesthesia, and discharge instructions. Users: `vetClinic`.
 - inpatient treatment sheet — transaction entry — has: `universal.composed.treatmentSheet`
-- anesthesia record — transaction entry — has: `universal.composed.anesthesiaRecord`
+- anesthesia record — transaction entry — pattern: transaction entry
 - surgery log — register — pattern: register
 - surgery and anesthesia consent — document view — has: `common.agreement.signaturePanel`
 - discharge instructions — document view — has: `common.document.editor`
@@ -1757,7 +1757,7 @@ matched to subjects, package orders by family, and yearbook files. Users: `photo
 - rosters by school and team — list report — pattern: list report
 - subject cards with codes — document view — pattern: document view
 - picture day schedule — calendar — has: `common.event.eventCalendar`
-- images matched to subjects — worklist — has: `universal.composed.photoMatch`
+- images matched to subjects — worklist — pattern: worklist
 - family package orders — kanban — has: `business.order.ordersBoard`
 - yearbook export — task list — pattern: task list
 
@@ -2430,7 +2430,7 @@ Models: `business.project`, `industry.construction.site`; missing *regulatoryCas
 ### +surveyProjects
 Running a survey for a client: the questionnaire with its skip logic, sample and quotas by segment, fielding with
 completes against quota, cleaning out speeders and straight-liners, and crosstabs. Users: `marketResearchFirm`.
-- questionnaire with skip logic — create and edit form — has: `universal.composed.questionLogic`
+- questionnaire with skip logic — create and edit form — pattern: create and edit form
 - quotas by segment — list report — pattern: list report
 - completes against quota — analytical list — pattern: analytical list
 - response cleaning — worklist — pattern: worklist
@@ -2978,7 +2978,7 @@ Realtime and remote depositions: the realtime text feed to attorneys' devices du
 the remote deposition room and its tech host, video synced to the transcript, and realtime fees billed per page per
 connection. Users: `courtReportingFirm`.
 - realtime sessions and connections by attorney — list report — pattern: list report
-- live realtime feed during testimony — document view — has: `universal.composed.realtimeFeed`
+- live realtime feed during testimony — document view — pattern: document view
 - remote deposition rooms and tech hosts — calendar — pattern: calendar
 - video synced to the transcript — document view — has: `common.media.player`
 - realtime connection fees by job — report — pattern: report
@@ -3204,7 +3204,7 @@ The story budget, legal notices with run dates and affidavits, and ads on the pa
 Users: localNewspaper.
 
 Screens:
-- story budget — list report — has: `universal.composed.storyBudget`
+- story budget — list report — pattern: list report
 - legal notices — list report — pattern: list report
 - page plan — document view — has: `universal.composed.flatplan`
 - subscribers — list report — pattern: list report
@@ -3217,8 +3217,8 @@ Users: cameraRentalHouse.
 
 Screens:
 - kit check-out by serial — mobile task — has: `universal.composed.assetCheckout`
-- rental quote by day and week — transaction entry — has: `universal.composed.rentalQuote`
-- insurance certificates — document view — has: `universal.composed.certificateOfInsurance`
+- rental quote by day and week — transaction entry — pattern: transaction entry
+- insurance certificates — document view — pattern: document view
 - damage on return — mobile task — has: `universal.composed.conditionReport`
 
 Models: uses `common.asset`; missing `rentalKit`, `rentalQuote`.
@@ -3231,7 +3231,7 @@ Screens:
 - member account — object page — has: `universal.composed.customerAccount`
 - loan application — wizard — pattern: wizard
 - share certificates — list report — pattern: list report
-- currency transaction reports — create and edit form — has: `universal.composed.ctrFiling`
+- currency transaction reports — create and edit form — pattern: create and edit form
 - teller drawer — transaction entry — has: `universal.composed.cashCount`
 
 Models: uses `business.payment`, `common.compliance`; missing `shareAccount`, `loanApplication`, `currencyReport`.
@@ -3241,9 +3241,9 @@ Checks cashed with their fee, transfers, currency reports and customer identity.
 Users: checkCasher.
 
 Screens:
-- cash a check — transaction entry — has: `universal.composed.checkCashing`
+- cash a check — transaction entry — pattern: transaction entry
 - money transfers — list report — pattern: list report
-- currency transaction reports — create and edit form — has: `universal.composed.ctrFiling`
+- currency transaction reports — create and edit form — pattern: create and edit form
 - customer identity — mobile task — has: `universal.composed.idCheck`
 
 Models: uses `business.payment`, `common.compliance`; missing `checkCashed`, `transfer`.
@@ -3256,7 +3256,7 @@ Screens:
 - inspection with photos — mobile task — has: `universal.composed.conditionReport`
 - estimate — transaction entry — has: `universal.composed.lineItemEditor`
 - claim diary — list report — pattern: list report
-- fee bill by schedule — transaction entry — has: `universal.composed.feeBill`
+- fee bill by schedule — transaction entry — pattern: transaction entry
 
 Models: uses `common.document`; missing `claimFile`, `feeBill`.
 
@@ -3278,7 +3278,7 @@ Users: manufacturedHomeCommunity.
 Screens:
 - sites on the map — map view — has: `universal.composed.spotMap`
 - lot rent — list report — pattern: list report
-- submetered utility billing — transaction entry — has: `universal.composed.submeterBilling`
+- submetered utility billing — transaction entry — pattern: transaction entry
 - home sales — list report — pattern: list report
 
 Models: uses `industry.realEstate.property`; missing `homeSite`, `meterReading`.
@@ -3336,7 +3336,7 @@ Certificates with as-found and as-left readings, the recall schedule and the sta
 Users: calibrationLab.
 
 Screens:
-- calibration certificate — document view — has: `universal.composed.calibrationCertificate`
+- calibration certificate — document view — pattern: document view
 - recall schedule — calendar — pattern: calendar
 - reference standards — list report — pattern: list report
 
@@ -3368,7 +3368,7 @@ The playout schedule, equipment checked out to producers and program submissions
 Users: cableTvProducer.
 
 Screens:
-- playout schedule — calendar — has: `universal.composed.playoutSchedule`
+- playout schedule — calendar — pattern: calendar
 - equipment checkout — mobile task — has: `universal.composed.assetCheckout`
 - program submissions — worklist — pattern: worklist
 
@@ -3401,8 +3401,8 @@ Offerings with their raise against target, investor commitments and limits.
 Users: crowdfundingPortal.
 
 Screens:
-- raise against target — overview — has: `universal.composed.raiseProgress`
-- investor limits — list report — has: `universal.composed.investorLimits`
+- raise against target — overview — pattern: overview
+- investor limits — list report — pattern: list report
 - offering documents — document view — pattern: document view
 
 Models: uses `common.compliance`; missing `offering`, `commitment`.
@@ -3423,7 +3423,7 @@ The principal limit worked out from age and value, set-asides and counselling.
 Users: reverseMortgage.
 
 Screens:
-- principal limit from age and value — transaction entry — has: `universal.composed.principalLimit`
+- principal limit from age and value — transaction entry — pattern: transaction entry
 - counselling certificates — list report — pattern: list report
 - loan pipeline — kanban — pattern: kanban
 
@@ -3467,7 +3467,7 @@ Figures by sheet with their reference numerals.
 Users: patentDraftsman.
 
 Screens:
-- sheets and reference numerals — list report — has: `universal.composed.referenceNumerals`
+- sheets and reference numerals — list report — pattern: list report
 - drawing review — document view — has: `universal.composed.proofPins`
 
 Models: uses `common.document`; missing `figure`, `sheet`.
@@ -3477,7 +3477,7 @@ Nuclear gauge compaction tests against the proctor, and reports.
 Users: materialsTestingLab.
 
 Screens:
-- compaction tests against the proctor — transaction entry — has: `universal.composed.compactionTests`
+- compaction tests against the proctor — transaction entry — pattern: transaction entry
 - cylinder breaks — analytical list — has: `universal.composed.cylinderBreaks`
 - test reports — document view — pattern: document view
 
@@ -3488,7 +3488,7 @@ Shops assigned, the shopper's scored form and client scores by location.
 Users: mysteryShopper.
 
 Screens:
-- scored shop form — mobile task — has: `universal.composed.shopScoreForm`
+- scored shop form — mobile task — pattern: mobile task
 - scores by location — analytical list — pattern: analytical list
 - shops assigned — map view — has: `universal.composed.driverRoute`
 
@@ -3510,7 +3510,7 @@ Users: tvStation.
 
 Screens:
 - newscast rundown — list report — pattern: list report
-- emergency alert log — list report — has: `universal.composed.easLog`
+- emergency alert log — list report — pattern: list report
 
 Models: uses `common.media`; missing `rundown`, `alert`.
 
@@ -3519,8 +3519,8 @@ Claims adjudicated line by line and the explanation of benefits.
 Users: benefitsTpa.
 
 Screens:
-- claim adjudication — transaction entry — has: `universal.composed.claimAdjudication`
-- explanation of benefits — document view — has: `universal.composed.eobDocument`
+- claim adjudication — transaction entry — pattern: transaction entry
+- explanation of benefits — document view — pattern: document view
 
 Models: uses `business.payment`; missing `claim`, `eob`.
 
@@ -3529,8 +3529,8 @@ Screening orders by search and the adverse action notices.
 Users: backgroundScreening.
 
 Screens:
-- screening order — object page — has: `universal.composed.screeningOrder`
-- adverse action notices — worklist — has: `universal.composed.adverseAction`
+- screening order — object page — pattern: object page
+- adverse action notices — worklist — pattern: worklist
 
 Models: uses `common.compliance`; missing `order`, `adverseAction`.
 
@@ -3539,7 +3539,7 @@ The pay register of each run before it is approved.
 Users: payrollBureau.
 
 Screens:
-- pay register — list report — has: `universal.composed.payRegister`
+- pay register — list report — pattern: list report
 - runs by client — calendar — pattern: calendar
 
 Models: uses `business.payment`; missing `payRun`.
@@ -3559,7 +3559,7 @@ Money in and out of each escrow with the balance.
 Users: escrowCompany.
 
 Screens:
-- escrow ledger — list report — has: `universal.composed.escrowLedger`
+- escrow ledger — list report — pattern: list report
 - closings — calendar — pattern: calendar
 
 Models: uses `business.payment`; missing `escrow`, `disbursement`.
@@ -3569,7 +3569,7 @@ The risk survey of a site with recommendations.
 Users: lossControl.
 
 Screens:
-- risk survey — mobile task — has: `universal.composed.riskSurvey`
+- risk survey — mobile task — pattern: mobile task
 - recommendations — worklist — pattern: worklist
 
 Models: uses `common.place`; missing `survey`, `recommendation`.
@@ -3589,7 +3589,7 @@ The acreage report by field and crop before the deadline.
 Users: cropInsuranceAgency.
 
 Screens:
-- acreage report — transaction entry — has: `universal.composed.acreageReport`
+- acreage report — transaction entry — pattern: transaction entry
 - claims — worklist — pattern: worklist
 
 Models: uses `common.agreement`; missing `acreage`, `policy`.
@@ -3599,7 +3599,7 @@ Denied claims by reason with appeal deadlines.
 Users: medicalBilling.
 
 Screens:
-- denied claims — worklist — has: `universal.composed.claimDenials`
+- denied claims — worklist — pattern: worklist
 - aging — analytical list — pattern: analytical list
 
 Models: uses `business.payment`; missing `claim`, `denial`.
@@ -3669,7 +3669,7 @@ Domains by expiry with auto-renew and DNS.
 Users: domainRegistrar.
 
 Screens:
-- renewals by expiry — worklist — has: `universal.composed.domainRenewals`
+- renewals by expiry — worklist — pattern: worklist
 - DNS records — list report — pattern: list report
 
 Models: uses `common.asset`; missing `domain`, `renewal`.
@@ -3689,7 +3689,7 @@ The crane's load chart by radius and boom, and jobs booked.
 Users: craneRental.
 
 Screens:
-- load chart — document view — has: `universal.composed.craneLoadChart`
+- load chart — document view — pattern: document view
 - cranes by day — calendar — has: `universal.composed.resourceDay`
 
 Models: uses `common.asset`; missing `crane`, `chart`.
@@ -3699,7 +3699,7 @@ The pull sheet for the warehouse and delivery by truck.
 Users: partyRental.
 
 Screens:
-- pull sheet — checklist — has: `universal.composed.pullSheet`
+- pull sheet — checklist — pattern: checklist
 - deliveries — map view — has: `universal.composed.driverRoute`
 
 Models: uses `business.order`; missing `order`, `pull`.
@@ -3709,7 +3709,7 @@ The location library with photos and the agreement for each shoot.
 Users: locationScout.
 
 Screens:
-- location library — list report — has: `universal.composed.locationLibrary`
+- location library — list report — pattern: list report
 - location agreement — document view — has: `universal.composed.agreementDocument`
 
 Models: uses `common.place`; missing `location`, `agreement`.
@@ -3760,7 +3760,7 @@ Users: dataRecovery.
 
 Screens:
 - drive intake — create and edit form — has: `universal.composed.deviceIntake`
-- recovery report — document view — has: `universal.composed.recoveryReport`
+- recovery report — document view — pattern: document view
 
 Models: uses `business.support`; missing `drive`, `recovery`.
 
@@ -3769,7 +3769,7 @@ The yearly escrow analysis of a loan and the delinquent loans to work.
 Users: mortgageServicer.
 
 Screens:
-- escrow analysis — document view — has: `universal.composed.escrowAnalysis`
+- escrow analysis — document view — pattern: document view
 - delinquent loans — worklist — pattern: worklist
 
 Models: uses `common.agreement`; missing `escrow`, `delinquency`.
@@ -3799,8 +3799,8 @@ The collateral inspection on the farm and the use of each operating line.
 Users: farmCredit.
 
 Screens:
-- collateral inspection — mobile task — has: `universal.composed.collateralInspection`
-- operating lines — analytical list — has: `universal.composed.operatingLine`
+- collateral inspection — mobile task — pattern: mobile task
+- operating lines — analytical list — pattern: analytical list
 
 Models: uses `common.agreement`; missing `collateral`, `line`.
 
@@ -3820,7 +3820,7 @@ Users: creBroker.
 
 Screens:
 - stacking plan — document view — has: `universal.composed.stackingPlan`
-- tour book — document view — has: `universal.composed.tourBook`
+- tour book — document view — pattern: document view
 
 Models: uses `industry.realEstate.property`; missing `stack`, `tour`.
 
@@ -3830,7 +3830,7 @@ Users: farmlandManager.
 
 Screens:
 - land leases — list report — pattern: list report
-- crop share settlement — document view — has: `universal.composed.cropShare`
+- crop share settlement — document view — pattern: document view
 
 Models: uses `common.agreement`; missing `lease`, `share`.
 
@@ -3839,8 +3839,8 @@ The division order of a well and the interest deck it pays from.
 Users: mineralRights.
 
 Screens:
-- division order — document view — has: `universal.composed.divisionOrder`
-- interest deck — list report — has: `universal.composed.interestDeck`
+- division order — document view — pattern: document view
+- interest deck — list report — pattern: list report
 
 Models: uses `common.agreement`; missing `division`, `deck`.
 
@@ -3859,7 +3859,7 @@ The pull sheet of a show and its signal flow from stage to speakers.
 Users: avRental.
 
 Screens:
-- pull sheet — list report — has: `universal.composed.pullSheet`
+- pull sheet — list report — pattern: list report
 - signal flow — document view — has: `universal.composed.signalFlow`
 
 Models: uses `common.event`; missing `kit`, `signal`.
@@ -3879,7 +3879,7 @@ Boats out, due back and ready, and the renter's signature.
 Users: boatRental.
 
 Screens:
-- rental fleet board — overview — has: `universal.composed.rentalFleetBoard`
+- rental fleet board — overview — has: `universal.composed.fleetStatusBoard`
 - renter signature — create and edit form — has: `universal.composed.riderSignature`
 
 Models: uses `common.asset`; missing `boat`, `waiver`.
@@ -3889,7 +3889,7 @@ Prior art against each claim element and documents in review.
 Users: patentSearch.
 
 Screens:
-- prior art matrix — analytical list — has: `universal.composed.priorArtMatrix`
+- prior art matrix — analytical list — pattern: analytical list
 - document review — list report — has: `universal.composed.docReview`
 
 Models: uses `industry.legal.filing`; missing `art`, `claim`.
@@ -3910,7 +3910,7 @@ Users: audiobookStudio.
 
 Screens:
 - pickup list — list report — pattern: list report
-- chapter quality check — analytical list — has: `universal.composed.chapterQc`
+- chapter quality check — analytical list — pattern: analytical list
 
 Models: uses `common.media`; missing `pickup`, `qc`.
 
@@ -3928,7 +3928,7 @@ Cards in a new line by review stage.
 Users: cardPublisher.
 
 Screens:
-- line review — kanban — has: `universal.composed.lineReview`
+- line review — kanban — pattern: kanban
 
 Models: uses `business.product`; missing `line`.
 
@@ -3946,7 +3946,7 @@ The merchant application and the residual splits paid each month.
 Users: merchantIso.
 
 Screens:
-- merchant application — create and edit form — has: `universal.composed.merchantApplication`
+- merchant application — create and edit form — pattern: create and edit form
 - residual splits — list report — pattern: list report
 
 Models: uses `common.agreement`; missing `application`, `residual`.
@@ -3956,7 +3956,7 @@ The schedule of accounts a client sells and reserve releases.
 Users: factoringCompany.
 
 Screens:
-- schedule of accounts — document view — has: `universal.composed.scheduleOfAccounts`
+- schedule of accounts — document view — pattern: document view
 - reserve releases — list report — pattern: list report
 
 Models: uses `business.payment`; missing `schedule`, `reserve`.
@@ -3966,7 +3966,7 @@ The seller's recast financials and buyers who signed the NDA.
 Users: businessBroker.
 
 Screens:
-- seller financials — analytical list — has: `universal.composed.sellerFinancials`
+- seller financials — analytical list — pattern: analytical list
 - NDA log — list report — pattern: list report
 
 Models: uses `common.agreement`; missing `financials`, `nda`.
@@ -3976,8 +3976,8 @@ Submissions to quote and the binding authority they fall under.
 Users: mga.
 
 Screens:
-- submission queue — worklist — has: `universal.composed.submissionQueue`
-- binding authority — document view — has: `universal.composed.bindingAuthority`
+- submission queue — worklist — pattern: worklist
+- binding authority — document view — pattern: document view
 
 Models: uses `common.agreement`; missing `authority`, `submission`.
 
@@ -3986,7 +3986,7 @@ The experience modification of each member.
 Users: compGroup.
 
 Screens:
-- experience mod — document view — has: `universal.composed.experienceMod`
+- experience mod — document view — pattern: document view
 
 Models: uses `common.agreement`; missing `mod`.
 
@@ -4006,7 +4006,7 @@ Users: relocationCompany.
 
 Screens:
 - relocation budget — document view — pattern: document view
-- home-finding tours — calendar — has: `universal.composed.homefindingTours`
+- home-finding tours — calendar — pattern: calendar
 
 Models: uses `common.party`; missing `budget`, `tour`.
 
@@ -4015,7 +4015,7 @@ The hitch check at pickup and trailers on the yard.
 Users: trailerRental.
 
 Screens:
-- hitch check — checklist — has: `universal.composed.hitchCheck`
+- hitch check — checklist — pattern: checklist
 - trailer yard — map view — has: `universal.composed.trailerYard`
 
 Models: uses `common.asset`; missing `hitch`, `yard`.
@@ -4026,7 +4026,7 @@ Users: scaffoldRental.
 
 Screens:
 - scaffold elevation — document view — has: `universal.composed.scaffoldElevation`
-- scaffold tag — document view — has: `universal.composed.scaffoldTag`
+- scaffold tag — document view — pattern: document view
 
 Models: uses `common.asset`; missing `tag`, `elevation`.
 
@@ -4035,7 +4035,7 @@ Depositions and trials on the calendar and the exhibits of a report.
 Users: expertWitness.
 
 Screens:
-- deposition calendar — calendar — has: `universal.composed.depositionCalendar`
+- deposition calendar — calendar — pattern: calendar
 - exhibit list — list report — pattern: list report
 
 Models: uses `industry.legal.filing`; missing `deposition`, `exhibit`.
@@ -4095,8 +4095,8 @@ Grant deadlines on the calendar and the budget justification of a proposal.
 Users: grantWriter.
 
 Screens:
-- grant calendar — calendar — has: `universal.composed.grantCalendar`
-- budget justification — document view — has: `universal.composed.budgetJustification`
+- grant calendar — calendar — pattern: calendar
+- budget justification — document view — pattern: document view
 
 Models: uses `common.document`; missing `deadline`, `budget`.
 
@@ -4115,7 +4115,7 @@ Shots by pipeline stage and their frame counts.
 Users: animationStudio.
 
 Screens:
-- shot board — kanban — has: `universal.composed.shotBoard`
+- shot board — kanban — pattern: kanban
 
 Models: uses `business.workEffort`; missing `shot`.
 
@@ -4124,7 +4124,7 @@ Theater bookings by week and the settlement of each.
 Users: filmDistributor.
 
 Screens:
-- theater bookings — calendar — has: `universal.composed.theaterBookings`
+- theater bookings — calendar — pattern: calendar
 - settlements — list report — pattern: list report
 
 Models: uses `common.agreement`; missing `booking`, `settle`.
@@ -4134,7 +4134,7 @@ The aim of a dish with its azimuth, elevation and signal.
 Users: satelliteInstaller.
 
 Screens:
-- dish aim sheet — create and edit form — has: `universal.composed.dishAim`
+- dish aim sheet — create and edit form — pattern: create and edit form
 
 Models: uses `business.workEffort`; missing `aim`.
 
@@ -4143,7 +4143,7 @@ The benefit estimate of a participant and the elections to process.
 Users: pensionAdministrator.
 
 Screens:
-- benefit estimate — document view — has: `universal.composed.benefitEstimate`
+- benefit estimate — document view — pattern: document view
 - elections — worklist — pattern: worklist
 
 Models: uses `business.payment`; missing `benefit`, `election`.
@@ -4153,7 +4153,7 @@ The draw schedule of a loan against the inspector's percent complete.
 Users: hardMoneyLender.
 
 Screens:
-- draw schedule — document view — has: `universal.composed.drawSchedule`
+- draw schedule — document view — pattern: document view
 
 Models: uses `business.payment`; missing `draw`.
 
@@ -4172,7 +4172,7 @@ Users: reinsuranceBroker.
 
 Screens:
 - program layers — document view — has: `universal.composed.programLayers`
-- placement slip — document view — has: `universal.composed.placementSlip`
+- placement slip — document view — pattern: document view
 
 Models: uses `common.agreement`; missing `layer`, `slip`.
 
@@ -4199,7 +4199,7 @@ The rate indication of a study by coverage.
 Users: actuarialFirm.
 
 Screens:
-- rate indication — document view — has: `universal.composed.rateIndication`
+- rate indication — document view — pattern: document view
 
 Models: uses `common.document`; missing `rate`, `reserve`.
 
@@ -4218,8 +4218,8 @@ Pitches to reporters by status and the coverage they won.
 Users: prFirm.
 
 Screens:
-- pitch tracker — kanban — has: `universal.composed.pitchTracker`
-- coverage report — analytical list — has: `universal.composed.coverageReport`
+- pitch tracker — kanban — pattern: kanban
+- coverage report — analytical list — pattern: analytical list
 
 Models: uses `business.marketing`; missing `pitch`, `coverage`.
 
@@ -4228,7 +4228,7 @@ The blower door result of a house and the upgrades it recommends.
 Users: energyAuditor.
 
 Screens:
-- blower door result — document view — has: `universal.composed.blowerDoor`
+- blower door result — document view — pattern: document view
 - upgrade list — list report — pattern: list report
 
 Models: uses `common.document`; missing `blower`, `upgrade`.
@@ -4265,7 +4265,7 @@ The hourly readings of a test against the action level.
 Users: radonTester.
 
 Screens:
-- radon test result — analytical list — has: `universal.composed.radonResult`
+- radon test result — analytical list — pattern: analytical list
 
 Models: uses `common.compliance`; missing `test`.
 
@@ -4274,7 +4274,7 @@ The critical control points of a client's plan.
 Users: foodSafetyConsultant.
 
 Screens:
-- control points — document view — has: `universal.composed.haccpPoints`
+- control points — document view — pattern: document view
 
 Models: uses `common.compliance`; missing `haccp`.
 
@@ -4283,8 +4283,8 @@ The agenda of a session and the terms agreed.
 Users: mediationPractice.
 
 Screens:
-- session agenda — document view — has: `universal.composed.mediationAgenda`
-- terms sheet — document view — has: `universal.composed.termsSheet`
+- session agenda — document view — pattern: document view
+- terms sheet — document view — pattern: document view
 
 Models: uses `industry.legal.filing`; missing `session`, `term`.
 
@@ -4293,7 +4293,7 @@ Issues by send date with their pieces.
 Users: newsletterPublisher.
 
 Screens:
-- issue plan — calendar — has: `universal.composed.issuePlan`
+- issue plan — calendar — pattern: calendar
 
 Models: uses `common.media`; missing `issue`.
 
@@ -4302,7 +4302,7 @@ Caption jobs by due time and captioner.
 Users: captioningService.
 
 Screens:
-- caption queue — worklist — has: `universal.composed.captionQueue`
+- caption queue — worklist — pattern: worklist
 
 Models: uses `business.workEffort`; missing `job`.
 
@@ -4311,7 +4311,7 @@ Booth sessions by day with talent and client.
 Users: voiceoverStudio.
 
 Screens:
-- booth sessions — calendar — has: `universal.composed.boothSessions`
+- booth sessions — calendar — pattern: calendar
 
 Models: uses `business.appointment`; missing `booth`.
 
@@ -4320,7 +4320,7 @@ Font licenses sold by family and seats.
 Users: fontFoundry.
 
 Screens:
-- licenses — list report — has: `universal.composed.fontLicenses`
+- licenses — list report — pattern: list report
 
 Models: uses `common.agreement`; missing `license`.
 
@@ -4348,7 +4348,7 @@ Client cases by stage with the tax office.
 Users: taxResolution.
 
 Screens:
-- case board — kanban — has: `universal.composed.taxCaseBoard`
+- case board — kanban — pattern: kanban
 
 Models: uses `common.party`; missing `case`.
 
@@ -4357,7 +4357,7 @@ The binder of a client's plan with each document's status.
 Users: estatePlanner.
 
 Screens:
-- estate binder — document view — has: `universal.composed.estateBinder`
+- estate binder — document view — pattern: document view
 
 Models: uses `common.document`; missing `binder`.
 
@@ -4367,7 +4367,7 @@ Users: floodZoneDetermination.
 
 Screens:
 - flood map — map view — has: `universal.composed.floodZoneMap`
-- flood certificate — document view — has: `universal.composed.floodCertificate`
+- flood certificate — document view — pattern: document view
 
 Models: uses `common.document`; missing `zone`, `cert`.
 
@@ -4376,7 +4376,7 @@ A repayment plan's payments to each class of creditor.
 Users: bankruptcyFirm.
 
 Screens:
-- plan payments — document view — has: `universal.composed.planPayments`
+- plan payments — document view — pattern: document view
 
 Models: uses `industry.legal.filing`; missing `plan`.
 
@@ -4385,7 +4385,7 @@ The parenting time schedule of a plan by week.
 Users: familyLawFirm.
 
 Screens:
-- parenting calendar — calendar — has: `universal.composed.parentingCalendar`
+- parenting calendar — calendar — pattern: calendar
 
 Models: uses `industry.legal.filing`; missing `schedule`.
 
@@ -4394,7 +4394,7 @@ The shot list of a listing by room.
 Users: realEstatePhotographer.
 
 Screens:
-- shot list — checklist — has: `universal.composed.listingShotList`
+- shot list — checklist — pattern: checklist
 
 Models: uses `business.appointment`; missing `shoot`.
 
@@ -4403,7 +4403,7 @@ Rental units by status: out, cleaning, ready and in repair.
 Users: medicalEquipmentRental.
 
 Screens:
-- fleet status — overview — has: `universal.composed.rentalFleetStatus`
+- fleet status — overview — has: `universal.composed.fleetStatusBoard`
 
 Models: uses `common.asset`; missing `unit`.
 
@@ -4431,7 +4431,7 @@ Findings of a site survey and the slope of its ramp.
 Users: accessibilityConsultant.
 
 Screens:
-- findings — list report — has: `universal.composed.adaFindings`
+- findings — list report — pattern: list report
 - ramp check — document view — has: `universal.composed.rampSlope`
 
 Models: uses `common.compliance`; missing `finding`, `ramp`.
@@ -4459,7 +4459,7 @@ Task success and time across a study's sessions.
 Users: usabilityLab.
 
 Screens:
-- task success — analytical list — has: `universal.composed.taskSuccess`
+- task success — analytical list — pattern: analytical list
 
 Models: uses `common.document`; missing `task`.
 
@@ -4478,7 +4478,7 @@ Users: boardGamePublisher.
 
 Screens:
 - component sheet — document view — has: `universal.composed.gameComponentSheet`
-- print run — kanban — has: `universal.composed.gamePrintRun`
+- print run — kanban — pattern: kanban
 
 Models: uses `business.product`; missing `component`, `print`, `run`.
 
@@ -4487,7 +4487,7 @@ Cues by mood and tempo and the licenses issued.
 Users: musicLibrary.
 
 Screens:
-- cue browser — list report — has: `universal.composed.cueBrowser`
+- cue browser — list report — pattern: list report
 - sync licenses — list report — pattern: list report
 
 Models: uses `common.media`; missing `cue`, `license`.
@@ -4497,8 +4497,8 @@ Client boxes through prep, scan and QC and the pages scanned by day.
 Users: scanningBureau.
 
 Screens:
-- scan batches — kanban — has: `universal.composed.scanBatches`
-- page counts — analytical list — has: `universal.composed.scanPageCounts`
+- scan batches — kanban — pattern: kanban
+- page counts — analytical list — pattern: analytical list
 
 Models: uses `business.order`; missing `batch`, `pages`.
 
@@ -4508,7 +4508,7 @@ Users: taxLienInvestor.
 
 Screens:
 - lien book — list report — pattern: list report
-- redemptions — analytical list — has: `universal.composed.lienRedemptions`
+- redemptions — analytical list — pattern: analytical list
 
 Models: uses `business.payment`; missing `lien`, `redemption`.
 
@@ -4536,7 +4536,7 @@ Spaces on the lot by length and the gate log.
 Users: rvStorage.
 
 Screens:
-- space map — map view — has: `universal.composed.rvSpaceMap`
+- space map — map view — has: `universal.composed.spotMap`
 - gate log — list report — pattern: list report
 
 Models: uses `common.place`; missing `space`, `gate`.
@@ -4546,8 +4546,8 @@ The weekend's deliveries by unit and the setup checklist.
 Users: bounceHouseRental.
 
 Screens:
-- weekend deliveries — calendar — has: `universal.composed.inflatableDeliveries`
-- setup checklist — checklist — has: `universal.composed.inflatableSetup`
+- weekend deliveries — calendar — pattern: calendar
+- setup checklist — checklist — pattern: checklist
 
 Models: uses `business.appointment`; missing `delivery`, `setup`.
 
@@ -4556,8 +4556,8 @@ Bikes out by size and the return check of each bike.
 Users: bikeRental.
 
 Screens:
-- bikes out — overview — has: `universal.composed.bikesOut`
-- return check — transaction entry — has: `universal.composed.bikeReturnCheck`
+- bikes out — overview — has: `universal.composed.fleetStatusBoard`
+- return check — transaction entry — pattern: transaction entry
 
 Models: uses `common.asset`; missing `fleet`, `return`.
 
@@ -4576,7 +4576,7 @@ A client's treatment timeline and the medical specials.
 Users: injuryPractice.
 
 Screens:
-- treatment timeline — calendar — has: `universal.composed.treatmentTimeline`
+- treatment timeline — calendar — pattern: calendar
 - medical specials — list report — pattern: list report
 
 Models: uses `common.document`; missing `treatment`, `specials`.
@@ -4587,7 +4587,7 @@ Users: elderLaw.
 
 Screens:
 - look-back — list report — pattern: list report
-- benefits checklist — checklist — has: `universal.composed.benefitsChecklist`
+- benefits checklist — checklist — pattern: checklist
 
 Models: uses `common.document`; missing `look-back`, `benefits`.
 
@@ -4617,7 +4617,7 @@ Users: wetlandConsultant.
 
 Screens:
 - delineation map — map view — has: `universal.composed.delineationMap`
-- plot data form — create and edit form — has: `universal.composed.wetlandPlotForm`
+- plot data form — create and edit form — pattern: create and edit form
 
 Models: uses `common.compliance`; missing `plot`, `boundary`.
 
@@ -4637,7 +4637,7 @@ Users: reserveStudy.
 
 Screens:
 - component inventory — list report — pattern: list report
-- funding plan — analytical list — has: `universal.composed.reserveFundingPlan`
+- funding plan — analytical list — pattern: analytical list
 
 Models: uses `common.asset`; missing `component`, `funding`.
 
@@ -4646,7 +4646,7 @@ A building's costs split by recovery class.
 Users: costSegregation.
 
 Screens:
-- class split — analytical list — has: `universal.composed.recoveryClassSplit`
+- class split — analytical list — pattern: analytical list
 
 Models: uses `common.asset`; missing `class`, `life`.
 
@@ -4656,7 +4656,7 @@ Users: waterLab.
 
 Screens:
 - sample receiving — list report — pattern: list report
-- results against limits — analytical list — has: `universal.composed.analyteResults`
+- results against limits — analytical list — pattern: analytical list
 
 Models: uses `common.compliance`; missing `sample`, `analyte`.
 
@@ -4666,7 +4666,7 @@ Users: mobileVet.
 
 Screens:
 - house call route — map view — has: `universal.composed.stopRouteMap`
-- visit record — create and edit form — has: `universal.composed.vetVisitRecord`
+- visit record — create and edit form — pattern: create and edit form
 
 Models: uses `business.appointment`; missing `route`, `visit`.
 
@@ -4685,7 +4685,7 @@ Scores in the engraving queue and the royalties by title.
 Users: sheetMusicPublisher.
 
 Screens:
-- engraving queue — kanban — has: `universal.composed.engravingQueue`
+- engraving queue — kanban — pattern: kanban
 - print royalties — list report — pattern: list report
 
 Models: uses `business.product`; missing `engraving`, `royalty`.
@@ -4706,7 +4706,7 @@ Users: castingOffice.
 
 Screens:
 - role breakdown — list report — pattern: list report
-- audition slots — calendar — has: `universal.composed.auditionSlots`
+- audition slots — calendar — pattern: calendar
 
 Models: uses `common.party`; missing `role`, `audition`.
 
@@ -4715,8 +4715,8 @@ The gift range chart of a campaign and its milestones.
 Users: fundraisingConsultant.
 
 Screens:
-- gift chart — analytical list — has: `universal.composed.giftRangeChart`
-- campaign milestones — calendar — has: `universal.composed.campaignMilestones`
+- gift chart — analytical list — pattern: analytical list
+- campaign milestones — calendar — pattern: calendar
 
 Models: uses `business.project`; missing `gift`, `campaign`.
 
@@ -4726,7 +4726,7 @@ Users: focusGroupFacility.
 
 Screens:
 - room setup — document view — has: `universal.composed.focusRoomSetup`
-- recruit screener — create and edit form — has: `universal.composed.recruitScreener`
+- recruit screener — create and edit form — pattern: create and edit form
 
 Models: uses `business.appointment`; missing `room`, `screener`.
 
@@ -4745,7 +4745,7 @@ Earnings of each catalog held by source and the catalogs bid on.
 Users: royaltyFund.
 
 Screens:
-- catalog earnings — analytical list — has: `universal.composed.catalogEarnings`
+- catalog earnings — analytical list — pattern: analytical list
 - catalog bids — list report — pattern: list report
 
 Models: uses `common.asset`; missing `catalog`, `earnings`.
@@ -4755,8 +4755,8 @@ Tax notices by client and due date and an installment plan worked out.
 Users: enrolledAgent.
 
 Screens:
-- notice tracker — worklist — has: `universal.composed.taxNoticeTracker`
-- installment plan — create and edit form — has: `universal.composed.installmentPlanCalc`
+- notice tracker — worklist — pattern: worklist
+- installment plan — create and edit form — pattern: create and edit form
 
 Models: uses `common.compliance`; missing `notice`, `installment`.
 
@@ -4765,7 +4765,7 @@ An order taken in and each document's route through the offices.
 Users: apostilleService.
 
 Screens:
-- order intake — create and edit form — has: `universal.composed.apostilleOrder`
+- order intake — create and edit form — pattern: create and edit form
 - document route — list report — pattern: list report
 
 Models: uses `business.order`; missing `document`, `route`.
@@ -4775,8 +4775,8 @@ The deadlines of the marks under care and a clearance search.
 Users: trademarkFirm.
 
 Screens:
-- deadline docket — calendar — has: `universal.composed.trademarkDocket`
-- mark clearance — list report — has: `universal.composed.markClearance`
+- deadline docket — calendar — pattern: calendar
+- mark clearance — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `mark`, `deadline`.
 
@@ -4785,7 +4785,7 @@ The rent of a ground lease by year with escalators and the sites advised.
 Users: towerLeaseAdvisor.
 
 Screens:
-- rent ladder — analytical list — has: `universal.composed.towerRentLadder`
+- rent ladder — analytical list — pattern: analytical list
 - lease sites — map view — has: `universal.composed.leasedTowerSites`
 
 Models: uses `common.asset`; missing `rent`, `site`.
@@ -4806,7 +4806,7 @@ Users: soilLab.
 
 Screens:
 - sample intake — list report — pattern: list report
-- nutrient report — document view — has: `universal.composed.soilNutrientReport`
+- nutrient report — document view — pattern: document view
 
 Models: uses `business.order`; missing `nutrient`, `sample`.
 
@@ -4815,8 +4815,8 @@ A fire assay batch by crucible and the certificate of a sample.
 Users: assayOffice.
 
 Screens:
-- assay batch — transaction entry — has: `universal.composed.fireAssayBatch`
-- assay certificate — document view — has: `universal.composed.assayCertificate`
+- assay batch — transaction entry — pattern: transaction entry
+- assay certificate — document view — pattern: document view
 
 Models: uses `business.order`; missing `fire`, `assay`, `certificate`.
 
@@ -4825,8 +4825,8 @@ The weeks owned in each resort and a listing sheet.
 Users: timeshareResale.
 
 Screens:
-- owned weeks — calendar — has: `universal.composed.timeshareWeeks`
-- listing sheet — document view — has: `universal.composed.timeshareListing`
+- owned weeks — calendar — pattern: calendar
+- listing sheet — document view — pattern: document view
 
 Models: uses `common.asset`; missing `week`, `listing`.
 
@@ -4835,8 +4835,8 @@ Appeals by county and hearing date and the assessment against comparables.
 Users: propertyTaxConsultant.
 
 Screens:
-- appeal tracker — worklist — has: `universal.composed.taxAppealTracker`
-- assessment comparison — analytical list — has: `universal.composed.assessedValueCompare`
+- appeal tracker — worklist — pattern: worklist
+- assessment comparison — analytical list — pattern: analytical list
 
 Models: uses `common.compliance`; missing `appeal`, `assessment`.
 
@@ -4856,7 +4856,7 @@ Users: subtitleStudio.
 
 Screens:
 - subtitle timing — list report — pattern: list report
-- language queue — kanban — has: `universal.composed.subtitleQueue`
+- language queue — kanban — pattern: kanban
 
 Models: uses `business.work`; missing `timing`, `language`.
 
@@ -4865,8 +4865,8 @@ Completed interviews against quotas and the call center shifts.
 Users: pollingFirm.
 
 Screens:
-- sample quotas — analytical list — has: `universal.composed.pollQuotas`
-- call shifts — calendar — has: `universal.composed.pollCallShifts`
+- sample quotas — analytical list — pattern: analytical list
+- call shifts — calendar — pattern: calendar
 
 Models: uses `business.project`; missing `quota`, `shift`.
 
@@ -4876,7 +4876,7 @@ Users: dubbingStudio.
 
 Screens:
 - loop list — list report — pattern: list report
-- actor sessions — calendar — has: `universal.composed.boothSessions`
+- actor sessions — calendar — pattern: calendar
 
 Models: uses `business.project`; missing `loop`, `actor`.
 
@@ -4935,7 +4935,7 @@ Works appraised with comparable sales and the signed report.
 Users: fineArtAppraiser.
 
 Screens:
-- comparables — analytical list — has: `universal.composed.salesComparison`
+- comparables — analytical list — pattern: analytical list
 - appraisal report — document view — has: `universal.composed.expertReport`
 
 Models: uses `business.project`; missing `work`, `comparable`.
@@ -4976,7 +4976,7 @@ Users: accidentReconstruction.
 
 Screens:
 - scene diagram — document view — has: `universal.composed.crashSceneDiagram`
-- speed from skid — transaction entry — has: `universal.composed.skidSpeed`
+- speed from skid — transaction entry — pattern: transaction entry
 
 Models: uses `business.project`; missing `scene`, `vehicle`.
 
@@ -5006,7 +5006,7 @@ Users: coinGrader.
 
 Screens:
 - submissions — worklist — pattern: worklist
-- grade entry — transaction entry — has: `universal.composed.coinGrading`
+- grade entry — transaction entry — pattern: transaction entry
 
 Models: uses `business.work`; missing `coin`, `slab`.
 
@@ -5016,7 +5016,7 @@ Users: cardGrader.
 
 Screens:
 - submissions — worklist — pattern: worklist
-- subgrades — transaction entry — has: `universal.composed.tradeInGrading`
+- subgrades — transaction entry — pattern: transaction entry
 
 Models: uses `business.work`; missing `card`, `subgrade`.
 
@@ -5055,7 +5055,7 @@ General average cases and each party share of the loss.
 Users: averageAdjuster.
 
 Screens:
-- contribution — analytical list — has: `universal.composed.allocationRules`
+- contribution — analytical list — pattern: analytical list
 - cases — kanban — pattern: kanban
 
 Models: uses `business.project`; missing `voyage`, `contribution`.

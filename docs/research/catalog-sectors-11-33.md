@@ -313,7 +313,7 @@ Screens:
 - soil tests — report — has: `industry.agriculture.field.soilChart`
 - crop plan — calendar — has: `industry.agriculture.crop.plantingCalendar`
 - plantings by stage — kanban — has: `industry.agriculture.crop.plantingBoard`
-- record an operation or application — mobile task — has: `universal.composed.fieldOperation`
+- record an operation or application — mobile task — pattern: mobile task
 - application log for the regulator — report — pattern: report
 - yields — report — has: `industry.agriculture.crop.yieldReport`
 - enterprise costs per field — analytical list — pattern: analytical list
@@ -331,10 +331,10 @@ Screens:
 - animal list — list report — has: `industry.agriculture.livestock.animalList`
 - animal record — object page — has: `industry.agriculture.livestock.animalDetail`
 - health calendar — calendar — has: `industry.agriculture.livestock.healthCalendar`
-- chute-side entry (weight, treatment, tag scan) — mobile task — has: `universal.composed.chuteSide`
+- chute-side entry (weight, treatment, tag scan) — mobile task — pattern: mobile task
 - breeding and calving — calendar — pattern: calendar
 - withdrawal holds — worklist — pattern: worklist
-- milk shipments and components — report — has: `universal.composed.milkShipments`
+- milk shipments and components — report — pattern: report
 - flock daily sheet — transaction entry — pattern: transaction entry
 - pedigree — hierarchy — has: `universal.hierarchy.tree`
 
@@ -382,7 +382,7 @@ Screens:
 - vessels — card list — pattern: card list
 - lot — object page — pattern: object page
 - cellar work orders — kanban — has: `industry.manufacturing.productionRun.runBoard`
-- record an operation (transfer, addition, reading) — mobile task — has: `universal.composed.cellarOperation`
+- record an operation (transfer, addition, reading) — mobile task — pattern: mobile task
 - lab readings (Brix, gravity, pH, ABV) — report — has: `science.measurement.seriesTable`
 - fermentation curve — report — has: `science.measurement.liveChart`
 - lot composition — hierarchy — has: `universal.provenance.lineageGraph`
@@ -418,7 +418,7 @@ Screens:
 - formula lines — transaction entry — has: `business.product.billOfMaterials`
 - scale and cost — report — has: `business.pricing.priceSimulator`
 - batch ticket — document view — has: `universal.composed.batchRecord`
-- nutrition and label panel — document view — has: `universal.composed.nutritionPanel`
+- nutrition and label panel — document view — pattern: document view
 
 Models: `business.product.product`, `business.product.component`, `science.chemistry.compound`; missing *`formula`*,
 *`formulaLine`*, *`batchTicket`*, *`allergen`*, *`nutritionPanel`*, *`ingredientDeclaration`*.
@@ -680,9 +680,9 @@ Users: machineShop, furnitureMaker, printShop, `countertopFabricator`, `electron
 
 Screens:
 - floor status — overview — has: `industry.manufacturing.workCenter.floorStatus`
-- my jobs at this machine — mobile task — has: `universal.composed.machineJobs`
+- my jobs at this machine — mobile task — pattern: mobile task
 - operation sequence — report — has: `industry.manufacturing.routing.operationSequence`
-- job traveler — document view — has: `universal.composed.jobTraveler`
+- job traveler — document view — pattern: document view
 - downtime — list report — pattern: list report
 
 Models: `manufacturing.workCenter.downtimeEvent`, `manufacturing.productionRun.productionOutput`,
@@ -737,7 +737,7 @@ The scale house: weigh trucks in and out, ticket each load with material, custom
 send tickets to invoices or settlements. Users: aggregateQuarry, logging, grainFarm (at its own scale), `metalMine`, `sawmill`, `scrapYard`.
 
 Screens:
-- weigh in and out — transaction entry — has: `universal.composed.scaleWeighing`
+- weigh in and out — transaction entry — pattern: transaction entry
 - today's tickets — list report — pattern: list report
 - ticket — document view — has: `universal.composed.scaleTicket`
 - trucks and haulers — list report — has: `business.procurement.supplierCard`
@@ -766,7 +766,7 @@ commercialFishing.
 
 Screens:
 - trips — list report — pattern: list report
-- record catch at sea — mobile task — has: `universal.composed.catchEntry` (works offline)
+- record catch at sea — mobile task — pattern: mobile task (works offline)
 - landings and prices — report — pattern: report
 - crew share settlement — transaction entry — has: `business.payroll.payRunWizard`
 - permits and quota — card list — has: `industry.publicSector.license.licenseList`
@@ -780,7 +780,7 @@ Wells and leases, daily production readings, run tickets, pumper routes and well
 Screens:
 - wells — map — has: `common.asset.assetMap`
 - well — object page — has: `science.earth.borehole.boreholeDetail`
-- pumper route entry — mobile task — has: `universal.composed.pumperRoute`
+- pumper route entry — mobile task — pattern: mobile task
 - production — report — has: `science.earth.station.readingChart`
 - run tickets — list report — pattern: list report
 - regulator production report — document view — pattern: report
@@ -841,7 +841,7 @@ as-built drawings handed to the customer. Users: `cablingContractor`.
 - test results — import — has: `universal.composed.importMapper` (from the cable tester's export)
 - certification report — report — pattern: report
 - as-built drawings — document view — has: `common.document.library`
-- labels to print — list report — has: `universal.composed.cableLabels`
+- labels to print — list report — pattern: list report
 - site network — hierarchy view — has: `universal.relationship.relationshipGraph`
 
 Models: `common.place`, `common.document`, `common.asset`; missing *cableRun*, *testResult*, *termination*,
@@ -856,7 +856,7 @@ returns and repairs, and the certifications each product holds. Users: `electron
 - returns and repairs — worklist — has: `business.support.caseQueue`
 - firmware releases — list report — pattern: list report
 - certifications — list report — pattern: list report
-- component obsolescence — analytical list — has: `universal.composed.componentObsolescence`
+- component obsolescence — analytical list — pattern: analytical list
 
 Models: `common.asset`, `business.product` (component as BOM), `business.support`; missing *serialUnit*,
 *firmwareRelease*, *testRecord*, *rma*, *productCertification*, *componentLifecycle*.
@@ -912,7 +912,7 @@ parts for maintenance, and overall equipment effectiveness from availability, pe
 - maintenance work requests — kanban — pattern: kanban
 - maintenance work order — mobile task — pattern: mobile task
 - spare parts — list report — pattern: list report
-- OEE by machine — dashboard — has: `universal.composed.oeeBoard`
+- OEE by machine — dashboard — pattern: list report
 
 Models: `common.asset`, `manufacturing.workCenter` (downtimeEvent); missing *maintenancePlan*, *maintenanceRequest*,
 *maintenanceOrder*, *sparePart*, *oeeReading*.
@@ -990,7 +990,7 @@ Models: `common.asset`, `common.place`; missing *tool*, *toolOwner*, *cycleCount
 Records a foundry's heats: the charge, the chemistry before the pour, pour temperatures, test bars and the material
 certificates sent with castings. Users: `foundry`.
 - heats — list report — has: `industry.manufacturing.productionRun.runList`
-- heat entry — transaction entry — has: `universal.composed.heatEntry`
+- heat entry — transaction entry — pattern: transaction entry
 - chemistry trend — analytical list — has: `industry.manufacturing.qualityInspection.controlChart`
 - test bars — list report — has: `industry.manufacturing.qualityInspection.resultList`
 - material certificates — document view — has: `universal.composed.conformanceCertificate`
@@ -1017,7 +1017,7 @@ sent with each order. Users: `sawmill`.
 - log decks — list report — has: `business.inventory.stockList`
 - sawing runs — list report — has: `industry.manufacturing.productionRun.runList`
 - kiln charges — kanban — has: `industry.manufacturing.productionRun.runBoard`
-- grade tally — transaction entry — has: `universal.composed.gradeTally`
+- grade tally — transaction entry — pattern: transaction entry
 - tally sheet — document view — pattern: document view
 - yield by species — analytical list — pattern: analytical list
 
@@ -1029,7 +1029,7 @@ tickets, H-2A job orders, worker housing and transport. Users: `farmLaborContrac
 - crews — list report — pattern: list report
 - assignments by grower — calendar — has: `universal.composed.shiftRoster`
 - fields — map — has: `common.place.placeMap`
-- piece-rate tickets — transaction entry — has: `universal.composed.pieceRateTickets`
+- piece-rate tickets — transaction entry — pattern: transaction entry
 - time by crew — analytical list — has: `business.workEffort.timesheet`
 - H-2A job orders — list report — pattern: list report
 - worker housing — list report — pattern: list report
@@ -1064,7 +1064,7 @@ Models: `common.place`, `business.project`, `common.agreement`; missing *tract*,
 
 ### +labCases
 Runs a dental lab's cases: intake from the dentist's prescription and scans, due dates, the case through each department, remakes, and invoices per case. Users: `dentalLab`.
-- case intake — form — has: `universal.composed.labCaseIntake`
+- case intake — form — pattern: checklist
 - cases by due date — kanban — has: `industry.manufacturing.productionRun.runBoard`
 - case page — object page — pattern: objectPage
 - scan files — document view — has: `common.document.library`
@@ -1080,7 +1080,7 @@ wholesale orders, pre-orders for dozens and trays with pickup times, standing or
 delivery run, day-old markdowns and waste, and allergen and ingredient labels. Users: `retailBakery`.
 - bake sheet for a day — task list — pattern: task list
 - par levels by weekday — transaction entry — pattern: transaction entry
-- pre-orders by pickup time — calendar — has: `universal.composed.pickupSchedule`
+- pre-orders by pickup time — calendar — pattern: calendar
 - pre-order (dozens, trays, pickup time) — create and edit form — pattern: create and edit form
 - standing orders — list report — pattern: list report
 - delivery run — mobile task — pattern: mobile task
@@ -2115,7 +2115,7 @@ and forms filled in by employees on a locked template, a manager's approval, ord
 kept in stock for the client and released on order. Users: `printShop`.
 - storefronts by client — list report — pattern: list report
 - approved items and templates — gallery — has: `business.product.catalogGrid`
-- business card on a locked template — create and edit form — has: `universal.composed.templateCard`
+- business card on a locked template — create and edit form — pattern: create and edit form
 - orders waiting for a manager's approval — worklist — has: `universal.rule.approvalInbox`
 - print spend by cost center — analytical list — pattern: analytical list
 - client-owned stock released on order — list report — has: `business.inventory.stockList`
@@ -2545,7 +2545,7 @@ Tree blocks by planting year and variety, shearing and spraying passes, tags sol
 Users: christmasTreeFarm.
 
 Screens:
-- blocks by planting year and variety — map view — has: `universal.composed.treeBlocks`
+- blocks by planting year and variety — map view — has: `universal.composed.blockMap`
 - shearing and spraying passes — worklist — pattern: worklist
 - tree tags sold at the lot — point of sale register — pattern: point of sale register
 - wholesale loads by bale count — list report — pattern: list report
@@ -2572,7 +2572,7 @@ Users: pollinationService.
 
 Screens:
 - hive placements on growers' fields — map view — has: `universal.composed.hivePlacements`
-- hive inspection (brood, queen, mites) — mobile task — has: `universal.composed.hiveInspections`
+- hive inspection (brood, queen, mites) — mobile task — pattern: mobile task
 - pollination contracts — document view — has: `universal.composed.agreementDocument`
 - truck loads moved at night — list report — pattern: list report
 - mite treatments — transaction entry — pattern: transaction entry
@@ -2585,7 +2585,7 @@ Users: aerialApplicator.
 
 Screens:
 - spray job on the field map — map view — has: `universal.composed.sensitiveSites`
-- application record for a flight — create and edit form — has: `universal.composed.applicationRecord`
+- application record for a flight — create and edit form — pattern: create and edit form
 - aircraft hours and inspections — list report — pattern: list report
 - pilot licences and endorsements — list report — pattern: list report
 - billing by acre — transaction entry — pattern: transaction entry
@@ -2597,7 +2597,7 @@ Mares' cycles, covers and pregnancy checks, the stallion's book, foaling watch, 
 Users: horseBreeder.
 
 Screens:
-- covers and pregnancy checks by mare — object page — has: `universal.composed.coverRecord`
+- covers and pregnancy checks by mare — object page — pattern: object page
 - foaling watch — worklist — pattern: worklist
 - stallion book — list report — pattern: list report
 - foal registrations — create and edit form — pattern: create and edit form
@@ -2637,7 +2637,7 @@ Users: pavingContractor.
 
 Screens:
 - measure a lot — map view — has: `universal.composed.propertyMeasure`
-- asphalt estimate from area and depth — transaction entry — has: `universal.composed.pavingEstimate`
+- asphalt estimate from area and depth — transaction entry — pattern: transaction entry
 - plant tickets by truck — list report — has: `universal.composed.scaleTicket`
 - striping layout — document view — has: `universal.composed.stripingLayout`
 - crew schedule — calendar — pattern: calendar
@@ -2650,7 +2650,7 @@ Users: concreteContractor.
 
 Screens:
 - pour schedule — calendar — pattern: calendar
-- pour log with truck tickets and cylinders — mobile task — has: `universal.composed.pourLog`
+- pour log with truck tickets and cylinders — mobile task — pattern: mobile task
 - cylinder breaks against spec — analytical list — has: `universal.composed.cylinderBreaks`
 - takeoff from plans — transaction entry — has: `universal.composed.planTakeoff`
 - crews — list report — pattern: list report
@@ -2674,7 +2674,7 @@ Room-by-room estimates in surface area, coats, gallons and hours, the colour sch
 Users: paintingContractor.
 
 Screens:
-- room-by-room estimate — transaction entry — has: `universal.composed.paintEstimate`
+- room-by-room estimate — transaction entry — pattern: transaction entry
 - colour schedule by room and surface — list report — pattern: list report
 - lead-safe work records — checklist — pattern: checklist
 - crew schedule — calendar — pattern: calendar
@@ -2687,7 +2687,7 @@ Users: glassGlazier.
 
 Screens:
 - site measure — mobile task — pattern: mobile task
-- glass order by opening — transaction entry — has: `universal.composed.glassOrderSheet`
+- glass order by opening — transaction entry — pattern: transaction entry
 - shop drawings — document view — pattern: document view
 - installs — calendar — pattern: calendar
 
@@ -2699,7 +2699,7 @@ Users: iceCreamMaker.
 
 Screens:
 - mix batches — transaction entry — has: `universal.composed.batchRecord`
-- pasteurizer log — transaction entry — has: `universal.composed.pasteurizationLog`
+- pasteurizer log — transaction entry — pattern: transaction entry
 - flavour costing — analytical list — pattern: analytical list
 - freezer stock — list report — pattern: list report
 
@@ -2723,9 +2723,9 @@ Soap recipes with the lye worked out, the curing rack, the wholesale line sheet 
 Users: candleSoapMaker.
 
 Screens:
-- soap recipe with lye calculator — transaction entry — has: `universal.composed.lyeCalculator`
+- soap recipe with lye calculator — transaction entry — pattern: transaction entry
 - curing rack — list report — pattern: list report
-- wholesale line sheet — document view — has: `universal.composed.lineSheet`
+- wholesale line sheet — document view — pattern: document view
 - market day sales — point of sale register — pattern: point of sale register
 
 Models: uses `business.product`; missing `recipe`, `curingBatch`.
@@ -2749,7 +2749,7 @@ Users: appleOrchard.
 Screens:
 - rows by variety and rootstock — map view — has: `universal.composed.orchardRows`
 - what is ripe to pick this week — list report — pattern: list report
-- cider pressing runs — transaction entry — has: `universal.composed.pressRun`
+- cider pressing runs — transaction entry — pattern: transaction entry
 - farm stand sales — point of sale register — pattern: point of sale register
 
 Models: uses `common.place`; missing `orchardBlock`, `pickDay`, `pressRun`.
@@ -2771,7 +2771,7 @@ Users: hempFarm.
 
 Screens:
 - lots under the licence — list report — pattern: list report
-- pre-harvest THC tests — analytical list — has: `universal.composed.thcTests`
+- pre-harvest THC tests — analytical list — pattern: analytical list
 - lot disposition — worklist — pattern: worklist
 
 Models: uses `common.compliance`; missing `hempLot`, `thcTest`.
@@ -2781,7 +2781,7 @@ Does by milk yield, kidding season and the bulk tank tests.
 Users: goatDairy.
 
 Screens:
-- milk yield by doe — analytical list — has: `universal.composed.doeMilkYield`
+- milk yield by doe — analytical list — pattern: analytical list
 - kidding season — calendar — pattern: calendar
 - bulk tank tests — list report — pattern: list report
 
@@ -2794,7 +2794,7 @@ Users: feedlot.
 Screens:
 - pens with head and days on feed — list report — pattern: list report
 - the morning feed call — mobile task — pattern: mobile task
-- closeout by lot — document view — has: `universal.composed.lotCloseout`
+- closeout by lot — document view — pattern: document view
 - ration mixes — transaction entry — has: `universal.composed.feedMix`
 
 Models: uses `business.inventory`; missing `pen`, `ration`, `closeout`.
@@ -2804,7 +2804,7 @@ Sows by parity and litter, barn groups through nursery and finishing, and loads 
 Users: hogFarm.
 
 Screens:
-- sow cards by parity — object page — has: `universal.composed.sowCard`
+- sow cards by parity — object page — pattern: object page
 - barn groups and mortality — analytical list — pattern: analytical list
 - loads to the packer — list report — pattern: list report
 
@@ -2815,7 +2815,7 @@ Harvest lots by variety with the crack-out yield, the buyer's price and the orch
 Users: pecanOrchard.
 
 Screens:
-- harvest lots with crack-out yield — transaction entry — has: `universal.composed.crackoutTest`
+- harvest lots with crack-out yield — transaction entry — pattern: transaction entry
 - spray log — transaction entry — pattern: transaction entry
 - buyers — list report — pattern: list report
 
@@ -2837,7 +2837,7 @@ Board takeoff by room, finish levels and the crews hanging and finishing.
 Users: drywallContractor.
 
 Screens:
-- board takeoff by room — transaction entry — has: `universal.composed.boardTakeoff`
+- board takeoff by room — transaction entry — pattern: transaction entry
 - finish level by area — list report — pattern: list report
 - crews — calendar — has: `universal.composed.shiftRoster`
 
@@ -2871,7 +2871,7 @@ Units and mortar from the wall area, the daily pour of grout and the mason's sca
 Users: masonryContractor.
 
 Screens:
-- units and mortar from wall area — transaction entry — has: `universal.composed.masonryTakeoff`
+- units and mortar from wall area — transaction entry — pattern: transaction entry
 - scaffold checks — checklist — pattern: checklist
 - crews — calendar — pattern: calendar
 
@@ -2893,7 +2893,7 @@ Door openings measured with the spring worked out from door weight, and service 
 Users: garageDoorCompany.
 
 Screens:
-- opening and spring sizing — transaction entry — has: `universal.composed.springSizing`
+- opening and spring sizing — transaction entry — pattern: transaction entry
 - service calls — worklist — pattern: worklist
 - quotes — transaction entry — has: `universal.composed.estimateSend`
 
@@ -2916,7 +2916,7 @@ Users: kombuchaBrewer.
 
 Screens:
 - vessels by day, pH and brix — list report — pattern: list report
-- alcohol test before release — transaction entry — has: `universal.composed.abvRelease`
+- alcohol test before release — transaction entry — pattern: transaction entry
 - kegs at accounts — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `fermentVessel`, `abvTest`.
@@ -2926,7 +2926,7 @@ Tanks from juice to bottling, the excise tax return and the tasting room.
 Users: cidery.
 
 Screens:
-- tanks from juice to bottle — list report — has: `universal.composed.cellarOperation`
+- tanks from juice to bottle — list report — pattern: list report
 - excise tax return — document view — pattern: document view
 - tasting room — point of sale register — pattern: point of sale register
 
@@ -2938,8 +2938,8 @@ Users: chocolateMaker.
 
 Screens:
 - bean lots by origin — list report — pattern: list report
-- roast and conche runs — transaction entry — has: `universal.composed.concheRuns`
-- temper curve — analytical list — has: `universal.composed.temperCurve`
+- roast and conche runs — transaction entry — pattern: transaction entry
+- temper curve — analytical list — pattern: analytical list
 
 Models: uses `business.product`; missing `beanLot`, `roastProfile`, `temperCurve`.
 
@@ -2959,7 +2959,7 @@ Each commission's build spec, wood sets by species and grade, and builds in the 
 Users: guitarMaker.
 
 Screens:
-- build spec of a commission — create and edit form — has: `universal.composed.instrumentSpec`
+- build spec of a commission — create and edit form — pattern: create and edit form
 - wood sets by species and grade — list report — pattern: list report
 - builds in the shop — kanban — pattern: kanban
 
@@ -2970,8 +2970,8 @@ Kiln loads with the firing schedule, glaze recipes and the shelves of work waiti
 Users: potteryStudio.
 
 Screens:
-- kiln firing schedule — transaction entry — has: `universal.composed.kilnFiring`
-- glaze recipes — list report — has: `universal.composed.glazeRecipes`
+- kiln firing schedule — transaction entry — pattern: transaction entry
+- glaze recipes — list report — pattern: list report
 - work waiting to fire — list report — pattern: list report
 
 Models: uses `business.product`; missing `kilnLoad`, `glaze`.
@@ -2981,8 +2981,8 @@ Pallet specs by customer, heat treatment for export and cores bought back.
 Users: palletMaker.
 
 Screens:
-- pallet spec by customer — document view — has: `universal.composed.palletSpec`
-- heat treatment log — transaction entry — has: `universal.composed.heatTreatLog`
+- pallet spec by customer — document view — pattern: document view
+- heat treatment log — transaction entry — pattern: transaction entry
 - cores bought back — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `palletSpec`, `heatTreatment`.
@@ -3014,7 +3014,7 @@ Metal by weight in and out of the bench, castings and custom commissions.
 Users: jewelryMaker.
 
 Screens:
-- metal by weight at the bench — transaction entry — has: `universal.composed.metalLedger`
+- metal by weight at the bench — transaction entry — pattern: transaction entry
 - casting tree — transaction entry — pattern: transaction entry
 - custom commissions — kanban — pattern: kanban
 
@@ -3025,7 +3025,7 @@ The device history record of each lot, the UDI label and the trace from requirem
 Users: medicalDeviceMaker.
 
 Screens:
-- device history record — document view — has: `universal.composed.deviceHistoryRecord`
+- device history record — document view — pattern: document view
 - UDI label — document view — has: `universal.composed.udiLabel`
 - requirement to test trace — list report — pattern: list report
 
@@ -3046,7 +3046,7 @@ The make sheet of each vat, wheels aging in the cave and their turning.
 Users: cheeseMaker.
 
 Screens:
-- make sheet of a vat — transaction entry — has: `universal.composed.makeSheet`
+- make sheet of a vat — transaction entry — pattern: transaction entry
 - wheels aging in the cave — list report — pattern: list report
 
 Models: uses `business.product`; missing `make`, `wheel`, `cave`.
@@ -3056,8 +3056,8 @@ The ingredient list in label order and stability tests by week and condition.
 Users: cosmeticsMaker.
 
 Screens:
-- ingredient list in label order — document view — has: `universal.composed.inciList`
-- stability tests — analytical list — has: `universal.composed.stabilityTests`
+- ingredient list in label order — document view — pattern: document view
+- stability tests — analytical list — pattern: analytical list
 - batches — list report — has: `universal.composed.batchRecord`
 
 Models: uses `business.product`; missing `formula`, `stabilityTest`.
@@ -3067,7 +3067,7 @@ The hazardous materials survey before work, and loads hauled off by manifest.
 Users: demolitionContractor.
 
 Screens:
-- hazardous materials survey — document view — has: `universal.composed.hazmatSurvey`
+- hazardous materials survey — document view — pattern: document view
 - loads by manifest — list report — has: `universal.composed.wasteManifest`
 
 Models: uses `common.compliance`; missing `survey`, `disposal`.
@@ -3087,7 +3087,7 @@ Options picked for each hull and the capacity plate.
 Users: boatBuilder.
 
 Screens:
-- options by hull — create and edit form — has: `universal.composed.boatOptions`
+- options by hull — create and edit form — pattern: create and edit form
 - capacity plate — document view — has: `universal.composed.capacityPlate`
 
 Models: uses `business.order`; missing `hull`, `option`.
@@ -3097,7 +3097,7 @@ The first article inspection by characteristic and the certificate of conformanc
 Users: aerospacePartsMaker.
 
 Screens:
-- first article inspection — transaction entry — has: `universal.composed.firstArticle`
+- first article inspection — transaction entry — pattern: transaction entry
 - certificate of conformance — document view — has: `universal.composed.conformanceCertificate`
 
 Models: uses `common.compliance`; missing `firstArticle`, `characteristic`.
@@ -3117,8 +3117,8 @@ Stands on the map and cruise plots with volume by species.
 Users: timberlandManager.
 
 Screens:
-- stands on the map — map view — has: `universal.composed.standMap`
-- cruise plots — transaction entry — has: `universal.composed.cruisePlots`
+- stands on the map — map view — has: `universal.composed.blockMap`
+- cruise plots — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `stand`, `plot`.
 
@@ -3138,7 +3138,7 @@ Users: mapleSugarhouse, `birchSyrup`.
 
 Screens:
 - taps by mainline — map view — has: `universal.composed.tapLines`
-- boil log — transaction entry — has: `universal.composed.boilLog`
+- boil log — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `tapLine`, `boil`.
 
@@ -3147,7 +3147,7 @@ Hive inspections by yard, honey extracted by lot and pollination contracts.
 Users: apiary.
 
 Screens:
-- hive inspections — transaction entry — has: `universal.composed.hiveInspections`
+- hive inspections — transaction entry — pattern: transaction entry
 - honey extracted by lot — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `hive`, `inspection`.
@@ -3157,7 +3157,7 @@ Each animal's fleece by year with micron and weight, and yarn made from it.
 Users: fiberFarm.
 
 Screens:
-- fleece by animal and year — analytical list — has: `universal.composed.fleeceRecords`
+- fleece by animal and year — analytical list — pattern: analytical list
 - yarn lots — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `animal`, `fleece`.
@@ -3177,7 +3177,7 @@ Screens and ink colours per job and the sizes run.
 Users: screenPrinter.
 
 Screens:
-- screens and colours per job — document view — has: `universal.composed.screenSeparations`
+- screens and colours per job — document view — pattern: document view
 - art proofs — document view — has: `universal.composed.proofPins`
 
 Models: uses `business.order`; missing `job`, `screen`.
@@ -3197,7 +3197,7 @@ Which blends carry which allergens, and lot trace.
 Users: spiceBlender.
 
 Screens:
-- allergens by blend — analytical list — has: `universal.composed.allergenMatrix`
+- allergens by blend — analytical list — pattern: analytical list
 - lot trace — document view — has: `universal.composed.lotTrace`
 
 Models: uses `common.compliance`; missing `blend`, `allergen`.
@@ -3207,7 +3207,7 @@ The guaranteed analysis of each recipe as it goes on the bag.
 Users: petFoodMaker.
 
 Screens:
-- guaranteed analysis — document view — has: `universal.composed.guaranteedAnalysis`
+- guaranteed analysis — document view — pattern: document view
 - batches — list report — has: `universal.composed.batchRecord`
 
 Models: uses `business.product`; missing `recipe`, `analysis`.
@@ -3257,7 +3257,7 @@ Stems cut by bed and variety, and buckets out to florists.
 Users: flowerFarm.
 
 Screens:
-- stems cut by bed — transaction entry — has: `universal.composed.stemHarvest`
+- stems cut by bed — transaction entry — pattern: transaction entry
 - florist orders — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `bed`, `stem`.
@@ -3277,7 +3277,7 @@ Horse and rider measurements for a saddle and its tree.
 Users: saddlery.
 
 Screens:
-- saddle fitting — create and edit form — has: `universal.composed.saddleFit`
+- saddle fitting — create and edit form — pattern: create and edit form
 - orders — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `fit`, `tree`.
@@ -3297,7 +3297,7 @@ Each horse's shoeing by foot and the round of barns.
 Users: farrier.
 
 Screens:
-- shoeing by foot — transaction entry — has: `universal.composed.shoeingRecord`
+- shoeing by foot — transaction entry — pattern: transaction entry
 - barn rounds — map view — has: `universal.composed.driverRoute`
 
 Models: uses `personal.pets`; missing `horse`, `shoeing`.
@@ -3307,7 +3307,7 @@ The beds of the marsh on a map and the harvest of each bed by barrel.
 Users: cranberryGrower.
 
 Screens:
-- bog bed map — map view — has: `universal.composed.bogMap`
+- bog bed map — map view — has: `universal.composed.blockMap`
 - harvest by bed — list report — pattern: list report
 
 Models: uses `common.place`; missing `bed`, `harvest`.
@@ -3317,8 +3317,8 @@ Varieties on the trellis rows and each kiln load dried to moisture.
 Users: hopFarm.
 
 Screens:
-- trellis rows — map view — has: `universal.composed.trellisMap`
-- kiln drying log — transaction entry — has: `universal.composed.kilnLog`
+- trellis rows — map view — has: `universal.composed.orchardRows`
+- kiln drying log — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `trellis`, `kiln`.
 
@@ -3327,7 +3327,7 @@ Nutrient dosing by reservoir and the grow towers by crop and harvest day.
 Users: hydroponicGrower.
 
 Screens:
-- nutrient dosing — transaction entry — has: `universal.composed.nutrientDosing`
+- nutrient dosing — transaction entry — pattern: transaction entry
 - grow towers — overview — has: `universal.composed.towerGrid`
 
 Models: uses `business.product`; missing `tower`, `dosing`.
@@ -3337,7 +3337,7 @@ Flood depth by field and the dryer receipts of each load.
 Users: riceFarm.
 
 Screens:
-- flood levels by field — analytical list — has: `universal.composed.floodLevels`
+- flood levels by field — analytical list — pattern: analytical list
 - dryer receipts — list report — pattern: list report
 
 Models: uses `common.place`; missing `flood`, `dryer`.
@@ -3347,8 +3347,8 @@ Each ewe's lambing in the shed and the fleece of each shearing.
 Users: sheepRanch.
 
 Screens:
-- lambing record — transaction entry — has: `universal.composed.lambingRecord`
-- fleece records — list report — has: `universal.composed.fleeceRecords`
+- lambing record — transaction entry — pattern: transaction entry
+- fleece records — list report — pattern: list report
 
 Models: uses `common.asset`; missing `lambing`, `fleece`.
 
@@ -3358,7 +3358,7 @@ Users: knifeMaker.
 
 Screens:
 - blade specification — document view — has: `universal.composed.bladeSpec`
-- heat treat log — transaction entry — has: `universal.composed.heatTreatLog`
+- heat treat log — transaction entry — pattern: transaction entry
 
 Models: uses `business.order`; missing `blade`, `heatTreat`.
 
@@ -3378,7 +3378,7 @@ Users: bicycleFrameBuilder.
 
 Screens:
 - frame geometry — document view — has: `universal.composed.frameGeometry`
-- rider fit — create and edit form — has: `universal.composed.bikeFit`
+- rider fit — create and edit form — pattern: create and edit form
 
 Models: uses `business.order`; missing `geometry`, `fit`.
 
@@ -3387,8 +3387,8 @@ The pH of each batch and the scheduled process the label is filed under.
 Users: hotSauceMaker.
 
 Screens:
-- pH log — transaction entry — has: `universal.composed.phLog`
-- scheduled process — document view — has: `universal.composed.scheduledProcess`
+- pH log — transaction entry — pattern: transaction entry
+- scheduled process — document view — pattern: document view
 
 Models: uses `common.compliance`; missing `ph`, `process`.
 
@@ -3397,8 +3397,8 @@ Pasta in the drying room by shape and the allergens of each recipe.
 Users: pastaMaker.
 
 Screens:
-- drying room — analytical list — has: `universal.composed.dryingRoom`
-- allergen matrix — analytical list — has: `universal.composed.allergenMatrix`
+- drying room — analytical list — pattern: analytical list
+- allergen matrix — analytical list — pattern: analytical list
 
 Models: uses `business.product`; missing `drying`, `allergen`.
 
@@ -3427,7 +3427,7 @@ The orthotic prescription from the clinic and casts waiting to be milled.
 Users: orthoticsLab.
 
 Screens:
-- orthotic prescription — document view — has: `universal.composed.orthoticPrescription`
+- orthotic prescription — document view — pattern: document view
 - casts to mill — worklist — pattern: worklist
 
 Models: uses `business.order`; missing `prescription`, `cast`.
@@ -3437,8 +3437,8 @@ The binding specification of each job and its traveler through the bindery.
 Users: bookBindery.
 
 Screens:
-- binding specification — document view — has: `universal.composed.bindingSpec`
-- job traveler — document view — has: `universal.composed.jobTraveler`
+- binding specification — document view — pattern: document view
+- job traveler — document view — pattern: document view
 
 Models: uses `business.order`; missing `binding`, `job`.
 
@@ -3466,7 +3466,7 @@ The specification of each barrel and toast levels by order.
 Users: cooperage.
 
 Screens:
-- barrel specification — document view — has: `universal.composed.barrelSpec`
+- barrel specification — document view — pattern: document view
 - toast levels by order — list report — pattern: list report
 
 Models: uses `business.order`; missing `barrel`, `toast`.
@@ -3477,7 +3477,7 @@ Users: windFarmOperator.
 
 Screens:
 - turbine layout — map view — has: `universal.composed.turbineLayout`
-- turbine availability — analytical list — has: `universal.composed.turbineAvailability`
+- turbine availability — analytical list — pattern: analytical list
 
 Models: uses `common.asset`; missing `turbine`, `availability`.
 
@@ -3497,7 +3497,7 @@ Users: testAndBalance.
 
 Screens:
 - diffuser plan — document view — has: `universal.composed.diffuserPlan`
-- airflow report — document view — has: `universal.composed.airflowReport`
+- airflow report — document view — pattern: document view
 
 Models: uses `common.compliance`; missing `airflow`, `diffuser`.
 
@@ -3507,7 +3507,7 @@ Users: blueberryFarm.
 
 Screens:
 - rows by ripeness — map view — has: `universal.composed.berryRows`
-- picker tickets — list report — has: `universal.composed.pieceRateTickets`
+- picker tickets — list report — pattern: list report
 
 Models: uses `common.place`; missing `row`, `picker`.
 
@@ -3516,7 +3516,7 @@ Freeze watch temperatures by block and the packout report of each pick.
 Users: citrusGrove.
 
 Screens:
-- freeze watch — analytical list — has: `universal.composed.freezeWatch`
+- freeze watch — analytical list — pattern: analytical list
 - packout report — document view — pattern: document view
 
 Models: uses `common.place`; missing `freeze`, `packout`.
@@ -3526,7 +3526,7 @@ The roundup sheet of each animal through the chute.
 Users: bisonRanch.
 
 Screens:
-- roundup sheet — transaction entry — has: `universal.composed.roundupSheet`
+- roundup sheet — transaction entry — pattern: transaction entry
 
 Models: uses `common.asset`; missing `roundup`.
 
@@ -3544,7 +3544,7 @@ Trays on the racks by crop and harvest day and the standing orders of restaurant
 Users: microgreensGrower, `mossFarm`.
 
 Screens:
-- tray racks — overview — has: `universal.composed.trayRack`
+- tray racks — overview — pattern: overview
 - standing orders — list report — pattern: list report
 
 Models: uses `business.product`; missing `tray`, `standing`.
@@ -3554,8 +3554,8 @@ Pruning progress by block and the brix samples toward harvest.
 Users: vineyardManager.
 
 Screens:
-- pruning progress — analytical list — has: `universal.composed.pruneProgress`
-- brix samples — transaction entry — has: `universal.composed.brixSamples`
+- pruning progress — analytical list — pattern: analytical list
+- brix samples — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `prune`, `brix`.
 
@@ -3592,7 +3592,7 @@ The layup of each hull and the deck layout with hatches and fittings.
 Users: kayakBuilder.
 
 Screens:
-- hull layup — transaction entry — has: `universal.composed.hullLayup`
+- hull layup — transaction entry — pattern: transaction entry
 - deck layout — document view — has: `universal.composed.deckLayout`
 
 Models: uses `business.product`; missing `layup`, `deck`.
@@ -3603,7 +3603,7 @@ Users: sailLoft.
 
 Screens:
 - sail plan — document view — has: `universal.composed.sailPlan`
-- rig measurements — create and edit form — has: `universal.composed.sailMeasurements`
+- rig measurements — create and edit form — pattern: create and edit form
 
 Models: uses `business.order`; missing `sail`, `measurement`.
 
@@ -3612,7 +3612,7 @@ Each sculpture from wax to bronze by stage and the patina recorded.
 Users: artFoundry.
 
 Screens:
-- wax to bronze — kanban — has: `universal.composed.waxToBronze`
+- wax to bronze — kanban — pattern: kanban
 - patina record — create and edit form — has: `universal.composed.patinaRecord`
 
 Models: uses `business.workEffort`; missing `wax`, `patina`.
@@ -3632,7 +3632,7 @@ Users: labelConverter.
 
 Screens:
 - die layout — document view — has: `universal.composed.dieLayout`
-- press check — checklist — has: `universal.composed.pressCheck`
+- press check — checklist — pattern: checklist
 
 Models: uses `business.order`; missing `die`, `press`.
 
@@ -3651,7 +3651,7 @@ The inspection of a cut gear against its drawing.
 Users: gearShop.
 
 Screens:
-- gear inspection — transaction entry — has: `universal.composed.gearInspection`
+- gear inspection — transaction entry — pattern: transaction entry
 
 Models: uses `common.compliance`; missing `inspection`.
 
@@ -3661,7 +3661,7 @@ Users: harnessMaker.
 
 Screens:
 - harness formboard — document view — has: `universal.composed.harnessBoard`
-- continuity test — checklist — has: `universal.composed.wireVerification`
+- continuity test — checklist — pattern: checklist
 
 Models: uses `business.product`; missing `board`, `test`.
 
@@ -3670,7 +3670,7 @@ The cycle record of each load and biological indicators by lot.
 Users: contractSterilizer.
 
 Screens:
-- cycle record — document view — has: `universal.composed.cycleRecord`
+- cycle record — document view — pattern: document view
 - biological indicators — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `cycle`, `indicator`.
@@ -3691,7 +3691,7 @@ Users: binErector.
 
 Screens:
 - bin elevation — document view — has: `universal.composed.ringCourses`
-- anchor bolt check — checklist — has: `universal.composed.anchorBolts`
+- anchor bolt check — checklist — pattern: checklist
 
 Models: uses `business.workEffort`; missing `ring`, `anchor`.
 
@@ -3700,7 +3700,7 @@ Blocks by shake and sweep day on the orchard map and the huller receipts of each
 Users: almondOrchard.
 
 Screens:
-- shake schedule map — map view — has: `universal.composed.shakeMap`
+- shake schedule map — map view — has: `universal.composed.blockMap`
 - huller receipts — list report — pattern: list report
 
 Models: uses `common.place`; missing `shake`, `huller`.
@@ -3710,8 +3710,8 @@ Pile temperatures by storage bay and the grade-out of each truckload.
 Users: potatoFarm.
 
 Screens:
-- storage temperatures — analytical list — has: `universal.composed.storageTemps`
-- grade-out — transaction entry — has: `universal.composed.gradeOut`
+- storage temperatures — analytical list — pattern: analytical list
+- grade-out — transaction entry — pattern: transaction entry
 
 Models: uses `business.inventory`; missing `storage`, `grade`.
 
@@ -3720,7 +3720,7 @@ Each still run with its bundles in and oil out.
 Users: lavenderFarm.
 
 Screens:
-- still runs — transaction entry — has: `universal.composed.stillRuns`
+- still runs — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `still`.
 
@@ -3739,7 +3739,7 @@ Trap lines by pond and the catch of each run.
 Users: crawfishFarm.
 
 Screens:
-- trap lines — map view — has: `universal.composed.trapLines`
+- trap lines — map view — has: `universal.composed.gearMap`
 - catch by run — list report — pattern: list report
 
 Models: uses `common.place`; missing `trap`, `pond`.
@@ -3749,7 +3749,7 @@ Chill hours toward bloom and the thinning crews by block.
 Users: peachOrchard.
 
 Screens:
-- chill hours — analytical list — has: `universal.composed.chillHours`
+- chill hours — analytical list — pattern: analytical list
 - thinning crews — list report — pattern: list report
 
 Models: uses `common.place`; missing `chill`, `thinning`.
@@ -3768,7 +3768,7 @@ Each pressing with its fruit, yield and free acidity.
 Users: oliveGrove.
 
 Screens:
-- press log — transaction entry — has: `universal.composed.pressLog`
+- press log — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `press`, `lot`.
 
@@ -3777,7 +3777,7 @@ The smokehouse log of each batch with its temperatures and water activity.
 Users: jerkyMaker.
 
 Screens:
-- smokehouse log — analytical list — has: `universal.composed.smokehouseLog`
+- smokehouse log — analytical list — pattern: analytical list
 
 Models: uses `common.compliance`; missing `smokehouse`.
 
@@ -3786,7 +3786,7 @@ The blend sheet of a tea with its leaves and botanicals by weight.
 Users: teaBlender.
 
 Screens:
-- blend sheet — document view — has: `universal.composed.blendSheet`
+- blend sheet — document view — pattern: document view
 
 Models: uses `business.product`; missing `blend`.
 
@@ -3795,8 +3795,8 @@ Instruments on the bench by build stage and the plate tuning of each.
 Users: violinWorkshop.
 
 Screens:
-- bench board — kanban — has: `universal.composed.violinBench`
-- plate tuning — transaction entry — has: `universal.composed.plateTuning`
+- bench board — kanban — pattern: kanban
+- plate tuning — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `build`, `plate`.
 
@@ -3805,7 +3805,7 @@ Bench time at the furnace by gaffer and the annealer loads.
 Users: glassblowingStudio.
 
 Screens:
-- bench schedule — calendar — has: `universal.composed.benchSchedule`
+- bench schedule — calendar — pattern: calendar
 - annealer loads — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `furnace`, `annealer`.
@@ -3834,7 +3834,7 @@ The load test of a spring lot against its rate.
 Users: springMaker.
 
 Screens:
-- load test — analytical list — has: `universal.composed.springLoadTest`
+- load test — analytical list — pattern: analytical list
 
 Models: uses `common.compliance`; missing `load`, `test`.
 
@@ -3852,8 +3852,8 @@ Logos placed in the hoop on a garment and the stitch-out sheet of a run.
 Users: embroideryShop.
 
 Screens:
-- hoop placement — document view — has: `universal.composed.hoopPlacement`
-- stitch-out sheet — document view — has: `universal.composed.stitchOut`
+- hoop placement — document view — has: `universal.composed.embroideryPlacement`
+- stitch-out sheet — document view — pattern: document view
 
 Models: uses `business.order`; missing `hoop`, `stitch`.
 
@@ -3902,8 +3902,8 @@ Overnight temperatures against the frost sprinklers and the u-pick tally by fiel
 Users: strawberryFarm.
 
 Screens:
-- frost watch — analytical list — has: `universal.composed.frostProtection`
-- u-pick tally — transaction entry — has: `universal.composed.uPickTally`
+- frost watch — analytical list — pattern: analytical list
+- u-pick tally — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `frost`, `picking`.
 
@@ -3922,8 +3922,8 @@ A barn's flock weights against target and the processing slots booked.
 Users: turkeyFarm.
 
 Screens:
-- flock record — analytical list — has: `universal.composed.flockRecord`
-- processing slots — calendar — has: `universal.composed.processingSlots`
+- flock record — analytical list — pattern: analytical list
+- processing slots — calendar — pattern: calendar
 
 Models: uses `common.asset`; missing `flock`, `processing`.
 
@@ -3933,7 +3933,7 @@ Users: alpacaFarm.
 
 Screens:
 - shearing day — list report — pattern: list report
-- fleece grades — transaction entry — has: `universal.composed.fleeceGrades`
+- fleece grades — transaction entry — pattern: transaction entry
 
 Models: uses `common.asset`; missing `shearing`, `fleece`.
 
@@ -3952,7 +3952,7 @@ The grade sheet of each load bought.
 Users: peanutSheller.
 
 Screens:
-- load grades — transaction entry — has: `universal.composed.peanutGrades`
+- load grades — transaction entry — pattern: transaction entry
 
 Models: uses `business.inventory`; missing `grade`.
 
@@ -3971,7 +3971,7 @@ Users: charcuterieMaker.
 
 Screens:
 - drying room — document view — has: `universal.composed.charcuterieRoom`
-- weight loss — analytical list — has: `universal.composed.weightLoss`
+- weight loss — analytical list — pattern: analytical list
 
 Models: uses `common.compliance`; missing `drying`, `loss`.
 
@@ -3981,7 +3981,7 @@ Users: pickleMaker.
 
 Screens:
 - brine tanks — overview — pattern: overview
-- ferment log — analytical list — has: `universal.composed.fermentLog`
+- ferment log — analytical list — pattern: analytical list
 
 Models: uses `common.compliance`; missing `brine`, `ph`.
 
@@ -3999,8 +3999,8 @@ Bows by build stage and the draw weight test of each.
 Users: archeryBowMaker.
 
 Screens:
-- bow bench — kanban — has: `universal.composed.bowBench`
-- draw weight test — analytical list — has: `universal.composed.drawWeightTest`
+- bow bench — kanban — pattern: kanban
+- draw weight test — analytical list — pattern: analytical list
 
 Models: uses `business.order`; missing `build`, `draw`.
 
@@ -4009,8 +4009,8 @@ The stop list of an instrument and the voicing of each rank.
 Users: pipeOrganBuilder.
 
 Screens:
-- stop list — document view — has: `universal.composed.stopList`
-- pipe voicing — transaction entry — has: `universal.composed.pipeVoicing`
+- stop list — document view — pattern: document view
+- pipe voicing — transaction entry — pattern: transaction entry
 
 Models: uses `business.order`; missing `stop`, `voicing`.
 
@@ -4039,7 +4039,7 @@ The spec of a hose assembly with fittings and crimp.
 Users: hydraulicHoseShop.
 
 Screens:
-- hose assembly — create and edit form — has: `universal.composed.hoseAssembly`
+- hose assembly — create and edit form — pattern: create and edit form
 
 Models: uses `business.order`; missing `assembly`.
 
@@ -4049,7 +4049,7 @@ Users: powderCoater.
 
 Screens:
 - oven racks — document view — has: `universal.composed.ovenRacks`
-- cure profile — analytical list — has: `universal.composed.cureProfile`
+- cure profile — analytical list — pattern: analytical list
 
 Models: uses `business.order`; missing `rack`, `cure`.
 
@@ -4059,7 +4059,7 @@ Users: platingShop.
 
 Screens:
 - tank line — document view — has: `universal.composed.platingLine`
-- titrations — list report — has: `universal.composed.tankTitrations`
+- titrations — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `tank`, `titration`.
 
@@ -4069,7 +4069,7 @@ Users: concreteBlockPlant.
 
 Screens:
 - kiln loads — list report — pattern: list report
-- strength gain — analytical list — has: `universal.composed.strengthGain`
+- strength gain — analytical list — pattern: analytical list
 
 Models: uses `business.product`; missing `kiln`, `strength`.
 
@@ -4078,7 +4078,7 @@ Lens jobs by stage and the frame tracing of a job.
 Users: eyeglassLab.
 
 Screens:
-- lens jobs — kanban — has: `universal.composed.lensJobs`
+- lens jobs — kanban — pattern: kanban
 - frame trace — document view — has: `universal.composed.frameTrace`
 
 Models: uses `business.order`; missing `job`, `trace`.
@@ -4089,7 +4089,7 @@ Users: rabbitry.
 
 Screens:
 - hutch rows — document view — has: `universal.composed.hutchRows`
-- kindling dates — calendar — has: `universal.composed.kindlingDates`
+- kindling dates — calendar — pattern: calendar
 
 Models: uses `common.asset`; missing `hutch`, `litter`.
 
@@ -4109,7 +4109,7 @@ Users: tobaccoFarm.
 
 Screens:
 - barn tiers — document view — has: `universal.composed.tobaccoBarnTiers`
-- leaf grades — transaction entry — has: `universal.composed.leafGrades`
+- leaf grades — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `barn`, `tier`, `grade`.
 
@@ -4119,7 +4119,7 @@ Users: embryoTransfer.
 
 Screens:
 - flush results — list report — pattern: list report
-- recipient sync — calendar — has: `universal.composed.recipientSync`
+- recipient sync — calendar — pattern: calendar
 
 Models: uses `common.asset`; missing `flush`, `recipient`.
 
@@ -4139,7 +4139,7 @@ Users: logHomeBuilder.
 
 Screens:
 - wall courses — document view — has: `universal.composed.logCourses`
-- build stages — kanban — has: `universal.composed.logHomeStages`
+- build stages — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `log`, `course`.
 
@@ -4149,7 +4149,7 @@ Users: poleBarnBuilder.
 
 Screens:
 - post layout — document view — has: `universal.composed.postLayout`
-- barn quote — create and edit form — has: `universal.composed.poleBarnQuote`
+- barn quote — create and edit form — pattern: create and edit form
 
 Models: uses `business.order`; missing `post`, `truss`.
 
@@ -4169,7 +4169,7 @@ Users: epoxyFloors.
 
 Screens:
 - coat schedule — list report — pattern: list report
-- moisture test — transaction entry — has: `universal.composed.slabMoistureTest`
+- moisture test — transaction entry — pattern: transaction entry
 
 Models: uses `business.work`; missing `coat`, `moisture`.
 
@@ -4189,7 +4189,7 @@ Users: towerCrew.
 
 Screens:
 - tower elevation — document view — has: `universal.composed.towerAntennaStack`
-- climb checklist — checklist — has: `universal.composed.climbChecklist`
+- climb checklist — checklist — pattern: checklist
 
 Models: uses `business.work`; missing `climb`, `antenna`.
 
@@ -4199,7 +4199,7 @@ Users: brickPlant.
 
 Screens:
 - kiln car setting — document view — has: `universal.composed.kilnCarSetting`
-- firing curve — analytical list — has: `universal.composed.firingCurve`
+- firing curve — analytical list — pattern: analytical list
 
 Models: uses `business.product`; missing `kiln`, `car`, `firing`.
 
@@ -4209,7 +4209,7 @@ Users: fishSmokehouse.
 
 Screens:
 - smoker racks — document view — has: `universal.composed.smokerRacks`
-- smoke temperatures — analytical list — has: `universal.composed.smokeTemperatures`
+- smoke temperatures — analytical list — pattern: analytical list
 
 Models: uses `common.compliance`; missing `rack`, `temperature`.
 
@@ -4219,7 +4219,7 @@ Users: sakeBrewery.
 
 Screens:
 - rice polishing — list report — pattern: list report
-- mash readings — analytical list — has: `universal.composed.moromiReadings`
+- mash readings — analytical list — pattern: analytical list
 
 Models: uses `business.product`; missing `polish`, `mash`.
 
@@ -4238,7 +4238,7 @@ Users: woodenToyMaker.
 
 Screens:
 - toy cut list — document view — has: `universal.composed.toyCutList`
-- finish stages — kanban — has: `universal.composed.toyFinishStages`
+- finish stages — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `part`, `finish`.
 
@@ -4257,8 +4257,8 @@ A client's head measurements and the hats by blocking stage.
 Users: milliner.
 
 Screens:
-- head fitting — create and edit form — has: `universal.composed.headFitting`
-- blocking stages — kanban — has: `universal.composed.hatBlockingStages`
+- head fitting — create and edit form — pattern: create and edit form
+- blocking stages — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `fitting`, `block`.
 
@@ -4268,7 +4268,7 @@ Users: bootMaker.
 
 Screens:
 - foot tracing — document view — has: `universal.composed.footTracing`
-- boot bench — kanban — has: `universal.composed.bootBench`
+- boot bench — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `last`, `measure`.
 
@@ -4277,7 +4277,7 @@ River flow and output by day and the intake to turbine profile.
 Users: smallHydro.
 
 Screens:
-- flow and output — analytical list — has: `universal.composed.flowAndOutput`
+- flow and output — analytical list — pattern: analytical list
 - penstock profile — document view — has: `universal.composed.penstockProfile`
 
 Models: uses `common.asset`; missing `flow`, `head`.
@@ -4288,7 +4288,7 @@ Users: quailFarm.
 
 Screens:
 - brooder pens — document view — has: `universal.composed.quailBrooderPens`
-- hatch rates — analytical list — has: `universal.composed.quailHatchRates`
+- hatch rates — analytical list — pattern: analytical list
 
 Models: uses `common.asset`; missing `brooder`, `hatch`.
 
@@ -4297,7 +4297,7 @@ Velvet antler cut by bull and the pastures the herd moves through.
 Users: elkRanch.
 
 Screens:
-- velvet harvest — transaction entry — has: `universal.composed.velvetAntlerHarvest`
+- velvet harvest — transaction entry — pattern: transaction entry
 - pasture rotation — map view — has: `universal.composed.paddockRotation`
 
 Models: uses `common.asset`; missing `velvet`, `pasture`.
@@ -4327,8 +4327,8 @@ The lake beds by ripeness and the green rice bought from ricers.
 Users: wildRiceHarvester.
 
 Screens:
-- lake beds — map view — has: `universal.composed.wildRiceBeds`
-- green rice buys — transaction entry — has: `universal.composed.greenRiceBuys`
+- lake beds — map view — has: `universal.composed.blockMap`
+- green rice buys — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `bed`, `green`, `rice`.
 
@@ -4338,7 +4338,7 @@ Users: sorghumMill.
 
 Screens:
 - evaporator pan — document view — has: `universal.composed.sorghumEvaporator`
-- juice brix — analytical list — has: `universal.composed.sorghumBrix`
+- juice brix — analytical list — pattern: analytical list
 
 Models: uses `business.product`; missing `pan`, `brix`.
 
@@ -4357,8 +4357,8 @@ Repair and build jobs by stage and the barrel measurements of a job.
 Users: gunsmith.
 
 Screens:
-- bench jobs — kanban — has: `universal.composed.gunsmithJobs`
-- barrel measurements — create and edit form — has: `universal.composed.barrelMeasurements`
+- bench jobs — kanban — pattern: kanban
+- barrel measurements — create and edit form — pattern: create and edit form
 
 Models: uses `business.work`; missing `job`, `barrel`.
 
@@ -4368,7 +4368,7 @@ Users: mosaicStudio.
 
 Screens:
 - mosaic cartoon — document view — has: `universal.composed.mosaicCartoon`
-- commissions — kanban — has: `universal.composed.mosaicCommissions`
+- commissions — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `cartoon`, `tessera`.
 
@@ -4378,7 +4378,7 @@ Users: letterpressPrinter.
 
 Screens:
 - press form — document view — has: `universal.composed.letterpressForm`
-- job ticket — create and edit form — has: `universal.composed.letterpressTicket`
+- job ticket — create and edit form — pattern: create and edit form
 
 Models: uses `business.order`; missing `form`, `run`.
 
@@ -4398,7 +4398,7 @@ Users: pcbAssembler.
 
 Screens:
 - board placement — document view — has: `universal.composed.pcbPlacement`
-- reflow profile — analytical list — has: `universal.composed.reflowProfile`
+- reflow profile — analytical list — pattern: analytical list
 
 Models: uses `business.order`; missing `placement`, `reflow`.
 
@@ -4418,7 +4418,7 @@ Users: playgroundInstaller.
 
 Screens:
 - fall zones — document view — has: `universal.composed.playgroundFallZones`
-- safety audit — checklist — has: `universal.composed.playgroundAudit`
+- safety audit — checklist — pattern: checklist
 
 Models: uses `business.work`; missing `fall`, `zone`, `audit`.
 
@@ -4428,7 +4428,7 @@ Users: seawallContractor.
 
 Screens:
 - wall section — document view — has: `universal.composed.seawallSection`
-- tide windows — calendar — has: `universal.composed.tideWorkWindows`
+- tide windows — calendar — pattern: calendar
 
 Models: uses `business.work`; missing `section`, `tide`.
 
@@ -4438,7 +4438,7 @@ Users: cleanroomBuilder.
 
 Screens:
 - room classes — document view — has: `universal.composed.cleanroomLayout`
-- particle counts — analytical list — has: `universal.composed.particleCounts`
+- particle counts — analytical list — pattern: analytical list
 
 Models: uses `business.work`; missing `class`, `particle`.
 
@@ -4447,8 +4447,8 @@ The board feet of foam by area and the thickness checks on the wall.
 Users: sprayFoamInsulator.
 
 Screens:
-- foam takeoff — create and edit form — has: `universal.composed.foamTakeoff`
-- thickness checks — transaction entry — has: `universal.composed.foamThicknessCheck`
+- foam takeoff — create and edit form — pattern: create and edit form
+- thickness checks — transaction entry — pattern: transaction entry
 
 Models: uses `business.work`; missing `takeoff`, `thickness`.
 
@@ -4468,7 +4468,7 @@ Users: tannery.
 
 Screens:
 - hide lots — list report — pattern: list report
-- drum stages — kanban — has: `universal.composed.tanningDrums`
+- drum stages — kanban — pattern: kanban
 
 Models: uses `business.product`; missing `hide`, `drum`.
 
@@ -4478,7 +4478,7 @@ Users: bellFoundry.
 
 Screens:
 - bell profile — document view — has: `universal.composed.bellProfile`
-- tuning partials — analytical list — has: `universal.composed.bellPartials`
+- tuning partials — analytical list — pattern: analytical list
 
 Models: uses `business.product`; missing `profile`, `partial`.
 
@@ -4528,7 +4528,7 @@ Users: duckFarm.
 
 Screens:
 - barn flocks — analytical list — pattern: analytical list
-- processing schedule — calendar — has: `universal.composed.processingSlots`
+- processing schedule — calendar — pattern: calendar
 
 Models: uses `common.asset`; missing `flock`, `egg`.
 
@@ -4577,7 +4577,7 @@ Bog fields milled and the stockpiles with restoration duties.
 Users: peatHarvester.
 
 Screens:
-- bog fields — map view — has: `universal.composed.bogMap`
+- bog fields — map view — has: `universal.composed.blockMap`
 - stockpiles — list report — pattern: list report
 
 Models: uses `common.place`; missing `field`, `stockpile`.
@@ -4587,7 +4587,7 @@ Scale tickets by truck and the stockpiles by product.
 Users: gravelPit.
 
 Screens:
-- scale tickets — transaction entry — has: `universal.composed.scaleWeighing`
+- scale tickets — transaction entry — pattern: transaction entry
 - product piles — analytical list — pattern: analytical list
 
 Models: uses `business.order`; missing `ticket`, `pile`.
@@ -4648,7 +4648,7 @@ Users: meadery.
 
 Screens:
 - ferment batches — list report — pattern: list report
-- gravity readings — analytical list — has: `universal.composed.fermentLog`
+- gravity readings — analytical list — pattern: analytical list
 
 Models: uses `business.product`; missing `batch`, `gravity`.
 
@@ -4658,7 +4658,7 @@ Users: shingleMill.
 
 Screens:
 - block receipts — transaction entry — pattern: transaction entry
-- bundle grades — analytical list — has: `universal.composed.gradeTally`
+- bundle grades — analytical list — pattern: analytical list
 
 Models: uses `business.inventory`; missing `block`, `bundle`.
 
