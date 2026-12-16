@@ -147,7 +147,7 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | asbestosAbatement | Asbestos abatement contractor | 562910 | smallBusiness | FIN FIELD DOCS PEOPLE +abatementJobs | `common.compliance`, `business.workEffort` | air, waste | P1 | not looked up | 3 |
 | traumaCleanup | Trauma scene cleanup | 561790 | smallBusiness | FIN FIELD DOCS +sceneJobs | `business.workEffort`, `common.compliance` | scene, waste | P1 | not looked up | 3 |
 | professionalGuardian | Professional guardian | 624190 | soleProprietor smallBusiness | FIN DOCS +wardCare | `common.party`, `business.payment` | accounting, visit | P1 | not looked up | 3 |
-| aslInterpreting | Sign language interpreting agency | 541930 | smallBusiness | FIN PEOPLE BOOK +aslAssignments | `business.appointment`, `common.party` | assignment, certification | P1 | not looked up | 3 |
+| aslInterpreting | Sign language interpreting agency | 541930 | smallBusiness | FIN PEOPLE BOOK +interpreting | `business.appointment`, `common.party` | assignment, certification | P1 | not looked up | 3 |
 | respiteCare | Respite care provider | 624120 | nonProfit | FIN PEOPLE BOOK +respiteStays | `business.appointment`, `industry.healthcare.patient` | stay, care | P1 | not looked up | 3 |
 | supervisedVisitation | Supervised visitation center | 624190 | nonProfit | FIN PEOPLE BOOK DOCS +familyVisits | `common.party`, `business.appointment` | visit, observation | P1 | not looked up | 3 |
 | orthoPractice | Orthopedic practice | 621111 | smallBusiness | FIN BOOK PEOPLE DOCS +orthoClinic | `industry.healthcare.patient`, `industry.healthcare.encounter` | motion, injection | P2 | not looked up | 3 |
@@ -217,7 +217,7 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | urologyPractice | Urology practice | 621111 | smallBusiness | FIN BOOK +urologyVisits | `industry.healthcare.encounter` | diary | P1 | not looked up | 3 |
 | neurologyPractice | Neurology practice | 621111 | smallBusiness | FIN BOOK +neuroFollowUp | `industry.healthcare.encounter` | seizure | P1 | not looked up | 3 |
 | plasticSurgery | Plastic surgery practice | 621111 | smallBusiness | FIN BOOK +surgeryQuotes | `industry.healthcare.encounter`, `business.order` | quote | P1 | not looked up | 3 |
-| obgynPractice | Obstetrics practice | 621111 | smallBusiness | FIN BOOK +prenatalVisits | `industry.healthcare.patient`, `industry.healthcare.encounter` | prenatal | P1 | not looked up | 3 |
+| obgynPractice | Obstetrics practice | 621111 | smallBusiness | FIN BOOK +prenatalCare | `industry.healthcare.patient`, `industry.healthcare.encounter` | prenatal | P1 | not looked up | 3 |
 | denturist | Denture clinic | 621210 | soleProprietor smallBusiness | FIN BOOK +dentureWork | `industry.healthcare.patient`, `business.order` | case | P0 | not looked up | 3 |
 | sportsMedicine | Sports medicine clinic | 621111 | smallBusiness | FIN BOOK +returnToSport | `industry.healthcare.encounter` | return | P1 | not looked up | 3 |
 | travelClinic | Travel health clinic | 621999 | soleProprietor smallBusiness | FIN BOOK +tripPrep | `industry.healthcare.encounter` | trip | P0 | not looked up | 3 |
@@ -256,7 +256,7 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | reentryHouse | Reentry house | 623220 | nonProfit | FIN PEOPLE DOCS +reentryResidents | `common.party`, `common.compliance` | curfew, goal | P1 | not looked up | 3 |
 | foodPantry | Food pantry | 624210 | nonProfit | FIN INV PEOPLE +pantryDays | `business.inventory`, `common.party` | shelf, visit | P1 | not looked up | 3 |
 | handTherapy | Hand therapy clinic | 621340 | smallBusiness | FIN BOOK +handTherapyCases | `common.party`, `business.appointment` | splint, grip | P1 | not looked up | 3 |
-| prosthetist | Prosthetics and orthotics clinic | 621399 | smallBusiness | FIN BOOK CRM +limbFittings | `common.party`, `business.order` | limb, socket | P1 | not looked up | 3 |
+| prosthetist | Prosthetics and orthotics clinic | 621399 | smallBusiness | FIN BOOK CRM +orthoticsProsthetics | `common.party`, `business.order` | limb, socket | P1 | not looked up | 3 |
 | laserEyeCenter | Laser eye surgery center | 621320 | smallBusiness | FIN BOOK DOCS +lasikCases | `common.party`, `business.appointment` | cornea, surgery day | P1 | not looked up | 3 |
 | geneticCounselor | Genetic counseling practice | 621999 | soleProprietor smallBusiness | FIN BOOK DOCS +pedigreeCases | `common.party` | pedigree, result | P0 | not looked up | 3 |
 | lymphedemaClinic | Lymphedema clinic | 621340 | smallBusiness | FIN BOOK INV +lymphedemaCases | `common.party`, `business.order` | volume, garment | P1 | not looked up | 3 |
@@ -612,7 +612,7 @@ privateSchool, vocationalSchool, `privateCollege`.
 - take attendance — mobile task — has: industry.education.enrolment.takeAttendance
 - gradebook — transaction entry — has: industry.education.grade.gradebook
 - transcript — document view — has: industry.education.grade.transcript
-- report card — document view — has: `universal.composed.termReportCard`
+- report card — document view — pattern: document view
 Models: existing `industry.education.student.*`, `course.*`, `enrolment.*`, `grade.*`; missing application, reportCard,
 immunizationRecord, clockHours (vocational), tuitionPlan.
 
@@ -683,22 +683,22 @@ donationReceipt (in-kind by weight), partnerAgency, agencyOrder, clientVisit, te
 ### +kitting
 Runs a contract packager's jobs: each client's kits and their bills of materials, the client's materials on hand,
 pack jobs on the lines, labour against standards and the per-unit charges billed. Users: `contractPackager`.
-- clients — list report — has: `universal.composed.packagingClients`
+- clients — list report — pattern: list report
 - kit bills of materials — master-detail — has: `business.product.billOfMaterials`
 - client materials — list report — has: `business.inventory.stockList`
 - pack jobs — kanban — has: `industry.manufacturing.productionRun.runBoard`
-- labour against standard — analytical list — has: `universal.composed.laborStandard`
-- unit charges — list report — has: `universal.composed.unitCharges`
+- labour against standard — analytical list — pattern: analytical list
+- unit charges — list report — pattern: list report
 
 Models: `business.product`, `business.inventory`, `manufacturing.productionRun`; missing client, clientMaterial,
 kitBom, packJob, unitCharge, labourStandard.
 
 ### +alarmMonitoring
 Monitors alarm systems: monitored accounts with zones and call lists, the signal queue, calls to the owner and dispatch to police or fire, false-alarm permits and monitoring contracts. Users: `alarmCompany`.
-- signal queue — worklist — has: `universal.composed.signalQueue`
+- signal queue — worklist — pattern: worklist
 - account page — object page — pattern: objectPage
 - zones and devices — list report — has: `common.asset.register`
-- call lists — list report — has: `universal.composed.alarmCallList`
+- call lists — list report — pattern: list report
 - monitored sites — map — has: `common.place.placeMap`
 - alarm permits — list report — has: `industry.publicSector.license.licenseList`
 - monitoring contracts — list report — has: `business.subscription.subscriptionsList`
@@ -708,12 +708,12 @@ alarmPermit, callList.
 
 ### +debtCollection
 Works a collection agency's placements: accounts placed by each creditor, contact attempts within the allowed limits, disputes and validation notices, payment plans and remittances to creditors. Users: `collectionAgency`.
-- placements — import — has: `universal.composed.placements`
-- accounts to work — worklist — has: `universal.composed.accountsToWork`
+- placements — import — pattern: import
+- accounts to work — worklist — pattern: worklist
 - account page — object page — pattern: objectPage
-- disputes and validation — kanban — has: `universal.composed.collectionDisputes`
-- payment plans — list report — has: `universal.composed.paymentPlans`
-- remittances by creditor — report — has: `universal.composed.creditorRemittances`
+- disputes and validation — kanban — pattern: kanban
+- payment plans — list report — pattern: list report
+- remittances by creditor — report — pattern: report
 
 Models: `business.customerRelationship`, `business.payment`, `common.agreement`; missing placement, debtorAccount,
 contactAttempt, dispute, paymentPlan, remittance.
@@ -757,7 +757,7 @@ Models: missing *snowEvent*, *snowSite*, *snowService*, *saltUsage*, *snowRate*.
 What each property costs to keep: budgeted against actual hours per property and visit, the daily crew sheet with
 equipment and truck loadouts, and H-2B seasonal worker petitions, dates and housing. Users: `landscaping`,
 `treeService`.
-- budget against actual hours by property — analytical list — has: `universal.composed.crewBudget`
+- budget against actual hours by property — analytical list — pattern: analytical list
 - daily crew sheet — transaction entry — pattern: transaction entry
 - truck and trailer loadouts — task list — pattern: task list
 - H-2B workers, petitions and dates — list report — pattern: list report
@@ -774,7 +774,7 @@ winterizations, plant warranty replacements, and a tree inventory with arborist 
 - backflow test reports — document view — pattern: document view
 - start-ups and winterizations — calendar — pattern: calendar
 - plant warranty replacements — worklist — pattern: worklist
-- tree inventory — map — has: `universal.composed.treeInventory`
+- tree inventory — map — pattern: map
 - tree removal permits — list report — pattern: list report
 
 Models: `common.asset`, `common.place`; missing *irrigationSystem*, *irrigationZone*, *backflowTest*,
@@ -834,7 +834,7 @@ and matching cleaners to clients, and background checks and bonding. Users: `cle
 - pay rules by cleaner — list report — pattern: list report
 - drive time between visits — report — pattern: report
 - tip pool — report — pattern: report
-- availability and client matching — calendar — has: `universal.composed.cleanerMatching`
+- availability and client matching — calendar — pattern: calendar
 - background checks and bonding — list report — pattern: list report
 
 Models: `business.payroll`; missing *cleanerPayRule*, *driveTime*, *tipPool*, *cleanerAvailability*,
@@ -847,7 +847,7 @@ reports and linens. Users: `cleaningService`.
 - carpet job by room and area — transaction entry — pattern: transaction entry
 - window job by panes, height and lift — transaction entry — pattern: transaction entry
 - post-construction and move-out cleans — list report — pattern: list report
-- vacation rental turnovers from the host's calendar — calendar — has: `universal.composed.rentalTurnovers`
+- vacation rental turnovers from the host's calendar — calendar — pattern: calendar
 - turnover damage reports and linens — mobile task — pattern: mobile task
 
 Models: missing *carpetJob*, *windowJob*, *calendarFeed*, *turnover*, *damageReport*, *linenCount*.
@@ -913,7 +913,7 @@ Models: missing *heatTreatment*, *wildlifeTrap*, *wildlifePermit*, *exclusionRep
 ### +pestSales
 Selling service: reps with territories and commissions, inspections measured in linear and square feet turned into
 proposals, and proposals with program options. Users: `pestControl`.
-- sales reps and territories — map — has: `universal.composed.salesTerritories`
+- sales reps and territories — map — pattern: map
 - rep commissions — report — pattern: report
 - measured inspection — mobile task — pattern: mobile task
 - proposal with program options — document view — pattern: document view
@@ -936,7 +936,7 @@ The water at each visit: readings of chlorine, pH, alkalinity, saturation index,
 a dosing calculator that turns readings into chemical amounts, the trend by pool, chemicals billed per visit or included,
 and green-to-clean recoveries. Users: `poolService`.
 - water readings at a visit — mobile task — has: `universal.composed.waterReadings`
-- dosing calculator — calculator — has: `universal.composed.dosingCalculator`
+- dosing calculator — calculator — has: `universal.composed.waterTestDose`
 - readings by pool over time — analytical list — pattern: analytical list
 - chemicals billed or included — report — pattern: report
 - green-to-clean recoveries — worklist — pattern: worklist
@@ -981,7 +981,7 @@ Models: `business.workEffort`; missing *seasonalService*, *coverInstall*, *leakD
 Pools at hotels, HOAs and apartments: the health department log with readings several times a day, pool operator
 certificates, drain cover compliance, closures for contamination incidents, and inspection reports. Users:
 `poolService`.
-- health department log — transaction entry — has: `universal.composed.poolHealthLog`
+- health department log — transaction entry — pattern: transaction entry
 - pool operator certificates — list report — has: `industry.publicSector.license.licenseList`
 - drain cover compliance (VGB) — list report — pattern: list report
 - closures and incidents — worklist — pattern: worklist
@@ -994,7 +994,7 @@ Models: `common.compliance`; missing *healthLogEntry*, *operatorCertificate*, *d
 Techs and the routes they run: pay per pool or per route, chemical use by tech against what was billed, and routes
 bought and sold by price per account. Users: `poolService`.
 - tech pay per pool or route — report — pattern: report
-- chemical use by tech against billed — analytical list — has: `universal.composed.chemicalUse`
+- chemical use by tech against billed — analytical list — pattern: analytical list
 - route sales and purchases — list report — pattern: list report
 - route valuation — create and edit form — has: `business.pricing.priceSimulator`
 
@@ -1045,7 +1045,7 @@ Models: `business.subscription`, `business.invoice`, `business.pricing`; missing
 ### +studioStaff
 Instructors and their pay: pay per class, per student or per hour, substitutes and what they earn, the classes each
 instructor taught in a pay period, certifications (CPR, lifeguard, syllabus), and background checks for staff who work
-with minors. Users: `danceStudio`, `musicLessons`, `sportsInstruction`, `tutoringCenter`, `drivingSchool`, `martialArtsSchool`.
+with minors. Users: `danceStudio`, `musicLessons`, `sportsInstruction`, `tutoringCenter`, `drivingSchool`, `martialArtsSchool`, `fitnessStudio`, `gym`, `climbingGym`.
 - instructor pay rules — list report — pattern: list report
 - classes taught and pay by period — report — pattern: report
 - substitute requests — worklist — pattern: worklist
@@ -1339,7 +1339,7 @@ checked against active accounts. Users: `alarmCompany`.
 - cancellations and reasons — worklist — pattern: worklist
 - attrition by month — report — pattern: report
 - account purchases and takeovers — list report — pattern: list report
-- central station invoice against accounts — analytical list — has: `universal.composed.centralStationInvoice`
+- central station invoice against accounts — analytical list — pattern: analytical list
 
 Models: `business.subscription`, `common.agreement`; missing *rmrAccount*, *cancellation*, *accountPurchase*,
 *stationInvoice*.
@@ -2685,7 +2685,7 @@ Models: `business.invoice`, `business.payment`, `business.subscription`; missing
 ### +prenatalCare
 Pregnancy care visit by visit: the prenatal flow sheet by gestational week with weight, blood pressure, fundal height
 and fetal heart tones, labs and ultrasounds due by week, the risk screen against the center's criteria for birth at the
-center, and the birth plan. Users: `birthCenter`.
+center, and the birth plan. Users: `birthCenter`, `obgynPractice`.
 - prenatal flow sheet by week — analytical list — has: `personal.health.vitalsChart`
 - labs and ultrasounds due by week — worklist — pattern: worklist
 - risk screen against eligibility criteria — checklist — pattern: checklist
@@ -2765,7 +2765,7 @@ IVF or ICSI, embryo grades by day, biopsies sent for genetic testing, every step
 incubator readings. Users: `fertilityClinic`.
 - oocytes and embryos by patient and day — master-detail — has: `science.sample.lineageTree`
 - embryo grading by day — transaction entry — pattern: transaction entry
-- witness checks at each step — checklist — has: `universal.composed.witnessChecks`
+- witness checks at each step — checklist — pattern: checklist
 - biopsies sent for genetic testing and results — worklist — has: `science.assay.resultsTable`
 - semen analyses — list report — pattern: list report
 - incubator gas and temperature readings — analytical list — has: `science.measurement.seriesTable`
@@ -3104,7 +3104,7 @@ Users: septicService.
 
 Screens:
 - pumping route — mobile task — has: `universal.composed.pumperRoute`
-- tank inspection report — document view — has: `universal.composed.septicInspection`
+- tank inspection report — document view — has: `universal.composed.inspectionReport`
 - manifests to the treatment plant — document view — has: `universal.composed.wasteManifest`
 - system permits — list report — pattern: list report
 
@@ -3126,7 +3126,7 @@ The storm log by site with times, depth and salt, routes, photo proof and billin
 Users: snowRemoval.
 
 Screens:
-- storm log by site — transaction entry — has: `universal.composed.stormLog`
+- storm log by site — transaction entry — pattern: transaction entry
 - routes — map view — has: `universal.composed.driverRoute`
 - photo proof — mobile task — has: `universal.composed.visitProof`
 - billing per push — transaction entry — pattern: transaction entry
@@ -3160,7 +3160,7 @@ Inspection reports by level, camera photos and repair quotes.
 Users: chimneySweep.
 
 Screens:
-- chimney inspection report — document view — has: `universal.composed.chimneyReport`
+- chimney inspection report — document view — has: `universal.composed.inspectionReport`
 - camera photos — card list — pattern: card list
 - repair quote — transaction entry — has: `universal.composed.estimateSend`
 
@@ -3183,7 +3183,7 @@ Departures with their manifests, itineraries, guide assignments and supplier boo
 Users: tourOperator.
 
 Screens:
-- departure manifest — list report — has: `universal.composed.passengerManifest`
+- departure manifest — list report — pattern: list report
 - itinerary — object page — has: `universal.composed.guestItinerary`
 - guide assignments — calendar — pattern: calendar
 - supplier bookings — list report — pattern: list report
@@ -3208,7 +3208,7 @@ Users: languageSchool.
 
 Screens:
 - placement test — wizard — has: `universal.composed.questionLogic`
-- progress by level — document view — has: `universal.composed.termReportCard`
+- progress by level — document view — pattern: document view
 - international students — list report — pattern: list report
 
 Models: uses `industry.education.student`; missing `placement`, `levelProgress`.
@@ -3229,7 +3229,7 @@ Skills checked off by level, lanes booked and make-up credits.
 Users: swimSchool.
 
 Screens:
-- skills by level — checklist — has: `universal.composed.swimLevels`
+- skills by level — checklist — has: `universal.composed.skillCheckoff`
 - lanes by hour — calendar — has: `universal.composed.resourceDay`
 - make-up credits — list report — pattern: list report
 
@@ -3275,7 +3275,7 @@ Users: dermatologyPractice.
 
 Screens:
 - lesion map — document view — has: `universal.composed.lesionMap`
-- biopsy log to result — worklist — has: `universal.composed.biopsyLog`
+- biopsy log to result — worklist — pattern: worklist
 - cosmetic visits — list report — pattern: list report
 
 Models: uses `industry.healthcare.encounter`; missing `lesion`, `biopsy`.
@@ -3320,7 +3320,7 @@ Users: abaProvider.
 
 Screens:
 - session data by target — transaction entry — has: `universal.composed.abaTargets`
-- authorized hours against used — analytical list — has: `universal.composed.authorizationHours`
+- authorized hours against used — analytical list — pattern: analytical list
 - supervision — list report — pattern: list report
 
 Models: uses `industry.healthcare.encounter`; missing `target`, `trial`, `authorization`.
@@ -3362,7 +3362,7 @@ Models: uses `industry.healthcare.patient`; missing `supportPlan`, `fireDrill`.
 
 ### +orthoticsProsthetics
 Limb measurements, fittings, device delivery and billing codes.
-Users: prostheticsClinic.
+Users: prostheticsClinic, `prosthetist`.
 
 Screens:
 - limb measurements — create and edit form — has: `universal.composed.limbMeasurements`
@@ -3409,7 +3409,7 @@ The service report with before and after, the sticker date and the next cleaning
 Users: hoodCleaning.
 
 Screens:
-- hood service report — document view — has: `universal.composed.hoodReport`
+- hood service report — document view — has: `universal.composed.inspectionReport`
 - next cleaning by cooking volume — worklist — pattern: worklist
 - photos — mobile task — has: `universal.composed.visitProof`
 
@@ -3420,7 +3420,7 @@ Lists cleaned and sorted, the postage statement and drops at the post office.
 Users: mailingHouse.
 
 Screens:
-- postage statement — document view — has: `universal.composed.postageStatement`
+- postage statement — document view — pattern: document view
 - list hygiene — list report — has: `universal.composed.listHygiene`
 - drops — calendar — pattern: calendar
 
@@ -3432,7 +3432,7 @@ Users: courtReportingSchool.
 
 Screens:
 - speed tests by wpm and accuracy — analytical list — has: `universal.composed.speedTests`
-- certification progress — document view — has: `universal.composed.termReportCard`
+- certification progress — document view — pattern: document view
 
 Models: uses `industry.education.student`; missing `speedTest`.
 
@@ -3442,7 +3442,7 @@ Users: cdlSchool.
 
 Screens:
 - skills test by maneuver — transaction entry — has: `universal.composed.skillsTest`
-- behind-the-wheel hours — list report — has: `universal.composed.bthHours`
+- behind-the-wheel hours — list report — pattern: list report
 - trucks booked — calendar — has: `universal.composed.resourceDay`
 
 Models: uses `industry.education.student`; missing `skillsTest`, `behindWheelHour`.
@@ -3453,7 +3453,7 @@ Users: nursingSchool.
 
 Screens:
 - clinical rotations — calendar — pattern: calendar
-- competency checkoffs — checklist — has: `universal.composed.competencyCheckoff`
+- competency checkoffs — checklist — pattern: checklist
 - clinical hours — list report — pattern: list report
 
 Models: uses `industry.education.student`; missing `clinicalHour`, `competency`.
@@ -3518,7 +3518,7 @@ Users: infusionCenter.
 Screens:
 - chairs by hour — calendar — has: `universal.composed.resourceDay`
 - infusion record with rate steps — transaction entry — has: `universal.composed.infusionRecord`
-- prior authorizations — worklist — has: `universal.composed.authorizationHours`
+- prior authorizations — worklist — pattern: worklist
 
 Models: uses `industry.healthcare.patient`; missing `infusion`, `chair`.
 
@@ -3537,7 +3537,7 @@ Notes in the queue with turnaround time and quality audits.
 Users: medicalTranscription.
 
 Screens:
-- notes with turnaround — worklist — has: `universal.composed.noteTurnaround`
+- notes with turnaround — worklist — pattern: worklist
 - quality audits — list report — pattern: list report
 
 Models: uses `common.document`; missing `note`, `turnaround`.
@@ -3558,7 +3558,7 @@ Users: memoryCare.
 
 Screens:
 - behaviour log by shift — transaction entry — has: `universal.composed.behaviorLog`
-- door alarms — list report — has: `universal.composed.doorAlarms`
+- door alarms — list report — pattern: list report
 - activities — calendar — pattern: calendar
 
 Models: uses `industry.healthcare.patient`; missing `behaviorLog`, `wanderRisk`.
@@ -3601,7 +3601,7 @@ Users: blindsInstaller.
 
 Screens:
 - window measurements — create and edit form — has: `universal.composed.windowMeasure`
-- maker orders — list report — has: `universal.composed.dealerOrders`
+- maker orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `windowMeasure`.
 
@@ -3671,7 +3671,7 @@ Users: pediatricPractice.
 
 Screens:
 - growth chart — analytical list — has: `universal.composed.growthChart`
-- immunizations due — list report — has: `universal.composed.immunizationSchedule`
+- immunizations due — list report — pattern: list report
 
 Models: uses `industry.healthcare.patient`; missing `growth`, `immunization`.
 
@@ -3700,7 +3700,7 @@ Participants placed in jobs with wage and retention.
 Users: workforceBoard.
 
 Screens:
-- job placements — list report — has: `universal.composed.jobPlacements`
+- job placements — list report — pattern: list report
 - training — list report — has: `universal.composed.trainingMatrix`
 
 Models: uses `common.party`; missing `participant`, `placement`.
@@ -3730,7 +3730,7 @@ Containers out, swaps and dumps requested and tonnage billed.
 Users: dumpsterRental.
 
 Screens:
-- swaps and dumps — worklist — has: `universal.composed.containerSwaps`
+- swaps and dumps — worklist — pattern: worklist
 - dump tickets — list report — has: `universal.composed.scaleTicket`
 
 Models: uses `common.asset`; missing `container`, `swap`.
@@ -3750,7 +3750,7 @@ Air samples during and after the work and the waste manifest.
 Users: asbestosAbatement.
 
 Screens:
-- air samples — list report — has: `universal.composed.airSamples`
+- air samples — list report — pattern: list report
 - waste manifest — document view — has: `universal.composed.wasteManifest`
 
 Models: uses `common.compliance`; missing `air`, `waste`.
@@ -3771,26 +3771,16 @@ Users: professionalGuardian.
 
 Screens:
 - ward accounting — document view — has: `universal.composed.wardAccounting`
-- visits — list report — has: `universal.composed.fieldVisits`
+- visits — list report — pattern: list report
 
 Models: uses `common.party`; missing `accounting`, `visit`.
-
-### +aslAssignments
-Assignments by interpreter and day and the certifications each holds.
-Users: aslInterpreting.
-
-Screens:
-- interpreter assignments — calendar — has: `universal.composed.interpreterAssignments`
-- interpreter certifications — list report — has: `universal.composed.interpreterCerts`
-
-Models: uses `business.appointment`; missing `assignment`, `certification`.
 
 ### +respiteStays
 Respite stays booked by bed and the care tasks of each guest.
 Users: respiteCare.
 
 Screens:
-- respite bookings — calendar — has: `universal.composed.respiteBookings`
+- respite bookings — calendar — pattern: calendar
 - care plan tasks — checklist — has: `universal.composed.carePlanTasks`
 
 Models: uses `business.appointment`; missing `stay`, `care`.
@@ -3801,7 +3791,7 @@ Users: supervisedVisitation.
 
 Screens:
 - visit observation — create and edit form — has: `universal.composed.visitObservation`
-- visit windows — calendar — has: `universal.composed.visitWindows`
+- visit windows — calendar — pattern: calendar
 
 Models: uses `common.party`; missing `visit`, `observation`.
 
@@ -3821,7 +3811,7 @@ Users: equineVet.
 
 Screens:
 - lameness exam — create and edit form — has: `universal.composed.lamenessExam`
-- Coggins tests — list report — has: `universal.composed.cogginsTests`
+- Coggins tests — list report — pattern: list report
 
 Models: uses `personal.pets`; missing `lameness`, `coggins`.
 
@@ -3831,7 +3821,7 @@ Users: diabetesEducation.
 
 Screens:
 - glucose log — analytical list — has: `universal.composed.glucoseLog`
-- class sessions — list report — has: `universal.composed.classSessions`
+- class sessions — list report — pattern: list report
 
 Models: uses `industry.healthcare.patient`; missing `glucose`, `class`.
 
@@ -3841,7 +3831,7 @@ Users: radiationOncology.
 
 Screens:
 - simulation order — document view — has: `universal.composed.simulationOrder`
-- fractions delivered — list report — has: `universal.composed.fractionLog`
+- fractions delivered — list report — pattern: list report
 
 Models: uses `industry.healthcare.patient`; missing `fraction`, `simulation`.
 
@@ -3850,7 +3840,7 @@ Collection kits sent to parents and units by position in the dewar.
 Users: cordBloodBank.
 
 Screens:
-- collection kits — list report — has: `universal.composed.collectionKits`
+- collection kits — list report — pattern: list report
 - dewar map — document view — has: `universal.composed.dewarMap`
 
 Models: uses `business.inventory`; missing `kit`, `dewar`.
@@ -3919,7 +3909,7 @@ Project sign-offs by subject and the hours each student has.
 Users: amtSchool.
 
 Screens:
-- project sign-offs — list report — has: `universal.composed.projectSignoffs`
+- project sign-offs — list report — pattern: list report
 - student hours — analytical list — has: `universal.composed.clockHours`
 
 Models: uses `industry.education.student`; missing `signoff`, `hours`.
@@ -3930,7 +3920,7 @@ Users: graffitiRemoval.
 
 Screens:
 - graffiti reports — map view — has: `universal.composed.graffitiReports`
-- photo points — list report — has: `universal.composed.photoPoints`
+- photo points — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `report`, `photo`.
 
@@ -3949,7 +3939,7 @@ Completion certificates sent to the court.
 Users: duiSchool.
 
 Screens:
-- completion certificates — list report — has: `universal.composed.completionCertificates`
+- completion certificates — list report — pattern: list report
 
 Models: uses `industry.education.student`; missing `certificate`.
 
@@ -3967,8 +3957,8 @@ The skills check-off of each student and cards issued.
 Users: cprTraining.
 
 Screens:
-- skills check-off — checklist — has: `universal.composed.competencyCheckoff`
-- cards issued — list report — has: `universal.composed.cardIssuance`
+- skills check-off — checklist — pattern: checklist
+- cards issued — list report — pattern: list report
 
 Models: uses `industry.education.student`; missing `skills`, `card`.
 
@@ -3987,7 +3977,7 @@ The session plan with its songs and goals.
 Users: musicTherapy.
 
 Screens:
-- session plan — list report — has: `universal.composed.sessionPlaylist`
+- session plan — list report — pattern: list report
 - goal attainment — analytical list — has: `universal.composed.goalAttainment`
 
 Models: uses `industry.healthcare.patient`; missing `session`, `goal`.
@@ -4057,7 +4047,7 @@ Users: seniorCenter.
 
 Screens:
 - activity calendar — calendar — has: `universal.composed.activityCalendar`
-- lunch counts — analytical list — has: `universal.composed.lunchCounts`
+- lunch counts — analytical list — has: `universal.composed.mealCounts`
 
 Models: uses `common.event`; missing `activity`, `meal`.
 
@@ -4066,7 +4056,7 @@ Matches with their support check-ins.
 Users: mentoringProgram.
 
 Screens:
-- match support — list report — has: `universal.composed.matchSupport`
+- match support — list report — pattern: list report
 
 Models: uses `common.party`; missing `match`.
 
@@ -4075,7 +4065,7 @@ Partner agency orders by size and month.
 Users: diaperBank.
 
 Screens:
-- partner orders — list report — has: `universal.composed.partnerOrders`
+- partner orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `partner`.
 
@@ -4094,8 +4084,8 @@ Home visits by family and the developmental screenings.
 Users: headStart.
 
 Screens:
-- home visits — list report — has: `universal.composed.homeVisits`
-- screenings — list report — has: `universal.composed.screeningResult`
+- home visits — list report — pattern: list report
+- screenings — list report — pattern: list report
 
 Models: uses `industry.education.student`; missing `visit`, `screening`.
 
@@ -4105,7 +4095,7 @@ Users: transitionalHousing.
 
 Screens:
 - resident goals — checklist — has: `universal.composed.residentGoals`
-- unit turnovers — list report — has: `universal.composed.turnovers`
+- unit turnovers — list report — pattern: list report
 
 Models: uses `common.party`; missing `goal`, `unit`.
 
@@ -4124,7 +4114,7 @@ Users: parkingEnforcement.
 
 Screens:
 - chalk rounds — mobile task — has: `universal.composed.chalkRounds`
-- citation appeals — worklist — has: `universal.composed.citationAppeals`
+- citation appeals — worklist — pattern: worklist
 
 Models: uses `common.compliance`; missing `chalk`, `appeal`.
 
@@ -4171,7 +4161,7 @@ Each student's hours toward the license by course.
 Users: realEstateSchool.
 
 Screens:
-- hours toward license — analytical list — has: `universal.composed.licenseHours`
+- hours toward license — analytical list — has: `universal.composed.clockHours`
 
 Models: uses `industry.education.student`; missing `hours`.
 
@@ -4189,7 +4179,7 @@ Skills checked off by event and level.
 Users: gymnasticsAcademy.
 
 Screens:
-- skill sheet — checklist — has: `universal.composed.skillSheet`
+- skill sheet — checklist — has: `universal.composed.skillCheckoff`
 
 Models: uses `industry.education.student`; missing `skill`.
 
@@ -4199,7 +4189,7 @@ Users: gastroenterology.
 
 Screens:
 - procedure board — calendar — has: `universal.composed.procedureBoard`
-- prep calls — worklist — has: `universal.composed.prepCalls`
+- prep calls — worklist — pattern: worklist
 
 Models: uses `industry.healthcare.encounter`; missing `scope`, `prep`.
 
@@ -4235,7 +4225,7 @@ Patients waiting in the virtual room by provider.
 Users: telehealthPractice.
 
 Screens:
-- virtual waiting room — worklist — has: `universal.composed.virtualWaitingRoom`
+- virtual waiting room — worklist — pattern: worklist
 
 Models: uses `business.appointment`; missing `queue`.
 
@@ -4244,7 +4234,7 @@ The roster of a school visit with consent and treatment.
 Users: mobileDentist.
 
 Screens:
-- school visit roster — list report — has: `universal.composed.schoolVisitRoster`
+- school visit roster — list report — pattern: list report
 
 Models: uses `industry.healthcare.patient`; missing `roster`, `consent`.
 
@@ -4309,7 +4299,7 @@ Visits with the items each family took.
 Users: clothingCloset.
 
 Screens:
-- closet visits — list report — has: `universal.composed.closetVisits`
+- closet visits — list report — pattern: list report
 
 Models: uses `common.party`; missing `visit`.
 
@@ -4319,7 +4309,7 @@ Users: parkingValet.
 
 Screens:
 - key board — document view — has: `universal.composed.keyBoard`
-- valet tickets — list report — has: `universal.composed.valetTickets`
+- valet tickets — list report — pattern: list report
 
 Models: uses `common.asset`; missing `key`, `ticket`.
 
@@ -4328,7 +4318,7 @@ Sweeps by site with the dog, handler and result.
 Users: k9Detection.
 
 Screens:
-- sweep log — list report — has: `universal.composed.sweepLog`
+- sweep log — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `sweep`.
 
@@ -4356,7 +4346,7 @@ Hive removals with where the bees went.
 Users: beeRemoval.
 
 Screens:
-- removals — list report — has: `universal.composed.hiveRemovals`
+- removals — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `removal`.
 
@@ -4365,7 +4355,7 @@ Traps set at customers' homes due a check.
 Users: wildlifeRemoval.
 
 Screens:
-- trap checks — worklist — has: `universal.composed.trapChecks`
+- trap checks — worklist — pattern: worklist
 
 Models: uses `business.workEffort`; missing `trap`.
 
@@ -4441,15 +4431,6 @@ Screens:
 
 Models: uses `business.order`; missing `quote`.
 
-### +prenatalVisits
-The prenatal flow sheet of a pregnancy by visit.
-Users: obgynPractice.
-
-Screens:
-- prenatal flow sheet — analytical list — has: `universal.composed.prenatalFlow`
-
-Models: uses `industry.healthcare.encounter`; missing `prenatal`.
-
 ### +dentureWork
 Denture cases by stage from impression to delivery.
 Users: denturist.
@@ -4464,7 +4445,7 @@ The return-to-play steps an athlete has cleared.
 Users: sportsMedicine.
 
 Screens:
-- return to play — checklist — has: `universal.composed.returnToPlaySteps`
+- return to play — checklist — has: `universal.composed.returnToPlay`
 
 Models: uses `industry.healthcare.encounter`; missing `return`.
 
@@ -4473,7 +4454,7 @@ The vaccines and advice for a traveler's trip.
 Users: travelClinic.
 
 Screens:
-- trip vaccines — list report — has: `universal.composed.tripVaccines`
+- trip vaccines — list report — pattern: list report
 
 Models: uses `industry.healthcare.encounter`; missing `trip`.
 
@@ -4482,7 +4463,7 @@ Applications for help by stage and amount.
 Users: rentalAssistance.
 
 Screens:
-- applications — worklist — has: `universal.composed.rentalAssistanceQueue`
+- applications — worklist — pattern: worklist
 
 Models: uses `common.party`; missing `application`.
 
@@ -4510,7 +4491,7 @@ Gaylords received by client and the commodities sold.
 Users: ewasteRecycler.
 
 Screens:
-- gaylord intake — list report — has: `universal.composed.gaylordIntake`
+- gaylord intake — list report — pattern: list report
 - commodity sales — analytical list — has: `universal.composed.commoditySales`
 
 Models: uses `business.inventory`; missing `gaylord`, `commodity`.
@@ -4520,7 +4501,7 @@ Restaurants due for pumping and the manifest of each pump-out.
 Users: greaseTrapPumping.
 
 Screens:
-- pumping due — worklist — has: `universal.composed.trapsDue`
+- pumping due — worklist — pattern: worklist
 - pump-out manifest — transaction entry — has: `universal.composed.pumpOutManifest`
 
 Models: uses `common.compliance`; missing `trap`, `manifest`.
@@ -4530,7 +4511,7 @@ Yards on this week's spray route and the treatment record.
 Users: mosquitoService.
 
 Screens:
-- spray route — map view — has: `universal.composed.yardSprayRoute`
+- spray route — map view — has: `universal.composed.stopRouteMap`
 - treatment record — transaction entry — has: `universal.composed.barrierTreatment`
 
 Models: uses `business.appointment`; missing `yard`, `treatment`.
@@ -4540,7 +4521,7 @@ Bins washed by street on pickup day.
 Users: binCleaning.
 
 Screens:
-- wash route — list report — has: `universal.composed.binWashRoute`
+- wash route — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `route`, `bin`.
 
@@ -4550,7 +4531,7 @@ Users: fingerprinting.
 
 Screens:
 - print appointments — calendar — has: `universal.composed.fingerprintAppointments`
-- submissions — list report — has: `universal.composed.printSubmissions`
+- submissions — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `appointment`, `submission`.
 
@@ -4580,7 +4561,7 @@ Users: hvacSchool.
 
 Screens:
 - lab stations — document view — has: `universal.composed.hvacLabStations`
-- exam results — list report — has: `universal.composed.certExamResults`
+- exam results — list report — pattern: list report
 
 Models: uses `common.party`; missing `lab`, `certification`.
 
@@ -4599,7 +4580,7 @@ Users: droneSchool.
 
 Screens:
 - practice field — document view — has: `universal.composed.droneCourseField`
-- logged flights — list report — has: `universal.composed.studentFlightLog`
+- logged flights — list report — pattern: list report
 
 Models: uses `common.party`; missing `flight`, `maneuver`.
 
@@ -4619,7 +4600,7 @@ Users: pediatricDentist.
 
 Screens:
 - primary tooth chart — document view — has: `universal.composed.primaryToothChart`
-- recall list — worklist — has: `universal.composed.dentalRecalls`
+- recall list — worklist — pattern: worklist
 
 Models: uses `common.party`; missing `chart`, `recall`.
 
@@ -4656,7 +4637,7 @@ Ride requests matched to volunteer drivers.
 Users: seniorRides.
 
 Screens:
-- ride matching — worklist — has: `universal.composed.volunteerRideMatching`
+- ride matching — worklist — pattern: worklist
 
 Models: uses `business.appointment`; missing `ride`, `driver`.
 
@@ -4665,7 +4646,7 @@ Tutor and learner pairs with hours and the reading level gains.
 Users: literacyCouncil.
 
 Screens:
-- tutor pairs — list report — has: `universal.composed.literacyTutorPairs`
+- tutor pairs — list report — pattern: list report
 - level gains — analytical list — has: `universal.composed.readingLevelGains`
 
 Models: uses `common.party`; missing `tutor`, `learner`.
@@ -4675,7 +4656,7 @@ Cases by advocate with visits due and the court dates.
 Users: advocateProgram.
 
 Screens:
-- advocate caseload — worklist — has: `universal.composed.advocateCaseload`
+- advocate caseload — worklist — pattern: worklist
 - court dates — calendar — has: `universal.composed.hearingDates`
 
 Models: uses `common.party`; missing `case`, `visit`.
@@ -4696,7 +4677,7 @@ Users: birdControl.
 
 Screens:
 - netting plan — document view — has: `universal.composed.birdNettingPlan`
-- site visits — list report — has: `universal.composed.birdSiteVisits`
+- site visits — list report — pattern: list report
 
 Models: uses `business.work`; missing `netting`, `visit`.
 
@@ -4705,7 +4686,7 @@ The night route through the lots swept and the debris dumped by lot.
 Users: lotSweeper.
 
 Screens:
-- sweep route — map view — has: `universal.composed.lotSweepRoute`
+- sweep route — map view — has: `universal.composed.stopRouteMap`
 - debris log — transaction entry — has: `universal.composed.sweepDebrisLog`
 
 Models: uses `business.work`; missing `lot`, `debris`.
@@ -4734,8 +4715,8 @@ Kiosk pickups by pharmacy and the containers out with customers.
 Users: sharpsMailback.
 
 Screens:
-- kiosk pickups — list report — has: `universal.composed.sharpsKioskPickups`
-- containers out — worklist — has: `universal.composed.sharpsContainers`
+- kiosk pickups — list report — pattern: list report
+- containers out — worklist — pattern: worklist
 
 Models: uses `common.compliance`; missing `kiosk`, `container`.
 
@@ -4745,7 +4726,7 @@ Users: hoardingCleanout.
 
 Screens:
 - room progress — kanban — has: `universal.composed.cleanoutRooms`
-- keep list — list report — has: `universal.composed.keepItems`
+- keep list — list report — pattern: list report
 
 Models: uses `business.work`; missing `room`, `keep`.
 
@@ -4754,7 +4735,7 @@ Families matched to nannies and the placement checklist.
 Users: nannyAgency.
 
 Screens:
-- family matches — list report — has: `universal.composed.nannyMatches`
+- family matches — list report — pattern: list report
 - placement checklist — checklist — has: `universal.composed.nannyPlacementSteps`
 
 Models: uses `common.party`; missing `match`, `placement`.
@@ -4775,7 +4756,7 @@ Users: culinarySchool.
 
 Screens:
 - practical scores — transaction entry — has: `universal.composed.culinaryPracticals`
-- kitchen stations — document view — has: `universal.composed.culinaryStations`
+- kitchen stations — document view — has: `universal.composed.kitchenStations`
 
 Models: uses `common.party`; missing `practical`, `station`.
 
@@ -4785,7 +4766,7 @@ Users: englishSchool.
 
 Screens:
 - placement test — create and edit form — has: `universal.composed.eslPlacement`
-- class levels — list report — has: `universal.composed.eslLevels`
+- class levels — list report — pattern: list report
 
 Models: uses `common.party`; missing `placement`, `level`.
 
@@ -4795,7 +4776,7 @@ Users: reentryHouse.
 
 Screens:
 - curfew log — transaction entry — has: `universal.composed.curfewLog`
-- resident goals — list report — has: `universal.composed.reentryGoals`
+- resident goals — list report — pattern: list report
 
 Models: uses `common.party`; missing `curfew`, `goal`.
 
@@ -4819,23 +4800,13 @@ Screens:
 
 Models: uses `common.party`; missing `splint`, `grip`.
 
-### +limbFittings
-A residual limb's measurements and the devices by fitting stage.
-Users: prosthetist.
-
-Screens:
-- limb measurements — document view — has: `universal.composed.residualLimbMeasure`
-- fitting stages — kanban — has: `universal.composed.prostheticFittings`
-
-Models: uses `business.order`; missing `limb`, `socket`.
-
 ### +lasikCases
 A patient's corneal thickness map and the surgery day list.
 Users: laserEyeCenter.
 
 Screens:
 - corneal map — document view — has: `universal.composed.cornealMap`
-- surgery day — worklist — has: `universal.composed.lasikDayList`
+- surgery day — worklist — pattern: worklist
 
 Models: uses `common.party`; missing `cornea`, `surgery`, `day`.
 
@@ -4845,7 +4816,7 @@ Users: geneticCounselor.
 
 Screens:
 - family pedigree — document view — has: `universal.composed.familyPedigree`
-- test results — list report — has: `universal.composed.geneticTestResults`
+- test results — list report — pattern: list report
 
 Models: uses `common.party`; missing `pedigree`, `result`.
 
@@ -4855,7 +4826,7 @@ Users: lymphedemaClinic.
 
 Screens:
 - limb volume — analytical list — has: `universal.composed.limbVolumeChart`
-- garment orders — list report — has: `universal.composed.compressionGarmentOrders`
+- garment orders — list report — pattern: list report
 
 Models: uses `common.party`; missing `volume`, `garment`.
 
@@ -4865,7 +4836,7 @@ Users: mohsSurgery.
 
 Screens:
 - lesion map — document view — has: `universal.composed.mohsStageMap`
-- day cases — worklist — has: `universal.composed.mohsDayCases`
+- day cases — worklist — pattern: worklist
 
 Models: uses `common.party`; missing `stage`, `margin`.
 
@@ -4874,7 +4845,7 @@ Wheelchairs, walkers and beds lent out and due back.
 Users: equipmentLoanCloset.
 
 Screens:
-- loans — list report — has: `universal.composed.medicalEquipmentLoans`
+- loans — list report — pattern: list report
 
 Models: uses `common.asset`; missing `loan`, `return`.
 
@@ -4884,7 +4855,7 @@ Users: travelNurseAgency.
 
 Screens:
 - assignment board — kanban — has: `universal.composed.nurseAssignmentBoard`
-- credentials — worklist — has: `universal.composed.nurseCredentials`
+- credentials — worklist — pattern: worklist
 
 Models: uses `common.party`; missing `assignment`, `credential`.
 
@@ -4894,7 +4865,7 @@ Users: goosePatrol.
 
 Screens:
 - site map — map view — pattern: map view
-- visit log — mobile task — has: `universal.composed.birdSiteVisits`
+- visit log — mobile task — pattern: mobile task
 
 Models: uses `business.work`; missing `site`, `visit`.
 
@@ -4914,7 +4885,7 @@ Users: outdoorSchool.
 
 Screens:
 - week groups — calendar — pattern: calendar
-- trail groups — list report — has: `universal.composed.programRoster`
+- trail groups — list report — pattern: list report
 
 Models: uses `business.event`; missing `group`, `trip`.
 
@@ -4954,7 +4925,7 @@ Users: credentialing.
 
 Screens:
 - enrollments — kanban — pattern: kanban
-- expiring credentials — list report — has: `universal.composed.interpreterCerts`
+- expiring credentials — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `provider`, `payer`.
 
@@ -5043,7 +5014,7 @@ Cases by block and slide and the signed diagnosis.
 Users: pathologyLab.
 
 Screens:
-- case tracking — worklist — has: `universal.composed.biopsyLog`
+- case tracking — worklist — pattern: worklist
 - diagnosis report — document view — has: `universal.composed.expertReport`
 
 Models: uses `business.work`; missing `case`, `slide`.

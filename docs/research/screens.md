@@ -469,6 +469,25 @@ existing parts (43%), and 16 on new parts (8%), one of which (`expertReport`) fi
 before had written a new part for 95% to 99% of their trade screens. The key cutter then took the locksmith's `+keySystems` app whole instead of its own two screens, and
 that app's key hierarchy screen now uses `masterKeyChart`.
 
+The consolidation (2026-12-15) applied the first rule to the parts already written and merged the near copies:
+
+- 496 parts were plain lists by structure: only panels, texts, stats, badges, chips, buttons, a toolbar with at most
+  one filter, and exactly one table. Each filled a catalog screen, and the 571 screens that named one now name their
+  own pattern type (363 list reports, 74 worklists, 28 analytical lists, 23 document views, 22 transaction entries,
+  19 calendars, and a few of other types). The parts are removed.
+- Of the 1,193 parts left, groups whose summaries mean nearly the same (cosine 0.6 or more), read one by one, gave 40
+  parts that copy another for a different trade: eight routes of stops in order, two inspection reports, two
+  inspection checklists, two water tests and their dosing, a bin wall, kitchen stations, meal counts, device intake,
+  a repair queue, patrol zones, skill sheets, and single pairs such as two audiograms and two drone missions. They
+  are merged into 28 parts, the 13 named for one trade renamed for the job (`stopRouteMap`, `inspectionReport`,
+  `waterTestDose` and the like). Parts of the same kind that draw different objects stay apart: a coach seat map and a
+  theatre's, a tooth chart and a body chart, a truss profile and a truss layout.
+- The industry apps, embedded by description and screens, gave ten that do another's job under a different trade.
+  Each business of the dropped app is moved to the kept app's Users line.
+
+The library holds 1,153 composed parts after it. Of the catalog's 5,423 screens of industry apps 3,940 (73%) are
+pattern screens and 1,483 (27%) name a part.
+
 ## Pattern gaps
 
 New universal screen patterns to add, each a screen tree with slots and params over the components above:

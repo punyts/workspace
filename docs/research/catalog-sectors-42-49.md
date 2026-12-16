@@ -159,7 +159,7 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | uniformStore | Scrubs and uniform store | 458110 | smallBusiness | FIN POS INV CRM +groupAccounts | `business.order`, `common.party` | allowance, size | P1 | not looked up | 3 |
 | fireworksStand | Fireworks stand operator | 459999 | smallBusiness | FIN POS INV +fireworksStands | `common.compliance`, `business.inventory` | permit, magazine | P1 | not looked up | 3 |
 | monumentDealer | Headstone and monument dealer | 459999 | smallBusiness | FIN CRM +monumentOrders | `business.order`, `common.agreement` | stone, approval | P0 | not looked up | 3 |
-| hairReplacementStudio | Wig and hair replacement studio | 456199 | soleProprietor smallBusiness | FIN POS CRM BOOK +hairSystems | `business.order`, `business.appointment` | fitting, system | P0 | not looked up | 3 |
+| hairReplacementStudio | Wig and hair replacement studio | 456199 | soleProprietor smallBusiness | FIN POS CRM BOOK +wigFitting | `business.order`, `business.appointment` | fitting, system | P0 | not looked up | 3 |
 | popupRetailer | Seasonal pop-up retailer | 455219 | smallBusiness | FIN POS INV +popupLeases | `common.place`, `common.agreement` | site, lease | P1 | not looked up | 3 |
 | livestockAuction | Livestock auction market | 424520 | smallBusiness | FIN PEOPLE CRM +saleBarn | `business.order`, `business.payment` | consignment, buyer | P1 | not looked up | 3 |
 | shipChandler | Ship chandler | 423860 | smallBusiness | FIN INV BUY LOG +vesselOrders | `business.order`, `business.shipment` | provision, delivery | P1 | not looked up | 3 |
@@ -353,7 +353,7 @@ Models: `industry.healthcare.patient.patient`, `industry.healthcare.claim.claim`
 The DEA records and the board of pharmacy: the Schedule II perpetual inventory, CSOS and Form 222 orders, the
 biennial inventory, theft and loss reports, destruction through a reverse distributor, the pseudoephedrine logbook at
 the counter, licences of pharmacists and technicians, and the board's inspection self-assessment. Users: pharmacy.
-- Schedule II perpetual inventory — register — has: `universal.composed.controlledRegister`
+- Schedule II perpetual inventory — register — pattern: register
 - CSOS and Form 222 orders — list report — pattern: list report
 - biennial inventory — transaction entry — pattern: transaction entry
 - theft or loss report (DEA 106) — wizard — pattern: wizard
@@ -550,7 +550,7 @@ evidence. Users: onlineStore, `marketplaceOperator`, `subscriptionBox`.
 - inspect and dispose (restock, refurbish, write off) — mobile task — pattern: mobile task
 - refund, exchange or store credit — transaction entry — pattern: transaction entry
 - return reasons by product — analytical list — pattern: analytical list
-- risky orders to review — worklist — has: `universal.composed.riskyOrders`
+- risky orders to review — worklist — pattern: worklist
 - chargeback disputes with evidence — object page — pattern: object page
 
 Models: `business.order`, `business.payment`; missing *returnLabel*, *returnInspection*, *storeCredit*, *fraudReview*,
@@ -563,7 +563,7 @@ collect, and payouts in other currencies. Users: onlineStore.
 - settlements matched to deposits — reconciliation — pattern: reconciliation
 - profit per order and SKU — analytical list — has: `universal.composed.orderProfit`
 - landed cost of imported stock — transaction entry — pattern: transaction entry
-- sales tax nexus by state — map — has: `universal.composed.taxNexus`
+- sales tax nexus by state — map — pattern: map
 - marketplace facilitator collections — report — pattern: report
 - payouts by currency — list report — pattern: list report
 
@@ -573,7 +573,7 @@ Models: `business.accounting`, `business.payment.payout`; missing *orderProfit*,
 ### +productContent
 The catalogue's content: product information to complete per channel, bundles, preorders and backorders, review and
 question moderation, gift cards and store credit, and search merchandising. Users: onlineStore, `marketplaceOperator`.
-- product readiness by channel (attributes, images, SEO) — worklist — has: `universal.composed.productReadiness`
+- product readiness by channel (attributes, images, SEO) — worklist — pattern: worklist
 - bundles — list report — pattern: list report
 - preorders and backorders — list report — pattern: list report
 - reviews and questions to moderate — worklist — pattern: worklist
@@ -834,7 +834,7 @@ revenue per mile by truck, and the empty mile percentage. Users: truckingCompany
 - fuel card transactions — list report — pattern: list report
 - fuel surcharge table (DOE index) — list report — pattern: list report
 - tolls — list report — pattern: list report
-- cost and revenue per mile by truck — analytical list — has: `universal.composed.costPerMile`
+- cost and revenue per mile by truck — analytical list — pattern: analytical list
 - empty miles — report — pattern: report
 
 Models: `common.asset`; missing *fuelPurchase*, *fuelSurchargeTable*, *tollCharge*, *mileCost*.
@@ -1048,8 +1048,8 @@ customer's equipment, their renewal dates and quotes, and the deal registrations
 - contracts and licences — list report — has: `common.agreement.agreementsList`
 - customer equipment — list report — has: `common.asset.register`
 - renewal quotes — worklist — pattern: worklist
-- deal registrations — list report — has: `universal.composed.dealRegistrations`
-- vendor programs — list report — has: `universal.composed.vendorPrograms`
+- deal registrations — list report — pattern: list report
+- vendor programs — list report — pattern: list report
 
 Models: `common.agreement`, `common.asset`, `business.subscription`; missing *dealRegistration*, *vendorProgram*,
 *serialEntitlement*.
@@ -1057,11 +1057,11 @@ Models: `common.agreement`, `common.asset`, `business.subscription`; missing *de
 ### +sailings
 Sells and runs a ferry's scheduled sailings: the timetable, tickets by sailing against passenger and vehicle deck
 space, the passenger manifest, crew on each sailing and vessel inspections. Users: `ferryOperator`.
-- timetable — calendar — has: `universal.composed.ferryTimetable`
+- timetable — calendar — pattern: calendar
 - book a sailing — booking — has: `universal.composed.bookSailing`
-- sailing load — overview — has: `universal.composed.sailingLoad`
-- passenger manifest — list report — has: `universal.composed.passengerManifest`
-- crew assignments — list report — has: `universal.composed.sailingCrew`
+- sailing load — overview — pattern: overview
+- passenger manifest — list report — pattern: list report
+- crew assignments — list report — pattern: list report
 - vessels and inspections — list report — has: `common.asset.register`
 
 Models: `travel.carrier`, `travel.reservation`, `travel.fare`, `common.asset`; missing *sailing*, *vesselDeck*,
@@ -1069,8 +1069,8 @@ Models: `travel.carrier`, `travel.reservation`, `travel.fare`, `common.asset`; m
 
 ### +materialTakeoff
 Sells to contractors on account: material lists priced from plans, job accounts, special orders, and delivery tickets for the yard trucks. Users: `lumberYard`, `buildingMaterialsDistributor`.
-- takeoff quote — transaction entry — has: `universal.composed.takeoffQuote`
-- job accounts — list report — has: `universal.composed.jobAccounts`
+- takeoff quote — transaction entry — pattern: transaction entry
+- job accounts — list report — pattern: list report
 - special orders — kanban — has: `business.order.ordersBoard`
 - delivery tickets — list report — has: `business.shipment.pickPackList`
 - yard deliveries — map — has: `business.shipment.deliveryMap`
@@ -1084,7 +1084,7 @@ notice deadlines by state and job, lien waivers exchanged for payments, joint ch
 jobs and lien filing deadlines. Users: `lumberYard`, `buildingMaterialsDistributor`, `steelServiceCenter`, `specialtyTrade`.
 - credit application with guarantee — wizard — pattern: wizard
 - credit limits by job — list report — pattern: list report
-- preliminary notices due — worklist — has: `universal.composed.noticeDeadlines`
+- preliminary notices due — worklist — pattern: worklist
 - lien waivers (conditional, unconditional) — document view — has: `common.agreement.signaturePanel`
 - joint check agreements — list report — pattern: list report
 - bond claims on public jobs — list report — pattern: list report
@@ -1114,7 +1114,7 @@ shipped against the quote. Users: `lumberYard`, `buildingMaterialsDistributor`.
 - projects and bidders — list report — pattern: list report
 - project quote with price protection — transaction entry — pattern: transaction entry
 - submittal package — document view — has: `common.document.library`
-- phased releases against the job order — worklist — has: `universal.composed.phasedReleases`
+- phased releases against the job order — worklist — pattern: worklist
 - shipped to date against the quote — report — pattern: report
 
 Models: `business.pricing.priceQuote`, `business.order`; missing *project*, *projectBid*, *priceProtection*,
@@ -1146,11 +1146,11 @@ Models: `manufacturing.productionRun`; missing *fabOrder*, *trussDesign*, *doorO
 
 ### +medicalRentals
 Runs home medical equipment for patients: prescriptions and certificates of need, rentals billed month by month, deliveries and setup, equipment service and returns. Users: `dmeSupplier`.
-- patient orders — worklist — has: `universal.composed.dmePatientOrders`
-- rentals by patient — list report — has: `universal.composed.patientRentals`
+- patient orders — worklist — pattern: worklist
+- rentals by patient — list report — pattern: list report
 - equipment — list report — has: `common.asset.register`
-- deliveries and setups — calendar — has: `universal.composed.dmeDeliveries`
-- monthly rental billing — list report — has: `universal.composed.rentalBilling`
+- deliveries and setups — calendar — pattern: calendar
+- monthly rental billing — list report — pattern: list report
 - service history — object page — pattern: objectPage (history from `common.asset.assetHistory`)
 
 Models: `common.asset`, `business.invoice`, `industry.healthcare`; missing *patientRental*, *prescriptionOrder*,
@@ -1170,11 +1170,11 @@ Models: `common.asset`, `common.place`, `common.agreement`, `business.inventory`
 
 ### +brokerTrips
 Runs a medical transport company's broker work: trips imported from brokers, eligibility, the trip log with rider signatures, and billing back to each broker. Users: `nemtProvider`.
-- broker trips — import — has: `universal.composed.brokerTrips`
-- trips today — worklist — has: `universal.composed.tripsToday`
-- trip log — list report — has: `universal.composed.nemtTripLog`
+- broker trips — import — pattern: import
+- trips today — worklist — pattern: worklist
+- trip log — list report — pattern: list report
 - rider signatures — form — has: `universal.composed.riderSignature`
-- broker billing — list report — has: `universal.composed.brokerBilling`
+- broker billing — list report — pattern: list report
 
 Models: `travel.carrier`, `common.place`, `business.invoice`; missing *brokerTrip*, *eligibility*, *tripLog*,
 *riderSignature*, *brokerInvoice*.
@@ -2467,7 +2467,7 @@ with delays, the chauffeur's status from on the way to on location, passenger on
 stops added to the bill, names for the greeter sign, and rides farmed in from partner operators. Users:
 `limoAndCharter`.
 - today's runs by chauffeur — gantt — has: `business.workEffort.gantt`
-- flights tracked for airport pickups — worklist — has: `universal.composed.flightWatch`
+- flights tracked for airport pickups — worklist — pattern: worklist
 - chauffeur's ride with status — mobile task — pattern: mobile task
 - vehicles on a live map — map — has: `business.shipment.deliveryMap`
 - wait time and extra stops to bill — worklist — pattern: worklist
@@ -2655,7 +2655,7 @@ Keeps the marketplace safe: reports from buyers and sellers, fraud and counterfe
 warning to a ban, appeals against them, intellectual property takedown notices with counter-notices, and the
 enforcement totals published each year. Users: `marketplaceOperator`.
 - reports and flags to triage — worklist — has: `business.support.caseQueue`
-- fraud and counterfeit signals by account — analytical list — has: `universal.composed.fraudSignals`
+- fraud and counterfeit signals by account — analytical list — pattern: analytical list
 - enforcement action on an account — object page — pattern: object page
 - appeals — kanban — pattern: kanban
 - takedown notice and counter-notice deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
@@ -2974,7 +2974,7 @@ Users: seafoodWholesaler.
 
 Screens:
 - receiving check with temperatures — mobile task — has: `universal.composed.receivingCheck`
-- daily price list — document view — has: `universal.composed.dailyPriceList`
+- daily price list — document view — pattern: document view
 - origin and catch method labels — document view — has: `universal.composed.originLabel`
 - lot trace — hierarchy view — has: `universal.composed.lotTrace`
 
@@ -2986,7 +2986,7 @@ Users: flowerWholesaler.
 
 Screens:
 - box lots received with stem counts — transaction entry — has: `universal.composed.stemReceiving`
-- daily availability sheet — document view — has: `universal.composed.availabilitySheet`
+- daily availability sheet — document view — pattern: document view
 - standing orders by florist — list report — pattern: list report
 - holiday pre-books — list report — pattern: list report
 
@@ -2999,7 +2999,7 @@ Users: farmEquipmentDealer.
 Screens:
 - whole goods in stock — list report — pattern: list report
 - trade-in appraisal — create and edit form — has: `universal.composed.equipmentAppraisal`
-- floor plan curtailments — list report — has: `universal.composed.floorPlanCurtailments`
+- floor plan curtailments — list report — pattern: list report
 - parts — list report — has: `universal.composed.partsCatalog`
 
 Models: uses `business.inventory`; missing `wholeGood`, `tradeAppraisal`, `floorPlanNote`.
@@ -3012,7 +3012,7 @@ Screens:
 - units in stock — list report — pattern: list report
 - deal — transaction entry — has: `universal.composed.dealWorksheet`
 - delivery walk-through — checklist — has: `universal.composed.rvWalkthrough`
-- warranty claims to the maker — worklist — has: `universal.composed.warrantyClaims`
+- warranty claims to the maker — worklist — pattern: worklist
 
 Models: uses `business.order`; missing `rvUnit`, `walkthrough`, `warrantyClaim`.
 
@@ -3036,7 +3036,7 @@ Screens:
 - bike fit — create and edit form — has: `universal.composed.bikeFit`
 - repair tickets — worklist — pattern: worklist
 - rentals — list report — pattern: list report
-- serials registered — list report — has: `universal.composed.warrantyRegistrations`
+- serials registered — list report — pattern: list report
 
 Models: uses `industry.retail.pointOfSale`; missing `bikeFit`, `repairTicket`.
 
@@ -3071,7 +3071,7 @@ Screens:
 - delivery and haul-away route — map view — has: `universal.composed.driverRoute`
 - install checklist — checklist — pattern: checklist
 - protection plans sold — list report — pattern: list report
-- maker rebates — list report — has: `universal.composed.rebateClaims`
+- maker rebates — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `delivery`, `rebateClaim`, `protectionPlan`.
 
@@ -3081,7 +3081,7 @@ Users: paintStore.
 
 Screens:
 - tint formula — transaction entry — has: `universal.composed.colorMatch`
-- contractor job accounts — list report — has: `universal.composed.jobAccounts`
+- contractor job accounts — list report — pattern: list report
 - VOC limits by product and region — list report — has: `universal.composed.vocCompliance`
 
 Models: uses `business.inventory`; missing `tintFormula`, `vocLimit`.
@@ -3091,7 +3091,7 @@ Whole animals broken down with their yield, custom cut orders and scale labels.
 Users: butcherShop.
 
 Screens:
-- carcass breakdown and yield — transaction entry — has: `universal.composed.carcassYield`
+- carcass breakdown and yield — transaction entry — pattern: transaction entry
 - custom cut orders — create and edit form — has: `universal.composed.cutSheet`
 - scale labels — document view — has: `universal.composed.scaleLabel`
 
@@ -3129,7 +3129,7 @@ Screens:
 - custom feed mix — transaction entry — has: `universal.composed.feedMix`
 - restricted-use pesticide sales — list report — has: `universal.composed.restrictedSaleLog`
 - vaccine cooler temperatures — transaction entry — pattern: transaction entry
-- charge accounts — list report — has: `universal.composed.jobAccounts`
+- charge accounts — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `feedMix`, `chargeAccount`.
 
@@ -3150,7 +3150,7 @@ Entry summaries with duty by line, classification, security filings and bonds.
 Users: customsBroker.
 
 Screens:
-- entry summary with duty by line — transaction entry — has: `universal.composed.entrySummary`
+- entry summary with duty by line — transaction entry — pattern: transaction entry
 - classification — object page — has: `universal.classification.codePicker`
 - security filings — list report — pattern: list report
 - bonds — list report — pattern: list report
@@ -3186,7 +3186,7 @@ Work orders with task cards signed by mechanic and inspector, airworthiness dire
 Users: repairStation.
 
 Screens:
-- task cards — worklist — has: `universal.composed.taskCards`
+- task cards — worklist — pattern: worklist
 - airworthiness directives — list report — has: `universal.composed.adCompliance`
 - parts trace — hierarchy view — has: `universal.composed.lotTrace`
 - return to service — document view — pattern: document view
@@ -3200,7 +3200,7 @@ Users: helicopterTours.
 
 Screens:
 - weight and balance by seat — transaction entry — has: `universal.composed.weightBalance`
-- manifest — list report — has: `universal.composed.passengerManifest`
+- manifest — list report — pattern: list report
 - flights today — list report — pattern: list report
 - safety briefing signed — mobile task — has: `universal.composed.signatureRequest`
 
@@ -3248,8 +3248,8 @@ Users: produceWholesaler.
 
 Screens:
 - lots received with condition — transaction entry — has: `universal.composed.receivingCheck`
-- prices by count and grade — document view — has: `universal.composed.producePrices`
-- federal inspections — list report — has: `universal.composed.produceInspections`
+- prices by count and grade — document view — pattern: document view
+- federal inspections — list report — pattern: list report
 
 Models: uses `business.pricing`; missing `lotReceipt`, `inspection`.
 
@@ -3259,7 +3259,7 @@ Users: scrapMetalBuyer.
 
 Screens:
 - roll-offs at accounts — map view — has: `universal.composed.rollOffs`
-- grade prices off the market — list report — has: `universal.composed.scrapPrices`
+- grade prices off the market — list report — pattern: list report
 - mill shipments — list report — pattern: list report
 
 Models: uses `business.pricing`; missing `scrapGrade`, `rollOff`.
@@ -3269,7 +3269,7 @@ Adoptions by school and course, orders built from them, and back-to-school shipp
 Users: textbookDistributor.
 
 Screens:
-- adoptions by school and course — list report — has: `universal.composed.adoptions`
+- adoptions by school and course — list report — pattern: list report
 - back-to-school shipping — list report — pattern: list report
 
 Models: uses `business.order`; missing `adoption`, `schoolOrder`.
@@ -3291,7 +3291,7 @@ Users: mattressStore.
 
 Screens:
 - sleep profile — wizard — has: `universal.composed.sleepProfile`
-- comfort trials and returns — worklist — has: `universal.composed.comfortTrials`
+- comfort trials and returns — worklist — pattern: worklist
 - deliveries — map view — has: `universal.composed.driverRoute`
 
 Models: uses `industry.retail.pointOfSale`; missing `comfortTrial`, `delivery`.
@@ -3313,7 +3313,7 @@ Users: vapeShop.
 
 Screens:
 - age check — mobile task — has: `universal.composed.idCheck`
-- products allowed by local rule — list report — has: `universal.composed.productRestrictions`
+- products allowed by local rule — list report — pattern: list report
 - licences — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `ageCheck`, `flavorBan`.
@@ -3345,7 +3345,7 @@ Station tank readings, loads lifted at the rack and the delivery forecast.
 Users: fuelJobber.
 
 Screens:
-- station tank readings — analytical list — has: `universal.composed.tankReadings`
+- station tank readings — analytical list — pattern: analytical list
 - rack liftings — list report — pattern: list report
 - fuel orders — list report — has: `universal.composed.fuelOrders`
 
@@ -3356,8 +3356,8 @@ Runs grouped by flight times, flight delays watched and the driver's manifest.
 Users: airportShuttle.
 
 Screens:
-- runs grouped by flight — list report — has: `universal.composed.shuttleRuns`
-- manifest — list report — has: `universal.composed.passengerManifest`
+- runs grouped by flight — list report — pattern: list report
+- manifest — list report — pattern: list report
 - flights watched — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `shuttleRun`, `flightWatch`.
@@ -3367,7 +3367,7 @@ Containers out with their free time ending, chassis and terminal appointments.
 Users: containerDrayage.
 
 Screens:
-- containers by last free day — worklist — has: `universal.composed.freeTime`
+- containers by last free day — worklist — pattern: worklist
 - terminal appointments — calendar — pattern: calendar
 - chassis — list report — pattern: list report
 
@@ -3389,7 +3389,7 @@ Lockers and door use by site, parcels waiting and expired returns.
 Users: parcelLocker.
 
 Screens:
-- doors free by locker — overview — has: `universal.composed.lockerDoors`
+- doors free by locker — overview — pattern: overview
 - parcels waiting — list report — pattern: list report
 - expired returns — worklist — pattern: worklist
 
@@ -3422,7 +3422,7 @@ Formulas with the medicated feed records, mixes and bulk deliveries.
 Users: feedMill.
 
 Screens:
-- medicated feed record — transaction entry — has: `universal.composed.medicatedFeed`
+- medicated feed record — transaction entry — pattern: transaction entry
 - formulas — transaction entry — has: `universal.composed.feedMix`
 - bulk deliveries — map view — has: `universal.composed.driverRoute`
 
@@ -3433,7 +3433,7 @@ Tanks forecast by degree days, delivery routes and tank leak checks.
 Users: propaneDealer.
 
 Screens:
-- tanks forecast by degree days — analytical list — has: `universal.composed.degreeDayForecast`
+- tanks forecast by degree days — analytical list — pattern: analytical list
 - delivery routes — map view — has: `universal.composed.driverRoute`
 - leak checks — checklist — pattern: checklist
 
@@ -3444,9 +3444,9 @@ Run lists by lane, condition grades and arbitration claims after the sale.
 Users: autoAuction.
 
 Screens:
-- run list by lane — list report — has: `universal.composed.runList`
+- run list by lane — list report — pattern: list report
 - condition report — mobile task — has: `universal.composed.conditionReport`
-- arbitration claims — worklist — has: `universal.composed.arbitrationClaims`
+- arbitration claims — worklist — pattern: worklist
 
 Models: uses `business.order`; missing `lane`, `runList`.
 
@@ -3466,8 +3466,8 @@ Users: tankTruckCarrier.
 
 Screens:
 - compartment loading — document view — has: `universal.composed.compartmentLoad`
-- hazmat bill of lading — document view — has: `universal.composed.hazmatBol`
-- washout certificates — list report — has: `universal.composed.washoutCertificates`
+- hazmat bill of lading — document view — has: `universal.composed.hazmatShippingPaper`
+- washout certificates — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `compartment`, `washout`.
 
@@ -3476,7 +3476,7 @@ State permits along the route and the load diagram with axle weights.
 Users: heavyHaul.
 
 Screens:
-- permits by state — list report — has: `universal.composed.routePermits`
+- permits by state — list report — pattern: list report
 - load diagram — document view — has: `universal.composed.loadDiagram`
 
 Models: uses `business.shipment`; missing `permit`, `axle`.
@@ -3516,7 +3516,7 @@ The switch list for the crew and car hire by day.
 Users: shortLineRailroad.
 
 Screens:
-- switch list — list report — has: `universal.composed.switchList`
+- switch list — list report — pattern: list report
 - car hire — analytical list — has: `universal.composed.carHire`
 
 Models: uses `business.shipment`; missing `car`, `switch`.
@@ -3526,7 +3526,7 @@ Vessels by berth and day with their gangs.
 Users: marineTerminal.
 
 Screens:
-- berth schedule — calendar — has: `universal.composed.berthSchedule`
+- berth schedule — calendar — pattern: calendar
 - gangs ordered — list report — pattern: list report
 
 Models: uses `common.place`; missing `berth`, `vessel`.
@@ -3566,8 +3566,8 @@ Items held for each customer below their reorder point.
 Users: packagingDistributor.
 
 Screens:
-- reorder points — analytical list — has: `universal.composed.reorderPoints`
-- customer orders — list report — has: `universal.composed.dealerOrders`
+- reorder points — analytical list — pattern: analytical list
+- customer orders — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `item`, `reorder`.
 
@@ -3587,7 +3587,7 @@ Users: beerDistributor.
 
 Screens:
 - price postings — list report — has: `universal.composed.pricePostings`
-- keg deposits — list report — has: `universal.composed.kegDeposits`
+- keg deposits — list report — pattern: list report
 
 Models: uses `business.pricing`; missing `posting`, `keg`.
 
@@ -3596,8 +3596,8 @@ Wire reels with the length left and job quotes.
 Users: electricalSupply.
 
 Screens:
-- wire reels — list report — has: `universal.composed.wireReels`
-- job quotes — transaction entry — has: `universal.composed.takeoffQuote`
+- wire reels — list report — pattern: list report
+- job quotes — transaction entry — pattern: transaction entry
 
 Models: uses `business.inventory`; missing `reel`, `quote`.
 
@@ -3636,7 +3636,7 @@ Loads with loaded and empty miles and the rate per mile.
 Users: hotShotCarrier.
 
 Screens:
-- loads with deadhead — list report — has: `universal.composed.hotShotLoads`
+- loads with deadhead — list report — pattern: list report
 - rate confirmations — document view — has: `universal.composed.agreementDocument`
 
 Models: uses `business.shipment`; missing `load`, `deadhead`.
@@ -3667,7 +3667,7 @@ Users: airCargoAgent.
 
 Screens:
 - ULD build-up — document view — has: `universal.composed.uldPlan`
-- air waybills — list report — has: `universal.composed.airWaybills`
+- air waybills — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `uld`, `waybill`.
 
@@ -3676,8 +3676,8 @@ Ship assists by tug and time and the berths they serve.
 Users: harborTug.
 
 Screens:
-- ship assists — worklist — has: `universal.composed.shipAssists`
-- berth schedule — calendar — has: `universal.composed.berthSchedule`
+- ship assists — worklist — pattern: worklist
+- berth schedule — calendar — pattern: calendar
 
 Models: uses `business.workEffort`; missing `assist`, `berth`.
 
@@ -3686,7 +3686,7 @@ The legs of each delivery flight and the weight and balance of the aircraft.
 Users: aircraftFerry.
 
 Screens:
-- ferry legs — list report — has: `universal.composed.ferryLegs`
+- ferry legs — list report — pattern: list report
 - weight and balance — document view — has: `universal.composed.weightBalance`
 
 Models: uses `business.shipment`; missing `leg`, `weight`.
@@ -3696,7 +3696,7 @@ Chassis in the pool by condition and each in-gate of a container.
 Users: intermodalRamp.
 
 Screens:
-- chassis pool — list report — has: `universal.composed.chassisInventory`
+- chassis pool — list report — pattern: list report
 - in-gate — transaction entry — has: `universal.composed.ingateLog`
 
 Models: uses `business.shipment`; missing `chassis`, `gate`.
@@ -3706,8 +3706,8 @@ Label approvals by wine and the customs entry of each container.
 Users: wineImporter.
 
 Screens:
-- label approvals — list report — has: `universal.composed.labelApprovals`
-- entry summary — document view — has: `universal.composed.entrySummary`
+- label approvals — list report — pattern: list report
+- entry summary — document view — pattern: document view
 
 Models: uses `common.compliance`; missing `label`, `entry`.
 
@@ -3717,7 +3717,7 @@ Users: coffeeImporter.
 
 Screens:
 - cupping scores — transaction entry — has: `universal.composed.cuppingScores`
-- lot positions — list report — has: `universal.composed.lotPositions`
+- lot positions — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `cupping`, `position`.
 
@@ -3726,7 +3726,7 @@ Tax stamps on hand by roll and restricted sales by store.
 Users: candyTobaccoWholesaler.
 
 Screens:
-- tax stamp inventory — list report — has: `universal.composed.stampInventory`
+- tax stamp inventory — list report — pattern: list report
 - restricted sale log — list report — has: `universal.composed.restrictedSaleLog`
 
 Models: uses `common.compliance`; missing `stamp`, `route`.
@@ -3737,7 +3737,7 @@ Users: restaurantEquipmentDealer.
 
 Screens:
 - kitchen layout — document view — has: `universal.composed.kitchenLayout`
-- equipment schedule — list report — has: `universal.composed.equipmentSchedule`
+- equipment schedule — list report — pattern: list report
 
 Models: uses `business.order`; missing `layout`, `schedule`.
 
@@ -3747,7 +3747,7 @@ Users: hvacDistributor.
 
 Screens:
 - part cross reference — list report — has: `universal.composed.crossReference`
-- warranty claims — list report — has: `universal.composed.warrantyClaims`
+- warranty claims — list report — pattern: list report
 
 Models: uses `business.product`; missing `crossRef`, `warranty`.
 
@@ -3757,7 +3757,7 @@ Users: antiqueMall.
 
 Screens:
 - booth map — map view — has: `universal.composed.boothMap`
-- dealer sales — list report — has: `universal.composed.dealerSales`
+- dealer sales — list report — pattern: list report
 
 Models: uses `common.place`; missing `booth`, `dealer`.
 
@@ -3767,7 +3767,7 @@ Users: fabricStore.
 
 Screens:
 - fabric cut — transaction entry — has: `universal.composed.fabricCut`
-- bolt inventory — list report — has: `universal.composed.boltInventory`
+- bolt inventory — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `bolt`, `cut`.
 
@@ -3776,7 +3776,7 @@ Employer allowances by employee and the measurements for a fitting.
 Users: uniformStore.
 
 Screens:
-- employer allowances — list report — has: `universal.composed.employerAllowances`
+- employer allowances — list report — pattern: list report
 - body measurements — create and edit form — has: `universal.composed.bodyMeasurements`
 
 Models: uses `business.order`; missing `allowance`, `size`.
@@ -3786,7 +3786,7 @@ The permit of each stand and what goes in and out of the magazine.
 Users: fireworksStand.
 
 Screens:
-- stand permits — list report — has: `universal.composed.standPermits`
+- stand permits — list report — pattern: list report
 - magazine log — transaction entry — has: `universal.composed.magazineLog`
 
 Models: uses `common.compliance`; missing `permit`, `magazine`.
@@ -3797,25 +3797,16 @@ Users: monumentDealer.
 
 Screens:
 - stone layout — document view — has: `universal.composed.stoneLayout`
-- cemetery approvals — worklist — has: `universal.composed.cemeteryApprovals`
+- cemetery approvals — worklist — pattern: worklist
 
 Models: uses `business.order`; missing `stone`, `approval`.
-
-### +hairSystems
-The fitting of each wig or hair system, with the head measurements.
-Users: hairReplacementStudio.
-
-Screens:
-- wig fitting — create and edit form — has: `universal.composed.wigFitting`
-
-Models: uses `business.order`; missing `fitting`, `system`.
 
 ### +popupLeases
 Pop-up sites by season with the lease and its dates.
 Users: popupRetailer.
 
 Screens:
-- pop-up sites — list report — has: `universal.composed.popupSites`
+- pop-up sites — list report — pattern: list report
 
 Models: uses `common.place`; missing `site`, `lease`.
 
@@ -3824,8 +3815,8 @@ The sale order of the day's consignments and each buyer's invoice.
 Users: livestockAuction.
 
 Screens:
-- consignment sale order — document view — has: `universal.composed.consignmentSale`
-- buyer invoices — list report — has: `universal.composed.buyerInvoices`
+- consignment sale order — document view — pattern: document view
+- buyer invoices — list report — pattern: list report
 
 Models: uses `business.order`; missing `consignment`, `buyer`.
 
@@ -3855,7 +3846,7 @@ Users: intercityBus.
 
 Screens:
 - coach seat map — document view — has: `universal.composed.seatMap`
-- baggage tags — list report — has: `universal.composed.baggageTags`
+- baggage tags — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `seat`, `baggage`.
 
@@ -3894,7 +3885,7 @@ Users: pilotCar.
 
 Screens:
 - escort route — map view — has: `universal.composed.escortRoutes`
-- route permits — list report — has: `universal.composed.routePermits`
+- route permits — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `route`, `permit`.
 
@@ -3913,7 +3904,7 @@ Pull requests from members and the racks they come from.
 Users: wineStorage.
 
 Screens:
-- pull requests — worklist — has: `universal.composed.pullRequests`
+- pull requests — worklist — pattern: worklist
 - rack map — map view — has: `universal.composed.rackMap`
 
 Models: uses `business.inventory`; missing `locker`, `pull`.
@@ -3923,7 +3914,7 @@ Customer bins managed by the distributor and their counts.
 Users: fastenerDistributor.
 
 Screens:
-- managed bins — list report — has: `universal.composed.vmiBins`
+- managed bins — list report — pattern: list report
 - bin cards — list report — has: `universal.composed.binCards`
 
 Models: uses `business.inventory`; missing `bin`, `vmi`.
@@ -3942,7 +3933,7 @@ Jobsite drops by contractor and returns credited at the counter.
 Users: plumbingSupply.
 
 Screens:
-- jobsite drops — list report — has: `universal.composed.jobsiteDrops`
+- jobsite drops — list report — pattern: list report
 - return credit — transaction entry — has: `universal.composed.returnCredit`
 
 Models: uses `business.order`; missing `drop`, `return`.
@@ -3952,7 +3943,7 @@ Lens jobs waiting by surfacing step.
 Users: rxLab.
 
 Screens:
-- surfacing queue — worklist — has: `universal.composed.surfacingQueue`
+- surfacing queue — worklist — pattern: worklist
 
 Models: uses `business.workEffort`; missing `surfacing`.
 
@@ -3981,7 +3972,7 @@ Users: aquariumStore.
 
 Screens:
 - livestock tanks — overview — has: `universal.composed.livestockTanks`
-- water tests — transaction entry — has: `universal.composed.aquariumWater`
+- water tests — transaction entry — has: `universal.composed.waterTestDose`
 
 Models: uses `business.inventory`; missing `tank`, `water`.
 
@@ -3990,7 +3981,7 @@ Project kits with their yarn and pattern.
 Users: yarnShop.
 
 Screens:
-- project kits — list report — has: `universal.composed.projectKits`
+- project kits — list report — pattern: list report
 
 Models: uses `business.product`; missing `kit`.
 
@@ -4019,7 +4010,7 @@ Users: kitchenBathShowroom.
 
 Screens:
 - selections — list report — has: `universal.composed.selections`
-- fixture schedule — list report — has: `universal.composed.fixtureSchedule`
+- fixture schedule — list report — pattern: list report
 
 Models: uses `business.order`; missing `selection`, `fixture`.
 
@@ -4028,7 +4019,7 @@ Each subscriber's pull list and this week's books.
 Users: comicShop.
 
 Screens:
-- subscriber pulls — list report — has: `universal.composed.subscriberPulls`
+- subscriber pulls — list report — pattern: list report
 
 Models: uses `common.membership`; missing `pull`.
 
@@ -4037,8 +4028,8 @@ Stops on a truck's route and the bag manifest of each.
 Users: armoredCarrier.
 
 Screens:
-- route stops — map view — has: `universal.composed.armoredStops`
-- bag manifest — list report — has: `universal.composed.bagManifest`
+- route stops — map view — has: `universal.composed.stopRouteMap`
+- bag manifest — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `stop`, `bag`.
 
@@ -4076,7 +4067,7 @@ Users: stevedoring.
 
 Screens:
 - stowage plan — document view — has: `universal.composed.stowagePlan`
-- gang orders — list report — has: `universal.composed.gangOrders`
+- gang orders — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `stow`, `gang`.
 
@@ -4095,7 +4086,7 @@ Users: tileDistributor.
 
 Screens:
 - shade lots — list report — has: `universal.composed.shadeLots`
-- sample checkouts — list report — has: `universal.composed.sampleCheckouts`
+- sample checkouts — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `lot`, `sample`.
 
@@ -4131,7 +4122,7 @@ The planogram of a bay with its facings.
 Users: dollarStore.
 
 Screens:
-- bay planogram — document view — has: `universal.composed.bayPlanogram`
+- bay planogram — document view — has: `universal.composed.planogram`
 
 Models: uses `business.inventory`; missing `planogram`.
 
@@ -4149,7 +4140,7 @@ Balloon orders by pickup time.
 Users: partySupplyStore.
 
 Screens:
-- balloon orders — list report — has: `universal.composed.balloonOrders`
+- balloon orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `balloon`.
 
@@ -4167,7 +4158,7 @@ Products nearing their best-by date.
 Users: nutritionStore.
 
 Screens:
-- best-by list — worklist — has: `universal.composed.bestByList`
+- best-by list — worklist — pattern: worklist
 
 Models: uses `business.inventory`; missing `expiry`.
 
@@ -4185,7 +4176,7 @@ Pallet lots bought with their cost and sell-through.
 Users: surplusStore.
 
 Screens:
-- pallet lots — list report — has: `universal.composed.palletLots`
+- pallet lots — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `pallet`.
 
@@ -4230,7 +4221,7 @@ The day's manifest of rides and the runs by vehicle.
 Users: paratransit.
 
 Screens:
-- ride manifest — list report — has: `universal.composed.paratransitManifest`
+- ride manifest — list report — pattern: list report
 - vehicle runs — calendar — has: `universal.composed.vehicleRuns`
 
 Models: uses `business.appointment`; missing `manifest`, `run`.
@@ -4250,7 +4241,7 @@ Users: sightseeingTrolley.
 
 Screens:
 - trolley loop — map view — has: `universal.composed.trolleyLoop`
-- departures — list report — has: `universal.composed.trolleyDepartures`
+- departures — list report — pattern: list report
 
 Models: uses `common.place`; missing `loop`, `departure`.
 
@@ -4287,7 +4278,7 @@ Orders written at market and the showroom layout.
 Users: giftWholesaler.
 
 Screens:
-- market orders — list report — has: `universal.composed.marketOrders`
+- market orders — list report — pattern: list report
 - showroom layout — document view — has: `universal.composed.showroomLayout`
 
 Models: uses `business.order`; missing `market`, `showroom`.
@@ -4297,7 +4288,7 @@ Items by case pack with stock and inner packs.
 Users: toyWholesaler.
 
 Screens:
-- case packs — list report — has: `universal.composed.casePacks`
+- case packs — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `case`, `pack`.
 
@@ -4315,7 +4306,7 @@ Drives wiped with their certificates and the cosmetic grade of each unit.
 Users: computerRefurbisher.
 
 Screens:
-- wipe certificates — list report — has: `universal.composed.wipeCertificates`
+- wipe certificates — list report — pattern: list report
 - unit grading — transaction entry — has: `universal.composed.refurbGrades`
 
 Models: uses `common.compliance`; missing `wipe`, `grade`.
@@ -4325,7 +4316,7 @@ Boxed cuts in the cooler by weight and pack date.
 Users: meatWholesaler.
 
 Screens:
-- boxed cuts — list report — has: `universal.composed.boxedCuts`
+- boxed cuts — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `box`.
 
@@ -4352,7 +4343,7 @@ The bins of the shop by region with bottles left.
 Users: wineShop.
 
 Screens:
-- wine bins — document view — has: `universal.composed.cellarBins`
+- wine bins — document view — has: `universal.composed.stockBinWall`
 
 Models: uses `business.inventory`; missing `bin`.
 
@@ -4370,7 +4361,7 @@ A registry with items wanted and bought.
 Users: babyStore.
 
 Screens:
-- registry — list report — has: `universal.composed.babyRegistry`
+- registry — list report — pattern: list report
 
 Models: uses `business.order`; missing `registry`.
 
@@ -4379,7 +4370,7 @@ The water test of a customer's sample with what to add.
 Users: poolSupplyStore.
 
 Screens:
-- water test — create and edit form — has: `universal.composed.poolWaterTest`
+- water test — create and edit form — has: `universal.composed.waterTestDose`
 
 Models: uses `business.order`; missing `water`, `test`.
 
@@ -4397,7 +4388,7 @@ Machines in for repair by status.
 Users: vacuumStore.
 
 Screens:
-- repair tickets — worklist — has: `universal.composed.machineRepairTickets`
+- repair tickets — worklist — has: `universal.composed.repairQueueBoard`
 
 Models: uses `business.support`; missing `repair`.
 
@@ -4406,8 +4397,8 @@ Fixtures chosen room by room for a builder's house and the quote.
 Users: lightingShowroom.
 
 Screens:
-- room fixtures — list report — has: `universal.composed.roomFixtures`
-- lighting quote — document view — has: `universal.composed.lightingQuote`
+- room fixtures — list report — has: `universal.composed.selections`
+- lighting quote — document view — pattern: document view
 
 Models: uses `business.order`; missing `fixture`, `quote`.
 
@@ -4417,7 +4408,7 @@ Users: beautySupply.
 
 Screens:
 - color wall — document view — has: `universal.composed.hairColorWall`
-- reorder list — list report — has: `universal.composed.beautyReorder`
+- reorder list — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `shade`, `reorder`.
 
@@ -4426,7 +4417,7 @@ Recital costume orders by studio and class with sizes.
 Users: dancewearShop.
 
 Screens:
-- costume orders — list report — has: `universal.composed.recitalCostumeOrders`
+- costume orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `studio`, `order`, `size`.
 
@@ -4445,7 +4436,7 @@ Consigned saddles by seat size and the saddle fittings booked.
 Users: tackShop.
 
 Screens:
-- consigned saddles — list report — has: `universal.composed.consignedSaddles`
+- consigned saddles — list report — pattern: list report
 - saddle fittings — calendar — has: `universal.composed.saddleFittings`
 
 Models: uses `business.inventory`; missing `saddle`, `fitting`.
@@ -4455,7 +4446,7 @@ The bead wall by color and size and the classes this month.
 Users: beadShop.
 
 Screens:
-- bead wall — document view — has: `universal.composed.beadWall`
+- bead wall — document view — has: `universal.composed.stockBinWall`
 - class calendar — calendar — has: `universal.composed.beadClasses`
 
 Models: uses `business.inventory`; missing `bin`, `class`.
@@ -4496,7 +4487,7 @@ Users: kitchenStore.
 
 Screens:
 - demo classes — calendar — has: `universal.composed.cookingDemos`
-- sharpening tickets — list report — has: `universal.composed.sharpeningTickets`
+- sharpening tickets — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `class`, `sharpening`.
 
@@ -4516,7 +4507,7 @@ Users: balloonRides.
 
 Screens:
 - launch sites — map view — has: `universal.composed.launchSites`
-- balloon manifest — list report — has: `universal.composed.balloonManifest`
+- balloon manifest — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `launch`, `wind`.
 
@@ -4545,7 +4536,7 @@ The night's fueling route of fleet yards and gallons by truck.
 Users: mobileFueling.
 
 Screens:
-- fueling route — map view — has: `universal.composed.fuelingRoute`
+- fueling route — map view — has: `universal.composed.stopRouteMap`
 - gallons delivered — list report — has: `universal.composed.gallonsDelivered`
 
 Models: uses `business.shipment`; missing `route`, `gallons`.
@@ -4556,7 +4547,7 @@ Users: foodImporter.
 
 Screens:
 - container tracker — list report — has: `universal.composed.containerTracker`
-- best-by lots — list report — has: `universal.composed.bestByLots`
+- best-by lots — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `container`, `best-by`.
 
@@ -4605,7 +4596,7 @@ Users: coinDealer.
 
 Screens:
 - coin grading — transaction entry — has: `universal.composed.coinGrading`
-- buy offers — list report — has: `universal.composed.coinBuyOffers`
+- buy offers — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `grade`, `offer`.
 
@@ -4635,7 +4626,7 @@ Users: fishMarket.
 
 Screens:
 - ice case — document view — has: `universal.composed.fishIceCase`
-- boat landings — list report — has: `universal.composed.fishLandings`
+- boat landings — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `ice`, `case`, `landing`.
 
@@ -4644,7 +4635,7 @@ What was picked for the stand today and the honor box takings.
 Users: farmStand.
 
 Screens:
-- harvest board — list report — has: `universal.composed.standHarvestBoard`
+- harvest board — list report — pattern: list report
 - honor box tally — transaction entry — has: `universal.composed.honorBoxTally`
 
 Models: uses `business.product`; missing `harvest`, `honor`, `box`.
@@ -4655,7 +4646,7 @@ Users: kiteShop.
 
 Screens:
 - kite frame — document view — has: `universal.composed.kiteFrame`
-- kite repairs — list report — has: `universal.composed.kiteRepairs`
+- kite repairs — list report — pattern: list report
 
 Models: uses `business.product`; missing `frame`, `repair`.
 
@@ -4674,17 +4665,17 @@ A client's audiogram by ear and the fitting follow-ups due.
 Users: hearingAidCenter.
 
 Screens:
-- audiogram — analytical list — has: `universal.composed.audiogramChart`
-- fitting follow-ups — worklist — has: `universal.composed.hearingFollowUps`
+- audiogram — analytical list — has: `universal.composed.audiogram`
+- fitting follow-ups — worklist — pattern: worklist
 
 Models: uses `common.party`; missing `audiogram`, `fitting`.
 
 ### +wigFitting
 A client's head measurements for a cap and the wigs on order.
-Users: wigShop.
+Users: wigShop, `hairReplacementStudio`.
 
 Screens:
-- head measurements — create and edit form — has: `universal.composed.wigHeadMeasure`
+- head measurements — create and edit form — has: `universal.composed.wigFitting`
 - wig orders — kanban — has: `universal.composed.wigOrders`
 
 Models: uses `business.order`; missing `head`, `cap`.
@@ -4694,7 +4685,7 @@ Group orders by facility and the embroidery proof of a logo and name.
 Users: scrubsShop.
 
 Screens:
-- facility orders — list report — has: `universal.composed.scrubOrders`
+- facility orders — list report — pattern: list report
 - embroidery proof — document view — has: `universal.composed.scrubEmbroideryProof`
 
 Models: uses `business.order`; missing `facility`, `embroidery`.
@@ -4705,7 +4696,7 @@ Users: trophyShop.
 
 Screens:
 - plate layout — document view — has: `universal.composed.trophyPlateLayout`
-- team orders — list report — has: `universal.composed.trophyTeamOrders`
+- team orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `plate`, `team`.
 
@@ -4715,7 +4706,7 @@ Users: horseTrailerDealer.
 
 Screens:
 - trailer floor plan — document view — has: `universal.composed.horseTrailerPlan`
-- lot stock — list report — has: `universal.composed.trailerLotStock`
+- lot stock — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `floor`, `plan`, `lot`.
 
@@ -4725,7 +4716,7 @@ Users: forkliftDealer.
 
 Screens:
 - load chart — analytical list — has: `universal.composed.forkliftLoadChart`
-- service plans — list report — has: `universal.composed.forkliftServicePlans`
+- service plans — list report — pattern: list report
 
 Models: uses `common.asset`; missing `capacity`, `service`.
 
@@ -4745,7 +4736,7 @@ Users: horseTransport.
 
 Screens:
 - van stalls — document view — has: `universal.composed.horseVanStalls`
-- haul stops — map view — has: `universal.composed.horseHaulStops`
+- haul stops — map view — has: `universal.composed.haulStops`
 
 Models: uses `business.order`; missing `stall`, `stop`.
 
@@ -4765,7 +4756,7 @@ Users: boatTransporter.
 
 Screens:
 - trailer load — document view — has: `universal.composed.boatTrailerLoad`
-- transport route — map view — has: `universal.composed.boatTransportRoute`
+- transport route — map view — has: `universal.composed.haulStops`
 
 Models: uses `business.order`; missing `trailer`, `route`.
 
@@ -4785,7 +4776,7 @@ Users: heatingOilDealer.
 
 Screens:
 - degree days — analytical list — has: `universal.composed.oilDegreeDays`
-- delivery route — map view — has: `universal.composed.oilDeliveryRoute`
+- delivery route — map view — has: `universal.composed.stopRouteMap`
 
 Models: uses `business.order`; missing `degree`, `day`, `route`.
 
@@ -4795,7 +4786,7 @@ Users: mailboxStore.
 
 Screens:
 - mailbox wall — document view — has: `universal.composed.mailboxWall`
-- package log — list report — has: `universal.composed.packageHoldLog`
+- package log — list report — pattern: list report
 
 Models: uses `common.party`; missing `box`, `package`.
 
@@ -4845,7 +4836,7 @@ Users: pianoDealer.
 
 Screens:
 - showroom floor — document view — has: `universal.composed.roomStaging`
-- rent-to-own — list report — has: `universal.composed.rtoPaymentsDue`
+- rent-to-own — list report — pattern: list report
 
 Models: uses `business.order`; missing `piano`, `rental`.
 
@@ -4874,7 +4865,7 @@ Reagents by lot and expiry and cold-chain shipments.
 Users: labSupply.
 
 Screens:
-- reagent lots — list report — has: `universal.composed.bestByLots`
+- reagent lots — list report — pattern: list report
 - cold shipments — worklist — pattern: worklist
 
 Models: uses `business.inventory`; missing `lot`, `cold`, `chain`.
@@ -4884,7 +4875,7 @@ The farm pickup route with tank readings and samples.
 Users: milkHauler.
 
 Screens:
-- farm route — map view — has: `universal.composed.bookmobileStops`
+- farm route — map view — has: `universal.composed.stopRouteMap`
 - tank pickup — mobile task — has: `universal.composed.custodyScan`
 
 Models: uses `business.order`; missing `pickup`, `sample`.
@@ -4905,7 +4896,7 @@ Users: petTransport.
 
 Screens:
 - trip manifest — list report — pattern: list report
-- trip route — map view — has: `universal.composed.horseHaulStops`
+- trip route — map view — has: `universal.composed.haulStops`
 
 Models: uses `business.order`; missing `trip`, `pet`.
 
@@ -4934,7 +4925,7 @@ Hay lots by test and the loads matched to buyers.
 Users: hayBroker.
 
 Screens:
-- hay lots — list report — has: `universal.composed.hayTests`
+- hay lots — list report — pattern: list report
 - load matching — worklist — pattern: worklist
 
 Models: uses `business.order`; missing `lot`, `test`.
@@ -4954,7 +4945,7 @@ Home and office stops with bottles out and deposits held.
 Users: waterDelivery.
 
 Screens:
-- delivery stops — map view — has: `universal.composed.bookmobileStops`
+- delivery stops — map view — has: `universal.composed.stopRouteMap`
 - bottle deposits — list report — pattern: list report
 
 Models: uses `business.order`; missing `bottle`, `deposit`.
@@ -4965,7 +4956,7 @@ Users: koiPondStore.
 
 Screens:
 - koi tanks — analytical list — has: `universal.composed.livestockTanks`
-- tank water — analytical list — has: `universal.composed.aquariumWater`
+- tank water — analytical list — has: `universal.composed.waterTestDose`
 
 Models: uses `business.inventory`; missing `fish`, `tank`.
 
@@ -4974,7 +4965,7 @@ Rides by rider with the mobility needs and the day sheet.
 Users: wheelchairVan.
 
 Screens:
-- day sheet — calendar — has: `universal.composed.paratransitManifest`
+- day sheet — calendar — pattern: calendar
 - rider needs — document view — pattern: document view
 
 Models: uses `business.appointment`; missing `ride`, `rider`.

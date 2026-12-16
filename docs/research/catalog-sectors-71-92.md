@@ -33,8 +33,8 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | hotel | Independent hotel or motel | 721110 | smallBusiness enterprise | FIN INV BUY POS CRM PEOPLE ASSET LOG MAIL +frontDesk +kitchenDisplay +catering | `industry.hospitality.room`, `industry.hospitality.stay`, `industry.hospitality.reservation`, `business.pricing`, `common.asset` | ratePlan, rateCalendar (inventory by night), channelBooking, guestProfile, groupBlock, nightAudit, lostItem | P1 | 61,273 (hotels and motels) | 2 |
 | bedAndBreakfast | Bed and breakfast inn, guesthouse, hostel | 721191 | soleProprietor smallBusiness | FIN CRM BOOK MAIL MKT +frontDesk +recipes | `industry.hospitality.room`, `industry.hospitality.stay`, `industry.hospitality.reservation` | ratePlan, channelBooking, guestProfile, bed (for hostel dorms), dietaryNote | P1 | 2,454 | 2 |
 | campgroundRvPark | Campground, RV park, cabin resort | 721211 | soleProprietor smallBusiness | FIN INV POS CRM BOOK PEOPLE ASSET DOCS LOG MKT +siteRental +rentalCounter +campGate +campCabins +seasonalSites +campActivities +workampers | `industry.hospitality.reservation`, `industry.realEstate.property` (sites as units), `common.place`, `industry.retail.pointOfSale` | site (hookups, length, pets), seasonalContract, meterReading, siteRule | P0 | 5,529 | 2 |
-| fitnessStudio | Fitness, yoga, pilates, barre or cycling studio | 713940 | soleProprietor smallBusiness enterprise | FIN POS CRM PEOPLE BOOK DOCS SUBS MKT INV +classes +gymMembers +personalTraining +fitnessAssessments +instructorPay | `business.subscription`, `common.membership`, `industry.retail.pointOfSale`, `business.customerRelationship` | classType, classSession, classBooking, classPack, checkIn, consent (waiver), appointment | P0 | 44,125 (with gyms) | 1 |
-| gym | Membership gym or health club | 713940 | smallBusiness enterprise | FIN POS CRM PEOPLE BOOK DOCS SUBS ASSET MKT INV LOG +classes +gymMembers +personalTraining +fitnessAssessments +instructorPay +gymFloor | as fitnessStudio, plus `common.asset` | as fitnessStudio, plus accessCard, accessEvent, freeze, guestPass | P0 | in 713940 | 2 |
+| fitnessStudio | Fitness, yoga, pilates, barre or cycling studio | 713940 | soleProprietor smallBusiness enterprise | FIN POS CRM PEOPLE BOOK DOCS SUBS MKT INV +classes +gymMembers +personalTraining +fitnessAssessments +studioStaff | `business.subscription`, `common.membership`, `industry.retail.pointOfSale`, `business.customerRelationship` | classType, classSession, classBooking, classPack, checkIn, consent (waiver), appointment | P0 | 44,125 (with gyms) | 1 |
+| gym | Membership gym or health club | 713940 | smallBusiness enterprise | FIN POS CRM PEOPLE BOOK DOCS SUBS ASSET MKT INV LOG +classes +gymMembers +personalTraining +fitnessAssessments +studioStaff +gymFloor | as fitnessStudio, plus `common.asset` | as fitnessStudio, plus accessCard, accessEvent, freeze, guestPass | P0 | in 713940 | 2 |
 | martialArtsSchool | Martial arts school | 611620 | soleProprietor smallBusiness | FIN POS CRM BOOK DOCS SUBS MKT PEOPLE INV +classes +registration +studentProgress +studioStaff +gymMembers +playWaivers | `business.subscription`, `industry.education.enrolment`, `industry.education.student` (with guardian) | rank, rankAward (belt test), classSession, classBooking, consent | P1 (minors) | unverified (611620 not fetched) | 2 |
 | danceStudio | Dance school with recitals | 611610 | soleProprietor smallBusiness | FIN POS CRM DOCS SUBS MKT +classes +registration +ticketing +productions | `industry.education.course`, `industry.education.enrolment`, `industry.education.student`, `business.subscription` | classSession, tuitionPlan, costume, costumeOrder, recitalRole | P1 (minors) | unverified (611610 not fetched) | 2 |
 | golfCourse | Golf course or country club | 713910 | smallBusiness enterprise | FIN INV POS CRM PEOPLE SUBS ASSET +teeSheet +kitchenDisplay +catering +leagues +classes | `business.subscription`, `common.membership`, `industry.retail.pointOfSale`, `industry.hospitality.dining`, `common.asset` | teeTime, teeTimePlayer, round, handicapIndex (link only), memberAccount (house charge), cart | P0 | 11,077 | 3 |
@@ -66,8 +66,8 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | smallCharity | Small charity or advocacy nonprofit | 813219 813311 813312 813319 | nonProfit | FIN CRM PEOPLE DOCS MKT MAIL +fundraising +volunteers +grants +programs | `business.fundraising`, `business.accounting` (fund, fundLine), `business.budget`, `business.marketing`, `common.membership.householdMembership`, `common.event` | volunteer, volunteerShift, volunteerHours, grant, grantRequirement, inKindGift, acknowledgement, program, serviceRecord | P1 | 40,552 (sum of the four codes) | 1 |
 | membershipAssociation | Trade, professional, civic or fraternal association | 813910 813920 813410 | nonProfit | FIN CRM DOCS SUBS MKT MAIL PEOPLE +registration +meetings +fundraising +associationChapters +memberCertifications +conferenceExhibits +associationElections | `business.subscription` (dues), `common.membership`, `common.event`, `business.marketing`, `common.document` | duesTier, chapter, continuingEducationCredit, committee, election, ballot | P1 | 21,395 business; 11,660 professional; 27,666 civic and social | 2 |
 | communityAssociation | Homeowners, condominium or cooperative association | 813990 | nonProfit | FIN DOCS MAIL BOOK DESK BUY ASSET +communityAssociation +meetings +associationCollections +associationResales +associationElections | `industry.realEstate.property` (units), `business.accounting` (fund: operating and reserve), `business.budget`, `business.invoice`, `common.document` | ownerAccount, assessment, assessmentSchedule, violation, architecturalRequest, reserveStudyItem, amenity (resource) | P1 | 367,000 to 370,000 associations (FCAR 2024); 15,496 employer establishments in 813990 (QCEW) | 2 |
-| smallMunicipality | Town, village, city or township government | 921110 921120 921190 | government | FIN BUY PEOPLE DESK ASSET DOCS MAIL +permits +licensing +serviceRequests +publicRecords +meetings +utilityBilling +grants | `industry.publicSector` (all four), `business.budget` (appropriation, encumbrance), `business.accounting` (fund), `common.asset`, `common.document` | ordinance, recordsRequest, retentionSchedule, agendaItem, motion, vote, taxParcel (link), receiptBatch | P2 (public records law, retention, audit trail) | 90,837 local governments (2022); municipalities and townships unverified | 3 |
-| specialDistrict | Water, sewer, utility or other special district | 921190 (221310 when it runs the utility) | government | FIN BUY PEOPLE ASSET DESK FIELD +utilityBilling +meetings +publicRecords +serviceRequests +grants +treatmentPlant +waterQuality +distributionMains +leadServiceLines | `business.accounting` (fund), `business.budget`, `common.asset`, `industry.publicSector.caseManagement` | serviceAccount, serviceAddress, meter, meterRead, rateSchedule, utilityBill, shutoffNotice, backflowTest | P2 | 39,555 special districts (2022) | 3 |
+| smallMunicipality | Town, village, city or township government | 921110 921120 921190 | government | FIN BUY PEOPLE DESK ASSET DOCS MAIL +permits +licensing +serviceRequests +publicRecords +meetings +meterBilling +grants | `industry.publicSector` (all four), `business.budget` (appropriation, encumbrance), `business.accounting` (fund), `common.asset`, `common.document` | ordinance, recordsRequest, retentionSchedule, agendaItem, motion, vote, taxParcel (link), receiptBatch | P2 (public records law, retention, audit trail) | 90,837 local governments (2022); municipalities and townships unverified | 3 |
+| specialDistrict | Water, sewer, utility or other special district | 921190 (221310 when it runs the utility) | government | FIN BUY PEOPLE ASSET DESK FIELD +meterBilling +meetings +publicRecords +serviceRequests +grants +treatmentPlant +waterQuality +distributionMains +leadServiceLines | `business.accounting` (fund), `business.budget`, `common.asset`, `industry.publicSector.caseManagement` | serviceAccount, serviceAddress, meter, meterRead, rateSchedule, utilityBill, shutoffNotice, backflowTest | P2 | 39,555 special districts (2022) | 3 |
 | publicLibrary | Public library system | 519210 | government nonProfit | FIN BUY PEOPLE MAIL +circulation +classes +volunteers +fundraising +meetings +publicRecords | `common.media`, `universal.collection`, `common.event`, `common.membership` | bibliographicRecord (link to MARC source), itemCopy, patron, loan, hold, fine, programSession, roomBooking | P1 (patron records are confidential by state law) | about 9,000 systems and 17,000 outlets (IMLS; 9,290 in FY2013) | 3 |
 | parksDepartment | Parks and recreation department | 924120 (government; programs as 713990) | government | FIN POS PEOPLE BOOK DOCS ASSET MAIL +registration +classes +leagues +ticketing | `common.place`, `common.asset`, `common.event`, `industry.education.enrolment`, `industry.realEstate.maintenance` | facilityRental (pavilion, field), activitySession, waitlistEntry, scholarship, fieldClosure | P1 (minors) | unverified | 3 |
 | volunteerFireDepartment | Volunteer or combination fire department | 922160 | government nonProfit | FIN PEOPLE ASSET LOG DOCS +incidents +volunteers +fundraising +grants +meetings | `common.asset` (apparatus, gear), `business.humanResources`, `common.event`, `business.fundraising` | incident, incidentUnit, responderAttendance, trainingRecord, credential, apparatusCheck, scbaTest, hydrant | P2 (P4 if EMS patient care reports are kept) | 27,126 registered departments, 69.8% volunteer and 15.5% mostly volunteer (USFA registry) | 3 |
@@ -83,7 +83,7 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | laborUnion | Labor union local | 813930 | nonProfit | FIN CRM PEOPLE DOCS MAIL MKT +meetings +unionMembers +unionGrievances +contractBargaining +unionReporting | `common.membership`, `business.subscription` (dues), `common.agreement` (collective agreement), `common.event`, `business.accounting` | unionMember, duesCheckoff, initiationFee, grievance, grievanceStep, arbitration, bargainingProposal, officerElection, laborReport | P2 (union membership is special-category data in the EU; LMRDA reports; SSN on dues records) | unverified (813930) | 3 |
 | politicalCampaign | Political campaign, PAC or party committee | 813940 | nonProfit | FIN CRM PEOPLE DOCS MKT MAIL +volunteers +campaignContributions +campaignFinanceReports +voterContact +gotvOps | `business.fundraising` (as a start), `business.marketing`, `common.event`, `common.party` | contribution, contributionLimit, contributorEmployer, expenditure, financeReport, voterRecord, walkList, contactAttempt, pollWatcher | P2 (FEC and state campaign finance law; voter file use limits; political opinions are special-category data in the EU) | unverified (813940) | 3 |
 | talentAgency | Talent agency or artist management | 711410 | soleProprietor smallBusiness | FIN CRM PEOPLE DOCS MAIL MKT +talentRoster +castingSubmissions +talentBookings +talentTrust | `common.party`, `common.media` (headshots, reels), `common.agreement`, `business.payment` (payouts), `common.event` | talentClient, castingBreakdown, submission, audition, booking, dealMemo, commission, clientTrustLedger, workPermit | P1 (state talent agency licences, client trust funds, minors' work permits and Coogan accounts) | unverified (711410) | 3 |
-| climbingGym | Climbing or bouldering gym | 713940 | smallBusiness | FIN POS CRM PEOPLE BOOK DOCS SUBS MKT INV LOG +gymMembers +classes +instructorPay +playWaivers +partyBookings +rentalCounter +routeSetting +belayChecks +wallSafety | as gym, plus `common.consent` (waivers) | wall, route, routeGrade, settingSession, belayCertification, autoBelayInspection, ropeLog, injuryReport | P1 (waivers with minors) | in 713940 | 3 |
+| climbingGym | Climbing or bouldering gym | 713940 | smallBusiness | FIN POS CRM PEOPLE BOOK DOCS SUBS MKT INV LOG +gymMembers +classes +studioStaff +playWaivers +partyBookings +rentalCounter +routeSetting +belayChecks +wallSafety | as gym, plus `common.consent` (waivers) | wall, route, routeGrade, settingSession, belayCertification, autoBelayInspection, ropeLog, injuryReport | P1 (waivers with minors) | in 713940 | 3 |
 | shoeWatchRepair | Shoe, leather goods and watch repair shop | 811430 811490 | soleProprietor smallBusiness | FIN INV BUY POS CRM +repairTicket +shoeRepairBench +watchService +unclaimedItems | `business.product`, `business.inventory`, `business.workEffort`, `business.order` | shoeRepairJob, watchServiceJob, movementCaliber, waterTest, unclaimedItem | P0 | unverified (811430) | 3 |
 | creatorBusiness | Independent creator or influencer business: videos, streams, podcasts and posts paid by brand deals, platform payouts, merch and fan memberships | 711510 516210 | soleProprietor smallBusiness | FIN CRM DOCS MKT MAIL SHOP SUBS INV PEOPLE +mediaClearances +brandDeals +creatorCalendar +creatorPayouts +merchDrops +fanMemberships | `common.media`, `common.agreement`, `business.marketing`, `business.payment`, `business.subscription`, `business.product` | brandDeal, sponsoredDeliverable, usageRight, contentPiece, platformPayout, merchDrop, fanTier, memberPerk | P1 (FTC endorsement disclosure on every paid post; 1099 income from many platforms; COPPA for content aimed at children) | unverified (711510) | 2 |
 | weddingVenue | Wedding and event venue: barn, estate, garden or banquet hall rented by the date with packages, in-house or preferred catering and day-of coordination | 531120 722320 | soleProprietor smallBusiness | FIN CRM BOOK DOCS PEOPLE INV POS MAIL MKT LOG ASSET +catering +cateringStaff +eventVendors +restrictedSales +venueDateHolds +venuePackages +venueDayOf +venueBarPackages | `common.event`, `common.place`, `common.agreement`, `business.pricing`, `business.invoice`, `business.inventory` | dateHold, venueTour, venueContract, venuePaymentSchedule, venuePackage, foodBeverageMinimum, dayOfTimeline, floorLayout, barTally | P1 (liquor licence and server cards; assembly occupancy and fire permits; deposits held as unearned revenue) | unverified (in 531120 and 722320) | 2 |
@@ -145,7 +145,7 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | sharpeningShop | Lawn mower and saw sharpening shop | 811411 | soleProprietor | FIN POS CRM +sharpening | `business.order` | ticket | P0 | not looked up | 3 |
 | hostel | Hostel | 721199 | smallBusiness | FIN POS CRM BOOK +hostelBeds | `business.appointment` | bed, locker | P0 | not looked up | 3 |
 | axeThrowing | Axe throwing venue | 713990 | smallBusiness | FIN POS CRM BOOK +throwLanes | `business.appointment` | lane, briefing | P0 | not looked up | 3 |
-| waterPark | Water park | 713110 | smallBusiness | FIN POS CRM PEOPLE +guardRotation | `common.place` | stand, rotation | P1 | not looked up | 3 |
+| waterPark | Water park | 713110 | smallBusiness | FIN POS CRM PEOPLE +lifeguards | `common.place` | stand, rotation | P1 | not looked up | 3 |
 | rvPark | RV park and campground | 721211 | smallBusiness | FIN POS CRM BOOK +siteRental +campsites | `common.place` | site, meter | P0 | not looked up | 3 |
 | banquetHall | Banquet hall | 722320 | smallBusiness | FIN INV POS CRM PEOPLE BOOK +banquets | `common.event` | event, order | P1 | not looked up | 3 |
 | cocktailBar | Cocktail bar | 722410 | smallBusiness | FIN INV POS PEOPLE +barProgram | `industry.retail.pointOfSale`, `business.pricing` | spec, pourCost | P0 | not looked up | 3 |
@@ -202,7 +202,7 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | irrigationDistrict | Irrigation district | 221310 | government | FIN FIELD ASSET +waterOrders | `common.place`, `business.order` | canal, order | P1 | not looked up | 3 |
 | miniGolf | Miniature golf course | 713990 | soleProprietor smallBusiness | FIN POS +puttCourse | `common.place` | hole | P0 | not looked up | 3 |
 | skatePark | Indoor skate park | 713940 | soleProprietor smallBusiness | FIN POS BOOK +skateSessions | `common.compliance`, `business.appointment` | session, waiver | P0 | not looked up | 3 |
-| rollerRink | Roller skating rink | 713940 | soleProprietor smallBusiness | FIN POS BOOK +rinkParties | `common.event` | party | P0 | not looked up | 3 |
+| rollerRink | Roller skating rink | 713940 | soleProprietor smallBusiness | FIN POS BOOK +partyBookings | `common.event` | party | P0 | not looked up | 3 |
 | huntingPreserve | Hunting preserve | 713990 | smallBusiness | FIN BOOK ASSET +preserveHunts | `common.place`, `business.appointment` | field, release | P1 | not looked up | 3 |
 | planetarium | Planetarium | 712110 | nonProfit | FIN POS BOOK +domeShows | `common.event` | show | P1 | not looked up | 3 |
 | historicHouse | Historic house museum | 712120 | nonProfit | FIN POS PEOPLE +houseTours | `common.event`, `common.place` | tour, room | P1 | not looked up | 3 |
@@ -432,7 +432,7 @@ Users: caterer, foodTruck (private events and catering), fullServiceRestaurant, 
 Screens:
 - event orders — calendar — has: common.event.eventCalendar
 - event order with lines — transaction entry — pattern: transaction entry
-- banquet event order sheet — document view — has: `universal.composed.eventOrderDocument`
+- banquet event order sheet — document view — has: `universal.composed.banquetEventOrder`
 - deposit and payment schedule — list report — has: business.payment.payoutSchedule (as a start; needs inbound)
 - staffing for an event — calendar — has: `universal.composed.shiftRoster`
 - pipeline of inquiries — kanban — has: business.customerRelationship.pipelineBoard
@@ -508,7 +508,7 @@ Screens:
 
 Models: uses `industry.realEstate.property` (`unit` as a site or slip), `industry.realEstate.lease`,
 `industry.hospitality.reservation`; missing `site` or `slip` subtypes of `unit`, `vessel`, `seasonalContract`,
-`meterReading` (shared with +utilityBilling), `siteRule`.
+`meterReading` (shared with +meterBilling), `siteRule`.
 
 ### +classes
 Scheduled group classes with capacity, waitlists, packs and check-in, plus private lessons through BOOK.
@@ -540,7 +540,7 @@ Screens:
 - registrations — list report — has: industry.education.enrolment.enrolmentBoard
 - roster placement — kanban — pattern: list report (missing drag-free placement board)
 - waitlist — worklist — pattern: worklist
-- form builder — settings — has: `universal.composed.formBuilder`
+- form builder — settings — pattern: settings
 
 Models: uses `industry.education.enrolment`, `industry.education.student` (`guardian`), `business.invoice`; missing
 `registrationForm`, `formSubmission` (shared with MKT's forms), `scholarship`, `waitlistEntry`, `consent`.
@@ -688,7 +688,7 @@ practice, cohorts and peer mentors, and field days and workshops with registrati
 - enrolled farms and acres — list report — pattern: list report
 - farms on a map — map — has: `industry.agriculture.field.fieldMap`
 - farm visit notes — mobile task — pattern: mobile task
-- transition plan by practice (cover crops, no-till, grazing, compost) — object page — has: `universal.composed.transitionPlan`
+- transition plan by practice (cover crops, no-till, grazing, compost) — object page — pattern: object page
 - cohorts and peer mentors — card list — pattern: card list
 - field days and workshops — calendar — pattern: calendar
 - workshop registration — create and edit form — pattern: create and edit form
@@ -700,11 +700,11 @@ Models: `common.party`, `common.event`; missing *enrolledFarm*, *farmVisit*, *tr
 Measuring the land over years: soil carbon samples by depth with bulk density, infiltration and biology tests,
 monitoring sites with photo points, biodiversity surveys, and each farm's baseline against its re-sampling. Users:
 regenAgNonprofit.
-- soil carbon samples by depth — transaction entry — has: `universal.composed.soilCarbonSamples`
+- soil carbon samples by depth — transaction entry — pattern: transaction entry
 - infiltration and biology tests — list report — pattern: list report
-- monitoring sites with photo points — map — has: `universal.composed.photoPoints`
+- monitoring sites with photo points — map — pattern: map
 - biodiversity surveys (birds, pollinators, plants) — transaction entry — pattern: transaction entry
-- baseline against re-sampling by farm — analytical list — has: `universal.composed.soilBaseline`
+- baseline against re-sampling by farm — analytical list — pattern: analytical list
 - lab results — list report — has: `industry.agriculture.field.soilChart`
 
 Models: `industry.agriculture.field.soilSample`; missing *soilCarbonSample*, *infiltrationTest*, *monitoringSite*,
@@ -732,7 +732,7 @@ ecosystem service credits measured, reported and verified with buyer payments sh
 report. Users: regenAgNonprofit.
 - practice adoption across acres — report — pattern: report
 - outcome verification by farm — checklist — pattern: checklist
-- credit batches (MRV) — list report — has: `universal.composed.creditBatches`
+- credit batches (MRV) — list report — pattern: list report
 - credit buyers and payments shared to farmers — list report — pattern: list report
 - impact report — document view — has: `universal.docs.report`
 
@@ -744,7 +744,7 @@ farmland leased to new farmers, the CSA and farm stand, plant sales and a seed l
 Users: regenAgNonprofit.
 - conservation easements — list report — pattern: list report
 - easement monitoring visits — mobile task — pattern: mobile task
-- incubator plots and farmland leases — map — has: `universal.composed.landLeases`
+- incubator plots and farmland leases — map — pattern: map
 - seed library — list report — pattern: list report
 - earned income and UBIT — report — pattern: report
 
@@ -934,7 +934,7 @@ Screens:
 - customer vehicles — list report — pattern: list report
 - vehicle with service history — object page — pattern: object page
 - parts on the repair order (quoted, ordered, received) — worklist — pattern: worklist
-- parts quotes from suppliers for a job — transaction entry — has: `universal.composed.partsQuotes`
+- parts quotes from suppliers for a job — transaction entry — pattern: transaction entry
 - cores owed and returned — list report — pattern: list report
 - parts returns and warranty parts claims — list report — pattern: list report
 - sublet work sent out — list report — pattern: list report
@@ -1077,23 +1077,6 @@ Screens:
 Models: uses `common.event`, `common.document` (`minutes` kind); missing `agendaItem`, `motion`, `vote`,
 `meetingNotice`, `ordinance`.
 
-### +utilityBilling
-Water, sewer and trash accounts: service addresses, meters and reads, rate schedules, bills, payments, late fees and
-shutoff notices.
-Users: smallMunicipality, specialDistrict.
-
-Screens:
-- accounts — list report — pattern: list report
-- account — object page — pattern: object page
-- read route — mobile task — pattern: mobile task
-- billing run — wizard — has: universal.composed.wizard
-- bill — document view — has: business.invoice.printableInvoice
-- delinquencies and shutoffs — worklist — pattern: worklist
-- meters on a map — map — has: common.asset.assetMap
-
-Models: uses `business.invoice`, `business.payment`, `common.asset` (meters); missing `serviceAccount`,
-`serviceAddress`, `meter`, `meterRead`, `rateSchedule`, `utilityBill`, `shutoffNotice`.
-
 ### +incidents
 Fire and rescue incident records for national reporting, units and responders on each call, and response times.
 Users: volunteerFireDepartment.
@@ -1179,7 +1162,7 @@ billing with failed card retries, plate changes, cancellations with save offers 
 churn and visits per member. Users: `carWash`.
 - club members and vehicles — list report — has: `business.subscription.subscriptionsList`
 - sign up at the pay station — wizard — pattern: wizard
-- plate reads matched to members — list report — has: `universal.composed.plateMembers`
+- plate reads matched to members — list report — pattern: list report
 - failed payments and retries — worklist — pattern: worklist
 - cancellation with save offer — wizard — pattern: wizard
 - churn and visits per member — analytical list — pattern: analytical list
@@ -1542,18 +1525,6 @@ to trainers, body measurements and composition over time, and fitness tests with
 Models: `common.agreement`; missing *readinessQuestionnaire* (sensitive), *healthFlag* (sensitive),
 *bodyMeasurement* (sensitive), *fitnessTest*.
 
-### +instructorPay
-Instructors and trainers paid: a base rate per class with a bonus by headcount, a trainer's share of each session,
-substitutes paid instead of the scheduled instructor, certifications such as CPR and group fitness with expiry, and the
-pay period's totals. Users: `fitnessStudio`, `gym`, `climbingGym`.
-- pay rates by instructor and class — list report — pattern: list report
-- classes taught and headcount — report — pattern: report
-- substitutes paid — list report — pattern: list report
-- certifications and expiry — worklist — pattern: worklist
-- pay period totals — report — pattern: report
-
-Models: `business.payroll`; missing *instructorPayRate*, *classPayLine*, *fitnessCertification*.
-
 ### +gymFloor
 The building and its equipment: machines with service records, issues reported by members, daily cleaning rounds,
 lockers rented by the month, the towel service, and children checked into the kids' club. Users: `gym`.
@@ -1569,7 +1540,7 @@ Models: `common.asset`; missing *equipmentIssue*, *cleaningRound*, *lockerRental
 Birthday and group parties: party packages with guest counts, room and lane or attraction time, food and cake, the
 deposit and the balance, the party host assigned, add-ons on the day, and field trips and corporate groups. Users:
 `familyEntertainmentCenter`, `bowlingCenter`, `amusementPark`, `movieTheater`, `zooAquarium`, `climbingGym`,
-`minorLeagueTeam`, `agritourismFarm`.
+`minorLeagueTeam`, `agritourismFarm`, `rollerRink`.
 - party packages — list report — has: `business.pricing.priceListGrid`
 - book a party (public) — wizard — has: `universal.screen.booking`
 - party rooms by hour — calendar — pattern: calendar
@@ -1691,7 +1662,7 @@ Models: `common.asset`, `common.compliance.credential`; missing *ride*, *rideIns
 ### +lifeguards
 Lifeguards at pools, wave pools and slides: stand rotations by the quarter hour, certifications and in-service
 training hours, the audits by a supervisor or an outside service, rescues and first aid reports, and water quality
-readings logged through the day. Users: `amusementPark`.
+readings logged through the day. Users: `amusementPark`, `waterPark`.
 - stand rotation board — overview — pattern: overview
 - certifications and in-service hours — list report — has: `business.humanResources.staffDirectory`
 - guard audits — checklist — pattern: checklist
@@ -3054,7 +3025,7 @@ Users: esportsTeam.
 Screens:
 - player contracts — list report — pattern: list report
 - match schedule — calendar — pattern: calendar
-- scrim results — analytical list — has: `universal.composed.scrimLog`
+- scrim results — analytical list — pattern: analytical list
 - sponsor deliverables — worklist — pattern: worklist
 
 Models: uses `common.agreement`; missing `scrim`, `sponsorDeliverable`.
@@ -3101,7 +3072,7 @@ Users: contractFoodService.
 Screens:
 - menu cycle — calendar — has: `universal.composed.menuCycle`
 - meal counts by site — transaction entry — pattern: transaction entry
-- cost per meal against contract — analytical list — has: `universal.composed.mealCostReport`
+- cost per meal against contract — analytical list — pattern: analytical list
 
 Models: uses `common.agreement`; missing `menuCycle`, `mealCount`.
 
@@ -3131,8 +3102,8 @@ Route timetables, paratransit trips, ridership by stop and vehicle inspections.
 Users: transitAgency.
 
 Screens:
-- route timetable — list report — has: `universal.composed.ferryTimetable`
-- paratransit trips — list report — has: `universal.composed.tripsToday`
+- route timetable — list report — pattern: list report
+- paratransit trips — list report — pattern: list report
 - ridership by stop — analytical list — has: `universal.composed.stopRidership`
 - vehicle inspections — checklist — pattern: checklist
 
@@ -3167,7 +3138,7 @@ The daily airfield inspection, hangar leases, the fuel farm and notices.
 Users: airportAuthority.
 
 Screens:
-- daily airfield inspection — checklist — has: `universal.composed.airfieldInspection`
+- daily airfield inspection — checklist — has: `universal.composed.inspectionChecklist`
 - hangar leases — list report — pattern: list report
 - fuel farm — list report — has: `universal.composed.fuelOrders`
 - notices to air missions — list report — pattern: list report
@@ -3224,9 +3195,9 @@ Packages by vehicle size, before and after photos and ceramic coating warranties
 Users: autoDetailing.
 
 Screens:
-- packages by vehicle size — list report — has: `universal.composed.detailPackages`
+- packages by vehicle size — list report — pattern: list report
 - before and after photos — card list — has: `universal.composed.visitProof`
-- coating warranties — list report — has: `universal.composed.warrantyRegistrations`
+- coating warranties — list report — pattern: list report
 
 Models: uses `business.pricing`; missing `detailPackage`.
 
@@ -3331,7 +3302,7 @@ Jump sessions with capacity, waivers and court safety checks.
 Users: trampolinePark.
 
 Screens:
-- sessions against capacity — overview — has: `universal.composed.sessionCapacity`
+- sessions against capacity — overview — pattern: overview
 - waivers — list report — has: `universal.composed.signatureRequest`
 - court safety checks — checklist — pattern: checklist
 
@@ -3353,7 +3324,7 @@ Users: dryStackStorage.
 
 Screens:
 - racks by boat size — overview — has: `universal.composed.rackMap`
-- launch requests — worklist — has: `universal.composed.launchQueue`
+- launch requests — worklist — pattern: worklist
 
 Models: uses `common.asset`; missing `rack`, `launchRequest`.
 
@@ -3373,7 +3344,7 @@ Timed entry by weekend and the attractions' attendance.
 Users: pumpkinPatch.
 
 Screens:
-- timed entry by weekend — calendar — has: `universal.composed.timedEntry`
+- timed entry by weekend — calendar — pattern: calendar
 - attractions attendance — analytical list — pattern: analytical list
 
 Models: uses `common.event`; missing `ticketSlot`.
@@ -3384,7 +3355,7 @@ Users: communityTheatre.
 
 Screens:
 - rehearsal calls by scene — calendar — has: `universal.composed.rehearsalCalls`
-- props list — checklist — has: `universal.composed.propsList`
+- props list — checklist — pattern: checklist
 
 Models: uses `common.event`; missing `production`, `castCall`.
 
@@ -3393,8 +3364,8 @@ Entries, the draw of stock and the scores and times by event.
 Users: rodeo.
 
 Screens:
-- draw of stock — list report — has: `universal.composed.stockDraw`
-- scores and times by event — analytical list — has: `universal.composed.rodeoResults`
+- draw of stock — list report — pattern: list report
+- scores and times by event — analytical list — pattern: analytical list
 
 Models: uses `common.event`; missing `entry`, `draw`, `score`.
 
@@ -3435,7 +3406,7 @@ Users: barbecueCaterer.
 
 Screens:
 - smoker loads with temperatures — transaction entry — has: `universal.composed.smokerLog`
-- yield after the cook — analytical list — has: `universal.composed.cookYield`
+- yield after the cook — analytical list — pattern: analytical list
 
 Models: uses `business.inventory`; missing `smokerLoad`.
 
@@ -3467,7 +3438,7 @@ Users: applianceRepair.
 Screens:
 - model and fault code — object page — has: `universal.composed.faultCodes`
 - parts on order — list report — pattern: list report
-- warranty claims — worklist — has: `universal.composed.warrantyClaims`
+- warranty claims — worklist — pattern: worklist
 
 Models: uses `business.support`; missing `repairCall`, `part`.
 
@@ -3477,7 +3448,7 @@ Users: electionsOffice.
 
 Screens:
 - mail ballot tracking — list report — has: `universal.composed.ballotTracking`
-- poll workers by precinct — list report — has: `universal.composed.pollWorkers`
+- poll workers by precinct — list report — pattern: list report
 - canvass report — document view — pattern: document view
 
 Models: uses `common.compliance`; missing `ballot`, `pollWorker`.
@@ -3487,7 +3458,7 @@ The docket by courtroom, filings received and fines collected.
 Users: courtClerk.
 
 Screens:
-- docket by courtroom — list report — has: `universal.composed.courtDocket`
+- docket by courtroom — list report — pattern: list report
 - fines collected — transaction entry — pattern: transaction entry
 - filings received — worklist — pattern: worklist
 
@@ -3499,7 +3470,7 @@ Users: roadDepartment.
 
 Screens:
 - road condition by segment — map view — has: `universal.composed.roadCondition`
-- pothole reports — worklist — has: `universal.composed.potholeReports`
+- pothole reports — worklist — pattern: worklist
 - plow routes — map view — has: `universal.composed.driverRoute`
 
 Models: uses `common.place`; missing `roadSegment`, `potholeReport`.
@@ -3521,7 +3492,7 @@ Users: cityClerk.
 
 Screens:
 - council agenda — document view — has: `universal.composed.councilAgenda`
-- records requests — worklist — has: `universal.composed.recordsRequests`
+- records requests — worklist — pattern: worklist
 
 Models: uses `common.document`; missing `agenda`, `request`.
 
@@ -3541,7 +3512,7 @@ Users: coroner.
 
 Screens:
 - property inventory — transaction entry — has: `universal.composed.propertyInventory`
-- cases — list report — has: `universal.composed.deathCases`
+- cases — list report — pattern: list report
 
 Models: uses `common.document`; missing `case`, `property`.
 
@@ -3550,7 +3521,7 @@ Tickets by item and the blades on the rack waiting.
 Users: sharpeningShop.
 
 Screens:
-- sharpening tickets — list report — has: `universal.composed.sharpenTickets`
+- sharpening tickets — list report — pattern: list report
 
 Models: uses `business.order`; missing `ticket`.
 
@@ -3559,7 +3530,7 @@ Beds by dorm and night and lockers assigned.
 Users: hostel.
 
 Screens:
-- beds by dorm and night — calendar — has: `universal.composed.dormBeds`
+- beds by dorm and night — calendar — pattern: calendar
 - lockers — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `bed`, `locker`.
@@ -3575,22 +3546,12 @@ Screens:
 
 Models: uses `business.appointment`; missing `lane`, `briefing`.
 
-### +guardRotation
-Lifeguard stands with the rotation every quarter hour.
-Users: waterPark.
-
-Screens:
-- lifeguard rotation — calendar — has: `universal.composed.lifeguardRotation`
-- water tests — list report — pattern: list report
-
-Models: uses `common.place`; missing `stand`, `rotation`.
-
 ### +campsites
 Sites on the map and electric meters read at monthly sites.
 Users: rvPark.
 
 Screens:
-- electric meters by site — transaction entry — has: `universal.composed.hookupMeters`
+- electric meters by site — transaction entry — has: `universal.composed.submeterBilling`
 - sites on the map — map view — has: `universal.composed.spotMap`
 
 Models: uses `common.place`; missing `site`, `meter`.
@@ -3610,7 +3571,7 @@ Each cocktail's spec with its pour cost and price.
 Users: cocktailBar.
 
 Screens:
-- pour cost by cocktail — analytical list — has: `universal.composed.pourCost`
+- pour cost by cocktail — analytical list — pattern: analytical list
 - specs — list report — pattern: list report
 
 Models: uses `business.pricing`; missing `spec`, `pourCost`.
@@ -3620,7 +3581,7 @@ Repair tags by pair and work done.
 Users: shoeRepair.
 
 Screens:
-- repair tags — list report — has: `universal.composed.repairTags`
+- repair tags — list report — pattern: list report
 
 Models: uses `business.order`; missing `tag`, `repair`.
 
@@ -3639,7 +3600,7 @@ Intake with passwords kept off the ticket and the diagnostics.
 Users: computerRepair.
 
 Screens:
-- intake and diagnostics — create and edit form — has: `universal.composed.intakeDiagnostics`
+- intake and diagnostics — create and edit form — has: `universal.composed.deviceIntake`
 - bench queue — kanban — pattern: kanban
 
 Models: uses `business.support`; missing `intake`, `diagnostic`.
@@ -3649,7 +3610,7 @@ Inspections with violations and their re-inspection dates.
 Users: fireMarshal.
 
 Screens:
-- violations and re-inspections — worklist — has: `universal.composed.inspectionCitations`
+- violations and re-inspections — worklist — pattern: worklist
 - inspections by district — map view — pattern: map view
 
 Models: uses `common.compliance`; missing `inspection`, `citation`.
@@ -3659,7 +3620,7 @@ Evidence items by location and their custody.
 Users: policeEvidence.
 
 Screens:
-- evidence log — list report — has: `universal.composed.evidenceLog`
+- evidence log — list report — pattern: list report
 - custody transfers — mobile task — has: `universal.composed.custodyScan`
 
 Models: uses `common.compliance`; missing `item`, `custody`.
@@ -3669,7 +3630,7 @@ Contacts due by supervision level and conditions met.
 Users: probationOffice.
 
 Screens:
-- contacts due — worklist — has: `universal.composed.supervisionContacts`
+- contacts due — worklist — pattern: worklist
 - conditions — checklist — pattern: checklist
 
 Models: uses `common.compliance`; missing `contact`, `condition`.
@@ -3680,7 +3641,7 @@ Users: zoningOffice.
 
 Screens:
 - zoning cases — kanban — has: `universal.composed.zoningCases`
-- hearing notices — list report — has: `universal.composed.legalNotices`
+- hearing notices — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `case`, `hearing`.
 
@@ -3689,7 +3650,7 @@ Specimens in by tag and licence, and their mount.
 Users: taxidermist.
 
 Screens:
-- specimen log — list report — has: `universal.composed.specimenLog`
+- specimen log — list report — pattern: list report
 - mounts in progress — kanban — pattern: kanban
 
 Models: uses `common.compliance`; missing `specimen`, `tag`.
@@ -3699,7 +3660,7 @@ Heats by time with drivers and karts.
 Users: goKartTrack.
 
 Screens:
-- heat schedule — list report — has: `universal.composed.heatSchedule`
+- heat schedule — list report — pattern: list report
 - waivers — list report — has: `universal.composed.signatureRequest`
 
 Models: uses `business.appointment`; missing `heat`, `kart`.
@@ -3709,7 +3670,7 @@ Coin and play meters by machine and its repairs.
 Users: arcade.
 
 Screens:
-- meters by machine — transaction entry — has: `universal.composed.machineMeters`
+- meters by machine — transaction entry — pattern: transaction entry
 - repairs — worklist — pattern: worklist
 
 Models: uses `common.asset`; missing `machine`, `meter`.
@@ -3740,7 +3701,7 @@ Users: cigarLounge.
 
 Screens:
 - locker map — document view — has: `universal.composed.lockerMap`
-- humidor inventory — list report — has: `universal.composed.humidorInventory`
+- humidor inventory — list report — pattern: list report
 
 Models: uses `common.membership`; missing `locker`, `humidor`.
 
@@ -3750,7 +3711,7 @@ Users: brewpub.
 
 Screens:
 - tap board — overview — has: `universal.composed.tapBoard`
-- fermenting vessels — overview — has: `universal.composed.fermentVessels`
+- fermenting vessels — overview — pattern: overview
 
 Models: uses `business.product`; missing `tap`, `vessel`.
 
@@ -3759,7 +3720,7 @@ Each student's sailing levels and the checkout of a boat.
 Users: sailingSchool.
 
 Screens:
-- sailing levels — list report — has: `universal.composed.sailingLevels`
+- sailing levels — list report — pattern: list report
 - boat checkout — checklist — has: `universal.composed.yachtCheckout`
 
 Models: uses `industry.education.student`; missing `level`, `checkout`.
@@ -3780,7 +3741,7 @@ Users: racquetClub.
 
 Screens:
 - court grid — calendar — has: `universal.composed.courtGrid`
-- challenge ladder — list report — has: `universal.composed.challengeLadder`
+- challenge ladder — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `court`, `ladder`.
 
@@ -3790,7 +3751,7 @@ Users: laserTag.
 
 Screens:
 - arena map — document view — has: `universal.composed.arenaMap`
-- mission scores — list report — has: `universal.composed.missionScores`
+- mission scores — list report — pattern: list report
 
 Models: uses `common.event`; missing `arena`, `score`.
 
@@ -3810,7 +3771,7 @@ Users: botanicalGarden.
 
 Screens:
 - bed plantings — map view — has: `universal.composed.bedPlantings`
-- tree inventory — list report — has: `universal.composed.treeInventory`
+- tree inventory — list report — pattern: list report
 
 Models: uses `common.place`; missing `bed`, `accession`.
 
@@ -3820,7 +3781,7 @@ Users: natureCenter.
 
 Screens:
 - trail map — map view — has: `universal.composed.trailMap`
-- program roster — list report — has: `universal.composed.programRoster`
+- program roster — list report — pattern: list report
 
 Models: uses `common.event`; missing `trail`, `program`.
 
@@ -3829,7 +3790,7 @@ Exhibit entries by class and the midway map with rides and vendors.
 Users: fairgrounds.
 
 Screens:
-- exhibit entries — list report — has: `universal.composed.exhibitEntries`
+- exhibit entries — list report — pattern: list report
 - midway map — map view — has: `universal.composed.midwayMap`
 
 Models: uses `common.event`; missing `entry`, `midway`.
@@ -3859,7 +3820,7 @@ Repair tags on the bench and the setup sheet of each instrument.
 Users: instrumentRepair.
 
 Screens:
-- repair tags — list report — has: `universal.composed.repairTags`
+- repair tags — list report — pattern: list report
 - setup sheet — document view — has: `universal.composed.setupSheet`
 
 Models: uses `business.support`; missing `tag`, `setup`.
@@ -3869,7 +3830,7 @@ Documents waiting to record and the grantor and grantee index.
 Users: countyRecorder.
 
 Screens:
-- recording queue — worklist — has: `universal.composed.recordingQueue`
+- recording queue — worklist — pattern: worklist
 - grantor and grantee index — list report — has: `universal.composed.indexBook`
 
 Models: uses `common.document`; missing `recording`, `index`.
@@ -3880,7 +3841,7 @@ Users: weightsMeasures.
 
 Screens:
 - scale tests — transaction entry — has: `universal.composed.scaleTests`
-- citations — list report — has: `universal.composed.inspectionCitations`
+- citations — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `scale`, `citation`.
 
@@ -3890,7 +3851,7 @@ Users: codeEnforcement.
 
 Screens:
 - complaint map — map view — has: `universal.composed.complaintMap`
-- violation letters — list report — has: `universal.composed.violationLetters`
+- violation letters — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `complaint`, `letter`.
 
@@ -3899,7 +3860,7 @@ Resource requests during an activation and shelter beds open.
 Users: emergencyManagement.
 
 Screens:
-- resource requests — worklist — has: `universal.composed.resourceRequests`
+- resource requests — worklist — pattern: worklist
 - shelter beds — overview — has: `universal.composed.shelterBeds`
 
 Models: uses `common.event`; missing `request`, `shelter`.
@@ -3919,8 +3880,8 @@ Each attorney's caseload and the court deadlines.
 Users: publicDefender.
 
 Screens:
-- caseload board — list report — has: `universal.composed.caseloadBoard`
-- court deadlines — calendar — has: `universal.composed.courtDeadlines`
+- caseload board — list report — pattern: list report
+- court deadlines — calendar — pattern: calendar
 
 Models: uses `industry.legal.filing`; missing `case`, `deadline`.
 
@@ -3929,7 +3890,7 @@ Card packs sold by session and prize payouts.
 Users: bingoHall.
 
 Screens:
-- card packs — list report — has: `universal.composed.cardPacks`
+- card packs — list report — pattern: list report
 - payout log — transaction entry — has: `universal.composed.payoutLog`
 
 Models: uses `common.event`; missing `pack`, `payout`.
@@ -3939,7 +3900,7 @@ Entries of each race and claiming slips.
 Users: horseRacetrack.
 
 Screens:
-- race entries — list report — has: `universal.composed.raceEntries`
+- race entries — list report — pattern: list report
 - claiming slip — create and edit form — has: `universal.composed.claimingSlips`
 
 Models: uses `common.event`; missing `entry`, `claim`.
@@ -3978,7 +3939,7 @@ Users: ropesCourse.
 
 Screens:
 - course layout — document view — has: `universal.composed.ropesLayout`
-- element inspection — checklist — has: `universal.composed.elementInspection`
+- element inspection — checklist — has: `universal.composed.inspectionChecklist`
 
 Models: uses `common.compliance`; missing `element`, `inspection`.
 
@@ -4006,8 +3967,8 @@ Students at their kitchen stations and the shopping list of a class.
 Users: cookingSchool.
 
 Screens:
-- station assignments — document view — has: `universal.composed.stationAssignments`
-- class shopping list — list report — has: `universal.composed.classShopping`
+- station assignments — document view — has: `universal.composed.kitchenStations`
+- class shopping list — list report — pattern: list report
 
 Models: uses `industry.education.student`; missing `station`, `shopping`.
 
@@ -4016,7 +3977,7 @@ Guests served by meal and day.
 Users: soupKitchen.
 
 Screens:
-- guest counts — analytical list — has: `universal.composed.guestCounts`
+- guest counts — analytical list — has: `universal.composed.mealCounts`
 
 Models: uses `common.event`; missing `guest`.
 
@@ -4025,7 +3986,7 @@ Blend cards with their produce by weight.
 Users: juiceBar.
 
 Screens:
-- blend cards — list report — has: `universal.composed.blendCards`
+- blend cards — list report — pattern: list report
 
 Models: uses `business.product`; missing `blend`.
 
@@ -4043,7 +4004,7 @@ Meal choices by table for a performance.
 Users: dinnerTheater.
 
 Screens:
-- meal choices — list report — has: `universal.composed.mealChoices`
+- meal choices — list report — pattern: list report
 
 Models: uses `common.event`; missing `meal`.
 
@@ -4070,7 +4031,7 @@ Yard visits by route day.
 Users: petWasteRemoval.
 
 Screens:
-- yard visits — list report — has: `universal.composed.yardVisits`
+- yard visits — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `visit`.
 
@@ -4089,7 +4050,7 @@ Users: taxCollector.
 
 Screens:
 - tax roll — list report — has: `universal.composed.taxRoll`
-- delinquent notices — worklist — has: `universal.composed.delinquentNotices`
+- delinquent notices — worklist — pattern: worklist
 
 Models: uses `business.payment`; missing `roll`, `notice`.
 
@@ -4098,7 +4059,7 @@ An inspector's route for the day and the result of each inspection.
 Users: buildingInspections.
 
 Screens:
-- inspection route — map view — has: `universal.composed.inspectionRoute`
+- inspection route — map view — has: `universal.composed.stopRouteMap`
 - inspection result — create and edit form — has: `universal.composed.inspectionResult`
 
 Models: uses `common.compliance`; missing `route`, `result`.
@@ -4109,7 +4070,7 @@ Users: irrigationDistrict.
 
 Screens:
 - canal map — map view — has: `universal.composed.canalMap`
-- delivery orders — list report — has: `universal.composed.deliveryOrders`
+- delivery orders — list report — pattern: list report
 
 Models: uses `common.place`; missing `canal`, `order`.
 
@@ -4127,18 +4088,9 @@ Skaters checked in to a session with their waivers.
 Users: skatePark.
 
 Screens:
-- session check-in — list report — has: `universal.composed.sessionCheckIn`
+- session check-in — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `session`, `waiver`.
-
-### +rinkParties
-Birthday parties by room and time.
-Users: rollerRink.
-
-Screens:
-- party rooms — calendar — has: `universal.composed.partyRooms`
-
-Models: uses `common.event`; missing `party`.
 
 ### +preserveHunts
 Fields on the preserve map with the birds released for each hunt.
@@ -4200,7 +4152,7 @@ Fish received with its source, freeze date and use-by.
 Users: sushiRestaurant.
 
 Screens:
-- fish log — list report — has: `universal.composed.fishLog`
+- fish log — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `fish`.
 
@@ -4227,7 +4179,7 @@ Guests matched to horses for each ride.
 Users: dudeRanch.
 
 Screens:
-- ride assignments — list report — has: `universal.composed.rideAssignments`
+- ride assignments — list report — pattern: list report
 
 Models: uses `common.asset`; missing `ride`, `horse`.
 
@@ -4246,7 +4198,7 @@ Bags picked up by route and weight.
 Users: laundryPickup.
 
 Screens:
-- bag pickups — list report — has: `universal.composed.bagPickups`
+- bag pickups — list report — pattern: list report
 
 Models: uses `business.order`; missing `bag`, `route`.
 
@@ -4274,7 +4226,7 @@ Users: youthSportsLeague.
 
 Screens:
 - field schedule — calendar — has: `universal.composed.fieldSchedule`
-- team rosters — list report — has: `universal.composed.teamRosters`
+- team rosters — list report — pattern: list report
 
 Models: uses `common.event`; missing `game`, `field`.
 
@@ -4283,8 +4235,8 @@ Customers waiting by service and the title transfers to process.
 Users: dmvOffice.
 
 Screens:
-- counter queue — worklist — has: `universal.composed.counterQueue`
-- title transfers — list report — has: `universal.composed.titleTransfers`
+- counter queue — worklist — pattern: worklist
+- title transfers — list report — pattern: list report
 
 Models: uses `common.party`; missing `queue`, `title`.
 
@@ -4303,7 +4255,7 @@ The maze with its checkpoints and exits.
 Users: cornMaze.
 
 Screens:
-- maze map — map view — has: `universal.composed.mazeMap`
+- maze map — map view — has: `universal.composed.mazePlan`
 
 Models: uses `common.place`; missing `maze`.
 
@@ -4330,7 +4282,7 @@ Swim waves by start time and the course of the three legs.
 Users: triathlonOrganizer.
 
 Screens:
-- wave starts — list report — has: `universal.composed.waveStarts`
+- wave starts — list report — pattern: list report
 - course map — map view — has: `universal.composed.triCourse`
 
 Models: uses `common.event`; missing `wave`, `course`.
@@ -4386,7 +4338,7 @@ Taps by line with the keg level.
 Users: beerGarden.
 
 Screens:
-- tap list — list report — has: `universal.composed.tapList`
+- tap list — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `tap`.
 
@@ -4395,7 +4347,7 @@ Guests matched to guides and boats for the day.
 Users: fishingLodge.
 
 Screens:
-- guide assignments — list report — has: `universal.composed.guideAssignments`
+- guide assignments — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `guide`.
 
@@ -4467,7 +4419,7 @@ Stops on the bookmobile's route by day.
 Users: bookmobile.
 
 Screens:
-- stops map — map view — has: `universal.composed.bookmobileStops`
+- stops map — map view — has: `universal.composed.stopRouteMap`
 
 Models: uses `common.place`; missing `stop`.
 
@@ -4476,7 +4428,7 @@ Soil tests received with their results.
 Users: extensionOffice.
 
 Screens:
-- soil tests — list report — has: `universal.composed.soilTests`
+- soil tests — list report — pattern: list report
 
 Models: uses `common.document`; missing `soil`.
 
@@ -4505,7 +4457,7 @@ Users: dogShow.
 
 Screens:
 - ring schedule — calendar — has: `universal.composed.ringSchedule`
-- show entries — list report — has: `universal.composed.showEntries`
+- show entries — list report — pattern: list report
 
 Models: uses `common.event`; missing `ring`, `entry`.
 
@@ -4515,7 +4467,7 @@ Users: butterflyHouse.
 
 Screens:
 - emergence case — document view — has: `universal.composed.emergenceCase`
-- release log — list report — has: `universal.composed.butterflyReleases`
+- release log — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `pupa`, `release`.
 
@@ -4544,7 +4496,7 @@ Shellfish tags kept by harvest area and date and today's oyster board.
 Users: oysterBar.
 
 Screens:
-- shellfish tags — list report — has: `universal.composed.shellfishTagLog`
+- shellfish tags — list report — pattern: list report
 - oyster board — document view — has: `universal.composed.oysterMenuBoard`
 
 Models: uses `common.compliance`; missing `tag`, `harvest`.
@@ -4593,8 +4545,8 @@ Client tanks on the route and each visit's water readings.
 Users: aquariumService.
 
 Screens:
-- tank route — list report — has: `universal.composed.aquariumTankRoute`
-- water readings — analytical list — has: `universal.composed.aquariumReadings`
+- tank route — list report — pattern: list report
+- water readings — analytical list — has: `universal.composed.waterReadingsChart`
 
 Models: uses `common.asset`; missing `tank`, `water`.
 
@@ -4603,7 +4555,7 @@ Weekly swaps by family with diaper counts.
 Users: diaperService.
 
 Screens:
-- weekly swaps — list report — has: `universal.composed.diaperSwaps`
+- weekly swaps — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `swap`, `count`.
 
@@ -4631,8 +4583,8 @@ Members by renewal month and the events with sponsors.
 Users: chamberOfCommerce.
 
 Screens:
-- renewals — list report — has: `universal.composed.memberRenewals`
-- event sponsors — list report — has: `universal.composed.eventSponsors`
+- renewals — list report — pattern: list report
+- event sponsors — list report — pattern: list report
 
 Models: uses `common.membership`; missing `renewal`, `sponsor`.
 
@@ -4642,7 +4594,7 @@ Users: dispatchCenter.
 
 Screens:
 - unit map — map view — has: `universal.composed.unitStatusMap`
-- call log — list report — has: `universal.composed.dispatchCallLog`
+- call log — list report — pattern: list report
 
 Models: uses `common.event`; missing `call`, `unit`.
 
@@ -4651,8 +4603,8 @@ Patrol zones and the license checks made.
 Users: wildlifeOffice.
 
 Screens:
-- patrol zones — map view — has: `universal.composed.wardenZones`
-- license checks — list report — has: `universal.composed.licenseChecks`
+- patrol zones — map view — has: `universal.composed.patrolZones`
+- license checks — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `patrol`, `license`, `check`.
 
@@ -4662,7 +4614,7 @@ Users: weedDistrict.
 
 Screens:
 - infestation map — map view — has: `universal.composed.infestationMap`
-- treatments — list report — has: `universal.composed.weedTreatments`
+- treatments — list report — pattern: list report
 
 Models: uses `common.place`; missing `infestation`, `treatment`.
 
@@ -4671,7 +4623,7 @@ Certificate requests by kind with identity checks and issue.
 Users: vitalRecords.
 
 Screens:
-- request queue — worklist — has: `universal.composed.certificateRequests`
+- request queue — worklist — pattern: worklist
 
 Models: uses `common.document`; missing `request`, `certificate`.
 
@@ -4681,7 +4633,7 @@ Users: pinballArcade.
 
 Screens:
 - machine floor — document view — has: `universal.composed.pinballFloor`
-- machine faults — list report — has: `universal.composed.pinballFaults`
+- machine faults — list report — pattern: list report
 
 Models: uses `common.asset`; missing `machine`, `fault`.
 
@@ -4701,7 +4653,7 @@ Users: dogPark.
 
 Screens:
 - park yards — document view — has: `universal.composed.dogParkYards`
-- vaccine check — worklist — has: `universal.composed.dogVaccineCheck`
+- vaccine check — worklist — pattern: worklist
 
 Models: uses `common.party`; missing `yard`, `vaccine`.
 
@@ -4740,8 +4692,8 @@ Wines by the glass and the open bottles by days open.
 Users: wineBar.
 
 Screens:
-- by the glass — list report — has: `universal.composed.wineByGlass`
-- open bottles — worklist — has: `universal.composed.openBottleTracker`
+- by the glass — list report — pattern: list report
+- open bottles — worklist — pattern: worklist
 
 Models: uses `business.inventory`; missing `glass`, `open`, `bottle`.
 
@@ -4781,7 +4733,7 @@ Users: treehouseRentals.
 
 Screens:
 - site map — map view — has: `universal.composed.treehouseMap`
-- tree inspections — checklist — has: `universal.composed.treeInspections`
+- tree inspections — checklist — has: `universal.composed.inspectionChecklist`
 
 Models: uses `common.place`; missing `treehouse`, `inspection`.
 
@@ -4801,7 +4753,7 @@ Users: sewingMachineRepair.
 
 Screens:
 - timing check — transaction entry — has: `universal.composed.hookTimingCheck`
-- repair queue — kanban — has: `universal.composed.sewingRepairQueue`
+- repair queue — kanban — has: `universal.composed.repairQueueBoard`
 
 Models: uses `business.work`; missing `timing`, `repair`.
 
@@ -4810,8 +4762,8 @@ A device taken in with its faults and the replacement parts on hand.
 Users: phoneRepair.
 
 Screens:
-- device intake — create and edit form — has: `universal.composed.phoneIntake`
-- parts stock — list report — has: `universal.composed.phonePartsStock`
+- device intake — create and edit form — has: `universal.composed.deviceIntake`
+- parts stock — list report — pattern: list report
 
 Models: uses `business.work`; missing `intake`, `part`.
 
@@ -4821,7 +4773,7 @@ Users: jewelryRepair.
 
 Screens:
 - ring sizing — create and edit form — has: `universal.composed.ringResize`
-- job envelopes — list report — has: `universal.composed.jewelryEnvelopes`
+- job envelopes — list report — pattern: list report
 
 Models: uses `business.work`; missing `sizing`, `envelope`.
 
@@ -4839,8 +4791,8 @@ Plots by section and the memorial stones ordered.
 Users: petCemetery.
 
 Screens:
-- plot map — map view — has: `universal.composed.petPlotMap`
-- memorial orders — list report — has: `universal.composed.petMemorials`
+- plot map — map view — has: `universal.composed.plotMap`
+- memorial orders — list report — pattern: list report
 
 Models: uses `common.place`; missing `plot`, `memorial`.
 
@@ -4849,7 +4801,7 @@ Artifacts in the collection and the stops of the walking tour.
 Users: historicalSociety.
 
 Screens:
-- collection catalog — list report — has: `universal.composed.societyArtifacts`
+- collection catalog — list report — pattern: list report
 - walking tour — map view — has: `universal.composed.historyWalkTour`
 
 Models: uses `common.asset`; missing `artifact`, `tour`.
@@ -4869,8 +4821,8 @@ Civil papers to serve by deadline and the patrol zones of the county.
 Users: sheriffOffice.
 
 Screens:
-- civil papers — worklist — has: `universal.composed.civilProcessPapers`
-- patrol zones — map view — has: `universal.composed.sheriffPatrolZones`
+- civil papers — worklist — pattern: worklist
+- patrol zones — map view — has: `universal.composed.patrolZones`
 
 Models: uses `common.place`; missing `paper`, `patrol`.
 
@@ -4879,7 +4831,7 @@ Race nights with the heats lined up and the points.
 Users: speedway.
 
 Screens:
-- heat lineups — list report — has: `universal.composed.heatSchedule`
+- heat lineups — list report — pattern: list report
 - points standings — analytical list — has: `universal.composed.leagueStandings`
 
 Models: uses `business.event`; missing `heat`, `car`.
@@ -4899,7 +4851,7 @@ Race nights with motos sheets by age and the points.
 Users: bmxTrack.
 
 Screens:
-- moto sheets — list report — has: `universal.composed.heatSchedule`
+- moto sheets — list report — pattern: list report
 - track map — document view — has: `universal.composed.bmxTrackMap`
 
 Models: uses `business.event`; missing `moto`, `rider`.
@@ -4919,7 +4871,7 @@ Pools of bouts with touches and the ratings.
 Users: fencingClub.
 
 Screens:
-- pool sheet — transaction entry — has: `universal.composed.roundRobinPool`
+- pool sheet — transaction entry — pattern: transaction entry
 - ratings — list report — pattern: list report
 
 Models: uses `business.event`; missing `bout`, `pool`.
@@ -4969,8 +4921,8 @@ Entry sessions by time and the pool temperatures.
 Users: bathhouse.
 
 Screens:
-- sessions — calendar — has: `universal.composed.sessionCapacity`
-- pool log — analytical list — has: `universal.composed.poolHealthLog`
+- sessions — calendar — pattern: calendar
+- pool log — analytical list — pattern: analytical list
 
 Models: uses `business.appointment`; missing `session`, `pool`.
 
@@ -5020,7 +4972,7 @@ Users: hotSpring.
 
 Screens:
 - pool map — map view — pattern: map view
-- soak passes — calendar — has: `universal.composed.timedEntry`
+- soak passes — calendar — pattern: calendar
 
 Models: uses `common.place`; missing `pool`, `soak`.
 
@@ -5039,7 +4991,7 @@ Chairs in use and the drop-off shines waiting.
 Users: shoeShine.
 
 Screens:
-- drop-offs — worklist — has: `universal.composed.repairTags`
+- drop-offs — worklist — pattern: worklist
 - chair tally — list report — pattern: list report
 
 Models: uses `business.work`; missing `shine`, `chair`.
@@ -5060,7 +5012,7 @@ Users: demolitionDerby.
 
 Screens:
 - tech inspection — checklist — has: `universal.composed.techInspection`
-- heat lineups — list report — has: `universal.composed.heatSchedule`
+- heat lineups — list report — pattern: list report
 
 Models: uses `business.event`; missing `heat`, `car`.
 
@@ -5130,7 +5082,7 @@ Models: uses `business.event`; missing `heat`, `car`.
   elections in `+associationElections`, and adds PEOPLE for its staff.
 - A special district (2026-12-13) that runs a water system reuses the water utility's `+treatmentPlant`,
   `+waterQuality`, `+distributionMains` and `+leadServiceLines`, takes customer requests in `+serviceRequests` and
-  state and federal funding in `+grants`; billing stays in `+utilityBilling`.
+  state and federal funding in `+grants`; billing stays in `+meterBilling`.
 - A music venue (2026-12-13) settles touring merchandise in `+venueMerch`, runs the bar's tip pools and labour in
   `+restaurantOps`, checks ages at the door in `+restrictedSales`, and adds CRM for agents and promoters, BUY for
   bar purchasing and LOG for incident reports.
@@ -5204,7 +5156,7 @@ Models: uses `business.event`; missing `heat`, `car`.
   deposits in `+preneedTrust`, and publishes obituaries and memorials in `+funeralMemorials`.
 - A fitness studio and a gym (2026-12-13) share `+gymMembers` for check-in, freezes and cancellations,
   `+personalTraining` for session packs, `+fitnessAssessments` for health screening and progress, and
-  `+instructorPay` for class and trainer pay; the gym adds equipment, lockers and the kids' club in `+gymFloor`.
+  `+studioStaff` for class and trainer pay; the gym adds equipment, lockers and the kids' club in `+gymFloor`.
 - A family entertainment center (2026-12-13) books parties in `+partyBookings`, keeps waivers with minors in
   `+playWaivers`, runs game cards and the prize counter in `+gameCards`, inspects and runs attractions in
   `+attractionOps`, and fires food orders in `+kitchenDisplay`.

@@ -347,7 +347,7 @@ Screens:
 - article — document view — has: `common.document.reader`
 - article editor — document view — has: `common.document.editor`
 - CSAT results — report — pattern: report
-- customer portal (my cases) — list report — has: `universal.composed.myCases`
+- customer portal (my cases) — list report — pattern: list report
 - routing and automation rules — settings — has: `universal.rule.decisionTableEditor`
 - SLA policies and business hours — settings — has: `universal.composed.settingsPanel`
 
