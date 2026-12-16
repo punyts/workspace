@@ -295,6 +295,35 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | broomMaker | Broom maker | 339994 | soleProprietor smallBusiness | FIN INV SHOP +broomShop | `business.product`, `business.inventory` | broomcorn, order | P0 | not looked up | 3 |
 | meadery | Meadery | 312130 | soleProprietor smallBusiness | FIN INV SHOP DOCS POS +meadBatches | `business.product`, `common.compliance` | batch, gravity | P1 | not looked up | 3 |
 | shingleMill | Cedar shingle mill | 321113 | smallBusiness | FIN ASSET INV +shingleMill | `business.product`, `business.inventory` | block, bundle | P1 | not looked up | 3 |
+| pistachioOrchard | Pistachio orchard | 111335 | smallBusiness | FIN ASSET INV PEOPLE +pistachioBlocks | `common.place`, `business.product` | block, huller load | P1 | not looked up | 3 |
+| catfishFarm | Catfish farm | 112511 | smallBusiness | FIN ASSET INV PEOPLE +catfishPonds | `common.asset`, `business.product` | pond, oxygen reading | P1 | not looked up | 3 |
+| hazelnutOrchard | Hazelnut orchard | 111335 | soleProprietor smallBusiness | FIN ASSET INV +hazelnutRows | `common.place`, `business.product` | row, sweep | P0 | not looked up | 3 |
+| chickHatchery | Chick hatchery | 112340 | smallBusiness | FIN INV SHOP LOG +hatchSettings | `business.product`, `business.order` | setting, hatch | P1 | not looked up | 3 |
+| sheepShearer | Sheep shearer | 115210 | soleProprietor smallBusiness | FIN CRM BOOK +shearingRuns | `business.customerRelationship`, `business.invoice` | flock visit, clip tally | P0 | not looked up | 3 |
+| cattleAiTechnician | Cattle artificial insemination technician | 115210 | soleProprietor smallBusiness | FIN CRM INV +aiBreedings | `business.customerRelationship`, `business.inventory` | breeding, semen straw | P0 | not looked up | 3 |
+| mintDistillery | Peppermint and spearmint grower with still | 111998 | smallBusiness | FIN ASSET INV +mintStills | `common.place`, `business.product` | still run, oil drum | P1 | not looked up | 3 |
+| dimensionStoneQuarry | Dimension stone quarry | 212311 | smallBusiness | FIN ASSET INV PEOPLE LOG +stoneBlocks | `business.inventory`, `common.place` | block, bench | P1 | not looked up | 3 |
+| feeDigMine | Gem fee-dig mine | 212390 | soleProprietor smallBusiness | FIN POS +feeDigs | `industry.retail.pointOfSale`, `business.product` | dig pass, find | P0 | not looked up | 3 |
+| biogasDigester | Farm biogas digester | 221117 | smallBusiness | FIN ASSET LOG +digesterFeed | `common.asset`, `science.measurement` | feedstock load, gas reading | P1 | not looked up | 3 |
+| lineStriping | Parking lot striping contractor | 238990 | soleProprietor smallBusiness | FIN CRM WORK +stripingJobs | `business.project`, `business.order` | layout, stall | P0 | not looked up | 3 |
+| lightningProtection | Lightning protection installer | 238210 | smallBusiness | FIN CRM WORK DOCS +lightningSystems | `business.project`, `common.document` | air terminal, down conductor | P1 | not looked up | 3 |
+| shotcreteContractor | Shotcrete and gunite contractor | 238110 | smallBusiness | FIN CRM WORK PEOPLE +shotcreteShoots | `business.project`, `business.order` | shoot, thickness check | P1 | not looked up | 3 |
+| tennisCourtBuilder | Tennis and pickleball court builder | 238990 | smallBusiness | FIN CRM WORK +courtBuilds | `business.project`, `business.order` | court, coat | P1 | not looked up | 3 |
+| artificialTurf | Artificial turf installer | 238990 | smallBusiness | FIN CRM WORK +turfInstalls | `business.project`, `business.order` | area, install | P1 | not looked up | 3 |
+| windowFilm | Window film installer | 238150 | soleProprietor smallBusiness | FIN CRM WORK INV +filmJobs | `business.order`, `business.inventory` | window, film roll | P0 | not looked up | 3 |
+| closetInstaller | Closet and garage storage installer | 238350 | smallBusiness | FIN CRM WORK INV +closetDesigns | `business.project`, `business.order` | design, panel | P1 | not looked up | 3 |
+| radonMitigation | Radon mitigation contractor | 238990 | soleProprietor smallBusiness | FIN CRM WORK DOCS +radonSystems | `business.project`, `science.measurement` | system, radon test | P0 | not looked up | 3 |
+| geothermalDriller | Geothermal loop driller | 237110 | smallBusiness | FIN WORK ASSET PEOPLE +loopFields | `business.project`, `science.earth.borehole` | bore, loop | P1 | not looked up | 3 |
+| hydroExcavation | Hydro excavation contractor | 238910 | smallBusiness | FIN WORK ASSET PEOPLE +vacDigs | `business.workEffort`, `common.asset` | dig, locate ticket | P1 | not looked up | 3 |
+| perfumer | Independent perfumer | 325620 | soleProprietor smallBusiness | FIN INV SHOP +perfumeFormulas | `business.product`, `business.inventory` | formula, maceration | P0 | not looked up | 3 |
+| jamMaker | Jam and preserves maker | 311421 | soleProprietor smallBusiness | FIN INV SHOP DOCS +jamBatches | `business.product`, `common.compliance` | batch, jar lot | P0 | not looked up | 3 |
+| vinegarMaker | Craft vinegar maker | 311941 | soleProprietor smallBusiness | FIN INV SHOP +vinegarBarrels | `business.product`, `business.inventory` | barrel, acidity | P0 | not looked up | 3 |
+| ropeMaker | Rope and cordage maker | 314994 | smallBusiness | FIN INV BUY CRM +ropeLays | `business.product`, `business.order` | lay, break test | P1 | not looked up | 3 |
+| drumMaker | Custom drum maker | 339992 | soleProprietor smallBusiness | FIN INV SHOP CRM +drumBuilds | `business.order`, `business.product` | shell, finish | P0 | not looked up | 3 |
+| snowboardMaker | Snowboard and ski maker | 339920 | smallBusiness | FIN INV SHOP +boardPresses | `business.product`, `business.order` | shape, press | P1 | not looked up | 3 |
+| cueMaker | Custom pool cue maker | 339920 | soleProprietor smallBusiness | FIN INV SHOP CRM +cueOrders | `business.order`, `business.product` | cue, inlay | P0 | not looked up | 3 |
+| flagMaker | Flag and banner maker | 314999 | smallBusiness | FIN INV SHOP CRM +flagProofs | `business.order`, `business.product` | design proof, order | P1 | not looked up | 3 |
+| recordPressing | Vinyl record pressing plant | 334614 | smallBusiness | FIN INV BUY CRM PEOPLE +pressRuns | `business.order`, `manufacturing.productionRun` | press run, test pressing | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4661,6 +4690,296 @@ Screens:
 - bundle grades — analytical list — pattern: analytical list
 
 Models: uses `business.inventory`; missing `block`, `bundle`.
+
+### +pistachioBlocks
+Orchard blocks by variety and the loads delivered to the huller.
+Users: pistachioOrchard.
+
+Screens:
+- orchard blocks — map view — has: `universal.composed.blockMap`
+- huller loads — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `block`, `huller`, `load`.
+
+### +catfishPonds
+Night oxygen readings by pond and the fish stocked and harvested from each.
+Users: catfishFarm.
+
+Screens:
+- pond oxygen — analytical list — has: `universal.composed.waterReadingsChart`
+- pond inventory — analytical list — pattern: analytical list
+
+Models: uses `common.asset`; missing `pond`, `oxygen`, `reading`.
+
+### +hazelnutRows
+Rows by variety and pollinizer and the nuts swept from the orchard floor.
+Users: hazelnutOrchard.
+
+Screens:
+- orchard rows — document view — has: `universal.composed.orchardRows`
+- sweep harvests — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `row`, `sweep`.
+
+### +hatchSettings
+Eggs set by incubator and the chicks hatched and shipped from each setting.
+Users: chickHatchery.
+
+Screens:
+- incubator settings — list report — pattern: list report
+- hatch results — analytical list — pattern: analytical list
+
+Models: uses `business.order`; missing `setting`, `hatch`.
+
+### +shearingRuns
+The shearing run from farm to farm and the tally of sheep shorn at each.
+Users: sheepShearer.
+
+Screens:
+- shearing run — map view — has: `universal.composed.stopRouteMap`
+- clip tally — transaction entry — pattern: transaction entry
+
+Models: uses `business.invoice`; missing `flock`, `visit`, `clip`, `tally`.
+
+### +aiBreedings
+Straws in the semen tank by bull and the cows bred at each farm.
+Users: cattleAiTechnician.
+
+Screens:
+- semen tank — document view — has: `universal.composed.dewarMap`
+- breedings — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `breeding`, `semen`, `straw`.
+
+### +mintStills
+Still runs by field and the oil drums filled and sold.
+Users: mintDistillery.
+
+Screens:
+- still runs — transaction entry — pattern: transaction entry
+- oil drums — list report — pattern: list report
+
+Models: uses `business.product`; missing `still`, `run`, `oil`, `drum`.
+
+### +stoneBlocks
+Blocks cut on each bench and the block yard by size and grade.
+Users: dimensionStoneQuarry.
+
+Screens:
+- bench plan — document view — has: `universal.composed.gradeControl`
+- block yard — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `block`, `bench`.
+
+### +feeDigs
+Dig passes and buckets sold at the gate and the finds cut or set.
+Users: feeDigMine.
+
+Screens:
+- dig passes — register — pattern: register
+- finds to cut — list report — pattern: list report
+
+Models: uses `industry.retail.pointOfSale`; missing `dig`, `pass`, `find`.
+
+### +digesterFeed
+Feedstock loads into the digester and the gas and power it made.
+Users: biogasDigester.
+
+Screens:
+- feedstock loads — transaction entry — pattern: transaction entry
+- gas and power — analytical list — pattern: analytical list
+
+Models: uses `science.measurement`; missing `feedstock`, `load`, `gas`, `reading`.
+
+### +stripingJobs
+The striping layout of each lot and the jobs booked for nights and weekends.
+Users: lineStriping.
+
+Screens:
+- lot layout — document view — has: `universal.composed.stripingLayout`
+- job schedule — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `layout`, `stall`.
+
+### +lightningSystems
+The air terminals, conductors and ground rods on each roof and the certification inspection.
+Users: lightningProtection.
+
+Screens:
+- protection plan — document view — has: `universal.composed.lightningProtectionPlan`
+- certification inspection — checklist — pattern: checklist
+
+Models: uses `business.project`; missing `air`, `terminal`, `down`, `conductor`.
+
+### +shotcreteShoots
+Each shoot with its yards placed and the thickness checks taken on the shell.
+Users: shotcreteContractor.
+
+Screens:
+- shoot log — list report — pattern: list report
+- thickness checks — analytical list — pattern: analytical list
+
+Models: uses `business.project`; missing `shoot`, `thickness`, `check`.
+
+### +courtBuilds
+The court drawn with its lines, net, fence and slope, and the surface coats applied.
+Users: tennisCourtBuilder.
+
+Screens:
+- court layout — document view — has: `universal.composed.courtLayout`
+- surface coats — list report — pattern: list report
+
+Models: uses `business.project`; missing `court`, `coat`.
+
+### +turfInstalls
+The yard measured for turf and the installs booked.
+Users: artificialTurf.
+
+Screens:
+- yard measure — map view — has: `universal.composed.propertyMeasure`
+- install schedule — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `area`, `install`.
+
+### +filmJobs
+A quote by window and film, and the film rolls on hand.
+Users: windowFilm.
+
+Screens:
+- film quote — transaction entry — pattern: transaction entry
+- film rolls — list report — pattern: list report
+
+Models: uses `business.order`; missing `window`, `film`, `roll`.
+
+### +closetDesigns
+The closet run drawn with its widths and the panels it cuts, and the installs booked.
+Users: closetInstaller.
+
+Screens:
+- closet design — document view — has: `universal.composed.cabinetPlan`
+- install schedule — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `design`, `panel`.
+
+### +radonSystems
+The suction point and pipe run on the basement plan and the radon tests before and after.
+Users: radonMitigation.
+
+Screens:
+- system plan — document view — has: `universal.composed.basementPlan`
+- radon tests — analytical list — pattern: analytical list
+
+Models: uses `science.measurement`; missing `system`, `radon`, `test`.
+
+### +loopFields
+The bores of each loop field and the log of each bore.
+Users: geothermalDriller.
+
+Screens:
+- loop field — document view — has: `universal.composed.boringPlan`
+- bore log — document view — has: `universal.composed.wellLog`
+
+Models: uses `science.earth.borehole`; missing `bore`, `loop`.
+
+### +vacDigs
+Digs by locate ticket and the spoil dumped from each truck.
+Users: hydroExcavation.
+
+Screens:
+- dig tickets — worklist — pattern: worklist
+- spoil dumps — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `dig`, `locate`, `ticket`.
+
+### +perfumeFormulas
+Formulas by note and the batches macerating until they are ready.
+Users: perfumer.
+
+Screens:
+- formulas — transaction entry — pattern: transaction entry
+- macerating batches — list report — pattern: list report
+
+Models: uses `business.product`; missing `formula`, `maceration`.
+
+### +jamBatches
+The batch record of each cook and the jar lots on hand.
+Users: jamMaker.
+
+Screens:
+- batch record — document view — has: `universal.composed.batchRecord`
+- jar lots — list report — pattern: list report
+
+Models: uses `business.product`; missing `batch`, `jar`, `lot`.
+
+### +vinegarBarrels
+Acidity of each barrel over its weeks and the bottlings drawn off.
+Users: vinegarMaker.
+
+Screens:
+- barrel acidity — analytical list — pattern: analytical list
+- bottlings — list report — pattern: list report
+
+Models: uses `business.product`; missing `barrel`, `acidity`.
+
+### +ropeLays
+Orders by construction and diameter and the break tests of each lay.
+Users: ropeMaker.
+
+Screens:
+- rope orders — list report — pattern: list report
+- break tests — analytical list — pattern: analytical list
+
+Models: uses `business.order`; missing `lay`, `break`, `test`.
+
+### +drumBuilds
+Custom kits moving from shell to finish to hardware.
+Users: drumMaker.
+
+Screens:
+- build board — kanban — pattern: kanban
+- shell stock — list report — pattern: list report
+
+Models: uses `business.order`; missing `shell`, `finish`.
+
+### +boardPresses
+The board shape of each model and the press schedule.
+Users: snowboardMaker.
+
+Screens:
+- board shape — document view — has: `universal.composed.boardShape`
+- press schedule — calendar — pattern: calendar
+
+Models: uses `business.product`; missing `shape`, `press`.
+
+### +cueOrders
+Each cue order with its woods, inlays and joint, and the work on it.
+Users: cueMaker.
+
+Screens:
+- cue order — object page — pattern: object page
+- wood stock — list report — pattern: list report
+
+Models: uses `business.order`; missing `cue`, `inlay`.
+
+### +flagProofs
+Design proofs for the customer to mark up and the orders in production.
+Users: flagMaker.
+
+Screens:
+- design proof — document view — has: `universal.composed.proofPins`
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `design`, `proof`, `order`.
+
+### +pressRuns
+Press runs by title and the test pressings waiting on the label.
+Users: recordPressing.
+
+Screens:
+- press runs — list report — pattern: list report
+- test pressings — worklist — pattern: worklist
+
+Models: uses `manufacturing.productionRun`; missing `press`, `run`, `test`, `pressing`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

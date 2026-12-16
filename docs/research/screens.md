@@ -477,7 +477,7 @@ The consolidation (2026-12-15) applied the first rule to the parts already writt
   real records, and a rule shows the alert. 1,148 parts were that, in two passes: 496 plain lists (one table, at most
   one filter, stats and badges), then 652 with alerts, cards, a description list, a chart, a calendar, a board, a
   checklist or a form. The 1,288 catalog screens that named them name their own pattern type.
-- Kept: the 378 drawings and maps, which no pattern draws; the parts that fill three or more screens (`driverRoute`,
+- Kept: the 380 drawings and maps, which no pattern draws; the parts that fill three or more screens (`driverRoute`,
   `resourceDay`, `idCheck`, `custodyScan`, `shiftRoster` and others), which are reuse that works; the parts on a
   shared app's screen, which serve every business using the app; and the building blocks patterns place
   (`filterBar`, `lineItemEditor`, `importMapper` and the like).
@@ -492,6 +492,9 @@ The consolidation (2026-12-15) applied the first rule to the parts already writt
 
 The library holds 471 composed parts after it, against 1,689 before. Of the catalog's 5,464 screens of industry apps
 4,657 (85%) are pattern screens and 807 (15%) name a part.
+
+The twelfth hundred businesses, the first added under these rules, filled 152 of their 200 screens with patterns, 46
+with 38 parts already in the library and 2 with new drawings (a lightning protection plan and a sports court layout).
 
 ## Pattern gaps
 

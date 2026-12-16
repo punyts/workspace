@@ -283,6 +283,21 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | wheelchairVan | Wheelchair van transport | 485991 | smallBusiness | FIN BOOK PEOPLE DOCS +mobilityRides | `business.appointment`, `common.party` | ride, rider | P1 | not looked up | 3 |
 | pedicab | Pedicab company | 487110 | soleProprietor smallBusiness | FIN PEOPLE POS +pedicabs | `business.order`, `common.asset` | cab, shift | P0 | not looked up | 3 |
 | airboatTours | Airboat tour operator | 487210 | smallBusiness | FIN BOOK POS PEOPLE +airboatTours | `business.event`, `business.appointment` | tour, seat | P1 | not looked up | 3 |
+| firearmsDistributor | Firearms distributor | 423910 | smallBusiness | FIN INV BUY CRM LOG +dealerLicences | `business.inventory`, `business.order`, `common.compliance` | dealer licence, serial record | P2 | not looked up | 3 |
+| floralSupplyWholesaler | Floral supply wholesaler | 424930 | smallBusiness | FIN INV BUY CRM +floralSupplies | `business.inventory`, `business.order` | supply item, standing order | P1 | not looked up | 3 |
+| magicShop | Magic shop | 451120 | soleProprietor smallBusiness | FIN INV POS BOOK +magicLessons | `industry.retail.pointOfSale`, `business.product` | trick, lesson | P0 | not looked up | 3 |
+| bonsaiNursery | Bonsai nursery | 444220 | soleProprietor smallBusiness | FIN INV POS BOOK +bonsaiTrees | `business.product`, `common.asset` | tree, workshop | P0 | not looked up | 3 |
+| oliveOilShop | Olive oil and vinegar tasting shop | 445299 | soleProprietor smallBusiness | FIN INV POS SHOP +tastingFusti | `industry.retail.pointOfSale`, `business.inventory` | fusti, bottling | P0 | not looked up | 3 |
+| safeDealer | Safe and vault dealer | 423420 | smallBusiness | FIN INV CRM FIELD +safeInstalls | `business.order`, `business.workEffort` | safe, install | P1 | not looked up | 3 |
+| telescopeShop | Telescope and astronomy shop | 443142 | soleProprietor smallBusiness | FIN INV POS SHOP BOOK +starParties | `business.product`, `business.workEffort` | star party, repair | P0 | not looked up | 3 |
+| luggageShop | Luggage shop with repairs | 448320 | soleProprietor smallBusiness | FIN INV POS +bagRepairs | `industry.retail.pointOfSale`, `business.workEffort` | bag, repair | P0 | not looked up | 3 |
+| tobacconist | Tobacconist | 453991 | soleProprietor smallBusiness | FIN INV POS +pipeBlends | `industry.retail.pointOfSale`, `business.inventory` | humidor, blend | P1 | not looked up | 3 |
+| marineTowing | Marine towing and salvage | 488330 | smallBusiness | FIN CRM ASSET SUBS +towCalls | `business.workEffort`, `business.subscription` | tow call, member | P1 | not looked up | 3 |
+| dogSledTours | Dog sled tours | 487990 | smallBusiness | FIN BOOK PEOPLE ASSET +sledTeams | `industry.hospitality.reservation`, `common.asset` | team, dog | P1 | not looked up | 3 |
+| segwayTours | Segway and e-bike tours | 487110 | soleProprietor smallBusiness | FIN BOOK ASSET DOCS +rideTours | `industry.hospitality.reservation`, `common.asset` | tour, rider | P0 | not looked up | 3 |
+| droneDelivery | Drone delivery operator | 492110 | smallBusiness | FIN ASSET LOG +droneDrops | `business.shipment`, `common.asset` | flight, drop | P1 | not looked up | 3 |
+| yachtDelivery | Yacht delivery captain | 483112 | soleProprietor smallBusiness | FIN CRM DOCS +passages | `business.workEffort`, `common.agreement` | passage, leg | P0 | not looked up | 3 |
+| touristRailroad | Tourist railroad | 487110 | nonProfit | FIN BOOK POS PEOPLE ASSET +trainRuns | `industry.hospitality.reservation`, `common.asset` | train run, car seat | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4989,6 +5004,156 @@ Screens:
 - tour route — map view — has: `universal.composed.stopRouteMap`
 
 Models: uses `business.event`; missing `tour`, `seat`.
+
+### +dealerLicences
+Dealer licences checked before shipping and the record of each serial in and out.
+Users: firearmsDistributor.
+
+Screens:
+- dealer licences — worklist — pattern: worklist
+- serial record — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `dealer`, `licence`, `serial`, `record`.
+
+### +floralSupplies
+Supplies by kind and the standing orders of each florist.
+Users: floralSupplyWholesaler.
+
+Screens:
+- supply stock — list report — pattern: list report
+- standing orders — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `supply`, `item`, `standing`, `order`.
+
+### +magicLessons
+Tricks and props in stock and the lessons booked at the counter.
+Users: magicShop.
+
+Screens:
+- tricks in stock — list report — pattern: list report
+- lessons — calendar — pattern: calendar
+
+Models: uses `business.product`; missing `trick`, `lesson`.
+
+### +bonsaiTrees
+Each tree with its styling and repotting history, and the workshops.
+Users: bonsaiNursery.
+
+Screens:
+- tree record — object page — pattern: object page
+- workshops — calendar — pattern: calendar
+
+Models: uses `business.product`; missing `tree`, `workshop`.
+
+### +tastingFusti
+The fusti on the tasting wall by fill level and the bottles filled at the counter.
+Users: oliveOilShop.
+
+Screens:
+- tasting wall — document view — has: `universal.composed.dispenserLevels`
+- bottles filled — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `fusti`, `bottling`.
+
+### +safeInstalls
+Safe deliveries and installs and the lockouts and combination changes on service.
+Users: safeDealer.
+
+Screens:
+- install schedule — calendar — pattern: calendar
+- service calls — worklist — pattern: worklist
+
+Models: uses `business.workEffort`; missing `safe`, `install`.
+
+### +starParties
+Star parties on the calendar and the scopes in for collimation and repair.
+Users: telescopeShop.
+
+Screens:
+- star parties — calendar — pattern: calendar
+- scope repairs — kanban — pattern: kanban
+
+Models: uses `business.workEffort`; missing `star`, `party`, `repair`.
+
+### +bagRepairs
+Bags in for wheels, handles and zips, and the warranty claims sent to makers.
+Users: luggageShop.
+
+Screens:
+- repair board — kanban — pattern: kanban
+- warranty claims — worklist — pattern: worklist
+
+Models: uses `business.workEffort`; missing `bag`, `repair`.
+
+### +pipeBlends
+The buyer's age checked at the counter and the house pipe blends weighed out.
+Users: tobacconist.
+
+Screens:
+- age check — mobile task — has: `universal.composed.idCheck`
+- house blends — list report — pattern: list report
+
+Models: uses `industry.retail.pointOfSale`; missing `humidor`, `blend`.
+
+### +towCalls
+Tow calls on the water and the tow invoiced or covered by membership.
+Users: marineTowing.
+
+Screens:
+- tow calls — map view — pattern: map view
+- tow invoices — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `tow`, `call`, `member`.
+
+### +sledTeams
+The dogs in each team by position and the tours booked.
+Users: dogSledTours.
+
+Screens:
+- dog teams — list report — pattern: list report
+- tour bookings — calendar — pattern: calendar
+
+Models: uses `industry.hospitality.reservation`; missing `team`, `dog`.
+
+### +rideTours
+Tours booked and the safety briefing each group signs before riding.
+Users: segwayTours.
+
+Screens:
+- tour bookings — calendar — pattern: calendar
+- safety briefing — mobile task — has: `universal.composed.safetyBriefing`
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `rider`.
+
+### +droneDrops
+Airspace checked for each route and the deliveries flown by state.
+Users: droneDelivery.
+
+Screens:
+- route airspace — map view — has: `universal.composed.airspaceCheck`
+- delivery board — kanban — pattern: kanban
+
+Models: uses `business.shipment`; missing `flight`, `drop`.
+
+### +passages
+Each passage by leg with its fuel and hours, and the yacht checked over at handover.
+Users: yachtDelivery.
+
+Screens:
+- passage legs — list report — pattern: list report
+- handover check — mobile task — has: `universal.composed.yachtCheckout`
+
+Models: uses `business.workEffort`; missing `passage`, `leg`.
+
+### +trainRuns
+Train runs on the calendar and seats sold by car.
+Users: touristRailroad.
+
+Screens:
+- train runs — calendar — pattern: calendar
+- seats by car — document view — has: `universal.composed.seatMap`
+
+Models: uses `industry.hospitality.reservation`; missing `train`, `run`, `car`, `seat`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

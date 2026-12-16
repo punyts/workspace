@@ -264,6 +264,23 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | cargoSurveyor | Cargo surveyor | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +cargoSurveys | `business.project`, `business.order` | shipment, damage | P0 | not looked up | 3 |
 | averageAdjuster | Marine average adjuster | 524291 | soleProprietor smallBusiness | FIN CRM DOCS +averageCases | `business.project`, `common.party` | voyage, contribution | P0 | not looked up | 3 |
 | weatherForecaster | Private weather forecaster | 541990 | soleProprietor smallBusiness | FIN CRM +siteForecasts | `business.work`, `common.place` | site, alert | P0 | not looked up | 3 |
+| comicPublisher | Comic book publisher | 511130 | smallBusiness | FIN CRM DOCS +comicIssues | `business.project`, `common.document` | issue, page | P1 | not looked up | 3 |
+| jingleStudio | Jingle and music-for-ads studio | 512240 | soleProprietor smallBusiness | FIN CRM BOOK DOCS +jingleSessions | `business.project`, `common.agreement` | session, split | P0 | not looked up | 3 |
+| weddingVideographer | Wedding videographer | 512110 | soleProprietor smallBusiness | FIN CRM BOOK DOCS +weddingFilms | `business.project`, `business.customerRelationship` | wedding, edit | P0 | not looked up | 3 |
+| currencyExchange | Currency exchange bureau | 523130 | smallBusiness | FIN POS LOG +fxCounter | `industry.retail.pointOfSale`, `common.compliance` | exchange, rate | P3 | not looked up | 3 |
+| atmOperator | ATM operator | 522320 | smallBusiness | FIN ASSET FIELD +atmLoads | `common.asset`, `business.payment` | machine, cash load | P2 | not looked up | 3 |
+| creditRepair | Credit repair firm | 561450 | smallBusiness | FIN CRM DOCS +creditDisputes | `business.customerRelationship`, `common.document` | dispute, bureau letter | P3 | not looked up | 3 |
+| familyOffice | Single family office | 523940 | smallBusiness | FIN DOCS +familyHoldings | `business.accounting`, `common.agreement` | holding, capital call | P3 | not looked up | 3 |
+| commissaryKitchen | Shared commissary kitchen | 531120 | smallBusiness | FIN CRM BOOK DOCS +kitchenSlots | `industry.hospitality.reservation`, `common.agreement` | kitchen slot, member | P1 | not looked up | 3 |
+| photoStudioRental | Photo studio rental | 531120 | soleProprietor smallBusiness | FIN BOOK DOCS +studioBookings | `industry.hospitality.reservation`, `common.asset` | booking, condition | P0 | not looked up | 3 |
+| rehearsalSpace | Music rehearsal rooms | 531120 | soleProprietor smallBusiness | FIN BOOK POS +rehearsalRooms | `industry.hospitality.reservation`, `common.asset` | room booking, backline | P0 | not looked up | 3 |
+| industrialDesigner | Industrial design studio | 541420 | smallBusiness | FIN CRM WORK DOCS +designReviews | `business.project`, `common.document` | concept, review | P1 | not looked up | 3 |
+| medicalIllustrator | Medical illustrator | 541430 | soleProprietor smallBusiness | FIN CRM DOCS +illustrationLicences | `business.project`, `common.agreement` | commission, licence | P0 | not looked up | 3 |
+| juryConsultant | Jury consultant | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +jurorRatings | `business.project`, `business.customerRelationship` | juror rating, mock trial | P2 | not looked up | 3 |
+| safetyConsultant | Workplace safety consultant | 541690 | soleProprietor smallBusiness | FIN CRM DOCS +safetyAudits | `business.project`, `common.compliance` | site audit, corrective action | P1 | not looked up | 3 |
+| namingAgency | Brand naming agency | 541810 | soleProprietor smallBusiness | FIN CRM DOCS +nameCandidates | `business.project`, `common.document` | name candidate, screen | P0 | not looked up | 3 |
+| calligrapher | Calligrapher | 541430 | soleProprietor smallBusiness | FIN CRM SHOP +envelopeOrders | `business.order`, `common.document` | envelope order, proof | P0 | not looked up | 3 |
+| emergencyVet | Emergency and specialty animal hospital | 541940 | smallBusiness | FIN INV CRM PEOPLE LOG +erTriage | `business.customerRelationship`, `science.measurement` | triage, treatment order | P2 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -5069,6 +5086,176 @@ Screens:
 - alerts — list report — pattern: list report
 
 Models: uses `business.work`; missing `site`, `alert`.
+
+### +comicIssues
+The pages of each issue by stage and the release schedule.
+Users: comicPublisher.
+
+Screens:
+- issue pages — document view — has: `universal.composed.flatplan`
+- release schedule — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `issue`, `page`.
+
+### +jingleSessions
+Sessions booked by client and the writers' split of each jingle.
+Users: jingleStudio.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- split sheet — document view — has: `universal.composed.splitSheet`
+
+Models: uses `common.agreement`; missing `session`, `split`.
+
+### +weddingFilms
+The shot list for each wedding and the films moving through the edit.
+Users: weddingVideographer.
+
+Screens:
+- shot list — checklist — pattern: checklist
+- edit board — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `wedding`, `edit`.
+
+### +fxCounter
+Exchanges at the counter at the day's rates and large cash reports to file.
+Users: currencyExchange.
+
+Screens:
+- exchange counter — register — pattern: register
+- cash reports — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `exchange`, `rate`.
+
+### +atmLoads
+The cash load route and each machine's balance and surcharge take.
+Users: atmOperator.
+
+Screens:
+- load route — map view — has: `universal.composed.stopRouteMap`
+- machine balances — analytical list — pattern: analytical list
+
+Models: uses `common.asset`; missing `machine`, `cash`, `load`.
+
+### +creditDisputes
+Disputes by bureau and item, and the client's report with what changed.
+Users: creditRepair.
+
+Screens:
+- disputes — worklist — pattern: worklist
+- client report — object page — pattern: object page
+
+Models: uses `business.customerRelationship`; missing `dispute`, `bureau`, `letter`.
+
+### +familyHoldings
+Holdings across entities and the capital calls due.
+Users: familyOffice.
+
+Screens:
+- holdings — analytical list — pattern: analytical list
+- capital calls — worklist — pattern: worklist
+
+Models: uses `business.accounting`; missing `holding`, `capital`, `call`.
+
+### +kitchenSlots
+Kitchen stations booked by member across the day and each member's permits.
+Users: commissaryKitchen.
+
+Screens:
+- station bookings — calendar — has: `universal.composed.resourceDay`
+- member permits — worklist — pattern: worklist
+
+Models: uses `industry.hospitality.reservation`; missing `kitchen`, `slot`, `member`.
+
+### +studioBookings
+Studio bookings and the condition of the space and gear at checkout.
+Users: photoStudioRental.
+
+Screens:
+- bookings — calendar — pattern: calendar
+- condition report — mobile task — has: `universal.composed.conditionReport`
+
+Models: uses `industry.hospitality.reservation`; missing `booking`, `condition`.
+
+### +rehearsalRooms
+Rooms booked across the day and the backline rented with them.
+Users: rehearsalSpace.
+
+Screens:
+- room day — calendar — has: `universal.composed.resourceDay`
+- backline rentals — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `room`, `booking`, `backline`.
+
+### +designReviews
+Concepts marked up by the client and the projects by phase.
+Users: industrialDesigner.
+
+Screens:
+- concept review — document view — has: `universal.composed.proofPins`
+- projects — list report — pattern: list report
+
+Models: uses `business.project`; missing `concept`, `review`.
+
+### +illustrationLicences
+Commissions by stage and the licences granted for each image.
+Users: medicalIllustrator.
+
+Screens:
+- commissions — kanban — pattern: kanban
+- image licences — list report — pattern: list report
+
+Models: uses `common.agreement`; missing `commission`, `licence`.
+
+### +jurorRatings
+Juror ratings from the questionnaires and the mock trials scheduled.
+Users: juryConsultant.
+
+Screens:
+- juror ratings — analytical list — pattern: analytical list
+- mock trials — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `juror`, `rating`, `mock`, `trial`.
+
+### +safetyAudits
+The site audit walked item by item and the corrective actions owed.
+Users: safetyConsultant.
+
+Screens:
+- site audit — checklist — has: `universal.composed.inspectionChecklist`
+- corrective actions — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `site`, `audit`, `corrective`, `action`.
+
+### +nameCandidates
+Name candidates scored by the client and the trademark screens on each.
+Users: namingAgency.
+
+Screens:
+- candidates — analytical list — pattern: analytical list
+- trademark screens — worklist — pattern: worklist
+
+Models: uses `business.project`; missing `name`, `candidate`, `screen`.
+
+### +envelopeOrders
+Proofs of the lettering for the customer to approve and the envelope orders.
+Users: calligrapher.
+
+Screens:
+- lettering proof — document view — has: `universal.composed.proofPins`
+- envelope orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `envelope`, `order`, `proof`.
+
+### +erTriage
+Patients on the triage board and each inpatient's treatment sheet.
+Users: emergencyVet.
+
+Screens:
+- triage board — kanban — pattern: kanban
+- treatment sheet — document view — has: `universal.composed.treatmentSheet`
+
+Models: uses `business.customerRelationship`; missing `triage`, `treatment`, `order`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

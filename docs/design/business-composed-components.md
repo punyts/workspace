@@ -397,11 +397,33 @@ limb fittings into orthotics and prosthetics, rink parties into party bookings, 
 meter billing; the six parts only those apps used are removed. The library is down to 471 parts, the catalog to 2,001
 industry apps, and of its 5,464 screens 807 name a part and 4,657 a pattern.
 
+Asked for on 2026-12-16, a twelfth time: "Do 100 more businesses we haven't checked". A twelfth hundred businesses are
+added under the consolidated rules, each with one industry app of two screens: farms and extraction (pistachios,
+hazelnuts, catfish, mint oil, a chick hatchery, a sheep shearer, a cattle AI technician, dimension stone, a gem fee-dig
+mine, a farm digester), builders (parking lot striping, lightning protection, shotcrete, tennis courts, artificial
+turf, window film, closets, radon mitigation, geothermal loops, hydro excavation), makers (perfume, jam, vinegar, rope,
+drums, snowboards, pool cues, flags, vinyl records), wholesale, shops and transport (firearms, floral and safe
+distributors, a magic shop, bonsai, olive oil, telescopes, luggage, a tobacconist, marine towing, dog sled and Segway
+tours, drone delivery, yacht delivery, a tourist railroad), media, finance and professionals (comics, jingles, wedding
+films, currency exchange, ATMs, credit repair, a family office, a commissary kitchen, studio and rehearsal rentals,
+industrial design, medical illustration, jury and safety consultants, naming, calligraphy, an emergency animal
+hospital), services, schools and care (virtual assistants, concierge, bed bug heat, tank cleaning, surf, circus and
+massage schools, an ocularist, a dietitian, mobile mammography, TMS, equine therapy, mobile anesthesia, a pet food
+pantry, a youth shelter) and recreation, food, lodging and government (a show cave, river tubing, a fishing pier, polo,
+a renaissance faire, car shows, ice fishing shanties, board game and cat cafes, a lobster pound, meal prep, a personal
+chef, a farm stay, a tiny house village, matchmaking, party entertainers, a dog breeder, video transfer, a salt cave, a
+repair cafe, a bike co-op, flood control, a county surveyor, a cemetery district). Their US establishment counts were
+not looked up. Of their 200 screens 152 are patterns, 46 are filled by 38 existing parts (a crop block map for the
+pistachio orchard, the stop route map for the shearer's run and the ATM cash route, the dewar map for the AI
+technician's semen tank, the dispenser levels for olive oil fusti, the spot map for ice fishing shanties and tiny
+houses, the proof pins for flag, industrial design and lettering proofs, and the like), and 2 needed new parts: a
+lightning protection plan and a sports court layout. The library holds 473 parts, the catalog 2,101 industry apps.
+
 The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name these parts instead of planned
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, the tenth hundred's to 197 more, and the eleventh hundred's, reusing 77 parts, to 16 more; the consolidation then moved 1,148 to patterns and merged 64 into others, leaving 471. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, the tenth hundred's to 197 more, and the eleventh hundred's, reusing 77 parts, to 16 more; the consolidation then moved 1,148 to patterns and merged 64 into others, leaving 471; the twelfth hundred's, reusing 38 parts, came to 2 more. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -856,6 +878,8 @@ using those apps gains them.
 | `spineCurve` | spine drawing | A scoliosis spine from T1 to L5 with the end vertebrae marked and the Cobb angle drawn, and the curve and brace by visit |
 | `bmxTrackMap` | track map | the start hill and gate, straights with their jumps, numbered berms and the finish |
 | `masterKeyChart` | master key hierarchy (the locksmith's and key cutter's `+keySystems`) | grand master, masters per building and change keys per door, with keys issued |
+| `lightningProtectionPlan` | protection plan | air terminals on the ridge and corners, the conductor loop, down conductors and ground rods with their resistance |
+| `courtLayout` | court layout | the court and its lines, net posts, the fenced pad and the slope for drainage |
 
 The resort had no row: it is `resort` under Lodging, with the hotel's apps and the spa, golf, rentals and the new
 `+resortActivities` (an activity schedule, booking, the guest's itinerary, the spot map and charges to the room).
@@ -874,8 +898,8 @@ knows.
 A table column's `total` is shown on group rows only, so the parts' totals appear when an app groups the table.
 
 ## As built
-- `stateui-mcp/scripts/library/composed/`: the 471 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
-  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, 12 for the auto repair shop, bakery and accountant, 4 for the dry cleaner, 12 for the machine shop, airport desk, home health, mine and courier, 64 for the hundred businesses, 161 for the second hundred, 118 for the hundred new businesses, 140 for the third hundred, 126 for the fourth hundred, 141 for the fifth hundred, 150 for the sixth hundred, 134 for the seventh hundred, 129 for the eighth hundred, 185 for the ninth hundred, 197 for the tenth hundred, and 16 for the eleventh hundred, less the 1,148 parts the consolidation moved to patterns, the 64 it merged and the 6 the app merges left unused); `scripts/library/screens.mjs`: the
+- `stateui-mcp/scripts/library/composed/`: the 473 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
+  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, 12 for the auto repair shop, bakery and accountant, 4 for the dry cleaner, 12 for the machine shop, airport desk, home health, mine and courier, 64 for the hundred businesses, 161 for the second hundred, 118 for the hundred new businesses, 140 for the third hundred, 126 for the fourth hundred, 141 for the fifth hundred, 150 for the sixth hundred, 134 for the seventh hundred, 129 for the eighth hundred, 185 for the ninth hundred, 197 for the tenth hundred, and 16 for the eleventh hundred, and 2 for the twelfth hundred, less the 1,148 parts the consolidation moved to patterns, the 64 it merged and the 6 the app merges left unused); `scripts/library/screens.mjs`: the
   bundle's summary.
 - `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.23.0):
   `npm run library:build -w @punyts/stateui-mcp` writes them.
@@ -915,6 +939,8 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
 - The consolidation: 1,148 pattern-shaped parts removed and their 1,288 screens moved to patterns, 64 parts merged into
   others, 6 left unused removed, and 10 industry apps merged into others, in `stateui-mcp/scripts/library/composed/`,
   `docs/research/catalog-sectors-*.md` and `catalog-shared-apps.md`; `statenet/seed/4` rebuilt without them.
+- `docs/research/catalog-sectors-*.md`: the twelfth hundred's rows and their industry apps (`+pistachioBlocks` to
+  `+districtPlots`), 46 of whose screens name existing parts; `bin/catalog.mjs` `VERTICALS` places them.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
 - Tests: stateui-mcp `test/library.test.ts`, `test/libraryTake.test.ts`, `test/libraryTools.test.ts`; statenet

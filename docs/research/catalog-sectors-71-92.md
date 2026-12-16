@@ -300,6 +300,30 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | shoeShine | Shoe shine stand | 812990 | soleProprietor smallBusiness | FIN POS +shineStand | `business.work` | shine, chair | P0 | not looked up | 3 |
 | umbrellaRepair | Umbrella and luggage repair | 811430 | soleProprietor smallBusiness | FIN POS CRM +repairTickets | `business.work` | repair, ticket | P0 | not looked up | 3 |
 | demolitionDerby | Demolition derby promoter | 711310 | soleProprietor smallBusiness | FIN BOOK POS DOCS +derbyNights | `business.event`, `common.party` | heat, car | P0 | not looked up | 3 |
+| showCave | Show cave | 712190 | smallBusiness | FIN POS BOOK PEOPLE +caveTours | `industry.hospitality.reservation`, `common.place` | tour, station | P1 | not looked up | 3 |
+| riverTubing | River tubing outfitter | 713990 | soleProprietor smallBusiness | FIN POS ASSET +tubeShuttles | `industry.retail.pointOfSale`, `common.asset` | tube rental, shuttle | P0 | not looked up | 3 |
+| fishingPier | Fishing pier | 713990 | soleProprietor smallBusiness | FIN POS +pierPasses | `industry.retail.pointOfSale`, `business.subscription` | pass, catch | P0 | not looked up | 3 |
+| poloClub | Polo club | 713990 | nonProfit | FIN SUBS BOOK +poloChukkers | `business.subscription`, `common.asset` | chukker, pony | P1 | not looked up | 3 |
+| renaissanceFaire | Renaissance faire | 711310 | smallBusiness | FIN POS BOOK PEOPLE +faireGrounds | `common.place`, `business.order` | booth, performance | P1 | not looked up | 3 |
+| carShowOrganizer | Car show organizer | 711310 | soleProprietor smallBusiness | FIN MKT +showEntries | `business.order`, `common.place` | entry, judging score | P0 | not looked up | 3 |
+| iceFishingRentals | Ice fishing shanty rentals | 713990 | soleProprietor smallBusiness | FIN BOOK ASSET +shantyRentals | `industry.hospitality.reservation`, `common.asset` | shanty, ice reading | P0 | not looked up | 3 |
+| boardGameCafe | Board game cafe | 722515 | smallBusiness | FIN POS INV BOOK +gameTables | `industry.hospitality.dining`, `industry.retail.pointOfSale` | game, table | P0 | not looked up | 3 |
+| catCafe | Cat cafe | 722515 | smallBusiness | FIN POS BOOK +cafeCats | `industry.hospitality.reservation`, `common.asset` | cat, visit | P1 | not looked up | 3 |
+| lobsterPound | Lobster pound | 722511 | soleProprietor smallBusiness | FIN POS INV +lobsterTanks | `business.inventory`, `industry.retail.pointOfSale` | tank, order | P0 | not looked up | 3 |
+| mealPrep | Meal prep delivery | 722320 | smallBusiness | FIN INV SHOP SUBS +mealWeeks | `business.order`, `business.subscription` | menu week, production | P1 | not looked up | 3 |
+| personalChef | Personal chef | 722320 | soleProprietor smallBusiness | FIN CRM BOOK +chefMenus | `business.customerRelationship`, `business.order` | menu, cook day | P0 | not looked up | 3 |
+| farmStay | Farm stay | 721191 | soleProprietor smallBusiness | FIN BOOK POS +farmStays | `industry.hospitality.reservation`, `common.place` | stay, farm activity | P0 | not looked up | 3 |
+| tinyHouseVillage | Tiny house village | 721199 | smallBusiness | FIN BOOK +tinyHouses | `industry.hospitality.reservation`, `common.place` | house, stay | P1 | not looked up | 3 |
+| matchmaker | Matchmaking service | 812990 | soleProprietor smallBusiness | FIN CRM SUBS +introductions | `business.customerRelationship`, `business.subscription` | client profile, introduction | P2 | not looked up | 3 |
+| partyEntertainer | Party entertainer agency | 711510 | soleProprietor smallBusiness | FIN CRM BOOK +partyShows | `industry.hospitality.reservation`, `business.workEffort` | party, performer | P0 | not looked up | 3 |
+| dogBreeder | Dog breeder | 812910 | soleProprietor smallBusiness | FIN CRM DOCS +litters | `common.asset`, `business.order` | litter, deposit | P1 | not looked up | 3 |
+| videoTransfer | Home video transfer service | 812921 | soleProprietor smallBusiness | FIN POS SHOP +tapeTransfers | `business.order`, `business.workEffort` | order, tape | P0 | not looked up | 3 |
+| saltCave | Salt cave (halotherapy) | 812199 | soleProprietor smallBusiness | FIN BOOK POS SUBS +saltSessions | `industry.hospitality.reservation`, `business.subscription` | session, room | P0 | not looked up | 3 |
+| repairCafe | Repair cafe | 813410 | nonProfit | MAIL +repairEvents | `business.workEffort`, `common.place` | repair, event | P0 | not looked up | 3 |
+| bikeCoop | Community bike co-op | 813410 | nonProfit | FIN POS SUBS +bikeStands | `business.subscription`, `common.asset` | stand time, earn-a-bike hour | P0 | not looked up | 3 |
+| floodControlDistrict | Flood control district | 924110 | government | FIN ASSET LOG DOCS +leveeReaches | `common.asset`, `science.measurement` | levee reach, gauge reading | P1 | not looked up | 3 |
+| countySurveyor | County surveyor | 921190 | government | DOCS FIELD +surveyRecords | `common.document`, `common.place` | plat, monument | P1 | not looked up | 3 |
+| cemeteryDistrict | Public cemetery district | 921190 | government | FIN DOCS FIELD +districtPlots | `common.place`, `common.agreement` | plot, interment | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5015,6 +5039,246 @@ Screens:
 - heat lineups — list report — pattern: list report
 
 Models: uses `business.event`; missing `heat`, `car`.
+
+### +caveTours
+Tour times through the day and the cave route with its stops.
+Users: showCave.
+
+Screens:
+- tour times — calendar — pattern: calendar
+- cave route — map view — has: `universal.composed.trailMap`
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `station`.
+
+### +tubeShuttles
+Tubes rented at the counter and the shuttle runs back from the take-out.
+Users: riverTubing.
+
+Screens:
+- tube rentals — register — pattern: register
+- shuttle runs — mobile task — pattern: mobile task
+
+Models: uses `common.asset`; missing `tube`, `rental`, `shuttle`.
+
+### +pierPasses
+Day and season passes sold at the gate and the catch logged.
+Users: fishingPier.
+
+Screens:
+- passes — register — pattern: register
+- catch log — list report — pattern: list report
+
+Models: uses `industry.retail.pointOfSale`; missing `pass`, `catch`.
+
+### +poloChukkers
+Chukkers on the calendar and the ponies each player brings.
+Users: poloClub.
+
+Screens:
+- chukkers — calendar — pattern: calendar
+- pony strings — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `chukker`, `pony`.
+
+### +faireGrounds
+Vendor booths on the grounds and the performance schedule.
+Users: renaissanceFaire.
+
+Screens:
+- vendor booths — map view — has: `universal.composed.stallMap`
+- performances — calendar — pattern: calendar
+
+Models: uses `common.place`; missing `booth`, `performance`.
+
+### +showEntries
+Entries by class and the judges' scores for each car.
+Users: carShowOrganizer.
+
+Screens:
+- entries — list report — pattern: list report
+- judging scores — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `entry`, `judging`, `score`.
+
+### +shantyRentals
+Shanties on the lake and the ice thickness readings.
+Users: iceFishingRentals.
+
+Screens:
+- shanty map — map view — has: `universal.composed.spotMap`
+- ice readings — analytical list — pattern: analytical list
+
+Models: uses `common.asset`; missing `shanty`, `ice`, `reading`.
+
+### +gameTables
+Tables and the time each party has played, and the game library.
+Users: boardGameCafe.
+
+Screens:
+- table floor — document view — has: `universal.composed.tableFloor`
+- game library — list report — pattern: list report
+
+Models: uses `industry.hospitality.dining`; missing `game`, `table`.
+
+### +cafeCats
+Visits booked in the cat lounge and the cats up for adoption.
+Users: catCafe.
+
+Screens:
+- lounge visits — calendar — pattern: calendar
+- cats — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `cat`, `visit`.
+
+### +lobsterTanks
+Lobsters in each tank by size and the orders packed to ship.
+Users: lobsterPound.
+
+Screens:
+- tanks — document view — has: `universal.composed.livestockTanks`
+- shipping orders — transaction entry — pattern: transaction entry
+
+Models: uses `business.inventory`; missing `tank`, `order`.
+
+### +mealWeeks
+The week's orders by meal and the production counts for the kitchen.
+Users: mealPrep.
+
+Screens:
+- weekly orders — transaction entry — pattern: transaction entry
+- production counts — report — pattern: report
+
+Models: uses `business.order`; missing `menu`, `week`, `production`.
+
+### +chefMenus
+Each client's menu with their diet notes and the shopping for the cook day.
+Users: personalChef.
+
+Screens:
+- client menu — document view — pattern: document view
+- shopping list — checklist — pattern: checklist
+
+Models: uses `business.customerRelationship`; missing `menu`, `cook`, `day`.
+
+### +farmStays
+Rooms by night and the farm chores guests can join.
+Users: farmStay.
+
+Screens:
+- room nights — calendar — has: `universal.composed.roomGrid`
+- farm activities — calendar — pattern: calendar
+
+Models: uses `industry.hospitality.reservation`; missing `stay`, `farm`, `activity`.
+
+### +tinyHouses
+The houses on the site map and the stays booked.
+Users: tinyHouseVillage.
+
+Screens:
+- site map — map view — has: `universal.composed.spotMap`
+- stays — calendar — pattern: calendar
+
+Models: uses `industry.hospitality.reservation`; missing `house`, `stay`.
+
+### +introductions
+Each client's profile and the introductions from proposed to dated.
+Users: matchmaker.
+
+Screens:
+- client profile — object page — pattern: object page
+- introductions — kanban — pattern: kanban
+
+Models: uses `business.customerRelationship`; missing `client`, `profile`, `introduction`.
+
+### +partyShows
+Parties booked and the performer sent to each.
+Users: partyEntertainer.
+
+Screens:
+- party bookings — calendar — pattern: calendar
+- performer assignments — worklist — pattern: worklist
+
+Models: uses `business.workEffort`; missing `party`, `performer`.
+
+### +litters
+Litters with each puppy and the deposits waiting on a pick.
+Users: dogBreeder.
+
+Screens:
+- litters — list report — pattern: list report
+- deposits — worklist — pattern: worklist
+
+Models: uses `business.order`; missing `litter`, `deposit`.
+
+### +tapeTransfers
+Orders moving through capture and delivery and the tapes in each order.
+Users: videoTransfer.
+
+Screens:
+- order board — kanban — pattern: kanban
+- tapes in order — checklist — pattern: checklist
+
+Models: uses `business.order`; missing `order`, `tape`.
+
+### +saltSessions
+Sessions booked by room and the members' visit packs.
+Users: saltCave.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- visit packs — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `session`, `room`.
+
+### +repairEvents
+Repair events on the calendar and the items brought in and fixed.
+Users: repairCafe.
+
+Screens:
+- events — calendar — pattern: calendar
+- repairs log — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `repair`, `event`.
+
+### +bikeStands
+Repair stand time booked and the hours youth have earned toward a bike.
+Users: bikeCoop.
+
+Screens:
+- stand bookings — calendar — pattern: calendar
+- earn-a-bike hours — analytical list — pattern: analytical list
+
+Models: uses `business.subscription`; missing `stand`, `time`, `earn-a-bike`, `hour`.
+
+### +leveeReaches
+Levee reaches inspected item by item and the river gauge readings.
+Users: floodControlDistrict.
+
+Screens:
+- levee inspection — checklist — has: `universal.composed.inspectionChecklist`
+- gauge readings — analytical list — has: `universal.composed.waterReadingsChart`
+
+Models: uses `common.asset`; missing `levee`, `reach`, `gauge`, `reading`.
+
+### +surveyRecords
+Recorded plats and the section corner monuments by condition.
+Users: countySurveyor.
+
+Screens:
+- recorded plat — document view — has: `universal.composed.surveyPlat`
+- corner monuments — map view — pattern: map view
+
+Models: uses `common.place`; missing `plat`, `monument`.
+
+### +districtPlots
+Plots by section and the interments scheduled.
+Users: cemeteryDistrict.
+
+Screens:
+- plot map — map view — has: `universal.composed.plotMap`
+- interments — calendar — pattern: calendar
+
+Models: uses `common.place`; missing `plot`, `interment`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

@@ -283,6 +283,21 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | conventionServices | Convention services contractor | 561920 | smallBusiness | FIN CRM PEOPLE DOCS +showFloor | `business.event`, `business.order` | booth, order | P1 | not looked up | 3 |
 | estateSaleCompany | Estate sale company | 561990 | smallBusiness | FIN POS CRM +estateSales | `business.event`, `business.inventory` | item, sale | P1 | not looked up | 3 |
 | organProcurement | Organ procurement organization | 621991 | nonProfit | FIN PEOPLE DOCS +donorReferrals | `common.compliance`, `common.party` | referral, match | P1 | not looked up | 3 |
+| virtualAssistant | Virtual assistant agency | 561110 | soleProprietor smallBusiness | FIN CRM +vaTasks | `business.workEffort`, `business.invoice` | client task, hours | P1 | not looked up | 3 |
+| conciergeService | Personal concierge service | 561990 | soleProprietor smallBusiness | FIN CRM SUBS +conciergeRequests | `business.workEffort`, `business.subscription` | request, vendor | P1 | not looked up | 3 |
+| bedBugHeat | Bed bug heat treatment | 561710 | smallBusiness | FIN CRM FIELD +heatTreatments | `business.workEffort`, `science.measurement` | treatment, sensor reading | P1 | not looked up | 3 |
+| tankCleaning | Industrial tank cleaning | 562998 | smallBusiness | FIN FIELD PEOPLE LOG +tankEntries | `business.workEffort`, `common.compliance` | entry permit, tank | P2 | not looked up | 3 |
+| surfSchool | Surf school | 611620 | soleProprietor smallBusiness | FIN BOOK DOCS +surfLessons | `industry.hospitality.reservation`, `business.subscription` | lesson, skill | P0 | not looked up | 3 |
+| circusSchool | Circus arts school | 611610 | smallBusiness | FIN BOOK SUBS DOCS +aerialClasses | `business.subscription`, `common.asset` | class, rigging point | P1 | not looked up | 3 |
+| massageSchool | Massage therapy school | 611519 | smallBusiness | FIN BOOK DOCS PEOPLE +massageClinic | `business.subscription`, `common.compliance` | clinic hour, student | P1 | not looked up | 3 |
+| ocularist | Ocularist (custom artificial eyes) | 621399 | soleProprietor smallBusiness | FIN CRM BOOK DOCS +eyeProstheses | `business.customerRelationship`, `business.order` | prosthesis, fitting | P2 | not looked up | 3 |
+| dietitian | Dietitian practice | 621399 | soleProprietor smallBusiness | FIN CRM BOOK DOCS +mealPlans | `business.customerRelationship`, `science.measurement` | meal plan, weigh-in | P2 | not looked up | 3 |
+| mobileMammography | Mobile mammography unit | 621512 | smallBusiness | FIN BOOK DOCS PEOPLE +coachSites | `industry.hospitality.reservation`, `common.place` | site day, screening | P2 | not looked up | 3 |
+| tmsClinic | Transcranial magnetic stimulation clinic | 621112 | smallBusiness | FIN BOOK DOCS +tmsCourses | `business.customerRelationship`, `science.measurement` | course, session | P2 | not looked up | 3 |
+| equineTherapy | Equine-assisted therapy center | 621340 | nonProfit | FIN BOOK DOCS PEOPLE +riderSessions | `business.customerRelationship`, `common.asset` | session, horse | P2 | not looked up | 3 |
+| mobileAnesthesia | Mobile anesthesia group | 621111 | smallBusiness | FIN BOOK DOCS LOG +anesthesiaCases | `business.workEffort`, `common.compliance` | case, drug count | P2 | not looked up | 3 |
+| petFoodPantry | Pet food pantry | 624210 | nonProfit | INV CRM +petPantry | `business.inventory`, `business.customerRelationship` | distribution, donor | P1 | not looked up | 3 |
+| youthShelter | Runaway and homeless youth shelter | 624221 | nonProfit | FIN DOCS PEOPLE +youthBeds | `common.place`, `business.customerRelationship` | bed, case note | P3 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5058,6 +5073,156 @@ Screens:
 - organ placement — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `referral`, `match`.
+
+### +vaTasks
+Client tasks on a board and the hours timed against each client.
+Users: virtualAssistant.
+
+Screens:
+- client tasks — kanban — pattern: kanban
+- task timer — mobile task — has: `universal.composed.taskTimer`
+
+Models: uses `business.workEffort`; missing `client`, `task`, `hours`.
+
+### +conciergeRequests
+Member requests to fulfil and the vendors used for each.
+Users: conciergeService.
+
+Screens:
+- requests — worklist — pattern: worklist
+- vendors — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `request`, `vendor`.
+
+### +heatTreatments
+The prep list for the occupant and the sensor temperatures over the treatment.
+Users: bedBugHeat.
+
+Screens:
+- prep list — checklist — pattern: checklist
+- heat readings — analytical list — pattern: analytical list
+
+Models: uses `science.measurement`; missing `treatment`, `sensor`, `reading`.
+
+### +tankEntries
+Confined space entry permits and the tanks cleaned with their waste.
+Users: tankCleaning.
+
+Screens:
+- entry permit — create and edit form — pattern: create and edit form
+- tanks cleaned — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `entry`, `permit`, `tank`.
+
+### +surfLessons
+Lessons by tide and the skills each student has shown.
+Users: surfSchool.
+
+Screens:
+- lessons — calendar — pattern: calendar
+- skill checks — checklist — pattern: checklist
+
+Models: uses `industry.hospitality.reservation`; missing `lesson`, `skill`.
+
+### +aerialClasses
+Classes by apparatus and the rigging inspection before each session.
+Users: circusSchool.
+
+Screens:
+- classes — calendar — pattern: calendar
+- rigging inspection — checklist — has: `universal.composed.inspectionChecklist`
+
+Models: uses `common.asset`; missing `class`, `rigging`, `point`.
+
+### +massageClinic
+Student clinic bookings and each student's hours against the licence.
+Users: massageSchool.
+
+Screens:
+- clinic bookings — calendar — pattern: calendar
+- student hours — analytical list — has: `universal.composed.clockHours`
+
+Models: uses `common.compliance`; missing `clinic`, `hour`, `student`.
+
+### +eyeProstheses
+Each prosthesis through impression, painting and fitting.
+Users: ocularist.
+
+Screens:
+- prosthesis board — kanban — pattern: kanban
+- patient record — object page — pattern: object page
+
+Models: uses `business.order`; missing `prosthesis`, `fitting`.
+
+### +mealPlans
+The client's meal plan and the weigh-ins against the goal.
+Users: dietitian.
+
+Screens:
+- meal plan — document view — pattern: document view
+- weigh-ins — analytical list — pattern: analytical list
+
+Models: uses `science.measurement`; missing `meal`, `plan`, `weigh-in`.
+
+### +coachSites
+Site days for the coach and the screenings to read and report.
+Users: mobileMammography.
+
+Screens:
+- site days — calendar — pattern: calendar
+- screenings to read — worklist — pattern: worklist
+
+Models: uses `common.place`; missing `site`, `day`, `screening`.
+
+### +tmsCourses
+Each patient's course of sessions and the motor threshold found.
+Users: tmsClinic.
+
+Screens:
+- course sessions — analytical list — pattern: analytical list
+- motor threshold — create and edit form — pattern: create and edit form
+
+Models: uses `science.measurement`; missing `course`, `session`.
+
+### +riderSessions
+Sessions by rider and the workload of each horse this week.
+Users: equineTherapy.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- horse workload — analytical list — pattern: analytical list
+
+Models: uses `common.asset`; missing `session`, `horse`.
+
+### +anesthesiaCases
+Cases by office and day, and the controlled drug counts.
+Users: mobileAnesthesia.
+
+Screens:
+- cases — calendar — pattern: calendar
+- drug counts — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `case`, `drug`, `count`.
+
+### +petPantry
+Food handed out by household and pet, and the donated stock.
+Users: petFoodPantry.
+
+Screens:
+- distributions — transaction entry — pattern: transaction entry
+- donated stock — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `distribution`, `donor`.
+
+### +youthBeds
+Beds by room tonight and each youth's case notes.
+Users: youthShelter.
+
+Screens:
+- bed board — document view — has: `universal.composed.shelterBeds`
+- case notes — activity view — pattern: activity view
+
+Models: uses `common.place`; missing `bed`, `case`, `note`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders
