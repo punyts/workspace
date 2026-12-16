@@ -298,6 +298,24 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | mobileAnesthesia | Mobile anesthesia group | 621111 | smallBusiness | FIN BOOK DOCS LOG +anesthesiaCases | `business.workEffort`, `common.compliance` | case, drug count | P2 | not looked up | 3 |
 | petFoodPantry | Pet food pantry | 624210 | nonProfit | INV CRM +petPantry | `business.inventory`, `business.customerRelationship` | distribution, donor | P1 | not looked up | 3 |
 | youthShelter | Runaway and homeless youth shelter | 624221 | nonProfit | FIN DOCS PEOPLE +youthBeds | `common.place`, `business.customerRelationship` | bed, case note | P3 | not looked up | 3 |
+| exhibitInstaller | Trade show exhibit installer | 561920 | smallBusiness | FIN CRM PEOPLE +boothInstalls | `business.project`, `business.workEffort` | booth, labor call | P1 | not looked up | 3 |
+| roofSoftWash | Roof soft wash | 561790 | soleProprietor smallBusiness | FIN CRM FIELD +roofWashes | `business.workEffort`, `business.order` | roof, job | P0 | not looked up | 3 |
+| deckRestoration | Deck restoration | 561790 | soleProprietor smallBusiness | FIN CRM FIELD +deckStains | `business.workEffort`, `business.order` | deck, quote | P0 | not looked up | 3 |
+| eventCleanup | Event cleanup crews | 561720 | smallBusiness | FIN PEOPLE +eventCrews | `business.workEffort`, `science.measurement` | event, tonnage | P1 | not looked up | 3 |
+| auctioneerSchool | Auctioneer school | 611699 | soleProprietor smallBusiness | FIN BOOK DOCS +bidCalling | `business.subscription`, `common.compliance` | student, bid call | P1 | not looked up | 3 |
+| sewingSchool | Sewing school | 611610 | soleProprietor smallBusiness | FIN BOOK POS +sewingClasses | `business.subscription`, `common.asset` | class, machine | P0 | not looked up | 3 |
+| blacksmithSchool | Blacksmithing school | 611610 | soleProprietor smallBusiness | FIN BOOK +forgeClasses | `business.subscription`, `common.asset` | class, forge | P1 | not looked up | 3 |
+| woodworkingSchool | Woodworking school | 611610 | soleProprietor smallBusiness | FIN BOOK +shopSignoffs | `business.subscription`, `common.compliance` | class, machine sign-off | P1 | not looked up | 3 |
+| yogaTeacherTraining | Yoga teacher training | 611699 | soleProprietor smallBusiness | FIN BOOK SUBS +teacherHours | `business.subscription`, `common.compliance` | module, contact hour | P0 | not looked up | 3 |
+| forkliftTraining | Forklift training | 611519 | soleProprietor smallBusiness | FIN BOOK DOCS +operatorEvals | `common.compliance`, `business.customerRelationship` | evaluation, certificate | P1 | not looked up | 3 |
+| neuropsychology | Neuropsychology practice | 621330 | soleProprietor smallBusiness | FIN BOOK DOCS +testBatteries | `business.customerRelationship`, `science.measurement` | test score, report | P2 | not looked up | 3 |
+| mobileUltrasound | Mobile ultrasound service | 621512 | smallBusiness | FIN BOOK DOCS +scanVisits | `business.workEffort`, `common.place` | visit, study | P2 | not looked up | 3 |
+| eatingDisorderClinic | Eating disorder clinic | 621420 | smallBusiness | FIN BOOK DOCS +recoveryPlans | `business.customerRelationship`, `science.measurement` | meal plan, weight | P2 | not looked up | 3 |
+| homeInfusion | Home infusion pharmacy | 621610 | smallBusiness | FIN INV DOCS +infusionDeliveries | `business.shipment`, `business.customerRelationship` | delivery, nurse visit | P2 | not looked up | 3 |
+| neuroRehab | Neurological rehab clinic | 621340 | smallBusiness | FIN BOOK DOCS +rehabDay | `business.customerRelationship`, `science.measurement` | therapy, outcome score | P2 | not looked up | 3 |
+| warmingCenter | Warming center | 624221 | nonProfit | DOCS PEOPLE +warmingCots | `common.place`, `business.customerRelationship` | cot, nightly count | P2 | not looked up | 3 |
+| communityFridge | Community fridge network | 624210 | nonProfit | INV +fridgeRestocks | `common.place`, `business.inventory` | fridge, restock | P0 | not looked up | 3 |
+| hospitalityHouse | Hospital hospitality house | 624229 | nonProfit | FIN BOOK DOCS +familyRooms | `industry.hospitality.reservation`, `business.customerRelationship` | room night, referral | P2 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5223,6 +5241,186 @@ Screens:
 - case notes — activity view — pattern: activity view
 
 Models: uses `common.place`; missing `bed`, `case`, `note`.
+
+### +boothInstalls
+The booth plan of each install and the labor calls.
+Users: exhibitInstaller.
+
+Screens:
+- booth plan — document view — has: `universal.composed.boothPlan`
+- labor calls — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `booth`, `labor`, `call`.
+
+### +roofWashes
+Roofs measured for the quote and the jobs booked.
+Users: roofSoftWash.
+
+Screens:
+- roof measure — document view — has: `universal.composed.roofPlan`
+- jobs — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `roof`, `job`.
+
+### +deckStains
+Jobs booked and the quote by board feet and stain.
+Users: deckRestoration.
+
+Screens:
+- jobs — calendar — pattern: calendar
+- quote — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `deck`, `quote`.
+
+### +eventCrews
+Crews by event and the waste and recycling hauled from each.
+Users: eventCleanup.
+
+Screens:
+- crews — calendar — pattern: calendar
+- tonnage — analytical list — pattern: analytical list
+
+Models: uses `business.workEffort`; missing `event`, `tonnage`.
+
+### +bidCalling
+Students enrolled and their bid-calling scores.
+Users: auctioneerSchool.
+
+Screens:
+- students — list report — pattern: list report
+- bid-calling scores — analytical list — pattern: analytical list
+
+Models: uses `business.subscription`; missing `student`, `bid`, `call`.
+
+### +sewingClasses
+Classes on the calendar and the machines rented to students.
+Users: sewingSchool.
+
+Screens:
+- classes — calendar — pattern: calendar
+- machine rentals — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `class`, `machine`.
+
+### +forgeClasses
+Classes and each forge station with its student and project.
+Users: blacksmithSchool.
+
+Screens:
+- classes — calendar — pattern: calendar
+- forge stations — document view — has: `universal.composed.kitchenStations`
+
+Models: uses `business.subscription`; missing `class`, `forge`.
+
+### +shopSignoffs
+Classes and which students are signed off on each machine.
+Users: woodworkingSchool.
+
+Screens:
+- classes — calendar — pattern: calendar
+- machine sign-offs — document view — has: `universal.composed.trainingMatrix`
+
+Models: uses `common.compliance`; missing `class`, `machine`, `sign-off`.
+
+### +teacherHours
+Modules on the calendar and each trainee's hours against the standard.
+Users: yogaTeacherTraining.
+
+Screens:
+- modules — calendar — pattern: calendar
+- trainee hours — analytical list — has: `universal.composed.clockHours`
+
+Models: uses `common.compliance`; missing `module`, `contact`, `hour`.
+
+### +operatorEvals
+The practical evaluation of each operator and the certificates due.
+Users: forkliftTraining.
+
+Screens:
+- evaluation — checklist — pattern: checklist
+- certificates — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `evaluation`, `certificate`.
+
+### +testBatteries
+Scores from each test of the battery and the reports to write.
+Users: neuropsychology.
+
+Screens:
+- test battery — transaction entry — pattern: transaction entry
+- reports — worklist — pattern: worklist
+
+Models: uses `science.measurement`; missing `test`, `score`, `report`.
+
+### +scanVisits
+Visits to nursing homes and clinics and the studies to read.
+Users: mobileUltrasound.
+
+Screens:
+- visits — calendar — pattern: calendar
+- studies to read — worklist — pattern: worklist
+
+Models: uses `business.workEffort`; missing `visit`, `study`.
+
+### +recoveryPlans
+The patient's meal plan and the weights against the target range.
+Users: eatingDisorderClinic.
+
+Screens:
+- meal plan — document view — pattern: document view
+- weights — analytical list — pattern: analytical list
+
+Models: uses `science.measurement`; missing `meal`, `plan`, `weight`.
+
+### +infusionDeliveries
+The driver's delivery route and the nursing visits.
+Users: homeInfusion.
+
+Screens:
+- deliveries — mobile task — has: `universal.composed.driverRoute`
+- nurse visits — calendar — pattern: calendar
+
+Models: uses `business.shipment`; missing `delivery`, `nurse`, `visit`.
+
+### +rehabDay
+Therapists and gyms across the day and each patient's outcome scores.
+Users: neuroRehab.
+
+Screens:
+- therapy day — calendar — has: `universal.composed.resourceDay`
+- outcome scores — analytical list — pattern: analytical list
+
+Models: uses `science.measurement`; missing `therapy`, `outcome`, `score`.
+
+### +warmingCots
+Cots by room tonight and the nightly counts.
+Users: warmingCenter.
+
+Screens:
+- cot board — document view — has: `universal.composed.shelterBeds`
+- nightly counts — report — pattern: report
+
+Models: uses `common.place`; missing `cot`, `nightly`, `count`.
+
+### +fridgeRestocks
+Fridges on the map and the restocks logged at each.
+Users: communityFridge.
+
+Screens:
+- fridges — map view — pattern: map view
+- restocks — transaction entry — pattern: transaction entry
+
+Models: uses `business.inventory`; missing `fridge`, `restock`.
+
+### +familyRooms
+Rooms by night and the referrals from the hospital.
+Users: hospitalityHouse.
+
+Screens:
+- room nights — calendar — has: `universal.composed.roomGrid`
+- referrals — worklist — pattern: worklist
+
+Models: uses `industry.hospitality.reservation`; missing `room`, `night`, `referral`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

@@ -324,6 +324,35 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | cueMaker | Custom pool cue maker | 339920 | soleProprietor smallBusiness | FIN INV SHOP CRM +cueOrders | `business.order`, `business.product` | cue, inlay | P0 | not looked up | 3 |
 | flagMaker | Flag and banner maker | 314999 | smallBusiness | FIN INV SHOP CRM +flagProofs | `business.order`, `business.product` | design proof, order | P1 | not looked up | 3 |
 | recordPressing | Vinyl record pressing plant | 334614 | smallBusiness | FIN INV BUY CRM PEOPLE +pressRuns | `business.order`, `manufacturing.productionRun` | press run, test pressing | P1 | not looked up | 3 |
+| avocadoGrove | Avocado grove | 111339 | smallBusiness | FIN ASSET INV PEOPLE +avocadoPicks | `common.place`, `business.product` | block, bin | P1 | not looked up | 3 |
+| emuFarm | Emu farm | 112990 | soleProprietor smallBusiness | FIN INV SHOP +emuPens | `common.asset`, `business.product` | pen, oil batch | P0 | not looked up | 3 |
+| clamFarm | Clam farm | 112512 | soleProprietor smallBusiness | FIN ASSET INV LOG +clamBeds | `common.place`, `business.product` | bag, harvest tag | P1 | not looked up | 3 |
+| troutFarm | Trout farm | 112511 | smallBusiness | FIN ASSET INV +troutRaceways | `common.asset`, `business.product` | raceway, reading | P1 | not looked up | 3 |
+| cherryOrchard | Cherry orchard | 111339 | smallBusiness | FIN ASSET PEOPLE +cherryRows | `common.place`, `business.product` | row, lug | P1 | not looked up | 3 |
+| wildMushroomForager | Wild mushroom forager | 113210 | soleProprietor smallBusiness | FIN INV +forageFinds | `common.place`, `business.product` | patch, sale | P0 | not looked up | 3 |
+| horseTrainer | Horse trainer | 115210 | soleProprietor smallBusiness | FIN CRM BOOK +horsesInTraining | `common.asset`, `business.invoice` | horse, session | P0 | not looked up | 3 |
+| cottonFarm | Cotton farm | 111920 | smallBusiness | FIN ASSET INV PEOPLE +cottonModules | `common.place`, `business.product` | field, module | P1 | not looked up | 3 |
+| dateGrove | Date palm grove | 111339 | smallBusiness | FIN ASSET PEOPLE +palmWork | `common.place`, `business.product` | palm, pollination | P1 | not looked up | 3 |
+| aquaponicsFarm | Aquaponics farm | 111419 | soleProprietor smallBusiness | FIN INV SHOP +aquaponicLoop | `common.asset`, `science.measurement` | tank, tower | P0 | not looked up | 3 |
+| placerMine | Small placer gold mine | 212220 | soleProprietor smallBusiness | FIN ASSET LOG +placerClaims | `common.place`, `common.compliance` | claim, cleanup | P1 | not looked up | 3 |
+| districtHeating | District heating utility | 221330 | smallBusiness | FIN ASSET FIELD +heatMeters | `common.asset`, `business.invoice` | meter, plant output | P1 | not looked up | 3 |
+| acousticalCeiling | Acoustical ceiling contractor | 238310 | smallBusiness | FIN CRM WORK +ceilingGrids | `business.project`, `business.order` | grid, tile | P1 | not looked up | 3 |
+| firestopContractor | Firestop contractor | 238310 | smallBusiness | FIN WORK DOCS +firestopLog | `business.project`, `common.compliance` | penetration, system | P1 | not looked up | 3 |
+| bathRefinishing | Bathtub refinisher | 238390 | soleProprietor smallBusiness | FIN CRM WORK +tubJobs | `business.workEffort`, `business.order` | job, cure | P0 | not looked up | 3 |
+| stormShelterInstaller | Storm shelter installer | 238990 | smallBusiness | FIN CRM WORK DOCS +shelterInstalls | `business.project`, `common.document` | shelter, registration | P1 | not looked up | 3 |
+| evChargerInstaller | EV charger installer | 238210 | smallBusiness | FIN CRM WORK DOCS +chargerInstalls | `business.project`, `industry.publicSector.permit` | site survey, permit | P1 | not looked up | 3 |
+| generatorInstaller | Standby generator installer | 238210 | smallBusiness | FIN CRM WORK SUBS +generatorService | `business.project`, `business.subscription` | install, service plan | P1 | not looked up | 3 |
+| backflowTester | Backflow tester | 238220 | soleProprietor smallBusiness | FIN CRM FIELD +backflowTests | `common.asset`, `common.compliance` | assembly, test | P0 | not looked up | 3 |
+| gutterInstaller | Seamless gutter installer | 238170 | soleProprietor smallBusiness | FIN CRM WORK +gutterInstalls | `business.project`, `business.order` | run, quote | P0 | not looked up | 3 |
+| foundationRepair | Foundation repair contractor | 238110 | smallBusiness | FIN CRM WORK DOCS +pierRepairs | `business.project`, `science.measurement` | pier, elevation | P1 | not looked up | 3 |
+| hardscapeContractor | Hardscape contractor | 238990 | smallBusiness | FIN CRM WORK +hardscapeJobs | `business.project`, `business.order` | area, takeoff | P1 | not looked up | 3 |
+| granolaMaker | Granola maker | 311230 | soleProprietor smallBusiness | FIN INV SHOP DOCS +granolaBatches | `business.product`, `common.compliance` | batch, order | P0 | not looked up | 3 |
+| nutButterMaker | Nut butter maker | 311911 | soleProprietor smallBusiness | FIN INV SHOP DOCS +nutBatches | `business.product`, `common.compliance` | batch, allergen check | P0 | not looked up | 3 |
+| dumplingMaker | Dumpling maker | 311991 | smallBusiness | FIN INV SHOP +dumplingRuns | `business.product`, `business.order` | production, order | P1 | not looked up | 3 |
+| longarmQuilter | Longarm quilting service | 314999 | soleProprietor smallBusiness | FIN CRM SHOP +quiltQueue | `business.order`, `business.workEffort` | quilt, pantograph | P0 | not looked up | 3 |
+| cornholeBoardMaker | Cornhole board maker | 339920 | soleProprietor smallBusiness | FIN INV SHOP +boardSets | `business.order`, `business.product` | set, wrap proof | P0 | not looked up | 3 |
+| dogTreatBakery | Dog treat bakery | 311111 | soleProprietor smallBusiness | FIN INV SHOP POS +treatBakes | `business.product`, `business.order` | bake, order | P0 | not looked up | 3 |
+| medalMaker | Medal and award maker | 339910 | smallBusiness | FIN INV SHOP CRM +medalRuns | `business.order`, `business.product` | design, run | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4980,6 +5009,296 @@ Screens:
 - test pressings — worklist — pattern: worklist
 
 Models: uses `manufacturing.productionRun`; missing `press`, `run`, `test`, `pressing`.
+
+### +avocadoPicks
+Grove blocks by variety and the bins picked to the packer.
+Users: avocadoGrove.
+
+Screens:
+- grove blocks — map view — has: `universal.composed.blockMap`
+- picked bins — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `block`, `bin`.
+
+### +emuPens
+Birds by pen and the emu oil batches rendered.
+Users: emuFarm.
+
+Screens:
+- pens — list report — pattern: list report
+- oil batches — list report — pattern: list report
+
+Models: uses `business.product`; missing `pen`, `oil`, `batch`.
+
+### +clamBeds
+Clam bags on the lease by grade and the tag on each harvested bag.
+Users: clamFarm.
+
+Screens:
+- lease bags — document view — has: `universal.composed.leaseGear`
+- harvest tags — document view — has: `universal.composed.shellfishTags`
+
+Models: uses `common.place`; missing `bag`, `harvest`, `tag`.
+
+### +troutRaceways
+Fish in each raceway by size and the water readings.
+Users: troutFarm.
+
+Screens:
+- raceway stock — analytical list — pattern: analytical list
+- water readings — analytical list — has: `universal.composed.waterReadingsChart`
+
+Models: uses `common.asset`; missing `raceway`, `reading`.
+
+### +cherryRows
+Rows by variety and the lugs picked by each crew.
+Users: cherryOrchard.
+
+Screens:
+- orchard rows — document view — has: `universal.composed.orchardRows`
+- crew picks — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `row`, `lug`.
+
+### +forageFinds
+Patches found on a map and the pounds sold to restaurants.
+Users: wildMushroomForager.
+
+Screens:
+- patches — map view — pattern: map view
+- sales — list report — pattern: list report
+
+Models: uses `business.product`; missing `patch`, `sale`.
+
+### +horsesInTraining
+Horses in training for their owners and the sessions on the calendar.
+Users: horseTrainer.
+
+Screens:
+- horses — list report — pattern: list report
+- sessions — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `horse`, `session`.
+
+### +cottonModules
+Fields by variety and the modules built and hauled to the gin.
+Users: cottonFarm.
+
+Screens:
+- fields — map view — has: `universal.composed.blockMap`
+- module tickets — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `field`, `module`.
+
+### +palmWork
+Palms by block and the pollination and bunch work due on each.
+Users: dateGrove.
+
+Screens:
+- palms — list report — pattern: list report
+- palm work — worklist — pattern: worklist
+
+Models: uses `common.place`; missing `palm`, `pollination`.
+
+### +aquaponicLoop
+Fish tank water readings and the grow towers by crop.
+Users: aquaponicsFarm.
+
+Screens:
+- tank water — analytical list — has: `universal.composed.waterReadingsChart`
+- grow towers — document view — has: `universal.composed.towerGrid`
+
+Models: uses `science.measurement`; missing `tank`, `tower`.
+
+### +placerClaims
+Claims on the map and the gold weighed at each cleanup.
+Users: placerMine.
+
+Screens:
+- claims — map view — pattern: map view
+- cleanups — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `claim`, `cleanup`.
+
+### +heatMeters
+Customer heat meters and the plant's output by day.
+Users: districtHeating.
+
+Screens:
+- heat meters — list report — pattern: list report
+- plant output — analytical list — pattern: analytical list
+
+Models: uses `common.asset`; missing `meter`, `plant`, `output`.
+
+### +ceilingGrids
+The ceiling grid on the room plan with cut tiles, and the jobs.
+Users: acousticalCeiling.
+
+Screens:
+- ceiling grid — document view — has: `universal.composed.tileLayout`
+- jobs — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `grid`, `tile`.
+
+### +firestopLog
+Each penetration sealed with its listed system and the inspection.
+Users: firestopContractor.
+
+Screens:
+- penetrations — mobile task — pattern: mobile task
+- inspection — checklist — pattern: checklist
+
+Models: uses `common.compliance`; missing `penetration`, `system`.
+
+### +tubJobs
+Jobs booked and the prep and cure checks on each.
+Users: bathRefinishing.
+
+Screens:
+- jobs — calendar — pattern: calendar
+- prep and cure — checklist — pattern: checklist
+
+Models: uses `business.workEffort`; missing `job`, `cure`.
+
+### +shelterInstalls
+Installs booked and each shelter registered with the county.
+Users: stormShelterInstaller.
+
+Screens:
+- installs — calendar — pattern: calendar
+- registration — create and edit form — pattern: create and edit form
+
+Models: uses `business.project`; missing `shelter`, `registration`.
+
+### +chargerInstalls
+The site survey with panel capacity and the permits on each job.
+Users: evChargerInstaller.
+
+Screens:
+- site survey — create and edit form — pattern: create and edit form
+- permits — worklist — pattern: worklist
+
+Models: uses `business.project`; missing `site`, `survey`, `permit`.
+
+### +generatorService
+Installs and the yearly service plans on each generator.
+Users: generatorInstaller.
+
+Screens:
+- installs — calendar — pattern: calendar
+- service plans — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `install`, `service`, `plan`.
+
+### +backflowTests
+Assemblies due for their yearly test and the test reports.
+Users: backflowTester.
+
+Screens:
+- due tests — worklist — pattern: worklist
+- test report — create and edit form — pattern: create and edit form
+
+Models: uses `common.compliance`; missing `assembly`, `test`.
+
+### +gutterInstalls
+Gutter runs on the roof and the quote from their lengths.
+Users: gutterInstaller.
+
+Screens:
+- gutter runs — document view — has: `universal.composed.gutterRun`
+- quote — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `run`, `quote`.
+
+### +pierRepairs
+Piers on the footprint and the floor elevations before and after.
+Users: foundationRepair.
+
+Screens:
+- pier plan — document view — has: `universal.composed.pilePlan`
+- elevations — analytical list — pattern: analytical list
+
+Models: uses `business.project`; missing `pier`, `elevation`.
+
+### +hardscapeJobs
+The yard measured by area and the pavers and base it takes.
+Users: hardscapeContractor.
+
+Screens:
+- yard measure — map view — has: `universal.composed.propertyMeasure`
+- material takeoff — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `area`, `takeoff`.
+
+### +granolaBatches
+The batch record of each bake and the wholesale orders.
+Users: granolaMaker.
+
+Screens:
+- batch record — document view — has: `universal.composed.batchRecord`
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `batch`, `order`.
+
+### +nutBatches
+Batches by nut and the allergen cleanouts between them.
+Users: nutButterMaker.
+
+Screens:
+- batches — list report — pattern: list report
+- allergen cleanouts — checklist — pattern: checklist
+
+Models: uses `common.compliance`; missing `batch`, `allergen`, `check`.
+
+### +dumplingRuns
+Daily production by filling and the wholesale orders.
+Users: dumplingMaker.
+
+Screens:
+- production — transaction entry — pattern: transaction entry
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `production`, `order`.
+
+### +quiltQueue
+Quilts in the queue by stage and the price by size and pattern.
+Users: longarmQuilter.
+
+Screens:
+- quilt queue — kanban — pattern: kanban
+- pricing — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `quilt`, `pantograph`.
+
+### +boardSets
+Custom sets by stage and the wrap proof for each.
+Users: cornholeBoardMaker.
+
+Screens:
+- orders — kanban — pattern: kanban
+- wrap proof — document view — has: `universal.composed.proofPins`
+
+Models: uses `business.order`; missing `set`, `wrap`, `proof`.
+
+### +treatBakes
+Bakes by recipe and the wholesale orders to pet shops.
+Users: dogTreatBakery.
+
+Screens:
+- bakes — list report — pattern: list report
+- wholesale orders — transaction entry — pattern: transaction entry
+
+Models: uses `business.product`; missing `bake`, `order`.
+
+### +medalRuns
+Design proofs for each event and the runs in production.
+Users: medalMaker.
+
+Screens:
+- design proof — document view — has: `universal.composed.proofPins`
+- runs — list report — pattern: list report
+
+Models: uses `business.order`; missing `design`, `run`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

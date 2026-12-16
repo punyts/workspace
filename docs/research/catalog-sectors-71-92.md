@@ -324,6 +324,24 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | floodControlDistrict | Flood control district | 924110 | government | FIN ASSET LOG DOCS +leveeReaches | `common.asset`, `science.measurement` | levee reach, gauge reading | P1 | not looked up | 3 |
 | countySurveyor | County surveyor | 921190 | government | DOCS FIELD +surveyRecords | `common.document`, `common.place` | plat, monument | P1 | not looked up | 3 |
 | cemeteryDistrict | Public cemetery district | 921190 | government | FIN DOCS FIELD +districtPlots | `common.place`, `common.agreement` | plot, interment | P1 | not looked up | 3 |
+| rugbyClub | Rugby club | 711211 | nonProfit | FIN SUBS +rugbyFixtures | `business.subscription`, `common.place` | player, fixture | P1 | not looked up | 3 |
+| dartsLeague | Darts league | 711310 | nonProfit | FIN SUBS +dartsMatches | `business.subscription` | match, standing | P0 | not looked up | 3 |
+| publicObservatory | Public observatory | 712110 | nonProfit | FIN BOOK POS +viewingNights | `industry.hospitality.reservation`, `common.asset` | viewing night, telescope | P1 | not looked up | 3 |
+| surfPark | Surf park (wave pool) | 713990 | smallBusiness | FIN BOOK POS SUBS +waveSessions | `industry.hospitality.reservation`, `business.subscription` | session, wave setting | P1 | not looked up | 3 |
+| rcTrack | Radio-controlled car track | 713990 | soleProprietor smallBusiness | FIN POS +rcHeats | `industry.retail.pointOfSale`, `business.order` | heat, layout | P0 | not looked up | 3 |
+| modelRailroadClub | Model railroad club | 813410 | nonProfit | FIN SUBS +operatingSessions | `business.subscription` | member, session | P0 | not looked up | 3 |
+| popcornShop | Gourmet popcorn shop | 445292 | soleProprietor smallBusiness | FIN INV POS SHOP +popcornOrders | `business.product`, `business.order` | batch, fundraiser order | P0 | not looked up | 3 |
+| shavedIce | Shaved ice stand | 722515 | soleProprietor smallBusiness | FIN INV POS BOOK +syrupStock | `industry.retail.pointOfSale`, `business.inventory` | syrup, event | P0 | not looked up | 3 |
+| crepeCart | Crepe cart | 722330 | soleProprietor smallBusiness | FIN INV POS +crepeSpots | `industry.retail.pointOfSale`, `common.place` | spot, sale | P0 | not looked up | 3 |
+| cookieShop | Cookie shop | 722515 | soleProprietor smallBusiness | FIN INV POS SHOP +cookieBakes | `business.product`, `business.order` | bake plan, custom order | P0 | not looked up | 3 |
+| boardingHouse | Boarding house | 721310 | soleProprietor smallBusiness | FIN DOCS +boarderRooms | `common.place`, `common.agreement` | room, weekly rent | P1 | not looked up | 3 |
+| workforceCamp | Workforce lodging camp | 721214 | smallBusiness | FIN BOOK POS PEOPLE +campRooms | `industry.hospitality.reservation`, `common.place` | room night, meal count | P1 | not looked up | 3 |
+| weddingDj | Wedding DJ | 711510 | soleProprietor smallBusiness | FIN CRM BOOK +receptionTimelines | `business.project`, `business.customerRelationship` | timeline, request | P0 | not looked up | 3 |
+| photoRestoration | Photo restoration | 812921 | soleProprietor smallBusiness | FIN POS SHOP +restorationJobs | `business.order`, `common.media` | job, proof | P0 | not looked up | 3 |
+| chairCaner | Chair caning and seat weaving | 811420 | soleProprietor smallBusiness | FIN POS +chairSeats | `business.workEffort`, `business.order` | chair, quote | P0 | not looked up | 3 |
+| knifeSharpening | Knife sharpening service | 811490 | soleProprietor smallBusiness | FIN CRM FIELD +sharpeningStops | `business.workEffort`, `common.place` | stop, blade | P0 | not looked up | 3 |
+| stormwaterUtility | Stormwater utility | 924110 | government | FIN DOCS FIELD +imperviousArea | `common.place`, `business.invoice` | parcel, credit | P1 | not looked up | 3 |
+| lakeManagementDistrict | Lake management district | 924120 | government | FIN DOCS FIELD +lakeTreatments | `common.place`, `science.measurement` | treatment, reading | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5279,6 +5297,186 @@ Screens:
 - interments — calendar — pattern: calendar
 
 Models: uses `common.place`; missing `plot`, `interment`.
+
+### +rugbyFixtures
+The playing roster and the fixtures.
+Users: rugbyClub.
+
+Screens:
+- roster — list report — pattern: list report
+- fixtures — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `player`, `fixture`.
+
+### +dartsMatches
+The standings and each match's scoresheet.
+Users: dartsLeague.
+
+Screens:
+- standings — report — pattern: report
+- scoresheets — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `match`, `standing`.
+
+### +viewingNights
+Viewing nights and the telescope maintenance.
+Users: publicObservatory.
+
+Screens:
+- viewing nights — calendar — pattern: calendar
+- telescopes — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `viewing`, `night`, `telescope`.
+
+### +waveSessions
+Wave sessions by level and the wave settings of each.
+Users: surfPark.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- wave settings — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `session`, `wave`, `setting`.
+
+### +rcHeats
+The track layout and the heat results of race night.
+Users: rcTrack.
+
+Screens:
+- track layout — document view — has: `universal.composed.bmxTrackMap`
+- heat results — report — pattern: report
+
+Models: uses `business.order`; missing `heat`, `layout`.
+
+### +operatingSessions
+Members and the operating sessions on the layout.
+Users: modelRailroadClub.
+
+Screens:
+- members — list report — pattern: list report
+- operating sessions — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `member`, `session`.
+
+### +popcornOrders
+Batches by flavor and fundraiser orders by group.
+Users: popcornShop.
+
+Screens:
+- batches — list report — pattern: list report
+- fundraiser orders — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `batch`, `fundraiser`, `order`.
+
+### +syrupStock
+Syrup stock by flavor and the events booked.
+Users: shavedIce.
+
+Screens:
+- syrups — list report — pattern: list report
+- events — calendar — pattern: calendar
+
+Models: uses `business.inventory`; missing `syrup`, `event`.
+
+### +crepeSpots
+Where the cart stands each day and the sales at the window.
+Users: crepeCart.
+
+Screens:
+- spots — map view — has: `universal.composed.hotDogCartSpots`
+- sales — register — pattern: register
+
+Models: uses `industry.retail.pointOfSale`; missing `spot`, `sale`.
+
+### +cookieBakes
+The day's bake plan and the custom decorated orders.
+Users: cookieShop.
+
+Screens:
+- bake plan — transaction entry — pattern: transaction entry
+- custom orders — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `bake`, `plan`, `custom`, `order`.
+
+### +boarderRooms
+Rooms and boarders, and the weekly rent taken.
+Users: boardingHouse.
+
+Screens:
+- rooms — list report — pattern: list report
+- weekly rent — transaction entry — pattern: transaction entry
+
+Models: uses `common.agreement`; missing `room`, `weekly`, `rent`.
+
+### +campRooms
+Rooms by night by crew and the meal counts for the kitchen.
+Users: workforceCamp.
+
+Screens:
+- room nights — calendar — has: `universal.composed.roomGrid`
+- meal counts — report — pattern: report
+
+Models: uses `industry.hospitality.reservation`; missing `room`, `night`, `meal`, `count`.
+
+### +receptionTimelines
+The reception timeline and the couple's song requests.
+Users: weddingDj.
+
+Screens:
+- timeline — document view — pattern: document view
+- song requests — list report — pattern: list report
+
+Models: uses `business.project`; missing `timeline`, `request`.
+
+### +restorationJobs
+Jobs by stage and the restored proof for the customer to mark.
+Users: photoRestoration.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- proof — document view — has: `universal.composed.proofPins`
+
+Models: uses `business.order`; missing `job`, `proof`.
+
+### +chairSeats
+Chairs in by stage and the quote by seat and material.
+Users: chairCaner.
+
+Screens:
+- chairs — kanban — pattern: kanban
+- quote — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `chair`, `quote`.
+
+### +sharpeningStops
+Restaurant and market stops on the route and the blades done at each.
+Users: knifeSharpening.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- blades done — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `stop`, `blade`.
+
+### +imperviousArea
+Parcels with their impervious area and the fee credits applied for.
+Users: stormwaterUtility.
+
+Screens:
+- parcels — map view — has: `universal.composed.parcelMap`
+- credit applications — worklist — pattern: worklist
+
+Models: uses `common.place`; missing `parcel`, `credit`.
+
+### +lakeTreatments
+Weed treatments on the lake map and the water quality readings.
+Users: lakeManagementDistrict.
+
+Screens:
+- treatments — map view — pattern: map view
+- water quality — analytical list — has: `universal.composed.waterReadingsChart`
+
+Models: uses `science.measurement`; missing `treatment`, `reading`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

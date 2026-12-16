@@ -419,11 +419,33 @@ technician's semen tank, the dispenser levels for olive oil fusti, the spot map 
 houses, the proof pins for flag, industrial design and lettering proofs, and the like), and 2 needed new parts: a
 lightning protection plan and a sports court layout. The library holds 473 parts, the catalog 2,101 industry apps.
 
+Asked for on 2026-12-16, a thirteenth time: "Do 100 more businesses we haven't checked". A thirteenth hundred
+businesses are added the same way: farms (avocados, cherries, cotton, dates, aquaponics, emus, trout, clams, a horse
+trainer, a mushroom forager, a placer mine, district heating), trades (acoustical ceilings, firestopping, tub
+refinishing, storm shelters, EV chargers, standby generators, backflow testing, gutters, foundation repair,
+hardscape), makers (granola, nut butter, dumplings, dog treats, longarm quilting, cornhole boards, medals), wholesale,
+shops and transport (art supplies, instruments, bicycles, a ham radio store, hats, lingerie, a Christmas store,
+outdoor power equipment, western wear, crafts, popcorn, snowmobile, jet boat and wine tours, a party bus, luggage
+storage), media, finance and professionals (puzzle and radio syndication, audio tours, title loans, an investment club,
+premium audits, piano and art rental, mobile billboards, camping gear, ergonomics, packaging design, sustainability,
+export compliance, trial monitoring, search optimization, influencers, pet photos, hydrology, flyers), services,
+schools and care (exhibit installs, roof washing, deck restoration, event cleanup, auctioneer, sewing, blacksmithing,
+woodworking, yoga teacher and forklift training, neuropsychology, mobile ultrasound, eating disorders, home infusion,
+neuro rehab, a warming center, community fridges, a hospitality house) and recreation, food, lodging and government
+(rugby, darts, an observatory, a surf park, an RC track, a model railroad club, shaved ice, crepes, cookies, a boarding
+house, a workforce camp, a wedding DJ, photo restoration, chair caning, knife sharpening, a stormwater utility, a lake
+district). Their US establishment counts were not looked up. Of their 200 screens 158 are patterns and 42 are filled by
+32 existing parts (the crop block map for avocado and cotton fields, the orchard rows for cherries, the water readings
+chart for trout raceways, aquaponics tanks, stream gauges and a lake, the fleet status board for snowmobiles and party
+buses, the stop route map for wine tours, billboard trucks and a sharpening route, the room grid for a hospitality
+house and a workforce camp, the training matrix for woodworking machine sign-offs, and the like); none needed a new
+part. The library holds 473 parts, the catalog 2,201 industry apps.
+
 The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name these parts instead of planned
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, the tenth hundred's to 197 more, and the eleventh hundred's, reusing 77 parts, to 16 more; the consolidation then moved 1,148 to patterns and merged 64 into others, leaving 471; the twelfth hundred's, reusing 38 parts, came to 2 more. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, the tenth hundred's to 197 more, and the eleventh hundred's, reusing 77 parts, to 16 more; the consolidation then moved 1,148 to patterns and merged 64 into others, leaving 471; the twelfth hundred's, reusing 38 parts, came to 2 more; the thirteenth hundred's, reusing 32, to none. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -941,6 +963,9 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
   `docs/research/catalog-sectors-*.md` and `catalog-shared-apps.md`; `statenet/seed/4` rebuilt without them.
 - `docs/research/catalog-sectors-*.md`: the twelfth hundred's rows and their industry apps (`+pistachioBlocks` to
   `+districtPlots`), 46 of whose screens name existing parts; `bin/catalog.mjs` `VERTICALS` places them.
+- `docs/research/catalog-sectors-*.md`: the thirteenth hundred's rows and their industry apps (`+avocadoPicks` to
+  `+lakeTreatments`), 42 of whose screens name existing parts and none a new one; `bin/catalog.mjs` `VERTICALS`
+  places them.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
 - Tests: stateui-mcp `test/library.test.ts`, `test/libraryTake.test.ts`, `test/libraryTools.test.ts`; statenet

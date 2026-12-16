@@ -281,6 +281,26 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | namingAgency | Brand naming agency | 541810 | soleProprietor smallBusiness | FIN CRM DOCS +nameCandidates | `business.project`, `common.document` | name candidate, screen | P0 | not looked up | 3 |
 | calligrapher | Calligrapher | 541430 | soleProprietor smallBusiness | FIN CRM SHOP +envelopeOrders | `business.order`, `common.document` | envelope order, proof | P0 | not looked up | 3 |
 | emergencyVet | Emergency and specialty animal hospital | 541940 | smallBusiness | FIN INV CRM PEOPLE LOG +erTriage | `business.customerRelationship`, `science.measurement` | triage, treatment order | P2 | not looked up | 3 |
+| crosswordSyndicate | Crossword and puzzle syndicate | 519130 | soleProprietor smallBusiness | FIN CRM SUBS +puzzleQueue | `business.subscription`, `common.document` | puzzle, client paper | P0 | not looked up | 3 |
+| radioSyndicator | Radio show syndicator | 516210 | smallBusiness | FIN CRM DOCS +affiliates | `business.customerRelationship`, `common.agreement` | affiliate, spot log | P1 | not looked up | 3 |
+| audioTourProducer | Audio tour producer | 512290 | soleProprietor smallBusiness | FIN CRM DOCS +tourStops | `business.project`, `common.place` | stop, script | P0 | not looked up | 3 |
+| titleLoan | Title loan lender | 522291 | smallBusiness | FIN DOCS LOG +titleLoans | `business.payment`, `common.agreement` | loan, lien | P3 | not looked up | 3 |
+| investmentClub | Investment club | 523999 | nonProfit | FIN +clubHoldings | `business.accounting` | holding, member unit | P1 | not looked up | 3 |
+| premiumAuditor | Insurance premium auditor | 524298 | soleProprietor smallBusiness | FIN DOCS +premiumAudits | `business.workEffort`, `common.document` | audit, class code | P1 | not looked up | 3 |
+| pianoRental | Piano rental | 532289 | soleProprietor smallBusiness | FIN CRM +pianoRentals | `common.asset`, `common.agreement` | piano, move | P0 | not looked up | 3 |
+| artLeasing | Art leasing for offices | 532490 | smallBusiness | FIN CRM +artPlacements | `common.asset`, `common.agreement` | piece, rotation | P1 | not looked up | 3 |
+| mobileBillboard | Mobile billboard trucks | 541850 | soleProprietor smallBusiness | FIN CRM +truckCampaigns | `business.order`, `common.place` | campaign, route | P0 | not looked up | 3 |
+| campingGearRental | Camping gear rental | 532284 | soleProprietor smallBusiness | FIN BOOK +gearKits | `common.asset`, `industry.hospitality.reservation` | kit, return | P0 | not looked up | 3 |
+| ergonomicsConsultant | Ergonomics consultant | 541690 | soleProprietor smallBusiness | FIN CRM DOCS +workstations | `business.project`, `common.document` | workstation, finding | P1 | not looked up | 3 |
+| packagingDesigner | Packaging designer | 541430 | soleProprietor smallBusiness | FIN CRM DOCS +dielines | `business.project`, `common.document` | dieline, project | P0 | not looked up | 3 |
+| sustainabilityConsultant | Sustainability consultant | 541620 | soleProprietor smallBusiness | FIN CRM DOCS +emissionInventory | `business.project`, `science.measurement` | emission source, action | P1 | not looked up | 3 |
+| exportCompliance | Export compliance consultant | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +exportScreens | `common.compliance`, `business.product` | screening, classification | P2 | not looked up | 3 |
+| clinicalTrialMonitor | Clinical trial monitoring firm | 541715 | smallBusiness | FIN DOCS PEOPLE +monitorVisits | `business.project`, `common.compliance` | site visit, finding | P2 | not looked up | 3 |
+| seoAgency | Search optimization agency | 541810 | smallBusiness | FIN CRM +keywordRanks | `business.project`, `business.customerRelationship` | keyword, task | P1 | not looked up | 3 |
+| influencerAgency | Influencer marketing agency | 541810 | smallBusiness | FIN CRM DOCS +creatorCampaigns | `business.project`, `common.agreement` | campaign, creator | P1 | not looked up | 3 |
+| petPhotographer | Pet photographer | 541921 | soleProprietor smallBusiness | FIN CRM BOOK +petSessions | `business.order`, `business.customerRelationship` | session, proof | P0 | not looked up | 3 |
+| hydrologist | Consulting hydrologist | 541620 | soleProprietor smallBusiness | FIN CRM DOCS +streamStudies | `business.project`, `science.measurement` | gauge, study | P1 | not looked up | 3 |
+| flyerDistribution | Flyer distribution | 541870 | soleProprietor smallBusiness | FIN CRM +flyerDrops | `business.order`, `common.place` | route, drop | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -5256,6 +5276,206 @@ Screens:
 - treatment sheet — document view — has: `universal.composed.treatmentSheet`
 
 Models: uses `business.customerRelationship`; missing `triage`, `treatment`, `order`.
+
+### +puzzleQueue
+Puzzles from constructor to edit to release and the papers that run them.
+Users: crosswordSyndicate.
+
+Screens:
+- puzzle queue — kanban — pattern: kanban
+- client papers — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `puzzle`, `client`, `paper`.
+
+### +affiliates
+Affiliate stations and the logs of the spots they ran.
+Users: radioSyndicator.
+
+Screens:
+- affiliates — list report — pattern: list report
+- spot logs — report — pattern: report
+
+Models: uses `common.agreement`; missing `affiliate`, `spot`, `log`.
+
+### +tourStops
+The tour route with its stops and the scripts by stage.
+Users: audioTourProducer.
+
+Screens:
+- tour route — document view — has: `universal.composed.houseTourRoute`
+- scripts — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `stop`, `script`.
+
+### +titleLoans
+Loans by vehicle and the liens to release when paid.
+Users: titleLoan.
+
+Screens:
+- loans — list report — pattern: list report
+- lien releases — worklist — pattern: worklist
+
+Models: uses `common.agreement`; missing `loan`, `lien`.
+
+### +clubHoldings
+The club's holdings and each member's units.
+Users: investmentClub.
+
+Screens:
+- holdings — analytical list — pattern: analytical list
+- member units — list report — pattern: list report
+
+Models: uses `business.accounting`; missing `holding`, `member`, `unit`.
+
+### +premiumAudits
+Audits due by carrier and the payroll by class code found.
+Users: premiumAuditor.
+
+Screens:
+- audits — worklist — pattern: worklist
+- class payroll — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `audit`, `class`, `code`.
+
+### +pianoRentals
+Pianos out on rental and the moves booked.
+Users: pianoRental.
+
+Screens:
+- rentals — list report — pattern: list report
+- moves — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `piano`, `move`.
+
+### +artPlacements
+Pieces placed at each client and the rotations booked.
+Users: artLeasing.
+
+Screens:
+- placements — list report — pattern: list report
+- rotations — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `piece`, `rotation`.
+
+### +truckCampaigns
+Each campaign's route through town and the campaigns booked.
+Users: mobileBillboard.
+
+Screens:
+- campaign route — map view — has: `universal.composed.stopRouteMap`
+- campaigns — list report — pattern: list report
+
+Models: uses `business.order`; missing `campaign`, `route`.
+
+### +gearKits
+Kits booked out and the condition of each kit on return.
+Users: campingGearRental.
+
+Screens:
+- rentals — calendar — pattern: calendar
+- return check — mobile task — has: `universal.composed.conditionReport`
+
+Models: uses `common.asset`; missing `kit`, `return`.
+
+### +workstations
+Workstation assessments and the findings across a site.
+Users: ergonomicsConsultant.
+
+Screens:
+- assessment — create and edit form — pattern: create and edit form
+- findings — report — pattern: report
+
+Models: uses `business.project`; missing `workstation`, `finding`.
+
+### +dielines
+The dieline of each box and the projects by stage.
+Users: packagingDesigner.
+
+Screens:
+- dieline — document view — has: `universal.composed.boxBlank`
+- projects — list report — pattern: list report
+
+Models: uses `business.project`; missing `dieline`, `project`.
+
+### +emissionInventory
+The client's emissions by scope and source and the reduction actions.
+Users: sustainabilityConsultant.
+
+Screens:
+- emissions — analytical list — pattern: analytical list
+- actions — worklist — pattern: worklist
+
+Models: uses `science.measurement`; missing `emission`, `source`, `action`.
+
+### +exportScreens
+Party screenings to clear and the product classifications.
+Users: exportCompliance.
+
+Screens:
+- screenings — worklist — pattern: worklist
+- classifications — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `screening`, `classification`.
+
+### +monitorVisits
+Site visits on the calendar and the findings to close.
+Users: clinicalTrialMonitor.
+
+Screens:
+- site visits — calendar — pattern: calendar
+- findings — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `site`, `visit`, `finding`.
+
+### +keywordRanks
+Each client's rankings by keyword and the work on the board.
+Users: seoAgency.
+
+Screens:
+- rankings — analytical list — pattern: analytical list
+- tasks — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `keyword`, `task`.
+
+### +creatorCampaigns
+Campaigns by stage and the creator roster.
+Users: influencerAgency.
+
+Screens:
+- campaigns — kanban — pattern: kanban
+- creators — list report — pattern: list report
+
+Models: uses `business.project`; missing `campaign`, `creator`.
+
+### +petSessions
+Sessions booked and the proofs each client picks.
+Users: petPhotographer.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- proof picks — document view — has: `universal.composed.proofSelection`
+
+Models: uses `business.order`; missing `session`, `proof`.
+
+### +streamStudies
+Stream gauge readings and the studies under way.
+Users: hydrologist.
+
+Screens:
+- gauge readings — analytical list — has: `universal.composed.waterReadingsChart`
+- studies — list report — pattern: list report
+
+Models: uses `science.measurement`; missing `gauge`, `study`.
+
+### +flyerDrops
+Doors in each walker's turf and the drops counted.
+Users: flyerDistribution.
+
+Screens:
+- turf — map view — has: `universal.composed.turfMap`
+- drops — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `route`, `drop`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

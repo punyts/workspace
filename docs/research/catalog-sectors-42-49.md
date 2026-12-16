@@ -298,6 +298,21 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | droneDelivery | Drone delivery operator | 492110 | smallBusiness | FIN ASSET LOG +droneDrops | `business.shipment`, `common.asset` | flight, drop | P1 | not looked up | 3 |
 | yachtDelivery | Yacht delivery captain | 483112 | soleProprietor smallBusiness | FIN CRM DOCS +passages | `business.workEffort`, `common.agreement` | passage, leg | P0 | not looked up | 3 |
 | touristRailroad | Tourist railroad | 487110 | nonProfit | FIN BOOK POS PEOPLE ASSET +trainRuns | `industry.hospitality.reservation`, `common.asset` | train run, car seat | P1 | not looked up | 3 |
+| artSupplyWholesaler | Art supply wholesaler | 424120 | smallBusiness | FIN INV BUY CRM +artSupplies | `business.inventory`, `business.order` | item, order | P1 | not looked up | 3 |
+| musicalInstrumentWholesaler | Musical instrument wholesaler | 423990 | smallBusiness | FIN INV BUY CRM +instrumentDealers | `business.inventory`, `business.order` | serial, dealer order | P1 | not looked up | 3 |
+| bicycleDistributor | Bicycle distributor | 423910 | smallBusiness | FIN INV BUY CRM +preseasonOrders | `business.inventory`, `business.order` | preseason order, dealer | P1 | not looked up | 3 |
+| hamRadioStore | Amateur radio store | 443142 | soleProprietor smallBusiness | FIN INV POS SHOP +radioBench | `business.product`, `business.workEffort` | radio, repair | P0 | not looked up | 3 |
+| hatShop | Hat shop | 448150 | soleProprietor smallBusiness | FIN INV POS +hatShaping | `industry.retail.pointOfSale`, `business.workEffort` | hat, shaping | P0 | not looked up | 3 |
+| lingerieBoutique | Lingerie boutique | 448120 | soleProprietor smallBusiness | FIN INV POS BOOK +braFittings | `industry.retail.pointOfSale`, `business.inventory` | fitting, size | P1 | not looked up | 3 |
+| christmasStore | Christmas store | 453220 | soleProprietor smallBusiness | FIN INV POS SHOP +ornamentOrders | `business.inventory`, `business.order` | ornament, personalization | P0 | not looked up | 3 |
+| outdoorPowerDealer | Outdoor power equipment dealer | 444210 | smallBusiness | FIN INV POS CRM +mowerService | `business.workEffort`, `business.product` | unit, part | P1 | not looked up | 3 |
+| westernWear | Western wear store | 448140 | soleProprietor smallBusiness | FIN INV POS +bootWall | `industry.retail.pointOfSale`, `business.inventory` | boot, hat | P0 | not looked up | 3 |
+| craftStore | Craft store | 451120 | smallBusiness | FIN INV POS BOOK +craftClasses | `industry.retail.pointOfSale`, `business.product` | class, item | P1 | not looked up | 3 |
+| snowmobileTours | Snowmobile tours | 487990 | smallBusiness | FIN BOOK ASSET +sledTours | `industry.hospitality.reservation`, `common.asset` | tour, sled | P1 | not looked up | 3 |
+| jetBoatTours | Jet boat tours | 487210 | smallBusiness | FIN BOOK ASSET +jetDepartures | `industry.hospitality.reservation`, `common.asset` | departure, manifest | P1 | not looked up | 3 |
+| wineTours | Wine tour shuttle | 487110 | soleProprietor smallBusiness | FIN BOOK +wineryStops | `industry.hospitality.reservation`, `common.place` | tour, winery stop | P0 | not looked up | 3 |
+| partyBus | Party bus operator | 485320 | smallBusiness | FIN BOOK ASSET DOCS +busBookings | `industry.hospitality.reservation`, `common.asset` | booking, bus | P1 | not looked up | 3 |
+| luggageStorage | Luggage storage | 493190 | soleProprietor smallBusiness | FIN POS +bagCheck | `industry.retail.pointOfSale`, `business.inventory` | bag, tag | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5154,6 +5169,156 @@ Screens:
 - seats by car — document view — has: `universal.composed.seatMap`
 
 Models: uses `industry.hospitality.reservation`; missing `train`, `run`, `car`, `seat`.
+
+### +artSupplies
+Supplies by line and the orders of each store and school.
+Users: artSupplyWholesaler.
+
+Screens:
+- stock — list report — pattern: list report
+- orders — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `item`, `order`.
+
+### +instrumentDealers
+Dealer orders and the serials shipped against them.
+Users: musicalInstrumentWholesaler.
+
+Screens:
+- dealer orders — transaction entry — pattern: transaction entry
+- serials — list report — pattern: list report
+
+Models: uses `business.order`; missing `serial`, `dealer`, `order`.
+
+### +preseasonOrders
+Preseason orders by dealer and the dealer accounts.
+Users: bicycleDistributor.
+
+Screens:
+- preseason orders — transaction entry — pattern: transaction entry
+- dealers — list report — pattern: list report
+
+Models: uses `business.order`; missing `preseason`, `order`, `dealer`.
+
+### +radioBench
+Radios in stock and the sets on the repair bench.
+Users: hamRadioStore.
+
+Screens:
+- stock — list report — pattern: list report
+- repairs — kanban — pattern: kanban
+
+Models: uses `business.workEffort`; missing `radio`, `repair`.
+
+### +hatShaping
+Hats by size in stock and those in for steaming and shaping.
+Users: hatShop.
+
+Screens:
+- stock — list report — pattern: list report
+- shaping — kanban — pattern: kanban
+
+Models: uses `business.inventory`; missing `hat`, `shaping`.
+
+### +braFittings
+Fittings booked and stock by band and cup size.
+Users: lingerieBoutique.
+
+Screens:
+- fittings — calendar — pattern: calendar
+- size stock — analytical list — pattern: analytical list
+
+Models: uses `business.inventory`; missing `fitting`, `size`.
+
+### +ornamentOrders
+Seasonal stock by line and ornaments being personalized.
+Users: christmasStore.
+
+Screens:
+- seasonal stock — analytical list — pattern: analytical list
+- personalization — kanban — pattern: kanban
+
+Models: uses `business.inventory`; missing `ornament`, `personalization`.
+
+### +mowerService
+Mowers and saws in for service and the parts that fit each model.
+Users: outdoorPowerDealer.
+
+Screens:
+- service board — kanban — pattern: kanban
+- parts lookup — list report — has: `universal.composed.partsCatalog`
+
+Models: uses `business.workEffort`; missing `unit`, `part`.
+
+### +bootWall
+Boots in stock by size and width and hats in for shaping.
+Users: westernWear.
+
+Screens:
+- boot stock — analytical list — pattern: analytical list
+- hat shaping — kanban — pattern: kanban
+
+Models: uses `business.inventory`; missing `boot`, `hat`.
+
+### +craftClasses
+Classes on the calendar and the stock by department.
+Users: craftStore.
+
+Screens:
+- classes — calendar — pattern: calendar
+- stock — list report — pattern: list report
+
+Models: uses `business.product`; missing `class`, `item`.
+
+### +sledTours
+Tours booked and each sled out, due back or in repair.
+Users: snowmobileTours.
+
+Screens:
+- tours — calendar — pattern: calendar
+- sled fleet — document view — has: `universal.composed.fleetStatusBoard`
+
+Models: uses `common.asset`; missing `tour`, `sled`.
+
+### +jetDepartures
+Departures on the calendar and the passenger manifest of each.
+Users: jetBoatTours.
+
+Screens:
+- departures — calendar — pattern: calendar
+- manifests — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `departure`, `manifest`.
+
+### +wineryStops
+Winery stops on the route and the tours booked.
+Users: wineTours.
+
+Screens:
+- tour route — map view — has: `universal.composed.stopRouteMap`
+- bookings — calendar — pattern: calendar
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `winery`, `stop`.
+
+### +busBookings
+Bookings and each bus out, due back or being cleaned.
+Users: partyBus.
+
+Screens:
+- bookings — calendar — pattern: calendar
+- bus fleet — document view — has: `universal.composed.fleetStatusBoard`
+
+Models: uses `industry.hospitality.reservation`; missing `booking`, `bus`.
+
+### +bagCheck
+Bags tagged in and out at the counter and those held overnight.
+Users: luggageStorage.
+
+Screens:
+- bag check — mobile task — pattern: mobile task
+- bags held — list report — pattern: list report
+
+Models: uses `industry.retail.pointOfSale`; missing `bag`, `tag`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer
