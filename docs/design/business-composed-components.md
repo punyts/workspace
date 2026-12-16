@@ -347,11 +347,37 @@ family pedigree, a lesion map, a pinball floor, dog park yards, petting barns, o
 bar, a houseboat dock, a brow map and the maps of their routes, sites, plots, tours, easements and patrol zones. The
 catalog again has no missing screen.
 
+Asked for on 2026-12-15: "Take stock, figure out what can be reused, update our current research, then do the next
+100". The stock-take is in [screens.md](../research/screens.md), "Reuse of the composed parts": of the 1,673 parts, 1,498
+filled one catalog screen, and none of the 936 written for the fifth to tenth hundreds filled a second. From this round
+on a trade's screens are filled reuse first: a pattern for a screen of the trade's own records, an existing part with
+its labels and values changed where one does the job, and a new part only where none does, written for the job rather
+than the trade. An eleventh hundred businesses are added that way: farms and makers (crickets, snails, ducks, tilapia,
+caviar, seaweed, birch syrup, saffron, moss, quinoa, wasabi, peat, a gravel pit, brooms, mead, shingles), builders
+(terrazzo, plaster, ponds, pile driving), shops, transport and wholesale (beekeeping and homebrew supplies, model
+trains, records, surf, koi, pianos, bottled water, roofing, lab supplies, hay, road salt, milk, grain and flatbed
+hauling, pet transport, a river cruise, wheelchair vans, pedicabs, airboats), media, professionals and labs (dubbing,
+maps, probate and heir research, arbitration, skip tracing, polygraphs, art appraisal, questioned documents, weather
+forecasting, credentialing, gem, coin and card grading, crash reconstruction, fire investigation, marine and cargo
+surveys, livestock and travel insurance, average adjusting), services, schools and care (goose patrol, acting,
+boating and hunter education, an outdoor school, a family safety shelter, a methadone clinic, sedation dentistry,
+scoliosis, bariatrics, cryotherapy, an oxygen bar, a bathhouse, eye, tissue and sperm banks, toxicology and pathology
+labs, organ procurement) and recreation (estate sales, convention services, a speedway, motocross and BMX tracks, a
+demolition derby, a wedding chapel, lawn bowls, fencing, judo, boxing, a yoga retreat, yurts, a hot spring, a tea
+house, a hookah lounge, a piano bar, key cutting, shoe shines, umbrella repair). Their US establishment counts were not
+looked up. Of their 200 screens 97 are patterns, 87 are filled by 77 existing parts, and 16 needed new parts: a
+terrazzo floor, a pond liner plan, a pile plan and driving record, a flatbed securement plan, a river boat's cabin
+deck, a signed expert report (which also fills the document examiner's, marine and cargo surveyors' and pathology
+lab's reports), a gem grading report, a crash scene diagram, the speed from a skid, a site forecast, a cornea
+evaluation, a spine curve with its Cobb angle, a BMX track, a fencing pool sheet and a master key chart. The key cutter then took the locksmith's `+keySystems` app whole instead of its own two screens, and
+that app's key hierarchy screen now uses `masterKeyChart`. The catalog
+again has no missing screen.
+
 The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name these parts instead of planned
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, and the tenth hundred's to 197 more. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, the tenth hundred's to 197 more, and the eleventh hundred's, reusing 77 parts, to 16 more. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -2008,6 +2034,22 @@ using those apps gains them.
 | `easementMonitoring` | monitoring visit | the parcel, the walk, what was seen against the terms, and photos |
 | `civilProcessPapers` | civil papers | each summons, eviction or order to serve with the deadline, the deputy and the attempts |
 | `sheriffPatrolZones` | patrol zones | the county split by the highways, each zone's deputy on shift and open calls |
+| `terrazzoFloor` | floor pattern | the divider strips, each field filled by its mix, with square feet per mix and strip length |
+| `pondLinerPlan` | pond plan | the planting shelf and deep zone, the liner size from the depths and the gallons |
+| `pilePlan` | pile plan | the building footprint on its grid, each numbered pile driven, short and needing a splice, or to drive |
+| `pileDrivingLog` | driving record | blows per foot by depth, the hammer, the set over the last blows and where refusal was met |
+| `securementPlan` | securement plan | the cargo, each chain or strap with its working load limit, against the tie-down rules |
+| `cabinDeckPlan` | cabin plan | cabins down both sides by number and category, booked, held or free for a sailing |
+| `expertReport` | appraisal report | client and subject, scope, numbered findings, exhibits, opinion and limits |
+| `gemGradingReport` | grading report | carat, measurements, colour, clarity and cut, with the stone plotted from the top and side |
+| `crashSceneDiagram` | scene diagram | paths before and after, skids, point of impact and rest positions to scale |
+| `skidSpeed` | speed from skid | skid length, the surface's drag factor and braking efficiency give the minimum speed in mph |
+| `siteForecast` | site forecast | temperature, wind and rain chance by hour, with hours that break its limits |
+| `corneaEvaluation` | tissue evaluation | cell density, slit lamp by layer, defects drawn, graft suitability and expiry |
+| `spineCurve` | spine drawing | A scoliosis spine from T1 to L5 with the end vertebrae marked and the Cobb angle drawn, and the curve and brace by visit |
+| `bmxTrackMap` | track map | the start hill and gate, straights with their jumps, numbered berms and the finish |
+| `roundRobinPool` | pool sheet | each bout in a matrix with wins marked V, and every fencer's victories, touches, indicator, place |
+| `masterKeyChart` | master key hierarchy (the locksmith's and key cutter's `+keySystems`) | grand master, masters per building and change keys per door, with keys issued |
 
 The resort had no row: it is `resort` under Lodging, with the hotel's apps and the spa, golf, rentals and the new
 `+resortActivities` (an activity schedule, booking, the guest's itinerary, the spot map and charges to the room).
@@ -2026,10 +2068,10 @@ knows.
 A table column's `total` is shown on group rows only, so the parts' totals appear when an app groups the table.
 
 ## As built
-- `stateui-mcp/scripts/library/composed/`: the 1664 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
-  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, 12 for the auto repair shop, bakery and accountant, 4 for the dry cleaner, 12 for the machine shop, airport desk, home health, mine and courier, 64 for the hundred businesses, 161 for the second hundred, 118 for the hundred new businesses, 140 for the third hundred, 126 for the fourth hundred, 141 for the fifth hundred, 150 for the sixth hundred, 134 for the seventh hundred, 129 for the eighth hundred, 185 for the ninth hundred, and 197 for the tenth hundred); `scripts/library/screens.mjs`: the
+- `stateui-mcp/scripts/library/composed/`: the 1689 `*.composed.json` files (13, then 50 for single businesses, 9 for the dental office, 6 for the
+  veterinary clinic, 11 for the farms, vending operator and uniform service, 2 for the plumber and daycare, 12 for the auto repair shop, bakery and accountant, 4 for the dry cleaner, 12 for the machine shop, airport desk, home health, mine and courier, 64 for the hundred businesses, 161 for the second hundred, 118 for the hundred new businesses, 140 for the third hundred, 126 for the fourth hundred, 141 for the fifth hundred, 150 for the sixth hundred, 134 for the seventh hundred, 129 for the eighth hundred, 185 for the ninth hundred, 197 for the tenth hundred, and 16 for the eleventh hundred); `scripts/library/screens.mjs`: the
   bundle's summary.
-- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.22.0):
+- `statenet/seed/4/component/universal.composed.*.json` and `seed/4/bundle/universal.composed.bundle.json` (1.23.0):
   `npm run library:build -w @punyts/stateui-mcp` writes them.
 - `bin/catalog.mjs`: `TYPE_COMPONENTS` names the parts; `docs/research/catalog.json` has no planned component left.
 - `docs/research/catalog-*.md`: the screens these parts fill name them; the `resort` row and `+resortActivities`;
@@ -2042,7 +2084,7 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
   screen, and the shared DESK app has none. Nor have the hundred businesses of the last ask: `customAgServices`, `commercialFishing`, `roofer`, `specialtyTrade`, `printShop`, `gasUtility`, `coffeeRoaster`, `restorationContractor`, `poolBuilder`, `equestrianCenter`, `eventPlanner`, `sportsInstruction`, `martialArtsSchool`, `danceStudio`, `familyEntertainmentCenter`, `movieTheater`, `minorLeagueTeam`, `theaterCompany`, `museum`, `zooAquarium`, `summerCamp`, `foodBank`, `creditCounseling`, `religiousCongregation`, `smallCharity`, `publicLibrary`, `volunteerFireDepartment`, `animalShelter`, `eventOrganizer`, `barNightclub`, `musicVenue`, `membershipAssociation`, `homelessShelter`, `socialServices`, `privateCollege`, `privateSchool`, `vocationalSchool`, `amusementPark`, `agritourismFarm`, `skiResort`, `wellDriller`, `millworkShop`, `hardwareStore`, `gardenCenter`, `electronicsStore`, `importExportTrader`, `limoAndCharter`, `tireShop`, `boatCharter`, `softwareCompany`, `publisher`, `photoStudio`, `communityLender`, `architectureFirm`, `engineeringFirm`, `interiorDesigner`, `homeInspector`, `managementConsultancy`, `executiveSearch`, `marketingAgency`, `freelanceDesigner`, `webAgency`, `translationAgency`, `holdingCompany`, `fundManager`, `realEstateDeveloper`, `foodHall`, `marketResearchFirm`, `appraisalFirm`, `notarySigningAgency`, `courtReportingFirm`, `securityGuard`, `documentShredding`, `recordsStorage`, `musicLessons`, `equipmentRental`, `carRental`, `doctorOffice`, `therapyPractice`, `mentalHealthPractice`, `urgentCare`, `ambulance`, `medSpa`, `ambulatorySurgery`, `hearingClinic`, `auctionHouse`, `bailBonds`, `tattooStudio`, `dogWalkerPetSitter`, `funeralHome`, `carWash`, `parkingOperator`, `cemetery`, `politicalCampaign`, `creatorBusiness`, `petCrematory`, `workingBand`, `sportsClub`, `parksDepartment`, `bowlingCenter`. Nor have the second hundred: `vineyardWinery`, `oilGasOperator`, `electricCoop`, `cablingContractor`, `fireProtection`, `landDeveloper`, `foodManufacturer`, `brewery`, `craftDistillery`, `apparelMaker`, `electronicsMaker`, `dentalLab`, `productManufacturer`, `contractAssembler`, `machineryBuilder`, `panelBuilder`, `specialtyVehicleBuilder`, `plasticsMolder`, `foundry`, `countertopFabricator`, `sawmill`, `smallBatchMaker`, `supplementMaker`, `beverageBottler`, `dmeSupplier`, `lumberYard`, `onlineStore`, `steelServiceCenter`, `buildingMaterialsDistributor`, `itReseller`, `truckingCompany`, `ferryOperator`, `nemtProvider`, `marketplaceOperator`, `subscriptionBox`, `itServicesMsp`, `radioStation`, `mediaProducer`, `internetServiceProvider`, `dataCenterHost`, `regionalCarrier`, `insuranceAgency`, `pawnShop`, `propertyManager`, `landlord`, `franchisor`, `selfStorage`, `coworkingSpace`, `lawFirm`, `titleCompany`, `chipDesignFirm`, `podcastNetwork`, `immigrationPractice`, `droneServices`, `ipLawFirm`, `cleaningService`, `landscaping`, `pestControl`, `poolService`, `alarmCompany`, `collectionAgency`, `contractPackager`, `substanceUseTreatment`, `medicalLab`, `assistedLiving`, `nursingHome`, `adultDayCare`, `treeService`, `acupunctureClinic`, `fertilityClinic`, `regenAgNonprofit`, `mixedFarm`, `dairyFarm`, `poultryFarm`, `greenhouseNursery`, `logging`, `waterUtility`, `solarInstaller`, `electrician`, `homeBuilder`, `remodeler`, `aquacultureFarm`, `groceryStore`, `convenienceStore`, `jewelryStore`, `furnitureStore`, `petStore`, `sportingGoods`, `movingCompany`, `towingCompany`, `marina`, `bridalShop`, `artGallery`, `financialAdviser`, `mortgageBroker`, `staffingAgency`, `travelAgency`, `optometrist`, `chiropractor`, `fullServiceRestaurant`; no screen of the catalog is missing.
 - `docs/research/catalog-sectors-*.md`: the hundred new businesses' rows and their industry apps (`+treeLots` to
   `+lodgeHall`), written by a scratch generator; `bin/catalog.mjs` `VERTICALS` places them, with a new
-  "Aircraft maintenance" vertical for the repair station. `docs/research/catalog.json`: 1218 businesses, no missing screen.
+  "Aircraft maintenance" vertical for the repair station. `docs/research/catalog.json`: 1318 businesses, no missing screen.
 - `docs/research/catalog-sectors-*.md`: the third hundred's rows and their industry apps (`+orchardRows` to
   `+gardenPlots`); `bin/catalog.mjs` `VERTICALS` places them. Stat values in 76 parts, older ones among them, were
   text such as "60,500" or "$3.87", which the stat shows as a dash; they are now numbers with `format`, `currency`,
@@ -2061,6 +2103,9 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
   `+vitalCertificates`); `bin/catalog.mjs` `VERTICALS` places them.
 - `docs/research/catalog-sectors-*.md`: the tenth hundred's rows and their industry apps (`+quailFlock` to
   `+sheriffCivil`); `bin/catalog.mjs` `VERTICALS` places them.
+- `docs/research/catalog-sectors-*.md`: the eleventh hundred's rows and their industry apps, 87 of whose screens name
+  existing parts; `bin/catalog.mjs` `VERTICALS` places them. `docs/research/screens.md`, "Reuse of the composed parts":
+  the stock-take and the reuse-first rules.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
 - Tests: stateui-mcp `test/library.test.ts`, `test/libraryTake.test.ts`, `test/libraryTools.test.ts`; statenet
@@ -2072,3 +2117,5 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
 - Each part's purposes are unique across components and composed parts, as search needs.
 - No integer-like keys in a part's children, columns, options or items.
 - Texts are English in the part; other languages come through `locale` parts.
+- Reuse first: a screen of the trade's own records is a pattern, and a screen an existing part serves with its labels
+  and values changed names that part. A new part is written only where none serves, and for the job, not the trade.

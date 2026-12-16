@@ -263,6 +263,26 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | mohsSurgery | Skin cancer surgery practice | 621111 | smallBusiness | FIN BOOK +mohsCases | `common.party` | stage, margin | P1 | not looked up | 3 |
 | equipmentLoanCloset | Medical equipment loan closet | 624120 | nonProfit | INV PEOPLE +equipmentLoans | `common.asset`, `common.party` | loan, return | P0 | not looked up | 3 |
 | travelNurseAgency | Travel nurse agency | 561320 | smallBusiness | FIN PEOPLE CRM DOCS +nurseAssignments | `common.party`, `common.compliance` | assignment, credential | P1 | not looked up | 3 |
+| goosePatrol | Goose control service | 561710 | soleProprietor smallBusiness | FIN CRM FIELD +gooseSites | `business.work`, `common.place` | site, visit | P0 | not looked up | 3 |
+| actingSchool | Acting school | 611610 | smallBusiness | FIN BOOK CRM PEOPLE +actingClasses | `business.appointment`, `common.party` | class, showcase | P1 | not looked up | 3 |
+| outdoorSchool | Outdoor school | 611699 | smallBusiness | FIN BOOK CRM PEOPLE DOCS +outdoorWeeks | `business.event`, `common.party` | group, trip | P1 | not looked up | 3 |
+| familySafetyShelter | Family violence shelter | 624221 | nonProfit | FIN PEOPLE DOCS +safeHouse | `common.party`, `common.compliance` | resident, advocacy | P1 | not looked up | 3 |
+| methadoneClinic | Opioid treatment program | 621420 | smallBusiness | FIN BOOK PEOPLE DOCS +doseWindow | `common.party`, `common.compliance` | dose, take-home | P1 | not looked up | 3 |
+| cryotherapy | Cryotherapy studio | 812199 | soleProprietor smallBusiness | FIN BOOK POS CRM +cryoSessions | `business.appointment`, `common.party` | session, chamber | P0 | not looked up | 3 |
+| credentialing | Provider credentialing service | 561110 | smallBusiness | FIN CRM DOCS +credentialing | `common.party`, `common.compliance` | provider, payer | P1 | not looked up | 3 |
+| boatingSafety | Boating safety course | 611699 | soleProprietor smallBusiness | FIN BOOK CRM +boaterClasses | `business.event`, `common.party` | class, card | P0 | not looked up | 3 |
+| hunterEducation | Hunter education course | 611699 | nonProfit | FIN BOOK CRM DOCS +hunterEd | `business.event`, `common.party` | class, field day | P0 | not looked up | 3 |
+| bariatricClinic | Bariatric clinic | 621111 | smallBusiness | FIN BOOK CRM DOCS +weightPathway | `business.appointment`, `common.party` | weigh-in, pathway | P1 | not looked up | 3 |
+| sleepDentist | Dental sleep medicine practice | 621210 | smallBusiness | FIN BOOK CRM DOCS +sleepAppliances | `business.appointment`, `common.party` | appliance, titration | P1 | not looked up | 3 |
+| eyeBank | Eye bank | 621991 | nonProfit | FIN DOCS PEOPLE +corneaTissue | `common.compliance`, `business.inventory` | tissue, surgeon | P1 | not looked up | 3 |
+| tissueBank | Tissue bank | 621991 | nonProfit | FIN INV DOCS +graftStock | `common.compliance`, `business.inventory` | graft, lot | P1 | not looked up | 3 |
+| spermBank | Sperm bank | 621991 | smallBusiness | FIN INV CRM DOCS +donorVials | `common.party`, `business.inventory` | donor, vial | P1 | not looked up | 3 |
+| toxicologyLab | Toxicology lab | 621511 | smallBusiness | FIN CRM DOCS +toxSpecimens | `business.work`, `common.compliance` | specimen, panel | P1 | not looked up | 3 |
+| pathologyLab | Pathology lab | 621511 | smallBusiness | FIN CRM DOCS +pathCases | `business.work`, `common.compliance` | case, slide | P1 | not looked up | 3 |
+| scoliosisClinic | Scoliosis bracing clinic | 621340 | smallBusiness | FIN BOOK DOCS +spineCurves | `business.appointment`, `common.party` | curve, brace | P1 | not looked up | 3 |
+| conventionServices | Convention services contractor | 561920 | smallBusiness | FIN CRM PEOPLE DOCS +showFloor | `business.event`, `business.order` | booth, order | P1 | not looked up | 3 |
+| estateSaleCompany | Estate sale company | 561990 | smallBusiness | FIN POS CRM +estateSales | `business.event`, `business.inventory` | item, sale | P1 | not looked up | 3 |
+| organProcurement | Organ procurement organization | 621991 | nonProfit | FIN PEOPLE DOCS +donorReferrals | `common.compliance`, `common.party` | referral, match | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -2043,8 +2063,8 @@ Models: `business.fieldService`, `common.consent`; missing *lockoutCall*, *owner
 ### +keySystems
 Master key systems for buildings: the key hierarchy from grand master to change keys, doors and cylinders by building,
 keys issued to people with signatures, restricted keyways and who may order copies, and rekeys when a key is lost.
-Users: `locksmith`.
-- master key hierarchy — hierarchy view — has: `universal.hierarchy.tree`
+Users: `locksmith`, `keyCutter`.
+- master key hierarchy — hierarchy view — has: `universal.composed.masterKeyChart`
 - doors and cylinders by building — list report — pattern: list report
 - keys issued with signatures — list report — pattern: list report
 - authorized signers for restricted keys — object page — pattern: object page
@@ -4867,6 +4887,206 @@ Screens:
 - credentials — worklist — has: `universal.composed.nurseCredentials`
 
 Models: uses `common.party`; missing `assignment`, `credential`.
+
+### +gooseSites
+Client sites with the geese counted on each visit.
+Users: goosePatrol.
+
+Screens:
+- site map — map view — pattern: map view
+- visit log — mobile task — has: `universal.composed.birdSiteVisits`
+
+Models: uses `business.work`; missing `site`, `visit`.
+
+### +actingClasses
+Classes by level and the showcase scenes cast.
+Users: actingSchool.
+
+Screens:
+- class schedule — calendar — pattern: calendar
+- showcase casting — list report — has: `universal.composed.rehearsalCalls`
+
+Models: uses `business.appointment`; missing `class`, `showcase`.
+
+### +outdoorWeeks
+School groups by week and the trail groups with ratios.
+Users: outdoorSchool.
+
+Screens:
+- week groups — calendar — pattern: calendar
+- trail groups — list report — has: `universal.composed.programRoster`
+
+Models: uses `business.event`; missing `group`, `trip`.
+
+### +safeHouse
+Beds by room and the advocacy work with each resident.
+Users: familySafetyShelter.
+
+Screens:
+- bed board — document view — has: `universal.composed.shelterBeds`
+- advocacy log — list report — pattern: list report
+
+Models: uses `common.party`; missing `resident`, `advocacy`.
+
+### +doseWindow
+The dosing window by patient and the take-home bottles.
+Users: methadoneClinic.
+
+Screens:
+- dosing window — worklist — pattern: worklist
+- take-homes — list report — pattern: list report
+
+Models: uses `common.party`; missing `dose`, `take-home`.
+
+### +cryoSessions
+Chamber sessions by time with the waivers on file.
+Users: cryotherapy.
+
+Screens:
+- chamber schedule — calendar — has: `universal.composed.floatRoomSessions`
+- waivers — list report — pattern: list report
+
+Models: uses `business.appointment`; missing `session`, `chamber`.
+
+### +credentialing
+Providers by payer enrollment and the licences expiring.
+Users: credentialing.
+
+Screens:
+- enrollments — kanban — pattern: kanban
+- expiring credentials — list report — has: `universal.composed.interpreterCerts`
+
+Models: uses `common.compliance`; missing `provider`, `payer`.
+
+### +boaterClasses
+Classes by date and the boater cards issued after the exam.
+Users: boatingSafety.
+
+Screens:
+- class roster — list report — has: `universal.composed.qualificationScores`
+- class dates — calendar — pattern: calendar
+
+Models: uses `business.event`; missing `class`, `card`.
+
+### +hunterEd
+Classes with the field day and the certificates issued.
+Users: hunterEducation.
+
+Screens:
+- field day — checklist — has: `universal.composed.groomSkillSignoffs`
+- certificates — list report — pattern: list report
+
+Models: uses `business.event`; missing `class`, `field`, `day`.
+
+### +weightPathway
+Weigh-ins against the goal and the steps before surgery.
+Users: bariatricClinic.
+
+Screens:
+- weight loss chart — analytical list — has: `universal.composed.bodyComposition`
+- surgery pathway — checklist — pattern: checklist
+
+Models: uses `business.appointment`; missing `weigh-in`, `pathway`.
+
+### +sleepAppliances
+Oral appliances by patient and the titration steps.
+Users: sleepDentist.
+
+Screens:
+- titration log — analytical list — pattern: analytical list
+- appliance orders — kanban — pattern: kanban
+
+Models: uses `business.appointment`; missing `appliance`, `titration`.
+
+### +corneaTissue
+Corneas recovered with their evaluation and the surgeon they go to.
+Users: eyeBank.
+
+Screens:
+- tissue evaluation — document view — has: `universal.composed.corneaEvaluation`
+- tissue placement — worklist — pattern: worklist
+
+Models: uses `business.inventory`; missing `tissue`, `surgeon`.
+
+### +graftStock
+Grafts by type and lot with storage and expiry.
+Users: tissueBank.
+
+Screens:
+- graft stock — list report — pattern: list report
+- donor file — document view — pattern: document view
+
+Models: uses `business.inventory`; missing `graft`, `lot`.
+
+### +donorVials
+Donor profiles and the vials in tanks by position.
+Users: spermBank.
+
+Screens:
+- tank map — document view — has: `universal.composed.dewarMap`
+- donor profiles — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `donor`, `vial`.
+
+### +toxSpecimens
+Specimens by panel with chain of custody and results.
+Users: toxicologyLab.
+
+Screens:
+- specimen log — worklist — has: `universal.composed.specimenAccession`
+- result report — document view — has: `universal.composed.analyteResults`
+
+Models: uses `business.work`; missing `specimen`, `panel`.
+
+### +pathCases
+Cases by block and slide and the signed diagnosis.
+Users: pathologyLab.
+
+Screens:
+- case tracking — worklist — has: `universal.composed.biopsyLog`
+- diagnosis report — document view — has: `universal.composed.expertReport`
+
+Models: uses `business.work`; missing `case`, `slide`.
+
+### +spineCurves
+Curve angles over visits and the brace wear hours.
+Users: scoliosisClinic.
+
+Screens:
+- curve chart — analytical list — has: `universal.composed.rangeOfMotion`
+- spine drawing — document view — has: `universal.composed.spineCurve`
+
+Models: uses `business.appointment`; missing `curve`, `brace`.
+
+### +showFloor
+The show floor of booths and the exhibitor orders.
+Users: conventionServices.
+
+Screens:
+- floor plan — document view — has: `universal.composed.spotMap`
+- exhibitor orders — list report — pattern: list report
+
+Models: uses `business.event`; missing `booth`, `order`.
+
+### +estateSales
+Items tagged by room and the sale days with the take.
+Users: estateSaleCompany.
+
+Screens:
+- item tags — list report — pattern: list report
+- sale settlement — document view — has: `universal.composed.consignorPayouts`
+
+Models: uses `business.event`; missing `item`, `sale`.
+
+### +donorReferrals
+Donor referrals by hospital and the organs placed.
+Users: organProcurement.
+
+Screens:
+- referrals — worklist — pattern: worklist
+- organ placement — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `referral`, `match`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

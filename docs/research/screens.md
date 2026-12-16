@@ -1,6 +1,6 @@
 # Screen types for business apps
 
-Status: research (2026-12-12).
+Status: research (2026-12-12; reuse of the composed parts 2026-12-15).
 
 This note catalogs the screen types that business apps use, drawn from the design systems that publish page types or
 floorplans: SAP Fiori, Salesforce Lightning, Shopify Polaris, Microsoft Dynamics 365 (model-driven forms and the
@@ -390,6 +390,84 @@ Ordered by how many screen types use them. "Nearly" names the existing component
 Already present and sufficient: kanban with WIP limits (`board` `limit`), master-detail split (`masterDetail`),
 multi-step wizard (`wizard`), document preview (`document`), bulk action bar (`actionBar`), map, tree, QR code,
 calendar resource timeline, CSV export.
+
+## Reuse of the composed parts
+
+Stock taken on 2026-12-15, after ten rounds of a hundred businesses had added a part for nearly every trade screen of
+the catalog ([business-composed-components.md](../design/business-composed-components.md)). The library then held
+1,673 composed parts (`stateui-mcp/scripts/library/composed`), and the catalog 7,447 screen entries: 3,190 filled by a
+screen pattern, 1,959 by a composed part and 2,296 by the library's subject screens (`common.agreement.signaturePanel`,
+`business.pricing.priceListGrid` and the like).
+
+How often a part fills a catalog screen:
+
+| Screens a part fills | Parts |
+|---|---|
+| none | 39 |
+| one | 1,498 (90%) |
+| two | 82 |
+| three or four | 37 |
+| five or more | 17 |
+
+- The parts used five or more times are the general workflows written first: `wizard` (57 screens), `driverRoute`
+  (22), `resourceDay` (15), `idCheck`, `custodyScan`, `batchRecord`, `conditionReport`, `roomGrid`,
+  `shiftRoster`, `visitProof`, `agreementDocument`, `assetCheckout`, `dealerOrders`, `lotTrace`,
+  `proofPins`, `scaleTicket` and `wasteManifest`. The 39 used by none are building blocks (`crudTable`,
+  `filterBar`, `kpiTile`, `posKeypad` and the like) that patterns and other parts place.
+- In the first rounds a new business was sometimes given a part that existed (11 to 14 a round). From the fifth
+  hundred on none was: every one of those 936 parts fills exactly one screen. The rounds wrote a part per trade
+  screen without searching the library first.
+- Parts almost never contain each other: only `formDialog` and `confirmDialog` are placed inside another part, and
+  no seeded app places a business part.
+
+What the parts are, by their structure (the components in the tree, and words of the summary for drawings):
+
+| Kind | Parts | Fill two or more screens |
+|---|---|---|
+| list or worklist: a table with stats, a filter or badges | 694 | 63 |
+| entry with a list | 126 | 15 |
+| chart | 115 | 4 |
+| document on a page | 108 | 11 |
+| entry form | 71 | 11 |
+| calendar or timeline | 64 | 4 |
+| checklist | 56 | 4 |
+| board | 39 | 2 |
+| drawing: site map or route | 118 | 4 |
+| drawing: grid of places (pens, racks, slips, stalls, units) | 85 | 2 |
+| drawing: dimensioned drawing (sections, elevations) | 51 | 2 |
+| drawing: body chart | 47 | 4 |
+| drawing: floor plan | 25 | 0 |
+| drawing: other | 35 | 3 |
+| other | 39 | 7 |
+
+- 694 parts, 41%, are a table with a row of stats and perhaps a filter or badges: 178 are exactly stats and a table,
+  92 badges and a table, 84 a table alone. The `list report`, `worklist` and `analytical list` patterns give that
+  shape from the model's fields; the part adds only made-up rows and the trade's column names.
+- The 361 drawings are where a part does what no pattern can. Within them the same jobs recur under different
+  trades: a route with its stops in order, a map of bookable spots (slips, sites, cabins, booths), rows of beds or
+  trees on a block plan, a table map, a dimensioned section.
+- Grouping parts of one kind whose summaries mean nearly the same (all-MiniLM-L6-v2, the library search's model,
+  cosine 0.55 or more) gives 57 groups of 3 to 8 parts, 204 parts in all. Among them: 8 inspection reports with
+  deficiencies, 6 maps of rentable spots, 5 pickup routes, 5 parcel maps, 5 fixture and selection schedules, 5 tree
+  and row grids, 5 water and chemical reading logs, 4 seat and table maps, 4 settlement documents. Each group is a
+  candidate for one part with parameters.
+
+Rules for adding a trade's screens, applied from the eleventh hundred on:
+
+1. A screen that lists, schedules, boards or edits the trade's own records is a pattern screen: `list report`,
+   `worklist`, `analytical list`, `calendar`, `kanban`, `checklist`, `transaction entry`, `create and edit
+   form`, `map` for records with a location. Its columns and fields come from the model, not from a part.
+2. Otherwise search the library for the job (`ui_parts_search` with library true, or the same model over the
+   folder) and take a part whose structure and fields serve the screen with its labels and values changed: a
+   curling scoreboard by end serves lawn bowls, a float spa's rooms by session serve a cryotherapy chamber.
+3. Write a new part only where nothing serves: a drawing of the trade's own object, a calculation the trade does, a
+   report whose sections no part has. Write it for the job, not the trade, when other trades do the same job (one
+   `expertReport` for appraisers, examiners, surveyors and pathologists).
+
+The eleventh hundred, chosen and described before searching, came to 200 trade screens: 97 on patterns (49%), 87 on 77
+existing parts (43%), and 16 on new parts (8%), one of which (`expertReport`) fills four more of the 87. The ten rounds
+before had written a new part for 95% to 99% of their trade screens. The key cutter then took the locksmith's `+keySystems` app whole instead of its own two screens, and
+that app's key hierarchy screen now uses `masterKeyChart`.
 
 ## Pattern gaps
 

@@ -263,6 +263,26 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | exportCrating | Export crating service | 488991 | smallBusiness | FIN PEOPLE CRM +crateBuilds | `business.order` | crate, quote | P1 | not looked up | 3 |
 | heatingOilDealer | Heating oil dealer | 457210 | smallBusiness | FIN PEOPLE CRM +oilDeliveries | `business.order`, `common.place` | degree day, route | P1 | not looked up | 3 |
 | mailboxStore | Mailbox and shipping store | 492110 | soleProprietor smallBusiness | FIN POS CRM +mailboxes | `business.order`, `common.party` | box, package | P0 | not looked up | 3 |
+| beekeepingSupply | Beekeeping supply store | 459999 | soleProprietor smallBusiness | FIN INV POS CRM +beePackages | `business.product`, `business.order` | package, order | P1 | not looked up | 3 |
+| homebrewSupply | Homebrew supply store | 459999 | soleProprietor smallBusiness | FIN INV POS CRM +brewKits | `business.product`, `business.order` | grain, recipe | P0 | not looked up | 3 |
+| modelTrainShop | Model train shop | 459120 | soleProprietor smallBusiness | FIN INV POS CRM +trainShop | `business.product`, `business.order` | scale, reservation | P0 | not looked up | 3 |
+| recordStore | Record store | 459999 | soleProprietor smallBusiness | FIN INV POS CRM +recordBins | `business.product`, `business.inventory` | grade, buy | P0 | not looked up | 3 |
+| pianoDealer | Piano dealer | 459140 | smallBusiness | FIN INV POS CRM +pianoFloor | `business.product`, `business.order` | piano, rental | P1 | not looked up | 3 |
+| surfShop | Surf shop | 459110 | soleProprietor smallBusiness | FIN INV POS BOOK +surfShop | `business.product`, `business.appointment` | board, lesson | P0 | not looked up | 3 |
+| roofingDistributor | Roofing distributor | 423330 | smallBusiness | FIN INV CRM +roofDrops | `business.order`, `business.inventory` | drop, bundle | P1 | not looked up | 3 |
+| labSupply | Laboratory supply distributor | 423490 | smallBusiness | FIN INV CRM DOCS +labSupply | `business.order`, `business.inventory`, `common.compliance` | lot, cold chain | P1 | not looked up | 3 |
+| milkHauler | Milk hauler | 484220 | smallBusiness | FIN ASSET PEOPLE DOCS +milkRoute | `business.order`, `common.compliance` | pickup, sample | P1 | not looked up | 3 |
+| grainHauler | Grain hauler | 484220 | smallBusiness | FIN ASSET PEOPLE +grainLoads | `business.order` | load, elevator | P1 | not looked up | 3 |
+| petTransport | Pet transport service | 485991 | soleProprietor smallBusiness | FIN CRM BOOK DOCS +petTrips | `business.order`, `common.party` | trip, pet | P0 | not looked up | 3 |
+| flatbedCarrier | Flatbed carrier | 484121 | smallBusiness | FIN ASSET PEOPLE DOCS +flatbedSecurement | `business.order`, `common.compliance` | load, securement | P1 | not looked up | 3 |
+| riverCruise | River cruise operator | 483212 | smallBusiness | FIN BOOK CRM PEOPLE +riverSailings | `business.event`, `business.order` | sailing, cabin | P1 | not looked up | 3 |
+| hayBroker | Hay broker | 424910 | soleProprietor smallBusiness | FIN INV CRM +hayLots | `business.order`, `business.product` | lot, test | P0 | not looked up | 3 |
+| roadSaltDealer | Road salt dealer | 424690 | smallBusiness | FIN INV CRM +saltPiles | `business.order`, `business.inventory` | pile, storm order | P1 | not looked up | 3 |
+| waterDelivery | Bottled water delivery | 424490 | smallBusiness | FIN INV CRM PEOPLE +waterRoute | `business.order`, `common.party` | bottle, deposit | P1 | not looked up | 3 |
+| koiPondStore | Koi and pond store | 459910 | soleProprietor smallBusiness | FIN INV POS CRM +koiTanks | `business.product`, `business.inventory` | fish, tank | P0 | not looked up | 3 |
+| wheelchairVan | Wheelchair van transport | 485991 | smallBusiness | FIN BOOK PEOPLE DOCS +mobilityRides | `business.appointment`, `common.party` | ride, rider | P1 | not looked up | 3 |
+| pedicab | Pedicab company | 487110 | soleProprietor smallBusiness | FIN PEOPLE POS +pedicabs | `business.order`, `common.asset` | cab, shift | P0 | not looked up | 3 |
+| airboatTours | Airboat tour operator | 487210 | smallBusiness | FIN BOOK POS PEOPLE +airboatTours | `business.event`, `business.appointment` | tour, seat | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4778,6 +4798,206 @@ Screens:
 - package log — list report — has: `universal.composed.packageHoldLog`
 
 Models: uses `common.party`; missing `box`, `package`.
+
+### +beePackages
+Package bees and nucs reserved for spring pickup.
+Users: beekeepingSupply.
+
+Screens:
+- package reservations — list report — pattern: list report
+- pickup day — mobile task — has: `universal.composed.pickupSchedule`
+
+Models: uses `business.order`; missing `package`, `order`.
+
+### +brewKits
+Grain milled to a recipe and the kits built for customers.
+Users: homebrewSupply.
+
+Screens:
+- recipe grain bill — transaction entry — has: `universal.composed.batchRecord`
+- kit orders — worklist — pattern: worklist
+
+Models: uses `business.order`; missing `grain`, `recipe`.
+
+### +trainShop
+Stock by scale and maker and the preorders customers hold.
+Users: modelTrainShop.
+
+Screens:
+- stock by scale — analytical list — pattern: analytical list
+- preorders — list report — pattern: list report
+
+Models: uses `business.order`; missing `scale`, `reservation`.
+
+### +recordBins
+Used records bought by grade and the bins they go into.
+Users: recordStore.
+
+Screens:
+- used buys — transaction entry — has: `universal.composed.buylist`
+- bin stock — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `grade`, `buy`.
+
+### +pianoFloor
+Pianos on the floor and the rent-to-own contracts.
+Users: pianoDealer.
+
+Screens:
+- showroom floor — document view — has: `universal.composed.roomStaging`
+- rent-to-own — list report — has: `universal.composed.rtoPaymentsDue`
+
+Models: uses `business.order`; missing `piano`, `rental`.
+
+### +surfShop
+Rental boards out and the lessons booked by tide.
+Users: surfShop.
+
+Screens:
+- board rentals — worklist — has: `universal.composed.rentalFleetBoard`
+- lesson schedule — calendar — pattern: calendar
+
+Models: uses `business.appointment`; missing `board`, `lesson`.
+
+### +roofDrops
+Rooftop deliveries by job and the bundles landed on each roof.
+Users: roofingDistributor.
+
+Screens:
+- rooftop drops — calendar — pattern: calendar
+- bundle count — mobile task — pattern: mobile task
+
+Models: uses `business.order`; missing `drop`, `bundle`.
+
+### +labSupply
+Reagents by lot and expiry and cold-chain shipments.
+Users: labSupply.
+
+Screens:
+- reagent lots — list report — has: `universal.composed.bestByLots`
+- cold shipments — worklist — pattern: worklist
+
+Models: uses `business.inventory`; missing `lot`, `cold`, `chain`.
+
+### +milkRoute
+The farm pickup route with tank readings and samples.
+Users: milkHauler.
+
+Screens:
+- farm route — map view — has: `universal.composed.bookmobileStops`
+- tank pickup — mobile task — has: `universal.composed.custodyScan`
+
+Models: uses `business.order`; missing `pickup`, `sample`.
+
+### +grainLoads
+Loads from farm bins to elevators with the scale tickets.
+Users: grainHauler.
+
+Screens:
+- load board — list report — pattern: list report
+- settlement — document view — has: `universal.composed.grainSettlement`
+
+Models: uses `business.order`; missing `load`, `elevator`.
+
+### +petTrips
+Trips by route with the pets aboard and their papers.
+Users: petTransport.
+
+Screens:
+- trip manifest — list report — pattern: list report
+- trip route — map view — has: `universal.composed.horseHaulStops`
+
+Models: uses `business.order`; missing `trip`, `pet`.
+
+### +flatbedSecurement
+Loads with the securement plan and tie-downs for each.
+Users: flatbedCarrier.
+
+Screens:
+- securement plan — document view — has: `universal.composed.securementPlan`
+- load board — list report — pattern: list report
+
+Models: uses `business.order`; missing `load`, `securement`.
+
+### +riverSailings
+Sailings by date and the cabins booked on each deck.
+Users: riverCruise.
+
+Screens:
+- cabin plan — document view — has: `universal.composed.cabinDeckPlan`
+- sailings — calendar — pattern: calendar
+
+Models: uses `business.event`; missing `sailing`, `cabin`.
+
+### +hayLots
+Hay lots by test and the loads matched to buyers.
+Users: hayBroker.
+
+Screens:
+- hay lots — list report — has: `universal.composed.hayTests`
+- load matching — worklist — pattern: worklist
+
+Models: uses `business.order`; missing `lot`, `test`.
+
+### +saltPiles
+Salt piles by yard and the orders to load before a storm.
+Users: roadSaltDealer.
+
+Screens:
+- salt piles — analytical list — pattern: analytical list
+- storm orders — worklist — pattern: worklist
+
+Models: uses `business.order`; missing `pile`, `storm`, `order`.
+
+### +waterRoute
+Home and office stops with bottles out and deposits held.
+Users: waterDelivery.
+
+Screens:
+- delivery stops — map view — has: `universal.composed.bookmobileStops`
+- bottle deposits — list report — pattern: list report
+
+Models: uses `business.order`; missing `bottle`, `deposit`.
+
+### +koiTanks
+Koi by tank and variety with the water of each tank.
+Users: koiPondStore.
+
+Screens:
+- koi tanks — analytical list — has: `universal.composed.livestockTanks`
+- tank water — analytical list — has: `universal.composed.aquariumWater`
+
+Models: uses `business.inventory`; missing `fish`, `tank`.
+
+### +mobilityRides
+Rides by rider with the mobility needs and the day sheet.
+Users: wheelchairVan.
+
+Screens:
+- day sheet — calendar — has: `universal.composed.paratransitManifest`
+- rider needs — document view — pattern: document view
+
+Models: uses `business.appointment`; missing `ride`, `rider`.
+
+### +pedicabs
+Cabs rented to riders by shift and the fares they took.
+Users: pedicab.
+
+Screens:
+- cab checkout — worklist — has: `universal.composed.rentalFleetBoard`
+- shift fares — list report — pattern: list report
+
+Models: uses `common.asset`; missing `cab`, `shift`.
+
+### +airboatTours
+Tours by departure with seats sold and the boat and captain.
+Users: airboatTours.
+
+Screens:
+- departures — calendar — pattern: calendar
+- tour route — map view — has: `universal.composed.carriageRoute`
+
+Models: uses `business.event`; missing `tour`, `seat`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

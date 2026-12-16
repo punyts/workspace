@@ -280,6 +280,26 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | historicalSociety | Historical society | 813410 | nonProfit | FIN PEOPLE DOCS +societyCollection | `common.asset`, `common.place` | artifact, tour | P1 | not looked up | 3 |
 | landTrust | Land trust | 813312 | nonProfit | FIN DOCS PEOPLE +easements | `common.place`, `common.compliance` | easement, monitoring | P1 | not looked up | 3 |
 | sheriffOffice | Sheriff's office | 922120 | government | PEOPLE DOCS +sheriffCivil | `common.party`, `common.place` | paper, patrol | P1 | not looked up | 3 |
+| speedway | Speedway | 711212 | smallBusiness | FIN BOOK POS PEOPLE +raceNights | `business.event`, `common.party` | heat, car | P1 | not looked up | 3 |
+| motocrossTrack | Motocross track | 711219 | smallBusiness | FIN BOOK POS +motoDays | `business.event`, `common.party` | moto, rider | P1 | not looked up | 3 |
+| bmxTrack | BMX track | 711219 | nonProfit | FIN BOOK POS +bmxRaces | `business.event`, `common.party` | moto, rider | P1 | not looked up | 3 |
+| lawnBowlingClub | Lawn bowling club | 713940 | nonProfit | FIN BOOK CRM +bowlsGreen | `business.event`, `common.party` | rink, end | P0 | not looked up | 3 |
+| fencingClub | Fencing club | 713940 | smallBusiness | FIN BOOK CRM POS +fencingPools | `business.event`, `common.party` | bout, pool | P1 | not looked up | 3 |
+| judoDojo | Judo dojo | 611620 | soleProprietor smallBusiness | FIN BOOK CRM POS +judoBelts | `common.party`, `business.appointment` | belt, class | P0 | not looked up | 3 |
+| boxingGym | Boxing gym | 713940 | soleProprietor smallBusiness | FIN BOOK CRM POS +boxers | `common.party`, `business.event` | fighter, bout | P0 | not looked up | 3 |
+| yogaRetreat | Yoga retreat center | 721214 | smallBusiness | FIN BOOK CRM POS +retreats | `business.event`, `common.place` | retreat, room | P1 | not looked up | 3 |
+| yurtRental | Yurt rental | 721211 | soleProprietor smallBusiness | FIN BOOK CRM +yurtStays | `business.appointment`, `common.place` | yurt, stay | P0 | not looked up | 3 |
+| bathhouse | Bathhouse | 812199 | smallBusiness | FIN BOOK POS +bathSessions | `business.appointment` | session, pool | P1 | not looked up | 3 |
+| oxygenBar | Oxygen bar | 812199 | soleProprietor smallBusiness | FIN POS +oxygenStations | `business.appointment` | station, scent | P0 | not looked up | 3 |
+| teaHouse | Tea house | 722515 | soleProprietor smallBusiness | FIN INV POS BOOK +teaService | `business.product`, `business.appointment` | tea, service | P0 | not looked up | 3 |
+| keyCutter | Key and lock shop | 811490 | soleProprietor smallBusiness | FIN POS CRM +keySystems | `business.work`, `business.order` | key, master | P0 | not looked up | 3 |
+| hookahLounge | Hookah lounge | 722410 | soleProprietor smallBusiness | FIN INV POS +hookahTables | `business.product` | table, coal | P0 | not looked up | 3 |
+| pianoBar | Piano bar | 722410 | soleProprietor smallBusiness | FIN POS PEOPLE +pianoRequests | `business.event` | request, set | P0 | not looked up | 3 |
+| hotSpring | Hot spring resort | 721110 | smallBusiness | FIN BOOK POS PEOPLE +springPools | `business.appointment`, `common.place` | pool, soak | P1 | not looked up | 3 |
+| weddingChapel | Wedding chapel | 812990 | soleProprietor smallBusiness | FIN BOOK CRM POS +chapelCeremonies | `business.event`, `common.party` | ceremony, package | P0 | not looked up | 3 |
+| shoeShine | Shoe shine stand | 812990 | soleProprietor smallBusiness | FIN POS +shineStand | `business.work` | shine, chair | P0 | not looked up | 3 |
+| umbrellaRepair | Umbrella and luggage repair | 811430 | soleProprietor smallBusiness | FIN POS CRM +repairTickets | `business.work` | repair, ticket | P0 | not looked up | 3 |
+| demolitionDerby | Demolition derby promoter | 711310 | soleProprietor smallBusiness | FIN BOOK POS DOCS +derbyNights | `business.event`, `common.party` | heat, car | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4853,6 +4873,196 @@ Screens:
 - patrol zones — map view — has: `universal.composed.sheriffPatrolZones`
 
 Models: uses `common.place`; missing `paper`, `patrol`.
+
+### +raceNights
+Race nights with the heats lined up and the points.
+Users: speedway.
+
+Screens:
+- heat lineups — list report — has: `universal.composed.heatSchedule`
+- points standings — analytical list — has: `universal.composed.leagueStandings`
+
+Models: uses `business.event`; missing `heat`, `car`.
+
+### +motoDays
+Race days with motos by class and the riders signed in.
+Users: motocrossTrack.
+
+Screens:
+- sign-in — transaction entry — pattern: transaction entry
+- moto results — list report — pattern: list report
+
+Models: uses `business.event`; missing `moto`, `rider`.
+
+### +bmxRaces
+Race nights with motos sheets by age and the points.
+Users: bmxTrack.
+
+Screens:
+- moto sheets — list report — has: `universal.composed.heatSchedule`
+- track map — document view — has: `universal.composed.bmxTrackMap`
+
+Models: uses `business.event`; missing `moto`, `rider`.
+
+### +bowlsGreen
+Rinks on the green by session and the games scored end by end.
+Users: lawnBowlingClub.
+
+Screens:
+- rink bookings — calendar — has: `universal.composed.courtGrid`
+- game scorecard — transaction entry — has: `universal.composed.endScores`
+
+Models: uses `business.event`; missing `rink`, `end`.
+
+### +fencingPools
+Pools of bouts with touches and the ratings.
+Users: fencingClub.
+
+Screens:
+- pool sheet — transaction entry — has: `universal.composed.roundRobinPool`
+- ratings — list report — pattern: list report
+
+Models: uses `business.event`; missing `bout`, `pool`.
+
+### +judoBelts
+Students by belt with time in grade and the promotion tests.
+Users: judoDojo.
+
+Screens:
+- belt ranks — list report — pattern: list report
+- class schedule — calendar — pattern: calendar
+
+Models: uses `common.party`; missing `belt`, `class`.
+
+### +boxers
+Fighters with their record and the bouts on a card.
+Users: boxingGym.
+
+Screens:
+- fight card — document view — pattern: document view
+- fighter records — list report — pattern: list report
+
+Models: uses `business.event`; missing `fighter`, `bout`.
+
+### +retreats
+Retreats by week and the rooms given to each guest.
+Users: yogaRetreat.
+
+Screens:
+- room assignment — document view — has: `universal.composed.roomGrid`
+- retreat schedule — calendar — pattern: calendar
+
+Models: uses `business.event`; missing `retreat`, `room`.
+
+### +yurtStays
+Yurts on the site map and the stays booked.
+Users: yurtRental.
+
+Screens:
+- site map — map view — has: `universal.composed.glampMap`
+- stays — calendar — has: `universal.composed.roomGrid`
+
+Models: uses `business.appointment`; missing `yurt`, `stay`.
+
+### +bathSessions
+Entry sessions by time and the pool temperatures.
+Users: bathhouse.
+
+Screens:
+- sessions — calendar — has: `universal.composed.sessionCapacity`
+- pool log — analytical list — has: `universal.composed.poolHealthLog`
+
+Models: uses `business.appointment`; missing `session`, `pool`.
+
+### +oxygenStations
+Stations in use with minutes left and the scents.
+Users: oxygenBar.
+
+Screens:
+- station board — document view — has: `universal.composed.loungeChairs`
+- scent stock — list report — pattern: list report
+
+Models: uses `business.appointment`; missing `station`, `scent`.
+
+### +teaService
+Tea services booked and the teas by steep time.
+Users: teaHouse.
+
+Screens:
+- tea menu — document view — pattern: document view
+- service bookings — calendar — has: `universal.composed.supperSeatings`
+
+Models: uses `business.appointment`; missing `tea`, `service`.
+
+### +hookahTables
+Tables with their pipes and the coal runs.
+Users: hookahLounge.
+
+Screens:
+- table floor — document view — has: `universal.composed.jazzTables`
+- flavour stock — list report — pattern: list report
+
+Models: uses `business.product`; missing `table`, `coal`.
+
+### +pianoRequests
+Song requests with tips and the sets by player.
+Users: pianoBar.
+
+Screens:
+- request queue — worklist — pattern: worklist
+- player sets — calendar — has: `universal.composed.jazzSetTimes`
+
+Models: uses `business.event`; missing `request`, `set`.
+
+### +springPools
+Pools with temperature and the soak passes by time.
+Users: hotSpring.
+
+Screens:
+- pool map — map view — pattern: map view
+- soak passes — calendar — has: `universal.composed.timedEntry`
+
+Models: uses `common.place`; missing `pool`, `soak`.
+
+### +chapelCeremonies
+Ceremonies by time slot with the package and licence.
+Users: weddingChapel.
+
+Screens:
+- ceremony slots — calendar — pattern: calendar
+- licence check — checklist — pattern: checklist
+
+Models: uses `business.event`; missing `ceremony`, `package`.
+
+### +shineStand
+Chairs in use and the drop-off shines waiting.
+Users: shoeShine.
+
+Screens:
+- drop-offs — worklist — has: `universal.composed.repairTags`
+- chair tally — list report — pattern: list report
+
+Models: uses `business.work`; missing `shine`, `chair`.
+
+### +repairTickets
+Repair tickets by stage and the parts used.
+Users: umbrellaRepair.
+
+Screens:
+- repair board — kanban — pattern: kanban
+- parts used — list report — pattern: list report
+
+Models: uses `business.work`; missing `repair`, `ticket`.
+
+### +derbyNights
+Cars through tech inspection and the heats.
+Users: demolitionDerby.
+
+Screens:
+- tech inspection — checklist — has: `universal.composed.techInspection`
+- heat lineups — list report — has: `universal.composed.heatSchedule`
+
+Models: uses `business.event`; missing `heat`, `car`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

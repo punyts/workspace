@@ -244,6 +244,26 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | aerialMapping | Drone mapping firm | 541370 | smallBusiness | FIN ASSET CRM +mappingJobs | `business.project`, `common.place` | flight grid, deliverable | P1 | not looked up | 3 |
 | subtitleStudio | Subtitle studio | 512191 | smallBusiness | FIN PEOPLE CRM +subtitleJobs | `business.work`, `business.order` | timing, language | P1 | not looked up | 3 |
 | pollingFirm | Polling firm | 541910 | smallBusiness | FIN PEOPLE +pollFieldwork | `business.project` | quota, shift | P1 | not looked up | 3 |
+| dubbingStudio | Dubbing studio | 512191 | smallBusiness | FIN CRM PEOPLE DOCS +dubLoops | `business.project`, `business.work` | loop, actor | P1 | not looked up | 3 |
+| probateResearcher | Probate researcher | 541199 | soleProprietor smallBusiness | FIN CRM DOCS +probateLeads | `business.project`, `common.party` | estate, filing | P0 | not looked up | 3 |
+| heirFinder | Heir search firm | 541199 | smallBusiness | FIN CRM DOCS +heirSearch | `business.project`, `common.party` | heir, agreement | P1 | not looked up | 3 |
+| arbitrator | Arbitrator | 541199 | soleProprietor smallBusiness | FIN BOOK DOCS +arbCases | `business.project`, `common.party` | case, award | P0 | not looked up | 3 |
+| cartographer | Map maker | 541370 | soleProprietor smallBusiness | FIN CRM DOCS +mapJobs | `business.project` | map, layer | P0 | not looked up | 3 |
+| skipTracer | Skip tracer | 561450 | soleProprietor smallBusiness | FIN CRM DOCS +skipCases | `business.work`, `common.party` | subject, lead | P0 | not looked up | 3 |
+| fineArtAppraiser | Fine art appraiser | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +artAppraisals | `business.project`, `common.asset` | work, comparable | P0 | not looked up | 3 |
+| gemLab | Gem grading lab | 541380 | smallBusiness | FIN CRM DOCS +gemReports | `business.work`, `business.product` | stone, report | P1 | not looked up | 3 |
+| documentExaminer | Forensic document examiner | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +docExams | `business.project` | exhibit, finding | P0 | not looked up | 3 |
+| polygraphExaminer | Polygraph examiner | 561611 | soleProprietor smallBusiness | FIN BOOK DOCS +polygraphExams | `business.appointment` | exam, question | P0 | not looked up | 3 |
+| accidentReconstruction | Accident reconstruction firm | 541990 | smallBusiness | FIN CRM DOCS +crashScenes | `business.project`, `common.place` | scene, vehicle | P1 | not looked up | 3 |
+| livestockInsurance | Livestock insurance agency | 524210 | smallBusiness | FIN CRM DOCS +herdPolicies | `common.asset`, `common.compliance` | animal, policy | P1 | not looked up | 3 |
+| travelInsurance | Travel insurance agency | 524210 | smallBusiness | FIN CRM DOCS +tripPolicies | `common.party`, `common.compliance` | trip, claim | P1 | not looked up | 3 |
+| coinGrader | Coin grading service | 541990 | smallBusiness | FIN CRM DOCS +coinSlabs | `business.work`, `business.product` | coin, slab | P1 | not looked up | 3 |
+| cardGrader | Trading card grading service | 541990 | smallBusiness | FIN CRM DOCS +cardSlabs | `business.work`, `business.product` | card, subgrade | P1 | not looked up | 3 |
+| fireInvestigator | Fire investigator | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +fireScenes | `business.project`, `common.place` | scene, sample | P0 | not looked up | 3 |
+| marineSurveyor | Marine surveyor | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +vesselSurveys | `business.project`, `common.asset` | vessel, finding | P0 | not looked up | 3 |
+| cargoSurveyor | Cargo surveyor | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +cargoSurveys | `business.project`, `business.order` | shipment, damage | P0 | not looked up | 3 |
+| averageAdjuster | Marine average adjuster | 524291 | soleProprietor smallBusiness | FIN CRM DOCS +averageCases | `business.project`, `common.party` | voyage, contribution | P0 | not looked up | 3 |
+| weatherForecaster | Private weather forecaster | 541990 | soleProprietor smallBusiness | FIN CRM +siteForecasts | `business.work`, `common.place` | site, alert | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -4849,6 +4869,206 @@ Screens:
 - call shifts — calendar — has: `universal.composed.pollCallShifts`
 
 Models: uses `business.project`; missing `quota`, `shift`.
+
+### +dubLoops
+Loops by episode and character and the actors booked for them.
+Users: dubbingStudio.
+
+Screens:
+- loop list — list report — has: `universal.composed.subtitleTiming`
+- actor sessions — calendar — has: `universal.composed.boothSessions`
+
+Models: uses `business.project`; missing `loop`, `actor`.
+
+### +probateLeads
+Estates filed in counties and the heirs found for each.
+Users: probateResearcher.
+
+Screens:
+- estate filings — list report — pattern: list report
+- heir tree — document view — has: `universal.composed.familyTree`
+
+Models: uses `business.project`; missing `estate`, `filing`.
+
+### +heirSearch
+Unclaimed estates, the heirs traced and their signed agreements.
+Users: heirFinder.
+
+Screens:
+- heir tree — document view — has: `universal.composed.familyTree`
+- agreements — list report — pattern: list report
+
+Models: uses `business.project`; missing `heir`, `agreement`.
+
+### +arbCases
+Cases by stage with hearing dates and the written awards.
+Users: arbitrator.
+
+Screens:
+- case stages — kanban — pattern: kanban
+- award — document view — has: `universal.composed.agreementDocument`
+
+Models: uses `business.project`; missing `case`, `award`.
+
+### +mapJobs
+Map jobs by client and the layers on each sheet.
+Users: cartographer.
+
+Screens:
+- map sheet — map view — has: `universal.composed.parcelLayers`
+- map jobs — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `map`, `layer`.
+
+### +skipCases
+Subjects to locate and the leads worked for each.
+Users: skipTracer.
+
+Screens:
+- subject queue — worklist — pattern: worklist
+- lead log — list report — pattern: list report
+
+Models: uses `business.work`; missing `subject`, `lead`.
+
+### +artAppraisals
+Works appraised with comparable sales and the signed report.
+Users: fineArtAppraiser.
+
+Screens:
+- comparables — analytical list — has: `universal.composed.salesComparison`
+- appraisal report — document view — has: `universal.composed.expertReport`
+
+Models: uses `business.project`; missing `work`, `comparable`.
+
+### +gemReports
+Stones in for grading and the grading report of each.
+Users: gemLab.
+
+Screens:
+- intake — worklist — pattern: worklist
+- grading report — document view — has: `universal.composed.gemGradingReport`
+
+Models: uses `business.work`; missing `stone`, `report`.
+
+### +docExams
+Exhibits examined and the findings set out in the report.
+Users: documentExaminer.
+
+Screens:
+- exhibits — list report — has: `universal.composed.failureEvidenceLog`
+- exam report — document view — has: `universal.composed.expertReport`
+
+Models: uses `business.project`; missing `exhibit`, `finding`.
+
+### +polygraphExams
+Exams booked and the question sets with the results.
+Users: polygraphExaminer.
+
+Screens:
+- exam bookings — calendar — pattern: calendar
+- question set — create and edit form — pattern: create and edit form
+
+Models: uses `business.appointment`; missing `exam`, `question`.
+
+### +crashScenes
+The scene diagram with vehicle paths and the speed worked out.
+Users: accidentReconstruction.
+
+Screens:
+- scene diagram — document view — has: `universal.composed.crashSceneDiagram`
+- speed from skid — transaction entry — has: `universal.composed.skidSpeed`
+
+Models: uses `business.project`; missing `scene`, `vehicle`.
+
+### +herdPolicies
+Insured animals by policy and the mortality claims.
+Users: livestockInsurance.
+
+Screens:
+- insured animals — list report — pattern: list report
+- mortality claims — kanban — pattern: kanban
+
+Models: uses `common.compliance`; missing `animal`, `policy`.
+
+### +tripPolicies
+Trip policies sold and the claims by kind.
+Users: travelInsurance.
+
+Screens:
+- trip quote — transaction entry — pattern: transaction entry
+- claims — kanban — pattern: kanban
+
+Models: uses `common.compliance`; missing `trip`, `claim`.
+
+### +coinSlabs
+Coins submitted by order and the grade and slab of each.
+Users: coinGrader.
+
+Screens:
+- submissions — worklist — pattern: worklist
+- grade entry — transaction entry — has: `universal.composed.coinGrading`
+
+Models: uses `business.work`; missing `coin`, `slab`.
+
+### +cardSlabs
+Cards submitted with their subgrades and the final grade.
+Users: cardGrader.
+
+Screens:
+- submissions — worklist — pattern: worklist
+- subgrades — transaction entry — has: `universal.composed.tradeInGrading`
+
+Models: uses `business.work`; missing `card`, `subgrade`.
+
+### +fireScenes
+The burn pattern on the floor plan and the samples taken.
+Users: fireInvestigator.
+
+Screens:
+- burn plan — document view — has: `universal.composed.failureSiteSketch`
+- evidence samples — list report — has: `universal.composed.sampleChain`
+
+Models: uses `business.project`; missing `scene`, `sample`.
+
+### +vesselSurveys
+Vessel surveys with the findings and the value given.
+Users: marineSurveyor.
+
+Screens:
+- survey findings — checklist — pattern: checklist
+- survey report — document view — has: `universal.composed.expertReport`
+
+Models: uses `common.asset`; missing `vessel`, `finding`.
+
+### +cargoSurveys
+Damaged shipments surveyed and the loss worked out.
+Users: cargoSurveyor.
+
+Screens:
+- damage survey — transaction entry — has: `universal.composed.conditionReport`
+- survey report — document view — has: `universal.composed.expertReport`
+
+Models: uses `business.project`; missing `shipment`, `damage`.
+
+### +averageCases
+General average cases and each party share of the loss.
+Users: averageAdjuster.
+
+Screens:
+- contribution — analytical list — has: `universal.composed.allocationRules`
+- cases — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `voyage`, `contribution`.
+
+### +siteForecasts
+Site forecasts for clients and the alerts sent.
+Users: weatherForecaster.
+
+Screens:
+- site forecast — analytical list — has: `universal.composed.siteForecast`
+- alerts — list report — pattern: list report
+
+Models: uses `business.work`; missing `site`, `alert`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

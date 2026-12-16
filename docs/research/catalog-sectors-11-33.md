@@ -275,6 +275,26 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | sidingContractor | Siding contractor | 238170 | smallBusiness | FIN CRM PEOPLE +sidingJobs | `business.work`, `business.order` | elevation, square | P1 | not looked up | 3 |
 | tannery | Tannery | 316110 | smallBusiness | FIN INV PEOPLE +hideLots | `business.product`, `common.compliance` | hide, drum | P1 | not looked up | 3 |
 | bellFoundry | Bell foundry | 331529 | soleProprietor smallBusiness | FIN CRM +bellCasting | `business.order`, `business.product` | profile, partial | P0 | not looked up | 3 |
+| cricketFarm | Cricket farm | 112990 | soleProprietor smallBusiness | FIN INV SHOP +cricketBins | `common.asset`, `business.product` | bin, harvest | P0 | not looked up | 3 |
+| seaweedFarm | Seaweed farm | 112519 | smallBusiness | FIN ASSET INV +kelpLines | `common.place`, `business.product` | longline, harvest | P1 | not looked up | 3 |
+| birchSyrup | Birch syrup maker | 111998 | soleProprietor smallBusiness | FIN INV SHOP +birchSap | `common.place`, `business.product` | tap, sap | P0 | not looked up | 3 |
+| saffronGrower | Saffron grower | 111998 | soleProprietor smallBusiness | FIN INV SHOP +saffronBeds | `common.place`, `business.product` | bed, pick | P0 | not looked up | 3 |
+| mossFarm | Moss and fern farm | 111422 | soleProprietor smallBusiness | FIN INV SHOP +mossTrays | `business.product`, `common.place` | tray, order | P0 | not looked up | 3 |
+| snailFarm | Snail farm | 112990 | soleProprietor smallBusiness | FIN INV SHOP +snailPens | `common.asset`, `business.product` | pen, clutch | P0 | not looked up | 3 |
+| duckFarm | Duck farm | 112390 | smallBusiness | FIN ASSET SHOP +duckFlocks | `common.asset`, `business.product` | flock, egg | P1 | not looked up | 3 |
+| tilapiaFarm | Tilapia farm | 112511 | smallBusiness | FIN ASSET INV +tilapiaTanks | `common.asset`, `business.product` | tank, water | P1 | not looked up | 3 |
+| sturgeonCaviar | Sturgeon caviar farm | 112511 | smallBusiness | FIN ASSET INV DOCS +sturgeonStock | `common.asset`, `business.product`, `common.compliance` | fish, tin | P1 | not looked up | 3 |
+| quinoaGrower | Quinoa grower | 111199 | smallBusiness | FIN ASSET INV +quinoaFields | `common.place`, `business.product` | field, lot | P1 | not looked up | 3 |
+| wasabiGrower | Wasabi grower | 111419 | soleProprietor smallBusiness | FIN INV SHOP +wasabiBeds | `common.place`, `business.product` | bed, rhizome | P0 | not looked up | 3 |
+| peatHarvester | Peat harvester | 212390 | smallBusiness | FIN ASSET INV DOCS +peatBog | `common.place`, `common.compliance` | field, stockpile | P1 | not looked up | 3 |
+| gravelPit | Gravel pit | 212321 | smallBusiness | FIN ASSET INV DOCS +pitTickets | `common.place`, `business.order` | ticket, pile | P1 | not looked up | 3 |
+| terrazzoContractor | Terrazzo contractor | 238340 | smallBusiness | FIN CRM DOCS PEOPLE +terrazzoFloors | `business.project`, `business.order` | pour, mix | P1 | not looked up | 3 |
+| plasterer | Plasterer | 238310 | soleProprietor smallBusiness | FIN CRM DOCS +plasterJobs | `business.project`, `business.order` | wall, coat | P0 | not looked up | 3 |
+| pondBuilder | Pond and water feature builder | 238990 | smallBusiness | FIN CRM DOCS +pondBuilds | `business.project`, `business.order` | pond, liner | P1 | not looked up | 3 |
+| pileDriver | Pile driving contractor | 238910 | smallBusiness | FIN ASSET DOCS PEOPLE +pileLogs | `business.project`, `common.compliance` | pile, blow | P1 | not looked up | 3 |
+| broomMaker | Broom maker | 339994 | soleProprietor smallBusiness | FIN INV SHOP +broomShop | `business.product`, `business.inventory` | broomcorn, order | P0 | not looked up | 3 |
+| meadery | Meadery | 312130 | soleProprietor smallBusiness | FIN INV SHOP DOCS POS +meadBatches | `business.product`, `common.compliance` | batch, gravity | P1 | not looked up | 3 |
+| shingleMill | Cedar shingle mill | 321113 | smallBusiness | FIN ASSET INV +shingleMill | `business.product`, `business.inventory` | block, bundle | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -4460,6 +4480,206 @@ Screens:
 - tuning partials — analytical list — has: `universal.composed.bellPartials`
 
 Models: uses `business.product`; missing `profile`, `partial`.
+
+### +cricketBins
+Rearing bins by hatch date and the harvest weight of each bin.
+Users: cricketFarm.
+
+Screens:
+- rearing bins — analytical list — pattern: analytical list
+- bin harvests — list report — pattern: list report
+
+Models: uses `business.product`; missing `bin`, `harvest`.
+
+### +kelpLines
+The longlines on the lease and the wet weight cut from each.
+Users: seaweedFarm.
+
+Screens:
+- lease longlines — map view — has: `universal.composed.leaseGear`
+- line harvests — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `longline`, `harvest`.
+
+### +birchSap
+Tapped trees by tubing line and the sap sugar of each boil.
+Users: birchSyrup.
+
+Screens:
+- tubing lines — map view — has: `universal.composed.tapLines`
+- sap and boils — analytical list — has: `universal.composed.boilLog`
+
+Models: uses `business.product`; missing `tap`, `sap`.
+
+### +saffronBeds
+Corm beds and the daily flower pick dried to threads.
+Users: saffronGrower.
+
+Screens:
+- corm beds — document view — has: `universal.composed.shadeBeds`
+- flower picks — transaction entry — pattern: transaction entry
+
+Models: uses `business.product`; missing `bed`, `pick`.
+
+### +mossTrays
+Grow trays on the benches and the orders packed from them.
+Users: mossFarm.
+
+Screens:
+- bench trays — document view — has: `universal.composed.trayRack`
+- tray orders — worklist — pattern: worklist
+
+Models: uses `business.product`; missing `tray`, `order`.
+
+### +snailPens
+Breeding pens by clutch and the pens ready to purge and sell.
+Users: snailFarm.
+
+Screens:
+- breeding pens — analytical list — pattern: analytical list
+- purge and sale — worklist — pattern: worklist
+
+Models: uses `common.asset`; missing `pen`, `clutch`.
+
+### +duckFlocks
+Flocks by barn with daily eggs and the processing dates.
+Users: duckFarm.
+
+Screens:
+- barn flocks — analytical list — pattern: analytical list
+- processing schedule — calendar — has: `universal.composed.processingSlots`
+
+Models: uses `common.asset`; missing `flock`, `egg`.
+
+### +tilapiaTanks
+Grow-out tanks by cohort and the water readings of each.
+Users: tilapiaFarm.
+
+Screens:
+- grow-out tanks — analytical list — has: `universal.composed.racewayStock`
+- tank water — analytical list — has: `universal.composed.shrimpTankWater`
+
+Models: uses `common.asset`; missing `tank`, `water`.
+
+### +sturgeonStock
+Tagged fish by maturity scan and the caviar tins by lot and permit.
+Users: sturgeonCaviar.
+
+Screens:
+- maturity scans — list report — pattern: list report
+- caviar lots — list report — pattern: list report
+
+Models: uses `common.asset`; missing `fish`, `tin`.
+
+### +quinoaFields
+Fields by variety and the cleaned lots with saponin test.
+Users: quinoaGrower.
+
+Screens:
+- fields by variety — map view — has: `universal.composed.turfFields`
+- cleaned lots — list report — has: `universal.composed.cleaningLog`
+
+Models: uses `business.product`; missing `field`, `lot`.
+
+### +wasabiBeds
+Shaded beds by planting and the rhizomes sold by grade.
+Users: wasabiGrower.
+
+Screens:
+- shade beds — document view — has: `universal.composed.shadeBeds`
+- rhizome grades — transaction entry — pattern: transaction entry
+
+Models: uses `business.product`; missing `bed`, `rhizome`.
+
+### +peatBog
+Bog fields milled and the stockpiles with restoration duties.
+Users: peatHarvester.
+
+Screens:
+- bog fields — map view — has: `universal.composed.bogMap`
+- stockpiles — list report — pattern: list report
+
+Models: uses `common.place`; missing `field`, `stockpile`.
+
+### +pitTickets
+Scale tickets by truck and the stockpiles by product.
+Users: gravelPit.
+
+Screens:
+- scale tickets — transaction entry — has: `universal.composed.scaleWeighing`
+- product piles — analytical list — pattern: analytical list
+
+Models: uses `business.order`; missing `ticket`, `pile`.
+
+### +terrazzoFloors
+The floor pattern by divider strip and the mix of each pour.
+Users: terrazzoContractor.
+
+Screens:
+- floor pattern — document view — has: `universal.composed.terrazzoFloor`
+- pour log — list report — pattern: list report
+
+Models: uses `business.project`; missing `pour`, `mix`.
+
+### +plasterJobs
+Walls by room and the coats applied with their cure times.
+Users: plasterer.
+
+Screens:
+- room walls — checklist — pattern: checklist
+- coat cure — list report — has: `universal.composed.coatSchedule`
+
+Models: uses `business.project`; missing `wall`, `coat`.
+
+### +pondBuilds
+The pond outline with depths and the liner size worked from it.
+Users: pondBuilder.
+
+Screens:
+- pond plan — document view — has: `universal.composed.pondLinerPlan`
+- build quote — transaction entry — has: `universal.composed.takeoffQuote`
+
+Models: uses `business.project`; missing `pond`, `liner`.
+
+### +pileLogs
+The pile plan by number and the driving record of each pile.
+Users: pileDriver.
+
+Screens:
+- pile plan — document view — has: `universal.composed.pilePlan`
+- driving record — transaction entry — has: `universal.composed.pileDrivingLog`
+
+Models: uses `business.project`; missing `pile`, `blow`.
+
+### +broomShop
+Broomcorn stock by hurl length and the broom orders by style.
+Users: broomMaker.
+
+Screens:
+- broomcorn stock — list report — pattern: list report
+- broom orders — kanban — pattern: kanban
+
+Models: uses `business.product`; missing `broomcorn`, `order`.
+
+### +meadBatches
+Ferments by honey and the gravity readings to bottling.
+Users: meadery.
+
+Screens:
+- ferment batches — list report — pattern: list report
+- gravity readings — analytical list — has: `universal.composed.fermentLog`
+
+Models: uses `business.product`; missing `batch`, `gravity`.
+
+### +shingleMill
+Cedar blocks bought and shingle bundles by grade.
+Users: shingleMill.
+
+Screens:
+- block receipts — transaction entry — pattern: transaction entry
+- bundle grades — analytical list — has: `universal.composed.gradeTally`
+
+Models: uses `business.inventory`; missing `block`, `bundle`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices
