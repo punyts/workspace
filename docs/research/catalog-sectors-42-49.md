@@ -313,6 +313,13 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | wineTours | Wine tour shuttle | 487110 | soleProprietor smallBusiness | FIN BOOK +wineryStops | `industry.hospitality.reservation`, `common.place` | tour, winery stop | P0 | not looked up | 3 |
 | partyBus | Party bus operator | 485320 | smallBusiness | FIN BOOK ASSET DOCS +busBookings | `industry.hospitality.reservation`, `common.asset` | booking, bus | P1 | not looked up | 3 |
 | luggageStorage | Luggage storage | 493190 | soleProprietor smallBusiness | FIN POS +bagCheck | `industry.retail.pointOfSale`, `business.inventory` | bag, tag | P0 | not looked up | 3 |
+| meteoriteDealer | Meteorite dealer | 423940 | soleProprietor smallBusiness | FIN INV SHOP DOCS +meteoriteSpecimens | `business.product`, `common.document` | specimen, certificate | P0 | not looked up | 3 |
+| rockShop | Rock and mineral shop | 453998 | soleProprietor smallBusiness | FIN INV POS +rockBins | `industry.retail.pointOfSale`, `business.inventory` | specimen, sale | P0 | not looked up | 3 |
+| bullionDealer | Bullion dealer | 423940 | smallBusiness | FIN INV DOCS +bullionTrades | `business.payment`, `business.inventory` | trade, vault holding | P2 | not looked up | 3 |
+| tireRecycler | Tire recycler | 423930 | smallBusiness | FIN FIELD DOCS +tirePickups | `business.shipment`, `common.compliance` | pickup, bale | P1 | not looked up | 3 |
+| duneBuggyTours | Dune buggy tours | 487110 | smallBusiness | FIN BOOK ASSET +buggyTours | `industry.hospitality.reservation`, `common.asset` | tour, buggy | P1 | not looked up | 3 |
+| fineArtShipper | Fine art shipper | 488510 | smallBusiness | FIN CRM DOCS +artShipments | `business.shipment`, `common.asset` | crate, shipment | P1 | not looked up | 3 |
+| buildingReuseStore | Building materials reuse store | 453310 | nonProfit | FIN INV POS +reuseDonations | `business.inventory`, `industry.retail.pointOfSale` | donation, item | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5319,6 +5326,76 @@ Screens:
 - bags held — list report — pattern: list report
 
 Models: uses `industry.retail.pointOfSale`; missing `bag`, `tag`.
+
+### +meteoriteSpecimens
+Specimens by classification and the certificate of each.
+Users: meteoriteDealer.
+
+Screens:
+- specimens — list report — pattern: list report
+- certificates — list report — pattern: list report
+
+Models: uses `business.product`; missing `specimen`, `certificate`.
+
+### +rockBins
+Specimens by bin on the wall and the sales.
+Users: rockShop.
+
+Screens:
+- bins — document view — has: `universal.composed.stockBinWall`
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `business.inventory`; missing `specimen`, `sale`.
+
+### +bullionTrades
+Buys and sells at the day's spot and the metal held in the vault.
+Users: bullionDealer.
+
+Screens:
+- trades — transaction entry — pattern: transaction entry
+- vault holdings — analytical list — pattern: analytical list
+
+Models: uses `business.inventory`; missing `trade`, `vault`, `holding`.
+
+### +tirePickups
+Pickups from tire shops on the route and the bales shipped.
+Users: tireRecycler.
+
+Screens:
+- pickups — map view — has: `universal.composed.stopRouteMap`
+- bales out — transaction entry — pattern: transaction entry
+
+Models: uses `common.compliance`; missing `pickup`, `bale`.
+
+### +buggyTours
+Tours booked and each buggy out, due back or in repair.
+Users: duneBuggyTours.
+
+Screens:
+- tours — calendar — pattern: calendar
+- buggy fleet — document view — has: `universal.composed.fleetStatusBoard`
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `buggy`.
+
+### +artShipments
+The crate drawn for each piece and the shipments by stage.
+Users: fineArtShipper.
+
+Screens:
+- crate drawing — document view — has: `universal.composed.crateDrawing`
+- shipments — list report — pattern: list report
+
+Models: uses `business.shipment`; missing `crate`, `shipment`.
+
+### +reuseDonations
+Donation pickups on the route and the items priced for the floor.
+Users: buildingReuseStore.
+
+Screens:
+- pickups — map view — has: `universal.composed.stopRouteMap`
+- items — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `donation`, `item`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

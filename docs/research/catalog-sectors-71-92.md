@@ -342,6 +342,23 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | knifeSharpening | Knife sharpening service | 811490 | soleProprietor smallBusiness | FIN CRM FIELD +sharpeningStops | `business.workEffort`, `common.place` | stop, blade | P0 | not looked up | 3 |
 | stormwaterUtility | Stormwater utility | 924110 | government | FIN DOCS FIELD +imperviousArea | `common.place`, `business.invoice` | parcel, credit | P1 | not looked up | 3 |
 | lakeManagementDistrict | Lake management district | 924120 | government | FIN DOCS FIELD +lakeTreatments | `common.place`, `science.measurement` | treatment, reading | P1 | not looked up | 3 |
+| triviaHost | Pub trivia host | 711190 | soleProprietor smallBusiness | FIN CRM +triviaNights | `business.order`, `business.subscription` | night, standing | P0 | not looked up | 3 |
+| ghostwriter | Ghostwriter | 711510 | soleProprietor smallBusiness | FIN CRM +ghostChapters | `business.project`, `common.document` | chapter, interview | P0 | not looked up | 3 |
+| stuntCoordinator | Stunt coordinator | 711510 | soleProprietor smallBusiness | FIN CRM DOCS +stuntPlans | `business.project`, `common.compliance` | stunt, rehearsal | P1 | not looked up | 3 |
+| animalActors | Animal actor agency | 711410 | smallBusiness | FIN CRM BOOK +animalBookings | `common.asset`, `business.order` | animal, booking | P1 | not looked up | 3 |
+| llamaTrekking | Llama trekking | 713990 | soleProprietor smallBusiness | FIN BOOK ASSET +llamaTreks | `industry.hospitality.reservation`, `common.asset` | trek, llama | P0 | not looked up | 3 |
+| pheasantPreserve | Pheasant hunting preserve | 713990 | smallBusiness | FIN BOOK INV +pheasantHunts | `industry.hospitality.reservation`, `common.place` | field, hunt | P1 | not looked up | 3 |
+| insectarium | Insectarium | 712130 | nonProfit | FIN BOOK POS +insectExhibits | `common.asset`, `industry.hospitality.reservation` | exhibit, school visit | P1 | not looked up | 3 |
+| snowshoeTours | Snowshoe tours | 713990 | soleProprietor smallBusiness | FIN BOOK +snowshoeTrips | `industry.hospitality.reservation`, `common.place` | tour, trail | P0 | not looked up | 3 |
+| canyoneeringGuide | Canyoneering guide service | 713990 | soleProprietor smallBusiness | FIN BOOK ASSET +canyonTrips | `industry.hospitality.reservation`, `common.asset` | trip, harness | P1 | not looked up | 3 |
+| bowRehair | Bow rehair shop | 811490 | soleProprietor smallBusiness | FIN POS +bowBench | `business.workEffort`, `business.inventory` | bow, hank | P0 | not looked up | 3 |
+| typewriterRepair | Typewriter repair | 811212 | soleProprietor smallBusiness | FIN INV POS +typewriterBench | `business.workEffort`, `business.product` | machine, part | P0 | not looked up | 3 |
+| penRepair | Fountain pen repair | 811490 | soleProprietor smallBusiness | FIN INV POS +penBench | `business.workEffort`, `business.inventory` | pen, nib | P0 | not looked up | 3 |
+| waterMaster | Water master district | 924110 | government | FIN DOCS FIELD +ditchDiversions | `common.place`, `science.measurement` | diversion, ditch | P1 | not looked up | 3 |
+| hospitalDistrict | Hospital taxing district | 923120 | government | FIN DOCS +districtLevy | `business.accounting`, `common.document` | levy, board meeting | P1 | not looked up | 3 |
+| crossingGuards | School crossing guard program | 922190 | government | PEOPLE DOCS +guardPosts | `common.place`, `common.person` | post, shift | P1 | not looked up | 3 |
+| birdObservatory | Bird observatory | 712190 | nonProfit | FIN BOOK DOCS +bandingStation | `science.measurement`, `common.place` | net check, band record | P1 | not looked up | 3 |
+| iceClimbingGuide | Ice climbing guide service | 713990 | soleProprietor smallBusiness | FIN BOOK ASSET +iceClimbs | `industry.hospitality.reservation`, `common.asset` | climb, gear | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5477,6 +5494,176 @@ Screens:
 - water quality — analytical list — has: `universal.composed.waterReadingsChart`
 
 Models: uses `science.measurement`; missing `treatment`, `reading`.
+
+### +triviaNights
+Trivia nights by venue and the season standings.
+Users: triviaHost.
+
+Screens:
+- nights — calendar — pattern: calendar
+- standings — report — pattern: report
+
+Models: uses `business.order`; missing `night`, `standing`.
+
+### +ghostChapters
+Chapters by stage and the interviews with the client.
+Users: ghostwriter.
+
+Screens:
+- chapters — kanban — pattern: kanban
+- interviews — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `chapter`, `interview`.
+
+### +stuntPlans
+Rehearsals on the calendar and the safety briefing of each stunt.
+Users: stuntCoordinator.
+
+Screens:
+- rehearsals — calendar — pattern: calendar
+- safety checks — checklist — pattern: checklist
+
+Models: uses `common.compliance`; missing `stunt`, `rehearsal`.
+
+### +animalBookings
+The animals with their skills and the bookings on set.
+Users: animalActors.
+
+Screens:
+- animals — list report — pattern: list report
+- bookings — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `animal`, `booking`.
+
+### +llamaTreks
+Treks booked and the trails they walk.
+Users: llamaTrekking.
+
+Screens:
+- treks — calendar — pattern: calendar
+- trails — map view — has: `universal.composed.trailMap`
+
+Models: uses `industry.hospitality.reservation`; missing `trek`, `llama`.
+
+### +pheasantHunts
+Fields released and hunted and the hunts booked.
+Users: pheasantPreserve.
+
+Screens:
+- fields — map view — has: `universal.composed.huntingTractMap`
+- hunts — calendar — pattern: calendar
+
+Models: uses `industry.hospitality.reservation`; missing `field`, `hunt`.
+
+### +insectExhibits
+Exhibits with their care schedule and the school visits.
+Users: insectarium.
+
+Screens:
+- exhibits — list report — pattern: list report
+- school visits — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `exhibit`, `school`, `visit`.
+
+### +snowshoeTrips
+Tours booked and the trails by condition.
+Users: snowshoeTours.
+
+Screens:
+- tours — calendar — pattern: calendar
+- trails — map view — has: `universal.composed.trailMap`
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `trail`.
+
+### +canyonTrips
+Trips booked and the harnesses and ropes checked out to each.
+Users: canyoneeringGuide.
+
+Screens:
+- trips — calendar — pattern: calendar
+- gear checkout — list report — has: `universal.composed.assetCheckout`
+
+Models: uses `industry.hospitality.reservation`; missing `trip`, `harness`.
+
+### +bowBench
+Bows in for rehair by stage and the horsehair on hand.
+Users: bowRehair.
+
+Screens:
+- bench — kanban — pattern: kanban
+- horsehair — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `bow`, `hank`.
+
+### +typewriterBench
+Machines on the bench by stage and the parts by model.
+Users: typewriterRepair.
+
+Screens:
+- bench — kanban — pattern: kanban
+- parts — list report — has: `universal.composed.partsCatalog`
+
+Models: uses `business.workEffort`; missing `machine`, `part`.
+
+### +penBench
+Pens on the bench by stage and the nib work done.
+Users: penRepair.
+
+Screens:
+- bench — kanban — pattern: kanban
+- nib work — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `pen`, `nib`.
+
+### +ditchDiversions
+The ditches on the map and the water diverted against each right.
+Users: waterMaster.
+
+Screens:
+- ditches — map view — has: `universal.composed.canalMap`
+- diversions — analytical list — pattern: analytical list
+
+Models: uses `science.measurement`; missing `diversion`, `ditch`.
+
+### +districtLevy
+The levy and its spending by year and the board meetings.
+Users: hospitalDistrict.
+
+Screens:
+- levy — report — pattern: report
+- board meetings — calendar — pattern: calendar
+
+Models: uses `business.accounting`; missing `levy`, `board`, `meeting`.
+
+### +guardPosts
+Crossing posts by school and the guards' shifts.
+Users: crossingGuards.
+
+Screens:
+- posts — map view — pattern: map view
+- shifts — calendar — has: `universal.composed.shiftRoster`
+
+Models: uses `common.place`; missing `post`, `shift`.
+
+### +bandingStation
+Mist nets checked on their round and the birds banded.
+Users: birdObservatory.
+
+Screens:
+- net round — mobile task — pattern: mobile task
+- banding records — transaction entry — pattern: transaction entry
+
+Models: uses `science.measurement`; missing `net`, `check`, `band`, `record`.
+
+### +iceClimbs
+Climbs booked by route and condition and the gear checked out.
+Users: iceClimbingGuide.
+
+Screens:
+- climbs — calendar — pattern: calendar
+- gear checkout — list report — has: `universal.composed.assetCheckout`
+
+Models: uses `industry.hospitality.reservation`; missing `climb`, `gear`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

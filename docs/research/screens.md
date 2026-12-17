@@ -496,6 +496,8 @@ The library holds 471 composed parts after it, against 1,689 before. Of the cata
 The twelfth hundred businesses, the first added under these rules, filled 152 of their 200 screens with patterns, 46
 with 38 parts already in the library and 2 with new drawings (a lightning protection plan and a sports court layout).
 The thirteenth hundred filled 158 with patterns and 42 with 32 parts already in the library, and needed no new part.
+The fourteenth hundred filled 145 with patterns and 55 with 41 library parts, and needed no new part; 11 parts that
+first matched by name were refused because they were written for another job.
 
 ## Pattern gaps
 

@@ -316,6 +316,20 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | warmingCenter | Warming center | 624221 | nonProfit | DOCS PEOPLE +warmingCots | `common.place`, `business.customerRelationship` | cot, nightly count | P2 | not looked up | 3 |
 | communityFridge | Community fridge network | 624210 | nonProfit | INV +fridgeRestocks | `common.place`, `business.inventory` | fridge, restock | P0 | not looked up | 3 |
 | hospitalityHouse | Hospital hospitality house | 624229 | nonProfit | FIN BOOK DOCS +familyRooms | `industry.hospitality.reservation`, `business.customerRelationship` | room night, referral | P2 | not looked up | 3 |
+| leadAbatement | Lead abatement contractor | 562910 | smallBusiness | FIN CRM WORK DOCS +leadJobs | `business.project`, `common.compliance` | reading, job | P2 | not looked up | 3 |
+| oilRecycler | Used oil collector | 562920 | smallBusiness | FIN FIELD DOCS +oilPickups | `business.shipment`, `common.compliance` | pickup, manifest | P1 | not looked up | 3 |
+| crimeSceneCleaner | Crime and trauma scene cleaner | 562910 | smallBusiness | FIN DOCS FIELD +traumaJobs | `business.workEffort`, `common.compliance` | job, waste manifest | P2 | not looked up | 3 |
+| signatureGatherer | Petition signature gatherer | 561990 | smallBusiness | FIN PEOPLE +petitionSheets | `business.workEffort`, `common.place` | sheet, turf | P1 | not looked up | 3 |
+| bookIndexer | Book indexer | 561410 | soleProprietor smallBusiness | FIN CRM DOCS +indexProjects | `business.project`, `common.document` | project, entry | P0 | not looked up | 3 |
+| stutteringClinic | Stuttering clinic | 621340 | soleProprietor smallBusiness | FIN BOOK DOCS +fluencySessions | `business.customerRelationship`, `science.measurement` | session, fluency score | P2 | not looked up | 3 |
+| lowVisionClinic | Low vision clinic | 621320 | soleProprietor smallBusiness | FIN BOOK DOCS +visionAids | `business.customerRelationship`, `common.asset` | exam, device loan | P2 | not looked up | 3 |
+| guideDogSchool | Guide dog school | 624120 | nonProfit | FIN DOCS PEOPLE +guideDogs | `common.asset`, `business.customerRelationship` | dog, skill | P1 | not looked up | 3 |
+| tattooRemoval | Tattoo removal clinic | 621399 | soleProprietor smallBusiness | FIN BOOK DOCS +removalSessions | `business.customerRelationship`, `business.workEffort` | tattoo, session | P1 | not looked up | 3 |
+| milkBank | Donor milk bank | 621991 | nonProfit | INV DOCS +milkBatches | `business.inventory`, `common.compliance` | donor, batch | P2 | not looked up | 3 |
+| poisonCenter | Poison control center | 621999 | nonProfit | DOCS PEOPLE +exposureCalls | `business.customerRelationship`, `business.workEffort` | call, follow-up | P2 | not looked up | 3 |
+| crisisLine | Crisis line | 624190 | nonProfit | DOCS PEOPLE +crisisShifts | `business.workEffort`, `common.person` | shift, call | P2 | not looked up | 3 |
+| paraglidingSchool | Paragliding school | 611620 | soleProprietor smallBusiness | FIN BOOK DOCS +paraglideStudents | `business.subscription`, `science.measurement` | student, flight | P1 | not looked up | 3 |
+| freedivingSchool | Freediving school | 611620 | soleProprietor smallBusiness | FIN BOOK +freediveCourses | `business.subscription`, `science.measurement` | course, dive | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5421,6 +5435,146 @@ Screens:
 - referrals — worklist — pattern: worklist
 
 Models: uses `industry.hospitality.reservation`; missing `room`, `night`, `referral`.
+
+### +leadJobs
+Readings room by room and the abatement jobs booked.
+Users: leadAbatement.
+
+Screens:
+- readings — analytical list — pattern: analytical list
+- jobs — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `reading`, `job`.
+
+### +oilPickups
+Pickups from shops on the route and the manifest of each load.
+Users: oilRecycler.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- manifests — document view — has: `universal.composed.wasteManifest`
+
+Models: uses `common.compliance`; missing `pickup`, `manifest`.
+
+### +traumaJobs
+Jobs to do and the biohazard waste manifest of each.
+Users: crimeSceneCleaner.
+
+Screens:
+- jobs — worklist — pattern: worklist
+- waste manifests — document view — has: `universal.composed.wasteManifest`
+
+Models: uses `common.compliance`; missing `job`, `waste`, `manifest`.
+
+### +petitionSheets
+Sheets turned in by circulator and the turf each works.
+Users: signatureGatherer.
+
+Screens:
+- sheets — transaction entry — pattern: transaction entry
+- turf — map view — has: `universal.composed.turfMap`
+
+Models: uses `business.workEffort`; missing `sheet`, `turf`.
+
+### +indexProjects
+Projects by deadline and the index entries of each.
+Users: bookIndexer.
+
+Screens:
+- projects — kanban — pattern: kanban
+- entries — list report — pattern: list report
+
+Models: uses `business.project`; missing `project`, `entry`.
+
+### +fluencySessions
+Sessions booked and each client's fluency scores.
+Users: stutteringClinic.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- fluency scores — analytical list — pattern: analytical list
+
+Models: uses `science.measurement`; missing `session`, `fluency`, `score`.
+
+### +visionAids
+The exam of each patient and the magnifiers lent out.
+Users: lowVisionClinic.
+
+Screens:
+- exam — create and edit form — pattern: create and edit form
+- device loans — list report — has: `universal.composed.assetCheckout`
+
+Models: uses `business.customerRelationship`; missing `exam`, `device`, `loan`.
+
+### +guideDogs
+Each dog's skills signed off and the placements with handlers.
+Users: guideDogSchool.
+
+Screens:
+- skills — document view — has: `universal.composed.trainingMatrix`
+- placements — list report — pattern: list report
+
+Models: uses `common.asset`; missing `dog`, `skill`.
+
+### +removalSessions
+Each tattoo on the body chart and the sessions booked.
+Users: tattooRemoval.
+
+Screens:
+- tattoos — document view — has: `universal.composed.bodyChart`
+- sessions — calendar — pattern: calendar
+
+Models: uses `business.customerRelationship`; missing `tattoo`, `session`.
+
+### +milkBatches
+Donors to screen and each pasteurized batch traced to the hospitals.
+Users: milkBank.
+
+Screens:
+- donor screening — worklist — pattern: worklist
+- batch trace — document view — has: `universal.composed.lotTrace`
+
+Models: uses `common.compliance`; missing `donor`, `batch`.
+
+### +exposureCalls
+Exposure calls taken and the follow-ups due.
+Users: poisonCenter.
+
+Screens:
+- calls — transaction entry — pattern: transaction entry
+- follow-ups — worklist — pattern: worklist
+
+Models: uses `business.workEffort`; missing `call`, `follow-up`.
+
+### +crisisShifts
+Volunteer shifts and the calls logged without the caller's details.
+Users: crisisLine.
+
+Screens:
+- shifts — calendar — has: `universal.composed.shiftRoster`
+- call log — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `shift`, `call`.
+
+### +paraglideStudents
+Launch conditions for the day and each student's flights.
+Users: paraglidingSchool.
+
+Screens:
+- conditions — document view — has: `universal.composed.siteForecast`
+- flight log — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `student`, `flight`.
+
+### +freediveCourses
+Courses on the calendar and each student's dives by depth.
+Users: freedivingSchool.
+
+Screens:
+- courses — calendar — pattern: calendar
+- dives — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `course`, `dive`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

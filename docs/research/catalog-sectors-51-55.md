@@ -301,6 +301,13 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | petPhotographer | Pet photographer | 541921 | soleProprietor smallBusiness | FIN CRM BOOK +petSessions | `business.order`, `business.customerRelationship` | session, proof | P0 | not looked up | 3 |
 | hydrologist | Consulting hydrologist | 541620 | soleProprietor smallBusiness | FIN CRM DOCS +streamStudies | `business.project`, `science.measurement` | gauge, study | P1 | not looked up | 3 |
 | flyerDistribution | Flyer distribution | 541870 | soleProprietor smallBusiness | FIN CRM +flyerDrops | `business.order`, `common.place` | route, drop | P0 | not looked up | 3 |
+| legalNurseConsultant | Legal nurse consultant | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +recordReviews | `business.workEffort`, `common.document` | record, event | P1 | not looked up | 3 |
+| bookAppraiser | Rare book appraiser | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +bookAppraisals | `business.workEffort`, `common.document` | appraisal, condition | P1 | not looked up | 3 |
+| lobbyist | Contract lobbyist | 541820 | soleProprietor smallBusiness | FIN CRM DOCS +billTracker | `common.compliance`, `business.customerRelationship` | bill, meeting | P1 | not looked up | 3 |
+| setBuilder | Film and stage set builder | 512199 | smallBusiness | FIN CRM WORK +setBuilds | `business.project`, `business.workEffort` | set, build task | P1 | not looked up | 3 |
+| masteringStudio | Mastering studio | 512240 | soleProprietor smallBusiness | FIN CRM BOOK +masteringSessions | `business.project`, `business.order` | session, master | P0 | not looked up | 3 |
+| seedLibrary | Seed library | 519210 | nonProfit | INV +seedPackets | `business.inventory`, `common.asset` | variety, checkout | P0 | not looked up | 3 |
+| toyLibrary | Toy library | 519210 | nonProfit | INV SUBS +toyLoans | `common.asset`, `business.subscription` | toy, checkout | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -5476,6 +5483,76 @@ Screens:
 - drops — transaction entry — pattern: transaction entry
 
 Models: uses `business.order`; missing `route`, `drop`.
+
+### +recordReviews
+Medical records to review and the chronology of the case.
+Users: legalNurseConsultant.
+
+Screens:
+- record reviews — worklist — pattern: worklist
+- chronology — document view — has: `universal.composed.activityTimeline`
+
+Models: uses `business.workEffort`; missing `record`, `event`.
+
+### +bookAppraisals
+Each appraisal and the condition noted for the book.
+Users: bookAppraiser.
+
+Screens:
+- appraisal — create and edit form — pattern: create and edit form
+- condition — create and edit form — pattern: create and edit form
+
+Models: uses `common.document`; missing `appraisal`, `condition`.
+
+### +billTracker
+Bills by client and status and the meetings with offices.
+Users: lobbyist.
+
+Screens:
+- bills — list report — pattern: list report
+- meetings — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `bill`, `meeting`.
+
+### +setBuilds
+The build schedule to the load-in and the shop drawings.
+Users: setBuilder.
+
+Screens:
+- schedule — document view — has: `universal.composed.ganttChart`
+- shop drawings — list report — pattern: list report
+
+Models: uses `business.project`; missing `set`, `build`, `task`.
+
+### +masteringSessions
+Sessions booked and each master by stage.
+Users: masteringStudio.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- masters — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `session`, `master`.
+
+### +seedPackets
+Seed stock by variety and the packets checked out and returned.
+Users: seedLibrary.
+
+Screens:
+- seed stock — list report — pattern: list report
+- checkouts — transaction entry — pattern: transaction entry
+
+Models: uses `business.inventory`; missing `variety`, `checkout`.
+
+### +toyLoans
+Toys by age and condition and the checkouts by member.
+Users: toyLibrary.
+
+Screens:
+- toys — list report — pattern: list report
+- checkouts — transaction entry — pattern: transaction entry
+
+Models: uses `common.asset`; missing `toy`, `checkout`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in
