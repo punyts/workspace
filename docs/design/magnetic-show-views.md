@@ -109,9 +109,10 @@ together, and the choice is kept in this browser (`magnetic.layers`). The canvas
 over each tile: the live artboard and each mounted preview (`window.magneticScreens.panelOf`). Each tile's information
 comes from `GET views/screen?screen=`.
 
-- **Layout:** every node of the screen as an outlined box with its key, and layout nodes as named sections. On a
-  rendered tile the boxes are the real ones, from the frame's `inspect({ paths })`. Otherwise they are a schematic
-  drawn from the document (rows across, columns down).
+- **Layout:** an x-ray of the screen's containers, one at a time, over the app dimmed: the focused container's
+  children as its layout lays them out (containers as cards, parts as rows), a breadcrumb back to the root, and a + on
+  each container that opens the library aimed at it. On a rendered tile the focus lies over the container's real box,
+  from the frame's `inspect({ paths })` (`editor-layout-xray.md`).
 - **Data:** a column of chips at the tile's right edge, one per state path the screen reads or writes (cut at the
   dataset, such as `$.data.tasks`), marked read, write or both. Outside data (`$.external.…`) is dashed. Pressing a chip
   puts that path into the chat as what the next request is about.
@@ -355,7 +356,7 @@ person's own tools (`src/server/viewRoutes.ts`):
   Theme and Logic stay sheets over the board: a table and lanes read better at one scale. Each view's tools sit in its
   head and its editors in its side panel. The rail is the Screens view's; the zoom shows wherever the board does.
 - The agent is sent the chosen view and its layers, in place of the context toggles.
-- Layout on a rendered tile uses the frame's real boxes; otherwise a schematic from the document.
+- Layout shows containers only, one focus per screen; on a rendered tile the focus lies over the container's real box.
 - A screen's logic is its parts' handlers, its navigates, and the app units that touch its paths.
 - The graph's words are written by the page in the person's language; the route sends data only.
 - A dataset card edits the dataset (every bound app); a state card edits the running state.

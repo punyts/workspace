@@ -1,0 +1,67 @@
+# Magnetic editor: the layout layer as an x-ray
+
+Status: built (2026-12-17).
+
+Asked for on 2026-12-16, with two screenshots of the Screens view's Layout layer, first zoomed out (the schematic of
+`header`, `body` and `footer` spread evenly) and then zoomed in (the real boxes, with `header · row` a thin strip and
+`body · column` most of the screen):
+
+> 1. I want only the layout components to be shown when the layout layer is on, no detail components
+> 2. The contents of the layer for each container, is a list of components in the container, along with a + button
+>    that will allow you to add additional components
+> 3. You can see how the second screenshot is not optimal for adding those items
+> 4. So we could do a couple of things, we could change the zoom level at which the actual layout is shown, or never
+>    show the actual layout, always just the containers, or maybe something else
+> 5. There is also a question of depth, there are containers nested in containers. Perhaps you click on a container
+>    component and that shows the list of components and when you click on one of them the layout switches to that
+>    component. All the while all of the other containers show their actual components, almost like you are taking an
+>    xray
+
+Then, on the proposal of an x-ray that never draws the real boxes, one level at a time, the + opening the library aimed
+at the container (owner, 2026-12-17): "Write it up and build".
+
+## Design
+
+The Layout layer of a screen's tile (`docs/design/magnetic-show-views.md`, Screens view: the layers) draws the screen's
+structure, never its real boxes, at any zoom. The real boxes made an empty row a 16px strip and gave a list and a +
+no room; the app itself shows where things land whenever the layer is off.
+
+- **Containers and parts.** A container is a node with a `layout`, or of a component whose shape lays out children
+  (`layout: true`: panel, card, form, page, window, slide, disclosure, app). Every other node is a part: a row in its
+  container's list, never a box. `LayoutBox.container` (`statenet/src/edge/inspector/viewInfo.ts`) says which, from
+  the library's shapes.
+- **The focus.** Each tile has a focused container, at first the screen's root, kept per screen while the page is
+  open. Its children are drawn as the focus's layout lays them out (a row across, a grid wrapping, otherwise down):
+  each child container as a card, each part as a row of its own.
+- **A card** has a head (the key and the layout type) and a list of its children, a row each: a part by its component
+  and key, a container with a `›`. Pressing the head or a container row makes that container the focus; pressing a
+  part's row selects it in the inspector. Under the list a **+** adds to the card's container.
+- **The breadcrumb** at the top of the focus names the containers from the root to the focus; pressing one focuses it.
+  A + at the end of the focus adds to the focus itself.
+- **The x-ray.** The screen stays live under the layer and dimmed. On the live tile, the focus is drawn over the
+  focused container's real box, grown to at least 45% of the tile's width and 40% of its height and kept inside the
+  tile, with the real box outlined, so its place on the screen stays in sight; outside it the app shows through,
+  dimmed, and takes presses as usual. On a preview, and for the root, the focus fills the tile.
+- **The +** opens the library on its Components with the container aimed at (`magneticShell.placeInto`): the line
+  over the board says where the next component goes, with Cancel. Pressing a component adds it at the end of the
+  container and selects it; a layout component placed in a row or column takes `grow: 1` and in an `adhoc` layout the
+  whole area, as a drop does. A drag from the library, Cancel or Escape lets go of the aim.
+- Everything is computed in the browser from the document the live view holds (`window.magneticReads.screen`); no
+  route is asked (`docs/design/editor-browser-first.md`).
+
+## Rules and Constraints
+
+- The layer reads the live app's boxes only through `host.inspect`, never the DOM of the app.
+- The text of the layer stays one size on the screen at any zoom (`calc(12px / var(--zoom))`).
+- The page drives the editor by ids and data (`magnetic-editor`), never by node paths.
+
+## As built
+
+- `statenet/src/edge/inspector/viewInfo.ts`: `LayoutBox.container`, `layoutOf(document, screen, shapes)`. Test:
+  `viewInfo.test.ts` ("should mark the containers …").
+- `statenet/src/edge/http/views.ts`: `drawLayout`, `xrayCard`, the focus per screen (`focusOf`), the CSS in
+  `VIEWS_LAYERS_CSS` (`.xray`).
+- `statenet/src/edge/http/inspect.ts`: `shell.placeInto`, the aim (`aimed`), `addInto`.
+- `statenet/src/edge/http/text.ts`: `views.addToPart` and `inspect.placeInto` in en, de, fr and es.
+- `docs/design/magnetic-show-views.md`: the Layout layer's bullet and its constraint.
+- No browser or e2e test covers the x-ray yet; it was checked in the editor (focus, breadcrumb, + into a container).
