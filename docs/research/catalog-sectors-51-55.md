@@ -308,6 +308,23 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | masteringStudio | Mastering studio | 512240 | soleProprietor smallBusiness | FIN CRM BOOK +masteringSessions | `business.project`, `business.order` | session, master | P0 | not looked up | 3 |
 | seedLibrary | Seed library | 519210 | nonProfit | INV +seedPackets | `business.inventory`, `common.asset` | variety, checkout | P0 | not looked up | 3 |
 | toyLibrary | Toy library | 519210 | nonProfit | INV SUBS +toyLoans | `common.asset`, `business.subscription` | toy, checkout | P0 | not looked up | 3 |
+| titleSearcher | Title abstractor | 541191 | soleProprietor smallBusiness | FIN CRM DOCS +titleSearches | `common.document`, `common.place` | search, instrument | P1 | not looked up | 3 |
+| rightOfWayAgent | Right-of-way agent | 541990 | smallBusiness | FIN CRM DOCS +rowParcels | `common.place`, `common.agreement` | parcel, offer | P1 | not looked up | 3 |
+| assetSearch | Asset search firm | 561611 | soleProprietor smallBusiness | FIN CRM DOCS +assetSearches | `business.workEffort`, `common.document` | case, account | P2 | not looked up | 3 |
+| litigationSupport | Litigation support firm | 541990 | smallBusiness | FIN CRM DOCS PEOPLE +reviewBatches | `business.project`, `common.document` | matter, document | P2 | not looked up | 3 |
+| trialGraphics | Trial graphics studio | 541430 | soleProprietor smallBusiness | FIN CRM DOCS +trialExhibits | `business.project`, `common.document` | exhibit, proof | P1 | not looked up | 3 |
+| immigrationConsultant | Immigration paralegal service | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +visaCases | `common.document`, `business.customerRelationship` | case, form | P2 | not looked up | 3 |
+| waterRightsConsultant | Water rights consultant | 541620 | soleProprietor smallBusiness | FIN CRM DOCS +waterRightsCases | `common.agreement`, `science.measurement` | right, report | P1 | not looked up | 3 |
+| carbonCredits | Carbon offset developer | 541620 | smallBusiness | FIN CRM DOCS +offsetProjects | `business.project`, `science.measurement` | project, verification | P1 | not looked up | 3 |
+| wetlandBanker | Wetland mitigation bank | 541620 | smallBusiness | FIN DOCS +wetlandCredits | `common.place`, `common.agreement` | parcel, credit sale | P2 | not looked up | 3 |
+| ranchBroker | Ranch real estate broker | 531210 | soleProprietor smallBusiness | FIN CRM DOCS +ranchListings | `business.order`, `common.place` | ranch, showing | P1 | not looked up | 3 |
+| patentBroker | Patent broker | 533110 | soleProprietor smallBusiness | FIN CRM DOCS +patentPortfolios | `common.agreement`, `business.order` | portfolio, buyer | P1 | not looked up | 3 |
+| syncLicensing | Music sync licensing agency | 512230 | smallBusiness | FIN CRM DOCS +syncCues | `common.agreement`, `business.order` | cue, license | P1 | not looked up | 3 |
+| royaltyAuditor | Royalty auditor | 541211 | soleProprietor smallBusiness | FIN CRM DOCS +royaltyAudits | `business.accounting`, `common.document` | audit, finding | P1 | not looked up | 3 |
+| seismicMonitor | Seismic monitoring firm | 541360 | smallBusiness | FIN ASSET DOCS +seismicStations | `science.measurement`, `common.asset` | station, event | P1 | not looked up | 3 |
+| avalancheForecaster | Avalanche forecasting service | 541990 | smallBusiness | FIN DOCS +avalancheZones | `science.measurement`, `common.place` | zone, observation | P1 | not looked up | 3 |
+| sommelierService | Sommelier consulting | 541990 | soleProprietor smallBusiness | FIN CRM +wineLists | `business.project`, `business.product` | list, tasting | P0 | not looked up | 3 |
+| specialEffects | Film special effects shop | 512199 | smallBusiness | FIN CRM WORK +effectBuilds | `business.project`, `business.workEffort` | effect, build | P1 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -5553,6 +5570,176 @@ Screens:
 - checkouts — transaction entry — pattern: transaction entry
 
 Models: uses `common.asset`; missing `toy`, `checkout`.
+
+### +titleSearches
+Searches ordered and the chain of instruments found.
+Users: titleSearcher.
+
+Screens:
+- searches — worklist — pattern: worklist
+- chain — document view — has: `universal.composed.activityTimeline`
+
+Models: uses `common.document`; missing `search`, `instrument`.
+
+### +rowParcels
+Parcels along the project and the offers to each owner.
+Users: rightOfWayAgent.
+
+Screens:
+- parcels — map view — has: `universal.composed.parcelMap`
+- offers — worklist — pattern: worklist
+
+Models: uses `common.agreement`; missing `parcel`, `offer`.
+
+### +assetSearches
+Cases open and the funds traced through accounts.
+Users: assetSearch.
+
+Screens:
+- cases — worklist — pattern: worklist
+- funds traced — document view — has: `universal.composed.fundsTracing`
+
+Models: uses `business.workEffort`; missing `case`, `account`.
+
+### +reviewBatches
+Matters under way and documents coded by the reviewers.
+Users: litigationSupport.
+
+Screens:
+- matters — list report — pattern: list report
+- document review — document view — has: `universal.composed.docReview`
+
+Models: uses `business.project`; missing `matter`, `document`.
+
+### +trialExhibits
+Exhibits by trial date and each proof marked by counsel.
+Users: trialGraphics.
+
+Screens:
+- exhibits — kanban — pattern: kanban
+- proofs — document view — has: `universal.composed.proofPins`
+
+Models: uses `business.project`; missing `exhibit`, `proof`.
+
+### +visaCases
+Cases by stage and the history of each filing.
+Users: immigrationConsultant.
+
+Screens:
+- cases — kanban — pattern: kanban
+- case history — document view — has: `universal.composed.activityTimeline`
+
+Models: uses `common.document`; missing `case`, `form`.
+
+### +waterRightsCases
+Rights by client and the signed report on each.
+Users: waterRightsConsultant.
+
+Screens:
+- rights — list report — pattern: list report
+- report — document view — has: `universal.composed.expertReport`
+
+Models: uses `common.document`; missing `right`, `report`.
+
+### +offsetProjects
+Projects by stage and the credits verified by year.
+Users: carbonCredits.
+
+Screens:
+- projects — kanban — pattern: kanban
+- credits — analytical list — pattern: analytical list
+
+Models: uses `business.project`; missing `project`, `verification`.
+
+### +wetlandCredits
+The bank's parcels and the credits sold to developers.
+Users: wetlandBanker.
+
+Screens:
+- parcels — map view — has: `universal.composed.parcelMap`
+- credit sales — list report — pattern: list report
+
+Models: uses `common.agreement`; missing `parcel`, `credit`, `sale`.
+
+### +ranchListings
+Ranches listed with their acreage and the showings.
+Users: ranchBroker.
+
+Screens:
+- listings — list report — pattern: list report
+- showings — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `ranch`, `showing`.
+
+### +patentPortfolios
+Portfolios for sale and the buyers at each stage.
+Users: patentBroker.
+
+Screens:
+- portfolios — list report — pattern: list report
+- buyers — kanban — pattern: kanban
+
+Models: uses `common.agreement`; missing `portfolio`, `buyer`.
+
+### +syncCues
+Briefs and pitches by stage and the licenses issued.
+Users: syncLicensing.
+
+Screens:
+- pitches — kanban — pattern: kanban
+- licenses — list report — pattern: list report
+
+Models: uses `common.agreement`; missing `cue`, `license`.
+
+### +royaltyAudits
+Audits by licensee and the underpayments found.
+Users: royaltyAuditor.
+
+Screens:
+- audits — worklist — pattern: worklist
+- findings — report — pattern: report
+
+Models: uses `business.accounting`; missing `audit`, `finding`.
+
+### +seismicStations
+Stations in the network and the events recorded.
+Users: seismicMonitor.
+
+Screens:
+- stations — map view — pattern: map view
+- events — analytical list — pattern: analytical list
+
+Models: uses `science.measurement`; missing `station`, `event`.
+
+### +avalancheZones
+The day's forecast by zone and the field observations.
+Users: avalancheForecaster.
+
+Screens:
+- forecast — document view — pattern: document view
+- observations — transaction entry — pattern: transaction entry
+
+Models: uses `science.measurement`; missing `zone`, `observation`.
+
+### +wineLists
+Each client's wine list and the tastings booked.
+Users: sommelierService.
+
+Screens:
+- wine lists — list report — pattern: list report
+- tastings — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `list`, `tasting`.
+
+### +effectBuilds
+The build schedule to the shoot and the effects by stage.
+Users: specialEffects.
+
+Screens:
+- schedule — document view — has: `universal.composed.ganttChart`
+- effects — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `effect`, `build`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

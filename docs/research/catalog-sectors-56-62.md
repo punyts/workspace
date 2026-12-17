@@ -330,6 +330,18 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | crisisLine | Crisis line | 624190 | nonProfit | DOCS PEOPLE +crisisShifts | `business.workEffort`, `common.person` | shift, call | P2 | not looked up | 3 |
 | paraglidingSchool | Paragliding school | 611620 | soleProprietor smallBusiness | FIN BOOK DOCS +paraglideStudents | `business.subscription`, `science.measurement` | student, flight | P1 | not looked up | 3 |
 | freedivingSchool | Freediving school | 611620 | soleProprietor smallBusiness | FIN BOOK +freediveCourses | `business.subscription`, `science.measurement` | course, dive | P1 | not looked up | 3 |
+| passportExpediter | Passport and visa expediter | 561599 | soleProprietor smallBusiness | FIN CRM DOCS +passportRuns | `common.document`, `business.workEffort` | application, courier run | P1 | not looked up | 3 |
+| falconryAbatement | Falconry bird abatement | 561710 | soleProprietor smallBusiness | FIN CRM ASSET +falconSites | `business.workEffort`, `common.asset` | site visit, bird | P1 | not looked up | 3 |
+| choirSchool | Children's choir | 611610 | nonProfit | FIN BOOK SUBS +choirRehearsals | `business.subscription` | singer, rehearsal | P0 | not looked up | 3 |
+| microschool | Microschool | 611110 | smallBusiness | FIN BOOK SUBS DOCS +microschoolMastery | `business.subscription`, `science.measurement` | student, mastery | P1 | not looked up | 3 |
+| forestSchool | Forest preschool | 624410 | smallBusiness | FIN BOOK SUBS DOCS +forestDays | `business.subscription`, `common.place` | child, outing | P1 | not looked up | 3 |
+| outdoorEducation | Outdoor education center | 611699 | nonProfit | FIN BOOK +schoolWeeks | `industry.hospitality.reservation`, `business.subscription` | school week, cabin | P1 | not looked up | 3 |
+| mathCircle | Math circle | 611691 | nonProfit | FIN BOOK +circleSessions | `business.subscription` | session, student | P0 | not looked up | 3 |
+| locksmithSchool | Locksmith school | 611519 | soleProprietor smallBusiness | FIN BOOK DOCS +lockPracticals | `business.subscription`, `common.compliance` | student, practical | P1 | not looked up | 3 |
+| roboticsLeague | Youth robotics league | 611699 | nonProfit | FIN BOOK +roboticsMatches | `business.subscription` | team, match | P0 | not looked up | 3 |
+| debateLeague | Speech and debate league | 611699 | nonProfit | FIN BOOK +debateRounds | `business.subscription` | entry, round | P0 | not looked up | 3 |
+| modelUN | Model UN conference | 611699 | nonProfit | FIN BOOK +unDelegations | `business.subscription`, `business.project` | delegation, committee | P0 | not looked up | 3 |
+| mockTrial | Mock trial program | 611699 | nonProfit | FIN BOOK +mockTrialRounds | `business.subscription` | team, round | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5575,6 +5587,126 @@ Screens:
 - dives — transaction entry — pattern: transaction entry
 
 Models: uses `business.subscription`; missing `course`, `dive`.
+
+### +passportRuns
+Applications by stage and the courier runs to the agency.
+Users: passportExpediter.
+
+Screens:
+- applications — kanban — pattern: kanban
+- courier runs — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `application`, `courier`, `run`.
+
+### +falconSites
+Site visits and the birds flown by each falconer.
+Users: falconryAbatement.
+
+Screens:
+- visits — calendar — pattern: calendar
+- birds — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `site`, `visit`, `bird`.
+
+### +choirRehearsals
+Singers by section and the rehearsal calendar.
+Users: choirSchool.
+
+Screens:
+- singers — list report — pattern: list report
+- rehearsals — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `singer`, `rehearsal`.
+
+### +microschoolMastery
+Students and their mastery by skill.
+Users: microschool.
+
+Screens:
+- students — list report — pattern: list report
+- mastery — document view — has: `universal.composed.trainingMatrix`
+
+Models: uses `business.subscription`; missing `student`, `mastery`.
+
+### +forestDays
+Children signed in and out at the trailhead and the day's site.
+Users: forestSchool.
+
+Screens:
+- sign in — transaction entry — pattern: transaction entry
+- trails — map view — has: `universal.composed.trailMap`
+
+Models: uses `business.subscription`; missing `child`, `outing`.
+
+### +schoolWeeks
+School weeks booked and the cabins by night.
+Users: outdoorEducation.
+
+Screens:
+- school weeks — calendar — pattern: calendar
+- cabins — calendar — has: `universal.composed.roomGrid`
+
+Models: uses `industry.hospitality.reservation`; missing `school`, `week`, `cabin`.
+
+### +circleSessions
+Sessions by level and the students enrolled.
+Users: mathCircle.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- students — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `session`, `student`.
+
+### +lockPracticals
+Students and their practical exams.
+Users: locksmithSchool.
+
+Screens:
+- students — list report — pattern: list report
+- practicals — checklist — pattern: checklist
+
+Models: uses `common.compliance`; missing `student`, `practical`.
+
+### +roboticsMatches
+Teams registered and the tournament bracket.
+Users: roboticsLeague.
+
+Screens:
+- teams — list report — pattern: list report
+- bracket — document view — has: `universal.composed.tournamentBracket`
+
+Models: uses `business.subscription`; missing `team`, `match`.
+
+### +debateRounds
+Entries by event and the elimination bracket.
+Users: debateLeague.
+
+Screens:
+- entries — list report — pattern: list report
+- bracket — document view — has: `universal.composed.tournamentBracket`
+
+Models: uses `business.subscription`; missing `entry`, `round`.
+
+### +unDelegations
+Delegations registered and their committee assignments.
+Users: modelUN.
+
+Screens:
+- delegations — list report — pattern: list report
+- assignments — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `delegation`, `committee`.
+
+### +mockTrialRounds
+Teams and the round pairings with their ballots.
+Users: mockTrial.
+
+Screens:
+- teams — list report — pattern: list report
+- ballots — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `team`, `round`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

@@ -466,11 +466,34 @@ stations, a steel plate nest, a gem grading report, a pay fishing lake, a sheet 
 sketch, an oilfield ticket, a lane safety briefing, a rental condition report and a fixture plan); those screens are
 patterns. None needed a new part. The library holds 473 parts, the catalog 2,301 industry apps.
 
+Asked for on 2026-12-16, a fifteenth time: "Do 100 more businesses we haven't checked". About 400 candidates were
+checked against the catalog's ids and names, and those that a broader row already covers (party entertainers for
+magicians, a dance studio for ballroom, a theater company for improv) were dropped. The fifteenth hundred: specialty
+crops and stock (pistachio processing, an olive mill, cottonseed oil, flax, elderberries, aronia, lotus, taro, vanilla,
+cacao, coffee, tea, indigo, silkworms, angora rabbits, reindeer, racing pigeons, medicinal leeches, black soldier
+flies, abalone, sea urchins, geoducks, burls, cedar shakes, horse logging, sphagnum, turquoise), utilities and
+builders (a microgrid, landfill gas, rainwater cisterns, house lifting, structural moving, water tower painting, a
+steeplejack), makers (a fiber mill, wreaths, Windsor chairs, decoys, kimchi, miso, tempeh, toffee, baklava, mochi,
+paletas), trade (a yacht broker, a fireworks display company, backline rental), professionals (a title abstractor, a
+right-of-way agent, asset search, litigation support, trial graphics, immigration paperwork, water rights, carbon
+offsets, wetland mitigation, ranch and patent brokers, sync licensing, royalty audits, seismic monitoring, avalanche
+forecasting, a sommelier, film effects), services and schools (a passport expediter, falconry bird abatement, a
+children's choir, a microschool, a forest preschool, outdoor education, a math circle, locksmith training, robotics,
+debate, model UN and mock trial) and recreation (a drum corps, a barbershop chorus, square dancing, parkour, footgolf,
+shuffleboard, bocce, croquet, go and word game clubs, mahjong, charitable gaming, raffles, off-track betting, tractor
+pulls, henna, a muralist, a literary agent, a speaker bureau, a tour manager, a kava bar, a tea room, 4-H). Their US
+establishment counts were not looked up. Of their 200 screens 150 are patterns and 50 are filled by 31 existing parts
+(the document review for litigation support, the funds tracing for asset searches, the beam check for house lifting,
+the scaffold elevation for the steeplejack, the hutch rows for angora rabbits, the bin levels for flax, the greenhouse
+bays for vanilla, the stage plot for backline rental, the tournament bracket for robotics, debate, shuffleboard and
+bocce, the billiard floor for mahjong tables, and the like). None needed a new part. The library holds 473 parts, the
+catalog 2,401 industry apps.
+
 The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name these parts instead of planned
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, the tenth hundred's to 197 more, and the eleventh hundred's, reusing 77 parts, to 16 more; the consolidation then moved 1,148 to patterns and merged 64 into others, leaving 471; the twelfth hundred's, reusing 38 parts, came to 2 more; the thirteenth hundred's, reusing 32, to none; the fourteenth hundred's, reusing 41, to none. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, the tenth hundred's to 197 more, and the eleventh hundred's, reusing 77 parts, to 16 more; the consolidation then moved 1,148 to patterns and merged 64 into others, leaving 471; the twelfth hundred's, reusing 38 parts, came to 2 more; the thirteenth hundred's, reusing 32, to none; the fourteenth hundred's, reusing 41, to none; the fifteenth hundred's, reusing 31, to none. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -993,6 +1016,9 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
   places them.
 - `docs/research/catalog-sectors-*.md`: the fourteenth hundred's rows and their industry apps (`+hullerLots` to
   `+guardPosts`), 55 of whose screens name existing parts and none a new one; `bin/catalog.mjs` `VERTICALS` places
+  them.
+- `docs/research/catalog-sectors-*.md`: the fifteenth hundred's rows and their industry apps (`+pistachioLots` to
+  `+teaSeatings`), 50 of whose screens name existing parts and none a new one; `bin/catalog.mjs` `VERTICALS` places
   them.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").

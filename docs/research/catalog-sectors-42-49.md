@@ -320,6 +320,9 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | duneBuggyTours | Dune buggy tours | 487110 | smallBusiness | FIN BOOK ASSET +buggyTours | `industry.hospitality.reservation`, `common.asset` | tour, buggy | P1 | not looked up | 3 |
 | fineArtShipper | Fine art shipper | 488510 | smallBusiness | FIN CRM DOCS +artShipments | `business.shipment`, `common.asset` | crate, shipment | P1 | not looked up | 3 |
 | buildingReuseStore | Building materials reuse store | 453310 | nonProfit | FIN INV POS +reuseDonations | `business.inventory`, `industry.retail.pointOfSale` | donation, item | P0 | not looked up | 3 |
+| yachtBroker | Yacht broker | 441222 | soleProprietor smallBusiness | FIN CRM DOCS +yachtListings | `business.order`, `common.agreement` | listing, offer | P1 | not looked up | 3 |
+| pyrotechnics | Fireworks display company | 453998 | smallBusiness | FIN DOCS PEOPLE +fireworkShows | `business.project`, `common.compliance` | show, permit | P2 | not looked up | 3 |
+| backlineRental | Backline rental | 532490 | smallBusiness | FIN INV CRM +backlineOrders | `common.asset`, `business.order` | order, stage | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5396,6 +5399,36 @@ Screens:
 - items — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `donation`, `item`.
+
+### +yachtListings
+Boats listed and the offers through survey to close.
+Users: yachtBroker.
+
+Screens:
+- listings — list report — pattern: list report
+- offers — kanban — pattern: kanban
+
+Models: uses `common.agreement`; missing `listing`, `offer`.
+
+### +fireworkShows
+Shows booked and the permits and site checks for each.
+Users: pyrotechnics.
+
+Screens:
+- shows — calendar — pattern: calendar
+- permits — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `show`, `permit`.
+
+### +backlineOrders
+The stage plot of each show and the gear out.
+Users: backlineRental.
+
+Screens:
+- stage plot — document view — has: `universal.composed.stagePlot`
+- gear out — list report — has: `universal.composed.assetCheckout`
+
+Models: uses `common.asset`; missing `order`, `stage`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

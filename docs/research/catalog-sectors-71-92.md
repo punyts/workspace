@@ -359,6 +359,29 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | crossingGuards | School crossing guard program | 922190 | government | PEOPLE DOCS +guardPosts | `common.place`, `common.person` | post, shift | P1 | not looked up | 3 |
 | birdObservatory | Bird observatory | 712190 | nonProfit | FIN BOOK DOCS +bandingStation | `science.measurement`, `common.place` | net check, band record | P1 | not looked up | 3 |
 | iceClimbingGuide | Ice climbing guide service | 713990 | soleProprietor smallBusiness | FIN BOOK ASSET +iceClimbs | `industry.hospitality.reservation`, `common.asset` | climb, gear | P1 | not looked up | 3 |
+| drumCorps | Drum and bugle corps | 711130 | nonProfit | FIN BOOK SUBS +corpsTour | `business.subscription`, `common.place` | member, show | P1 | not looked up | 3 |
+| barbershopChorus | Barbershop chorus | 711130 | nonProfit | FIN SUBS +chorusSingers | `business.subscription` | singer, performance | P0 | not looked up | 3 |
+| squareDanceClub | Square dance club | 813410 | nonProfit | FIN SUBS +squareDances | `business.subscription` | member, dance | P0 | not looked up | 3 |
+| parkourGym | Parkour gym | 713940 | soleProprietor smallBusiness | FIN BOOK POS SUBS +parkourClasses | `business.subscription` | class, member | P0 | not looked up | 3 |
+| footgolfCourse | Footgolf course | 713990 | soleProprietor smallBusiness | FIN BOOK POS +footgolfTees | `industry.hospitality.reservation`, `common.place` | tee time, hole | P0 | not looked up | 3 |
+| shuffleboardClub | Shuffleboard club | 713990 | smallBusiness | FIN POS BOOK +shuffleCourts | `industry.hospitality.reservation`, `business.subscription` | court booking, bracket | P0 | not looked up | 3 |
+| bocceClub | Bocce club | 713990 | nonProfit | FIN SUBS +bocceBracket | `business.subscription` | team, bracket | P0 | not looked up | 3 |
+| croquetClub | Croquet club | 713990 | nonProfit | FIN SUBS BOOK +croquetLawns | `business.subscription` | member, lawn booking | P0 | not looked up | 3 |
+| goClub | Go club | 813410 | nonProfit | FIN SUBS +goRatings | `business.subscription`, `science.measurement` | member, game | P0 | not looked up | 3 |
+| scrabbleClub | Word game club | 813410 | nonProfit | FIN SUBS +wordGames | `business.subscription`, `science.measurement` | player, game | P0 | not looked up | 3 |
+| mahjongParlor | Mahjong parlor | 713990 | soleProprietor smallBusiness | FIN POS BOOK +mahjongTables | `industry.retail.pointOfSale`, `industry.hospitality.reservation` | table, session | P0 | not looked up | 3 |
+| pullTabs | Charitable gaming operator | 713290 | nonProfit | FIN POS DOCS +pullTabDeals | `common.compliance`, `business.payment` | deal, payout | P2 | not looked up | 3 |
+| raffleOperator | Raffle and 50/50 operator | 713290 | nonProfit | FIN POS DOCS +raffleDraws | `common.compliance`, `business.payment` | draw, ticket sale | P1 | not looked up | 3 |
+| offTrackBetting | Off-track betting parlor | 713290 | smallBusiness | FIN POS DOCS +wagerWindows | `business.payment`, `common.compliance` | race, wager | P2 | not looked up | 3 |
+| tractorPull | Tractor pull association | 711310 | nonProfit | FIN BOOK +pullHooks | `business.subscription`, `science.measurement` | hook, class | P0 | not looked up | 3 |
+| hennaArtist | Henna artist | 812199 | soleProprietor smallBusiness | FIN BOOK +hennaBookings | `business.order`, `business.customerRelationship` | booking, design | P0 | not looked up | 3 |
+| muralist | Muralist | 711510 | soleProprietor smallBusiness | FIN CRM +muralWalls | `business.project`, `business.order` | wall, proof | P0 | not looked up | 3 |
+| literaryAgent | Literary agent | 711410 | soleProprietor smallBusiness | FIN CRM DOCS +manuscriptSubs | `common.agreement`, `business.project` | manuscript, submission | P1 | not looked up | 3 |
+| speakerBureau | Speaker bureau | 711410 | smallBusiness | FIN CRM BOOK +speakerEngagements | `business.order`, `common.agreement` | speaker, engagement | P1 | not looked up | 3 |
+| tourManager | Concert tour manager | 711410 | soleProprietor smallBusiness | FIN CRM +tourAdvance | `business.project` | show, advance | P1 | not looked up | 3 |
+| kavaBar | Kava bar | 722410 | soleProprietor smallBusiness | FIN INV POS +kavaTabs | `industry.retail.pointOfSale`, `business.inventory` | tab, root stock | P0 | not looked up | 3 |
+| teaRoom | Afternoon tea room | 722511 | soleProprietor smallBusiness | FIN BOOK POS +teaSeatings | `industry.hospitality.reservation`, `industry.retail.pointOfSale` | seating, order | P0 | not looked up | 3 |
+| fourHClub | 4-H club | 813410 | nonProfit | FIN SUBS +clubProjects | `business.subscription` | member, project | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5664,6 +5687,236 @@ Screens:
 - gear checkout — list report — has: `universal.composed.assetCheckout`
 
 Models: uses `industry.hospitality.reservation`; missing `climb`, `gear`.
+
+### +corpsTour
+Members by section and the tour's shows on the route.
+Users: drumCorps.
+
+Screens:
+- members — list report — pattern: list report
+- tour — map view — has: `universal.composed.stopRouteMap`
+
+Models: uses `business.subscription`; missing `member`, `show`.
+
+### +chorusSingers
+Singers by part and the performances.
+Users: barbershopChorus.
+
+Screens:
+- singers — list report — pattern: list report
+- performances — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `singer`, `performance`.
+
+### +squareDances
+Members and the dances with their callers.
+Users: squareDanceClub.
+
+Screens:
+- members — list report — pattern: list report
+- dances — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `member`, `dance`.
+
+### +parkourClasses
+Classes by level and the members.
+Users: parkourGym.
+
+Screens:
+- classes — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `class`, `member`.
+
+### +footgolfTees
+Tee times and the course with each hole.
+Users: footgolfCourse.
+
+Screens:
+- tee times — calendar — pattern: calendar
+- course — map view — has: `universal.composed.holeCourseMap`
+
+Models: uses `industry.hospitality.reservation`; missing `tee`, `time`, `hole`.
+
+### +shuffleCourts
+Court bookings and the tournament bracket.
+Users: shuffleboardClub.
+
+Screens:
+- courts — calendar — pattern: calendar
+- bracket — document view — has: `universal.composed.tournamentBracket`
+
+Models: uses `industry.hospitality.reservation`; missing `court`, `booking`, `bracket`.
+
+### +bocceBracket
+Teams in the league and the playoff bracket.
+Users: bocceClub.
+
+Screens:
+- teams — list report — pattern: list report
+- bracket — document view — has: `universal.composed.tournamentBracket`
+
+Models: uses `business.subscription`; missing `team`, `bracket`.
+
+### +croquetLawns
+Members and the lawn bookings.
+Users: croquetClub.
+
+Screens:
+- members — list report — pattern: list report
+- lawns — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `member`, `lawn`, `booking`.
+
+### +goRatings
+Members by rating and the games recorded.
+Users: goClub.
+
+Screens:
+- members — list report — pattern: list report
+- games — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `member`, `game`.
+
+### +wordGames
+Players by rating and the club games.
+Users: scrabbleClub.
+
+Screens:
+- players — list report — pattern: list report
+- games — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `player`, `game`.
+
+### +mahjongTables
+Each table with its players and time on the clock.
+Users: mahjongParlor.
+
+Screens:
+- tables — document view — has: `universal.composed.tableFloor`
+- sessions — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `table`, `session`.
+
+### +pullTabDeals
+Pull-tab deals in play and the payouts and reports.
+Users: pullTabs.
+
+Screens:
+- deals — list report — pattern: list report
+- reports — report — pattern: report
+
+Models: uses `common.compliance`; missing `deal`, `payout`.
+
+### +raffleDraws
+Draws scheduled and the tickets sold for each.
+Users: raffleOperator.
+
+Screens:
+- draws — calendar — pattern: calendar
+- ticket sales — transaction entry — pattern: transaction entry
+
+Models: uses `common.compliance`; missing `draw`, `ticket`, `sale`.
+
+### +wagerWindows
+Races on the card and the wagers by window.
+Users: offTrackBetting.
+
+Screens:
+- races — calendar — pattern: calendar
+- wagers — transaction entry — pattern: transaction entry
+
+Models: uses `business.payment`; missing `race`, `wager`.
+
+### +pullHooks
+Each hook's distance by class and the pulls on the calendar.
+Users: tractorPull.
+
+Screens:
+- hooks — transaction entry — pattern: transaction entry
+- pulls — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `hook`, `class`.
+
+### +hennaBookings
+Bridal and event bookings and the designs chosen.
+Users: hennaArtist.
+
+Screens:
+- bookings — calendar — pattern: calendar
+- designs — list report — pattern: list report
+
+Models: uses `business.order`; missing `booking`, `design`.
+
+### +muralWalls
+Each design proof marked by the client and the paint matched.
+Users: muralist.
+
+Screens:
+- proof — document view — has: `universal.composed.proofPins`
+- paint match — document view — has: `universal.composed.colorMatch`
+
+Models: uses `business.project`; missing `wall`, `proof`.
+
+### +manuscriptSubs
+Manuscripts on submission and the editors at each stage.
+Users: literaryAgent.
+
+Screens:
+- submissions — kanban — pattern: kanban
+- clients — list report — pattern: list report
+
+Models: uses `common.agreement`; missing `manuscript`, `submission`.
+
+### +speakerEngagements
+Speakers by topic and fee and the engagements booked.
+Users: speakerBureau.
+
+Screens:
+- speakers — list report — pattern: list report
+- engagements — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `speaker`, `engagement`.
+
+### +tourAdvance
+The tour's shows on the route and each show's advance.
+Users: tourManager.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- advance — checklist — pattern: checklist
+
+Models: uses `business.project`; missing `show`, `advance`.
+
+### +kavaTabs
+Tabs at the bar and the root on hand.
+Users: kavaBar.
+
+Screens:
+- tabs — transaction entry — pattern: transaction entry
+- stock — list report — pattern: list report
+
+Models: uses `industry.retail.pointOfSale`; missing `tab`, `root`, `stock`.
+
+### +teaSeatings
+Seatings booked by table and the orders.
+Users: teaRoom.
+
+Screens:
+- seatings — calendar — pattern: calendar
+- orders — transaction entry — pattern: transaction entry
+
+Models: uses `industry.hospitality.reservation`; missing `seating`, `order`.
+
+### +clubProjects
+Members and their projects through the fair.
+Users: fourHClub.
+
+Screens:
+- members — list report — pattern: list report
+- projects — kanban — pattern: kanban
+
+Models: uses `business.subscription`; missing `member`, `project`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in
