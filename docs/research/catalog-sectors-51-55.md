@@ -348,6 +348,20 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | farmAppraiser | Farm and ranch appraiser | 531320 | soleProprietor smallBusiness | FIN CRM DOCS +farmAppraisals | `common.place`, `common.document` | parcel, appraisal | P1 | not looked up | 3 |
 | horseAppraiser | Equine appraiser | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +horseAppraisals | `common.asset`, `common.document` | horse, report | P1 | not looked up | 3 |
 | tileDrainage | Farm drainage tile contractor | 238910 | smallBusiness | FIN CRM WORK +tileInstalls | `business.project`, `common.place` | field, install | P1 | not looked up | 3 |
+| biorepository | Biorepository | 541714 | smallBusiness | FIN INV DOCS +specimenBank | `common.asset`, `common.compliance` | specimen, request | P2 | not looked up | 3 |
+| soc2Auditor | SOC 2 audit firm | 541211 | smallBusiness | FIN CRM DOCS +socAudits | `business.project`, `common.document` | engagement, control test | P2 | not looked up | 3 |
+| privacyConsultant | Privacy consultant | 541618 | soleProprietor smallBusiness | FIN CRM DOCS +privacyAssessments | `business.project`, `common.document` | client, assessment | P1 | not looked up | 3 |
+| codingAudit | Medical coding auditor | 541219 | soleProprietor smallBusiness | FIN CRM DOCS +codingAudits | `business.project`, `common.document` | audit, finding | P1 | not looked up | 3 |
+| archivist | Archives consultant | 519120 | soleProprietor smallBusiness | FIN CRM DOCS +archiveProjects | `business.project`, `common.document` | collection, box | P0 | not looked up | 3 |
+| landBank | Land bank | 925120 | government | FIN DOCS +landBankParcels | `common.place`, `common.agreement` | parcel, sale | P2 | not looked up | 3 |
+| redevelopmentAgency | Downtown redevelopment agency | 925120 | government | FIN DOCS +redevelopmentProjects | `business.project`, `common.place` | project, parcel | P2 | not looked up | 3 |
+| mediaTransfer | Home movie and tape transfer | 512199 | soleProprietor smallBusiness | FIN CRM POS +transferOrders | `business.order`, `business.workEffort` | order, reel | P0 | not looked up | 3 |
+| filmLab | Film developing lab | 812921 | soleProprietor smallBusiness | FIN CRM POS +filmRolls | `business.order`, `business.workEffort` | roll, scan | P0 | not looked up | 3 |
+| bleacherRental | Bleacher and grandstand rental | 532490 | smallBusiness | FIN ASSET CRM +bleacherBoard | `common.asset`, `business.order` | unit, event | P1 | not looked up | 3 |
+| fencingRental | Temporary fence rental | 532490 | smallBusiness | FIN ASSET CRM +tempFenceJobs | `common.asset`, `business.order` | fence run, job | P0 | not looked up | 3 |
+| portableStage | Mobile stage rental | 532490 | smallBusiness | FIN ASSET CRM DOCS +mobileStages | `common.asset`, `business.order` | stage, booking | P1 | not looked up | 3 |
+| merchandiser | Retail merchandising service | 541613 | smallBusiness | FIN PEOPLE +storeVisits | `business.workEffort` | store visit, task | P1 | not looked up | 3 |
+| windowDresser | Visual merchandiser | 541490 | soleProprietor smallBusiness | FIN CRM +windowInstalls | `business.project` | window, install | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -5993,6 +6007,146 @@ Screens:
 - installs — calendar — pattern: calendar
 
 Models: uses `business.project`; missing `field`, `install`.
+
+### +specimenBank
+Specimens by freezer and each one traced to the studies it went to.
+Users: biorepository.
+
+Screens:
+- freezers — list report — pattern: list report
+- trace — document view — has: `universal.composed.lotTrace`
+
+Models: uses `common.compliance`; missing `specimen`, `request`.
+
+### +socAudits
+Engagements by stage and the signed report for each.
+Users: soc2Auditor.
+
+Screens:
+- engagements — kanban — pattern: kanban
+- report — document view — has: `universal.composed.expertReport`
+
+Models: uses `business.project`; missing `engagement`, `control`, `test`.
+
+### +privacyAssessments
+Assessments by client and the signed findings.
+Users: privacyConsultant.
+
+Screens:
+- assessments — worklist — pattern: worklist
+- report — document view — has: `universal.composed.expertReport`
+
+Models: uses `business.project`; missing `client`, `assessment`.
+
+### +codingAudits
+Audits by practice and the signed report of findings.
+Users: codingAudit.
+
+Screens:
+- audits — worklist — pattern: worklist
+- report — document view — has: `universal.composed.expertReport`
+
+Models: uses `business.project`; missing `audit`, `finding`.
+
+### +archiveProjects
+Collections processed by box and the finding aids.
+Users: archivist.
+
+Screens:
+- boxes — list report — pattern: list report
+- projects — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `collection`, `box`.
+
+### +landBankParcels
+Vacant parcels on the map by status and the sales to buyers.
+Users: landBank.
+
+Screens:
+- parcels — map view — has: `universal.composed.parcelMap`
+- sales — worklist — pattern: worklist
+
+Models: uses `common.place`; missing `parcel`, `sale`.
+
+### +redevelopmentProjects
+Parcels in the district and each project's schedule.
+Users: redevelopmentAgency.
+
+Screens:
+- parcels — map view — has: `universal.composed.parcelMap`
+- schedule — document view — has: `universal.composed.ganttChart`
+
+Models: uses `business.project`; missing `project`, `parcel`.
+
+### +transferOrders
+Orders by stage and the reels and tapes in each.
+Users: mediaTransfer.
+
+Screens:
+- orders — kanban — pattern: kanban
+- items — list report — pattern: list report
+
+Models: uses `business.order`; missing `order`, `reel`.
+
+### +filmRolls
+Rolls received by process and the scans delivered.
+Users: filmLab.
+
+Screens:
+- rolls — kanban — pattern: kanban
+- scans — list report — pattern: list report
+
+Models: uses `business.order`; missing `roll`, `scan`.
+
+### +bleacherBoard
+Each unit out, due back or in repair and the events booked.
+Users: bleacherRental.
+
+Screens:
+- units — document view — has: `universal.composed.fleetStatusBoard`
+- events — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `unit`, `event`.
+
+### +tempFenceJobs
+The fence drawn on each site and the jobs by date.
+Users: fencingRental.
+
+Screens:
+- layout — document view — has: `universal.composed.fenceLayout`
+- jobs — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `fence`, `run`, `job`.
+
+### +mobileStages
+Each stage trailer out, due back or ready and the bookings.
+Users: portableStage.
+
+Screens:
+- stages — document view — has: `universal.composed.fleetStatusBoard`
+- bookings — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `stage`, `booking`.
+
+### +storeVisits
+Store visits on each rep's route and the shelf tasks done.
+Users: merchandiser.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- tasks — checklist — pattern: checklist
+
+Models: uses `business.workEffort`; missing `store`, `visit`, `task`.
+
+### +windowInstalls
+Each window's design proof and the install nights.
+Users: windowDresser.
+
+Screens:
+- proofs — document view — has: `universal.composed.proofPins`
+- installs — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `window`, `install`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

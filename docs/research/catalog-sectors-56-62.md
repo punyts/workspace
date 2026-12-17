@@ -351,6 +351,22 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | windshieldRepair | Mobile windshield repair | 811122 | soleProprietor smallBusiness | FIN CRM BOOK +glassJobs | `business.workEffort`, `business.order` | job, claim | P1 | not looked up | 3 |
 | kiteboardSchool | Kiteboarding school | 611620 | soleProprietor smallBusiness | FIN BOOK +kiteLessons | `business.subscription`, `common.place` | lesson, spot | P0 | not looked up | 3 |
 | hangGlidingSchool | Hang gliding school | 611620 | soleProprietor smallBusiness | FIN BOOK DOCS +hangFlights | `business.subscription`, `common.compliance` | student, flight | P1 | not looked up | 3 |
+| locumTenens | Locum tenens agency | 561320 | smallBusiness | FIN CRM PEOPLE DOCS +locumAssignments | `business.workEffort`, `common.agreement` | assignment, provider | P2 | not looked up | 3 |
+| auPairAgency | Au pair agency | 561311 | smallBusiness | FIN CRM DOCS +auPairMatches | `common.agreement`, `business.customerRelationship` | match, host family | P1 | not looked up | 3 |
+| admissionsConsultant | College admissions consultant | 611710 | soleProprietor smallBusiness | FIN CRM +applicationTracker | `business.project`, `business.customerRelationship` | student, application | P0 | not looked up | 3 |
+| brailleTranscriber | Braille transcription service | 541930 | soleProprietor smallBusiness | FIN CRM +brailleOrders | `business.order`, `business.workEffort` | book, page | P0 | not looked up | 3 |
+| audioDescription | Audio description service | 512191 | soleProprietor smallBusiness | FIN CRM +describedTitles | `business.project`, `business.workEffort` | title, script | P0 | not looked up | 3 |
+| patientAdvocate | Private patient advocate | 621999 | soleProprietor smallBusiness | FIN CRM DOCS +advocacyCases | `common.document`, `business.customerRelationship` | client, case | P1 | not looked up | 3 |
+| dnaTesting | DNA and paternity testing site | 621511 | soleProprietor smallBusiness | FIN BOOK DOCS +dnaCollections | `common.compliance`, `business.order` | collection, case | P1 | not looked up | 3 |
+| hippotherapy | Hippotherapy center | 621340 | smallBusiness | FIN BOOK ASSET DOCS +hippoSessions | `business.workEffort`, `common.asset` | session, horse | P1 | not looked up | 3 |
+| artTherapy | Art therapy practice | 621330 | soleProprietor smallBusiness | FIN BOOK DOCS +artSessions | `business.workEffort`, `business.customerRelationship` | client, session | P1 | not looked up | 3 |
+| dramaTherapy | Drama therapy practice | 621330 | soleProprietor smallBusiness | FIN BOOK DOCS +dramaGroups | `business.workEffort`, `business.customerRelationship` | group, session | P1 | not looked up | 3 |
+| therapyDogs | Therapy dog organization | 813319 | nonProfit | FIN SUBS DOCS +therapyTeams | `business.subscription`, `common.compliance` | team, visit | P0 | not looked up | 3 |
+| wildernessTherapy | Wilderness therapy program | 624110 | smallBusiness | FIN BOOK PEOPLE DOCS +fieldWeeks | `business.workEffort`, `common.compliance` | student, field week | P2 | not looked up | 3 |
+| scalpMicro | Scalp micropigmentation studio | 812199 | soleProprietor smallBusiness | FIN BOOK +scalpSessions | `business.order`, `business.customerRelationship` | client, session | P0 | not looked up | 3 |
+| electrolysis | Electrolysis studio | 812199 | soleProprietor smallBusiness | FIN BOOK +electrolysisTreatments | `business.order`, `business.customerRelationship` | client, treatment | P0 | not looked up | 3 |
+| pilgrimageTours | Pilgrimage tour operator | 561520 | soleProprietor smallBusiness | FIN BOOK DOCS +pilgrimageTrips | `industry.hospitality.reservation`, `business.order` | trip, pilgrim | P1 | not looked up | 3 |
+| chaplaincy | Chaplaincy service | 813110 | nonProfit | FIN PEOPLE +chaplainVisits | `business.workEffort` | site, visit | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5806,6 +5822,166 @@ Screens:
 - forecast — document view — has: `universal.composed.siteForecast`
 
 Models: uses `business.subscription`; missing `student`, `flight`.
+
+### +locumAssignments
+Providers' availability and the assignments sent for signature.
+Users: locumTenens.
+
+Screens:
+- availability — document view — has: `universal.composed.availabilityGrid`
+- contracts — document view — has: `universal.composed.signatureRequest`
+
+Models: uses `business.workEffort`; missing `assignment`, `provider`.
+
+### +auPairMatches
+Host families and au pairs by match stage and the placement agreement.
+Users: auPairAgency.
+
+Screens:
+- matches — kanban — pattern: kanban
+- agreement — document view — has: `universal.composed.agreementDocument`
+
+Models: uses `common.agreement`; missing `match`, `host`, `family`.
+
+### +applicationTracker
+Students and each application's deadline and status.
+Users: admissionsConsultant.
+
+Screens:
+- students — list report — pattern: list report
+- applications — worklist — pattern: worklist
+
+Models: uses `business.project`; missing `student`, `application`.
+
+### +brailleOrders
+Books and documents in transcription and their pages.
+Users: brailleTranscriber.
+
+Screens:
+- orders — kanban — pattern: kanban
+- pages — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `book`, `page`.
+
+### +describedTitles
+Titles in work by stage and the narrators booked.
+Users: audioDescription.
+
+Screens:
+- titles — kanban — pattern: kanban
+- sessions — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `title`, `script`.
+
+### +advocacyCases
+Clients' cases by stage and each case's history.
+Users: patientAdvocate.
+
+Screens:
+- cases — kanban — pattern: kanban
+- history — document view — has: `universal.composed.activityTimeline`
+
+Models: uses `common.document`; missing `client`, `case`.
+
+### +dnaCollections
+Collections booked and each case's chain of custody.
+Users: dnaTesting.
+
+Screens:
+- collections — calendar — pattern: calendar
+- custody — checklist — pattern: checklist
+
+Models: uses `common.compliance`; missing `collection`, `case`.
+
+### +hippoSessions
+The day's sessions across therapists and horses.
+Users: hippotherapy.
+
+Screens:
+- day — document view — has: `universal.composed.resourceDay`
+- horses — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `session`, `horse`.
+
+### +artSessions
+Clients and their sessions and notes.
+Users: artTherapy.
+
+Screens:
+- clients — list report — pattern: list report
+- sessions — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `client`, `session`.
+
+### +dramaGroups
+Groups and individual clients and their sessions.
+Users: dramaTherapy.
+
+Screens:
+- groups — list report — pattern: list report
+- sessions — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `group`, `session`.
+
+### +therapyTeams
+Teams against each certification and the facility visits.
+Users: therapyDogs.
+
+Screens:
+- certifications — document view — has: `universal.composed.trainingMatrix`
+- visits — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `team`, `visit`.
+
+### +fieldWeeks
+Students by group and the field weeks with their check-ins.
+Users: wildernessTherapy.
+
+Screens:
+- students — list report — pattern: list report
+- check-ins — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `student`, `field`, `week`.
+
+### +scalpSessions
+Clients and their sessions to completion.
+Users: scalpMicro.
+
+Screens:
+- clients — list report — pattern: list report
+- sessions — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `client`, `session`.
+
+### +electrolysisTreatments
+Clients by area treated and the appointments.
+Users: electrolysis.
+
+Screens:
+- clients — list report — pattern: list report
+- appointments — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `client`, `treatment`.
+
+### +pilgrimageTrips
+Trips by date and the pilgrims with their documents.
+Users: pilgrimageTours.
+
+Screens:
+- trips — calendar — pattern: calendar
+- pilgrims — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `trip`, `pilgrim`.
+
+### +chaplainVisits
+Sites served and each chaplain's visits.
+Users: chaplaincy.
+
+Screens:
+- sites — list report — pattern: list report
+- visits — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `site`, `visit`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

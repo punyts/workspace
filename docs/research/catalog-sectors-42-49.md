@@ -333,6 +333,10 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | containerDepot | Empty container depot | 493190 | smallBusiness | FIN ASSET DOCS +depotGate | `common.asset`, `business.order` | container, gate move | P1 | not looked up | 3 |
 | truckWash | Truck wash | 811192 | smallBusiness | FIN POS +truckWashes | `industry.retail.pointOfSale`, `business.order` | wash, fleet account | P0 | not looked up | 3 |
 | waterVending | Water vending machine operator | 454210 | soleProprietor smallBusiness | FIN ASSET DOCS +vendingWater | `common.asset`, `science.measurement` | machine, service visit | P1 | not looked up | 3 |
+| watchDealer | Pre-owned watch dealer | 448310 | soleProprietor smallBusiness | FIN INV POS DOCS +watchStock | `business.inventory`, `business.order` | watch, sale | P1 | not looked up | 3 |
+| sneakerReseller | Sneaker reseller | 448210 | soleProprietor smallBusiness | FIN INV POS +sneakerStock | `business.inventory`, `business.order` | pair, sale | P0 | not looked up | 3 |
+| mastectomyBoutique | Mastectomy and post-surgery boutique | 446199 | soleProprietor smallBusiness | FIN INV BOOK POS DOCS +postSurgeryFittings | `business.order`, `business.customerRelationship` | fitting, claim | P1 | not looked up | 3 |
+| listBroker | Mailing list broker | 425120 | soleProprietor smallBusiness | FIN CRM +listOrders | `business.order`, `common.agreement` | list, order | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5539,6 +5543,46 @@ Screens:
 - tests — analytical list — pattern: analytical list
 
 Models: uses `common.asset`; missing `machine`, `service`, `visit`.
+
+### +watchStock
+Watches in stock with their papers and the sales.
+Users: watchDealer.
+
+Screens:
+- stock — list report — pattern: list report
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `business.inventory`; missing `watch`, `sale`.
+
+### +sneakerStock
+Pairs in stock by size and the sales by channel.
+Users: sneakerReseller.
+
+Screens:
+- stock — list report — pattern: list report
+- sales — analytical list — pattern: analytical list
+
+Models: uses `business.inventory`; missing `pair`, `sale`.
+
+### +postSurgeryFittings
+Fittings booked and the insurance claims for each.
+Users: mastectomyBoutique.
+
+Screens:
+- fittings — calendar — pattern: calendar
+- claims — list report — pattern: list report
+
+Models: uses `business.order`; missing `fitting`, `claim`.
+
+### +listOrders
+Lists by source and count and the rental orders.
+Users: listBroker.
+
+Screens:
+- lists — list report — pattern: list report
+- orders — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `list`, `order`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

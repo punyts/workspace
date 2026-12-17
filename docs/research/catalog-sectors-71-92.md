@@ -397,6 +397,28 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | tintypeStudio | Tintype portrait studio | 541921 | soleProprietor smallBusiness | FIN BOOK POS +plateSittings | `industry.hospitality.reservation`, `business.order` | sitting, plate | P0 | not looked up | 3 |
 | carWrapShop | Vehicle wrap shop | 811121 | smallBusiness | FIN CRM WORK +wrapJobs | `business.order`, `business.project` | wrap job, proof | P1 | not looked up | 3 |
 | marineInstrumentRepair | Marine instrument repair | 811219 | soleProprietor smallBusiness | FIN CRM WORK +instrumentRepairs | `business.workEffort` | instrument, repair | P0 | not looked up | 3 |
+| pinballRepair | Pinball and arcade repair | 811211 | soleProprietor smallBusiness | FIN CRM WORK +pinballCalls | `business.workEffort`, `common.asset` | machine, call | P0 | not looked up | 3 |
+| jukeboxRepair | Jukebox restorer | 811211 | soleProprietor smallBusiness | FIN CRM WORK +jukeboxJobs | `business.workEffort`, `business.order` | jukebox, restoration | P0 | not looked up | 3 |
+| vintageRadioRepair | Vintage radio repair | 811211 | soleProprietor smallBusiness | FIN CRM WORK +radioRepairs | `business.workEffort` | set, repair | P0 | not looked up | 3 |
+| slotMachineRepair | Slot machine service company | 811211 | smallBusiness | FIN CRM WORK DOCS +slotCalls | `business.workEffort`, `common.compliance` | machine, call | P1 | not looked up | 3 |
+| cameraRepair | Camera repair shop | 811211 | soleProprietor smallBusiness | FIN CRM WORK +cameraRepairs | `business.workEffort` | camera, estimate | P0 | not looked up | 3 |
+| mannequinRepair | Mannequin repair and rental | 811490 | soleProprietor smallBusiness | FIN CRM WORK +mannequinJobs | `business.workEffort`, `common.asset` | mannequin, order | P0 | not looked up | 3 |
+| moveManager | Senior move manager | 812990 | soleProprietor smallBusiness | FIN CRM BOOK +seniorMoves | `business.project`, `business.customerRelationship` | move, task | P0 | not looked up | 3 |
+| theaterRigging | Theater rigging contractor | 238290 | smallBusiness | FIN CRM WORK DOCS +riggingInspections | `business.project`, `common.compliance` | venue, inspection | P1 | not looked up | 3 |
+| laserShow | Laser show company | 711190 | smallBusiness | FIN CRM DOCS +laserShows | `business.project`, `common.compliance` | show, variance | P1 | not looked up | 3 |
+| droneShow | Drone light show company | 711190 | smallBusiness | FIN ASSET DOCS +droneShows | `business.project`, `common.compliance` | show, waiver | P1 | not looked up | 3 |
+| projectionMapping | Projection mapping studio | 711190 | smallBusiness | FIN CRM +projectionShows | `business.project` | show, content proof | P1 | not looked up | 3 |
+| iceSculptor | Ice sculpture studio | 711510 | soleProprietor smallBusiness | FIN CRM +iceOrders | `business.order` | order, delivery | P0 | not looked up | 3 |
+| sandSculptor | Sand sculpture company | 711510 | soleProprietor smallBusiness | FIN CRM +sandBuilds | `business.order`, `business.project` | event, build | P0 | not looked up | 3 |
+| chainsawCarver | Chainsaw carver | 711510 | soleProprietor smallBusiness | FIN CRM SHOP +carvingCommissions | `business.order`, `business.product` | commission, piece | P0 | not looked up | 3 |
+| ponyRides | Pony rides and petting zoo | 713990 | soleProprietor smallBusiness | FIN BOOK ASSET +ponyParties | `business.order`, `common.asset` | party, animal | P0 | not looked up | 3 |
+| infraredSauna | Infrared sauna studio | 812199 | soleProprietor smallBusiness | FIN BOOK POS SUBS +saunaSessions | `business.subscription`, `industry.hospitality.reservation` | session, member | P0 | not looked up | 3 |
+| hammam | Hammam and bathhouse | 812199 | smallBusiness | FIN BOOK POS +bathVisits | `industry.hospitality.reservation`, `industry.retail.pointOfSale` | visit, treatment | P0 | not looked up | 3 |
+| meditationCenter | Meditation retreat center | 813110 | nonProfit | FIN BOOK +meditationRetreats | `industry.hospitality.reservation`, `business.subscription` | retreat, room | P0 | not looked up | 3 |
+| monastery | Monastery with guesthouse | 813110 | nonProfit | FIN BOOK SHOP +guesthouseStays | `industry.hospitality.reservation`, `business.product` | guest, product order | P0 | not looked up | 3 |
+| lawLibrary | County law library | 519120 | government | FIN DOCS +lawLibraryRequests | `common.document` | patron, request | P0 | not looked up | 3 |
+| skiJumpClub | Ski jumping club | 711211 | nonProfit | FIN SUBS +jumpMeets | `business.subscription`, `science.measurement` | jumper, meet | P0 | not looked up | 3 |
+| velodrome | Velodrome | 711310 | nonProfit | FIN BOOK SUBS +trackSessions | `business.subscription`, `industry.hospitality.reservation` | track session, race | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6082,6 +6104,226 @@ Screens:
 - customers — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `instrument`, `repair`.
+
+### +pinballCalls
+The day's service calls on the route and the machines in the shop.
+Users: pinballRepair.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- shop — kanban — pattern: kanban
+
+Models: uses `business.workEffort`; missing `machine`, `call`.
+
+### +jukeboxJobs
+Machines in restoration by stage and the parts sold.
+Users: jukeboxRepair.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- parts — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `jukebox`, `restoration`.
+
+### +radioRepairs
+Sets in for repair by stage and the tubes in stock.
+Users: vintageRadioRepair.
+
+Screens:
+- repairs — kanban — pattern: kanban
+- tubes — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `set`, `repair`.
+
+### +slotCalls
+Machines by floor location and the service calls.
+Users: slotMachineRepair.
+
+Screens:
+- machines — list report — pattern: list report
+- calls — worklist — pattern: worklist
+
+Models: uses `business.workEffort`; missing `machine`, `call`.
+
+### +cameraRepairs
+Cameras and lenses in by stage and the estimates.
+Users: cameraRepair.
+
+Screens:
+- repairs — kanban — pattern: kanban
+- estimates — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `camera`, `estimate`.
+
+### +mannequinJobs
+Mannequins in for refinishing and the rentals out.
+Users: mannequinRepair.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- rentals — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `mannequin`, `order`.
+
+### +seniorMoves
+Moves by date and each move's tasks.
+Users: moveManager.
+
+Screens:
+- moves — calendar — pattern: calendar
+- tasks — checklist — pattern: checklist
+
+Models: uses `business.project`; missing `move`, `task`.
+
+### +riggingInspections
+Venues by fly system and the yearly inspections.
+Users: theaterRigging.
+
+Screens:
+- venues — list report — pattern: list report
+- inspections — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `venue`, `inspection`.
+
+### +laserShows
+Shows booked and the variances filed for each.
+Users: laserShow.
+
+Screens:
+- shows — calendar — pattern: calendar
+- variances — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `show`, `variance`.
+
+### +droneShows
+Shows booked and the wind forecast for each site.
+Users: droneShow.
+
+Screens:
+- shows — calendar — pattern: calendar
+- forecast — document view — has: `universal.composed.siteForecast`
+
+Models: uses `business.project`; missing `show`, `waiver`.
+
+### +projectionShows
+Shows in work and each content proof marked by the client.
+Users: projectionMapping.
+
+Screens:
+- shows — kanban — pattern: kanban
+- proofs — document view — has: `universal.composed.proofPins`
+
+Models: uses `business.project`; missing `show`, `content`, `proof`.
+
+### +iceOrders
+Sculptures ordered by event and the deliveries.
+Users: iceSculptor.
+
+Screens:
+- orders — list report — pattern: list report
+- deliveries — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `order`, `delivery`.
+
+### +sandBuilds
+Builds booked by event and the crew assigned.
+Users: sandSculptor.
+
+Screens:
+- events — calendar — pattern: calendar
+- crews — list report — pattern: list report
+
+Models: uses `business.project`; missing `event`, `build`.
+
+### +carvingCommissions
+Commissions from stumps and logs and the pieces for sale.
+Users: chainsawCarver.
+
+Screens:
+- commissions — kanban — pattern: kanban
+- pieces — list report — pattern: list report
+
+Models: uses `business.order`; missing `commission`, `piece`.
+
+### +ponyParties
+Parties booked and the animals going to each.
+Users: ponyRides.
+
+Screens:
+- parties — calendar — pattern: calendar
+- animals — list report — pattern: list report
+
+Models: uses `business.order`; missing `party`, `animal`.
+
+### +saunaSessions
+The day's sessions across the sauna rooms and the members.
+Users: infraredSauna.
+
+Screens:
+- day — document view — has: `universal.composed.resourceDay`
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `session`, `member`.
+
+### +bathVisits
+The day's treatments across attendants and rooms and the visits.
+Users: hammam.
+
+Screens:
+- day — document view — has: `universal.composed.resourceDay`
+- visits — transaction entry — pattern: transaction entry
+
+Models: uses `industry.hospitality.reservation`; missing `visit`, `treatment`.
+
+### +meditationRetreats
+Retreats on the calendar and the rooms by night.
+Users: meditationCenter.
+
+Screens:
+- retreats — calendar — pattern: calendar
+- rooms — calendar — has: `universal.composed.roomGrid`
+
+Models: uses `industry.hospitality.reservation`; missing `retreat`, `room`.
+
+### +guesthouseStays
+Guest rooms by night and the orders for the monastery's goods.
+Users: monastery.
+
+Screens:
+- rooms — calendar — has: `universal.composed.roomGrid`
+- orders — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `guest`, `product`, `order`.
+
+### +lawLibraryRequests
+Patron research requests and the self-help forms checked out.
+Users: lawLibrary.
+
+Screens:
+- requests — list report — pattern: list report
+- forms — transaction entry — pattern: transaction entry
+
+Models: uses `common.document`; missing `patron`, `request`.
+
+### +jumpMeets
+Jumpers by hill size and the wind on the hill for each meet.
+Users: skiJumpClub.
+
+Screens:
+- jumpers — list report — pattern: list report
+- forecast — document view — has: `universal.composed.siteForecast`
+
+Models: uses `business.subscription`; missing `jumper`, `meet`.
+
+### +trackSessions
+Track sessions by level and the race nights.
+Users: velodrome.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- races — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `track`, `session`, `race`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in
