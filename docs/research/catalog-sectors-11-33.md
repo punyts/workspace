@@ -453,6 +453,49 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | baklavaBakery | Baklava bakery | 311812 | soleProprietor smallBusiness | FIN INV SHOP POS +baklavaTrays | `business.product`, `business.order` | tray, order | P0 | not looked up | 3 |
 | mochiMaker | Mochi maker | 311991 | soleProprietor smallBusiness | FIN INV SHOP +mochiBatches | `business.product`, `business.order` | batch, order | P0 | not looked up | 3 |
 | paletaMaker | Paleta maker | 311520 | soleProprietor smallBusiness | FIN INV SHOP POS +paletaRuns | `business.product`, `business.order` | run, cart route | P0 | not looked up | 3 |
+| lingonberryFarm | Lingonberry farm | 111334 | soleProprietor smallBusiness | FIN INV +lingonberryRows | `common.place`, `business.product` | row, harvest | P0 | not looked up | 3 |
+| seaBuckthornFarm | Sea buckthorn farm | 111334 | soleProprietor smallBusiness | FIN INV SHOP +buckthornRows | `common.place`, `business.product` | row, juice batch | P0 | not looked up | 3 |
+| haskapFarm | Haskap berry farm | 111334 | soleProprietor smallBusiness | FIN INV +haskapRows | `common.place`, `business.product` | row, pick | P0 | not looked up | 3 |
+| breadfruitGrove | Breadfruit grove | 111339 | soleProprietor smallBusiness | FIN INV SHOP +breadfruitRows | `common.place`, `business.product` | tree row, flour batch | P0 | not looked up | 3 |
+| waterChestnutFarm | Water chestnut farm | 111219 | soleProprietor smallBusiness | FIN INV +chestnutPaddies | `common.place`, `business.product` | paddy, harvest | P0 | not looked up | 3 |
+| madderGrower | Dye plant grower | 111998 | soleProprietor smallBusiness | FIN INV SHOP +dyeBeds | `common.place`, `business.product` | bed, root lot | P0 | not looked up | 3 |
+| teaselGrower | Fuller's teasel grower | 111998 | soleProprietor smallBusiness | FIN INV +teaselOrders | `common.place`, `business.order` | field, mill order | P0 | not looked up | 3 |
+| loofahFarm | Loofah farm | 111998 | soleProprietor smallBusiness | FIN INV SHOP +loofahBeds | `common.place`, `business.product` | trellis bed, cure lot | P0 | not looked up | 3 |
+| guineaFowlFarm | Guinea fowl farm | 112390 | soleProprietor smallBusiness | FIN ASSET SHOP +guineaPens | `common.asset`, `business.product` | pen, keet order | P0 | not looked up | 3 |
+| peafowlBreeder | Peafowl breeder | 112390 | soleProprietor smallBusiness | FIN ASSET SHOP +peafowlPens | `common.asset`, `business.order` | pen, sale | P0 | not looked up | 3 |
+| donkeyDairy | Donkey dairy | 112990 | soleProprietor smallBusiness | FIN ASSET SHOP +jennyMilkings | `common.asset`, `business.product` | jenny, milking | P0 | not looked up | 3 |
+| alligatorFarm | Alligator farm | 112990 | smallBusiness | FIN ASSET DOCS +gatorPens | `common.asset`, `common.compliance` | pen, tag | P1 | not looked up | 3 |
+| smeltFisher | Smelt and baitfish fisher | 114111 | soleProprietor smallBusiness | FIN INV DOCS +smeltHauls | `business.product`, `common.compliance` | haul, sale | P1 | not looked up | 3 |
+| garnetMine | Garnet mine | 212399 | soleProprietor smallBusiness | FIN INV +garnetLots | `common.place`, `business.product` | pit, abrasive lot | P1 | not looked up | 3 |
+| opalMine | Fee-dig opal mine | 212399 | soleProprietor smallBusiness | FIN POS BOOK +opalDigs | `common.place`, `industry.retail.pointOfSale` | dig day, find | P0 | not looked up | 3 |
+| lithiumBrine | Lithium brine operation | 212390 | smallBusiness | FIN ASSET DOCS +brineWells | `common.asset`, `science.measurement` | well, pond reading | P2 | not looked up | 3 |
+| pelletMill | Wood pellet mill | 321999 | smallBusiness | FIN INV DOCS +pelletLoads | `business.product`, `business.order` | load in, bag lot | P1 | not looked up | 3 |
+| smokestackRepair | Smokestack and chimney contractor | 238990 | smallBusiness | FIN CRM WORK DOCS +stackJobs | `business.project`, `common.compliance` | stack, inspection | P1 | not looked up | 3 |
+| rammedEarth | Rammed earth builder | 236115 | smallBusiness | FIN CRM WORK DOCS +earthWalls | `business.project`, `science.measurement` | wall, test | P1 | not looked up | 3 |
+| hummusMaker | Hummus and dips maker | 311991 | soleProprietor smallBusiness | FIN INV SHOP DOCS +hummusBatches | `business.product`, `common.compliance` | batch, order | P0 | not looked up | 3 |
+| mustardMaker | Mustard maker | 311941 | soleProprietor smallBusiness | FIN INV SHOP DOCS +mustardBatches | `business.product`, `common.compliance` | batch, order | P0 | not looked up | 3 |
+| sauerkrautMaker | Sauerkraut maker | 311421 | soleProprietor smallBusiness | FIN INV SHOP DOCS +krautCrocks | `business.product`, `common.compliance` | crock, order | P0 | not looked up | 3 |
+| noodleMaker | Fresh noodle maker | 311824 | soleProprietor smallBusiness | FIN INV SHOP DOCS +noodleBatches | `business.product`, `business.order` | batch, route | P0 | not looked up | 3 |
+| flourMill | Stone flour mill | 311211 | smallBusiness | FIN INV DOCS +flourLots | `business.product`, `common.compliance` | grain load, flour lot | P1 | not looked up | 3 |
+| buckwheatMill | Buckwheat and specialty grain mill | 311211 | soleProprietor smallBusiness | FIN INV SHOP +buckwheatOrders | `business.product`, `business.order` | grain load, order | P0 | not looked up | 3 |
+| maltHouse | Craft malt house | 311213 | smallBusiness | FIN INV DOCS +maltBatches | `business.product`, `business.order` | bin, batch | P1 | not looked up | 3 |
+| churroCart | Churro cart | 722330 | soleProprietor smallBusiness | FIN POS +churroStops | `industry.retail.pointOfSale`, `common.place` | stop, sale | P0 | not looked up | 3 |
+| gelatinMaker | Bone broth and gelatin maker | 311999 | smallBusiness | FIN INV DOCS +brothLots | `business.product`, `common.compliance` | kettle batch, lot | P1 | not looked up | 3 |
+| glueMaker | Hide glue maker | 325520 | soleProprietor smallBusiness | FIN INV SHOP +hideGlueBatches | `business.product`, `business.order` | batch, order | P0 | not looked up | 3 |
+| featherProcessor | Feather and down processor | 313210 | smallBusiness | FIN INV DOCS +downLots | `business.product`, `common.compliance` | bale, wash lot | P1 | not looked up | 3 |
+| fellmonger | Sheepskin tannery | 316110 | smallBusiness | FIN INV +skinLots | `business.product`, `business.order` | skin lot, order | P1 | not looked up | 3 |
+| incenseMaker | Incense maker | 325998 | soleProprietor smallBusiness | FIN INV SHOP +incenseBatches | `business.product`, `common.compliance` | batch, order | P0 | not looked up | 3 |
+| essentialOilDistiller | Essential oil distiller | 325199 | soleProprietor smallBusiness | FIN INV SHOP DOCS +stillRuns | `business.product`, `science.measurement` | still run, lot | P1 | not looked up | 3 |
+| tinctureMaker | Herbal tincture maker | 325411 | soleProprietor smallBusiness | FIN INV SHOP DOCS +tinctureBatches | `business.product`, `common.compliance` | batch, order | P1 | not looked up | 3 |
+| dollhouseMaker | Dollhouse and miniatures maker | 339930 | soleProprietor smallBusiness | FIN CRM SHOP +dollhouseOrders | `business.order`, `business.product` | commission, kit | P0 | not looked up | 3 |
+| boneArticulator | Skeleton articulator | 339999 | soleProprietor smallBusiness | FIN CRM DOCS +specimenOrders | `business.order`, `common.compliance` | specimen, permit | P1 | not looked up | 3 |
+| riggingShop | Sailboat rigging shop | 336612 | soleProprietor smallBusiness | FIN CRM WORK INV +rigJobs | `business.workEffort`, `business.order` | boat, rig job | P0 | not looked up | 3 |
+| propellerShop | Propeller repair shop | 336611 | soleProprietor smallBusiness | FIN CRM WORK +propJobs | `business.workEffort`, `business.order` | prop, job | P0 | not looked up | 3 |
+| cylinderTesting | Gas cylinder testing facility | 811310 | smallBusiness | FIN DOCS +cylinderTests | `common.asset`, `common.compliance` | cylinder, test | P2 | not looked up | 3 |
+| solarRecycler | Solar panel recycler | 562920 | smallBusiness | FIN DOCS +panelLoads | `business.order`, `common.compliance` | load in, material lot | P1 | not looked up | 3 |
+| textileRecycler | Textile recycler | 562920 | smallBusiness | FIN INV +textileBales | `business.order`, `business.product` | bale in, grade | P0 | not looked up | 3 |
+| carpetRecycler | Carpet recycler | 562920 | smallBusiness | FIN INV +carpetLoads | `business.order`, `business.product` | load in, fiber lot | P0 | not looked up | 3 |
+| honeyPacker | Honey packer | 311999 | smallBusiness | FIN INV DOCS +honeyDrums | `business.product`, `common.compliance` | drum, lot | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6399,6 +6442,436 @@ Screens:
 - cart routes — map view — has: `universal.composed.stopRouteMap`
 
 Models: uses `business.product`; missing `run`, `cart`, `route`.
+
+### +lingonberryRows
+Rows by cultivar and the berries raked by row.
+Users: lingonberryFarm.
+
+Screens:
+- rows — document view — has: `universal.composed.orchardRows`
+- harvest — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `row`, `harvest`.
+
+### +buckthornRows
+Rows by cultivar and the juice and oil batches pressed.
+Users: seaBuckthornFarm.
+
+Screens:
+- rows — document view — has: `universal.composed.orchardRows`
+- batches — list report — pattern: list report
+
+Models: uses `business.product`; missing `row`, `juice`, `batch`.
+
+### +haskapRows
+Rows by cultivar and pollinator and the pick by day.
+Users: haskapFarm.
+
+Screens:
+- rows — document view — has: `universal.composed.orchardRows`
+- picks — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `row`, `pick`.
+
+### +breadfruitRows
+Tree rows by variety and the fruit milled into flour.
+Users: breadfruitGrove.
+
+Screens:
+- rows — document view — has: `universal.composed.orchardRows`
+- flour batches — list report — pattern: list report
+
+Models: uses `business.product`; missing `tree`, `row`, `flour`, `batch`.
+
+### +chestnutPaddies
+Flooded paddies by planting and the corms dug.
+Users: waterChestnutFarm.
+
+Screens:
+- paddies — map view — has: `universal.composed.blockMap`
+- harvest — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `paddy`, `harvest`.
+
+### +dyeBeds
+Beds of madder, woad and weld and the dried roots and leaf sold.
+Users: madderGrower.
+
+Screens:
+- beds — map view — has: `universal.composed.blockMap`
+- lots — list report — pattern: list report
+
+Models: uses `business.product`; missing `bed`, `root`, `lot`.
+
+### +teaselOrders
+Fields by year and the heads sorted for the woollen mills.
+Users: teaselGrower.
+
+Screens:
+- fields — map view — has: `universal.composed.blockMap`
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `field`, `mill`, `order`.
+
+### +loofahBeds
+Trellis beds and the gourds peeled and dried by lot.
+Users: loofahFarm.
+
+Screens:
+- beds — map view — has: `universal.composed.blockMap`
+- cure lots — list report — pattern: list report
+
+Models: uses `business.product`; missing `trellis`, `bed`, `cure`, `lot`.
+
+### +guineaPens
+Birds by pen and the keet orders.
+Users: guineaFowlFarm.
+
+Screens:
+- pens — document view — has: `universal.composed.flightPens`
+- keet orders — list report — pattern: list report
+
+Models: uses `common.asset`; missing `pen`, `keet`, `order`.
+
+### +peafowlPens
+Breeding birds by pen and the chicks sold by color.
+Users: peafowlBreeder.
+
+Screens:
+- pens — document view — has: `universal.composed.flightPens`
+- sales — list report — pattern: list report
+
+Models: uses `common.asset`; missing `pen`, `sale`.
+
+### +jennyMilkings
+Jennies in milk and the milk made into soap and skin care.
+Users: donkeyDairy.
+
+Screens:
+- milkings — transaction entry — pattern: transaction entry
+- products — list report — pattern: list report
+
+Models: uses `common.asset`; missing `jenny`, `milking`.
+
+### +gatorPens
+Animals by pen and size and the hides and meat tagged for sale.
+Users: alligatorFarm.
+
+Screens:
+- pens — list report — pattern: list report
+- tags — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `pen`, `tag`.
+
+### +smeltHauls
+Each net haul by species and the sales to bait shops.
+Users: smeltFisher.
+
+Screens:
+- hauls — transaction entry — pattern: transaction entry
+- sales — list report — pattern: list report
+
+Models: uses `business.product`; missing `haul`, `sale`.
+
+### +garnetLots
+Pits on the claim and the abrasive and gem lots sold by grade.
+Users: garnetMine.
+
+Screens:
+- pits — map view — pattern: map view
+- lots — list report — pattern: list report
+
+Models: uses `business.product`; missing `pit`, `abrasive`, `lot`.
+
+### +opalDigs
+Dig days booked and the finds weighed out.
+Users: opalMine.
+
+Screens:
+- dig days — calendar — pattern: calendar
+- finds — transaction entry — pattern: transaction entry
+
+Models: uses `industry.retail.pointOfSale`; missing `dig`, `day`, `find`.
+
+### +brineWells
+Brine wells and the evaporation pond readings.
+Users: lithiumBrine.
+
+Screens:
+- wells — list report — pattern: list report
+- ponds — analytical list — pattern: analytical list
+
+Models: uses `science.measurement`; missing `well`, `pond`, `reading`.
+
+### +pelletLoads
+Sawdust loads weighed in and the bagged lots sold.
+Users: pelletMill.
+
+Screens:
+- loads in — transaction entry — has: `universal.composed.scaleTicket`
+- lots — list report — pattern: list report
+
+Models: uses `business.product`; missing `load`, `in`, `bag`, `lot`.
+
+### +stackJobs
+The scaffold up the stack and the inspections due.
+Users: smokestackRepair.
+
+Screens:
+- scaffold — document view — has: `universal.composed.scaffoldElevation`
+- inspections — worklist — pattern: worklist
+
+Models: uses `business.project`; missing `stack`, `inspection`.
+
+### +earthWalls
+Wall lifts placed and the soil mix tests.
+Users: rammedEarth.
+
+Screens:
+- lifts — transaction entry — pattern: transaction entry
+- tests — analytical list — pattern: analytical list
+
+Models: uses `business.project`; missing `wall`, `test`.
+
+### +hummusBatches
+The batch record of each run and the store orders.
+Users: hummusMaker.
+
+Screens:
+- batch record — document view — has: `universal.composed.batchRecord`
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `batch`, `order`.
+
+### +mustardBatches
+The batch record of each grind and the orders.
+Users: mustardMaker.
+
+Screens:
+- batch record — document view — has: `universal.composed.batchRecord`
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `batch`, `order`.
+
+### +krautCrocks
+Crocks by days fermented and the orders.
+Users: sauerkrautMaker.
+
+Screens:
+- crocks — list report — pattern: list report
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `crock`, `order`.
+
+### +noodleBatches
+The batch record of each mix and the restaurant delivery route.
+Users: noodleMaker.
+
+Screens:
+- batch record — document view — has: `universal.composed.batchRecord`
+- route — map view — has: `universal.composed.stopRouteMap`
+
+Models: uses `business.order`; missing `batch`, `route`.
+
+### +flourLots
+Grain loads weighed in and each flour lot traced to its bakery.
+Users: flourMill.
+
+Screens:
+- grain in — transaction entry — has: `universal.composed.scaleTicket`
+- lot trace — document view — has: `universal.composed.lotTrace`
+
+Models: uses `business.product`; missing `grain`, `load`, `flour`, `lot`.
+
+### +buckwheatOrders
+Grain bought from growers and the groats and flour orders.
+Users: buckwheatMill.
+
+Screens:
+- grain — list report — pattern: list report
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `grain`, `load`, `order`.
+
+### +maltBatches
+Barley in each bin and each batch through steep, germination and kiln.
+Users: maltHouse.
+
+Screens:
+- bins — document view — has: `universal.composed.binLevels`
+- batches — kanban — pattern: kanban
+
+Models: uses `business.product`; missing `bin`, `batch`.
+
+### +churroStops
+The day's stops on the route and the sales at each.
+Users: churroCart.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `industry.retail.pointOfSale`; missing `stop`, `sale`.
+
+### +brothLots
+Kettle batches and each lot traced to its buyers.
+Users: gelatinMaker.
+
+Screens:
+- batches — list report — pattern: list report
+- lot trace — document view — has: `universal.composed.lotTrace`
+
+Models: uses `business.product`; missing `kettle`, `batch`, `lot`.
+
+### +hideGlueBatches
+Batches by gram strength and the orders from luthiers and restorers.
+Users: glueMaker.
+
+Screens:
+- batches — list report — pattern: list report
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `batch`, `order`.
+
+### +downLots
+Raw bales bought and the washed lots by fill power.
+Users: featherProcessor.
+
+Screens:
+- bales — transaction entry — pattern: transaction entry
+- wash lots — list report — pattern: list report
+
+Models: uses `business.product`; missing `bale`, `wash`, `lot`.
+
+### +skinLots
+Skins bought by lot and their stage through the tannery.
+Users: fellmonger.
+
+Screens:
+- skin lots — kanban — pattern: kanban
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `skin`, `lot`, `order`.
+
+### +incenseBatches
+The batch record of each blend and the shop orders.
+Users: incenseMaker.
+
+Screens:
+- batch record — document view — has: `universal.composed.batchRecord`
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `batch`, `order`.
+
+### +stillRuns
+Each still run's plant and yield and the oil lots for sale.
+Users: essentialOilDistiller.
+
+Screens:
+- still runs — transaction entry — pattern: transaction entry
+- lots — list report — pattern: list report
+
+Models: uses `business.product`; missing `still`, `run`, `lot`.
+
+### +tinctureBatches
+The batch record of each maceration and the orders.
+Users: tinctureMaker.
+
+Screens:
+- batch record — document view — has: `universal.composed.batchRecord`
+- orders — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `batch`, `order`.
+
+### +dollhouseOrders
+Commissioned houses by stage and the kits sold.
+Users: dollhouseMaker.
+
+Screens:
+- commissions — kanban — pattern: kanban
+- kits — list report — pattern: list report
+
+Models: uses `business.order`; missing `commission`, `kit`.
+
+### +specimenOrders
+Specimens in work for museums and schools and their permits.
+Users: boneArticulator.
+
+Screens:
+- specimens — kanban — pattern: kanban
+- permits — worklist — pattern: worklist
+
+Models: uses `business.order`; missing `specimen`, `permit`.
+
+### +rigJobs
+Rig jobs by boat and the wire and fittings used.
+Users: riggingShop.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- parts — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `boat`, `rig`, `job`.
+
+### +propJobs
+Props in for repair and pitch and their stage.
+Users: propellerShop.
+
+Screens:
+- props — kanban — pattern: kanban
+- customers — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `prop`, `job`.
+
+### +cylinderTests
+Cylinders by serial and their hydrostatic test results.
+Users: cylinderTesting.
+
+Screens:
+- cylinders — list report — pattern: list report
+- tests — checklist — pattern: checklist
+
+Models: uses `common.compliance`; missing `cylinder`, `test`.
+
+### +panelLoads
+Panel loads weighed in and the glass, aluminum and silicon sold.
+Users: solarRecycler.
+
+Screens:
+- loads — transaction entry — has: `universal.composed.scaleTicket`
+- materials — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `load`, `in`, `material`, `lot`.
+
+### +textileBales
+Bales weighed in and the grades sorted for resale.
+Users: textileRecycler.
+
+Screens:
+- bales in — transaction entry — has: `universal.composed.scaleTicket`
+- grades — list report — pattern: list report
+
+Models: uses `business.product`; missing `bale`, `in`, `grade`.
+
+### +carpetLoads
+Carpet loads weighed in and the fiber and pad lots sold.
+Users: carpetRecycler.
+
+Screens:
+- loads in — transaction entry — has: `universal.composed.scaleTicket`
+- lots — list report — pattern: list report
+
+Models: uses `business.product`; missing `load`, `in`, `fiber`, `lot`.
+
+### +honeyDrums
+Drums bought from beekeepers by weight and each packed lot traced to its buyer.
+Users: honeyPacker.
+
+Screens:
+- drums in — transaction entry — has: `universal.composed.scaleTicket`
+- lot trace — document view — has: `universal.composed.lotTrace`
+
+Models: uses `business.product`; missing `drum`, `lot`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

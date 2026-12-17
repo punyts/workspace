@@ -342,6 +342,15 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | debateLeague | Speech and debate league | 611699 | nonProfit | FIN BOOK +debateRounds | `business.subscription` | entry, round | P0 | not looked up | 3 |
 | modelUN | Model UN conference | 611699 | nonProfit | FIN BOOK +unDelegations | `business.subscription`, `business.project` | delegation, committee | P0 | not looked up | 3 |
 | mockTrial | Mock trial program | 611699 | nonProfit | FIN BOOK +mockTrialRounds | `business.subscription` | team, round | P0 | not looked up | 3 |
+| woolClasser | Wool classer | 115210 | soleProprietor smallBusiness | FIN CRM +clipClassing | `business.workEffort`, `business.product` | shed, clip | P0 | not looked up | 3 |
+| horseDentist | Equine dentist | 115210 | soleProprietor smallBusiness | FIN CRM BOOK +floatVisits | `business.workEffort`, `common.asset` | barn visit, horse | P1 | not looked up | 3 |
+| hoofTrimmer | Cattle hoof trimmer | 115210 | soleProprietor smallBusiness | FIN CRM BOOK +hoofVisits | `business.workEffort`, `common.asset` | dairy visit, cow | P1 | not looked up | 3 |
+| bullStud | Bull stud | 115210 | smallBusiness | FIN ASSET INV DOCS +bullStraws | `common.asset`, `business.product` | bull, straw lot | P1 | not looked up | 3 |
+| showCattleFitter | Show cattle fitter | 115210 | soleProprietor smallBusiness | FIN CRM BOOK +fittingShows | `business.workEffort`, `business.order` | show, animal | P0 | not looked up | 3 |
+| equineRehab | Equine rehabilitation center | 115210 | smallBusiness | FIN ASSET BOOK +equineSessions | `common.asset`, `business.workEffort` | horse, session | P1 | not looked up | 3 |
+| windshieldRepair | Mobile windshield repair | 811122 | soleProprietor smallBusiness | FIN CRM BOOK +glassJobs | `business.workEffort`, `business.order` | job, claim | P1 | not looked up | 3 |
+| kiteboardSchool | Kiteboarding school | 611620 | soleProprietor smallBusiness | FIN BOOK +kiteLessons | `business.subscription`, `common.place` | lesson, spot | P0 | not looked up | 3 |
+| hangGlidingSchool | Hang gliding school | 611620 | soleProprietor smallBusiness | FIN BOOK DOCS +hangFlights | `business.subscription`, `common.compliance` | student, flight | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5707,6 +5716,96 @@ Screens:
 - ballots — transaction entry — pattern: transaction entry
 
 Models: uses `business.subscription`; missing `team`, `round`.
+
+### +clipClassing
+Shearing sheds visited and each clip's lines by grade.
+Users: woolClasser.
+
+Screens:
+- sheds — calendar — pattern: calendar
+- lines — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `shed`, `clip`.
+
+### +floatVisits
+The day's barns on the route and the horses floated at each.
+Users: horseDentist.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- horses — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `barn`, `visit`, `horse`.
+
+### +hoofVisits
+The week's dairies on the route and the cows trimmed.
+Users: hoofTrimmer.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- cows — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `dairy`, `visit`, `cow`.
+
+### +bullStraws
+Bulls by breed and the straws collected and shipped.
+Users: bullStud.
+
+Screens:
+- bulls — list report — pattern: list report
+- straws — list report — pattern: list report
+
+Models: uses `business.product`; missing `bull`, `straw`, `lot`.
+
+### +fittingShows
+Shows on the calendar and the animals fitted at each.
+Users: showCattleFitter.
+
+Screens:
+- shows — calendar — pattern: calendar
+- animals — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `show`, `animal`.
+
+### +equineSessions
+Horses in rehab and their treatment sessions.
+Users: equineRehab.
+
+Screens:
+- horses — list report — pattern: list report
+- sessions — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `horse`, `session`.
+
+### +glassJobs
+Jobs by stop on the route and the insurance claims.
+Users: windshieldRepair.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- claims — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `job`, `claim`.
+
+### +kiteLessons
+Lessons booked and the wind forecast at the spot.
+Users: kiteboardSchool.
+
+Screens:
+- lessons — calendar — pattern: calendar
+- forecast — document view — has: `universal.composed.siteForecast`
+
+Models: uses `business.subscription`; missing `lesson`, `spot`.
+
+### +hangFlights
+Students by rating and the forecast for the training hill.
+Users: hangGlidingSchool.
+
+Screens:
+- students — list report — pattern: list report
+- forecast — document view — has: `universal.composed.siteForecast`
+
+Models: uses `business.subscription`; missing `student`, `flight`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

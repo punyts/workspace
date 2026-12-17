@@ -323,6 +323,16 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | yachtBroker | Yacht broker | 441222 | soleProprietor smallBusiness | FIN CRM DOCS +yachtListings | `business.order`, `common.agreement` | listing, offer | P1 | not looked up | 3 |
 | pyrotechnics | Fireworks display company | 453998 | smallBusiness | FIN DOCS PEOPLE +fireworkShows | `business.project`, `common.compliance` | show, permit | P2 | not looked up | 3 |
 | backlineRental | Backline rental | 532490 | smallBusiness | FIN INV CRM +backlineOrders | `common.asset`, `business.order` | order, stage | P1 | not looked up | 3 |
+| geodeShop | Geode and fossil shop | 453998 | soleProprietor smallBusiness | FIN INV POS +specimenSales | `industry.retail.pointOfSale`, `business.inventory` | specimen, sale | P0 | not looked up | 3 |
+| lumberBroker | Lumber broker | 423310 | soleProprietor smallBusiness | FIN CRM DOCS +lumberOrders | `business.order`, `business.customerRelationship` | mill, order | P1 | not looked up | 3 |
+| fertilizerDealer | Farm fertilizer dealer | 424910 | smallBusiness | FIN INV CRM +fertilizerOrders | `business.order`, `business.inventory` | order, application | P1 | not looked up | 3 |
+| irrigationDealer | Farm irrigation dealer | 423820 | smallBusiness | FIN INV CRM WORK +pivotService | `business.order`, `business.workEffort` | pivot, service call | P1 | not looked up | 3 |
+| cattleBuyer | Cattle order buyer | 424520 | soleProprietor smallBusiness | FIN CRM DOCS +cattleOrders | `business.order`, `business.product` | order, load | P1 | not looked up | 3 |
+| fuelHauler | Fuel tanker carrier | 484220 | smallBusiness | FIN ASSET PEOPLE DOCS +fuelDrops | `business.order`, `common.compliance` | load, delivery | P2 | not looked up | 3 |
+| chassisPool | Container chassis pool | 532411 | smallBusiness | FIN ASSET +chassisBoard | `common.asset`, `business.order` | chassis, rental | P1 | not looked up | 3 |
+| containerDepot | Empty container depot | 493190 | smallBusiness | FIN ASSET DOCS +depotGate | `common.asset`, `business.order` | container, gate move | P1 | not looked up | 3 |
+| truckWash | Truck wash | 811192 | smallBusiness | FIN POS +truckWashes | `industry.retail.pointOfSale`, `business.order` | wash, fleet account | P0 | not looked up | 3 |
+| waterVending | Water vending machine operator | 454210 | soleProprietor smallBusiness | FIN ASSET DOCS +vendingWater | `common.asset`, `science.measurement` | machine, service visit | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5429,6 +5439,106 @@ Screens:
 - gear out — list report — has: `universal.composed.assetCheckout`
 
 Models: uses `common.asset`; missing `order`, `stage`.
+
+### +specimenSales
+Specimens in stock and the geodes cracked to order.
+Users: geodeShop.
+
+Screens:
+- stock — list report — pattern: list report
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `industry.retail.pointOfSale`; missing `specimen`, `sale`.
+
+### +lumberOrders
+Orders by mill and buyer and the cars and trucks shipped.
+Users: lumberBroker.
+
+Screens:
+- orders — kanban — pattern: kanban
+- shipments — list report — pattern: list report
+
+Models: uses `business.order`; missing `mill`, `order`.
+
+### +fertilizerOrders
+Orders by field and the custom applications scheduled.
+Users: fertilizerDealer.
+
+Screens:
+- orders — list report — pattern: list report
+- applications — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `order`, `application`.
+
+### +pivotService
+Pivots sold by farm and the service calls.
+Users: irrigationDealer.
+
+Screens:
+- pivots — list report — pattern: list report
+- service calls — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `pivot`, `service`, `call`.
+
+### +cattleOrders
+Feedlot orders filled and each load weighed at the sale.
+Users: cattleBuyer.
+
+Screens:
+- orders — list report — pattern: list report
+- loads — transaction entry — has: `universal.composed.scaleTicket`
+
+Models: uses `business.order`; missing `order`, `load`.
+
+### +fuelDrops
+The day's station drops on the route and each load's papers.
+Users: fuelHauler.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- loads — list report — pattern: list report
+
+Models: uses `business.order`; missing `load`, `delivery`.
+
+### +chassisBoard
+Each chassis out, due back or in repair and the truckers renting.
+Users: chassisPool.
+
+Screens:
+- chassis — document view — has: `universal.composed.fleetStatusBoard`
+- rentals — list report — pattern: list report
+
+Models: uses `common.asset`; missing `chassis`, `rental`.
+
+### +depotGate
+Containers in the yard by line and the gate moves in and out.
+Users: containerDepot.
+
+Screens:
+- yard — list report — pattern: list report
+- gate moves — transaction entry — pattern: transaction entry
+
+Models: uses `common.asset`; missing `container`, `gate`, `move`.
+
+### +truckWashes
+Washes by bay and the fleet accounts billed.
+Users: truckWash.
+
+Screens:
+- washes — transaction entry — pattern: transaction entry
+- fleet accounts — list report — pattern: list report
+
+Models: uses `industry.retail.pointOfSale`; missing `wash`, `fleet`, `account`.
+
+### +vendingWater
+The day's machines on the route and each one's filter changes and water tests.
+Users: waterVending.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- tests — analytical list — pattern: analytical list
+
+Models: uses `common.asset`; missing `machine`, `service`, `visit`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

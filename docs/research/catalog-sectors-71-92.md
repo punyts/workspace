@@ -382,6 +382,21 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | kavaBar | Kava bar | 722410 | soleProprietor smallBusiness | FIN INV POS +kavaTabs | `industry.retail.pointOfSale`, `business.inventory` | tab, root stock | P0 | not looked up | 3 |
 | teaRoom | Afternoon tea room | 722511 | soleProprietor smallBusiness | FIN BOOK POS +teaSeatings | `industry.hospitality.reservation`, `industry.retail.pointOfSale` | seating, order | P0 | not looked up | 3 |
 | fourHClub | 4-H club | 813410 | nonProfit | FIN SUBS +clubProjects | `business.subscription` | member, project | P0 | not looked up | 3 |
+| gliderClub | Soaring club | 713990 | nonProfit | FIN ASSET SUBS +soaringFlights | `business.subscription`, `common.asset` | flight, glider | P1 | not looked up | 3 |
+| dragonBoatClub | Dragon boat club | 713990 | nonProfit | FIN SUBS +dragonPractices | `business.subscription` | paddler, practice | P0 | not looked up | 3 |
+| outriggerClub | Outrigger canoe club | 713990 | nonProfit | FIN SUBS +outriggerRaces | `business.subscription`, `common.asset` | crew, race | P0 | not looked up | 3 |
+| rocketryClub | Model rocketry club | 813410 | nonProfit | FIN SUBS DOCS +rocketLaunches | `business.subscription`, `common.compliance` | launch, flight card | P0 | not looked up | 3 |
+| birdingTours | Birding tour operator | 561520 | soleProprietor smallBusiness | FIN BOOK +birdingDays | `industry.hospitality.reservation`, `common.place` | tour, sighting | P0 | not looked up | 3 |
+| stargazingTours | Dark sky stargazing tours | 561520 | soleProprietor smallBusiness | FIN BOOK +skyNights | `industry.hospitality.reservation`, `science.measurement` | night, booking | P0 | not looked up | 3 |
+| foodTours | Walking food tour company | 561520 | soleProprietor smallBusiness | FIN BOOK +tasteWalks | `industry.hospitality.reservation`, `common.place` | tour, stop | P0 | not looked up | 3 |
+| brewTours | Brewery bus tours | 561520 | soleProprietor smallBusiness | FIN BOOK +brewBusTours | `industry.hospitality.reservation`, `common.place` | tour, stop | P0 | not looked up | 3 |
+| atvTours | ATV tour outfitter | 713990 | soleProprietor smallBusiness | FIN ASSET BOOK DOCS +atvRides | `industry.hospitality.reservation`, `common.asset` | ride, machine | P1 | not looked up | 3 |
+| jeepTours | Backcountry jeep tours | 561520 | soleProprietor smallBusiness | FIN ASSET BOOK +jeepRuns | `industry.hospitality.reservation`, `common.asset` | tour, vehicle | P0 | not looked up | 3 |
+| viaFerrata | Via ferrata guide service | 713990 | soleProprietor smallBusiness | FIN BOOK DOCS +ferrataClimbs | `industry.hospitality.reservation`, `common.compliance` | climb, gear | P1 | not looked up | 3 |
+| silhouetteArtist | Silhouette cutting artist | 711510 | soleProprietor smallBusiness | FIN BOOK +silhouetteEvents | `business.order` | event, booking | P0 | not looked up | 3 |
+| tintypeStudio | Tintype portrait studio | 541921 | soleProprietor smallBusiness | FIN BOOK POS +plateSittings | `industry.hospitality.reservation`, `business.order` | sitting, plate | P0 | not looked up | 3 |
+| carWrapShop | Vehicle wrap shop | 811121 | smallBusiness | FIN CRM WORK +wrapJobs | `business.order`, `business.project` | wrap job, proof | P1 | not looked up | 3 |
+| marineInstrumentRepair | Marine instrument repair | 811219 | soleProprietor smallBusiness | FIN CRM WORK +instrumentRepairs | `business.workEffort` | instrument, repair | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5917,6 +5932,156 @@ Screens:
 - projects — kanban — pattern: kanban
 
 Models: uses `business.subscription`; missing `member`, `project`.
+
+### +soaringFlights
+The day's tows and flights and the forecast at the field.
+Users: gliderClub.
+
+Screens:
+- flights — transaction entry — pattern: transaction entry
+- forecast — document view — has: `universal.composed.siteForecast`
+
+Models: uses `business.subscription`; missing `flight`, `glider`.
+
+### +dragonPractices
+Paddlers by side and seat and the practices.
+Users: dragonBoatClub.
+
+Screens:
+- paddlers — list report — pattern: list report
+- practices — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `paddler`, `practice`.
+
+### +outriggerRaces
+Crews by canoe and the race calendar.
+Users: outriggerClub.
+
+Screens:
+- crews — list report — pattern: list report
+- races — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `crew`, `race`.
+
+### +rocketLaunches
+Launch days with their waivers and each flight card.
+Users: rocketryClub.
+
+Screens:
+- launches — calendar — pattern: calendar
+- flight cards — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `launch`, `flight`, `card`.
+
+### +birdingDays
+Tours booked and the stations along the trail.
+Users: birdingTours.
+
+Screens:
+- tours — calendar — pattern: calendar
+- trail — map view — has: `universal.composed.trailMap`
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `sighting`.
+
+### +skyNights
+Nights booked and the sky conditions for each.
+Users: stargazingTours.
+
+Screens:
+- nights — calendar — pattern: calendar
+- conditions — analytical list — pattern: analytical list
+
+Models: uses `industry.hospitality.reservation`; missing `night`, `booking`.
+
+### +tasteWalks
+Tours booked and the tasting stops on the route.
+Users: foodTours.
+
+Screens:
+- tours — calendar — pattern: calendar
+- route — map view — has: `universal.composed.stopRouteMap`
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `stop`.
+
+### +brewBusTours
+Tours booked and the brewery stops on the route.
+Users: brewTours.
+
+Screens:
+- tours — calendar — pattern: calendar
+- route — map view — has: `universal.composed.stopRouteMap`
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `stop`.
+
+### +atvRides
+Rides booked and the machines by ride with the waivers.
+Users: atvTours.
+
+Screens:
+- rides — calendar — pattern: calendar
+- machines — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `ride`, `machine`.
+
+### +jeepRuns
+Tours by route and the vehicles and guides assigned.
+Users: jeepTours.
+
+Screens:
+- tours — calendar — pattern: calendar
+- assignments — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `vehicle`.
+
+### +ferrataClimbs
+Climbs booked with waivers and the harness sets issued.
+Users: viaFerrata.
+
+Screens:
+- climbs — calendar — pattern: calendar
+- gear — transaction entry — has: `universal.composed.assetCheckout`
+
+Models: uses `industry.hospitality.reservation`; missing `climb`, `gear`.
+
+### +silhouetteEvents
+Events booked and the sitters cut at each.
+Users: silhouetteArtist.
+
+Screens:
+- events — calendar — pattern: calendar
+- sitters — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `event`, `booking`.
+
+### +plateSittings
+Sittings booked and the plates developed.
+Users: tintypeStudio.
+
+Screens:
+- sittings — calendar — pattern: calendar
+- plates — list report — pattern: list report
+
+Models: uses `business.order`; missing `sitting`, `plate`.
+
+### +wrapJobs
+Each wrap proof marked by the client and the installs by bay.
+Users: carWrapShop.
+
+Screens:
+- proofs — document view — has: `universal.composed.proofPins`
+- installs — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `wrap`, `job`, `proof`.
+
+### +instrumentRepairs
+Compasses, barometers and clocks in for repair by stage.
+Users: marineInstrumentRepair.
+
+Screens:
+- repairs — kanban — pattern: kanban
+- customers — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `instrument`, `repair`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

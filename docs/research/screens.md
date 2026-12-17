@@ -499,6 +499,7 @@ The thirteenth hundred filled 158 with patterns and 42 with 32 parts already in 
 The fourteenth hundred filled 145 with patterns and 55 with 41 library parts, and needed no new part; 11 parts that
 first matched by name were refused because they were written for another job.
 The fifteenth hundred filled 150 with patterns and 50 with 31 library parts, and needed no new part.
+The sixteenth hundred filled 145 with patterns and 55 with 20 library parts, and needed no new part.
 
 ## Pattern gaps
 

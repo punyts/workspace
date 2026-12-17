@@ -325,6 +325,29 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | avalancheForecaster | Avalanche forecasting service | 541990 | smallBusiness | FIN DOCS +avalancheZones | `science.measurement`, `common.place` | zone, observation | P1 | not looked up | 3 |
 | sommelierService | Sommelier consulting | 541990 | soleProprietor smallBusiness | FIN CRM +wineLists | `business.project`, `business.product` | list, tasting | P0 | not looked up | 3 |
 | specialEffects | Film special effects shop | 512199 | smallBusiness | FIN CRM WORK +effectBuilds | `business.project`, `business.workEffort` | effect, build | P1 | not looked up | 3 |
+| jetSkiRental | Personal watercraft rental | 532284 | soleProprietor smallBusiness | FIN ASSET BOOK +watercraftRentals | `common.asset`, `industry.hospitality.reservation` | craft, rental | P1 | not looked up | 3 |
+| paddleboardRental | Paddleboard rental | 532284 | soleProprietor smallBusiness | FIN ASSET BOOK +boardRentals | `common.asset`, `industry.hospitality.reservation` | board, rental | P0 | not looked up | 3 |
+| yachtManagement | Yacht management company | 488390 | smallBusiness | FIN CRM WORK +yachtCare | `common.asset`, `business.workEffort` | yacht, work order | P1 | not looked up | 3 |
+| subrogationFirm | Subrogation recovery firm | 524298 | smallBusiness | FIN CRM DOCS +subroClaims | `common.document`, `business.payment` | claim, recovery | P2 | not looked up | 3 |
+| fundAdministrator | Fund administrator | 523991 | smallBusiness | FIN DOCS +fundCalls | `business.accounting`, `business.payment` | fund, capital call | P2 | not looked up | 3 |
+| proxySolicitor | Proxy solicitor | 541990 | smallBusiness | FIN CRM DOCS +proxyVotes | `business.project`, `common.document` | meeting, vote tally | P1 | not looked up | 3 |
+| investorRelations | Investor relations firm | 541820 | smallBusiness | FIN CRM +investorMeetings | `business.customerRelationship`, `business.project` | investor, meeting | P1 | not looked up | 3 |
+| bondCounsel | Bond counsel | 541110 | soleProprietor smallBusiness | FIN CRM DOCS +bondClosings | `common.agreement`, `business.project` | issue, closing document | P2 | not looked up | 3 |
+| municipalAdvisor | Municipal financial advisor | 523930 | soleProprietor smallBusiness | FIN CRM DOCS +bondSales | `business.project`, `business.accounting` | issuer, sale | P1 | not looked up | 3 |
+| energyBroker | Commercial energy broker | 425120 | soleProprietor smallBusiness | FIN CRM DOCS +supplyContracts | `common.agreement`, `business.order` | account, supply contract | P1 | not looked up | 3 |
+| utilityAuditor | Utility bill auditor | 541219 | soleProprietor smallBusiness | FIN CRM DOCS +billAudits | `business.accounting`, `common.document` | account, refund | P1 | not looked up | 3 |
+| demandResponse | Demand response aggregator | 221122 | smallBusiness | FIN ASSET +curtailEvents | `science.measurement`, `common.agreement` | site, event | P1 | not looked up | 3 |
+| voterDataFirm | Voter file vendor | 518210 | smallBusiness | FIN CRM DOCS +voterFiles | `common.document`, `business.order` | file, order | P1 | not looked up | 3 |
+| redistrictingConsultant | Redistricting consultant | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +districtPlans | `business.project`, `common.place` | plan, hearing | P1 | not looked up | 3 |
+| prospectResearch | Donor prospect research firm | 541910 | soleProprietor smallBusiness | FIN CRM DOCS +prospectProfiles | `common.document`, `business.customerRelationship` | profile, request | P1 | not looked up | 3 |
+| plannedGiving | Planned giving consultant | 541618 | soleProprietor smallBusiness | FIN CRM DOCS +giftAgreements | `common.agreement`, `business.customerRelationship` | donor, gift agreement | P1 | not looked up | 3 |
+| freightAuditor | Freight bill auditor | 541614 | smallBusiness | FIN DOCS +freightAudits | `business.accounting`, `business.payment` | invoice, exception | P1 | not looked up | 3 |
+| precisionAg | Precision agriculture service | 541690 | smallBusiness | FIN CRM ASSET +yieldMaps | `common.place`, `science.measurement` | field, map | P1 | not looked up | 3 |
+| cropConsultant | Independent crop consultant | 541690 | soleProprietor smallBusiness | FIN CRM +scoutingVisits | `common.place`, `science.measurement` | field, scouting | P1 | not looked up | 3 |
+| farmManager | Farm management company | 531311 | smallBusiness | FIN CRM DOCS +managedFarms | `common.place`, `common.agreement` | farm, lease | P1 | not looked up | 3 |
+| farmAppraiser | Farm and ranch appraiser | 531320 | soleProprietor smallBusiness | FIN CRM DOCS +farmAppraisals | `common.place`, `common.document` | parcel, appraisal | P1 | not looked up | 3 |
+| horseAppraiser | Equine appraiser | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +horseAppraisals | `common.asset`, `common.document` | horse, report | P1 | not looked up | 3 |
+| tileDrainage | Farm drainage tile contractor | 238910 | smallBusiness | FIN CRM WORK +tileInstalls | `business.project`, `common.place` | field, install | P1 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -5740,6 +5763,236 @@ Screens:
 - effects — kanban — pattern: kanban
 
 Models: uses `business.project`; missing `effect`, `build`.
+
+### +watercraftRentals
+Each craft out, due back or fueling and the condition at return.
+Users: jetSkiRental.
+
+Screens:
+- fleet — document view — has: `universal.composed.fleetStatusBoard`
+- condition — document view — has: `universal.composed.conditionReport`
+
+Models: uses `common.asset`; missing `craft`, `rental`.
+
+### +boardRentals
+Boards checked out and the lessons booked.
+Users: paddleboardRental.
+
+Screens:
+- checkout — transaction entry — has: `universal.composed.assetCheckout`
+- lessons — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `board`, `rental`.
+
+### +yachtCare
+Yachts under management and the work orders on each.
+Users: yachtManagement.
+
+Screens:
+- yachts — list report — pattern: list report
+- work orders — kanban — pattern: kanban
+
+Models: uses `business.workEffort`; missing `yacht`, `work`, `order`.
+
+### +subroClaims
+Claims referred by stage and the recoveries paid.
+Users: subrogationFirm.
+
+Screens:
+- claims — kanban — pattern: kanban
+- recoveries — list report — pattern: list report
+
+Models: uses `business.payment`; missing `claim`, `recovery`.
+
+### +fundCalls
+Funds served and the capital calls and distributions.
+Users: fundAdministrator.
+
+Screens:
+- funds — list report — pattern: list report
+- calls — list report — pattern: list report
+
+Models: uses `business.accounting`; missing `fund`, `capital`, `call`.
+
+### +proxyVotes
+Shareholder meetings and the votes tallied by day.
+Users: proxySolicitor.
+
+Screens:
+- meetings — calendar — pattern: calendar
+- tally — analytical list — pattern: analytical list
+
+Models: uses `business.project`; missing `meeting`, `vote`, `tally`.
+
+### +investorMeetings
+Investors targeted and the meetings on the roadshow.
+Users: investorRelations.
+
+Screens:
+- investors — kanban — pattern: kanban
+- meetings — calendar — pattern: calendar
+
+Models: uses `business.customerRelationship`; missing `investor`, `meeting`.
+
+### +bondClosings
+Issues in work and the closing documents sent for signature.
+Users: bondCounsel.
+
+Screens:
+- issues — kanban — pattern: kanban
+- signatures — document view — has: `universal.composed.signatureRequest`
+
+Models: uses `common.agreement`; missing `issue`, `closing`, `document`.
+
+### +bondSales
+Issuers advised and each bond sale on its schedule.
+Users: municipalAdvisor.
+
+Screens:
+- issuers — list report — pattern: list report
+- schedule — document view — has: `universal.composed.ganttChart`
+
+Models: uses `business.project`; missing `issuer`, `sale`.
+
+### +supplyContracts
+Accounts by renewal date and each supply agreement.
+Users: energyBroker.
+
+Screens:
+- renewals — list report — pattern: list report
+- agreement — document view — has: `universal.composed.agreementDocument`
+
+Models: uses `common.agreement`; missing `account`, `supply`, `contract`.
+
+### +billAudits
+Accounts audited and the refunds recovered.
+Users: utilityAuditor.
+
+Screens:
+- audits — worklist — pattern: worklist
+- refunds — list report — pattern: list report
+
+Models: uses `business.accounting`; missing `account`, `refund`.
+
+### +curtailEvents
+Sites enrolled and the load shed in each event.
+Users: demandResponse.
+
+Screens:
+- sites — list report — pattern: list report
+- events — analytical list — pattern: analytical list
+
+Models: uses `science.measurement`; missing `site`, `event`.
+
+### +voterFiles
+States' files loaded and the campaign orders.
+Users: voterDataFirm.
+
+Screens:
+- files — list report — pattern: list report
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `file`, `order`.
+
+### +districtPlans
+Draft plans by population deviation and the public hearings.
+Users: redistrictingConsultant.
+
+Screens:
+- plans — list report — pattern: list report
+- hearings — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `plan`, `hearing`.
+
+### +prospectProfiles
+Profile requests by stage and the profiles delivered.
+Users: prospectResearch.
+
+Screens:
+- requests — kanban — pattern: kanban
+- profiles — list report — pattern: list report
+
+Models: uses `common.document`; missing `profile`, `request`.
+
+### +giftAgreements
+Donors by gift stage and the agreements sent for signature.
+Users: plannedGiving.
+
+Screens:
+- donors — kanban — pattern: kanban
+- signatures — document view — has: `universal.composed.signatureRequest`
+
+Models: uses `common.agreement`; missing `donor`, `gift`, `agreement`.
+
+### +freightAudits
+Carrier invoices audited and the exceptions found.
+Users: freightAuditor.
+
+Screens:
+- invoices — list report — pattern: list report
+- exceptions — worklist — pattern: worklist
+
+Models: uses `business.accounting`; missing `invoice`, `exception`.
+
+### +yieldMaps
+Client fields on the farm map and the prescriptions written.
+Users: precisionAg.
+
+Screens:
+- fields — map view — has: `universal.composed.blockMap`
+- prescriptions — list report — pattern: list report
+
+Models: uses `common.place`; missing `field`, `map`.
+
+### +scoutingVisits
+Client fields by crop and the scouting reports.
+Users: cropConsultant.
+
+Screens:
+- fields — map view — has: `universal.composed.blockMap`
+- scouting — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `field`, `scouting`.
+
+### +managedFarms
+Farms managed with their blocks and the cash rent leases.
+Users: farmManager.
+
+Screens:
+- blocks — map view — has: `universal.composed.blockMap`
+- leases — list report — pattern: list report
+
+Models: uses `common.agreement`; missing `farm`, `lease`.
+
+### +farmAppraisals
+Parcels with their acres and values and the appraisals ordered.
+Users: farmAppraiser.
+
+Screens:
+- parcels — map view — has: `universal.composed.parcelMap`
+- appraisals — worklist — pattern: worklist
+
+Models: uses `common.document`; missing `parcel`, `appraisal`.
+
+### +horseAppraisals
+Horses appraised and the signed report on each.
+Users: horseAppraiser.
+
+Screens:
+- horses — list report — pattern: list report
+- report — document view — has: `universal.composed.expertReport`
+
+Models: uses `common.document`; missing `horse`, `report`.
+
+### +tileInstalls
+Fields by tile plan and the installs scheduled.
+Users: tileDrainage.
+
+Screens:
+- fields — list report — pattern: list report
+- installs — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `field`, `install`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in
