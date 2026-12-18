@@ -1,4 +1,4 @@
-# Magnetic editor: the layout layer as an x-ray
+# Magnetic editor: the layers as x-rays
 
 Status: built (2026-12-17).
 
@@ -20,48 +20,81 @@ Asked for on 2026-12-16, with two screenshots of the Screens view's Layout layer
 Then, on the proposal of an x-ray that never draws the real boxes, one level at a time, the + opening the library aimed
 at the container (owner, 2026-12-17): "Write it up and build".
 
+Then, the same day:
+
+> Let's have the blocks modal be filtered, or only show what can be added to this block. We wouldn't add a screen
+> would we? (I'm really asking)
+>
+> Also, we'll want to do something similar with the data and logic layers. I can imagine the logic layer would show
+> only components that fire events and the data will show only the components that have state paths. Both of these
+> with the decending into the components like we did with the layout
+
+On the proposal of an aimed library of components only, one layer at a time sharing one focus, and the parts that
+could take a handler or a link shown dimmed (owner, 2026-12-17): "Write it up and build".
+
 ## Design
 
-The Layout layer of a screen's tile (`docs/design/magnetic-show-views.md`, Screens view: the layers) draws the screen's
-structure, never its real boxes, at any zoom. The real boxes made an empty row a 16px strip and gave a list and a +
-no room; the app itself shows where things land whenever the layer is off.
+The Screens view's layers (`docs/design/magnetic-show-views.md`, Screens view: the layers) draw the screen's structure,
+never its real boxes, at any zoom. The real boxes made an empty row a 16px strip and gave a list and a + no room; the
+app itself shows where things land whenever the layers are off.
 
+- **One layer at a time** (owner, 2026-12-17). Layout, Data and Logic are a choice of one, or none: pressing the one
+  on turns it off, pressing another switches to it. Two x-rays cannot lie over each other.
 - **Containers and parts.** A container is a node with a `layout`, or of a component whose shape lays out children
   (`layout: true`: panel, card, form, page, window, slide, disclosure, app). Every other node is a part: a row in its
   container's list, never a box. `LayoutBox.container` (`statenet/src/edge/inspector/viewInfo.ts`) says which, from
   the library's shapes.
 - **The focus.** Each tile has a focused container, at first the screen's root, kept per screen while the page is
-  open. Its children are drawn as the focus's layout lays them out (a row across, a grid wrapping, otherwise down):
-  each child container as a card, each part as a row of its own.
+  open and shared by the three layers (owner, 2026-12-17): switching from Layout to Logic stays in the same container.
+  Its children are drawn as the focus's layout lays them out (a row across, a grid wrapping, otherwise down): each child
+  container as a card, each part as a row of its own.
 - **A card** has a head (the key and the layout type) and a list of its children, a row each: a part by its component
   and key, a container with a `›`. Pressing the head or a container row makes that container the focus; pressing a
-  part's row selects it in the inspector. Under the list a **+** adds to the card's container.
+  part's row selects it in the inspector.
 - **The breadcrumb** at the top of the focus names the containers from the root to the focus; pressing one focuses it.
-  A + at the end of the focus adds to the focus itself.
 - **The x-ray.** The screen stays live under the layer and dimmed. On the live tile, the focus is drawn over the
   focused container's real box, grown to at least 45% of the tile's width and 40% of its height and kept inside the
   tile, with the real box outlined, so its place on the screen stays in sight; outside it the app shows through,
   dimmed, and takes presses as usual. On a preview, and for the root, the focus fills the tile.
-- **The +** opens the library on its Components with the container aimed at (`magneticShell.placeInto`): the line
-  over the board says where the next component goes, with Cancel. Pressing a component adds it at the end of the
-  container and selects it; a layout component placed in a row or column takes `grow: 1` and in an `adhoc` layout the
-  whole area, as a drop does. A drag from the library, Cancel or Escape lets go of the aim.
-- Everything is computed in the browser from the document the live view holds (`window.magneticReads.screen`); no
-  route is asked (`docs/design/editor-browser-first.md`).
+- **What each layer lists.**
+  - **Layout**: every container and part, a + under each card and at the end of the focus.
+  - **Logic**: the parts whose component fires events (the library's `events`), each row saying what its handlers
+    run (`press → set $.data.selected · navigate details`). A part that fires events and has no handler is shown
+    dimmed (owner, 2026-12-17), so a button without one can be found.
+  - **Data**: the parts that link state paths, each row saying each link (`items ← $.data.tasks`, `value ⇄
+    $.data.filter.text` where the component writes it). A part that could take data and links none (a field, a part
+    that shows records) is shown dimmed.
+  - In Logic and Data a container with nothing of the layer's inside it, at any depth, is left out, and so is a part
+    with nothing of it. The chips down the tile's edges stay: Data's paths at the right, Logic's units at the left.
+- **The +** (Layout) opens the library with the container aimed at (`magneticShell.placeInto`): the line over the
+  board says where the next component goes, with Cancel. The aimed library shows Components only (owner, 2026-12-17):
+  a screen is placed beside the screens, never inside a container, and a theme, a dataset or a logic module belongs to
+  the app; none is added to a block. Every component can go inside a container, so Components are not filtered.
+  Pressing a component adds it at the end of the container and selects it; a layout component placed in a row or
+  column takes `grow: 1` and in an `adhoc` layout the whole area, as a drop does. A drag from the library, Cancel or
+  Escape lets go of the aim, and the library shows all its tabs again.
+- Everything is computed in the browser from the document the live view holds (`window.magneticReads.screen`) and the
+  editor library's shapes; no route is asked (`docs/design/editor-browser-first.md`).
 
 ## Rules and Constraints
 
-- The layer reads the live app's boxes only through `host.inspect`, never the DOM of the app.
-- The text of the layer stays one size on the screen at any zoom (`calc(12px / var(--zoom))`).
+- The layers read the live app's boxes only through `host.inspect`, never the DOM of the app.
+- The text of the layers stays one size on the screen at any zoom (`calc(12px / var(--zoom))`).
 - The page drives the editor by ids and data (`magnetic-editor`), never by node paths.
 
 ## As built
 
-- `statenet/src/edge/inspector/viewInfo.ts`: `LayoutBox.container`, `layoutOf(document, screen, shapes)`. Test:
-  `viewInfo.test.ts` ("should mark the containers …").
-- `statenet/src/edge/http/views.ts`: `drawLayout`, `xrayCard`, the focus per screen (`focusOf`), the CSS in
-  `VIEWS_LAYERS_CSS` (`.xray`).
-- `statenet/src/edge/http/inspect.ts`: `shell.placeInto`, the aim (`aimed`), `addInto`.
-- `statenet/src/edge/http/text.ts`: `views.addToPart` and `inspect.placeInto` in en, de, fr and es.
-- `docs/design/magnetic-show-views.md`: the Layout layer's bullet and its constraint.
-- No browser or e2e test covers the x-ray yet; it was checked in the editor (focus, breadcrumb, + into a container).
+- `statenet/src/edge/inspector/viewInfo.ts`: `LayoutBox`'s `container`, `events`, `links` and `takesData`, from the
+  library's shapes; `layoutOf(document, screen, shapes)`. Tests: `viewInfo.test.ts` ("should mark the containers …",
+  "should give each box the events its component fires …").
+- `statenet/src/edge/http/views.ts`: `drawXray(kind, …)` for the three layers (`xrayOf`, `keepFor`, `xrayCard`,
+  `xrayRow`), the shared focus per screen (`focusOf`), one layer at a time (the rail's toggle and the stored choice),
+  the CSS in `VIEWS_LAYERS_CSS` (`.xray`). The Logic layer's badges on the real boxes are gone.
+- `statenet/src/edge/http/inspect.ts`: `shell.placeInto`, the aim (`aimed`), `addInto`; the aimed library sets
+  `blockAimed` and its hint.
+- `statenet/src/edge/editor/EditorApp.ts` and `src/edge/pages/ownMaps.ts`, `magnetic/scripts/system/editor/editor.mjs`:
+  `$.data.blocks.blockAimed` hides the library's tabs (`blockLayer.hidden`).
+- `statenet/src/edge/http/text.ts`: `views.addToPart`, `views.noHandler`, `views.noLink`, `views.xrayEmpty`,
+  `inspect.placeInto` and `inspect.placeIntoHint` in en, de, fr and es.
+- `docs/design/magnetic-show-views.md`: the layers and their constraint.
+- No browser or e2e test covers the x-rays yet; they were checked in the editor (each layer, the aimed library).

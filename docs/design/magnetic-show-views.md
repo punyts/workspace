@@ -104,22 +104,26 @@ Found by reading the code on 2026-11-18.
   in the Screens view. Switching to an app view picks the Use tool and closes the inspector and the canvas panels.
 
 ### Screens view: the layers
-The rail's **Layers** group has three toggles, each solid while on: **Layout**, **Data** and **Logic**. They can be on
-together, and the choice is kept in this browser (`magnetic.layers`). The canvas script draws them in a `.tile-layer`
+The rail's **Layers** group has three toggles, solid while on: **Layout**, **Data** and **Logic**. One is on at a time
+(pressing another switches to it, pressing the one on turns it off), and the choice is kept in this browser
+(`magnetic.layers`). Each is an x-ray of the screen's containers, one focused at a time, the focus shared by the three
+(`editor-layout-xray.md`). The canvas script draws them in a `.tile-layer`
 over each tile: the live artboard and each mounted preview (`window.magneticScreens.panelOf`). Each tile's information
 comes from `GET views/screen?screen=`.
 
-- **Layout:** an x-ray of the screen's containers, one at a time, over the app dimmed: the focused container's
-  children as its layout lays them out (containers as cards, parts as rows), a breadcrumb back to the root, and a + on
-  each container that opens the library aimed at it. On a rendered tile the focus lies over the container's real box,
-  from the frame's `inspect({ paths })` (`editor-layout-xray.md`).
-- **Data:** a column of chips at the tile's right edge, one per state path the screen reads or writes (cut at the
+- **Layout:** over the app dimmed, the focused container's children as its layout lays them out (containers as
+  cards, parts as rows), a breadcrumb back to the root, and a + on each container that opens the library aimed at it,
+  on its Components only. On a rendered tile the focus lies over the container's real box, from the frame's
+  `inspect({ paths })`.
+- **Data:** the x-ray of the parts that link state paths, each with its links (`items ← $.data.tasks`); a field or a
+  part that shows records with none is dimmed. Then a column of chips at the tile's right edge, one per state path the screen reads or writes (cut at the
   dataset, such as `$.data.tasks`), marked read, write or both. Outside data (`$.external.…`) is dashed. Pressing a chip
   puts that path into the chat as what the next request is about.
 - **Logic:**
+  - The x-ray of the parts whose component fires events, each with what its handlers run and the rules that run on its
+    press (pressing one opens the rule); one with no handler is dimmed.
   - At the tile's left edge: a chip with the handler count (they run in the browser), then a chip for each app unit that
     reads or writes the screen's paths, marked Server or Browser. Pressing a unit chip opens the Logic view.
-  - A ⚡ badge on each part with a handler, titled with its event and commands.
   - An arrow in the board's world from each tile to every screen its handlers or touching units `navigate` to.
 
 The layers are redrawn when the screens change, when the artboard moves or resizes, when the screen names show, and
@@ -356,7 +360,8 @@ person's own tools (`src/server/viewRoutes.ts`):
   Theme and Logic stay sheets over the board: a table and lanes read better at one scale. Each view's tools sit in its
   head and its editors in its side panel. The rail is the Screens view's; the zoom shows wherever the board does.
 - The agent is sent the chosen view and its layers, in place of the context toggles.
-- Layout shows containers only, one focus per screen; on a rendered tile the focus lies over the container's real box.
+- One layer at a time, as an x-ray with one focus per screen shared by the layers; on a rendered tile the focus lies over
+  the container's real box.
 - A screen's logic is its parts' handlers, its navigates, and the app units that touch its paths.
 - The graph's words are written by the page in the person's language; the route sends data only.
 - A dataset card edits the dataset (every bound app); a state card edits the running state.
