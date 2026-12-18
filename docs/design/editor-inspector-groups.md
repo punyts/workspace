@@ -31,6 +31,8 @@ were out of reach. It now draws every property, in groups that open and close (a
   open.
 - A field the inspector moves the focus to (after a link, an Unlink, a Cancel) opens its group first.
 - An empty group is not drawn.
+- A part of a parent that arranges its children itself (a toolbar, tabs, a menu) has no Place in its parent: its
+  parent has no layout to place it in (`parentLayoutOf`, `statenet/src/edge/inspector/reads.ts`).
 
 ## Rules and Constraints
 
