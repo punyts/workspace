@@ -71,7 +71,9 @@ app itself shows where things land whenever the layers are off.
   (owner, 2026-12-17: "When the layout layer is shown, hide the actual components", then "Make Data and Logic solid
   too"; the Boxes layer, `editor-boxes-layer.md`, shows the app as laid out). On the live tile, the focus is drawn over the
   focused container's real box, grown to at least 45% of the tile's width and 40% of its height and kept inside the
-  tile, with the real box outlined, so its place on the screen stays in sight; outside it the backdrop covers the app. On a preview, and for the root, the focus fills the tile.
+  tile, with the real box outlined, so its place on the screen stays in sight; outside it the backdrop covers the app and takes
+  presses, so none reaches a part of the hidden app (owner, 2026-12-17: "Block them"). The inspector draws none of its boxes (the selected node, the hover) over the
+  x-ray: they would mark the hidden app. On a preview, and for the root, the focus fills the tile.
 - **What each layer lists.**
   - **Layout**: every container and part, a + under each card and at the end of the focus.
   - **Logic**: the parts whose component fires events (the library's `events`), each row saying what its handlers

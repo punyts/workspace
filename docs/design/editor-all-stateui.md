@@ -1,0 +1,182 @@
+# The editor as StateUI only
+
+Status: designed 2026-12-17; stages 1 to 3, 4a and 4b built.
+
+Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
+
+> Everything needs to be driven by the stateui and MCP. Nothing should be baked into the edge's browser code except
+> for running the entry point for stateui
+
+then "write it up and build it".
+
+## Where it stands
+
+The editor page (`/edit/<id>`) loads StateUI's page bundle and host, then about 9,200 lines of hand-written script
+from the edge (`statenet/src/edge/http`): `shell.ts` (1,450 lines of script), `inspect.ts` (3,600), `views.ts`
+(2,600), `screens.ts` (870), `code.ts` (250), `browser/editorReads.ts` (170) and `settingsScript.ts`. The pages they
+drive are already StateUI (the editor, the side panel, the screens board, Statenet, Theme, Logic, Locale, all from
+Magnetic's seed), and none of them holds logic: the scripts read and write the pages' state through hearing tables
+and own maps (`raised.ts`, `pages/own.ts`), fetch the edge's routes, measure the live app with `host.inspect`, and
+draw the x-ray layers, the Boxes layer and the inspector's overlays as raw DOM over the board.
+
+## The rule
+
+The edge's browser code is the boot: the page bundle, the host, and one call that mounts the editor document (as
+`app-page.js` mounts every other page). Everything else is StateUI, changed through the MCP or the seed build that
+runs its tools:
+
+- What the editor shows is documents: Magnetic's seed pages, built by `magnetic/scripts/system`.
+- What the editor does is the pages' logic: machines, rules, computes and effects. A read or write of the edge is a
+  request effect on its route; a 409 is an effect's error, which a rule answers by reading again.
+- What StateUI lacks is added to the StateUI libraries (a component, a command, a function catalog), never to the
+  edge. A capability is general: it names apps, nodes, boxes and documents, not Magnetic.
+- Pure reads of an app document (the layout tree of a screen, what a node may name, its handlers and links: today
+  `statenet/src/edge/inspector/{viewInfo,editInfo,reads}.ts`) become catalogued compute functions in stateui-app,
+  which any StateUI tool can use.
+
+## What StateUI gains
+
+1. **An app's document and boxes as state.** `embeddedApp` exposes the hosted app's assembled document
+   (`document`, with its logic and uses) and the boxes of its nodes (`boxes`: path, rect, content box, flow, gaps,
+   children), measured by the runtime's existing `watch` and `inspect` for the paths in its `measure` property
+   (`screen` for every node of the screen shown). The host's `EmbeddedApp` gains `document(changed)` and
+   `measure(paths, report)`; statenet's host answers them from what it already holds. Nothing reads layout outside
+   the runtime.
+2. **Overlays in an app's own pixels.** `embeddedApp` takes a node, `overlay`, laid over the hosted app in the
+   app's own coordinates and scaled with it, so whatever is drawn there follows the app as the board pans and zooms,
+   with no frame loop. A drawing there fills the card with its `height` token set to `100%` in the node's theme.
+   The overlay reads the `embeddedApp`'s `boxes` by node reference (`#app.boxes`), also inside a list's row: a
+   reference in a row template to a node of the row itself is kept by the mount and resolved by each slot against its
+   own nodes, with the library the mount keeps for its store (`storeLibrary`).
+3. **Boxes from records.** The overlay draws with `drawing` and `drawRepeat` (outlines, padding, gaps and tags from
+   the `boxes` records), and places a node at a record's box with a placement bound as a whole (`<-placement`).
+4. **Document functions.** The pure reads of an app document live in stateui-app's `@punyts/stateui-app/document`
+   (not in `/core`, whose runtime package has a size gate) and are component functions of `embeddedApp`
+   (`$.components.embeddedApp.functions.screenLayout`: the layout tree of a screen with containers, accepts, links and
+   events, and its paths); `nodeInfo`, `nodeScope`, `screensOf` and `logicOf` follow in the stages that use them.
+   Their inputs are the document from (1) and the component catalog (`/assets/editor-library.json`, read by an
+   effect).
+5. **The editor's own behaviour as general pieces**, built in the stages that need them: a property inspector
+   component (a component's property schema shown as grouped fields bound two ways to a node), a document write
+   effect with a held revision and an Undo stack in state, a placing machine (a library card dropped on an app's
+   node), streaming reads (the chat's events), the address kept in state (`pushState`), and a context menu at the
+   pointer.
+
+## Stages
+
+1. **Foundations**: (1) to (4) above, in stateui-app, stateui-components and statenet's host; the document functions
+   moved out of `statenet/src/edge/inspector`.
+2. **The layers**: Layout, Data and Logic x-rays and the Boxes layer as the screens board's composition (an overlay
+   of the live card's `embeddedApp`), with the rail's layer buttons as its state. `views.ts` loses its layer code
+   (`drawXray`, `drawBoxes`, the leads, `VIEWS_LAYERS_CSS`, `layers.css`).
+   As built: `embeddedApp` reads the x-ray of the screen it shows itself (`xray`, `focus`, exposed `xrayView`), from
+   `screenInfoOf` in `@punyts/stateui-app/document` and the shapes of the library its store was mounted with
+   (`stateui-components/src/shared/embed/xray.ts`). The view is one record: the crumbs to the focused container, its
+   head and lines, its children in its own flow (a container as a card with its children one level in, a part as a
+   row) and, in Data and Logic, the screen's paths or units as chips; Layout gives each container a +. The board
+   composes it as the old cards: a solid panel in the app node's overlay holding a `repeat` over `#app.xrayView`, a
+   bordered focus panel, dashed cards for containers (their children through a nested `repeat`), round + buttons, and
+   pencil and × tools (`magnetic/scripts/system/editor/screens.mjs`, `xray`). `repeat` is a new molecule that draws a
+   template once per record at its own height, which a list's fixed-height virtual rows cannot; each node's `row`
+   aliases its record, so a press carries it. The app node lays its overlay out at the board's zoom (`overlayZoom`,
+   from the tile), so the x-ray's text keeps its size at any zoom. Its presses go to the board script through
+   `SCREENS_HEARING` (`xcrumb`, `xifocus`, `xcfocus`, the part and pencil presses, the × and + presses, `xhunit`,
+   `xiunit`, `xcunit`, `xlogic`, `xask`), which keeps the focus in the live tile and calls the shell. The leads between
+   cards in Logic are not drawn; `layers.css` stays for the inspector until stage 4. Two library fixes came with it:
+   the store keeps an alias made under an aliased parent at the parent's target (a list inside a board card links its
+   body under the slot's alias), and a board passes its card height to its own lanes only (`--sui-recordlist-row`,
+   reset in each record list's rows).
+3. **Writes**: node, screen and view writes of the app as request effects with the held revision. `shell.ts` loses its
+   write queue.
+   Design: a request effect may name a `revision` (`{ at, from }`): the state path that holds the document's revision,
+   and the field of an answer that carries the revision it left. Effects that name one path are document writes: they
+   send one at a time in the order requested, a new request never aborts one sent (a cut-off write may still land),
+   each is sent with `revision` read from `at` when it leaves, and an answer's `from` moves `at` on, never back. A
+   refusal's error carries the route's answer (`value`) beside its reason and status, and is written before the status.
+   The editor app declares three such effects over `$.data.writes.heldRevision`: `nodesWrite` (`/edit/{app}/nodes`),
+   `screensWrite` (`/edit/{app}/screens`) and `viewsWrite` (`/edit/{app}/views/{what}`, the views' writes of the app:
+   logic, locale, blocks, add, theme). Until stages 4 to 6 move the scripts, a script writes through them with
+   `shell.send(kind, fields)`, which answers as fetch does (`ok`, `status`, `json()`). A request path holds one
+   request, so the shell writes each once the one before it answered, and hears the answers from the panel, which raises
+   its runtime's store changes as `stateui:change` on its element. The shell keeps the revision moving forward from the
+   live view's documents. Code's part writes carry their part's own revision and go to their route after the page's
+   writes before them. A write whose connection dropped is a failure like any other. The status lines stay each pane's
+   until its script moves; the Undo stack moves with the inspector in stage 4, the only writer of its steps.
+   As built: `revision` on `LogicEffect` (stateui-app `core/logic/types.ts`, `read.ts`, `effects.ts`), the refusal's
+   answer on `EdgeFailure` (`core/route/edge.ts`, `request.ts`), tests in `core/logic/request.test.ts` ("document
+   writes"); the editor's `writes` record and `WRITES_LOGIC` (magnetic `scripts/system/editor/editor.mjs`, whose pages
+   now carry their logic, `pages.mjs`) and statenet's `EditorApp.ts`; `stateui:change` on a panel (statenet
+   `src/stateui/browser/host.ts`); `send` and `written` in `src/edge/http/shell.ts`, used by `inspect.ts`, `views.ts`,
+   `screens.ts` and `code.ts`; `lostWrite.ts` removed.
+4. **The inspector**: selection, hover and placing over the live app as overlays; the properties as the property
+   inspector component; the actions, links, Save a record and data sections as compositions over computes.
+   `inspect.ts` is removed. It moves in four parts, each taking its share out of `inspect.ts`:
+   - 4a **Selection**: the Select tool's layer over the live app is the board's composition. While the tool is Select
+     or Place, the live card measures every node of its screen and its overlay holds a drawing that covers the app
+     (the app gets no presses): one transparent rect per box, which raises `press` (select) and `hover`, and the
+     outlines and tags of the selected and hovered nodes, with the hovered container's gaps and grid cells. Those
+     come from `embeddedApp`'s `marks` (records naming node paths, with fields of their own) and what it exposes
+     for them: `marked`, each mark with its node's box, and `markedLayout`, the gaps and cells of the marks that ask
+     for `layout`. The Move tool is the board viewport's `hand`. The shield, the frame loop that followed the card
+     and the overlay's DOM leave `inspect.ts`; placing keeps the shield, its layer and the loop that follows the card
+     until 4d, the shield shown only while placing. Dragging a selected part to move it waits for 4d too.
+     As built: `marks`, `marked` and `markedLayout` on `embeddedApp` (stateui-components
+     `src/shared/embed/marks.ts`, tests in `marks.test.ts`); the board's `inspect` drawing in the live card's overlay
+     (magnetic `scripts/system/editor/screens.mjs`), clear so the app shows through, with tags and lines sized by the
+     board's zoom; the rows' `noInspect` and `marks`, `markSelected`, `pickHover` and the Move tool's `hand` in
+     statenet `src/edge/http/screens.ts`, its `pick` presses and hovers in `src/edge/screens/ScreensPage.ts`; the
+     selection told to the board by `inspect.ts` (`markOnBoard`). The drawing stays under the Move tool, so the selection
+     stays outlined while the board pans.
+   - 4b **Properties**: `propertyInspector` (stateui-components, forms) draws a node's properties from its
+     component's property shapes, in the groups text, settings, options, look and motion, each a disclosure, and each
+     property by its shape: a switch, a choice of its `values`, a number, a text (or a text or a number), plural forms
+     read only, a muted line for a value only a link sets. It takes `values`, `hide`, `choices` (a choice in place of a
+     field, such as a link's screen), `notes`, `replace` (a node in place of a field), `linkable` (a link button per
+     property) and `open`. A changed field writes `values` and raises `change` with `{ name, value }`, typed text once
+     typing pauses; a link button raises `link` with `{ name }`; a group raises `toggle` with `{ group, open }`. The
+     fields are drawn again only when what they are changes, so a field keeps the focus while its value is saved. The
+     nodes it draws are resolved over their components' defaults with the store's library, and drawn again when a host
+     writing the inspector's node again takes them away. The editor draws two: the texts above Data and Events, the
+     other groups below them. A property still drawn by the script (a link being chosen, a linked or computed one, a
+     link's screen, a text with translations) goes in through `replace` with its own ids, until 4c. Focusing a property
+     after a link or an Unlink finds no field inside the component and does nothing until then.
+     As built: stateui-components `components/composites/property-inspector/` and `src/shared/inspector/fields.ts`
+     (tests in `fields.test.ts` and `test/composites/property-inspector.browser.test.ts`), its showcase example in
+     stateui-mcp `showcase/examples/forms.json`; statenet `src/edge/http/inspect.ts` (`fieldsOf`, `onInspector`,
+     `groupToggled`).
+   - 4c **Sections**: name, actions, links, Save a record, data and translations as compositions over the document
+     functions `nodeInfo` and `nodeScope`.
+     Design: the editor's reads of an app document (`nodeInfo`, `nodeScope`, `appScope`, the computed values, Save a
+     record and a node's translations) move from statenet's `src/edge/inspector` and `src/edge/locale` to stateui-app's
+     `@punyts/stateui-app/document`; `/assets/reads.js` and the edge's routes import them from there. The editor page
+     holds the selected part as data, `$.data.inspect`: its `info` (`nodeInfo`) and `scope` (`nodeScope`), written when
+     a part is selected or read again (by the script until stage 6 gives the page the document to compute them from).
+     Each section is a composition in the editor's seed bound to a view record that a compute makes from `info` and
+     `scope` with a function of `propertyInspector` (`$.components.propertyInspector.functions.<section>View`). What a
+     person does in a section is written as the section's `intent` by the composition's own `on` commands (a row's
+     record through `$row`, a field's value through `from`); a second compute makes the write of an intent
+     (`…functions.<section>Write`): the node write's operations, the operations that take it back and what Undo says,
+     or the problem that keeps it from being made, in `$.data.inspect.write`. Until 4d moves Undo into state, the
+     inspector script sends that write as it sends its own (Undo, refusals, the part drawn before the server answers)
+     and empties the intent; a problem is said in the status line. A section's state is its own record under
+     `$.data.inspect`, so nothing is drawn by script and nothing is attached to the component's state from outside.
+   - 4d **Placing and Undo**: placing a library card, moving a part, the Undo stack in state, the keys.
+5. **The views**: Statenet, Theme, Logic, Locale and the side panel read and write through their pages' own effects.
+   `views.ts` is removed.
+6. **The board and the shell**: tiles, fit, menus, the chat, share, mounts, the address and keys as the editor's and
+   the board's logic. `screens.ts`, `shell.ts`, `code.ts` and the hearing tables and own maps are removed; the editor
+   page is the boot.
+
+## Rules and Constraints
+
+- The edge ships no editor behaviour to the browser: only the page bundle, the host and the boot. A review of a
+  change to `statenet/src/edge/http` that adds browser script is a refusal.
+- stateui still never reads layout: boxes come from the runtime's `watch`, as messages.
+- The server stays the authority (`editor-browser-first.md`): writes go to the edge's routes and are checked there.
+- Capabilities added to StateUI are general and documented in the libraries' READMEs; Magnetic's seed uses them as
+  any app would.
+
+## Decisions
+
+- Everything in the editor is StateUI changed through the MCP; the edge's browser code only boots StateUI (owner,
+  2026-12-17).
