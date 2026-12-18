@@ -56,13 +56,16 @@ app itself shows where things land whenever the layers are off.
   open and shared by the three layers (owner, 2026-12-17): switching from Layout to Logic stays in the same container.
   Its children are drawn as the focus's layout lays them out (a row across, a grid wrapping, otherwise down): each child
   container as a card, each part as a row of its own.
-- **A card** has a head (the key and the layout type) and a list of its children, a row each: a part by its component
+- **A card** has a head (the key and the layout type) over a rule, and under it, set in behind a line down its left
+  edge, a list of its children (asked for on 2026-12-17: "it was difficult to understand that the toolbar was in the
+  header row, it looked more like it was next to the header row"), a row each: a part by its component
   and key, a container with a `›`. Pressing the head or a container row makes that container the focus; pressing a
   part's row selects it in the inspector.
 - **Tools.** Beside each row and card head, while the pointer is over it, a ⚙ opens the box's properties in the
   inspector (a container's too, which pressing its row would focus instead) and, in Layout, a ✕ removes it from its
   container (asked for on 2026-12-17: "For the layout view, it would be nice to be able to delete items and open the
-  properties panel"). The focus has them beside its breadcrumb, except at the root, which is the screen.
+  properties panel"). The focus has them beside its breadcrumb; at the root, which is the screen, only the ⚙ (asked for on 2026-12-17:
+  "How do we select the screen itself to change the properties?").
 - **The breadcrumb** at the top of the focus names the containers from the root to the focus; pressing one focuses it.
 - **The x-ray.** The screen stays live under the layer and dimmed. On the live tile, the focus is drawn over the
   focused container's real box, grown to at least 45% of the tile's width and 40% of its height and kept inside the
