@@ -51,6 +51,10 @@ app itself shows where things land whenever the layers are off.
 - **A card** has a head (the key and the layout type) and a list of its children, a row each: a part by its component
   and key, a container with a `›`. Pressing the head or a container row makes that container the focus; pressing a
   part's row selects it in the inspector.
+- **Tools.** Beside each row and card head, while the pointer is over it, a ⚙ opens the box's properties in the
+  inspector (a container's too, which pressing its row would focus instead) and, in Layout, a ✕ removes it from its
+  container (asked for on 2026-12-17: "For the layout view, it would be nice to be able to delete items and open the
+  properties panel"). The focus has them beside its breadcrumb, except at the root, which is the screen.
 - **The breadcrumb** at the top of the focus names the containers from the root to the focus; pressing one focuses it.
 - **The x-ray.** The screen stays live under the layer and dimmed. On the live tile, the focus is drawn over the
   focused container's real box, grown to at least 45% of the tile's width and 40% of its height and kept inside the
@@ -88,13 +92,13 @@ app itself shows where things land whenever the layers are off.
   library's shapes; `layoutOf(document, screen, shapes)`. Tests: `viewInfo.test.ts` ("should mark the containers …",
   "should give each box the events its component fires …").
 - `statenet/src/edge/http/views.ts`: `drawXray(kind, …)` for the three layers (`xrayOf`, `keepFor`, `xrayCard`,
-  `xrayRow`), the shared focus per screen (`focusOf`), one layer at a time (the rail's toggle and the stored choice),
+  `xrayRow`, `xrayTools`), the shared focus per screen (`focusOf`), one layer at a time (the rail's toggle and the stored choice),
   the CSS in `VIEWS_LAYERS_CSS` (`.xray`). The Logic layer's badges on the real boxes are gone.
-- `statenet/src/edge/http/inspect.ts`: `shell.placeInto`, the aim (`aimed`), `addInto`; the aimed library sets
+- `statenet/src/edge/http/inspect.ts`: `shell.placeInto`, the aim (`aimed`), `addInto`; `shell.removePart`; the aimed library sets
   `blockAimed` and its hint.
 - `statenet/src/edge/editor/EditorApp.ts` and `src/edge/pages/ownMaps.ts`, `magnetic/scripts/system/editor/editor.mjs`:
   `$.data.blocks.blockAimed` hides the library's tabs (`blockLayer.hidden`).
-- `statenet/src/edge/http/text.ts`: `views.addToPart`, `views.noHandler`, `views.noLink`, `views.xrayEmpty`,
+- `statenet/src/edge/http/text.ts`: `views.addToPart`, `views.noHandler`, `views.noLink`, `views.xrayEmpty`, `views.propertiesOf`, `views.removePart`,
   `inspect.placeInto` and `inspect.placeIntoHint` in en, de, fr and es.
 - `docs/design/magnetic-show-views.md`: the layers and their constraint.
 - No browser or e2e test covers the x-rays yet; they were checked in the editor (each layer, the aimed library).
