@@ -32,6 +32,10 @@ Then, the same day:
 On the proposal of an aimed library of components only, one layer at a time sharing one focus, and the parts that
 could take a handler or a link shown dimmed (owner, 2026-12-17): "Write it up and build".
 
+Then, the same day: "Also, how do you add items to a toolbar?" A toolbar lays out its own children, but its shape had
+neither `layout` nor `childComponents`, so the x-ray showed it as a part with no +. On the proposal of marking the
+components that take children as containers (owner, 2026-12-17): "Build both".
+
 ## Design
 
 The Screens view's layers (`docs/design/magnetic-show-views.md`, Screens view: the layers) draw the screen's structure,
@@ -41,8 +45,12 @@ app itself shows where things land whenever the layers are off.
 - **One layer at a time** (owner, 2026-12-17). Layout, Data and Logic are a choice of one, or none: pressing the one
   on turns it off, pressing another switches to it. Two x-rays cannot lie over each other.
 - **Containers and parts.** A container is a node with a `layout`, or of a component whose shape lays out children
-  (`layout: true`: panel, card, form, page, window, slide, disclosure, app). Every other node is a part: a row in its
-  container's list, never a box. `LayoutBox.container` (`statenet/src/edge/inspector/viewInfo.ts`) says which, from
+  (`layout: true`: panel, card, form, page, window, slide, disclosure, app), or of one that takes children it
+  arranges itself: `takesChildren: true` in its state file (toolbar, tabs, carousel, slideDeck) or a
+  `childComponents` list (accordion, menu, nav, document, drawing, scene3d). The catalog says either as an entry's
+  `takesChildren`. Such a container's layout type is its component's name (`toolbar`), and its box carries what its
+  children may be (`LayoutBox.accepts`, null for any). Every other node is a part: a row in its container's list,
+  never a box. `LayoutBox.container` (`statenet/src/edge/inspector/viewInfo.ts`) says which, from
   the library's shapes.
 - **The focus.** Each tile has a focused container, at first the screen's root, kept per screen while the page is
   open and shared by the three layers (owner, 2026-12-17): switching from Layout to Logic stays in the same container.
@@ -73,7 +81,9 @@ app itself shows where things land whenever the layers are off.
 - **The +** (Layout) opens the library with the container aimed at (`magneticShell.placeInto`): the line over the
   board says where the next component goes, with Cancel. The aimed library shows Components only (owner, 2026-12-17):
   a screen is placed beside the screens, never inside a container, and a theme, a dataset or a logic module belongs to
-  the app; none is added to a block. Every component can go inside a container, so Components are not filtered.
+  the app; none is added to a block. A container whose shape lists `childComponents` takes only those (a menu its
+  items, an accordion its disclosures), so the aimed library shows only those; any other container takes every
+  component.
   Pressing a component adds it at the end of the container and selects it; a layout component placed in a row or
   column takes `grow: 1` and in an `adhoc` layout the whole area, as a drop does. A drag from the library, Cancel or
   Escape lets go of the aim, and the library shows all its tabs again.
@@ -88,9 +98,13 @@ app itself shows where things land whenever the layers are off.
 
 ## As built
 
-- `statenet/src/edge/inspector/viewInfo.ts`: `LayoutBox`'s `container`, `events`, `links` and `takesData`, from the
-  library's shapes; `layoutOf(document, screen, shapes)`. Tests: `viewInfo.test.ts` ("should mark the containers …",
-  "should give each box the events its component fires …").
+- `statenet/src/edge/inspector/viewInfo.ts`: `LayoutBox`'s `container`, `accepts`, `events`, `links` and `takesData`,
+  from the library's shapes; `layoutOf(document, screen, shapes)`. Tests: `viewInfo.test.ts` ("should mark the
+  containers …", "should make a component that arranges its children itself a container …", "should give each box the
+  events its component fires …").
+- stateui-app: the shape key `takesChildren` (`src/core/shape/table.ts`), the catalog entry's `takesChildren`
+  (`src/build/catalog.ts`). Test: `catalog.test.ts` ("should say a component takes children …").
+- stateui-components: `takesChildren: true` on toolbar, tabs, carousel and slideDeck.
 - `statenet/src/edge/http/views.ts`: `drawXray(kind, …)` for the three layers (`xrayOf`, `keepFor`, `xrayCard`,
   `xrayRow`, `xrayTools`), the shared focus per screen (`focusOf`), one layer at a time (the rail's toggle and the stored choice),
   the CSS in `VIEWS_LAYERS_CSS` (`.xray`). The Logic layer's badges on the real boxes are gone.
