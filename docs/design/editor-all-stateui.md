@@ -118,8 +118,7 @@ runs its tools:
      come from `embeddedApp`'s `marks` (records naming node paths, with fields of their own) and what it exposes
      for them: `marked`, each mark with its node's box, and `markedLayout`, the gaps and cells of the marks that ask
      for `layout`. The Move tool is the board viewport's `hand`. The shield, the frame loop that followed the card
-     and the overlay's DOM leave `inspect.ts`; placing keeps the shield, its layer and the loop that follows the card
-     until 4d, the shield shown only while placing. Dragging a selected part to move it waits for 4d too.
+     and the overlay's DOM leave `inspect.ts`; placing moved to the board in 4d.
      As built: `marks`, `marked` and `markedLayout` on `embeddedApp` (stateui-components
      `src/shared/embed/marks.ts`, tests in `marks.test.ts`); the board's `inspect` drawing in the live card's overlay
      (magnetic `scripts/system/editor/screens.mjs`), clear so the app shows through, with tags and lines sized by the
@@ -156,11 +155,39 @@ runs its tools:
      person does in a section is written as the section's `intent` by the composition's own `on` commands (a row's
      record through `$row`, a field's value through `from`); a second compute makes the write of an intent
      (`…functions.<section>Write`): the node write's operations, the operations that take it back and what Undo says,
-     or the problem that keeps it from being made, in `$.data.inspect.write`. Until 4d moves Undo into state, the
-     inspector script sends that write as it sends its own (Undo, refusals, the part drawn before the server answers)
-     and empties the intent; a problem is said in the status line. A section's state is its own record under
+     or the problem that keeps it from being made, in `$.data.inspect.write`. The inspector script sends that write
+     as it sends its own (its Undo step, refusals, the part drawn before the server answers) and empties the intent; a
+     problem is said in the status line. A section's state is its own record under
      `$.data.inspect`, so nothing is drawn by script and nothing is attached to the component's state from outside.
    - 4d **Placing and Undo**: placing a library card, moving a part, the Undo stack in state, the keys.
+     Placing: while a component card or a part is being placed, the live card's `embeddedApp` is given `drop`
+     (`{ kind: 'part' | 'records', move?, unit }`) and works out from its measured nodes `dropZones` (transparent
+     rects tiling each container that takes children, inner after outer: bands between a row's or a column's children,
+     the halves of a grid's cells, the whole area of an adhoc layout, one zone for an empty container),
+     `dropSections` (the containers' outlines and tags) and, for the zone `dropAt` names, `dropTarget` and
+     `dropLine`. The board draws them in the inspect drawing and hears a zone's `hover` (`dropAt`), `press` and
+     `drop`; the script only makes the node write. A drawing shape raises `drop` when a pointer let go over it was
+     pressed somewhere else, and a card being dragged lets go of the pointer and follows it on the window, so a card
+     dragged from the Blocks modal lands on the zone under it. Moving a part is the inspector's Move button: the part
+     is then placed like a card. Placing a theme, logic, a screen or a dataset with no records part shown keeps the
+     script's zone layer until stage 6.
+     Undo: the write effects keep the history (stateui-app's `LogicRevision` `history` and `step`): a request's
+     `undo` field (`{ what, back }`, each write back an effect and its request) is not sent and makes the write a
+     step of `$.data.writes.history` (`{ undo, redo, replayed }`, at most 20 steps). The Undo and Redo buttons
+     write `undo` or `redo` at `history.run`, which replays the step's writes; their titles and whether they show
+     come from the `historyView` compute. A refused write, a write without a step or another revision empties both
+     stacks. Setting writes, translations, logic units, placing (the page names the new node, so the step removes it)
+     and moving (the step moves the part back before its old next sibling, with its old placement) are steps. The
+     keys stay in the page script until stage 6, because the focus moves between the editor's app and the board's:
+     Ctrl+Z and Ctrl+Shift+Z write `history.run` through `shell.stepHistory`; Delete, Backspace, Alt+Arrow and
+     Escape are unchanged.
+     As built: stateui-app `src/core/logic/effects.ts`, `types.ts` and `read.ts` (tests in `request.test.ts`);
+     stateui-2d `src/drawing/svgRenderer.ts` and `canvasRenderer.ts` (`drop`); stateui-components
+     `src/shared/embed/drops.ts` (tests in `drops.test.ts`), `embedded-app`, the card's drag and
+     `propertyInspector`'s `historyView`; magnetic `scripts/system/editor/screens.mjs` and `editor.mjs`; statenet
+     `src/edge/http/inspect.ts` (`commitDrop`, `freeKey`, `moveBack`, `historyChanged`), `history.ts`
+     (`effectWrite`, `undoOf`; tests in `history.test.ts`), `screens.ts`, `views.ts` and `shell.ts`
+     (`stepHistory`). The inspector's own layer, shield, overlay and the loop that followed the card are gone.
 5. **The views**: Statenet, Theme, Logic, Locale and the side panel read and write through their pages' own effects.
    `views.ts` is removed.
 6. **The board and the shell**: tiles, fit, menus, the chat, share, mounts, the address and keys as the editor's and
