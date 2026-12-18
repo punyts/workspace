@@ -67,12 +67,11 @@ app itself shows where things land whenever the layers are off.
   properties panel"). The focus has them beside its breadcrumb; at the root, which is the screen, only the ⚙ (asked for on 2026-12-17:
   "How do we select the screen itself to change the properties?").
 - **The breadcrumb** at the top of the focus names the containers from the root to the focus; pressing one focuses it.
-- **The x-ray.** The screen stays live under the layer. Layout hides it under a solid backdrop, so only the structure
-  shows (owner, 2026-12-17: "When the layout layer is shown, hide the actual components"; the Boxes layer,
-  `editor-boxes-layer.md`, shows the app as laid out); Data and Logic dim it. On the live tile, the focus is drawn over the
+- **The x-ray.** The screen stays live under the layer, hidden under a solid backdrop, so only the structure shows
+  (owner, 2026-12-17: "When the layout layer is shown, hide the actual components", then "Make Data and Logic solid
+  too"; the Boxes layer, `editor-boxes-layer.md`, shows the app as laid out). On the live tile, the focus is drawn over the
   focused container's real box, grown to at least 45% of the tile's width and 40% of its height and kept inside the
-  tile, with the real box outlined, so its place on the screen stays in sight; outside it, in Data and Logic, the app
-  shows through, dimmed, and takes presses as usual. On a preview, and for the root, the focus fills the tile.
+  tile, with the real box outlined, so its place on the screen stays in sight; outside it the backdrop covers the app. On a preview, and for the root, the focus fills the tile.
 - **What each layer lists.**
   - **Layout**: every container and part, a + under each card and at the end of the focus.
   - **Logic**: the parts whose component fires events (the library's `events`), each row saying what its handlers
