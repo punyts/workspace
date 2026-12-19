@@ -489,7 +489,7 @@ orders, results and care plans; a specialty's own charting is its own app (`+den
 doctorOffice, dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHealthPractice,
 substanceUseTreatment, urgentCare, homeHealth, hospice, nursingHome, medSpa, `ambulatorySurgery`, `imagingCenter`,
 `dialysisCenter`, `hearingClinic`, `acupunctureClinic`, `birthCenter`, `fertilityClinic`.
-- patient list — list report — has: industry.healthcare.patient.patientList
+- patient list — list report — has: `universal.screen.recordTable` over `industry.healthcare.patient.patient`
 - patient chart — object page — has: industry.healthcare.patient.patientChart
 - patient banner — card — has: industry.healthcare.patient.patientBannerCard
 - history timeline — activity view — has: industry.healthcare.patient.patientHistory
@@ -500,11 +500,11 @@ substanceUseTreatment, urgentCare, homeHealth, hospice, nursingHome, medSpa, `am
 - immunizations and registry reporting — list report — pattern: list report — for: vaccinates
 - note templates by visit type — settings — pattern: settings
 - sign a note, and addenda — wizard — has: `universal.composed.noteSigning`
-- clinic day — calendar — has: industry.healthcare.encounter.clinicCalendar
+- clinic day — calendar — has: `universal.screen.recordCalendar` over `industry.healthcare.encounter.encounter`
 - visit note — transaction entry — has: industry.healthcare.encounter.encounterDetail
-- encounter list — list report — has: industry.healthcare.encounter.encounterList
+- encounter list — list report — has: `universal.screen.recordTable` over `industry.healthcare.encounter.encounter`
 - care plan — object page — has: industry.healthcare.carePlan.carePlanDetail
-- vitals trend — analytical list — has: personal.health.vitalsChart (a lens from `vitalSignEntry` needed)
+- vitals trend — analytical list — has: `universal.screen.recordChart` over `personal.health.vital` (a lens from `vitalSignEntry` needed)
 - results inbox — worklist — pattern: worklist
 Models: existing `industry.healthcare.patient.patient`, `relatedPerson`, `industry.healthcare.encounter.encounter`,
 `practitionerRole`, `vitalSignEntry`, `industry.healthcare.carePlan.carePlan`, `goal`, `activity`; missing
@@ -539,11 +539,11 @@ costEstimate).
 The patient's side: appointments, forms and consents, messages, results, statements and payments. Users: doctorOffice,
 dentalOffice, orthodontist, optometrist, chiropractor, therapyPractice, mentalHealthPractice, urgentCare,
 `imagingCenter`, `hearingClinic`, `acupunctureClinic`, `birthCenter`, `fertilityClinic`.
-- portal home — overview — has: personal.health.dashboard
+- portal home — overview — has: `universal.screen.recordTotals`
 - book a visit — booking — has: universal.screen.booking
 - intake forms — wizard — has: universal.composed.wizard
 - messages — activity view — has: common.communication.threadView
-- results — list report — has: personal.health.labResults
+- results — list report — has: `universal.screen.recordTable` over `personal.health.labResult`
 - pay a statement — checkout — pattern: checkout
 Models: existing `common.communication.thread`, `message`, `business.payment.payment`; missing `business.appointment`,
 `common.consent`, intake form response.
@@ -581,8 +581,8 @@ Care beyond the visit: screenings and vaccines each patient is due, registries o
 their activities, chronic care management minutes billed monthly, and quality measures for MIPS. Users: doctorOffice.
 - care gaps (screenings and vaccines due) — worklist — pattern: worklist
 - chronic patient registries — analytical list — pattern: analytical list
-- care plans — list report — has: `industry.healthcare.carePlan.carePlanList`
-- care activities — kanban — has: `industry.healthcare.carePlan.activityBoard`
+- care plans — list report — has: `universal.screen.recordTable` over `industry.healthcare.carePlan.carePlan`
+- care activities — kanban — has: `universal.screen.recordBoard` over `industry.healthcare.carePlan.activity`
 - chronic care management minutes by patient and month — transaction entry — pattern: transaction entry
 - quality measures (MIPS) — analytical list — pattern: analytical list
 
@@ -608,9 +608,9 @@ substanceUseTreatment, urgentCare, `ambulatorySurgery`, `imagingCenter`, `dialys
 `medicalLab`, `acupunctureClinic`, `birthCenter`, `fertilityClinic`.
 - chart access audit — list report — has: `universal.composed.accessAudit`
 - records requests (right of access) — worklist — pattern: worklist
-- business associate agreements — list report — has: `common.agreement.agreementsList`
+- business associate agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - breaches and privacy incidents — list report — pattern: list report
-- providers — list report — has: `industry.healthcare.encounter.practitionerList`
+- providers — list report — has: `universal.screen.recordTable` over `industry.healthcare.encounter.practitionerRole`
 - credentialing and payer enrollment (CAQH, revalidation) — worklist — pattern: worklist
 
 Models: `industry.healthcare.encounter.practitionerRole`, `common.agreement`; missing *accessAuditEntry*,
@@ -657,11 +657,11 @@ Models: existing `industry.healthcare.patient.patient`, `business.product.produc
 ### +homeCare
 Care delivered in the client's home: visit schedule by caregiver, electronic visit verification (clock in and out at
 the home), care tasks, visit notes, assessments, caregiver matching. Users: homeHealth, hospice, seniorHomeCare.
-- visit schedule — calendar — has: industry.professionalServices.utilization.staffingTimeline
+- visit schedule — calendar — has: `universal.screen.recordCalendar` over `industry.professionalServices.utilization.staffingAssignment`
 - today's visits (caregiver) — mobile task — pattern: mobile task
-- visit map — map — has: business.shipment.deliveryMap
+- visit map — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - care plan — object page — has: industry.healthcare.carePlan.carePlanDetail
-- care tasks — kanban — has: industry.healthcare.carePlan.activityBoard
+- care tasks — kanban — has: `universal.screen.recordBoard` over `industry.healthcare.carePlan.activity`
 - EVV exceptions — worklist — pattern: worklist
 - OASIS assessment (home health) — wizard — has: `universal.composed.oasisAssessment`
 Models: existing `industry.healthcare.carePlan.*`, `business.humanResources.employee`, `business.workEffort.timeEntry`;
@@ -672,8 +672,8 @@ benefitPeriod, idtMeeting (hospice).
 Care in a facility or day center: census, beds and admissions, medication administration (eMAR), activities of daily
 living, incidents, assessments, service-level charges. Users: assistedLiving, nursingHome, substanceUseTreatment
 (residential), adultDayCare (participants and daily attendance instead of beds).
-- census and beds — kanban — has: industry.hospitality.room.housekeepingBoard (a bed board variant: missing)
-- resident list — list report — has: industry.healthcare.patient.patientList
+- census and beds — kanban — has: `universal.screen.recordBoard` over `industry.hospitality.room.room` (a bed board variant: missing)
+- resident list — list report — has: `universal.screen.recordTable` over `industry.healthcare.patient.patient`
 - resident — object page — has: industry.healthcare.patient.patientChart
 - medication pass (eMAR) — mobile task — has: `universal.composed.treatmentSheet`
 - ADL charting — mobile task — pattern: mobile task
@@ -692,7 +692,7 @@ corrected reports. Users: medicalLab (the research lab's `bench` app is its rese
 - accessioning — mobile task — pattern: mobile task
 - specimen tracking — list report — pattern: list report
 - result entry and review — worklist — pattern: worklist
-- QC chart — analytical list — has: industry.manufacturing.qualityInspection.controlChart
+- QC chart — analytical list — has: `universal.screen.recordTotals` over `industry.manufacturing.qualityInspection.inspectionResult`
 - report — document view — has: universal.docs.report
 Models: existing `science.sample.*`, `science.assay.*`, `science.instrument.*`, `industry.healthcare.patient.patient`;
 missing testOrder, specimen (clinical), result, qcRun, labReport with corrections kept.
@@ -701,7 +701,7 @@ missing testOrder, specimen (clinical), result, qcRun, labReport with correction
 An ambulance run from call to claim: dispatch, crew and unit, patient care report in NEMSIS form, signatures,
 physician certification statement, hand-off to billing. Users: ambulance.
 - dispatch board — kanban — has: business.shipment.dispatchBoard
-- units — map — has: industry.travel.carrier.fleetBoard
+- units — map — has: `universal.screen.recordBoard` over `industry.travel.carrier.vehicle`
 - patient care report — transaction entry — pattern: transaction entry
 - vehicle check — task list — pattern: task list
 - run list — list report — pattern: list report
@@ -713,10 +713,10 @@ Recurring stops on fixed routes: containers placed at customer sites, stop-level
 missed-stop handling, weight tickets, disposal or destruction records, certificates. Differs from FIELD, which books
 visits; here the route is the unit of work. Users: wasteHauler, documentShredding, `foodDistributor`, `courierDelivery`,
 `recordsStorage`.
-- route map — map — has: industry.travel.route.routeMap
+- route map — map — has: `universal.screen.recordMap` over `industry.travel.route.route`
 - driver's route — mobile task — pattern: mobile task
 - dispatch — kanban — has: business.shipment.dispatchBoard
-- containers — list report — has: common.asset.register
+- containers — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - missed stops — worklist — pattern: worklist
 - certificate of destruction — document view — has: universal.docs.letter
 Models: existing `common.asset.asset`, `assetEvent`, `industry.travel.route.route`, `business.subscription.subscription`,
@@ -729,8 +729,8 @@ target, weather, applicator and licence, re-entry interval, customer notice. Use
 poolService, `customAgServices`, `treeService`.
 - application log — list report — pattern: list report
 - record application — mobile task — pattern: mobile task
-- product labels — list report — has: business.product.productList
-- applicator licences — list report — has: industry.publicSector.license.licenseList
+- product labels — list report — has: `universal.screen.recordTable` over `business.product.product`
+- applicator licences — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - state use report — report — pattern: report
 Models: existing `business.product.product`, `business.inventory.movement`, `common.place.place`; missing
 chemicalApplication, credential (common.compliance), waterReading (common.compliance reading).
@@ -738,9 +738,9 @@ chemicalApplication, credential (common.compliance), waterReading (common.compli
 ### +guardTour
 Posts and patrols: sites with post orders, guard shifts, checkpoint scans on tours, daily activity and incident reports
 sent to clients. Users: securityGuard.
-- post schedule — calendar — has: business.humanResources.leaveCalendar (a shift scheduler: pattern: calendar)
+- post schedule — calendar — has: `universal.screen.recordCalendar` over `business.humanResources.leaveRequest` (a shift scheduler: pattern: calendar)
 - guard's shift — mobile task — pattern: mobile task
-- sites — map — has: common.place.placeMap
+- sites — map — has: `universal.screen.recordMap` over `common.place.place`
 - post orders — document view — has: common.document.reader
 - incident report — create and edit form — has: universal.collection.form
 - client report — report — pattern: report
@@ -753,7 +753,7 @@ client invoicing. Users: staffingAgency, `farmLaborContractor`.
 - job orders — list report — pattern: list report
 - candidate pipeline — kanban — has: business.customerRelationship.pipelineBoard
 - candidate — object page — has: common.party.personProfile
-- placements — gantt — has: industry.professionalServices.utilization.staffingTimeline
+- placements — gantt — has: `universal.screen.recordCalendar` over `industry.professionalServices.utilization.staffingAssignment`
 - timesheets — transaction entry — has: business.workEffort.timesheet
 - rates — list report — has: industry.professionalServices.rateCard.rateCardEditor
 Models: existing `industry.professionalServices.utilization.staffingAssignment`, `rateCard`, `roleRate`,
@@ -763,10 +763,10 @@ placement, backgroundCheck (with FCRA consent).
 ### +contactCenter
 Calls handled for clients: client accounts with scripts, call queue, dispositions, messages taken and relayed, QA scoring,
 billing by minute or call. Users: callCenter, `collectionAgency`.
-- live queue — worklist — has: business.support.caseQueue
+- live queue — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - call screen — transaction entry — pattern: transaction entry
 - scripts — document view — has: common.document.reader
-- service levels — overview — has: business.support.slaDashboard
+- service levels — overview — has: `universal.screen.recordTotals` over `business.support.supportTotal`
 - QA review — worklist — has: business.humanResources.reviewForm
 Models: existing `business.support.supportCase`, `caseUpdate`, `common.communication.message`; missing callRecord,
 clientAccount, script, disposition, qaScore, usage per client (`business.subscription.usageRecord` fits).
@@ -777,7 +777,7 @@ travel documents. Users: travelAgency.
 - trips — list report — has: industry.travel.reservation.bookingList
 - trip — object page — has: industry.travel.reservation.trip
 - book — wizard — has: industry.travel.reservation.bookTrip
-- trip board — kanban — has: industry.travel.reservation.bookingBoard
+- trip board — kanban — has: `universal.screen.recordBoard` over `industry.travel.reservation.booking`
 - fare compare — analytical list — has: industry.travel.fare.fareCompare
 - commissions — reconciliation — pattern: reconciliation
 - itinerary — document view — has: universal.docs.report
@@ -786,20 +786,20 @@ supplierBooking (hotel, cruise, tour), commission, travellerDocument (passport s
 
 ### +eventPlanning
 Events for clients: timeline, vendors, budget, guest list and RSVPs, seating, run of show. Users: eventPlanner.
-- events — calendar — has: common.event.eventCalendar
+- events — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - event — object page — has: common.event.eventSummaryCard
-- checklist — gantt — has: business.workEffort.gantt
+- checklist — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - budget — transaction entry — has: business.budget.budgetGrid
 - guests and RSVPs — list report — has: common.event.rsvpCard
-- seating — canvas — has: common.place.floorPlan
-- run of show — document view — has: common.event.agenda
+- seating — canvas — has: `universal.screen.recordCards` over `common.place.place`
+- run of show — document view — has: `universal.screen.recordCalendar` over `common.event.event`
 Models: existing `common.event.event`, `participation`, `business.budget.*`, `business.procurement.supplier`; missing
 vendorBooking, runOfShowItem, seatingTable.
 
 ### +studentRecords
 A school's records: admissions, enrolment, classes, attendance, grades, report cards, transcripts, guardians. Users:
 privateSchool, vocationalSchool, `privateCollege`.
-- admissions — kanban — has: industry.education.enrolment.enrolmentBoard
+- admissions — kanban — has: `universal.screen.recordBoard` over `industry.education.enrolment.enrolment`
 - students — list report — has: industry.education.student.studentList
 - student — object page — has: industry.education.student.studentProfile
 - homerooms — card list — has: industry.education.student.homeroomCards
@@ -820,7 +820,7 @@ recitals. Users: tutoringCenter, drivingSchool, musicLessons, `musicStore`, `equ
 - book or reschedule — booking — has: universal.screen.booking
 - students — list report — has: industry.education.student.studentList
 - progress notes — activity view — has: universal.note.notesThread
-- lesson packs and credits — list report — has: business.subscription.subscriptionsList
+- lesson packs and credits — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - recital — object page — has: common.event.eventSummaryCard
 Models: existing `industry.education.student.student`, `guardian`, `business.subscription.*`, `common.event.event`;
 missing lessonSeries, makeupCredit, lessonPack, progressNote; `business.appointment`.
@@ -829,10 +829,10 @@ missing lessonSeries, makeupCredit, lessonPack, progressNote; `business.appointm
 Self-paced and cohort courses: modules and lessons, progress, quizzes, certificates, drip schedule. Users: onlineCourse,
 vocationalSchool, drivingSchool (classroom hours), `privateCollege`.
 - course catalog — card list — has: industry.education.course.courseCatalog
-- course outline — hierarchy view — has: common.document.outline
+- course outline — hierarchy view — has: `universal.screen.recordTree` over `common.document.section`
 - lesson player — document view — has: common.media.player
 - quiz — wizard — has: universal.composed.wizard
-- learner progress — analytical list — has: industry.education.grade.resultsChart
+- learner progress — analytical list — has: `universal.screen.recordTotals` over `industry.education.grade.grade`
 - certificate — document view — has: universal.docs.letter
 Models: existing `industry.education.course.course`, `industry.education.grade.assignment`, `grade`,
 `common.media.mediaItem`; missing module, lesson, lessonProgress, quiz, certificate.
@@ -856,11 +856,11 @@ subsidyAuthorization.
 Services to clients over time: intake, eligibility, assessment, case plan, services delivered, referrals, outcomes,
 funder reports; a bed board for shelters. Users: substanceUseTreatment, adultDayCare, homelessShelter, socialServices.
 - intake — wizard — has: universal.composed.wizard
-- cases — list report — has: industry.publicSector.caseManagement.caseList
+- cases — list report — has: `universal.screen.recordTable` over `industry.publicSector.caseManagement.case`
 - case — object page — has: industry.publicSector.caseManagement.caseDetail
-- caseload — kanban — has: industry.publicSector.caseManagement.caseBoard
+- caseload — kanban — has: `universal.screen.recordBoard` over `industry.publicSector.caseManagement.case`
 - case plan — object page — has: industry.healthcare.carePlan.carePlanDetail
-- bed board (shelter) — kanban — has: `universal.composed.shelterBeds`
+- bed board (shelter) — kanban — has: `universal.composed.slotBoard`
 - funder report and HMIS export — report — pattern: report
 Models: existing `industry.publicSector.caseManagement.case`, `caseActivity`, `industry.healthcare.carePlan.*`;
 missing intakeAssessment, eligibility, referral, serviceRecord, outcome, bed, stay, grant, hmisExport.
@@ -869,7 +869,7 @@ missing intakeAssessment, eligibility, referral, serviceRecord, outcome, bed, st
 A food bank's flow: donations received by weight, warehouse stock, partner agency orders, distributions, client visits
 for TEFAP. Users: foodBank.
 - receiving — transaction entry — pattern: transaction entry
-- stock — list report — has: business.inventory.stockList
+- stock — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - agency orders — kanban — has: business.order.ordersBoard
 - pick and pack — task list — has: business.shipment.pickPackList
 - client visit — mobile task — pattern: mobile task
@@ -881,9 +881,9 @@ donationReceipt (in-kind by weight), partnerAgency, agencyOrder, clientVisit, te
 Runs a contract packager's jobs: each client's kits and their bills of materials, the client's materials on hand,
 pack jobs on the lines, labour against standards and the per-unit charges billed. Users: `contractPackager`.
 - clients — list report — pattern: list report
-- kit bills of materials — master-detail — has: `business.product.billOfMaterials`
-- client materials — list report — has: `business.inventory.stockList`
-- pack jobs — kanban — has: `industry.manufacturing.productionRun.runBoard`
+- kit bills of materials — master-detail — has: `universal.screen.recordTree` over `business.product.component`
+- client materials — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- pack jobs — kanban — has: `universal.screen.recordBoard` over `industry.manufacturing.productionRun.productionRun`
 - labour against standard — analytical list — pattern: analytical list
 - unit charges — list report — pattern: list report
 
@@ -894,11 +894,11 @@ kitBom, packJob, unitCharge, labourStandard.
 Monitors alarm systems: monitored accounts with zones and call lists, the signal queue, calls to the owner and dispatch to police or fire, false-alarm permits and monitoring contracts. Users: `alarmCompany`.
 - signal queue — worklist — pattern: worklist
 - account page — object page — pattern: objectPage
-- zones and devices — list report — has: `common.asset.register`
+- zones and devices — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - call lists — list report — pattern: list report
-- monitored sites — map — has: `common.place.placeMap`
-- alarm permits — list report — has: `industry.publicSector.license.licenseList`
-- monitoring contracts — list report — has: `business.subscription.subscriptionsList`
+- monitored sites — map — has: `universal.screen.recordMap` over `common.place.place`
+- alarm permits — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- monitoring contracts — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 
 Models: `business.subscription`, `common.asset`, `common.place`; missing monitoredAccount, zone, signal, dispatchCall,
 alarmPermit, callList.
@@ -920,7 +920,7 @@ Seasonal care sold by contract: the visits a contract includes, billing in equal
 properties by crew and day, weeks skipped for weather, and renewals for the next season. Users: `landscaping`.
 - seasonal contracts and their visits — list report — pattern: list report
 - contract — object page — pattern: object page
-- routes by crew and day — map — has: `business.shipment.deliveryMap`
+- routes by crew and day — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - skip a week for weather — worklist — pattern: worklist
 - equal-month or per-visit billing — report — pattern: report
 - renewals for next season — worklist — pattern: worklist
@@ -934,7 +934,7 @@ install phases. Takeoffs and estimate lines are in `+estimating`. Users: `landsc
 - site plan — drawing — has: `universal.composed.sitePlan`
 - plant list — list report — pattern: list report
 - proposal with options — document view — pattern: document view
-- install phases — gantt — has: `industry.manufacturing.productionRun.runSchedule` (as a start)
+- install phases — gantt — has: `universal.screen.recordCalendar` over `industry.manufacturing.productionRun.productionRun` (as a start)
 
 Models: `common.document`, `business.pricing.priceQuote`; missing *sitePlan*, *plantListLine*, *proposalOption*,
 *installPhase*.
@@ -1053,7 +1053,7 @@ Models: missing *carpetJob*, *windowJob*, *calendarFeed*, *turnover*, *damageRep
 Supplies and risk: supply kits per cleaner, chemical safety data sheets, breakage and damage claims from clients, and
 certificates of insurance sent to commercial clients. Users: `cleaningService`.
 - supply kits by cleaner — list report — pattern: list report
-- safety data sheets — library — has: `common.document.library`
+- safety data sheets — library — has: `universal.screen.recordTable` over `common.document.document`
 - breakage and damage claims — worklist — pattern: worklist
 - certificates of insurance sent — list report — pattern: list report
 
@@ -1065,7 +1065,7 @@ visits, seasonal programs such as mosquito and lawn pests, routes by service typ
 - programs and their visits — list report — pattern: list report
 - re-service requests between visits — worklist — pattern: worklist
 - seasonal programs (mosquito, lawn) — calendar — pattern: calendar
-- routes by service type — map — has: `business.shipment.deliveryMap`
+- routes by service type — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - program renewals — worklist — pattern: worklist
 
 Models: `business.subscription`; missing *pestProgram*, *programVisit*, *reservice*, *seasonalProgram*.
@@ -1087,12 +1087,12 @@ Models: `common.agreement`; missing *termiteInspection*, *structureGraph*, *wdiR
 Commercial integrated pest management: a device map per site, barcode scans of each device, activity by device over
 time, the client's pest sighting log, sanitation and exclusion recommendations, and audit-ready records for food plants
 and restaurants. Users: `pestControl`.
-- device map by site — drawing — has: `universal.composed.deviceMap`
+- device map by site — drawing — has: `universal.composed.siteMarks`
 - scan and check a device — mobile task — pattern: mobile task
 - activity by device — analytical list — pattern: analytical list
 - pest sighting log — list report — pattern: list report
 - sanitation and exclusion recommendations — worklist — pattern: worklist
-- audit binder (AIB, SQF) — library — has: `common.document.library`
+- audit binder (AIB, SQF) — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.place`, `common.document`; missing *pestDevice*, *deviceCheck*, *pestSighting*, *recommendation*.
 
@@ -1143,7 +1143,7 @@ Models: `business.inventory`; missing *waterReading*, *doseCalculation*, *chemic
 ### +poolRoutes
 The weekly route: routes by tech and day with their density, the visit checklist, a photo service report emailed to the
 owner, visits skipped for locked gates, dogs or storms, and gate codes and access notes. Users: `poolService`.
-- weekly routes by tech and day — map — has: `business.shipment.deliveryMap`
+- weekly routes by tech and day — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - visit checklist (skim, brush, vacuum, baskets, backwash) — checklist — pattern: checklist
 - service report with photos — document view — pattern: document view
 - skipped visits and reasons — worklist — pattern: worklist
@@ -1156,7 +1156,7 @@ Models: `common.place`, `business.subscription`; missing *poolRoute*, *poolVisit
 What is on the pad: pump, filter, heater, chlorinator and automation per pool with models and warranty, filter and salt
 cell cleans on schedule, repair estimates the owner approves, and warranty claims to manufacturers. Users:
 `poolService`, `poolBuilder`.
-- equipment pad by pool — object page — has: `common.asset.assetHistory`
+- equipment pad by pool — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - filter and salt cell cleans due — worklist — pattern: worklist
 - repair estimate for approval — document view — pattern: document view
 - warranty claims to manufacturers — list report — pattern: list report
@@ -1179,10 +1179,10 @@ Pools at hotels, HOAs and apartments: the health department log with readings se
 certificates, drain cover compliance, closures for contamination incidents, and inspection reports. Users:
 `poolService`.
 - health department log — transaction entry — pattern: transaction entry
-- pool operator certificates — list report — has: `industry.publicSector.license.licenseList`
+- pool operator certificates — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - drain cover compliance (VGB) — list report — pattern: list report
 - closures and incidents — worklist — pattern: worklist
-- inspection reports — library — has: `common.document.library`
+- inspection reports — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.compliance`; missing *healthLogEntry*, *operatorCertificate*, *drainCover*, *poolClosure*,
 *poolInspection*.
@@ -1203,7 +1203,7 @@ each, rehearsal and dress rehearsal schedules, costumes ordered per student by s
 program, and competition, tournament and meet entries with fees and results. Users: `danceStudio`, `musicLessons`,
 `sportsInstruction`.
 - show lineup of numbers and performers — master-detail — pattern: master-detail
-- rehearsal and dress rehearsal schedule — calendar — has: `common.event.eventCalendar`
+- rehearsal and dress rehearsal schedule — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - costume orders by student and size — list report — pattern: list report
 - recital fees and costume charges by family — report — pattern: report
 - show program — document view — has: `universal.docs.report`
@@ -1230,7 +1230,7 @@ Models: `industry.education.student`, `industry.education.grade`; missing *skill
 Tuition the way studios charge it: monthly tuition from the hours a student takes each week, family and sibling
 discounts with a family cap, annual registration fees, prorated starts, failed autopays with retries and late fees, and
 statements for each family. Users: `danceStudio`, `musicLessons`, `sportsInstruction`, `tutoringCenter`.
-- tuition rates by weekly hours — list report — has: `business.pricing.priceListGrid`
+- tuition rates by weekly hours — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - family account with sibling discounts — object page — pattern: object page
 - monthly tuition run — wizard — pattern: wizard
 - failed autopays and late fees — worklist — pattern: worklist
@@ -1246,7 +1246,7 @@ with minors. Users: `danceStudio`, `musicLessons`, `sportsInstruction`, `tutorin
 - instructor pay rules — list report — pattern: list report
 - classes taught and pay by period — report — pattern: report
 - substitute requests — worklist — pattern: worklist
-- certifications and expirations — list report — has: `industry.publicSector.license.licenseList`
+- certifications and expirations — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - background checks for work with minors — list report — pattern: list report
 
 Models: `business.payroll`, `business.humanResources`, `common.compliance`; missing *instructorPayRule*, *classTaught*,
@@ -1256,10 +1256,10 @@ Models: `business.payroll`, `business.humanResources`, `common.compliance`; miss
 Selling courses: launches with open and close dates, offers with payment plans, coupons and bundles, affiliates with
 their links and commissions, refunds asked for within the guarantee window, and sales tax or VAT on digital goods by the
 buyer's country. Users: `onlineCourse`.
-- launch calendar — calendar — has: `business.marketing.campaignCalendar`
+- launch calendar — calendar — has: `universal.screen.recordCalendar` over `business.marketing.campaign`
 - offers, payment plans and coupons — list report — has: `business.pricing.promotionEditor`
 - affiliates and their commissions — list report — pattern: list report
-- affiliate payouts — report — has: `business.payment.payoutSchedule`
+- affiliate payouts — report — has: `universal.screen.recordTotals` over `business.payment.payout`
 - refund requests within the guarantee — worklist — pattern: worklist
 - digital sales tax and VAT by country — report — pattern: report
 
@@ -1270,7 +1270,7 @@ Models: `business.marketing`, `business.order`, `business.pricing`; missing *lau
 Learners together: cohorts with start dates, live sessions and their replays, discussion threads by lesson, assignments
 submitted for feedback, and one-to-one coaching calls booked by learners. Users: `onlineCourse`, `coachingPractice`.
 - cohorts and start dates — list report — pattern: list report
-- live sessions and replays — calendar — has: `common.event.eventCalendar`
+- live sessions and replays — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - discussion by lesson — master-detail — has: `common.communication.threadView`
 - assignments waiting for feedback — worklist — pattern: worklist
 - coaching calls — calendar — has: `universal.screen.booking`
@@ -1284,7 +1284,7 @@ recommendations, decisions and waitlists by grade, enrollment contracts signed w
 current families. A child care centre uses it for tours and waitlists by room and start date. Users: `privateSchool`,
 `childCare`.
 - inquiries and tours — calendar — pattern: calendar
-- applications by grade — kanban — has: `industry.education.enrolment.enrolmentBoard`
+- applications by grade — kanban — has: `universal.screen.recordBoard` over `industry.education.enrolment.enrolment`
 - testing and recommendations — worklist — pattern: worklist
 - decisions and waitlist by grade or room — list report — pattern: list report
 - enrollment contract and deposit — document view — has: `common.agreement.signaturePanel`
@@ -1354,7 +1354,7 @@ reports signed by a parent. Users: `childCare`.
 - background check clearances — list report — pattern: list report
 - staffing schedule against ratios by room — calendar — pattern: calendar
 - fire and emergency drills — list report — pattern: list report
-- licensing inspections and corrections — worklist — has: `industry.publicSector.inspection.violationList`
+- licensing inspections and corrections — worklist — has: `universal.screen.recordTable` over `industry.publicSector.inspection.violation`
 - incident report signed by a parent — create and edit form — has: `common.agreement.signaturePanel`
 
 Models: `business.humanResources`, `common.compliance`; missing *staffTraining*, *clearance* (sensitive),
@@ -1366,7 +1366,7 @@ portfolio of photos and notes, and parent conferences. Users: `childCare`.
 - lesson plans by week and room — calendar — pattern: calendar
 - developmental assessment — wizard — pattern: wizard
 - milestones by child — analytical list — pattern: analytical list
-- portfolio photos and notes — gallery — has: `common.media.gallery`
+- portfolio photos and notes — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - parent conference notes — document view — pattern: document view
 
 Models: `industry.education.student`, `common.media`; missing *lessonPlan*, *developmentalAssessment*, *milestone*,
@@ -1432,7 +1432,7 @@ expirations. Users: `seniorHomeCare`, `assistedLiving`, `adultDayCare`.
 - onboarding checklist — checklist — pattern: checklist
 - background checks, TB tests and driving records — list report — pattern: list report
 - training hours and in-service topics — analytical list — pattern: analytical list
-- certifications and expirations — list report — has: `industry.publicSector.license.licenseList`
+- certifications and expirations — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 
 Models: `business.humanResources`, `common.compliance`; missing *caregiverApplicant*, *onboardingStep*,
 *caregiverScreening* (sensitive), *inServiceTraining*, *caregiverCertification*.
@@ -1442,7 +1442,7 @@ Filling apartments: leads from families and referral agencies, tours, apartments
 the waitlist, the move-in checklist, and fees owed to referral agencies. Users: `assistedLiving`.
 - leads from families and referral agencies — kanban — has: `business.customerRelationship.pipelineBoard`
 - tours — calendar — pattern: calendar
-- apartments available and occupancy — kanban — has: `industry.realEstate.property.unitBoard`
+- apartments available and occupancy — kanban — has: `universal.screen.recordBoard` over `industry.realEstate.property.unit`
 - deposits and waitlist — list report — pattern: list report
 - move-in checklist — checklist — pattern: checklist
 - referral agency fees — report — pattern: report
@@ -1466,9 +1466,9 @@ Models: `industry.healthcare.carePlan`, `business.pricing`; missing *careAssessm
 ### +residentLife
 Daily life in the community: the activities calendar and who attended, dining menus with diet orders, outings with
 transport sign-up, and updates and messages to families. Users: `assistedLiving`, `adultDayCare`.
-- activities calendar — calendar — has: `common.event.eventCalendar`
+- activities calendar — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - activity attendance — task list — has: `industry.education.enrolment.takeAttendance`
-- dining menus and diet orders — master-detail — has: `industry.hospitality.dining.menuList`
+- dining menus and diet orders — master-detail — has: `universal.screen.recordTable` over `industry.hospitality.dining.menuItem`
 - outings and transport sign-up — list report — pattern: list report
 - family updates and messages — master-detail — has: `common.communication.threadView`
 
@@ -1479,7 +1479,7 @@ Models: `common.event`, `industry.hospitality.dining`, `common.communication`; m
 The state's rules for a licensed community: surveys and plans of correction, fire drills and evacuation plans, incidents
 reported to the state, resident grievances, elopement risk in memory care, and staffing per shift against what is
 required. Users: `assistedLiving`.
-- state surveys and plans of correction — worklist — has: `industry.publicSector.inspection.violationList`
+- state surveys and plans of correction — worklist — has: `universal.screen.recordTable` over `industry.publicSector.inspection.violation`
 - fire drills and evacuation plans — list report — pattern: list report
 - incidents reported to the state — list report — pattern: list report
 - resident grievances — worklist — pattern: worklist
@@ -1493,7 +1493,7 @@ Models: `common.compliance`; missing *stateSurvey*, *correctionPlan*, *fireDrill
 Pricing a haul: quotes from customer photos, prices by the fraction of a truck filled, the estimate adjusted on site
 before loading, surcharges for mattresses, tires and appliances, and quotes won and lost. Users: `junkRemoval`.
 - photo quote request — wizard — pattern: wizard
-- prices by truck volume — list report — has: `business.pricing.priceListGrid`
+- prices by truck volume — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - on-site estimate before loading — mobile task — pattern: mobile task
 - item surcharges (mattresses, tires, appliances) — list report — pattern: list report
 - quotes won and lost — report — pattern: report
@@ -1521,7 +1521,7 @@ panel programming, permits and inspections by the fire or building authority, an
 - proposal with equipment package — document view — pattern: document view
 - install jobs — kanban — has: `business.workEffort.taskBoard`
 - zone list and panel programming — master-detail — pattern: master-detail
-- permits and authority inspections — list report — has: `industry.publicSector.permit.applicationList`
+- permits and authority inspections — list report — has: `universal.screen.recordTable` over `industry.publicSector.permit.permitApplication`
 - install commissions by rep — report — pattern: report
 
 Models: `common.asset`, `business.pricing`; missing *siteSurvey*, *equipmentPackage*, *installJob*, *panelProgram*
@@ -1532,7 +1532,7 @@ Recurring monthly revenue as the company's value: RMR by account, contract terms
 with their reasons, attrition by month, accounts bought from dealers or taken over, and the central station's invoice
 checked against active accounts. Users: `alarmCompany`.
 - recurring monthly revenue by account — analytical list — pattern: analytical list
-- contract terms and renewals — calendar — has: `common.agreement.renewalCalendar`
+- contract terms and renewals — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 - cancellations and reasons — worklist — pattern: worklist
 - attrition by month — report — pattern: report
 - account purchases and takeovers — list report — pattern: list report
@@ -1560,7 +1560,7 @@ callbacks, and results by disposition. Users: `callCenter`.
 - do-not-call scrubs and consent records — worklist — pattern: worklist
 - calling windows by time zone — create and edit form — pattern: create and edit form
 - callbacks — calendar — pattern: calendar
-- results by disposition — report — has: `business.marketing.campaignResults`
+- results by disposition — report — has: `universal.screen.recordChart` over `business.marketing.campaign`
 
 Models: `business.marketing`, `common.consent`; missing *callingList*, *dncScrub*, *callConsent* (sensitive),
 *callingWindow*, *callback*.
@@ -1581,10 +1581,10 @@ Models: `common.communication`; missing *onCallShift*, *escalationStep*, *callIn
 Collecting within the law: state licences and bonds, contact limits per account (seven calls in seven days), cease
 requests and attorney representation, consumer complaints from the CFPB and states, call recordings for review, and the
 audit trail of each account. Users: `collectionAgency`.
-- state licences and bonds — list report — has: `industry.publicSector.license.licenseList`
+- state licences and bonds — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - contact limits by account — worklist — pattern: worklist
 - cease requests and attorney representation — worklist — pattern: worklist
-- consumer complaints — worklist — has: `business.support.caseQueue`
+- consumer complaints — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - call recordings for review — list report — pattern: list report
 - audit trail by account — report — has: `universal.provenance.historyTimeline`
 
@@ -1608,8 +1608,8 @@ Accounts taken to court: accounts referred for suit, forwarding attorneys and th
 dates, and garnishments with the payments they bring. Users: `collectionAgency`.
 - accounts referred for suit — list report — pattern: list report
 - forwarding attorneys and fees — list report — pattern: list report
-- suits through judgment — kanban — has: `industry.legal.matter.matterBoard`
-- court dates — calendar — has: `industry.legal.filing.deadlineCalendar`
+- suits through judgment — kanban — has: `universal.screen.recordBoard` over `industry.legal.matter.matter`
+- court dates — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - garnishments and payments — transaction entry — pattern: transaction entry
 
 Models: `industry.legal.matter`, `business.payment`; missing *suitReferral*, *forwardingAttorney*, *judgment*,
@@ -1648,7 +1648,7 @@ retention, client agreements and business associate agreements, and security inc
 - NAID AAA audit readiness — checklist — pattern: checklist
 - employee screening and drug tests — list report — pattern: list report
 - camera footage retention — list report — pattern: list report
-- client agreements and BAAs — library — has: `common.document.library`
+- client agreements and BAAs — library — has: `universal.screen.recordTable` over `common.document.document`
 - security incidents — worklist — pattern: worklist
 
 Models: `common.compliance`, `common.agreement`; missing *naidAudit*, *employeeScreening* (sensitive),
@@ -1658,7 +1658,7 @@ Models: `common.compliance`, `common.agreement`; missing *naidAudit*, *employeeS
 Shredded paper sold as a product: bales weighed by grade, bales on hand, sales to mills with their prices, and the price
 by grade over time. Users: `documentShredding`.
 - bale weights by grade — transaction entry — pattern: transaction entry
-- bales on hand — list report — has: `business.inventory.stockList`
+- bales on hand — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - sales to mills — list report — pattern: list report
 - price by grade over time — analytical list — pattern: analytical list
 
@@ -1671,7 +1671,7 @@ contract, and the client's payment schedule. Users: `eventPlanner`.
 - planning packages — list report — pattern: list report
 - proposal — document view — pattern: document view
 - client contract — document view — has: `common.agreement.signaturePanel`
-- client payment schedule — list report — has: `business.payment.paymentsList`
+- client payment schedule — list report — has: `universal.screen.recordTable` over `business.payment.payment`
 
 Models: `business.pricing`, `common.agreement`; missing *planningPackage*, *eventProposal*, *clientPaymentSchedule*.
 
@@ -1690,8 +1690,8 @@ Models: `business.procurement`, `common.agreement`; missing *vendorContract*, *v
 ### +eventDesign
 The look of an event: mood boards, decor and rental items the planner owns, decor pulled for each event, and design
 approvals from the client. Users: `eventPlanner`.
-- mood boards — gallery — has: `common.media.albumBoard`
-- decor and rental items — list report — has: `business.inventory.stockList`
+- mood boards — gallery — has: `universal.screen.recordBoard` over `common.media.mediaItem`
+- decor and rental items — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - decor pulled for an event — task list — has: `business.shipment.pickPackList`
 - design approvals — worklist — has: `universal.rule.approvalInbox`
 
@@ -1700,7 +1700,7 @@ Models: `common.media`, `business.inventory`; missing *moodBoard*, *decorItem*, 
 ### +guardLicensing
 Guards licensed and trained: guard cards and firearm permits, training hours by guard, site-specific training,
 expirations, and use-of-force reports. Users: `securityGuard`.
-- guard cards and firearm permits — list report — has: `industry.publicSector.license.licenseList`
+- guard cards and firearm permits — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - training hours by guard — analytical list — pattern: analytical list
 - site-specific training — checklist — pattern: checklist
 - licences and training expiring — worklist — pattern: worklist
@@ -1767,8 +1767,8 @@ schedules per traveller, and final documents. Users: `travelAgency`.
 - group blocks of rooms, cabins and seats — list report — pattern: list report
 - rooming list — master-detail — pattern: master-detail
 - group sign-up — wizard — has: `universal.composed.wizard`
-- payment schedule per traveller — list report — has: `business.payment.paymentsList`
-- final documents for travellers — library — has: `common.document.library`
+- payment schedule per traveller — list report — has: `universal.screen.recordTable` over `business.payment.payment`
+- final documents for travellers — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `industry.travel.reservation`, `business.payment`; missing *groupBlock*, *roomingAssignment*,
 *travellerPayment*, *groupSignup*.
@@ -1777,8 +1777,8 @@ Models: `industry.travel.reservation`, `business.payment`; missing *groupBlock*,
 Tours the company operates: departures and their capacity, the itinerary by day, guides and drivers assigned, the
 passenger manifest, and costs and margin per departure. Users: `travelAgency`, `limoAndCharter`.
 - departures and capacity — calendar — pattern: calendar
-- itinerary by day — document view — has: `common.event.agenda`
-- guides and drivers assigned — gantt — has: `industry.professionalServices.utilization.staffingTimeline`
+- itinerary by day — document view — has: `universal.screen.recordCalendar` over `common.event.event`
+- guides and drivers assigned — gantt — has: `universal.screen.recordCalendar` over `industry.professionalServices.utilization.staffingAssignment`
 - passenger manifest — list report — pattern: list report
 - costs and margin per departure — analytical list — pattern: analytical list
 
@@ -1804,8 +1804,8 @@ independent advisors and a host agency, the client trust account, and seller of 
 - commissions expected from suppliers — list report — pattern: list report
 - commissions received and missing — worklist — pattern: worklist
 - advisor and host agency splits — list report — pattern: list report
-- client trust account — transaction entry — has: `business.accounting.ledger`
-- seller of travel registrations — list report — has: `industry.publicSector.license.licenseList`
+- client trust account — transaction entry — has: `universal.screen.recordTable` over `business.accounting.journalLine`
+- seller of travel registrations — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 
 Models: `business.payment`, `business.accounting`; missing *expectedCommission*, *advisorSplit*, *trustEntry*,
 *sellerOfTravel*.
@@ -1815,7 +1815,7 @@ Roll-off containers for projects and cleanouts: orders, deliveries, swaps and pu
 out, and rental days and tonnage over the allowance. Users: `wasteHauler`.
 - roll-off orders — list report — pattern: list report
 - deliveries, swaps and pulls — kanban — has: `business.shipment.dispatchBoard`
-- containers on site and days out — map — has: `common.asset.assetMap`
+- containers on site and days out — map — has: `universal.screen.recordMap` over `common.asset.asset`
 - rental days and tonnage over the allowance — report — pattern: report
 
 Models: `common.asset`, `business.order`; missing *rollOffOrder*, *containerMove*, *tonnageCharge*.
@@ -1824,7 +1824,7 @@ Models: `common.asset`, `business.order`; missing *rollOffOrder*, *containerMove
 How a hauler bills: service rates by container size and pickup frequency, extra pickups and overages, fuel and
 environmental surcharges, landfill and transfer fees passed through, contamination fees with photos, and the cycle
 billing run. Users: `wasteHauler`.
-- rates by container size and frequency — list report — has: `business.pricing.priceListGrid`
+- rates by container size and frequency — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - extra pickups and overages — worklist — pattern: worklist
 - fuel and environmental surcharges — list report — pattern: list report
 - landfill and transfer fees passed through — report — pattern: report
@@ -1839,10 +1839,10 @@ The septic and portable toilet variant: pump-outs with gallons and tank conditio
 and disposal at the treatment plant, pumping reports to the county, and portable toilet units with their service. Users:
 `wasteHauler`.
 - pump-out with gallons and tank condition — mobile task — pattern: mobile task
-- tanks by property — object page — has: `common.asset.assetHistory`
+- tanks by property — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - waste manifests and treatment plant disposal — list report — pattern: list report
 - county pumping reports — report — pattern: report
-- portable toilet units and service — list report — has: `common.asset.register`
+- portable toilet units and service — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 
 Models: `common.asset`, `common.place`; missing *pumpOut*, *septicTank*, *wasteManifest*, *countyPumpReport*,
 *portableUnit*.
@@ -1851,7 +1851,7 @@ Models: `common.asset`, `common.place`; missing *pumpOut*, *septicTank*, *wasteM
 A surgery center's case board: cases booked by surgeons into block time and open time by room, the day's board from
 pre-op to discharge, case cards with the procedure, laterality, implants and equipment the case needs, cancellations and
 delays with reasons, and room turnover times. Users: `ambulatorySurgery`.
-- surgeon block time by room and week — calendar — has: `industry.healthcare.encounter.clinicCalendar`
+- surgeon block time by room and week — calendar — has: `universal.screen.recordCalendar` over `industry.healthcare.encounter.encounter`
 - case booking with procedure, side and implants — create and edit form — pattern: create and edit form
 - the day's board from pre-op to discharge — kanban — pattern: kanban
 - case card with equipment and preference list — object page — pattern: object page
@@ -1868,7 +1868,7 @@ criteria with a responsible adult, and the next-day phone call. Users: `ambulato
 - consents and site marking — document view — has: `common.agreement.signaturePanel`
 - surgical safety checklist and time-out — checklist — pattern: checklist
 - intra-op record with counts and implants — transaction entry — pattern: transaction entry
-- PACU recovery and discharge criteria — object page — has: `personal.health.vitalsChart`
+- PACU recovery and discharge criteria — object page — has: `universal.screen.recordChart` over `personal.health.vital`
 - next-day follow-up calls — worklist — pattern: worklist
 
 Models: `industry.healthcare.patient`, `industry.healthcare.encounter`, `common.consent`; missing *periopRecord*
@@ -1878,9 +1878,9 @@ Models: `industry.healthcare.patient`, `industry.healthcare.encounter`, `common.
 Instruments from dirty to sterile: instrument trays and their count sheets, decontamination and the sterilizer loads
 with biological and chemical indicators, immediate-use sterilization logged with its reason, loaner trays from vendors
 due in and out, and recalls of a load that failed its indicator. Users: `ambulatorySurgery`.
-- instrument trays and count sheets — list report — has: `common.asset.register`
+- instrument trays and count sheets — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - sterilizer load with indicators — transaction entry — pattern: transaction entry
-- sterilizer tests and maintenance — report — has: `science.measurement.calibrationLog`
+- sterilizer tests and maintenance — report — has: `universal.screen.recordTable` over `science.measurement.calibration`
 - loaner trays due in and out — worklist — pattern: worklist
 - failed load recall to the cases it served — object page — has: `universal.provenance.historyTimeline`
 
@@ -1892,7 +1892,7 @@ The surgery center's Medicare and accreditation duties: the Conditions for Cover
 credentialing and privileges by procedure, the quality assessment program with its indicators, infection control
 surveillance, adverse events and transfers to a hospital, and survey readiness. Users: `ambulatorySurgery`.
 - Conditions for Coverage and accreditation checklist — checklist — pattern: checklist
-- surgeon credentials and privileges by procedure — list report — has: `industry.publicSector.license.licenseList`
+- surgeon credentials and privileges by procedure — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - quality indicators (falls, burns, wrong site, transfers) — analytical list — pattern: analytical list
 - infection surveillance and surgical site infections — worklist — pattern: worklist
 - adverse events and hospital transfers — object page — pattern: object page
@@ -1906,7 +1906,7 @@ exams booked by modality and room with prep instructions, the protocol a radiolo
 and contrast allergies, and the exam's arrival and completion. Users: `imagingCenter`.
 - incoming orders with reason and codes — worklist — pattern: worklist
 - prior authorizations by payer — kanban — pattern: kanban
-- exams by modality and room — calendar — has: `science.instrument.bookingCalendar`
+- exams by modality and room — calendar — has: `universal.screen.recordCalendar` over `science.instrument.booking`
 - MRI safety and contrast screening — create and edit form — pattern: create and edit form
 - protocol assigned by the radiologist — object page — pattern: object page
 
@@ -1930,10 +1930,10 @@ Models: `industry.healthcare.encounter`, `common.document`; missing *imagingStud
 The machines and their safety: each scanner with its service history, daily and weekly quality control by technologist,
 the medical physicist's annual survey, radiation dose by exam against reference levels, ACR accreditation by modality
 with its renewal, and technologist certificates. Users: `imagingCenter`.
-- scanners with service history — object page — has: `common.asset.assetHistory`
+- scanners with service history — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - daily quality control by technologist — checklist — pattern: checklist
-- radiation dose by exam against reference levels — analytical list — has: `science.measurement.liveChart`
-- physicist surveys and accreditation renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+- radiation dose by exam against reference levels — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
+- physicist surveys and accreditation renewals — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - technologist certificates and continuing education — list report — pattern: list report
 
 Models: `common.asset`, `science.instrument`, `common.compliance`; missing *qcTest*, *doseRecord* (sensitive),
@@ -1957,7 +1957,7 @@ The treatment floor: chairs by shift on Monday-Wednesday-Friday and Tuesday-Thur
 treatment with weights, access, machine settings and vitals every half hour, missed and shortened treatments, transient
 patients from other units, and home dialysis patients' logs. Users: `dialysisCenter`.
 - chairs by shift and day — calendar — pattern: calendar
-- treatment run sheet with vitals — transaction entry — has: `personal.health.vitalsChart`
+- treatment run sheet with vitals — transaction entry — has: `universal.screen.recordChart` over `personal.health.vital`
 - pre and post weights and fluid removed — analytical list — pattern: analytical list
 - missed and shortened treatments — worklist — pattern: worklist
 - home dialysis patient logs — list report — pattern: list report
@@ -1970,10 +1970,10 @@ Water and machines: the water treatment room's daily checks (chlorine, hardness,
 endotoxin tests against the standard, machine disinfection and preventive maintenance, dialyzer and supply lots, and
 actions when a result fails. Users: `dialysisCenter`.
 - daily water room checks — checklist — pattern: checklist
-- cultures and endotoxin results — analytical list — has: `science.measurement.liveChart`
-- machine disinfection and maintenance — list report — has: `common.asset.assetHistory`
+- cultures and endotoxin results — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
+- machine disinfection and maintenance — list report — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - failed results and corrective actions — worklist — pattern: worklist
-- dialyzer and supply lots — list report — has: `business.inventory.stockList`
+- dialyzer and supply lots — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 
 Models: `common.asset`, `science.measurement`, `business.inventory`; missing *waterTest*, *machineDisinfection*,
 *correctiveAction*.
@@ -1996,7 +1996,7 @@ The care team's plans: the interdisciplinary assessment by nurse, dietitian and 
 monthly or yearly, transplant referral and waitlist status, modality education for home dialysis, and patient grievances
 and involuntary discharge steps. Users: `dialysisCenter`.
 - interdisciplinary assessments due — worklist — pattern: worklist
-- patient care plan — object page — has: `industry.healthcare.carePlan.carePlanList`
+- patient care plan — object page — has: `universal.screen.recordTable` over `industry.healthcare.carePlan.carePlan`
 - transplant referral and waitlist status — kanban — pattern: kanban
 - home modality education — checklist — pattern: checklist
 - grievances and discharge steps — list report — pattern: list report
@@ -2034,10 +2034,10 @@ Models: `business.order`, `industry.healthcare.claim`, `industry.retail.pointOfS
 Aids after the sale: each patient's devices with serial numbers and warranty, clean and checks, in-office and
 manufacturer repairs, loss and damage claims, battery and supply plans, and upgrade reminders when warranties end.
 Users: `hearingClinic`.
-- devices by patient with warranty — object page — has: `common.asset.assetHistory`
+- devices by patient with warranty — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - repairs sent to manufacturers — kanban — pattern: kanban
 - loss and damage claims — list report — pattern: list report
-- battery and supply plans — list report — has: `business.subscription.subscriptionsList`
+- battery and supply plans — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - warranty end and upgrade reminders — worklist — pattern: worklist
 
 Models: `common.asset`, `business.subscription`; missing *hearingDevice*, *deviceRepair*, *lossDamageClaim*.
@@ -2048,7 +2048,7 @@ hematocrit and total protein, deferrals and the national donor deferral registry
 consent. Users: `plasmaCenter`.
 - donor check-in with photo ID — mobile task — pattern: mobile task
 - health history questionnaire — wizard — has: `universal.composed.wizard`
-- vitals, hematocrit and protein — transaction entry — has: `personal.health.vitalsChart`
+- vitals, hematocrit and protein — transaction entry — has: `universal.screen.recordChart` over `personal.health.vital`
 - deferrals and registry checks — worklist — pattern: worklist
 - annual physicals and consents due — task list — pattern: task list
 
@@ -2058,10 +2058,10 @@ Models: `industry.healthcare.patient`, `common.consent`; missing *donor* (sensit
 ### +donationFloor
 The collection floor: donors assigned to beds and machines, each collection with its volume by weight nomogram, adverse
 reactions and their follow-up, machine status and maintenance, and the floor's flow by hour. Users: `plasmaCenter`.
-- beds and machines with donors on them — overview — has: `common.place.floorPlan`
+- beds and machines with donors on them — overview — has: `universal.screen.recordCards` over `common.place.place`
 - collection with volume by weight — transaction entry — pattern: transaction entry
 - adverse reactions and follow-up — list report — pattern: list report
-- machines and maintenance — list report — has: `common.asset.register`
+- machines and maintenance — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - donor flow by hour — report — pattern: report
 
 Models: `common.asset`, `common.place`; missing *donation*, *adverseReaction* (sensitive), *collectionMachine*.
@@ -2069,7 +2069,7 @@ Models: `common.asset`, `common.place`; missing *donation*, *adverseReaction* (s
 ### +donorCompensation
 Paying donors: fees by visit and donor frequency, new-donor and monthly promotions, loading the prepaid card after each
 donation, card disputes and replacements, and the year's payments for tax reporting. Users: `plasmaCenter`.
-- fee schedule and promotions — list report — has: `business.pricing.priceListGrid`
+- fee schedule and promotions — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - payment after each donation — transaction entry — pattern: transaction entry
 - prepaid card disputes and replacements — worklist — pattern: worklist
 - payments by donor for the year — report — pattern: report
@@ -2133,7 +2133,7 @@ Models: `industry.education.course`, `industry.education.enrolment`, `industry.e
 Halls and meals: residence halls and rooms, the housing application with roommate preferences, room assignments and
 changes, meal plans and their charges, check-in and check-out with room condition, and resident advisors' incident
 reports. Users: `privateCollege`.
-- halls and rooms — list report — has: `industry.hospitality.room.roomList`
+- halls and rooms — list report — has: `universal.screen.recordTable` over `industry.hospitality.room.room`
 - housing applications and preferences — worklist — pattern: worklist
 - room assignments — kanban — pattern: kanban
 - meal plans and charges — list report — pattern: list report
@@ -2146,8 +2146,8 @@ Models: `industry.hospitality.room`, `business.subscription`; missing *housingAs
 A college's reports and rules: IPEDS surveys by season, the accreditor's self-study and evidence, the Clery crime log
 and annual security report, Title IX cases, state authorization for online students in other states, and faculty
 credentials by course taught. Users: `privateCollege`, `vocationalSchool`.
-- IPEDS surveys and deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
-- accreditation evidence by standard — library — has: `common.document.library`
+- IPEDS surveys and deadlines — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
+- accreditation evidence by standard — library — has: `universal.screen.recordTable` over `common.document.document`
 - Clery crime log and annual report — list report — pattern: list report
 - Title IX cases — worklist — pattern: worklist
 - faculty credentials by course — list report — pattern: list report
@@ -2172,7 +2172,7 @@ Models: `industry.education.course`, `industry.education.grade`; missing *traini
 Aircraft and instructors booked: the schedule by aircraft and instructor, dispatch with the weather and the squawk
 check, Hobbs and tach readings in and out, block time accounts billed per hour wet, groundings for maintenance due, and
 cancellations for weather. Users: `flightSchool`.
-- schedule by aircraft and instructor — calendar — has: `science.instrument.bookingCalendar`
+- schedule by aircraft and instructor — calendar — has: `universal.screen.recordCalendar` over `science.instrument.booking`
 - dispatch and return with Hobbs and tach — mobile task — pattern: mobile task
 - block time accounts and hourly billing — list report — pattern: list report
 - aircraft grounded for maintenance due — worklist — pattern: worklist
@@ -2187,8 +2187,8 @@ training a foreign student, instructor certificates, flight reviews and currency
 Part 141 records kept for the inspector. Users: `flightSchool`.
 - student pilot files — object page — pattern: object page
 - citizenship proof and TSA approvals — worklist — pattern: worklist
-- medicals and certificates expiring — calendar — has: `industry.publicSector.license.renewalCalendar`
-- instructor currency and flight reviews — list report — has: `industry.publicSector.license.licenseList`
+- medicals and certificates expiring — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
+- instructor currency and flight reviews — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - renter checkouts by aircraft — list report — pattern: list report
 
 Models: `common.compliance`, `common.party`; missing *studentPilotFile* (sensitive), *tsaApproval* (sensitive),
@@ -2201,7 +2201,7 @@ cases kept for the licence's retention period. Users: `privateInvestigator`.
 - case intake and conflict check — create and edit form — has: `industry.legal.conflictCheck.newCheck`
 - retainer agreement and deposit — document view — has: `common.agreement.signaturePanel`
 - case file with subjects and vehicles — object page — pattern: object page
-- cases by status — kanban — has: `industry.legal.matter.matterBoard`
+- cases by status — kanban — has: `universal.screen.recordBoard` over `industry.legal.matter.matter`
 - hours, mileage and expenses against the retainer — list report — has: `business.workEffort.timesheet`
 
 Models: `common.agreement`, `business.workEffort`, `common.party`; missing *investigationCase*, *investigationSubject*
@@ -2212,9 +2212,9 @@ Evidence from the field: the surveillance log with times, places and observation
 time and place, the chain of custody for each item, mileage and expenses on the road, and the day's activity summary.
 Users: `privateInvestigator`.
 - timed surveillance log — mobile task — pattern: mobile task
-- photos and video with time and place — gallery — has: `common.media.gallery`
+- photos and video with time and place — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - evidence items and chain of custody — object page — has: `universal.provenance.historyTimeline`
-- places watched on a map — map — has: `common.place.placeMap`
+- places watched on a map — map — has: `universal.screen.recordMap` over `common.place.place`
 - daily activity summaries — list report — pattern: list report
 
 Models: `common.media`, `common.place`; missing *surveillanceLog* (sensitive), *evidenceItem*, *custodyTransfer*.
@@ -2236,11 +2236,11 @@ Models: `common.document`, `common.compliance`; missing *dataSearch* (sensitive)
 The agency's licences: the agency licence and each investigator's licence by state, continuing education hours, firearm
 permits for armed work, insurance and bond certificates, and data vendor agreements with their audits. Users:
 `privateInvestigator`.
-- agency and investigator licences by state — list report — has: `industry.publicSector.license.licenseList`
-- renewals and continuing education — calendar — has: `industry.publicSector.license.renewalCalendar`
+- agency and investigator licences by state — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- renewals and continuing education — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - firearm permits — list report — pattern: list report
-- insurance and bond certificates — library — has: `common.document.library`
-- data vendor agreements and audits — list report — has: `common.agreement.agreementsList`
+- insurance and bond certificates — library — has: `universal.screen.recordTable` over `common.document.document`
+- data vendor agreements and audits — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 
 Models: `common.compliance`, `common.agreement`; missing *piLicence*, *firearmPermit* (sensitive), *dataVendorAudit*.
 
@@ -2251,7 +2251,7 @@ rates. Users: `locksmith`.
 - incoming call with price quoted — create and edit form — pattern: create and edit form
 - ownership check before entry — checklist — pattern: checklist
 - signed authorization with ID photo — document view — has: `common.agreement.signaturePanel`
-- after-hours rates and trip charges — list report — has: `business.pricing.priceListGrid`
+- after-hours rates and trip charges — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - calls by outcome and response time — report — pattern: report
 
 Models: `business.fieldService`, `common.consent`; missing *lockoutCall*, *ownershipCheck* (sensitive),
@@ -2276,7 +2276,7 @@ fob programming with the tool used, blanks and fobs in stock, and dealer price c
 - vehicle key job by year, make and model — create and edit form — pattern: create and edit form
 - VIN key code lookups with proof of ownership — worklist — pattern: worklist
 - transponder and fob programming record — object page — pattern: object page
-- blanks and fobs in stock — list report — has: `business.inventory.stockList`
+- blanks and fobs in stock — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 
 Models: `business.inventory`; missing *transponderJob*, *keyCodeLookup* (sensitive), *keyBlank*.
 
@@ -2284,10 +2284,10 @@ Models: `business.inventory`; missing *transponderJob*, *keyCodeLookup* (sensiti
 Clients and worksite employees: the client service agreement and who is the employer for what, client onboarding with
 its payroll, tax and benefit setup, worksite employees hired through the client's portal with I-9 and tax forms,
 terminations, and the client's employee handbook and policies. Users: `peoProvider`.
-- client service agreements — list report — has: `common.agreement.agreementsList`
+- client service agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - client onboarding steps — checklist — pattern: checklist
 - worksite employee hiring with I-9 and tax forms — wizard — has: `universal.composed.wizard`
-- worksite employees by client — list report — has: `business.humanResources.staffDirectory`
+- worksite employees by client — list report — has: `universal.screen.recordTable` over `business.humanResources.employee`
 - terminations and final pay — worklist — pattern: worklist
 
 Models: `business.humanResources`, `common.agreement`; missing *clientServiceAgreement*, *worksiteEmployee* (sensitive),
@@ -2297,7 +2297,7 @@ Models: `business.humanResources`, `common.agreement`; missing *clientServiceAgr
 Benefits under the master plans: the health, dental and retirement plans the PEO sponsors, open enrolment and life
 events, carrier enrolment files, COBRA notices and premiums, and ACA forms 1095-C for every employee. Users:
 `peoProvider`.
-- master plans and rates by client — list report — has: `business.pricing.priceListGrid`
+- master plans and rates by client — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - open enrolment and life events — wizard — has: `universal.composed.wizard`
 - carrier enrolment files — list report — has: `universal.collection.importExport`
 - COBRA notices and premiums — worklist — pattern: worklist
@@ -2312,7 +2312,7 @@ class codes, injury claims with return-to-work, safety reviews of client worksit
 premium audit. Users: `peoProvider`.
 - class codes and rates — list report — has: `universal.quantity.rateTable`
 - employees mapped to class codes — worklist — pattern: worklist
-- injury claims and return to work — list report — has: `industry.insurance.claim.claimList`
+- injury claims and return to work — list report — has: `universal.screen.recordTable` over `industry.insurance.claim.claim`
 - client worksite safety reviews — checklist — pattern: checklist
 - premium audit and experience mod — report — pattern: report
 
@@ -2336,8 +2336,8 @@ Models: `business.invoice`, `business.payment`, `business.payroll`; missing *peo
 A PEO's own licences and filings: state PEO registrations and renewals, the IRS certified PEO status with its bond and
 audited statements, state unemployment accounts by client or under the PEO, multi-state tax registrations, and the
 financial assurance some states require. Users: `peoProvider`.
-- state PEO registrations and renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
-- CPEO bond and audited statements — library — has: `common.document.library`
+- state PEO registrations and renewals — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
+- CPEO bond and audited statements — library — has: `universal.screen.recordTable` over `common.document.document`
 - unemployment accounts by state and client — list report — pattern: list report
 - multi-state tax registrations — list report — pattern: list report
 
@@ -2360,7 +2360,7 @@ Models: `industry.retail.pointOfSale`, `common.party`; missing *scrapTicket*, *s
 What to pay today: the price list by grade (copper, brass, aluminum, steel, catalytic converters, cardboard), prices
 moved with the market indexes, yard signs and the price board, contract prices for industrial accounts, and margin by
 grade from buy to sell. Users: `scrapYard`.
-- price list by grade — list report — has: `business.pricing.priceListGrid`
+- price list by grade — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - market index moves — analytical list — pattern: analytical list
 - contract prices for industrial accounts — list report — pattern: list report
 - margin by grade from buy to sell — report — pattern: report
@@ -2371,10 +2371,10 @@ Models: `business.pricing`, `business.product`; missing *gradePrice*, *marketInd
 Selling to mills and brokers: material in the yard by grade and pile, bales and boxes made, outbound loads with weights
 and photos, mill grading and deductions on the settlement, roll-off containers at industrial accounts, and payments
 received. Users: `scrapYard`.
-- yard stock by grade and pile — list report — has: `business.inventory.stockList`
+- yard stock by grade and pile — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - outbound loads with weights — list report — pattern: list report
 - mill settlements and deductions — object page — pattern: object page
-- roll-off containers at accounts — map — has: `common.asset.assetMap`
+- roll-off containers at accounts — map — has: `universal.screen.recordMap` over `common.asset.asset`
 - payments received by buyer — report — pattern: report
 
 Models: `business.inventory`, `business.order`, `common.asset`; missing *outboundLoad*, *millSettlement*, *yardPile*.
@@ -2385,9 +2385,9 @@ state, scale certification by the weights inspector, e-scrap and R2 certificatio
 refrigerant removal from cars and appliances. Users: `scrapYard`.
 - stormwater sampling and inspections — checklist — pattern: checklist
 - container redemption claims — list report — pattern: list report
-- scale certifications — calendar — has: `industry.publicSector.license.renewalCalendar`
+- scale certifications — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - refrigerant and mercury removal records — list report — pattern: list report
-- e-scrap certification records — library — has: `common.document.library`
+- e-scrap certification records — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.compliance`, `common.document`; missing *stormwaterSample*, *redemptionClaim*, *scaleCertification*,
 *removalRecord*.
@@ -2410,7 +2410,7 @@ the online catalogue published to bidding platforms, and preview days. Users: `a
 - lot description and photos — create and edit form — has: `common.media.uploader`
 - sale order and sessions — list report — pattern: list report
 - catalogue export to bidding platforms — list report — has: `universal.collection.importExport`
-- preview days and appointments — calendar — has: `common.event.eventCalendar`
+- preview days and appointments — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 
 Models: `business.product`, `common.media`, `common.event`; missing *auctionLot*, *auctionSale*, *saleSession*.
 
@@ -2441,7 +2441,7 @@ Models: `business.invoice`, `business.payment`; missing *buyerInvoice*, *consign
 The arborist's look at the trees: trees on a property mapped with species, trunk diameter and condition, risk
 assessments by the ISA method with the likelihood and consequence, recommendations priced into a proposal, and municipal
 or HOA tree inventories. Users: `treeService`.
-- trees on a property map — map — has: `common.place.placeMap`
+- trees on a property map — map — has: `universal.screen.recordMap` over `common.place.place`
 - tree record with species, diameter and condition — object page — pattern: object page
 - risk assessment form — create and edit form — pattern: create and edit form
 - recommendations priced into a proposal — document view — pattern: document view
@@ -2455,7 +2455,7 @@ utility clearance requests, removal permits from the town, the crew's job briefi
 chips hauled or sold. Users: `treeService`.
 - job plan with rigging and drop zone — drawing — has: `universal.composed.removalPlan`
 - crane lifts and utility clearances — worklist — pattern: worklist
-- removal permits by town — list report — has: `industry.publicSector.permit.applicationList`
+- removal permits by town — list report — has: `universal.screen.recordTable` over `industry.publicSector.permit.permitApplication`
 - crew job briefing and hazards — checklist — pattern: checklist
 - stump grinding follow-ups — worklist — pattern: worklist
 - wood and chip loads — list report — pattern: list report
@@ -2467,9 +2467,9 @@ Models: `business.fieldService`, `common.place`, `common.compliance`; missing *r
 Programs for living trees: plant health care programs by property with injections, deep-root feeding and pest treatments
 on a calendar, cabling and bracing installed and inspected, lightning protection, and yearly program renewals. Users:
 `treeService`.
-- programs by property — list report — has: `business.subscription.subscriptionsList`
+- programs by property — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - treatments on a calendar — calendar — pattern: calendar
-- cabling and bracing with inspection dates — list report — has: `common.asset.register`
+- cabling and bracing with inspection dates — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - yearly program renewals — worklist — pattern: worklist
 
 Models: `business.subscription`, `common.asset`; missing *phcProgram*, *cablingInstall*.
@@ -2480,7 +2480,7 @@ its gaps, practice tests for the SAT, ACT or a state exam with scores over time,
 the plan, and the conference report that shows a parent the gains. Users: `tutoringCenter`.
 - diagnostic assessment on entry — wizard — has: `universal.composed.wizard`
 - learning plan from the gaps found — object page — pattern: object page
-- practice test scores over time — analytical list — has: `industry.education.grade.resultsChart`
+- practice test scores over time — analytical list — has: `universal.screen.recordTotals` over `industry.education.grade.grade`
 - session notes against the plan — create and edit form — pattern: create and edit form
 - students behind their plan — worklist — pattern: worklist
 - parent conference report with score gains — document view — has: `universal.docs.report`
@@ -2534,11 +2534,11 @@ The certificates a licensed school issues: numbered certificate stock received f
 completion issued to students and reported to the DMV, voided and lost forms accounted for, court-ordered defensive
 driving completions sent to the court, and the school and instructor licences the state inspects. Users:
 `drivingSchool`.
-- certificate stock received from the state — list report — has: `business.inventory.stockList`
+- certificate stock received from the state — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - issue a certificate of completion — transaction entry — pattern: transaction entry
 - voided and lost forms — worklist — pattern: worklist
 - completions reported to the DMV or a court — list report — pattern: list report
-- school and instructor licences — list report — has: `industry.publicSector.license.licenseList`
+- school and instructor licences — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 
 Models: `industry.publicSector.license`, `business.inventory`; missing *certificateStock*, *completionCertificate*,
 *certificateVoid*, *courtCompletion*.
@@ -2547,7 +2547,7 @@ Models: `industry.publicSector.license`, `business.inventory`; missing *certific
 A food bank's network of pantries, shelters and meal programs: each agency's application and agreement, its shopping
 days and order allocation, monitoring visits with a checklist and corrective actions, the civil rights and food safety
 training its people took, and the households and pounds each reports monthly. Users: `foodBank`.
-- agency applications and agreements — list report — has: `common.agreement.agreementsList`
+- agency applications and agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - agency profile with shopping days and allocation — object page — pattern: object page
 - monitoring visit with a checklist — mobile task — pattern: mobile task
 - corrective actions from visits — worklist — pattern: worklist
@@ -2563,8 +2563,8 @@ qualified by the income self-declaration, commodities kept apart from donated st
 rules, cooler and freezer temperature logs, and the monthly reports to the state. Users: `foodBank`.
 - entitlement and commodity orders from the state — list report — pattern: list report
 - household self-declarations of income — list report — pattern: list report
-- commodity stock by program — list report — has: `business.inventory.stockList`
-- cooler and freezer temperature logs — analytical list — has: `science.measurement.seriesTable`
+- commodity stock by program — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- cooler and freezer temperature logs — analytical list — has: `universal.screen.recordTable` over `science.measurement.reading`
 - monthly TEFAP and CSFP report to the state — report — has: `universal.docs.report`
 
 Models: `business.inventory`, `common.compliance`; missing *commodityEntitlement*, *incomeDeclaration* (sensitive),
@@ -2575,7 +2575,7 @@ Food picked up before it is thrown out: grocery and restaurant donors on schedul
 truck's temperature at each stop, pounds by donor and food category, the donor's receipt for the tax deduction, and food
 that went to compost or waste. Users: `foodBank`.
 - rescue donors and pickup schedule — calendar — pattern: calendar
-- pickup route — map — has: `industry.travel.route.routeMap`
+- pickup route — map — has: `universal.screen.recordMap` over `industry.travel.route.route`
 - driver's pickups with weight and temperature — mobile task — pattern: mobile task
 - pounds by donor and food category — analytical list — pattern: analytical list
 - donor receipts for in-kind gifts — document view — has: `universal.docs.letter`
@@ -2590,7 +2590,7 @@ address and needs (wheelchair, escort), the driver's manifest checked off at eac
 the trips billed to Medicaid or a county contract. Users: `adultDayCare`.
 - van runs by day — calendar — pattern: calendar
 - riders with addresses and mobility needs — list report — pattern: list report
-- run route — map — has: `industry.travel.route.routeMap`
+- run route — map — has: `universal.screen.recordMap` over `industry.travel.route.route`
 - driver's manifest at each door — mobile task — pattern: mobile task
 - no-shows and late pickups — worklist — pattern: worklist
 - trips billed by payer — report — pattern: report
@@ -2603,7 +2603,7 @@ Crews on shifts: 24-hour and 48-hour shifts by station and unit, EMT and paramed
 their expiry, CPR, ACLS and PALS cards, continuing education hours toward recertification, driver records, and field
 training for new hires signed off by a preceptor. Users: `ambulance`.
 - shift schedule by station and unit — calendar — pattern: calendar
-- licences, registry and cards expiring — calendar — has: `industry.publicSector.license.renewalCalendar`
+- licences, registry and cards expiring — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - continuing education toward recertification — analytical list — pattern: analytical list
 - driver records and emergency vehicle operator training — list report — pattern: list report
 - field training signed off by a preceptor — checklist — pattern: checklist
@@ -2615,7 +2615,7 @@ Models: `business.humanResources`, `common.compliance`; missing *emsShift*, *ems
 What each unit carries: drug boxes sealed and assigned to units, controlled substances counted at every shift change
 with two signatures, waste witnessed and logged, expiring drugs and supplies swapped out, and restock from the station
 after each run. Users: `ambulance`.
-- drug boxes by unit and seal number — list report — has: `common.asset.register`
+- drug boxes by unit and seal number — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - controlled substance count at shift change — mobile task — pattern: mobile task
 - witnessed waste log — list report — pattern: list report
 - expiring drugs and supplies — worklist — pattern: worklist
@@ -2632,7 +2632,7 @@ director's protocols with who has read each version. Users: `ambulance`.
 - findings sent to crews — list report — pattern: list report
 - NEMSIS submissions and rejections — list report — has: `universal.collection.importExport`
 - cardiac arrest and stroke registry entries — list report — pattern: list report
-- protocols and who has read each version — library — has: `common.document.library`
+- protocols and who has read each version — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.compliance`, `common.document`; missing *pcrReview*, *reviewFinding*, *nemsisSubmission*,
 *registryEntry* (sensitive), *protocolAcknowledgement*.
@@ -2646,7 +2646,7 @@ its rural add-ons. Users: `ambulance`.
 - medical necessity and modifiers — create and edit form — pattern: create and edit form
 - physician certification statements to chase — worklist — pattern: worklist
 - prior authorizations for repetitive transports — list report — pattern: list report
-- ambulance fee schedule by ZIP code — list report — has: `business.pricing.priceListGrid`
+- ambulance fee schedule by ZIP code — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 
 Models: `industry.healthcare.claim`, `business.pricing`; missing *transportLevel*, *loadedMileage*, *pcsRequest*
 (sensitive), *repetitivePriorAuth*, *ambulanceFee*.
@@ -2658,8 +2658,8 @@ director, and the inspection checklist with its findings answered. Users: `medic
 - proficiency testing events and results — list report — pattern: list report
 - personnel competency assessments due — worklist — pattern: worklist
 - method validation for a new test — object page — pattern: object page
-- instrument maintenance and calibration — list report — has: `science.measurement.calibrationLog`
-- procedure manual signed by the director — library — has: `common.document.library`
+- instrument maintenance and calibration — list report — has: `universal.screen.recordTable` over `science.measurement.calibration`
+- procedure manual signed by the director — library — has: `universal.screen.recordTable` over `common.document.document`
 - inspection checklist and findings — checklist — pattern: checklist
 
 Models: `science.instrument`, `common.compliance`, `common.document`; missing *proficiencyEvent*,
@@ -2670,8 +2670,8 @@ The practices that send specimens: client accounts with their test menu and pric
 stop scanned, collection supplies ordered, results sent through each practice's interface or portal, and client bills
 for tests not billed to insurance. Users: `medicalLab`.
 - client account with test menu and prices — object page — pattern: object page
-- courier route — map — has: `industry.travel.route.routeMap`
-- pickups scanned at each stop — mobile task — has: `universal.composed.driverRoute`
+- courier route — map — has: `universal.screen.recordMap` over `industry.travel.route.route`
+- pickups scanned at each stop — mobile task — has: `universal.composed.routeLine`
 - collection supply orders — kanban — has: `business.order.ordersBoard`
 - result delivery by interface and portal — list report — pattern: list report
 - monthly client bill — document view — has: `business.invoice.statement`
@@ -2684,8 +2684,8 @@ Injectables and devices charted: units of neurotoxin and syringes of filler by a
 expiry of each injection, before and after photos taken at the same angles, laser and device settings by skin type, and
 treatment series with the next session due. Users: `medSpa`.
 - injection map by area with units — drawing — has: `universal.composed.injectionMap`
-- injectable lots and expiry used — list report — has: `business.inventory.stockList`
-- before and after photos at set angles — gallery — has: `common.media.gallery`
+- injectable lots and expiry used — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- before and after photos at set angles — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - laser and device settings by skin type — create and edit form — pattern: create and edit form
 - treatment series and next session due — worklist — pattern: worklist
 
@@ -2696,7 +2696,7 @@ Models: `industry.healthcare.patient`, `business.inventory`, `common.media`; mis
 The medical side the state requires: the medical director and the supervision agreements, good-faith exams before a
 first treatment, standing orders for each delegated procedure and provider, charts the physician reviews each month, and
 adverse events with their follow-up. Users: `medSpa`.
-- medical director and supervision agreements — list report — has: `common.agreement.agreementsList`
+- medical director and supervision agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - good-faith exams before a first treatment — worklist — pattern: worklist
 - standing orders by procedure and provider — list report — pattern: list report
 - monthly chart review by the physician — worklist — has: `universal.rule.approvalInbox`
@@ -2710,10 +2710,10 @@ A handyman's day of small jobs: requests come in with photos and a list of tasks
 hours, the tasks are checked off on site with before and after photos, materials are listed before the visit, and a
 supply run is logged against the job. Users: `handymanService`.
 - job requests with photos and a task list — worklist — pattern: worklist
-- jobs booked in hour blocks by day — calendar — has: `common.event.eventCalendar`
+- jobs booked in hour blocks by day — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - tasks checked off on site with photos — mobile task — pattern: mobile task
 - materials to bring and supply runs — list report — pattern: list report
-- job history by home — object page — has: `common.asset.assetHistory`
+- job history by home — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 
 Models: `business.fieldService`, `business.workEffort`, `common.media`; missing *handymanJob*, *handymanTask*,
 *materialsRun*.
@@ -2723,9 +2723,9 @@ Punch lists done for a deadline: the repair items a home inspection or buyer's r
 move-out list, or a builder's walkthrough, each item priced, assigned and finished with a photo, and the signed
 completion list the agent or owner receives before closing. Users: `handymanService`.
 - punch list from an inspection report — create and edit form — pattern: create and edit form
-- items priced and grouped by room — list report — has: `business.pricing.priceListGrid`
+- items priced and grouped by room — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - punch items open and done — worklist — has: `industry.construction.inspection.punchList`
-- completion photos by item — gallery — has: `common.media.gallery`
+- completion photos by item — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - signed completion list for the agent — document view — has: `common.agreement.signaturePanel`
 
 Models: `business.workEffort`, `common.media`, `common.agreement`; missing *punchList*, *punchListItem*,
@@ -2736,7 +2736,7 @@ How a handyman bills: hours on the clock with a minimum charge and a trip charge
 time, materials at cost plus a markup with the receipt attached, time and materials invoices paid on site by card, and
 unbilled time at the end of the week. Users: `handymanService`.
 - clock in and out by job — mobile task — has: `business.workEffort.timesheet`
-- minimum, trip charge and hourly rates — create and edit form — has: `business.pricing.priceListGrid`
+- minimum, trip charge and hourly rates — create and edit form — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - materials with receipts and markup — list report — has: `common.media.uploader`
 - time and materials invoice paid on site — document view — has: `business.invoice.printableInvoice`
 - unbilled time and materials — worklist — pattern: worklist
@@ -2750,8 +2750,8 @@ a permit or a licensed trade flagged and referred out, the liability insurance c
 HOAs, and jobs turned down with the reason. Users: `handymanService`.
 - licence limit check on a quote — create and edit form — pattern: create and edit form
 - permit and licensed-trade work referred out — worklist — pattern: worklist
-- contractor registration and insurance certificates — list report — has: `industry.publicSector.license.licenseList`
-- certificate expiry dates — calendar — has: `industry.publicSector.license.renewalCalendar`
+- contractor registration and insurance certificates — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- certificate expiry dates — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - jobs declined and why — list report — pattern: list report
 
 Models: `common.compliance`, `common.agreement`; missing *scopeCheck*, *referralOut*, *insuranceCertificate*.
@@ -2773,9 +2773,9 @@ Models: `common.place`, `business.invoice`; missing *managerAccount*, *workOrder
 What a coach sells: packages of sessions over a set term, single sessions and VIP days, payment plans and pay-in-full
 prices, sessions used and left in each package, packages ending soon for renewal, and the signed coaching agreement.
 Users: `coachingPractice`.
-- packages and prices — list report — has: `business.pricing.priceListGrid`
-- sessions used and left by client — list report — has: `business.subscription.subscriptionsList`
-- payment plans and missed payments — worklist — has: `business.payment.payoutSchedule`
+- packages and prices — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
+- sessions used and left by client — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
+- payment plans and missed payments — worklist — has: `universal.screen.recordTotals` over `business.payment.payout`
 - packages ending soon — worklist — pattern: worklist
 - coaching agreement — document view — has: `common.agreement.signaturePanel`
 
@@ -2798,9 +2798,9 @@ Models: `business.appointment`, `business.workEffort`; missing *coachingSession*
 Assessments a coach is certified to give: DISC, strengths, Enneagram or 360-degree reviews, licences bought per
 assessment and used, raters invited for a 360 and their replies chased, reports received, and the debrief session
 booked. Users: `coachingPractice`.
-- assessment licences bought and used — list report — has: `business.inventory.stockList`
+- assessment licences bought and used — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - 360 raters invited and replies — worklist — pattern: worklist
-- assessment reports by client — library — has: `common.document.library`
+- assessment reports by client — library — has: `universal.screen.recordTable` over `common.document.document`
 - debrief sessions — calendar — has: `universal.screen.booking`
 
 Models: `business.inventory`, `common.document`; missing *assessmentLicence*, *raterInvite*, *assessmentReport*
@@ -2810,7 +2810,7 @@ Models: `business.inventory`, `common.document`; missing *assessmentLicence*, *r
 Executive coaching an employer pays for: the sponsor's contract and purchase order, the three-way goal meeting with the
 manager, what is shared with the sponsor and what stays confidential, progress summaries the client approves before they
 go, and invoices to the sponsor by engagement. Users: `coachingPractice`.
-- sponsor contracts and purchase orders — list report — has: `common.agreement.agreementsList`
+- sponsor contracts and purchase orders — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - coachees by sponsor — master-detail — pattern: master-detail
 - confidentiality terms per engagement — document view — has: `common.agreement.signaturePanel`
 - progress summary approved by the client — create and edit form — has: `universal.rule.approvalInbox`
@@ -2825,7 +2825,7 @@ hours, continuing education units by renewal period, and the renewal date. Users
 - coaching hours log — list report — pattern: list report
 - hours toward the next credential — report — has: `universal.docs.report`
 - mentor coaching and continuing education — list report — pattern: list report
-- credential renewal — calendar — has: `industry.publicSector.license.renewalCalendar`
+- credential renewal — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 
 Models: `common.compliance`; missing *coachingHoursLog*, *continuingEducation*, *coachCredential*.
 
@@ -2834,10 +2834,10 @@ The acupuncturist's chart: the intake with the traditional diagnosis from tongue
 visit on a body chart, needles placed and removed counted, cupping, moxibustion and electroacupuncture settings, and the
 treatment plan with its visit count and outcome score. Users: `acupunctureClinic`.
 - traditional intake with tongue and pulse — create and edit form — pattern: create and edit form
-- points on a body chart — drawing — has: `universal.composed.bodyChart`
+- points on a body chart — drawing — has: `universal.composed.bodySites`
 - needle count placed and removed — checklist — pattern: checklist
 - adjunct therapies and settings — create and edit form — pattern: create and edit form
-- treatment plan and outcome scores — analytical list — has: `science.measurement.seriesTable`
+- treatment plan and outcome scores — analytical list — has: `universal.screen.recordTable` over `science.measurement.reading`
 
 Models: `industry.healthcare.encounter`, `industry.healthcare.carePlan`; missing *tcmAssessment* (sensitive),
 *pointPrescription*, *needleCount*, *outcomeScore*.
@@ -2847,8 +2847,8 @@ The clinic's herbal pharmacy: formulas written per patient from raw herbs, granu
 on hand by lot and supplier with test certificates, labels for each dispensed formula, and refills. Users:
 `acupunctureClinic`.
 - write a formula — transaction entry — pattern: transaction entry
-- herbs on hand by lot and supplier — list report — has: `business.inventory.stockList`
-- supplier test certificates — library — has: `common.document.library`
+- herbs on hand by lot and supplier — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- supplier test certificates — library — has: `universal.screen.recordTable` over `common.document.document`
 - formula label — document view — has: `common.asset.labelPrint`
 - refill requests — worklist — has: `universal.rule.approvalInbox`
 
@@ -2861,7 +2861,7 @@ on the prescription. Users: `acupunctureClinic`.
 - massage prescriptions and visits left — list report — pattern: list report
 - SOAP note with a body diagram — create and edit form — has: `universal.composed.soapBodyNote`
 - injury cases with adjuster and attorney — master-detail — pattern: master-detail
-- attorney liens and letters of protection — list report — has: `common.agreement.agreementsList`
+- attorney liens and letters of protection — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - case records sent to the insurer — document view — has: `universal.docs.report`
 
 Models: `industry.healthcare.encounter`, `industry.healthcare.claim`, `common.agreement`; missing *massagePrescription*
@@ -2873,7 +2873,7 @@ network, HSA and FSA card payments, the letter of medical necessity for massage 
 yearly receipts. Users: `acupunctureClinic`.
 - superbill — document view — has: `business.invoice.printableInvoice`
 - letters of medical necessity — document view — has: `universal.docs.letter`
-- visit packages and visits left — list report — has: `business.subscription.subscriptionsList`
+- visit packages and visits left — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - yearly receipts for the patient — report — has: `business.invoice.statement`
 
 Models: `business.invoice`, `business.payment`, `business.subscription`; missing *superbill* (sensitive),
@@ -2883,11 +2883,11 @@ Models: `business.invoice`, `business.payment`, `business.subscription`; missing
 Pregnancy care visit by visit: the prenatal flow sheet by gestational week with weight, blood pressure, fundal height
 and fetal heart tones, labs and ultrasounds due by week, the risk screen against the center's criteria for birth at the
 center, and the birth plan. Users: `birthCenter`, `obgynPractice`.
-- prenatal flow sheet by week — analytical list — has: `personal.health.vitalsChart`
+- prenatal flow sheet by week — analytical list — has: `universal.screen.recordChart` over `personal.health.vital`
 - labs and ultrasounds due by week — worklist — pattern: worklist
 - risk screen against eligibility criteria — checklist — pattern: checklist
 - birth plan — document view — has: `common.agreement.signaturePanel`
-- clients by due date — calendar — has: `common.event.eventCalendar`
+- clients by due date — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 
 Models: `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `science.measurement`; missing *prenatalVisit*
 (sensitive), *riskScreen* (sensitive), *birthPlan*.
@@ -2896,11 +2896,11 @@ Models: `industry.healthcare.encounter`, `industry.healthcare.carePlan`, `scienc
 The birth itself: midwives on call, admission in labor, the labor flow sheet with maternal vitals and fetal heart rate
 at set intervals, the birth record with time, blood loss and any repair, and postpartum checks before discharge home.
 Users: `birthCenter`.
-- midwife and assistant on-call schedule — calendar — has: `common.event.eventCalendar`
-- labor flow sheet at set intervals — transaction entry — has: `science.measurement.liveChart`
+- midwife and assistant on-call schedule — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- labor flow sheet at set intervals — transaction entry — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - birth record — create and edit form — pattern: create and edit form
 - postpartum checks before discharge — checklist — pattern: checklist
-- birth suites and supplies restocked — checklist — has: `business.inventory.countSheet`
+- birth suites and supplies restocked — checklist — has: `universal.screen.recordTable` over `business.inventory.stockCount`
 
 Models: `industry.healthcare.encounter`, `business.inventory`, `science.measurement`; missing *laborRecord* (sensitive),
 *birthRecord* (sensitive), *postpartumCheck*.
@@ -2910,7 +2910,7 @@ The baby's first records: the newborn exam with Apgar scores, vitamin K and eye 
 newborn screening blood spot sent to the state lab, hearing and heart (CCHD) screens, the birth certificate filed with
 vital records, and the home visits after. Users: `birthCenter`.
 - newborn exam and Apgar scores — create and edit form — pattern: create and edit form
-- newborn screening specimens and results — worklist — has: `personal.health.labResults`
+- newborn screening specimens and results — worklist — has: `universal.screen.recordTable` over `personal.health.labResult`
 - hearing and CCHD screens — checklist — pattern: checklist
 - birth certificate filing with vital records — wizard — has: `universal.composed.wizard`
 - postpartum and newborn home visits — calendar — pattern: calendar
@@ -2935,8 +2935,8 @@ Models: `industry.healthcare.encounter`, `common.agreement`; missing *transferOf
 How a birth is paid for: the global fee covering prenatal care, birth and postpartum, the deposit and payment plan for
 self-pay clients, the insurance global claim sent after the birth, and refunds when care transfers before the birth.
 Users: `birthCenter`.
-- global fee packages — list report — has: `business.pricing.priceListGrid`
-- deposits and payment plans by due date — list report — has: `business.payment.payoutSchedule`
+- global fee packages — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
+- deposits and payment plans by due date — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
 - global claims to send after the birth — worklist — pattern: worklist
 - refunds on transfer of care — worklist — has: `universal.rule.approvalInbox`
 
@@ -2946,9 +2946,9 @@ Models: `business.payment`, `industry.healthcare.claim`; missing *globalPackage*
 A treatment cycle from plan to result: the IUI, IVF or frozen transfer protocol, medication start dates, monitoring
 visits with follicle sizes and estradiol each morning, dose changes and the trigger called to the patient, retrieval and
 transfer scheduled, and the pregnancy test. Users: `fertilityClinic`.
-- cycle calendar by protocol — calendar — has: `common.event.eventCalendar`
+- cycle calendar by protocol — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - monitoring visit with follicle sizes and hormone levels — transaction entry — pattern: transaction entry
-- follicle growth by day — analytical list — has: `science.measurement.liveChart`
+- follicle growth by day — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - dose changes and trigger instructions — worklist — pattern: worklist
 - retrievals and transfers by day — list report — pattern: list report
 - cycle outcomes — report — pattern: report
@@ -2960,12 +2960,12 @@ Models: `industry.healthcare.carePlan`, `industry.healthcare.encounter`, `scienc
 The embryology and andrology lab: eggs retrieved and their maturity, semen analyses and sperm prepared, fertilization by
 IVF or ICSI, embryo grades by day, biopsies sent for genetic testing, every step witnessed by a second embryologist, and
 incubator readings. Users: `fertilityClinic`.
-- oocytes and embryos by patient and day — master-detail — has: `science.sample.lineageTree`
+- oocytes and embryos by patient and day — master-detail — has: `universal.screen.recordTree` over `science.sample.sample`
 - embryo grading by day — transaction entry — pattern: transaction entry
 - witness checks at each step — checklist — pattern: checklist
-- biopsies sent for genetic testing and results — worklist — has: `science.assay.resultsTable`
+- biopsies sent for genetic testing and results — worklist — has: `universal.screen.recordTable` over `science.assay.well`
 - semen analyses — list report — pattern: list report
-- incubator gas and temperature readings — analytical list — has: `science.measurement.seriesTable`
+- incubator gas and temperature readings — analytical list — has: `universal.screen.recordTable` over `science.measurement.reading`
 
 Models: `science.sample`, `science.assay`, `science.instrument`; missing *oocyte* (sensitive), *embryo* (sensitive),
 *semenAnalysis* (sensitive), *witnessCheck*.
@@ -2975,7 +2975,7 @@ Frozen eggs, sperm and embryos: each straw by tank, canister and cane, liquid ni
 disposition consent saying what happens on divorce or death, yearly storage fees, transfers to other clinics, and thaws.
 Users: `fertilityClinic`.
 - specimens by tank position — hierarchy view — has: `science.sample.freezerBox`
-- tank nitrogen levels and alarms — analytical list — has: `science.measurement.liveChart`
+- tank nitrogen levels and alarms — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - disposition consents — document view — has: `common.agreement.signaturePanel`
 - storage fees due — list report — has: `business.invoice.agingChart`
 - shipments to and from other clinics — list report — pattern: list report
@@ -2990,8 +2990,8 @@ signed by each party, and compensation paid from escrow. Users: `fertilityClinic
 - donor screening and eligibility — checklist — pattern: checklist
 - donor profiles for recipients — gallery — pattern: gallery
 - matches of recipients with donors and carriers — kanban — has: `business.customerRelationship.pipelineBoard`
-- agreements by party — list report — has: `common.agreement.agreementsList`
-- carrier compensation from escrow — list report — has: `business.payment.payoutSchedule`
+- agreements by party — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- carrier compensation from escrow — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
 
 Models: `common.party`, `common.agreement`, `industry.healthcare.patient`; missing *donorEligibility* (sensitive),
 *donorProfile* (sensitive), *carrierAgreement* (sensitive), *compensationEscrow*.
@@ -3000,10 +3000,10 @@ Models: `common.party`, `common.agreement`, `industry.healthcare.patient`; missi
 How a cycle is paid for: cycle packages and multi-cycle refund programs, benefit checks and prior authorizations under
 state mandates and employer fertility benefits, the financial counselling estimate, loans through partner lenders, and
 medication costs. Users: `fertilityClinic`.
-- cycle packages and refund programs — list report — has: `business.pricing.priceListGrid`
+- cycle packages and refund programs — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - benefit checks and prior authorizations — worklist — pattern: worklist
 - cost estimate for a cycle — document view — has: `business.pricing.priceSimulator`
-- payments, loans and refunds by patient — list report — has: `business.payment.paymentsList`
+- payments, loans and refunds by patient — list report — has: `universal.screen.recordTable` over `business.payment.payment`
 
 Models: `business.pricing`, `business.payment`, `industry.healthcare.claim`; missing *cyclePackage*, *refundProgram*,
 *priorAuthorization* (sensitive).
@@ -3023,8 +3023,8 @@ An organizing job from walkthrough to reveal: the assessment with each room's go
 before and after photos, containers and products bought for the client with receipts, and the maintenance visits booked
 after. Users: `homeOrganizer`.
 - walkthrough assessment by room — create and edit form — pattern: create and edit form
-- sessions and hours by project — gantt — has: `business.workEffort.gantt`
-- before and after photos by room — gallery — has: `common.media.gallery`
+- sessions and hours by project — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
+- before and after photos by room — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - products bought for the client — list report — has: `common.media.uploader`
 - maintenance visits — calendar — has: `universal.screen.booking`
 
@@ -3035,7 +3035,7 @@ Where the things go: items marked keep, donate, sell, consign, shred or discard,
 for the client's taxes, sales and consignments with the proceeds owed, and the haul-away booked. Users: `homeOrganizer`.
 - items by outcome — kanban — pattern: kanban
 - donation drop-offs and receipts — list report — pattern: list report
-- sold and consigned items and proceeds — list report — has: `business.payment.payoutSchedule`
+- sold and consigned items and proceeds — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
 - haul-away and shredding booked — worklist — pattern: worklist
 
 Models: `business.payment`, `common.media`; missing *outflowItem*, *donationReceipt*, *consignmentProceeds*.
@@ -3044,11 +3044,11 @@ Models: `business.payment`, `common.media`; missing *outflowItem*, *donationRece
 The stager's furniture and decor: every piece tagged with a photo and its warehouse spot, which home each piece sits in,
 pieces pulled for a job and returned, damage and cleaning, and moving crews and trucks booked for each install. Users:
 `homeOrganizer`.
-- pieces with photos and warehouse spot — gallery — has: `common.asset.register`
-- pieces by home — map — has: `common.place.placeMap`
+- pieces with photos and warehouse spot — gallery — has: `universal.screen.recordTable` over `common.asset.asset`
+- pieces by home — map — has: `universal.screen.recordMap` over `common.place.place`
 - pull list for an install — checklist — pattern: checklist
-- damage and cleaning — list report — has: `common.asset.assetHistory`
-- installs and destages by day — calendar — has: `common.event.eventCalendar`
+- damage and cleaning — list report — has: `universal.screen.recordTable` over `common.asset.assetEvent`
+- installs and destages by day — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 
 Models: `common.asset`, `common.place`; missing *stagingPiece*, *pullList*, *installJob*.
 
@@ -3056,10 +3056,10 @@ Models: `common.asset`, `common.place`; missing *stagingPiece*, *pullList*, *ins
 Staging sold to sellers and agents: the proposal by room from a consultation or a floor plan, the initial term and the
 monthly rent after it, the signed contract with damage terms, the destage date set when the home goes under contract,
 and agents who send repeat work. Users: `homeOrganizer`.
-- proposal by room — create and edit form — has: `common.place.floorPlan`
-- staged homes and term end dates — list report — has: `common.agreement.renewalCalendar`
+- proposal by room — create and edit form — has: `universal.screen.recordCards` over `common.place.place`
+- staged homes and term end dates — list report — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 - staging contract — document view — has: `common.agreement.signaturePanel`
-- monthly rent after the initial term — list report — has: `business.subscription.subscriptionsList`
+- monthly rent after the initial term — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - agents by homes staged — list report — has: `common.party.directory`
 
 Models: `common.agreement`, `business.subscription`, `common.party`; missing *stagingContract*, *stagingProposal*,
@@ -3096,7 +3096,7 @@ presented to the client, client interviews and feedback, referencing, and the of
 `executiveSearch`.
 - candidate report after the firm's interview — document view — has: `universal.docs.report`
 - slate presented to the client — list report — pattern: list report
-- client interview schedule and feedback — calendar — has: `common.event.eventCalendar`
+- client interview schedule and feedback — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - references taken with consent — checklist — pattern: checklist
 - offer and compensation package — object page — pattern: object page
 
@@ -3107,7 +3107,7 @@ Models: `common.party`, `common.consent`, `common.event`; missing *slateCandidat
 Who the firm may not recruit: the off-limits list for each client and how long it lasts, placed candidates protected
 from approach, a check of every prospect against the lists before a call, and the exceptions a client has waived.
 Users: `executiveSearch`.
-- off-limits companies by client and end date — list report — has: `common.agreement.renewalCalendar`
+- off-limits companies by client and end date — list report — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 - placed candidates protected from approach — list report — pattern: list report
 - prospect check against off-limits lists — create and edit form — has: `industry.legal.conflictCheck.newCheck`
 - matches to review — worklist — has: `industry.legal.conflictCheck.hitReview`
@@ -3118,7 +3118,7 @@ Models: `common.agreement`, `common.party`; missing *offLimitsEntry*, *protected
 The retained fee: a third of expected first-year cash compensation billed in three retainers, on signing and at 30 and
 60 days, an indirect expense charge, the true-up when the hire's real compensation is known, and origination and
 execution credit split among the partners. Users: `executiveSearch`.
-- retainer schedule by search — list report — has: `industry.insurance.policy.premiumSchedule`
+- retainer schedule by search — list report — has: `universal.screen.recordTotals` over `industry.insurance.policy.premiumInstallment`
 - retainer and true-up invoices — list report — has: `business.invoice.invoicesList`
 - fee true-up on the hire's compensation — create and edit form — pattern: create and edit form
 - unpaid retainers — analytical list — has: `business.invoice.agingChart`
@@ -3132,7 +3132,7 @@ the report, the action plan the client leaves with, and the certificates for pre
 debtor education. Users: `creditCounseling`.
 - intake with credit report consent — wizard — has: `universal.composed.wizard`
 - client budget of income and expenses — transaction entry — has: `business.budget.budgetGrid`
-- debts from the credit report — list report — has: `industry.finance.account.accountList`
+- debts from the credit report — list report — has: `universal.screen.recordTable` over `industry.finance.account.account`
 - action plan and session notes — object page — has: `universal.note.notesThread`
 - bankruptcy counseling and debtor education certificates — document view — has: `universal.docs.letter`
 
@@ -3156,11 +3156,11 @@ Models: `common.agreement`, `industry.finance.account`; missing *debtManagementP
 Client money held in trust and paid on to creditors: monthly deposits by ACH, the disbursement run to each creditor,
 fair share contributions creditors pay back, returned and missed deposits, and the trust account reconciliation the
 state examiner reads. Users: `creditCounseling`.
-- client deposits by ACH — list report — has: `business.payment.paymentsList`
+- client deposits by ACH — list report — has: `universal.screen.recordTable` over `business.payment.payment`
 - monthly disbursement run to creditors — wizard — pattern: wizard
 - fair share contributions from creditors — list report — pattern: list report
 - returned and missed deposits — worklist — pattern: worklist
-- trust account reconciliation — transaction entry — has: `business.accounting.bankReconciliation`
+- trust account reconciliation — transaction entry — has: `universal.screen.recordTable` over `business.accounting.bankStatementLine`
 
 Models: `business.payment`, `business.accounting`; missing *clientDeposit* (sensitive), *creditorDisbursement*,
 *fairShareContribution*, *trustReconciliation*.
@@ -3168,7 +3168,7 @@ Models: `business.payment`, `business.accounting`; missing *clientDeposit* (sens
 ### +housingCounseling
 HUD-approved housing counseling: pre-purchase, rental and foreclosure prevention cases, homebuyer education classes,
 loss mitigation packages sent to servicers, and the quarterly HUD 9902 activity report. Users: `creditCounseling`.
-- housing counseling cases by type — list report — has: `industry.publicSector.caseManagement.caseList`
+- housing counseling cases by type — list report — has: `universal.screen.recordTable` over `industry.publicSector.caseManagement.case`
 - foreclosure case with the servicer — object page — has: `industry.publicSector.caseManagement.caseDetail`
 - homebuyer education classes and attendance — list report — has: `industry.education.enrolment.takeAttendance`
 - loss mitigation package — checklist — pattern: checklist
@@ -3181,9 +3181,9 @@ Models: `industry.publicSector.caseManagement`, `industry.education.enrolment`; 
 Who may counsel: each counselor's certification and its renewal, HUD housing counselor certification, continuing
 education hours, state debt management licences and bonds, EOUST approval for bankruptcy courses, and the agency's
 accreditation reviews. Users: `creditCounseling`.
-- counselor certifications and renewals — list report — has: `industry.publicSector.license.renewalCalendar`
+- counselor certifications and renewals — list report — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - continuing education hours — list report — pattern: list report
-- state licences and surety bonds — list report — has: `industry.publicSector.license.licenseList`
+- state licences and surety bonds — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - EOUST approval and annual renewal — checklist — pattern: checklist
 - accreditation review — checklist — pattern: checklist
 
@@ -3195,7 +3195,7 @@ A bond from the call to release: the inquiry with the charge and bail amount, de
 the premium and its payment plan, the surety power used, and the bond posted at the jail. Users: `bailBonds`.
 - inquiries with charge and bail amount — worklist — pattern: worklist
 - defendant and indemnitor applications — wizard — has: `universal.composed.wizard`
-- premium and payment plan — object page — has: `business.payment.payoutSchedule`
+- premium and payment plan — object page — has: `universal.screen.recordTotals` over `business.payment.payout`
 - bond posted at the jail — object page — pattern: object page
 - open bonds by court — list report — pattern: list report
 
@@ -3205,7 +3205,7 @@ Models: `common.party`, `common.agreement`, `business.payment`; missing *bailBon
 ### +bondCollateral
 Security for the bond: cash, deeds of trust and vehicle titles taken from indemnitors, receipts for each item, liens
 recorded and released, and collateral returned when the court exonerates the bond. Users: `bailBonds`.
-- collateral received by bond — list report — has: `common.asset.register`
+- collateral received by bond — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - collateral receipt — document view — has: `universal.docs.letter`
 - liens recorded and released — list report — pattern: list report
 - indemnity agreement — document view — has: `common.agreement.signaturePanel`
@@ -3217,9 +3217,9 @@ Models: `common.asset`, `common.agreement`; missing *collateralItem* (sensitive)
 Keeping the defendant in court: the check-in schedule set at release, check-ins by phone with a photo and location,
 court dates on a calendar with reminders, missed check-ins worked the same day, and changes of address and employment.
 Users: `bailBonds`.
-- check-in schedule by defendant — calendar — has: `common.event.eventCalendar`
+- check-in schedule by defendant — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - check-in by phone with photo and location — mobile task — pattern: mobile task
-- court dates and reminders — calendar — has: `industry.legal.filing.deadlineCalendar`
+- court dates and reminders — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - missed check-ins — worklist — pattern: worklist
 - address and employment changes — list report — pattern: list report
 
@@ -3229,7 +3229,7 @@ Models: `common.event`, `common.place`; missing *checkIn* (sensitive), *courtDat
 When the defendant fails to appear: the forfeiture notice and the days left to surrender, the recovery agent assigned
 with the case file, the surrender to custody, the motion to set aside or exonerate, and the judgment paid when the time
 runs out. Users: `bailBonds`.
-- forfeitures and days left to surrender — worklist — has: `industry.legal.filing.deadlineCalendar`
+- forfeitures and days left to surrender — worklist — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - recovery agent assignment and case file — object page — pattern: object page
 - recovery agents and their licences — list report — has: `common.party.directory`
 - surrender, set aside or exoneration — list report — pattern: list report
@@ -3242,10 +3242,10 @@ Models: `industry.legal.filing`, `common.party`; missing *forfeiture*, *recovery
 The agency's standing with its surety and the state: powers of attorney issued by the surety and used on bonds, the
 build-up fund held against losses, the monthly report and premium remitted to the surety, and agent licences with
 continuing education. Users: `bailBonds`.
-- powers of attorney on hand and used — list report — has: `business.inventory.stockList`
+- powers of attorney on hand and used — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - build-up fund by agent — analytical list — pattern: analytical list
 - monthly surety report and remittance — report — pattern: report
-- bail agent licences and continuing education — list report — has: `industry.publicSector.license.licenseList`
+- bail agent licences and continuing education — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 
 Models: `business.inventory`, `common.compliance`; missing *suretyPower*, *buildUpFund*, *suretyReport*,
 *bailAgentLicence*.
@@ -3254,10 +3254,10 @@ Models: `business.inventory`, `common.compliance`; missing *suretyPower*, *build
 Client boxes in the warehouse: boxes received and barcoded, the aisle, shelf and position of each, the index of what
 each box holds, the client's own inventory view, and boxes withdrawn permanently. Users: `recordsStorage`.
 - boxes received and barcoded — mobile task — pattern: mobile task
-- box locations by aisle and shelf — hierarchy view — has: `common.place.placeTree`
-- box contents index — list report — has: `common.asset.register`
+- box locations by aisle and shelf — hierarchy view — has: `universal.screen.recordTree` over `common.place.place`
+- box contents index — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - client inventory by department — list report — pattern: list report
-- permanent withdrawals — list report — has: `common.asset.assetHistory`
+- permanent withdrawals — list report — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 
 Models: `common.asset`, `common.place`; missing *recordsBox*, *shelfLocation*, *boxIndex*, *permanentWithdrawal*.
 
@@ -3267,7 +3267,7 @@ the warehouse, delivery and pickup on the route, refiles, and pages scanned on d
 `recordsStorage`.
 - retrieval requests by client — worklist — pattern: worklist
 - pull list for the warehouse — checklist — pattern: checklist
-- deliveries and pickups by route — map — has: `industry.travel.route.routeMap`
+- deliveries and pickups by route — map — has: `universal.screen.recordMap` over `industry.travel.route.route`
 - refiles to their shelf — worklist — pattern: worklist
 - scan on demand — list report — pattern: list report
 
@@ -3288,7 +3288,7 @@ Models: `common.document`, `common.agreement`; missing *retentionSeries*, *destr
 What a records client pays: monthly storage by cubic foot, activity fees for each retrieval, refile, delivery and
 permanent withdrawal, new box and intake charges, and the monthly invoice with its activity detail. Users:
 `recordsStorage`.
-- storage and activity rates by client — list report — has: `business.pricing.priceListGrid`
+- storage and activity rates by client — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - cubic feet stored by client by month — analytical list — has: `business.subscription.usageChart`
 - activity fees to bill — list report — pattern: list report
 - monthly invoice with activity detail — document view — has: `business.invoice.printableInvoice`
@@ -3312,7 +3312,7 @@ Units placed and serviced on a route, event orders and units needed for the crow
 Users: portableToilets.
 
 Screens:
-- service route — map view — has: `universal.composed.driverRoute`
+- service route — map view — has: `universal.composed.routeLine`
 - event orders — list report — pattern: list report
 - units for an event — transaction entry — pattern: transaction entry
 
@@ -3324,7 +3324,7 @@ Users: snowRemoval.
 
 Screens:
 - storm log by site — transaction entry — pattern: transaction entry
-- routes — map view — has: `universal.composed.driverRoute`
+- routes — map view — has: `universal.composed.routeLine`
 - photo proof — mobile task — has: `universal.composed.visitProof`
 - billing per push — transaction entry — pattern: transaction entry
 
@@ -3460,7 +3460,7 @@ The foot exam on a diagram, diabetic shoe certifications and routine foot care v
 Users: podiatryPractice.
 
 Screens:
-- foot exam on a diagram — document view — has: `universal.composed.footExam`
+- foot exam on a diagram — document view — has: `universal.composed.bodySites`
 - diabetic shoe certifications — list report — pattern: list report
 - routine foot care visits — list report — pattern: list report
 
@@ -3471,7 +3471,7 @@ Lesions mapped on the body, biopsies from specimen to result and patient notific
 Users: dermatologyPractice.
 
 Screens:
-- lesion map — document view — has: `universal.composed.bodyChart`
+- lesion map — document view — has: `universal.composed.bodySites`
 - biopsy log to result — worklist — pattern: worklist
 - cosmetic visits — list report — pattern: list report
 
@@ -3527,7 +3527,7 @@ The draw route, the requisition with its tubes in order of draw, and specimen cu
 Users: mobilePhlebotomy.
 
 Screens:
-- draw route — map view — has: `universal.composed.driverRoute`
+- draw route — map view — has: `universal.composed.routeLine`
 - requisition and tubes — mobile task — pattern: mobile task
 - specimen custody — mobile task — has: `universal.composed.custodyScan`
 
@@ -3584,7 +3584,7 @@ Bus routes, lunch counts, substitute requests and enrolment.
 Users: schoolDistrict.
 
 Screens:
-- bus routes — map view — has: `universal.composed.driverRoute`
+- bus routes — map view — has: `universal.composed.routeLine`
 - lunch counts — transaction entry — pattern: transaction entry
 - substitute requests — worklist — pattern: worklist
 - enrolment — list report — pattern: list report
@@ -3928,7 +3928,7 @@ Users: dumpsterRental.
 
 Screens:
 - swaps and dumps — worklist — pattern: worklist
-- dump tickets — list report — has: `universal.composed.scaleTicket`
+- dump tickets — list report — has: `universal.composed.paperForm`
 
 Models: uses `common.asset`; missing `container`, `swap`.
 
@@ -3937,7 +3937,7 @@ The containment drawn on the floor plan and clearance tests by room.
 Users: moldRemediation.
 
 Screens:
-- containment plan — document view — has: `universal.composed.containmentPlan`
+- containment plan — document view — has: `universal.composed.siteMarks`
 - clearance tests — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `containment`, `clearance`.
@@ -4038,7 +4038,7 @@ Users: cordBloodBank.
 
 Screens:
 - collection kits — list report — pattern: list report
-- dewar map — document view — has: `universal.composed.dewarMap`
+- dewar map — document view — has: `universal.composed.slotBoard`
 
 Models: uses `business.inventory`; missing `kit`, `dewar`.
 
@@ -4067,7 +4067,7 @@ Users: mobileXray.
 
 Screens:
 - exam requests — worklist — pattern: worklist
-- route — map view — has: `universal.composed.driverRoute`
+- route — map view — has: `universal.composed.routeLine`
 
 Models: uses `industry.healthcare.encounter`; missing `request`, `route`.
 
@@ -4116,7 +4116,7 @@ Graffiti reports on the map and before and after photos.
 Users: graffitiRemoval.
 
 Screens:
-- graffiti reports — map view — has: `universal.composed.caseMap`
+- graffiti reports — map view — has: `universal.composed.siteMarks`
 - photo points — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `report`, `photo`.
@@ -4164,7 +4164,7 @@ Candidates by seat in the testing room and the proctor's log.
 Users: testingCenter.
 
 Screens:
-- seat assignments — document view — has: `universal.composed.seatAssignments`
+- seat assignments — document view — has: `universal.composed.slotBoard`
 - proctor log — transaction entry — pattern: transaction entry
 
 Models: uses `business.appointment`; missing `seat`, `proctor`.
@@ -4320,7 +4320,7 @@ Registers cleaned on a house's floor plan.
 Users: ductCleaning.
 
 Screens:
-- register plan — document view — has: `universal.composed.registerPlan`
+- register plan — document view — has: `universal.composed.siteMarks`
 
 Models: uses `business.workEffort`; missing `register`.
 
@@ -4413,7 +4413,7 @@ Tender and swollen joints marked on a body diagram.
 Users: rheumatology.
 
 Screens:
-- joint count — document view — has: `universal.composed.jointCount`
+- joint count — document view — has: `universal.composed.bodySites`
 
 Models: uses `industry.healthcare.encounter`; missing `joint`.
 
@@ -4505,7 +4505,7 @@ The key board at the stand and the tickets open.
 Users: parkingValet.
 
 Screens:
-- key board — document view — has: `universal.composed.keyBoard`
+- key board — document view — has: `universal.composed.slotBoard`
 - valet tickets — list report — pattern: list report
 
 Models: uses `common.asset`; missing `key`, `ticket`.
@@ -4708,7 +4708,7 @@ Yards on this week's spray route and the treatment record.
 Users: mosquitoService.
 
 Screens:
-- spray route — map view — has: `universal.composed.stopRouteMap`
+- spray route — map view — has: `universal.composed.routeLine`
 - treatment record — transaction entry — pattern: transaction entry
 
 Models: uses `business.appointment`; missing `yard`, `treatment`.
@@ -4738,7 +4738,7 @@ Users: barberSchool.
 
 Screens:
 - student hours — analytical list — pattern: analytical list
-- clinic floor — document view — has: `universal.composed.clinicFloorChairs`
+- clinic floor — document view — has: `universal.composed.slotBoard`
 
 Models: uses `common.party`; missing `hours`, `clinic`, `floor`.
 
@@ -4757,7 +4757,7 @@ Lab stations by trainer unit and the certification exam results.
 Users: hvacSchool.
 
 Screens:
-- lab stations — document view — has: `universal.composed.hvacLabStations`
+- lab stations — document view — has: `universal.composed.slotBoard`
 - exam results — list report — pattern: list report
 
 Models: uses `common.party`; missing `lab`, `certification`.
@@ -4815,7 +4815,7 @@ Chairs in the lounge by session.
 Users: ivHydration.
 
 Screens:
-- lounge chairs — document view — has: `universal.composed.loungeChairs`
+- lounge chairs — document view — has: `universal.composed.slotBoard`
 
 Models: uses `business.appointment`; missing `chair`, `session`.
 
@@ -4863,7 +4863,7 @@ The warehouse floor by item kind and client appointments by referral.
 Users: furnitureBank.
 
 Screens:
-- warehouse floor — document view — has: `universal.composed.furnitureFloor`
+- warehouse floor — document view — has: `universal.composed.slotBoard`
 - client appointments — calendar — pattern: calendar
 
 Models: uses `business.inventory`; missing `donation`, `referral`.
@@ -4883,7 +4883,7 @@ The night route through the lots swept and the debris dumped by lot.
 Users: lotSweeper.
 
 Screens:
-- sweep route — map view — has: `universal.composed.stopRouteMap`
+- sweep route — map view — has: `universal.composed.routeLine`
 - debris log — transaction entry — pattern: transaction entry
 
 Models: uses `business.work`; missing `lot`, `debris`.
@@ -4943,7 +4943,7 @@ Users: linemanSchool.
 
 Screens:
 - climb log — transaction entry — pattern: transaction entry
-- pole yard — document view — has: `universal.composed.poleYard`
+- pole yard — document view — has: `universal.composed.slotBoard`
 
 Models: uses `common.party`; missing `climb`, `pole`.
 
@@ -5091,7 +5091,7 @@ Beds by room and the advocacy work with each resident.
 Users: familySafetyShelter.
 
 Screens:
-- bed board — document view — has: `universal.composed.shelterBeds`
+- bed board — document view — has: `universal.composed.slotBoard`
 - advocacy log — list report — pattern: list report
 
 Models: uses `common.party`; missing `resident`, `advocacy`.
@@ -5191,7 +5191,7 @@ Donor profiles and the vials in tanks by position.
 Users: spermBank.
 
 Screens:
-- tank map — document view — has: `universal.composed.dewarMap`
+- tank map — document view — has: `universal.composed.slotBoard`
 - donor profiles — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `donor`, `vial`.
@@ -5231,7 +5231,7 @@ The show floor of booths and the exhibitor orders.
 Users: conventionServices.
 
 Screens:
-- floor plan — document view — has: `universal.composed.spotMap`
+- floor plan — document view — has: `universal.composed.slotBoard`
 - exhibitor orders — list report — pattern: list report
 
 Models: uses `business.event`; missing `booth`, `order`.
@@ -5401,7 +5401,7 @@ Beds by room tonight and each youth's case notes.
 Users: youthShelter.
 
 Screens:
-- bed board — document view — has: `universal.composed.shelterBeds`
+- bed board — document view — has: `universal.composed.slotBoard`
 - case notes — activity view — pattern: activity view
 
 Models: uses `common.place`; missing `bed`, `case`, `note`.
@@ -5541,7 +5541,7 @@ The driver's delivery route and the nursing visits.
 Users: homeInfusion.
 
 Screens:
-- deliveries — mobile task — has: `universal.composed.driverRoute`
+- deliveries — mobile task — has: `universal.composed.routeLine`
 - nurse visits — calendar — pattern: calendar
 
 Models: uses `business.shipment`; missing `delivery`, `nurse`, `visit`.
@@ -5561,7 +5561,7 @@ Cots by room tonight and the nightly counts.
 Users: warmingCenter.
 
 Screens:
-- cot board — document view — has: `universal.composed.shelterBeds`
+- cot board — document view — has: `universal.composed.slotBoard`
 - nightly counts — report — pattern: report
 
 Models: uses `common.place`; missing `cot`, `nightly`, `count`.
@@ -5601,7 +5601,7 @@ Pickups from shops on the route and the manifest of each load.
 Users: oilRecycler.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - manifests — document view — has: `universal.composed.wasteManifest`
 
 Models: uses `common.compliance`; missing `pickup`, `manifest`.
@@ -5671,7 +5671,7 @@ Each tattoo on the body chart and the sessions booked.
 Users: tattooRemoval.
 
 Screens:
-- tattoos — document view — has: `universal.composed.bodyChart`
+- tattoos — document view — has: `universal.composed.bodySites`
 - sessions — calendar — pattern: calendar
 
 Models: uses `business.customerRelationship`; missing `tattoo`, `session`.
@@ -5772,7 +5772,7 @@ Users: forestSchool.
 
 Screens:
 - sign in — transaction entry — pattern: transaction entry
-- trails — map view — has: `universal.composed.trailMap`
+- trails — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.subscription`; missing `child`, `outing`.
 
@@ -5861,7 +5861,7 @@ The day's barns on the route and the horses floated at each.
 Users: horseDentist.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - horses — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `barn`, `visit`, `horse`.
@@ -5871,7 +5871,7 @@ The week's dairies on the route and the cows trimmed.
 Users: hoofTrimmer.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - cows — transaction entry — pattern: transaction entry
 
 Models: uses `business.workEffort`; missing `dairy`, `visit`, `cow`.
@@ -5911,7 +5911,7 @@ Jobs by stop on the route and the insurance claims.
 Users: windshieldRepair.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - claims — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `job`, `claim`.
@@ -6142,7 +6142,7 @@ Users: ghostTour.
 
 Screens:
 - tours — calendar — pattern: calendar
-- route — map view — has: `universal.composed.historyWalkTour`
+- route — map view — has: `universal.composed.routeLine`
 
 Models: uses `industry.hospitality.reservation`; missing `tour`, `stop`.
 
@@ -6531,7 +6531,7 @@ The day's account visits and the plants swapped.
 Users: interiorPlantscaping.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - swaps — transaction entry — pattern: transaction entry
 
 Models: uses `business.workEffort`; missing `account`, `visit`.
@@ -6541,7 +6541,7 @@ The day's bar stops and the lines cleaned.
 Users: beerLineCleaning.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - cleanings — transaction entry — pattern: transaction entry
 
 Models: uses `business.workEffort`; missing `account`, `cleaning`.
@@ -6951,7 +6951,7 @@ Injuries reported on the body chart and the games covered.
 Users: athleticTrainerService.
 
 Screens:
-- injury — create and edit form — has: `universal.composed.bodyChart`
+- injury — create and edit form — has: `universal.composed.bodySites`
 - games — calendar — pattern: calendar
 
 Models: uses `business.workEffort`; missing `athlete`, `injury`.
@@ -6991,7 +6991,7 @@ Contacts pinned on the street map and the follow-ups.
 Users: streetOutreach.
 
 Screens:
-- contacts — map view — has: `universal.composed.caseMap`
+- contacts — map view — has: `universal.composed.siteMarks`
 - followups — worklist — pattern: worklist
 
 Models: uses `business.workEffort`; missing `contact`, `location`.
@@ -7031,7 +7031,7 @@ The day's stops on the route and the pets.
 Users: mobileGrooming.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - pets — list report — pattern: list report
 
 Models: uses `industry.hospitality.reservation`; missing `pet`, `appointment`.
@@ -7041,7 +7041,7 @@ The week's sites on the route and the guests served.
 Users: mobileShower.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - guests — transaction entry — pattern: transaction entry
 
 Models: uses `business.workEffort`; missing `site`, `guest`.
@@ -7211,7 +7211,7 @@ Load tickets written and the haul totals.
 Users: debrisMonitoring.
 
 Screens:
-- tickets — document view — has: `universal.composed.scaleTicket`
+- tickets — document view — has: `universal.composed.paperForm`
 - totals — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `load`, `ticket`.

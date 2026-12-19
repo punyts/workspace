@@ -7,10 +7,10 @@ Finance: the ledger, invoices and bills, payments in and out, bank reconciliatio
 
 Screens:
 - dashboard — overview — has: `universal.screen.dashboard`
-- chart of accounts — hierarchy — has: `business.accounting.chartOfAccounts`
-- general ledger — list report — has: `business.accounting.ledger`
+- chart of accounts — hierarchy — has: `universal.screen.recordTree` over `business.accounting.ledgerAccount`
+- general ledger — list report — has: `universal.screen.recordTable` over `business.accounting.journalLine`
 - journal entry — transaction entry — has: `business.accounting.entryForm`
-- cash book (solo) — list report — has: `business.accounting.cashBook`
+- cash book (solo) — list report — has: `universal.screen.recordTable` over `business.accounting.cashEntry`
 - invoices — list report — has: `business.invoice.invoicesList` — for: not counterSales
 - invoice with lines and tax — transaction entry — pattern: transaction entry — for: not counterSales
 - printable invoice — document view — has: `business.invoice.printableInvoice` — for: not counterSales
@@ -18,14 +18,14 @@ Screens:
 - aged receivables — analytical list — has: `business.invoice.agingChart` — for: not counterSales
 - quotes (estimates) — list report — pattern: list report — for: quotes
 - bills (invoices of the `bill` subtype) — list report — pattern: list report
-- payments — list report — has: `business.payment.paymentsList`
+- payments — list report — has: `universal.screen.recordTable` over `business.payment.payment`
 - apply a payment to invoices — form — has: `business.payment.applyPayment` — for: not counterSales
-- bank reconciliation — reconciliation — has: `business.accounting.bankReconciliation` (two tables; needs the
+- bank reconciliation — reconciliation — has: `universal.screen.recordTable` over `business.accounting.bankStatementLine` (two tables; needs the
   matcher with suggestions and split matches)
 - bank statement import — import — has: `universal.collection.importExport`
 - income statement — report — has: `business.accounting.incomeStatement`
 - balance sheet and cash flow — report — pattern: report
-- sales tax summary per period — report — has: `business.tax.taxSummary`
+- sales tax summary per period — report — has: `universal.screen.recordChart` over `business.tax.taxTotal`
 - period close — task list — pattern: task list
 
 Models: `business.accounting.ledgerAccount`, `business.accounting.journalEntry`, `business.accounting.journalLine`,
@@ -40,21 +40,21 @@ Models: `business.accounting.ledgerAccount`, `business.accounting.journalEntry`,
 Inventory: stock per item and place, movements, counts, transfers, reorder points and valuation.
 
 Screens:
-- stock list — list report — has: `business.inventory.stockList`
+- stock list — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - low stock and reorder — analytical list — pattern: analytical list
 - van stock by technician — list report — pattern: list report — for: serviceTrade
 - van restock list (from the day's jobs) — worklist — pattern: worklist — for: serviceTrade
 - stock item — object page — pattern: object page
-- products — list report — has: `business.product.productList`
+- products — list report — has: `universal.screen.recordTable` over `business.product.product`
 - product — object page — has: `business.product.productPage`
-- variants — form — has: `business.product.variantMatrix`
-- kits and assemblies — transaction entry — has: `business.product.billOfMaterials` — for: assembles
-- movement ledger — list report — has: `business.inventory.movementLedger`
+- variants — form — has: `universal.screen.recordTable` over `business.product.variant`
+- kits and assemblies — transaction entry — has: `universal.screen.recordTree` over `business.product.component` — for: assembles
+- movement ledger — list report — has: `universal.screen.recordTable` over `business.inventory.movement`
 - stock adjustment — form — has: `universal.collection.form`
-- stock count — mobile task — has: `business.inventory.countSheet`
+- stock count — mobile task — has: `universal.screen.recordTable` over `business.inventory.stockCount`
 - scan and look up — mobile task — pattern: mobile task
 - transfer between locations — transaction entry — pattern: transaction entry — for: warehouse
-- locations and bins — hierarchy — has: `common.place.placeTree` — for: warehouse
+- locations and bins — hierarchy — has: `universal.screen.recordTree` over `common.place.place` — for: warehouse
 - warehouse floor — map — has: `business.inventory.warehouseFloor` — for: warehouse
 - lot and serial trace — hierarchy — has: `universal.composed.lotTrace` — for: lots
 - valuation — report — pattern: report
@@ -77,11 +77,11 @@ Screens:
 - supplier — object page — has: `business.procurement.supplierCard`
 - supplier scorecard — report — has: `business.procurement.supplierScorecard`
 - supplier price list — list report — pattern: list report
-- requisitions — list report — has: `business.procurement.requisitions` — for: procurement
+- requisitions — list report — has: `universal.screen.recordTable` over `business.procurement.requisition` — for: procurement
 - requisition — form — has: `business.procurement.requisitionForm` — for: procurement
 - approvals — task list — has: `universal.rule.approvalInbox` — for: procurement
 - request for quotes — transaction entry — pattern: transaction entry — for: procurement
-- quote comparison — report — has: `business.procurement.quoteComparison` — for: procurement
+- quote comparison — report — has: `universal.screen.recordChart` over `business.procurement.quote` — for: procurement
 - purchase orders by status — kanban — has: `business.order.ordersBoard`
 - purchase orders — list report — pattern: list report
 - purchase order with lines — transaction entry — pattern: transaction entry
@@ -104,7 +104,7 @@ Screens:
 - register (tiles, basket, keypad) — register — pattern: register
 - tender, split and tip — checkout — has: `universal.composed.tenderPanel`
 - open tickets — card list — has: `universal.composed.openTickets`
-- tables — map — has: `industry.hospitality.dining.floorBoard` — for: tables
+- tables — map — has: `universal.screen.recordBoard` over `industry.hospitality.dining.restaurantTable` — for: tables
 - register open with float — form — has: `universal.composed.cashCount`
 - receipts — list report — has: `industry.retail.pointOfSale.receiptList`
 - receipt — document view — has: `universal.composed.saleReceipt`
@@ -114,11 +114,11 @@ Screens:
 - split a check by seat or item — wizard — pattern: wizard — for: tables
 - till close — reconciliation — has: `industry.retail.pointOfSale.tillClose`
 - sales dashboard — overview — has: `industry.retail.pointOfSale.salesDashboard`
-- loyalty members — list report — has: `industry.retail.loyalty.memberList`
+- loyalty members — list report — has: `universal.screen.recordTable` over `industry.retail.loyalty.member`
 - loyalty member — object page — has: `industry.retail.loyalty.memberCard`
-- loyalty tiers — overview — has: `industry.retail.loyalty.tierOverview`
+- loyalty tiers — overview — has: `universal.screen.recordCards` over `industry.retail.loyalty.tier`
 - gift cards — list report — pattern: list report
-- prices — list report — has: `business.pricing.priceListGrid`
+- prices — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - promotions — form — has: `business.pricing.promotionEditor`
 - registers, tenders and tips settings — settings — has: `universal.composed.settingsPanel`
 
@@ -148,9 +148,9 @@ Screens:
 - order history — activity — has: `business.order.orderTimeline`
 - pick and pack — mobile task — has: `business.shipment.pickPackList` — for: ships
 - returns — form — has: `business.order.returnsForm`
-- abandoned carts — list report — has: `industry.retail.cart.cartList` (filtered to abandoned)
+- abandoned carts — list report — has: `universal.screen.recordTable` over `industry.retail.cart.cart` (filtered to abandoned)
 - discount codes — form — has: `business.pricing.promotionEditor`
-- pickup locations — map — has: `industry.retail.storefront.storeLocator`
+- pickup locations — map — has: `universal.screen.recordMap` over `industry.retail.storefront.store`
 - shipping zones and rates — settings — has: `universal.composed.shippingRates` — for: ships
 - store settings — settings — has: `universal.screen.settings`
 
@@ -171,11 +171,11 @@ Screens:
 - person — object page — has: `common.party.personProfile`
 - company — object page — has: `common.party.organizationCard`
 - account hierarchy — hierarchy — has: `universal.hierarchy.tree` — for: pipeline
-- leads — list report — has: `business.customerRelationship.leadList` — for: pipeline
+- leads — list report — has: `universal.screen.recordTable` over `business.customerRelationship.lead` — for: pipeline
 - pipeline — kanban — has: `business.customerRelationship.pipelineBoard` (no stage totals or weighted values) — for: pipeline
 - deal — object page — has: `business.customerRelationship.dealCard` — for: pipeline
-- funnel — report — has: `business.customerRelationship.funnelChart` — for: pipeline
-- contact timeline — activity — has: `common.communication.contactTimeline`
+- funnel — report — has: `universal.screen.recordTotals` over `business.customerRelationship.pipelineStage` — for: pipeline
+- contact timeline — activity — has: `universal.screen.recordCalendar` over `common.communication.message`
 - log a call or meeting — form — has: `universal.composed.contactLog`
 - follow-ups — task list — pattern: task list
 - quote builder — transaction entry — pattern: transaction entry — for: quotes
@@ -197,7 +197,7 @@ Staff, scheduling, time and payroll: staff records, shifts, time clock, leave, a
 and commission.
 
 Screens:
-- staff directory — list report — has: `business.humanResources.staffDirectory`
+- staff directory — list report — has: `universal.screen.recordTable` over `business.humanResources.employee`
 - employee — object page — has: `business.humanResources.employeeCard`
 - reporting chart — hierarchy — has: `business.humanResources.reportingChart`
 - onboarding — wizard — has: `business.humanResources.onboardingWizard`
@@ -206,10 +206,10 @@ Screens:
 - staff availability — calendar — has: `universal.composed.availabilityGrid` — for: not office
 - clock in and out — mobile task — has: `universal.composed.timeClock` — for: not office
 - timesheets — transaction entry — has: `business.workEffort.timesheet`
-- leave calendar — calendar — has: `business.humanResources.leaveCalendar`
+- leave calendar — calendar — has: `universal.screen.recordCalendar` over `business.humanResources.leaveRequest`
 - approvals (leave, timesheets, swaps, expenses) — task list — has: `universal.rule.approvalInbox`
 - expense claim with receipt — transaction entry — has: `universal.composed.expenseClaim`
-- pay runs — list report — has: `business.payroll.payRunsList`
+- pay runs — list report — has: `universal.screen.recordTable` over `business.payroll.payRun`
 - pay run — wizard — has: `business.payroll.payRunWizard`
 - payslip — document view — has: `business.payroll.payslipView`
 - tips and commission — report — pattern: report — for: tips
@@ -238,9 +238,9 @@ Screens:
 - booking confirmation — result — pattern: result
 - reschedule or cancel — booking — has: `universal.composed.bookingChange`
 - day across staff and resources — calendar — has: `universal.composed.resourceDay`
-- week — calendar — has: `personal.calendar.weekView`
-- month — calendar — has: `personal.calendar.monthView`
-- agenda — list report — has: `common.event.agenda`
+- week — calendar — has: `universal.screen.recordCalendar` over `personal.calendar.appointment`
+- month — calendar — has: `universal.screen.recordCalendar` over `personal.calendar.appointment`
+- agenda — list report — has: `universal.screen.recordCalendar` over `common.event.event`
 - appointment — object page — pattern: object page
 - arrivals today — task list — pattern: task list
 - service steps with processing time (staff free while it processes) — form — pattern: object page — for: salon
@@ -252,7 +252,7 @@ Screens:
 - staff hours and exceptions — form — has: `universal.composed.staffHours`
 - resources (rooms, chairs, bays) — list report — pattern: list report
 - recurring appointment — form — has: `universal.timePeriod.recurrenceEditor`
-- reminders — list report — has: `personal.calendar.reminders`
+- reminders — list report — has: `universal.screen.recordTable` over `personal.calendar.reminder`
 - waitlist — list report — pattern: list report
 - recall list (patients due back, last and next visit) — worklist — pattern: worklist — for: recall
 - no-shows and utilization — report — pattern: report
@@ -270,17 +270,17 @@ Jobs and projects: jobs or projects with tasks, assignments, milestones, time en
 
 Screens:
 - my work — overview — pattern: overview
-- portfolio — overview — has: `business.project.portfolio`
+- portfolio — overview — has: `universal.screen.recordTotals` over `business.project.project`
 - projects — list report — pattern: list report
 - project overview — overview — has: `business.project.projectOverview`
 - project — object page — has: `business.project.projectCard`
 - task board — kanban — has: `business.workEffort.taskBoard`
 - task — object page — has: `business.workEffort.taskCard`
 - tasks by list — task list — pattern: task list
-- Gantt — gantt — has: `business.workEffort.gantt`
+- Gantt — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - milestones — gantt — has: `business.project.milestoneTimeline`
 - workload — report — has: `business.workEffort.workloadChart`
-- risks — report — has: `business.project.riskMatrix`
+- risks — report — has: `universal.screen.recordChart` over `business.project.risk`
 - notes and files — activity — has: `universal.note.notesThread`
 - timesheet — transaction entry — has: `business.workEffort.timesheet`
 - timer — mobile task — has: `universal.composed.taskTimer`
@@ -302,7 +302,7 @@ signatures at each visit.
 Screens:
 - dispatch board — kanban — has: `business.shipment.dispatchBoard` (over shipments; needs visits)
 - schedule by crew — calendar — has: `universal.composed.resourceDay`
-- route map — map — has: `business.shipment.deliveryMap`
+- route map — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - visits — list report — pattern: list report
 - visit — object page — pattern: object page
 - today's visits — mobile task — pattern: mobile task
@@ -335,12 +335,12 @@ Helpdesk: support cases from mail and a web form, assignment, replies and intern
 base.
 
 Screens:
-- case queue — list report — has: `business.support.caseQueue`
+- case queue — list report — has: `universal.screen.recordTable` over `business.support.supportCase`
 - case — object page — has: `business.support.caseCard`
 - case thread with replies and notes — activity — has: `business.support.caseThread`
 - reply — form — has: `common.communication.composer`
-- SLA dashboard — overview — has: `business.support.slaDashboard`
-- feedback board — kanban — has: `business.support.feedbackBoard`
+- SLA dashboard — overview — has: `universal.screen.recordTotals` over `business.support.supportTotal`
+- feedback board — kanban — has: `universal.screen.recordBoard` over `business.support.feedback`
 - web form — form — has: `business.support.feedbackForm`
 - saved replies and macros — list report — pattern: list report
 - knowledge base home — card list — has: `universal.composed.helpCenter`
@@ -363,21 +363,21 @@ Agreements, documents and signatures: a document library with versions, agreemen
 renewals, and consents and waivers kept with the person.
 
 Screens:
-- document library — list report — has: `common.document.library`
+- document library — list report — has: `universal.screen.recordTable` over `common.document.document`
 - document — object page — has: `common.document.documentCard`
 - editor — document view — has: `common.document.editor`
 - reader — document view — has: `common.document.reader`
-- compare versions — document view — has: `common.document.compare`
+- compare versions — document view — has: `universal.screen.recordDetail` over `common.document.document`
 - upload — import — has: `common.media.uploader`
 - sharing — settings — has: `common.access.shareDialog`
 - templates — list report — pattern: list report
 - fill a template — form — has: `universal.composed.templateFill`
-- agreements — list report — has: `common.agreement.agreementsList`
+- agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - agreement terms — object page — has: `common.agreement.termTable`
 - send for signature (signers, order, fields) — wizard — has: `universal.composed.signatureRequest`
 - sign — document view — has: `common.agreement.signaturePanel`
 - signing status and audit log — activity — has: `universal.composed.signingStatus`
-- renewals — calendar — has: `common.agreement.renewalCalendar`
+- renewals — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 - obligations — task list — pattern: task list
 - consents and waivers per person — list report — pattern: list report
 - letter — document view — has: `universal.docs.letter`
@@ -396,7 +396,7 @@ Screens:
 - plans compared — card list — has: `business.subscription.planComparison`
 - plan — object page — has: `business.subscription.planCard`
 - sign up and pay — checkout — has: `universal.screen.bagAndCheckout`
-- subscriptions — list report — has: `business.subscription.subscriptionsList`
+- subscriptions — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - subscription — object page — pattern: object page
 - usage — analytical list — has: `business.subscription.usageChart`
 - plan change with proration preview — wizard — pattern: wizard
@@ -421,10 +421,10 @@ Marketing: segments, mail campaigns, sign-up forms, consent and unsubscribe, lan
 
 Screens:
 - marketing overview — overview — has: `universal.screen.dashboard`
-- campaigns — list report — has: `business.marketing.campaignsList`
-- campaign calendar — calendar — has: `business.marketing.campaignCalendar`
-- campaign results — report — has: `business.marketing.campaignResults`
-- segments — list report — has: `business.marketing.segments`
+- campaigns — list report — has: `universal.screen.recordTable` over `business.marketing.campaign`
+- campaign calendar — calendar — has: `universal.screen.recordCalendar` over `business.marketing.campaign`
+- campaign results — report — has: `universal.screen.recordChart` over `business.marketing.campaign`
+- segments — list report — has: `universal.screen.recordTable` over `business.marketing.segment`
 - segment builder — form — has: `universal.composed.segmentBuilder`
 - mail designer with phone and desktop preview — document view — has: `universal.composed.mailDesigner`
 - sign-up form builder — form — has: `universal.composed.signupFormBuilder`
@@ -445,11 +445,11 @@ Email and messaging: mailboxes, threads, composing, folders and labels, template
 
 Screens:
 - mail (folders, list, message) — master-detail — has: `universal.screen.threePane`
-- inbox — list report — has: `common.communication.inbox`
+- inbox — list report — has: `universal.screen.recordTable` over `common.communication.message`
 - thread — activity — has: `common.communication.threadView`
 - compose — form — has: `common.communication.composer`
 - text and chat messages — activity — has: `universal.composed.chatView`
-- contact timeline — activity — has: `common.communication.contactTimeline`
+- contact timeline — activity — has: `universal.screen.recordCalendar` over `common.communication.message`
 - contacts — list report — has: `common.party.directory`
 - folders and labels — hierarchy — has: `universal.hierarchy.tree`
 - search results — list report — pattern: list report
@@ -467,11 +467,11 @@ Assets and maintenance: the asset register, who has what, warranty and licence e
 orders.
 
 Screens:
-- asset register — list report — has: `common.asset.register`
+- asset register — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - asset — object page — pattern: object page
-- asset history — activity — has: `common.asset.assetHistory`
-- asset map — map — has: `common.asset.assetMap`
-- places — hierarchy — has: `common.place.placeTree`
+- asset history — activity — has: `universal.screen.recordTable` over `common.asset.assetEvent`
+- asset map — map — has: `universal.screen.recordMap` over `common.asset.asset`
+- places — hierarchy — has: `universal.screen.recordTree` over `common.place.place`
 - labels — document view — has: `common.asset.labelPrint`
 - check out and check in with acceptance — mobile task — has: `universal.composed.assetCheckout`
 - expiring warranties and licences — list report — pattern: list report

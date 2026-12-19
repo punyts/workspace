@@ -213,15 +213,22 @@ function readApps(text) {
         if (screen) {
             const [, name, type, status] = screen;
             const part = status.match(/has:\s*`?([A-Za-z0-9_.]+)`?/);
+            const over = status.match(/\bover\s*`([A-Za-z0-9_.]+)`/);
             app.screens.push({
                 name: plain(name), type: TYPE_ALIASES[plain(type).toLowerCase()] ?? plain(type).toLowerCase(),
-                status: part ? 'has' : /pattern/.test(status) ? 'pattern' : 'missing', part: part?.[1],
+                status: part ? 'has' : /pattern/.test(status) ? 'pattern' : 'missing', part: part?.[1], model: over?.[1],
                 gate: gate ? { trait: gate[2], hide: Boolean(gate[1]) } : undefined,
             });
         }
     }
     return apps;
 }
+
+/** The general screen patterns and drawn parts: each is configured by a model or records, so it is keyed with them */
+const GENERAL = new Set([
+    ...['Table', 'Cards', 'Calendar', 'Board', 'Detail', 'Totals', 'Map', 'Chart', 'Tree'].map((shape) => `universal.screen.record${shape}`),
+    ...['slotBoard', 'siteMarks', 'routeLine', 'paperForm', 'nestingSheet', 'fillLevels', 'bodySites', 'depthLog'].map((name) => `universal.composed.${name}`)
+]);
 
 /**
  * The models an app's Models line names: the library's in backticks, then after "missing" the new ones in italics or
@@ -436,7 +443,12 @@ function build() {
     };
     for (const app of appList) {
         for (const screen of app.screens) {
-            const key = screen.status === 'has' && screen.part ? `lib:${screen.part}` : `${app.code}:${camel(screen.name)}`;
+            // a general pattern or drawn part is one screen per model (or per screen name, with no model) it is used over
+            const first = screen.status === 'has' && screen.part
+                ? (GENERAL.has(screen.part) ? `lib:${screen.part}:${screen.model ?? `${app.code}:${camel(screen.name)}`}` : `lib:${screen.part}`)
+                : `${app.code}:${camel(screen.name)}`;
+            // the same general pattern over the same model twice in one app (a week and a month calendar) is two screens
+            const key = GENERAL.has(screen.part) && screens.get(first)?.uses.has(app.code) ? `${first}:${camel(screen.name)}` : first;
             if (!screens.has(key)) {
                 const used = screen.status === 'has' && screen.part ? partComponents(screen.part) : undefined;
                 const status = screen.status === 'has' && !used ? 'missing' : screen.status;
@@ -638,7 +650,9 @@ function build() {
     writeFileSync(out, `${JSON.stringify(catalog, null, 1)}\n`);
     const status = { has: 0, pattern: 0, missing: 0 };
     for (const s of screenRecords) status[s.status]++;
-    console.log(JSON.stringify({ counts: catalog.counts, heights, screens: status,
+    const general = new Set(screenRecords.filter((s) => GENERAL.has(s.part)).map((s) => s.part));
+    const onGeneral = screenRecords.filter((s) => GENERAL.has(s.part)).length;
+    console.log(JSON.stringify({ counts: catalog.counts, heights, screens: { ...status, onGeneral, generalParts: general.size },
         newComponents: componentRecords.filter((c) => c.line1.startsWith('new')).length,
         models: { library: modelList.filter((m) => m.library).length, new: modelList.filter((m) => !m.library).length } }));
 }

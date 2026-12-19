@@ -1,9 +1,9 @@
 # General screens configured per model
 
-Status: designed (2026-12-18); nothing built.
+Status: built (2026-12-18).
 
 Asked for on 2026-12-18: "Do a complete review of screens and see if we can abstract it to something more general and
-then use config to have it match more than one business?" Then: "Design doc first".
+then use config to have it match more than one business?" Then: "Design doc first", then "Build it".
 
 ## What the review found
 
@@ -59,46 +59,61 @@ part each; the other eight families, about 200 parts, can be drawn from records.
 
 ### General screen patterns
 
-Nine screen patterns replace the per-model patterns of the shapes above: `recordTable`, `recordCards`,
-`recordCalendar`, `recordBoard`, `recordDetail`, `recordTotals` (totals with a chart, table, board or cards below),
-`recordMap`, `recordChart` and `recordTree`. Each takes the dataset as a `path` param, as patterns do now, and the
-field names as params instead of having them written into the tree.
+Nine screen patterns, `universal.screen.<name>`, replace the per-model patterns of the shapes above: `recordTable`,
+`recordCards`, `recordCalendar`, `recordBoard`, `recordDetail`, `recordTotals` (figures above a chart and a table),
+`recordMap`, `recordChart` and `recordTree`. Each takes the dataset as a `path` param, as patterns do, and the field
+names as params instead of having them written into the tree.
 
-Pattern params gain two types (`PATTERN_PARAM_TYPES` in `stateui-app/src/core/blueprint/types.ts`):
+Pattern params gain three types (`PATTERN_PARAM_TYPES` in `stateui-app/src/core/blueprint/types.ts`), each naming
+with `of` the param it reads its model from:
 
-- `field`: one field name of the model of the dataset a named `path` param binds. It is written at its paths as a
-  string, such as a calendar's `startField` or a board's `columnField`.
-- `fields`: an ordered list of field names of that model. It is written as the table's columns, the card's lines or
-  the detail's terms, each labelled from the model's field labels.
+- `field`: one field name of the model a `path` param binds, written at its paths as a string (a calendar's
+  `startField`, a board's `columnField`) and at its `rows` as the row link `$row.<field>` (a card's title). `pick`
+  says which field the model gives when it is left out: `label` (a `name`, `title`, `number`, `code` or `label`
+  field, else the first required text), `text`, `date`, `end` (a date named with end, until, due or out), `code`
+  (`status` first), `number` or `parent`.
+- `fields`: an ordered list of field names of that model, at most `count` of them when taken from the model (the
+  label field first, then the shown types; with `pick: "number"` only number fields). With `each` it is written as
+  an object keyed by field, each entry the `each` object with `{field}` and `{label}` replaced and a value
+  `"{options}"` replaced by a code field's codes as `{ code: { _label } }` (dropped for any other field): a table's
+  columns, a card's terms, a chart's series.
+- `codes`: the codes of a `field` param's code field, in the order of its reference, written with `each` as an object
+  keyed by code with `{code}` and `{label}`: a board's columns.
 
-`ui_screen_create` checks both against the bound model and fills any left out from the model: the title field from
-the model's label field, a board's column field and columns from the field with a status code set (its codes in
-order, titled from the code labels), a calendar's start and end from the model's first date fields. A business's
-screen becomes a general pattern plus its model, usually with no other params, and the AI's choice is the screen type
-and the dataset.
+`applyPattern` takes the models as `(path) => PatternModel`. statenet's `patternModels` builds them from the app's
+`uses.data`: each binding's dataset, its model with any base model merged (`extendedModel`), and each code field's
+reference values as codes and labels. `ui_screen_create` and `ui_app_create` pass them, so a name the model does not
+have is refused (`SUI-PATTERN-PARAM`) and one left out is filled from the model. A business's screen is a general
+pattern plus its dataset, usually with no other params.
 
-The 159 one-shape patterns stay. A per-model pattern of one of those shapes is removed when its general pattern
-is built, and the library scripts' helpers (`tableScreen` and its peers) call the general patterns.
+A per-model pattern was removed when its tree held only what its general pattern makes from a model: 290 of 541
+(131 tables, 35 calendars, 35 boards, 27 totals, 20 card grids, 19 maps, 9 charts, 9 trees and 5 details). The 251 that
+stay have handlers, grouping, column totals, fixed records or a shape of their own. Twelve subjects lost every screen
+and with it their preview screen.
 
 ### General drawn parts
 
-Eight composed parts replace the drawing families: `slotBoard` (from `spotMap` and `floorPlan`), `siteMarks`,
-`routeLine`, `paperForm`, `nestingSheet`, `fillLevels`, `bodySites` and `depthLog`. Each draws its shapes with
-`drawRepeat` from records of one fixed shape, which its `exposes` states. For example `slotBoard` takes
-`{ id, name, x, y, w, h, group, occupant, status, note }`, and the slot's tone comes from `status` through a lookup
-table, not a colour in the record. A fixed backdrop, such as the outline of a lot, a roof or a body, is its own
-exposed path. The part's default records are one neutral example, not a business's.
-
-A business uses the part with its own dataset of slots, marks, stops or pieces: a kennel's runs, a marina's
-moorings and a cemetery's plots are each a `slotBoard` over their records. A family's existing parts are removed when
-its general part is built, and the screens that named them name the general part.
+Eight composed parts, `universal.composed.<name>`, replace 131 parts of the drawing families: `slotBoard` (51, with
+`spotMap`), `siteMarks` (30), `routeLine` (19), `paperForm` (9), `nestingSheet` (9), `fillLevels` (5), `bodySites`
+(5) and `depthLog` (3). Each draws its shapes with `drawRepeat` from records of one fixed shape, which its `exposes`
+states; a row is a `drawGroup` moved to the record's `x` and `y` with its shape and texts inside. `slotBoard` takes
+`{ id, name, x, y, w, h, group, occupant, status, note, tone }`. `tone` is a theme colour token a rule writes from
+`status` through the app's lookup table; records are kept by status. A fixed backdrop, such as the outline of a lot or
+a body, is its own exposed path, and the default records are one neutral example. Family members that are drawings of
+one object to scale (`boothPlan`, `stairSection`, `kitchenLayout`) stay, as do `floorPlan` and the dimensioned
+drawings.
 
 ### The catalog
 
-`bin/catalog.mjs` keys a screen by its general pattern or part and its model, so two businesses' calendars of their
-own models count as two uses of one screen, not two screens. A sector file's screen line names the general pattern
-(`pattern: recordBoard`) as it names a part now (`has: slotBoard`). The counts then show how many screens are general,
-how many are one-shape patterns, and how many are new.
+`bin/catalog.mjs` reads a screen line's `` over `model` `` and keys a screen on a general pattern or part by the part
+and the model (or the screen's name with no model, and the name again when one app uses the same part over the same
+model twice). A sector line reads `` has: `universal.screen.recordBoard` over `industry.realEstate.property.unit` `` or
+`` has: `universal.composed.slotBoard` ``. The build prints `onGeneral`, the screens on general parts, and
+`generalParts`.
+
+After the move the catalog holds 7,835 screens (7,554 before; a general part is counted once per model): 1,093 on
+library parts, 576 of them on the 17 general parts, 6,742 to build from a new pattern and none missing. 1,652 sector
+lines name a general part.
 
 ## Rules and Constraints
 
@@ -125,3 +140,18 @@ how many are one-shape patterns, and how many are new.
 The local `stateui-mcp/data` store also holds 275 stale 1.0.0 copies of library patterns under dashed names
 (`business--invoice--aging-chart`); no source writes them and git does not track the store, so it is cleared when it
 is next rebuilt.
+
+## As built
+
+- stateui-app: `src/core/blueprint/types.ts` (`field`, `fields`, `codes`, `PATTERN_FIELD_PICKS`, `PatternModel`; the
+  param keys `of`, `pick`, `rows`, `count`, `each`), `src/core/convention/patterns.ts` (the reader's checks,
+  `applyPattern` with models). Tests: `src/core/convention/patterns.test.ts` ("applyPattern with a model", "readPattern
+  with model params", "applyPattern rows and options").
+- statenet: `src/stateui/application/partAppCheck.ts` (`patternModels`, `treeOf` with models),
+  `use-cases/CreateScreen.ts`, `use-cases/CreateApp.ts`, the tool texts in `infrastructure/mcp/partAppTools.ts` and
+  `patternTools.ts`; the library seed in `seed/4`. Test: `partAppCheck.test.ts` ("patternModels").
+- stateui-mcp: `scripts/library/screens/record*.pattern.json` (the nine patterns),
+  `scripts/library/composed/{slotBoard,siteMarks,routeLine,paperForm,nestingSheet,fillLevels,bodySites,depthLog}.composed.json`;
+  the per-model patterns removed from the bundle scripts and the family parts' files deleted.
+- statenet-server: `src/server/blocksRoutes.test.ts` asks for `universal.screen.recordTable`.
+- workspace: `bin/catalog.mjs`, the `docs/research/catalog-sectors-*.md` screen lines and `catalog.json`.

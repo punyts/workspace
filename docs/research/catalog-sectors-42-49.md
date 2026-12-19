@@ -435,7 +435,7 @@ groceryStore, florist, convenienceStore (food service), `groceryCoop`.
 
 Screens:
 - department overview — overview — pattern: overview
-- scale items — list report — has: `business.product.productList`
+- scale items — list report — has: `universal.screen.recordTable` over `business.product.product`
 - price and date labels — document view — has: `common.asset.labelPrint` (needs a product label variant)
 - production plan — transaction entry — pattern: transaction entry
 - shrink and waste entry — mobile task — pattern: mobile task
@@ -455,7 +455,7 @@ Screens:
 - tanks — overview — pattern: overview
 - tank reading — mobile task — pattern: mobile task
 - fuel deliveries — list report — pattern: list report
-- price change — transaction entry — has: `business.pricing.priceListGrid`
+- price change — transaction entry — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - wetstock reconciliation — reconciliation — pattern: reconciliation
 - variance by day — analytical list — pattern: analytical list
 
@@ -550,7 +550,7 @@ a signature on arrival, and blister packs and cycle fills for long-term care fac
 pharmacy.
 - request a refill — create and edit form — pattern: create and edit form
 - auto-refill enrolment — settings — pattern: settings
-- deliveries on a route — map — has: `business.shipment.deliveryMap`
+- deliveries on a route — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - signature on delivery — mobile task — pattern: mobile task
 - care home cycle fills and blister packs — kanban — pattern: kanban
 - care home billing — list report — pattern: list report
@@ -589,7 +589,7 @@ Screens:
 - consignors — list report — has: `common.party.directory`
 - consignment intake — transaction entry — pattern: transaction entry
 - markdown schedule — create and edit form — has: `business.pricing.promotionEditor`
-- payout run — wizard — has: `business.payment.payoutSchedule`
+- payout run — wizard — has: `universal.screen.recordTotals` over `business.payment.payout`
 - police report export — import and mapping — has: `universal.collection.importExport`
 
 Models: `common.party.party`, `business.payment.payout`, `business.product.product`; missing *purchaseFromPublic*,
@@ -623,9 +623,9 @@ Screens:
 - vehicle selector — create and edit form — has: `universal.collection.form`
 - parts found — card list — has: `business.product.catalogGrid`
 - part with fitment — object page — has: `business.product.productPage`
-- stock by location — list report — has: `business.inventory.stockList`
-- supplier prices — list report — has: `business.procurement.quoteComparison`
-- cores — list report — has: `business.inventory.movementLedger`
+- stock by location — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- supplier prices — list report — has: `universal.screen.recordChart` over `business.procurement.quote`
+- cores — list report — has: `universal.screen.recordTable` over `business.inventory.movement`
 
 Models: `business.product.product`, `business.procurement.supplierProduct`; missing *vehicleApplication* (fitment),
 *interchange*, *coreCharge*, *customerVehicle* (the `industry.automotive` vehicle of businesses.md).
@@ -652,9 +652,9 @@ and reimbursement claims for lost stock. Users: onlineStore, clothingBoutique, t
 consumerGoodsWholesaler, warehouse3pl (client channels), retailShop as an option, `apparelMaker`, `smallBatchMaker`, `pawnShop`, `mapleHoneyProducer`.
 
 Screens:
-- listings — list report — has: `business.product.productList`
+- listings — list report — has: `universal.screen.recordTable` over `business.product.product`
 - listing per channel — object page — pattern: object page
-- channel connections — list report — has: `industry.software.connection.connectionList`
+- channel connections — list report — has: `universal.screen.recordTable` over `industry.software.connection.connection`
 - marketplace orders — kanban — has: `business.order.ordersBoard`
 - settlement — reconciliation — pattern: reconciliation
 - sales by channel — analytical list — pattern: analytical list
@@ -740,7 +740,7 @@ theoretical and actual weights, prices built from base plus extras for grade, si
 mill and alloy surcharges, and quotes that hold for days. Users: steelServiceCenter.
 - metal items (grade, shape, size, weight per foot) — list report — pattern: list report
 - order line in pieces, feet and weight — transaction entry — pattern: transaction entry
-- base prices and extras — list report — has: `business.pricing.priceListGrid`
+- base prices and extras — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - monthly mill and alloy surcharges — list report — pattern: list report
 - quotes with a hold date — list report — pattern: list report
 - theoretical against actual weight — report — pattern: report
@@ -754,7 +754,7 @@ schedule, nesting parts on plate, remnants with their sizes so drops get sold, a
 Users: steelServiceCenter.
 - processing work orders — kanban — pattern: kanban
 - machine schedule — gantt — has: `universal.composed.ganttChart`
-- nest parts on plate — drawing — has: `universal.composed.nestParts`
+- nest parts on plate — drawing — has: `universal.composed.nestingSheet`
 - remnants by size — list report — pattern: list report
 - processing charges — list report — pattern: list report
 - cut list at the saw — mobile task — pattern: mobile task
@@ -768,7 +768,7 @@ for each heat sent with the order, cert packets, and country of melt for Buy Ame
 steelServiceCenter.
 - heats — list report — pattern: list report
 - heat trace from receipt to shipment — tree — has: `universal.composed.lotTrace`
-- mill test reports — library — has: `common.document.library`
+- mill test reports — library — has: `universal.screen.recordTable` over `common.document.document`
 - cert packet for an order — document view — pattern: document view
 - country of melt by heat — report — pattern: report
 
@@ -794,7 +794,7 @@ tickets, will-call pickups from the yard, and how a load is unloaded at the jobs
 - bill of lading with weights — document view — pattern: document view
 - scale tickets — list report — pattern: list report
 - will-call pickups — worklist — pattern: worklist
-- deliveries on a map — map — has: `business.shipment.deliveryMap`
+- deliveries on a map — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 
 Models: `business.shipment`; missing *flatbedLoad*, *bundleTag*, *billOfLading*, *scaleTicket*, *unloadMethod*.
 
@@ -808,7 +808,7 @@ Screens:
 - order entry — transaction entry — pattern: transaction entry
 - orders by status — kanban — has: `business.order.ordersBoard`
 - customer account — object page — has: `business.customerRelationship.customerOverview`
-- customer prices — list report — has: `business.pricing.priceListGrid`
+- customer prices — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - credit holds — worklist — has: `universal.rule.approvalInbox`
 - quotes — list report — pattern: list report
 - backorders — list report — pattern: list report
@@ -829,12 +829,12 @@ onlineStore (larger), beerWineDistributor, chemicalDistributor, `importExportTra
 Screens:
 - receiving — mobile task — pattern: mobile task
 - warehouse floor — map view — has: `business.inventory.warehouseFloor`
-- locations and bins — hierarchy view — has: `common.place.placeTree`
+- locations and bins — hierarchy view — has: `universal.screen.recordTree` over `common.place.place`
 - pick and pack — list report — has: `business.shipment.pickPackList`
 - pick by scan — mobile task — pattern: mobile task
-- cycle count — reconciliation — has: `business.inventory.countSheet`
-- stock — list report — has: `business.inventory.stockList`
-- movements — list report — has: `business.inventory.movementLedger`
+- cycle count — reconciliation — has: `universal.screen.recordTable` over `business.inventory.stockCount`
+- stock — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- movements — list report — has: `universal.screen.recordTable` over `business.inventory.movement`
 - dock appointments — calendar — pattern: calendar
 - client charges — list report — has: `business.invoice.invoicesList`
 
@@ -851,12 +851,12 @@ staff; this one is receivable from principals.
 
 Screens:
 - principals — list report — has: `common.party.directory`
-- agreements — list report — has: `common.agreement.agreementsList`
+- agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - booked orders — kanban — has: `business.order.ordersBoard`
 - statement import — import and mapping — has: `universal.collection.importExport`
 - expected against paid — reconciliation — pattern: reconciliation
-- sub-rep payouts — list report — has: `business.payment.payoutSchedule`
-- territories — map view — has: `common.place.placeMap`
+- sub-rep payouts — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
+- territories — map view — has: `universal.screen.recordMap` over `common.place.place`
 
 Models: `common.agreement.agreement`, `agreementTerm`, `business.order.order`, `business.payment.payout`; missing
 *commissionRate*, *commissionStatement*, *commissionLine*, *territory*.
@@ -888,13 +888,13 @@ fixed routes; `+emsRun` reuses the same board.
 
 Screens:
 - dispatch board — kanban — has: `business.shipment.dispatchBoard`
-- live map — map view — has: `business.shipment.deliveryMap`
+- live map — map view — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - jobs on a map with a list — map view — pattern: map
 - job — object page — pattern: object page
 - driver's run — mobile task — pattern: mobile task
 - proof of delivery — mobile task — pattern: mobile task (needs the signature component)
 - customer tracking — activity view — has: `business.shipment.tracking`
-- vehicles — kanban — has: `industry.travel.carrier.fleetBoard`
+- vehicles — kanban — has: `universal.screen.recordBoard` over `industry.travel.carrier.vehicle`
 
 Models: `business.shipment.shipment`, `routeSegment`, `package`, `industry.travel.carrier.vehicle`,
 `common.asset.asset`; missing *deliveryJob*, *stop*, *proofOfDelivery*, *driverStatusEvent*, *vehicleLocation*.
@@ -906,9 +906,9 @@ billing per route. Users: schoolBusContractor; NEMT and employee shuttles belong
 
 Screens:
 - routes — list report — pattern: list report
-- route map — map view — has: `industry.travel.route.routeMap`
+- route map — map view — has: `universal.screen.recordMap` over `industry.travel.route.route`
 - stops on a map with a list — map view — pattern: map
-- departures — list report — has: `industry.travel.route.departuresBoard`
+- departures — list report — has: `universal.screen.recordTable` over `industry.travel.route.scheduledDeparture`
 - riders — list report — has: `industry.education.enrolment.roster`
 - ridership — mobile task — has: `industry.education.enrolment.takeAttendance`
 - route sheet — document view — has: `universal.docs.report`
@@ -927,7 +927,7 @@ Screens:
 - load — object page — pattern: object page
 - load entry — transaction entry — pattern: transaction entry
 - rate confirmation — document view — has: `common.agreement.signaturePanel`
-- load documents — card list — has: `common.document.library`
+- load documents — card list — has: `universal.screen.recordTable` over `common.document.document`
 - freight invoices — list report — has: `business.invoice.invoicesList`
 - receivables aging — report — has: `business.invoice.agingChart`
 - settlement statement — document view — has: `business.payroll.payslipView` (fits the shape; needs its own model)
@@ -945,7 +945,7 @@ service left, empty miles, the trailer pool, dock appointments, detention time f
 calls with ETAs to customers. Users: truckingCompany.
 - plan a trip (truck, trailer, driver, stops) — gantt — pattern: list report
 - drivers available with hours left — list report — pattern: list report
-- trailer pool and locations — map — has: `business.shipment.deliveryMap`
+- trailer pool and locations — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - dock appointments — calendar — pattern: calendar
 - detention time by stop — worklist — pattern: worklist
 - check calls and ETAs — activity view — pattern: activity view
@@ -995,7 +995,7 @@ Models: missing *csaScore*, *accident*, *dataQsChallenge*, *safetyEvent*, *coach
 Winning freight: contract rates by customer and lane, bid responses to shipper RFPs, trucks posted and loads searched
 on load boards, EDI tenders and status messages (204, 214, 210), and a customer portal for tracking and documents.
 Users: truckingCompany, freightBroker.
-- contract rates by lane — list report — has: `business.pricing.priceListGrid`
+- contract rates by lane — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - RFP bid responses — list report — pattern: list report
 - load board posts and searches — worklist — pattern: worklist
 - EDI tenders to accept — worklist — has: `universal.rule.approvalInbox`
@@ -1027,13 +1027,13 @@ Air charter uses `+flightOps`.
 
 Screens:
 - driver file — object page — pattern: object page
-- expiring credentials — calendar — has: `industry.publicSector.license.renewalCalendar`
+- expiring credentials — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - vehicle inspection — mobile task — pattern: mobile task
-- defects to repair — kanban — has: `industry.realEstate.maintenance.requestBoard`
+- defects to repair — kanban — has: `universal.screen.recordBoard` over `industry.realEstate.maintenance.maintenanceRequest`
 - hours of service violations — worklist — pattern: worklist
 - IFTA quarter — report — pattern: report
-- vehicles — list report — has: `common.asset.register`
-- maintenance history — activity view — has: `common.asset.assetHistory`
+- vehicles — list report — has: `universal.screen.recordTable` over `common.asset.asset`
+- maintenance history — activity view — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 
 Models: `common.asset.asset`, `assetEvent`, `business.humanResources.employee`, `industry.travel.carrier.vehicle`,
 *`common.compliance`* (credential, planned); missing *driverQualificationFile*, *medicalCertificate* (health,
@@ -1049,10 +1049,10 @@ Screens:
 - survey — mobile task — pattern: mobile task
 - room inventory — transaction entry — pattern: transaction entry
 - estimate — document view — has: `business.invoice.printableInvoice`
-- moves — calendar — has: `common.event.eventCalendar`
-- crews — gantt — has: `industry.professionalServices.utilization.staffingTimeline`
-- storage vaults — map view — has: `common.place.floorPlan`
-- claims — kanban — has: `business.support.caseQueue`
+- moves — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- crews — gantt — has: `universal.screen.recordCalendar` over `industry.professionalServices.utilization.staffingAssignment`
+- storage vaults — map view — has: `universal.screen.recordCards` over `common.place.place`
+- claims — kanban — has: `universal.screen.recordTable` over `business.support.supportCase`
 
 Models: `common.agreement.agreement`, `business.invoice.invoice`, `common.place.place`, `business.support.supportCase`;
 missing *moveJob*, *moveSurvey*, *moveInventoryItem*, *estimate*, *billOfLading* (shared with `+loadManagement`),
@@ -1064,8 +1064,8 @@ vehicle leases, account billing for corporate and medical accounts, permits. Use
 
 Screens:
 - call taking — booking — has: `industry.travel.reservation.bookTrip`
-- live map — map view — has: `business.shipment.deliveryMap`
-- rides by status — kanban — has: `industry.travel.reservation.bookingBoard`
+- live map — map view — has: `universal.screen.recordMap` over `business.shipment.shipment`
+- rides by status — kanban — has: `universal.screen.recordBoard` over `industry.travel.reservation.booking`
 - driver's ride — mobile task — pattern: mobile task
 - shift sheets — list report — pattern: list report
 - driver leases — list report — pattern: list report
@@ -1083,10 +1083,10 @@ airCharter, taxiFleet (booked rides), `schoolBusContractor` (field trips and ath
 Screens:
 - quote builder — transaction entry — pattern: transaction entry
 - trip — object page — has: `industry.travel.reservation.trip`
-- trips — calendar — has: `industry.hospitality.reservation.reservationCalendar`
-- vehicle availability — gantt — has: `business.workEffort.gantt`
+- trips — calendar — has: `universal.screen.recordCalendar` over `industry.hospitality.reservation.reservation`
+- vehicle availability — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - manifests — list report — has: `industry.travel.reservation.bookingList`
-- fleet — kanban — has: `industry.travel.carrier.fleetBoard`
+- fleet — kanban — has: `universal.screen.recordBoard` over `industry.travel.carrier.vehicle`
 - contract — document view — has: `common.agreement.signaturePanel`
 
 Models: `industry.travel.reservation.booking`, `passenger`, `segment`, `industry.travel.carrier.vehicle`,
@@ -1098,7 +1098,7 @@ Impounded and stored vehicles: intake with photos, daily storage fees, notices t
 against identity and payment, lien sale. Users: towingCompany.
 
 Screens:
-- lot — map view — has: `common.place.floorPlan`
+- lot — map view — has: `universal.screen.recordCards` over `common.place.place`
 - vehicles held — list report — pattern: list report
 - intake — mobile task — pattern: mobile task
 - release — wizard — has: `universal.composed.wizard`
@@ -1113,13 +1113,13 @@ Slips and dry storage spaces by size, seasonal and transient rentals, contracts 
 readings, launch requests, liveaboards, waitlist. Users: marina.
 
 Screens:
-- slips — kanban — has: `industry.realEstate.property.unitBoard`
-- dock map — map view — has: `common.place.floorPlan`
-- contracts — list report — has: `industry.realEstate.lease.leaseList`
-- rent schedule — calendar — has: `industry.realEstate.lease.rentCalendar`
+- slips — kanban — has: `universal.screen.recordBoard` over `industry.realEstate.property.unit`
+- dock map — map view — has: `universal.screen.recordCards` over `common.place.place`
+- contracts — list report — has: `universal.screen.recordTable` over `industry.realEstate.lease.lease`
+- rent schedule — calendar — has: `universal.screen.recordCalendar` over `industry.realEstate.lease.rentCharge`
 - transient booking — booking — has: `universal.screen.booking`
 - launch requests — kanban — has: `business.workEffort.taskBoard`
-- waitlist — list report — has: `industry.software.betaProgram.waitlistList`
+- waitlist — list report — has: `universal.screen.recordTable` over `industry.software.betaProgram.waitlistEntry`
 - meter readings — mobile task — pattern: mobile task
 
 Models: `industry.realEstate.lease.lease`, `rentCharge`, `tenant`, `industry.realEstate.property.unit`,
@@ -1132,13 +1132,13 @@ hours, cycles and date, squawks, passenger manifests and weights, FBO fuel sales
 Users: airCharter.
 
 Screens:
-- aircraft — kanban — has: `industry.travel.carrier.fleetBoard`
-- trip schedule — gantt — has: `business.workEffort.gantt`
+- aircraft — kanban — has: `universal.screen.recordBoard` over `industry.travel.carrier.vehicle`
+- trip schedule — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - crew duty — analytical list — pattern: analytical list
 - flight release — wizard — has: `universal.composed.wizard`
 - maintenance due — worklist — pattern: worklist
-- aircraft log — activity view — has: `common.asset.assetHistory`
-- squawks — kanban — has: `industry.manufacturing.qualityInspection.nonconformanceBoard`
+- aircraft log — activity view — has: `universal.screen.recordTable` over `common.asset.assetEvent`
+- squawks — kanban — has: `universal.screen.recordBoard` over `industry.manufacturing.qualityInspection.nonconformance`
 
 Models: `industry.travel.carrier.vehicle`, `common.asset.asset`, `assetEvent`, `industry.travel.reservation.booking`;
 missing *aircraft* (a vehicle subtype), *flightLeg*, *crewDutyPeriod*, *maintenanceItem* (interval by hours, cycles or
@@ -1152,11 +1152,11 @@ tank leases and safety checks. Users: fuelDealer.
 Screens:
 - tank customers — list report — pattern: list report
 - deliveries due — worklist — pattern: worklist
-- delivery map — map view — has: `business.shipment.deliveryMap`
+- delivery map — map view — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - delivery ticket — mobile task — pattern: mobile task
-- budget plans — list report — has: `business.subscription.subscriptionsList`
+- budget plans — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - tank levels — analytical list — pattern: analytical list
-- safety checks — list report — has: `industry.construction.inspection.inspectionList`
+- safety checks — list report — has: `universal.screen.recordTable` over `industry.construction.inspection.siteInspection`
 
 Models: `common.asset.asset`, `business.subscription.subscription`, `business.shipment.shipment`; missing
 *customerTank*, *degreeDayReading*, *deliveryTicket*, *pricePlan*, *tankLease*, *safetyCheck*.
@@ -1168,13 +1168,13 @@ hardwareStore, lumberYard, sportingGoods, marina; equipment rental (sector 53) w
 `autoPartsStore` (loaner tools), `skiResort`, `climbingGym`, `boatCharter`, `outfitter`.
 
 Screens:
-- availability — gantt — has: `business.workEffort.gantt`
-- rental items — list report — has: `common.asset.register`
+- availability — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
+- rental items — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - check-out — point of sale register — pattern: register
 - check-in — mobile task — pattern: mobile task
 - contract — document view — has: `common.agreement.signaturePanel`
 - reservations — booking — has: `universal.screen.booking`
-- maintenance — activity view — has: `common.asset.assetHistory`
+- maintenance — activity view — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 
 Models: `common.asset.asset`, `assetEvent`, `common.agreement.agreement`, `business.payment.payment`; missing
 *rentalItem* (an asset role), *rentalReservation*, *rentalContract*, *conditionReport*, *damageCharge*, *depositHold*.
@@ -1183,9 +1183,9 @@ Models: `common.asset.asset`, `assetEvent`, `common.agreement.agreement`, `busin
 Keeps a reseller's recurring revenue: the warranties, support contracts and software licences sold with each
 customer's equipment, their renewal dates and quotes, and the deal registrations it holds with vendors. Users:
 `itReseller`, `itServicesMsp`.
-- renewal calendar — calendar — has: `common.agreement.renewalCalendar`
-- contracts and licences — list report — has: `common.agreement.agreementsList`
-- customer equipment — list report — has: `common.asset.register`
+- renewal calendar — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
+- contracts and licences — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- customer equipment — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - renewal quotes — worklist — pattern: worklist
 - deal registrations — list report — pattern: list report
 - vendor programs — list report — pattern: list report
@@ -1201,7 +1201,7 @@ space, the passenger manifest, crew on each sailing and vessel inspections. User
 - sailing load — overview — pattern: overview
 - passenger manifest — list report — pattern: list report
 - crew assignments — list report — pattern: list report
-- vessels and inspections — list report — has: `common.asset.register`
+- vessels and inspections — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 
 Models: `travel.carrier`, `travel.reservation`, `travel.fare`, `common.asset`; missing *sailing*, *vesselDeck*,
 *passengerManifest*, *crewCredential*, *vesselInspection*.
@@ -1212,7 +1212,7 @@ Sells to contractors on account: material lists priced from plans, job accounts,
 - job accounts — list report — pattern: list report
 - special orders — kanban — has: `business.order.ordersBoard`
 - delivery tickets — list report — has: `business.shipment.pickPackList`
-- yard deliveries — map — has: `business.shipment.deliveryMap`
+- yard deliveries — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 
 Models: `business.order`, `business.pricing`, `business.shipment`; missing *jobAccount*, *takeoff*, *specialOrder*,
 *deliveryTicket*.
@@ -1252,7 +1252,7 @@ submittal packages for specified products, materials released against the job or
 shipped against the quote. Users: `lumberYard`, `buildingMaterialsDistributor`.
 - projects and bidders — list report — pattern: list report
 - project quote with price protection — transaction entry — pattern: transaction entry
-- submittal package — document view — has: `common.document.library`
+- submittal package — document view — has: `universal.screen.recordTable` over `common.document.document`
 - phased releases against the job order — worklist — pattern: worklist
 - shipped to date against the quote — report — pattern: report
 
@@ -1265,7 +1265,7 @@ erosion, vendor and manufacturer rebate claims, and buying group programs. Users
 `buildingMaterialsDistributor`.
 - market price updates — transaction entry — pattern: transaction entry
 - open quotes to reprice — worklist — pattern: worklist
-- prices by tier and job — list report — has: `business.pricing.priceListGrid`
+- prices by tier and job — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - margin erosion — report — pattern: report
 - rebate claims — list report — pattern: list report
 - buying group programs — list report — pattern: list report
@@ -1287,7 +1287,7 @@ Models: `manufacturing.productionRun`; missing *fabOrder*, *trussDesign*, *doorO
 Runs home medical equipment for patients: prescriptions and certificates of need, rentals billed month by month, deliveries and setup, equipment service and returns. Users: `dmeSupplier`.
 - patient orders — worklist — pattern: worklist
 - rentals by patient — list report — pattern: list report
-- equipment — list report — has: `common.asset.register`
+- equipment — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - deliveries and setups — calendar — pattern: calendar
 - monthly rental billing — list report — pattern: list report
 - service history — object page — pattern: objectPage (history from `common.asset.assetHistory`)
@@ -1300,8 +1300,8 @@ Runs an airport services desk: arrivals by tail number, fuel orders, ramp servic
 - arrivals and departures — list report — pattern: list report
 - fuel orders — kanban — has: `universal.composed.fuelOrders`
 - ramp services — task list — has: `business.workEffort.taskBoard`
-- hangars and tie-downs — list report — has: `common.place.floorPlan`
-- leases — list report — has: `common.agreement.agreementsList`
+- hangars and tie-downs — list report — has: `universal.screen.recordCards` over `common.place.place`
+- leases — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - fuel stock — overview — has: `business.inventory.stockTile`
 
 Models: `common.asset`, `common.place`, `common.agreement`, `business.inventory`; missing *aircraft*, *fuelOrder*,
@@ -1341,7 +1341,7 @@ write-offs with a reason, shrink by department against its target, theft inciden
 items to lock up or move. Users: `retailShop`, `clothingBoutique`, `hardwareStore`, `liquorStore`, `convenienceStore`,
 `furnitureStore`, `groceryStore`, `gardenCenter`, `petStore`, `musicStore`, `firearmsDealer`, `autoPartsStore`,
 `electronicsStore`, `jewelryStore`, `sportingGoods`, `groceryCoop`.
-- cycle count by section — mobile task — has: `business.inventory.countSheet`
+- cycle count by section — mobile task — has: `universal.screen.recordTable` over `business.inventory.stockCount`
 - write-off with a reason — transaction entry — pattern: transaction entry
 - shrink by department against target — analytical list — pattern: analytical list
 - theft incident report with photos — create and edit form — pattern: create and edit form
@@ -1392,7 +1392,7 @@ cashier, the safe count and the bank deposit, and voids, no-sales and refunds by
 - open and close a till — mobile task — pattern: mobile task
 - safe drops in a shift — transaction entry — pattern: transaction entry
 - over and short by cashier — analytical list — pattern: analytical list
-- bank deposits against the bank — report — has: `business.accounting.bankReconciliation`
+- bank deposits against the bank — report — has: `universal.screen.recordTable` over `business.accounting.bankStatementLine`
 - voids, no-sales and refunds to review — worklist — pattern: worklist
 
 Models: `retail.pointOfSale`, `business.payment`; missing *tillCount*, *safeDrop*, *bankDeposit*, *registerException*.
@@ -1406,7 +1406,7 @@ discontinued items. Users: `hardwareStore`, `liquorStore`, `convenienceStore`, `
 - shelf tags to print — document view — has: `common.asset.labelPrint`
 - holes and out-of-stocks on a store walk — mobile task — pattern: mobile task
 - end caps and vendor displays — calendar — pattern: calendar
-- new and discontinued items — list report — has: `business.product.productList`
+- new and discontinued items — list report — has: `universal.screen.recordTable` over `business.product.product`
 
 Models: `business.product`, `common.place`; missing *planogram*, *fixture*, *resetTask*, *shelfTag*,
 *endCapAgreement*.
@@ -1417,7 +1417,7 @@ gardening workshops, adoption days and puppy classes, with tickets or RSVPs, cap
 made at each event. Users: `retailShop`, `clothingBoutique`, `liquorStore`, `gardenCenter`, `petStore`, `musicStore`
 (clinics and recitals), `bridalShop` (trunk shows), `jewelryStore` (trunk shows), `sportingGoods` (clinics and group
 rides).
-- in-store events — calendar — has: `common.event.eventCalendar`
+- in-store events — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - event with tickets or RSVPs — object page — pattern: object page
 - attendees and check-in — list report — pattern: list report
 - vendor partners and samples poured — list report — has: `common.party.directory`
@@ -1448,7 +1448,7 @@ program), `autoPartsStore` (commercial accounts of repair shops).
 - trade accounts — list report — has: `common.party.directory`
 - account with buyers and jobs — object page — pattern: object page
 - charges over limit or on hold — worklist — has: `universal.rule.approvalInbox`
-- trade price tiers — transaction entry — has: `business.pricing.priceListGrid`
+- trade price tiers — transaction entry — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - monthly statements — document view — has: `business.invoice.statement`
 - trade receivables by age — analytical list — has: `business.invoice.agingChart`
 
@@ -1464,7 +1464,7 @@ or the state. Users: `liquorStore`, `convenienceStore`, `groceryStore`, `hardwar
 - restricted items and their rules — list report — has: `universal.rule.decisionTableEditor`
 - ID check at the register — mobile task — has: `universal.composed.idCheck`
 - refusals and overrides — list report — pattern: list report
-- seller training and expiry — list report — has: `industry.publicSector.license.licenseList`
+- seller training and expiry — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - compliance checks and results — list report — pattern: list report
 - pesticide sales to licensed applicators — list report — pattern: list report
 
@@ -1475,11 +1475,11 @@ Models: `retail.pointOfSale`, `business.product`; missing *restrictedRule*, *age
 Money vendors pay a store back: manufacturer scan data programs for tobacco and drinks, buy-downs and temporary price
 reductions, co-op and warehouse rebates, frequent buyer reimbursements and display allowances, each claimed and tracked
 until paid. Users: `convenienceStore`, `groceryStore`, `liquorStore`, `hardwareStore`, `petStore`, `groceryCoop`.
-- rebate programs — list report — has: `common.agreement.agreementsList`
+- rebate programs — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - scan data file for a week — create and edit form — has: `universal.collection.importExport`
 - claims due — worklist — pattern: worklist
 - rebates earned against paid — report — pattern: report
-- program dates and renewals — calendar — has: `common.agreement.renewalCalendar`
+- program dates and renewals — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 
 Models: `common.agreement`, `retail.pointOfSale`; missing *rebateProgram*, *scanDataFile*, *rebateClaim*, *buyDown*.
 
@@ -1487,11 +1487,11 @@ Models: `common.agreement`, `retail.pointOfSale`; missing *rebateProgram*, *scan
 A store's prices by the week: the ad or circular items and their prices, vendor-funded deals, price changes with start
 and end dates sent to the registers, shelf signs for the week, and how ad items sold. Users: `groceryStore`,
 `liquorStore`, `hardwareStore`, `petStore`.
-- ad weeks — calendar — has: `business.marketing.campaignCalendar`
-- ad items and prices — transaction entry — has: `business.pricing.priceListGrid`
+- ad weeks — calendar — has: `universal.screen.recordCalendar` over `business.marketing.campaign`
+- ad items and prices — transaction entry — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - price changes to the registers — worklist — pattern: worklist
 - shelf signs for the week — document view — has: `common.asset.labelPrint`
-- ad sales by item — analytical list — has: `business.marketing.campaignResults`
+- ad sales by item — analytical list — has: `universal.screen.recordChart` over `business.marketing.campaign`
 
 Models: `business.pricing.promotion`, `business.marketing`; missing *adWeek*, *adItem*, *priceChangeBatch*.
 
@@ -1501,7 +1501,7 @@ with size runs and ship windows, cancel dates, sell-through by style and size, a
 season. Users: `clothingBoutique`.
 - season plan by category — transaction entry — pattern: transaction entry
 - open-to-buy by month — analytical list — pattern: analytical list
-- market order with size runs — transaction entry — has: `business.product.variantMatrix`
+- market order with size runs — transaction entry — has: `universal.screen.recordTable` over `business.product.variant`
 - ship windows and cancel dates — calendar — pattern: calendar
 - sell-through by style and size — analytical list — pattern: analytical list
 - markdown cadence — create and edit form — has: `business.pricing.promotionEditor`
@@ -1518,7 +1518,7 @@ visits, follow-ups after a sale, new arrivals sent to the clients they suit, and
 - follow-ups due — worklist — pattern: worklist
 - new arrivals sent to clients — create and edit form — has: `common.communication.composer`
 - wish lists — list report — pattern: list report
-- styling and design appointments — calendar — has: `common.event.eventCalendar`
+- styling and design appointments — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 
 Models: `business.customerRelationship`, `common.communication`; missing *clientProfile* (sizes, rooms),
 *wishListItem*, *clientFollowUp*.
@@ -1541,7 +1541,7 @@ What goes wrong after a furniture sale: pieces inspected before delivery, damage
 to the vendor with photos, protection plan claims for stains and tears, the repair tech's home visit, replacement
 orders, and customer cases closed. Users: `furnitureStore`.
 - inspection before delivery — checklist — pattern: checklist
-- claims by status — worklist — has: `business.support.caseQueue`
+- claims by status — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - claim with photos — object page — has: `common.media.uploader`
 - vendor claims and credits — list report — pattern: list report
 - protection plan claims — list report — pattern: list report
@@ -1566,7 +1566,7 @@ Models: `business.product`, `business.inventory`; missing *paintFormula*, *color
 Buying under three-tier rules: distributor orders against the state's monthly price postings, case and mixed-case
 discounts, quantity deals that change each month, bottle deposits and empties returned, the credit terms the state
 sets, and invoices due by distributor. Users: `liquorStore`.
-- monthly price postings by distributor — list report — has: `business.pricing.priceListGrid`
+- monthly price postings by distributor — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - order by distributor — transaction entry — pattern: transaction entry
 - quantity deals this month — worklist — pattern: worklist
 - deposits and empties — transaction entry — pattern: transaction entry
@@ -1579,7 +1579,7 @@ Models: `business.procurement`, `business.pricing`; missing *pricePosting*, *qua
 Limited bottles: allocations from distributors by month, the customers waiting for each bottle, raffles and
 one-per-customer rules, holds for the best customers, and bottles sold against the list. Users: `liquorStore`.
 - allocations by distributor — list report — pattern: list report
-- waitlist by bottle — list report — has: `industry.software.betaProgram.waitlistList`
+- waitlist by bottle — list report — has: `universal.screen.recordTable` over `industry.software.betaProgram.waitlistEntry`
 - raffle entries and draw — wizard — has: `universal.composed.wizard`
 - holds awaiting pickup — worklist — pattern: worklist
 - allocated bottles sold by customer — report — pattern: report
@@ -1604,10 +1604,10 @@ Models: `business.inventory`, `business.payment`; missing *lotteryPack*, *binCou
 Government food benefits at the register: SNAP and WIC eligible items flagged, the state's approved WIC product list
 loaded, split tenders, EBT settlement against the processor, SNAP and WIC authorisations and their renewals, and benefit
 sales by day. Users: `groceryStore`, `convenienceStore`, `groceryCoop`.
-- benefit-eligible items — list report — has: `business.product.productList`
+- benefit-eligible items — list report — has: `universal.screen.recordTable` over `business.product.product`
 - WIC approved product list load — create and edit form — has: `universal.collection.importExport`
 - EBT settlement against the processor — report — pattern: report
-- SNAP and WIC authorisations — list report — has: `industry.publicSector.license.licenseList`
+- SNAP and WIC authorisations — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - benefit sales by day — analytical list — pattern: analytical list
 
 Models: `retail.pointOfSale`, `business.product`; missing *ebtTender*, *wicApprovedItem*, *benefitAuthorisation*,
@@ -1617,7 +1617,7 @@ Models: `retail.pointOfSale`, `business.product`; missing *ebtTender*, *wicAppro
 Plants as living inventory: lots by size and container, watering and care rounds by bench, plants lost and why, plants
 potted up or moved to the sale area, and the one-year guarantee on trees and shrubs with its replacements. Users:
 `gardenCenter`, `greenhouseNursery`.
-- benches and their plants — overview — has: `common.place.floorPlan`
+- benches and their plants — overview — has: `universal.screen.recordCards` over `common.place.place`
 - care rounds by bench — checklist — pattern: checklist
 - plant loss with a reason — mobile task — pattern: mobile task
 - pot-ups and moves — transaction entry — pattern: transaction entry
@@ -1633,7 +1633,7 @@ week, availability lists that change weekly, early-order discounts, and sell-thr
 - prebooks by grower and season — list report — pattern: list report
 - deliveries by week — calendar — pattern: calendar
 - grower availability list load — create and edit form — has: `universal.collection.importExport`
-- early-order discounts — transaction entry — has: `business.pricing.priceListGrid`
+- early-order discounts — transaction entry — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - sell-through by season — analytical list — pattern: analytical list
 
 Models: `business.procurement`, `business.product`; missing *seasonalBuy*, *prebookLine*, *availabilityList*.
@@ -1642,12 +1642,12 @@ Models: `business.procurement`, `business.product`; missing *seasonalBuy*, *preb
 Animals a pet store keeps and sells: fish, birds, reptiles and small animals by tank or cage, where each came from as
 state law asks, daily care and feeding, health checks and vet visits, losses, sales with a care sheet and health
 guarantee, and the records an inspector asks for. Users: `petStore`.
-- tanks and cages — overview — has: `common.place.floorPlan`
+- tanks and cages — overview — has: `universal.screen.recordCards` over `common.place.place`
 - daily care and feeding — checklist — pattern: checklist
 - animal with source and health — object page — has: `industry.agriculture.livestock.animalDetail`
 - losses and vet visits — list report — pattern: list report
 - sale with care sheet and guarantee — document view — pattern: document view
-- records for the inspector — library — has: `common.document.library`
+- records for the inspector — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `personal.pets`, `industry.agriculture.livestock`; missing *liveAnimal*, *animalSource*, *careEntry*,
 *healthGuarantee*.
@@ -1659,7 +1659,7 @@ sponsor and the fuel supplier audit. Users: `aviationServices`, `airCharter`.
 - tanks and refuelers — overview — has: `business.inventory.stockTile`
 - daily sumps and filter checks — checklist — pattern: checklist
 - fuel receipt test before acceptance — mobile task — pattern: mobile task
-- refueler inspections — list report — has: `industry.construction.inspection.inspectionList`
+- refueler inspections — list report — has: `universal.screen.recordTable` over `industry.construction.inspection.siteInspection`
 - daily fuel reconciliation — report — pattern: report
 - filter changes and tank cleanings due — calendar — pattern: calendar
 
@@ -1673,7 +1673,7 @@ commercial and government flights, and invoices to operators and flight departme
 `airCharter`.
 - ticket for a departing aircraft — transaction entry — pattern: transaction entry
 - fees and waivers by aircraft size — create and edit form — has: `universal.quantity.rateTable`
-- contract fuel programs — list report — has: `common.agreement.agreementsList`
+- contract fuel programs — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - tax-exempt fuel to document — worklist — pattern: worklist
 - operator invoices — list report — has: `business.invoice.invoicesList`
 
@@ -1685,7 +1685,7 @@ Line service staff and ramp safety: fueler training and recurrent checks, towing
 training at certificated airports, ramp incidents and hangar rash, and who may do which task on the ramp. Users:
 `aviationServices`.
 - line staff qualifications — report — pattern: report
-- training due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- training due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - sign-off on a towing or fueling task — mobile task — pattern: mobile task
 - ramp incident report — create and edit form — pattern: create and edit form
 - ramp incidents by type — analytical list — pattern: analytical list
@@ -1712,9 +1712,9 @@ expiry, drug tests where the city requires them, training, the weekly lease or c
 settlements paid to each driver. Users: `taxiFleet`.
 - applicants and their checks — kanban — has: `business.customerRelationship.pipelineBoard`
 - driver with licences — object page — has: `common.party.personProfile`
-- chauffeur licences expiring — calendar — has: `industry.publicSector.license.renewalCalendar`
+- chauffeur licences expiring — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - weekly lease ledger by driver — transaction entry — pattern: transaction entry
-- driver settlements — list report — has: `business.payment.payoutSchedule`
+- driver settlements — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
 
 Models: `common.party`, `business.payment.payout`; missing *driverApplication*, *backgroundCheck* (sensitive),
 *chauffeurLicence* (sensitive), *driverLease*, *driverSettlement*.
@@ -1723,11 +1723,11 @@ Models: `common.party`, `business.payment.payout`; missing *driverApplication*, 
 The cabs: city inspections and permits by vehicle, meter calibration and seals, wheelchair-accessible vehicles kept in
 service, maintenance and downtime, accidents with photos and insurance claims, and cameras and partitions where the city
 requires them. Users: `taxiFleet`.
-- cabs and permits — list report — has: `common.asset.register`
+- cabs and permits — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - inspections and meter seals due — calendar — pattern: calendar
-- cab with maintenance and downtime — object page — has: `common.asset.assetHistory`
+- cab with maintenance and downtime — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - accident report with photos — create and edit form — has: `common.media.uploader`
-- insurance claims — list report — has: `industry.insurance.claim.claimList`
+- insurance claims — list report — has: `universal.screen.recordTable` over `industry.insurance.claim.claim`
 - accessible cabs in service — report — pattern: report
 
 Models: `common.asset`, `industry.travel.carrier.vehicle`; missing *permit*, *meterCalibration*, *vehicleInspection*,
@@ -1750,11 +1750,11 @@ Models: `industry.travel.fare.fare`, `business.invoice`, `common.agreement`; mis
 A rep's work in the field: accounts by territory and line, call plans and visit reports, samples and catalogs handed
 out, trade shows with booth costs and leads, joint calls with principals, and the line card each account buys. Users:
 `manufacturersRep`.
-- accounts by territory — map — has: `common.place.placeMap`
+- accounts by territory — map — has: `universal.screen.recordMap` over `common.place.place`
 - call plan for the week — calendar — pattern: calendar
 - visit report — mobile task — pattern: mobile task
-- samples and literature on hand — list report — has: `business.inventory.stockList`
-- trade shows and leads — calendar — has: `common.event.eventCalendar`
+- samples and literature on hand — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- trade shows and leads — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - line card by account — report — pattern: report
 
 Models: `business.customerRelationship`, `common.place`, `common.event`; missing *callPlan*, *visitReport*,
@@ -1766,9 +1766,9 @@ with engineers and architects, quotes from principals' price books, quotes to fo
 Users: `manufacturersRep`.
 - project registrations — list report — pattern: list report
 - specifications by project — kanban — has: `business.customerRelationship.pipelineBoard`
-- quote from a principal's price book — transaction entry — has: `business.pricing.priceListGrid`
+- quote from a principal's price book — transaction entry — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - quotes to follow up — worklist — pattern: worklist
-- won and lost by line — analytical list — has: `business.customerRelationship.funnelChart`
+- won and lost by line — analytical list — has: `universal.screen.recordTotals` over `business.customerRelationship.pipelineStage`
 
 Models: `business.pricing.priceQuote`, `business.customerRelationship`; missing *projectRegistration*,
 *specification*, *principalPriceBook*.
@@ -1805,8 +1805,8 @@ school and grade, rental nights at the start of the year, the educational rep's 
 rentals, picks up repairs and takes orders, and school purchase orders and bids. Users: `musicStore`.
 - schools and directors — list report — has: `common.party.directory`
 - instrument and book list by school and grade — object page — pattern: object page
-- rental night sign-ups — calendar — has: `common.event.eventCalendar`
-- the rep's school route this week — map — has: `business.shipment.deliveryMap`
+- rental night sign-ups — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- the rep's school route this week — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - school purchase orders and bids — list report — pattern: list report
 
 Models: `common.party`, `business.order.order`, `common.event.event`; missing *schoolAccount*, *bandDirector*,
@@ -1816,8 +1816,8 @@ Models: `common.party`, `business.order.order`, `common.event.event`; missing *s
 The instruments kept for rental: each by serial with its make and grade (new, rerent, second rerent), times rented,
 refurbishment between renters (pads, cleaning, sanitising) and its cost, the pool needed by instrument before rental
 season, and instruments retired or sold used. Users: `musicStore`.
-- rental pool by instrument and grade — list report — has: `common.asset.register`
-- instrument with rental and repair history — object page — has: `common.asset.assetHistory`
+- rental pool by instrument and grade — list report — has: `universal.screen.recordTable` over `common.asset.asset`
+- instrument with rental and repair history — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - refurbishment queue before re-rent — kanban — has: `business.workEffort.taskBoard`
 - pool needed for rental season — analytical list — pattern: analytical list
 - instruments retired and sold used — list report — pattern: list report
@@ -1831,12 +1831,12 @@ ATF compliance inspection with its findings and the answers sent, theft and loss
 their deadline, transfers in for guns bought online with the selling licensee's copy of the licence kept, and the
 records sent to ATF when the business closes. `+firearmsBook` keeps the acquisition and disposition record and each
 Form 4473. Users: `firearmsDealer`, `sportingGoods`, `pawnShop`.
-- licences and renewals — list report — has: `industry.publicSector.license.licenseList`
+- licences and renewals — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - inspection findings and answers — worklist — pattern: worklist
 - theft and loss report — create and edit form — pattern: create and edit form
 - trace requests due — worklist — pattern: worklist
 - transfers in for online sales — list report — pattern: list report
-- licensee copies on file — library — has: `common.document.library`
+- licensee copies on file — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `industry.publicSector.license`, `common.document`; missing *fflLicence*, *complianceInspection*,
 *theftLossReport*, *traceRequest*, *transferIn*.
@@ -1861,9 +1861,9 @@ with lane time, rental guns with ammunition bought at the range, range safety of
 exposure: air and blood lead monitoring for staff, cleaning logs and ventilation checks. Users: `firearmsDealer`.
 - lanes now and booked — calendar — has: `universal.screen.booking`
 - check-in with waiver and range rules — mobile task — pattern: mobile task
-- rental guns out on lanes — list report — has: `common.asset.register`
+- rental guns out on lanes — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - range safety officers by shift — calendar — pattern: calendar
-- lead monitoring and cleaning log — list report — has: `science.measurement.seriesTable`
+- lead monitoring and cleaning log — list report — has: `universal.screen.recordTable` over `science.measurement.reading`
 - ventilation checks — checklist — pattern: checklist
 
 Models: `common.asset`, `business.subscription`, `common.agreement`; missing *rangeLane*, *laneBooking*, *rangeWaiver*,
@@ -1874,9 +1874,9 @@ The brands a distributor holds: the distribution agreement with each brewer, win
 accounts each covers, state franchise law protections and terminations, state brand and label registrations before a
 product ships, supplier-funded programs and their claims, and depletion reports sent to suppliers each month. Users:
 `beerWineDistributor`.
-- suppliers and distribution agreements — list report — has: `common.agreement.agreementsList`
-- territory by brand — map — has: `common.place.placeMap`
-- brand registrations by state — list report — has: `industry.publicSector.license.licenseList`
+- suppliers and distribution agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- territory by brand — map — has: `universal.screen.recordMap` over `common.place.place`
+- brand registrations by state — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - supplier programs and claims — worklist — pattern: worklist
 - depletion report to a supplier — report — has: `universal.docs.report`
 
@@ -1888,9 +1888,9 @@ Prices to retailers under state rules: the monthly price posting filed with the 
 quantity discounts the posting allows, retailer licences checked before a sale, the credit law that puts a retailer on
 cash only when an invoice runs past its days, and the cash-only list shared with the state. `+liquorBuying` is the
 retailer's side of the same postings. Users: `beerWineDistributor`.
-- price posting for next month — transaction entry — has: `business.pricing.priceListGrid`
+- price posting for next month — transaction entry — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - postings filed and in force — list report — pattern: list report
-- retailer licences and expiry — list report — has: `industry.publicSector.license.licenseList`
+- retailer licences and expiry — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - retailers past their credit days — worklist — pattern: worklist
 - cash-only list — list report — pattern: list report
 
@@ -1903,7 +1903,7 @@ cooler checks, displays and cold box placements, chain resets and features, and 
 year. Users: `beerWineDistributor`, `jansanDistributor`.
 - my accounts today — mobile task — pattern: mobile task
 - order at the account — transaction entry — pattern: transaction entry
-- displays and placements with photos — gallery — has: `common.media.gallery`
+- displays and placements with photos — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - chain resets and features — calendar — pattern: calendar
 - account sales against last year — analytical list — pattern: analytical list
 
@@ -1930,8 +1930,8 @@ permit requires. `+excise` (catalog-sectors-11-33.md) is the producer's federal 
 - excise return for a month — wizard — has: `universal.composed.wizard`
 - gallons by class and state — analytical list — pattern: analytical list
 - exempt and out-of-state sales — list report — pattern: list report
-- filings and due dates — calendar — has: `industry.legal.filing.deadlineCalendar`
-- permit and licence records — library — has: `common.document.library`
+- filings and due dates — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
+- permit and licence records — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `business.tax`, `common.document`; missing *exciseReturn*, *gallonageByClass*, *exemptSale*.
 
@@ -1942,7 +1942,7 @@ customer, and stock across the shop and the distributor's warehouse with same-da
 - tire size and vehicle lookup — create and edit form — has: `universal.collection.form`
 - good, better and best options — card list — has: `business.product.catalogGrid`
 - tire quote with fees — document view — has: `business.invoice.printableInvoice`
-- stock here and at the distributor — list report — has: `business.inventory.stockList`
+- stock here and at the distributor — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - tire quotes not yet sold — worklist — pattern: worklist
 
 Models: `business.product.product`, `business.pricing.priceQuote`, `business.inventory`; missing *tireSize*,
@@ -1976,7 +1976,7 @@ Models: `common.agreement`, `business.invoice`; missing *roadHazardPlan*, *tireA
 Seasonal tire storage: winter and summer sets stored for customers, each set tagged with its rack, tread depth and
 condition, the changeovers booked each spring and autumn, storage fees billed per season, and sets left unclaimed.
 Users: `tireShop`.
-- stored sets by rack — hierarchy view — has: `common.place.placeTree`
+- stored sets by rack — hierarchy view — has: `universal.screen.recordTree` over `common.place.place`
 - set with tread and photos — object page — pattern: object page
 - changeover season bookings — calendar — has: `universal.screen.booking`
 - storage fees by season — list report — has: `business.invoice.invoicesList`
@@ -2000,7 +2000,7 @@ Models: `business.tax`, `business.shipment`; missing *tireFee*, *scrapTireManife
 Safety data sheets: an SDS for each product in the GHS format, from the maker or written for the distributor's own
 blends and repacks, sent to each customer with the first shipment and again when revised, the record of what was sent
 to whom, and GHS labels printed for drums, totes and pails. Users: `chemicalDistributor`, `jansanDistributor`.
-- safety data sheets by product — library — has: `common.document.library`
+- safety data sheets by product — library — has: `universal.screen.recordTable` over `common.document.document`
 - SDS for a blend — create and edit form — has: `common.document.editor`
 - revisions to send to customers — worklist — pattern: worklist
 - SDS sent by customer — list report — pattern: list report
@@ -2015,8 +2015,8 @@ every three years, and the PHMSA registration. Users: `chemicalDistributor`.
 - hazmat data by product — list report — pattern: list report
 - shipping papers for a load — document view — pattern: document view
 - load segregation and placards — checklist — pattern: checklist
-- hazmat training by employee — list report — has: `industry.publicSector.license.licenseList`
-- PHMSA registration and renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+- hazmat training by employee — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- PHMSA registration and renewals — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 
 Models: `business.shipment`, `business.product`; missing *hazmatClassification*, *hazmatShippingPaper*,
 *placardRequirement*, *hazmatTraining*.
@@ -2025,9 +2025,9 @@ Models: `business.shipment`, `business.product`; missing *hazmatClassification*,
 Repackaging and blending: bulk chemicals from railcars and tankers drawn into drums, totes and pails, blends made to a
 formula, each batch with its lot, the quality checks and the certificate of analysis sent with it, and yields and
 losses. Users: `chemicalDistributor`.
-- repack and blend orders — kanban — has: `industry.manufacturing.productionRun.runBoard`
+- repack and blend orders — kanban — has: `universal.screen.recordBoard` over `industry.manufacturing.productionRun.productionRun`
 - batch record with lot — object page — has: `industry.manufacturing.productionRun.runDetail`
-- quality checks by batch — list report — has: `industry.manufacturing.qualityInspection.resultList`
+- quality checks by batch — list report — has: `universal.screen.recordTable` over `industry.manufacturing.qualityInspection.inspectionResult`
 - certificate of analysis — document view — pattern: document view
 - yields and losses by product — analytical list — pattern: analytical list
 
@@ -2040,7 +2040,7 @@ statements for regulated and export-controlled products; TSCA import certificati
 was stored on site each year; and customer licences and permits checked before a sale. Users: `chemicalDistributor`.
 - regulated products and their rules — list report — has: `universal.rule.decisionTableEditor`
 - orders held for review — worklist — has: `universal.rule.approvalInbox`
-- end-use statements on file — library — has: `common.document.library`
+- end-use statements on file — library — has: `universal.screen.recordTable` over `common.document.document`
 - suspicious order reports — list report — pattern: list report
 - Tier II report for the year — wizard — has: `universal.composed.wizard`
 
@@ -2051,8 +2051,8 @@ Models: `common.document`, `business.order`; missing *regulatedChemicalRule*, *e
 Returnable containers: totes, drums and cylinders out at customers by serial, deposits charged and refunded, pickups of
 empties, cleaning and inspection before refill with each container's retest date, and containers lost or overdue billed
 to the customer. Users: `chemicalDistributor`.
-- containers out by customer — list report — has: `common.asset.register`
-- container with fills and retests — object page — has: `common.asset.assetHistory`
+- containers out by customer — list report — has: `universal.screen.recordTable` over `common.asset.asset`
+- container with fills and retests — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - empty totes and drums to pick up — worklist — pattern: worklist
 - cleaning and inspection before refill — checklist — pattern: checklist
 - overdue and lost containers — analytical list — pattern: analytical list
@@ -2063,11 +2063,11 @@ Models: `common.asset`, `business.payment`; missing *returnableContainer*, *cont
 Each machine and what is in it: machines by type and serial with their location, coils and columns with the product
 and price in each, the cashless reader and its telemetry, DEX reads of sales and errors, faults and service calls,
 calorie disclosures for the products shown, and machines refurbished or moved. Users: `vendingOperator`.
-- machines by location — list report — has: `common.asset.register`
+- machines by location — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - machine with coils and prices — object page — pattern: object page
 - telemetry faults and sold-out coils — worklist — pattern: worklist
-- machine service and move history — list report — has: `common.asset.assetHistory`
-- price change across machines — transaction entry — has: `business.pricing.priceListGrid`
+- machine service and move history — list report — has: `universal.screen.recordTable` over `common.asset.assetEvent`
+- price change across machines — transaction entry — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - calorie signs by machine — document view — has: `common.asset.labelPrint`
 
 Models: `common.asset.asset`, `business.product`; missing *vendingMachine*, *machineColumn*, *dexRead*, *cashlessReader*.
@@ -2079,8 +2079,8 @@ each machine needs, the stop with fill counts, products pulled past their date, 
 - routes by driver and day — calendar — pattern: calendar
 - pre-kit by machine — worklist — has: `business.shipment.pickPackList`
 - the stop: fill, pull and clean — mobile task — pattern: mobile task
-- route map for today — map — has: `business.shipment.deliveryMap`
-- van stock — list report — has: `business.inventory.stockList`
+- route map for today — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
+- van stock — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 
 Models: `business.inventory`, `business.shipment`; missing *vendingRoute*, *routeVisit*, *preKit*, *productPull*.
 
@@ -2090,7 +2090,7 @@ commission statements and payments each month, new locations from lead to instal
 Users: `vendingOperator`.
 - host locations — list report — has: `common.party.directory`
 - placement agreement — document view — has: `common.agreement.signaturePanel`
-- commission statements — list report — has: `business.payment.payoutSchedule`
+- commission statements — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
 - new locations to install — kanban — has: `business.customerRelationship.pipelineBoard`
 - profit by location — analytical list — pattern: analytical list
 
@@ -2104,9 +2104,9 @@ settlements from the processor, variances by machine and driver, and the bank de
 `vendingOperator`.
 - collections by machine — transaction entry — pattern: transaction entry
 - count room against DEX sales — reconciliation — pattern: reconciliation
-- cashless settlements — list report — has: `business.payment.paymentsList`
+- cashless settlements — list report — has: `universal.screen.recordTable` over `business.payment.payment`
 - variances by machine and driver — analytical list — pattern: analytical list
-- deposits against the bank — report — has: `business.accounting.bankReconciliation`
+- deposits against the bank — report — has: `universal.screen.recordTable` over `business.accounting.bankStatementLine`
 
 Models: `business.payment`, `business.accounting`; missing *cashCollection*, *countRoomCount*, *cashlessSettlement*,
 *collectionVariance*.
@@ -2117,7 +2117,7 @@ dates, shrink found at each visit's count, and theft reports from the cameras. U
 - markets and kiosks — list report — pattern: list report
 - market layout with fixtures — drawing — has: `universal.composed.floorPlan`
 - fresh food by use-by date — worklist — pattern: worklist
-- count and shrink at a visit — mobile task — has: `business.inventory.countSheet`
+- count and shrink at a visit — mobile task — has: `universal.screen.recordTable` over `business.inventory.stockCount`
 - sales and shrink by market — analytical list — pattern: analytical list
 
 Models: `business.inventory`, `retail.pointOfSale`; missing *microMarket*, *marketKiosk*, *freshItemDate*,
@@ -2130,7 +2130,7 @@ and the close rate by stylist. Users: `bridalShop`.
 - bridal appointments by stylist — calendar — has: `universal.screen.booking`
 - bride with wedding date and favourites — object page — has: `business.customerRelationship.customerOverview`
 - gowns to pull before she arrives — worklist — pattern: worklist
-- try-on photos — gallery — has: `common.media.gallery`
+- try-on photos — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - close rate by stylist — analytical list — pattern: analytical list
 
 Models: `business.customerRelationship`, `common.event`; missing *bridalAppointment*, *gownTryOn*, *appointmentOutcome*.
@@ -2141,7 +2141,7 @@ with its no-cancellation terms and the deposit, the ship date checked against th
 arrival inspected, the balance due before alterations, and pickup. Users: `bridalShop`.
 - gown order with size and deposit — create and edit form — pattern: create and edit form
 - signed order terms — document view — has: `common.agreement.signaturePanel`
-- orders by ship date against wedding date — gantt — has: `business.workEffort.gantt`
+- orders by ship date against wedding date — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - arrived gowns to inspect — worklist — pattern: worklist
 - balances due before alterations — list report — pattern: list report
 
@@ -2164,10 +2164,10 @@ Models: `business.order`, `business.payment`; missing *bridalParty*, *partyMembe
 The designers a salon carries: its account with each, sample gowns bought and their cost, minimums to keep a line,
 exclusivity by radius, discontinued styles, trunk shows booked with a designer, and the sample sale that clears old
 samples. Users: `bridalShop`.
-- designers and their terms — list report — has: `common.agreement.agreementsList`
+- designers and their terms — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - sample gowns on the floor — gallery — has: `business.product.catalogGrid`
 - purchases against line minimums — analytical list — pattern: analytical list
-- trunk shows by designer — calendar — has: `common.event.eventCalendar`
+- trunk shows by designer — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - samples for the sample sale — worklist — pattern: worklist
 
 Models: `common.agreement`, `business.product`, `business.procurement`; missing *designerAccount*, *sampleGown*,
@@ -2178,9 +2178,9 @@ The works a gallery holds: each artwork with images, title, date, medium, dimens
 its location in the gallery, storage, on loan or out on approval, condition reports, provenance, framing and crating,
 and the price history. `+collections` (catalog-sectors-71-92.md) is a museum's permanent collection. Users:
 `artGallery`.
-- artworks by artist — gallery — has: `common.media.gallery`
+- artworks by artist — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - artwork with provenance and condition — object page — pattern: object page
-- where each work is — map — has: `common.place.placeMap`
+- where each work is — map — has: `universal.screen.recordMap` over `common.place.place`
 - out on approval and on loan — worklist — pattern: worklist
 - provenance history — report — has: `universal.provenance.historyTimeline`
 
@@ -2195,7 +2195,7 @@ within the days the law or the agreement sets, statements, and production costs 
 - represented artists — list report — has: `common.party.directory`
 - consignment agreement — document view — has: `common.agreement.signaturePanel`
 - works received and returned — transaction entry — pattern: transaction entry
-- artist payouts due — worklist — has: `business.payment.payoutSchedule`
+- artist payouts due — worklist — has: `universal.screen.recordTotals` over `business.payment.payout`
 - artist statement — document view — has: `business.invoice.statement`
 
 Models: `common.agreement`, `business.payment.payout`, `common.party`; missing *artistConsignment*, *consignmentReceipt*,
@@ -2205,7 +2205,7 @@ Models: `common.agreement`, `business.payment.payout`, `common.party`; missing *
 Shows on the walls: the exhibition calendar, the checklist of works with prices, installation and lighting tasks,
 the opening with invitations and RSVPs, the press release and price list, works lent by collectors for the show, and
 sales by exhibition. Users: `artGallery`.
-- exhibition calendar — calendar — has: `common.event.eventCalendar`
+- exhibition calendar — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - exhibition checklist with prices — object page — pattern: object page
 - installation tasks — task list — has: `business.workEffort.taskBoard`
 - opening invitations and RSVPs — list report — pattern: list report
@@ -2232,8 +2232,8 @@ Models: `business.customerRelationship`, `business.invoice`, `business.shipment`
 Art fairs: applications with their deadlines and fees, the booth plan and the works chosen for it, shipping, crating and
 insurance to and from the fair, staff and travel, sales and holds made at the fair, and each fair's cost against its
 sales. Users: `artGallery`.
-- fairs and application deadlines — calendar — has: `common.event.eventCalendar`
-- booth plan with works — drawing — has: `common.place.floorPlan`
+- fairs and application deadlines — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- booth plan with works — drawing — has: `universal.screen.recordCards` over `common.place.place`
 - fair shipping and insurance — list report — pattern: list report
 - sales and holds at the fair — transaction entry — pattern: transaction entry
 - fair cost against sales — report — pattern: report
@@ -2244,11 +2244,11 @@ Models: `common.event`, `business.shipment`, `business.budget`; missing *fairApp
 Where chargers go: sites from lead to energised, the site host agreement with its revenue share or rent, utility
 service and make-ready work, permits, the installation project, and sites by status on a map. Users:
 `evChargingOperator`.
-- sites by status — map — has: `common.place.placeMap`
+- sites by status — map — has: `universal.screen.recordMap` over `common.place.place`
 - site from lead to energised — kanban — has: `business.customerRelationship.pipelineBoard`
 - site host agreement — document view — has: `common.agreement.signaturePanel`
-- permits and utility applications — list report — has: `industry.publicSector.permit.permitBoard`
-- installation schedule — gantt — has: `business.workEffort.gantt`
+- permits and utility applications — list report — has: `universal.screen.recordBoard` over `industry.publicSector.permit.permitApplication`
+- installation schedule — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 
 Models: `common.place`, `common.agreement`, `business.project`; missing *chargingSite*, *siteHostAgreement*,
 *makeReadyProject*, *utilityApplication*.
@@ -2258,7 +2258,7 @@ The chargers as a fleet: each charger and port with its model, firmware and stat
 and remote resets, uptime by port against the 97% that grant rules require, technician dispatch and repairs, and the
 uptime report filed with the state. Users: `evChargingOperator`.
 - chargers and ports by status — list report — has: `universal.status.statusBoard`
-- charger with faults and repairs — object page — has: `common.asset.assetHistory`
+- charger with faults and repairs — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - faults to reset or dispatch — worklist — pattern: worklist
 - uptime by port against target — analytical list — pattern: analytical list
 - quarterly uptime report — document view — has: `universal.docs.report`
@@ -2282,10 +2282,10 @@ Models: `business.subscription`, `business.invoice`, `business.payment`; missing
 Money that pays for chargers: federal and state grants with their milestones and reimbursement claims, utility make-ready
 rebates, low carbon fuel credits earned from the energy dispensed and sold, tax credits by site, and the data each
 program requires reported on time. Users: `evChargingOperator`.
-- grants and programs — list report — has: `common.agreement.agreementsList`
+- grants and programs — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - reimbursement claim for a milestone — wizard — has: `universal.composed.wizard`
 - fuel credits earned and sold — analytical list — pattern: analytical list
-- program reports due — calendar — has: `industry.legal.filing.deadlineCalendar`
+- program reports due — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - incentives by site — report — pattern: report
 
 Models: `common.agreement`, `business.invoice`; missing *gridIncentive*, *grantMilestone*, *fuelCredit*,
@@ -2297,7 +2297,7 @@ management that caps power at peak, solar and batteries where a site has them, a
 by site. Users: `evChargingOperator`.
 - utility accounts and rates — list report — has: `universal.quantity.rateTable`
 - utility bills with demand charges — list report — pattern: list report
-- site load today — report — has: `science.measurement.liveChart`
+- site load today — report — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - load limits by site — create and edit form — pattern: create and edit form
 - energy cost against revenue — analytical list — pattern: analytical list
 
@@ -2327,7 +2327,7 @@ the hub's daily runs, and slow and obsolete parts returned under the supplier's 
 - coverage against vehicles registered nearby — report — pattern: report
 - stocking and destocking list to approve — worklist — has: `universal.rule.approvalInbox`
 - store-to-store transfers and hub runs — list report — pattern: list report
-- slow and obsolete parts for stock adjustment — list report — has: `business.inventory.stockList`
+- slow and obsolete parts for stock adjustment — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 
 Models: `business.inventory`, `business.product.product`, `business.procurement`; missing *lostSale*,
 *vehiclePopulation*, *stockingList*, *storeTransfer*, *stockAdjustmentAllowance*.
@@ -2354,7 +2354,7 @@ repair or replacement done, and plans that lapse or are cancelled for a refund. 
 - plans sold by serial and provider — list report — pattern: list report
 - plan attach rate by salesperson — analytical list — pattern: analytical list
 - plan claim with photos and the provider's decision — create and edit form — pattern: create and edit form
-- plan claims in progress — kanban — has: `industry.insurance.claim.claimBoard`
+- plan claims in progress — kanban — has: `universal.screen.recordBoard` over `industry.insurance.claim.claim`
 - provider remittance against plans sold — report — pattern: report
 
 Models: `retail.pointOfSale`, `business.product.product`, `common.agreement`; missing *protectionPlan*, *planProvider*,
@@ -2365,7 +2365,7 @@ Phones, tablets and laptops bought back or traded in: the IMEI or serial checked
 activation lock, the device graded by condition, the offer from the grade table, the data wiped with a certificate kept,
 and devices refurbished for the shelf or sold in lots to wholesale buyers. Users: `electronicsStore`.
 - trade-in check of IMEI, locks and blacklist — mobile task — pattern: mobile task
-- grade table and offers by model — transaction entry — has: `business.pricing.priceListGrid`
+- grade table and offers by model — transaction entry — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - data wipe certificates — list report — pattern: list report
 - devices to refurbish or sell in lots — kanban — pattern: kanban
 - wholesale lot sales against cost — report — pattern: report
@@ -2394,7 +2394,7 @@ production plan for Valentine's Day and Mother's Day with stems ordered from the
 - price from markup against stem cost — create and edit form — has: `business.pricing.priceSimulator`
 - design board for today's orders — kanban — has: `business.order.ordersBoard`
 - holiday production plan by design — transaction entry — pattern: transaction entry
-- stem order to the wholesaler from the plan — list report — has: `business.procurement.requisitions`
+- stem order to the wholesaler from the plan — list report — has: `universal.screen.recordTable` over `business.procurement.requisition`
 
 Models: `business.product`, `business.procurement`; missing *floralRecipe*, *recipeStem*, *markupRule*,
 *holidayPlan*.
@@ -2403,12 +2403,12 @@ Models: `business.product`, `business.procurement`; missing *floralRecipe*, *rec
 Weddings, funerals and corporate work: the consultation with the colours and flowers chosen, the proposal priced piece
 by piece from the recipes, the signed contract and its deposit, each event's pieces built and loaded by venue, vases and
 arches lent and returned, and standing weekly arrangements for offices, hotels and restaurants. Users: `florist`.
-- consultation inspiration photos — gallery — has: `common.media.gallery`
+- consultation inspiration photos — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - wedding proposal priced piece by piece — transaction entry — pattern: transaction entry
 - contract and deposit — document view — has: `common.agreement.signaturePanel`
-- events by date with their pieces — calendar — has: `common.event.eventCalendar`
+- events by date with their pieces — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - vases and arches lent and returned — list report — pattern: list report
-- standing weekly arrangements — list report — has: `business.subscription.subscriptionsList`
+- standing weekly arrangements — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 
 Models: `business.project`, `common.agreement`, `business.subscription`; missing *floralEvent*, *eventPiece*,
 *floralLoanItem*, *standingArrangement*.
@@ -2422,8 +2422,8 @@ are answered with the order's file. Users: `dmeSupplier`.
 - orders held for missing papers — worklist — pattern: worklist
 - prior authorizations and their answers — list report — pattern: list report
 - capped rental months and oxygen cycles — analytical list — pattern: analytical list
-- audit request deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
-- the order's file — library — has: `common.document.library`
+- audit request deadlines — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
+- the order's file — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `industry.healthcare`, `common.document`; missing *standardWrittenOrder* (sensitive), *faceToFaceNote*
 (sensitive), *priorAuthorization* (sensitive), *deliveryProof*, *cappedRentalPeriod*, *auditRequest*.
@@ -2446,11 +2446,11 @@ Models: `industry.healthcare`, `business.shipment`, `business.subscription`; mis
 Staying a Medicare equipment supplier: the accreditation and its survey, the supplier standards and the surety bond,
 state licences by location, equipment cleaned and tracked between patients, recalls by serial number, complaints logged
 and answered in the time allowed, and staff training on infection control and equipment setup. Users: `dmeSupplier`.
-- accreditation, bond and licences by location — list report — has: `industry.publicSector.license.licenseList`
-- renewals and survey dates — calendar — has: `industry.publicSector.license.renewalCalendar`
+- accreditation, bond and licences by location — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- renewals and survey dates — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - equipment cleaning between patients — mobile task — pattern: mobile task
 - recalls by serial number — worklist — pattern: worklist
-- patient complaints and answers — kanban — has: `business.support.caseQueue`
+- patient complaints and answers — kanban — has: `universal.screen.recordTable` over `business.support.supportCase`
 - staff training by role — list report — pattern: list report
 
 Models: `industry.publicSector.license`, `common.asset`, `business.support`; missing *supplierAccreditation*,
@@ -2477,7 +2477,7 @@ GIA or IGI attached, photos, the value for insurance replacement or an estate, t
 reappraisals offered every few years to customers whose pieces have risen in value. Users: `jewelryStore`.
 - appraisal intake with measurements and grades — create and edit form — pattern: create and edit form
 - graded stones with lab reports — list report — pattern: list report
-- appraisal photos — gallery — has: `common.media.gallery`
+- appraisal photos — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - appraisal document — document view — has: `universal.docs.letter`
 - reappraisals due — worklist — pattern: worklist
 
@@ -2515,10 +2515,10 @@ Hunting and fishing licences sold as an agent of the state wildlife agency: lice
 state's system, the state's sweep of fees from the store's bank account, the commission the store keeps, voided sales,
 and harvest check-ins where the store is a check station. Users: `sportingGoods`, `outfitter`.
 - licence and tag sales by day — list report — pattern: list report
-- state sweep against licence sales — report — has: `business.accounting.bankReconciliation`
+- state sweep against licence sales — report — has: `universal.screen.recordTable` over `business.accounting.bankStatementLine`
 - voided licences to report — worklist — pattern: worklist
 - harvest check-in at the counter — create and edit form — pattern: create and edit form
-- agent agreement and bond — list report — has: `common.agreement.agreementsList`
+- agent agreement and bond — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 
 Models: `retail.pointOfSale`, `common.agreement`; missing *licenceSale* (sensitive), *agentSweep*, *harvestCheckIn*.
 
@@ -2528,7 +2528,7 @@ the shop, home pickups on a truck route, donation bins and drives, and goods ref
 recall. Users: `thriftConsignment`.
 - drop-off count by category — mobile task — pattern: mobile task
 - donor receipts — document view — has: `universal.docs.letter`
-- home pickups on a route — map — has: `business.shipment.deliveryMap`
+- home pickups on a route — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - donation bins and drives — list report — pattern: list report
 - refused and recalled items — list report — pattern: list report
 
@@ -2539,8 +2539,8 @@ From the sorting room to the floor and out: goods sorted, priced and tagged by t
 week with that week's discount, unsold goods pulled after their weeks, and salvage sold by the pound to textile, book
 and metal buyers. Users: `thriftConsignment`.
 - production by sorter and hour — analytical list — pattern: analytical list
-- price guide by category — transaction entry — has: `business.pricing.priceListGrid`
-- tag colour of the week — calendar — has: `business.marketing.campaignCalendar`
+- price guide by category — transaction entry — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
+- tag colour of the week — calendar — has: `universal.screen.recordCalendar` over `business.marketing.campaign`
 - pulls of goods past their weeks — worklist — pattern: worklist
 - salvage loads by the pound — list report — pattern: list report
 - sell-through by tag colour — report — pattern: report
@@ -2551,12 +2551,12 @@ Models: `business.inventory`, `business.pricing`; missing *processingBatch*, *ta
 An antique or vintage mall's dealers: booths and cases rented by size, each item tagged with the dealer's code and sold
 at the mall's registers, sales less commission netted against rent each month, the dealer's check and statement, the
 hours dealers work the floor, and a waitlist for booths. Users: `thriftConsignment`.
-- booths and cases on a floor plan — map — has: `common.place.floorPlan`
-- dealers and their agreements — list report — has: `common.agreement.agreementsList`
+- booths and cases on a floor plan — map — has: `universal.screen.recordCards` over `common.place.place`
+- dealers and their agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - sales by dealer code — analytical list — pattern: analytical list
 - monthly dealer statement net of rent — document view — has: `business.invoice.statement`
-- dealer checks — wizard — has: `business.payment.payoutSchedule`
-- booth waitlist — list report — has: `industry.software.betaProgram.waitlistList`
+- dealer checks — wizard — has: `universal.screen.recordTotals` over `business.payment.payout`
+- booth waitlist — list report — has: `universal.screen.recordTable` over `industry.software.betaProgram.waitlistEntry`
 
 Models: `common.place`, `common.agreement`, `business.payment.payout`; missing *dealerBooth*, *mallDealer*,
 *dealerSale*, *dealerSettlement*.
@@ -2568,7 +2568,7 @@ as they are entered, and invoices to accounts weekly or monthly. Users: `courier
 - rates by zone and service level — transaction entry — has: `universal.quantity.rateTable`
 - surcharges and waiting time — create and edit form — pattern: create and edit form
 - delivery order with its price — transaction entry — pattern: transaction entry
-- account price lists — list report — has: `business.pricing.priceListGrid`
+- account price lists — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - account invoices by cycle — list report — has: `business.invoice.invoicesList`
 
 Models: `business.pricing`, `business.invoice`; missing *zoneRate*, *serviceLevel*, *accessorialCharge*,
@@ -2579,10 +2579,10 @@ Deliveries that need a chain of custody: lab specimens, pharmacy orders, court f
 hand-off, temperature kept and logged for specimens and cold medicines, signatures from the authorised receiver, drivers
 trained for HIPAA and bloodborne pathogens, and exceptions reported to the client. Users: `courierDelivery`.
 - custody scan at each hand-off — mobile task — has: `universal.composed.custodyScan`
-- temperature by tote — analytical list — has: `science.measurement.liveChart`
+- temperature by tote — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - custody history by item — activity view — has: `universal.provenance.historyTimeline`
 - custody exceptions to report — worklist — pattern: worklist
-- driver training and expiry — list report — has: `industry.publicSector.license.licenseList`
+- driver training and expiry — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 
 Models: `business.shipment.package`, `business.humanResources.employee`; missing *custodyScan*, *toteTemperature*,
 *custodyException*, *courierTraining*.
@@ -2605,10 +2605,10 @@ The day's rides for a limousine or car service: runs by vehicle and chauffeur, i
 with delays, the chauffeur's status from on the way to on location, passenger on board and done, wait time and extra
 stops added to the bill, names for the greeter sign, and rides farmed in from partner operators. Users:
 `limoAndCharter`.
-- today's runs by chauffeur — gantt — has: `business.workEffort.gantt`
+- today's runs by chauffeur — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - flights tracked for airport pickups — worklist — pattern: worklist
 - chauffeur's ride with status — mobile task — pattern: mobile task
-- vehicles on a live map — map — has: `business.shipment.deliveryMap`
+- vehicles on a live map — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - wait time and extra stops to bill — worklist — pattern: worklist
 - rides farmed in from partners — list report — pattern: list report
 
@@ -2619,8 +2619,8 @@ Models: `industry.travel.reservation.booking`, `industry.travel.carrier.vehicle`
 Who may fly which trip under Part 135: pilot certificates and medicals with their expiry, initial and recurrent ground
 and flight training, the 135.293 and 135.297 checks and the 135.299 line check, aircraft and area qualifications, the
 drug and alcohol testing program under part 120, and the records the FAA inspector reviews. Users: `airCharter`.
-- pilots and their currency — list report — has: `industry.publicSector.license.licenseList`
-- checks and training due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- pilots and their currency — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- checks and training due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - training event with grades and sign-off — create and edit form — pattern: create and edit form
 - drug and alcohol tests and the random pool — list report — pattern: list report
 - pilots qualified for a trip — report — pattern: report
@@ -2633,7 +2633,7 @@ A charter operator's safety management system: a flight risk assessment before e
 from anyone, risks assessed and mitigated, safety meetings and audits, and the measures the director of safety reviews.
 Users: `airCharter`.
 - flight risk assessment for a trip — create and edit form — pattern: create and edit form
-- hazard and safety reports — kanban — has: `business.support.caseQueue`
+- hazard and safety reports — kanban — has: `universal.screen.recordTable` over `business.support.supportCase`
 - risk register with mitigations — analytical list — pattern: analytical list
 - safety audits and findings — task list — pattern: task list
 - safety measures by month — report — pattern: report
@@ -2645,7 +2645,7 @@ Models: `business.support`, `universal.rule`; missing *flightRiskAssessment*, *h
 Aircraft owned by clients and flown by the operator: the management agreement, charter revenue shared with the owner,
 the owner's own flights billed at cost, hangar, crew, insurance and maintenance passed through each month, federal
 excise tax on charter and owner flights, and the owner's statement. Users: `airCharter`.
-- managed aircraft and agreements — list report — has: `common.agreement.agreementsList`
+- managed aircraft and agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - owner and charter flights by aircraft — list report — pattern: list report
 - monthly costs to pass through — transaction entry — pattern: transaction entry
 - federal excise tax by flight — report — pattern: report
@@ -2658,10 +2658,10 @@ Models: `common.agreement`, `common.asset`, `business.invoice`; missing *managem
 School bus drivers trained and certified: the state school bus certificate with its classroom and behind-the-wheel
 hours, annual in-service training, the physical and drug tests, student management and special needs training,
 trainers' sign-offs, and drivers kept off routes until a requirement is met. Users: `schoolBusContractor`.
-- driver certification by state requirement — list report — has: `industry.publicSector.license.licenseList`
+- driver certification by state requirement — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - classroom and behind-the-wheel hours by driver — report — pattern: report
-- in-service sessions and sign-in — calendar — has: `common.event.eventCalendar`
-- certifications expiring — calendar — has: `industry.publicSector.license.renewalCalendar`
+- in-service sessions and sign-in — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- certifications expiring — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - drivers held off routes — worklist — pattern: worklist
 
 Models: `business.humanResources.employee`, `industry.publicSector.license`; missing *busDriverCertificate*,
@@ -2687,7 +2687,7 @@ open routes, spare buses swapped in for buses down, runs doubled up or late, and
 the penalties its contract sets for missed runs. Users: `schoolBusContractor`.
 - driver call-outs today — worklist — pattern: worklist
 - coverage board by route — kanban — has: `universal.status.statusBoard`
-- spare buses and buses down — list report — has: `common.asset.register`
+- spare buses and buses down — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - missed and late runs for the district — report — pattern: report
 - penalties under the contract — list report — pattern: list report
 
@@ -2699,7 +2699,7 @@ Ferry fares beyond the single ticket: commuter books and monthly passes, residen
 address, vehicle fares by length, freight and truck reservations, group and school rates, and passes counted at the
 gate. Users: `ferryOperator`.
 - fares by passenger, vehicle length and freight — transaction entry — has: `universal.quantity.rateTable`
-- passes and commuter books — list report — has: `business.subscription.subscriptionsList`
+- passes and commuter books — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - resident discount with proof of address — create and edit form — pattern: create and edit form
 - pass scans at the gate — mobile task — has: `universal.composed.passScan`
 - freight and truck reservations — calendar — pattern: calendar
@@ -2711,11 +2711,11 @@ Models: `travel.fare`, `business.subscription`; missing *ferryPass*, *residentDi
 Vessel and terminal security under the Maritime Transportation Security Act: the approved security plan and the
 security officers, MARSEC levels set by the Coast Guard, passenger and vehicle screening by level, TWIC cards held by
 crew and terminal staff, security drills and exercises, and incidents reported. Users: `ferryOperator`.
-- security plan and its amendments — library — has: `common.document.library`
+- security plan and its amendments — library — has: `universal.screen.recordTable` over `common.document.document`
 - MARSEC level and screening by sailing — checklist — pattern: checklist
-- TWIC cards by person — list report — has: `industry.publicSector.license.licenseList`
-- security drills and exercises — calendar — has: `common.event.eventCalendar`
-- security incidents — kanban — has: `business.support.caseQueue`
+- TWIC cards by person — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- security drills and exercises — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- security incidents — kanban — has: `universal.screen.recordTable` over `business.support.supportCase`
 
 Models: `common.document`, `industry.publicSector.license`; missing *securityPlan*, *marsecLevel*, *screeningRecord*,
 *twicCard* (sensitive), *securityDrill*, *securityIncident*.
@@ -2729,7 +2729,7 @@ payments wired at the day's exchange rate. Users: `importExportTrader`.
 - purchase order with deposit and balance — object page — pattern: object page
 - production milestones by order — gantt — has: `business.project.milestoneTimeline`
 - pre-shipment inspection with defects — mobile task — pattern: mobile task
-- supplier payments in currency — list report — has: `business.payment.paymentsList`
+- supplier payments in currency — list report — has: `universal.screen.recordTable` over `business.payment.payment`
 
 Models: `business.procurement`, `business.payment`, `universal.quantity.exchangeRate`; missing *factoryAudit*,
 *sampleRequest*, *productionMilestone*, *preShipmentInspection*, *supplierDeposit*.
@@ -2743,8 +2743,8 @@ record kept for audits. Users: `importExportTrader`.
 - broker entries against invoice and HS code — report — pattern: report
 - duty and extra tariff rates by product — create and edit form — has: `universal.rule.decisionTableEditor`
 - drawback claims — list report — pattern: list report
-- export licences and their use — list report — has: `industry.publicSector.license.licenseList`
-- entry records kept five years — library — has: `common.document.library`
+- export licences and their use — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- entry records kept five years — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `universal.classification`, `business.shipment`, `common.document`; missing *importerSecurityFiling*,
 *entryReview*, *tariffRate*, *drawbackClaim*, *exportLicence*.
@@ -2756,7 +2756,7 @@ seller selling. Users: `marketplaceOperator`.
 - seller applications to approve — worklist — has: `universal.rule.approvalInbox`
 - identity and business verification with tax forms — wizard — has: `universal.composed.wizard`
 - high-volume sellers due for INFORM recertification — worklist — pattern: worklist
-- seller tiers and plans — list report — has: `business.subscription.subscriptionsList`
+- seller tiers and plans — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - seller health score — object page — pattern: object page
 
 Models: `common.party`, `business.customerRelationship`, `business.subscription`; missing *marketSeller*,
@@ -2779,11 +2779,11 @@ Models: `business.product`, `universal.classification`; missing *marketListing*,
 Money owed to sellers: the take rate and fee schedule by category and plan, each order split into seller proceeds and
 platform fees, payouts on their schedule, holds and rolling reserves on risky sellers, payouts reconciled to the payment
 processor, and Form 1099-K for each seller. Users: `marketplaceOperator`.
-- take rate and fee schedule by category — create and edit form — has: `business.pricing.priceListGrid`
+- take rate and fee schedule by category — create and edit form — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - order splits into proceeds and fees — list report — pattern: list report
-- payout schedule — calendar — has: `business.payment.payoutSchedule`
+- payout schedule — calendar — has: `universal.screen.recordTotals` over `business.payment.payout`
 - holds and rolling reserves — worklist — pattern: worklist
-- payouts reconciled to the processor — report — has: `business.accounting.bankReconciliation`
+- payouts reconciled to the processor — report — has: `universal.screen.recordTable` over `business.accounting.bankStatementLine`
 - 1099-K by seller — document view — has: `universal.docs.report`
 
 Models: `business.payment`, `business.pricing`, `business.accounting`; missing *takeRateSchedule*, *orderSplit*,
@@ -2793,11 +2793,11 @@ Models: `business.payment`, `business.pricing`, `business.accounting`; missing *
 Keeps the marketplace safe: reports from buyers and sellers, fraud and counterfeit signals, enforcement actions from a
 warning to a ban, appeals against them, intellectual property takedown notices with counter-notices, and the
 enforcement totals published each year. Users: `marketplaceOperator`.
-- reports and flags to triage — worklist — has: `business.support.caseQueue`
+- reports and flags to triage — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - fraud and counterfeit signals by account — analytical list — pattern: analytical list
 - enforcement action on an account — object page — pattern: object page
 - appeals — kanban — pattern: kanban
-- takedown notice and counter-notice deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
+- takedown notice and counter-notice deadlines — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - enforcement totals by year — report — pattern: report
 
 Models: `business.support`, `common.party`; missing *safetyReport*, *riskSignal*, *enforcementAction*,
@@ -2822,7 +2822,7 @@ and how fast), buyer and seller cohorts, and supply and demand by category and r
 - GMV, take rate and net revenue — overview — pattern: overview
 - liquidity by category — analytical list — pattern: analytical list
 - buyer and seller cohorts — report — pattern: report
-- supply and demand by region — map — has: `common.place.placeMap`
+- supply and demand by region — map — has: `universal.screen.recordMap` over `common.place.place`
 
 Models: `business.order`, `business.payment`, `common.place`; missing *marketplaceKpi*, *cohortSnapshot*.
 
@@ -2830,11 +2830,11 @@ Models: `business.order`, `business.payment`, `common.place`; missing *marketpla
 Plans what goes in each cycle's box: the theme, the items chosen against a cost per box, variants by subscriber
 profile (size, skin type, diet), samples and full-size products sourced from brands on promotion deals, and the reveal
 content for subscribers. Users: `subscriptionBox`.
-- cycle themes on the calendar — calendar — has: `business.marketing.campaignCalendar`
-- items for a box against cost per box — master-detail — has: `business.product.billOfMaterials`
+- cycle themes on the calendar — calendar — has: `universal.screen.recordCalendar` over `business.marketing.campaign`
+- items for a box against cost per box — master-detail — has: `universal.screen.recordTree` over `business.product.component`
 - box variants by subscriber profile — create and edit form — has: `universal.rule.decisionTableEditor`
-- brand sample and promotion deals — list report — has: `common.agreement.agreementsList`
-- reveal content and item cards — gallery — has: `common.media.gallery`
+- brand sample and promotion deals — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- reveal content and item cards — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 
 Models: `business.product`, `business.marketing`, `common.agreement`; missing *boxCycle*, *boxVariant*, *curatedItem*,
 *brandSampleDeal*.
@@ -2844,7 +2844,7 @@ Charges subscribers on the cycle: the billing date and the cut-off for each cycl
 pauses, gift subscriptions, failed cards retried, and cancellation online with the renewal notices the automatic
 renewal laws require. Users: `subscriptionBox`.
 - billing date and cut-off by cycle — calendar — pattern: calendar
-- subscribers by plan — list report — has: `business.subscription.subscriptionsList`
+- subscribers by plan — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - skips, pauses and gift subscriptions — list report — pattern: list report
 - failed cards to retry — worklist — pattern: worklist
 - renewal notices and online cancellation — worklist — has: `universal.docs.letter`
@@ -2857,10 +2857,10 @@ Builds each cycle's boxes: the build plan by variant from the cycle's billed cou
 stations assembling boxes by variant, short items with substitutes, and the ship window by carrier. Users:
 `subscriptionBox`.
 - build plan by variant — report — pattern: report
-- items received against the build plan — list report — has: `business.inventory.stockList`
-- kitting stations by variant — kanban — has: `industry.manufacturing.productionRun.runBoard`
+- items received against the build plan — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- kitting stations by variant — kanban — has: `universal.screen.recordBoard` over `industry.manufacturing.productionRun.productionRun`
 - short items and substitutes — worklist — pattern: worklist
-- ship window by carrier — gantt — has: `business.workEffort.gantt`
+- ship window by carrier — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 
 Models: `business.inventory`, `business.product`, `business.shipment`; missing *kitBuildPlan*, *kitSubstitution*,
 *shipWindow*.
@@ -2873,7 +2873,7 @@ and their take-up, lifetime value against acquisition cost, and win-back campaig
 - cancellation reasons — report — pattern: report
 - save offers and take-up — list report — has: `business.pricing.promotionEditor`
 - lifetime value against acquisition cost — report — has: `business.subscription.usageChart`
-- win-back campaigns — list report — has: `business.marketing.campaignResults`
+- win-back campaigns — list report — has: `universal.screen.recordChart` over `business.marketing.campaign`
 
 Models: `business.subscription`, `business.marketing`; missing *cancellationReason*, *saveOffer*, *retentionCohort*.
 
@@ -2894,7 +2894,7 @@ certified scales) and insurance certificates. Users: `farmersMarketOrganizer`.
 - vendor applications for the season — worklist — has: `universal.rule.approvalInbox`
 - producer verification with a farm visit — checklist — pattern: checklist
 - vendors by product category — list report — has: `common.party.directory`
-- vendor permits and insurance expiring — list report — has: `industry.publicSector.license.licenseList`
+- vendor permits and insurance expiring — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - vendor rules agreement — document view — has: `common.agreement.signaturePanel`
 
 Models: `common.party`, `common.agreement`, `common.compliance.credential`; missing *marketVendor*,
@@ -2904,9 +2904,9 @@ Models: `common.party`, `common.agreement`, `common.compliance.credential`; miss
 Stalls and what vendors pay for them: the stall map with sizes and power, season and daily stall assignments, fees by
 the day, the season or a share of sales, invoices and payments, and vendor balances owed. Users:
 `farmersMarketOrganizer`.
-- stall map with sizes and power — drawing — has: `common.place.floorPlan`
+- stall map with sizes and power — drawing — has: `universal.screen.recordCards` over `common.place.place`
 - stall assignments for the season — list report — pattern: list report
-- stall fee schedule — create and edit form — has: `business.pricing.priceListGrid`
+- stall fee schedule — create and edit form — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - vendor invoices and payments — list report — has: `business.invoice.invoicesList`
 - vendor balances owed — report — has: `business.invoice.agingChart`
 
@@ -2917,7 +2917,7 @@ Models: `common.place`, `business.invoice`, `business.payment`; missing *stall*,
 Runs each market day of the season: the season calendar, vendor check-in and the day's stall layout, the setup and
 breakdown checklist, weather calls and cancellations sent to vendors, shopper counts, and the day's report. Users:
 `farmersMarketOrganizer`.
-- market days in the season — calendar — has: `common.event.eventCalendar`
+- market days in the season — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - vendor check-in for the day — mobile task — pattern: mobile task
 - setup and breakdown checklist — checklist — pattern: checklist
 - weather call to vendors — create and edit form — has: `common.communication.composer`
@@ -2932,9 +2932,9 @@ settlement against the processor, the market's FNS authorisation, and the grant'
 `farmersMarketOrganizer`.
 - token issue at the market booth — transaction entry — pattern: transaction entry
 - incentive match against the daily cap — create and edit form — has: `universal.rule.decisionTableEditor`
-- vendor token redemption and reimbursement — list report — has: `business.payment.payoutSchedule`
-- EBT settlement against the processor — report — has: `business.accounting.bankReconciliation`
-- FNS authorisation and renewal — list report — has: `industry.publicSector.license.licenseList`
+- vendor token redemption and reimbursement — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
+- EBT settlement against the processor — report — has: `universal.screen.recordTable` over `business.accounting.bankStatementLine`
+- FNS authorisation and renewal — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - incentive grant report — document view — has: `universal.docs.report`
 
 Models: `business.payment`, `business.accounting`, `common.agreement`; missing *marketTokenIssue*, *tokenRedemption*,
@@ -2944,7 +2944,7 @@ Models: `business.payment`, `business.accounting`, `common.agreement`; missing *
 Books the boats' trips: private charters and shared trips sold by the seat, half-day, full-day and overnight trips by
 boat, deposits and balances, weather calls with rebooking or refunds, and passengers' fishing licences and waivers.
 Users: `boatCharter`.
-- trips by boat — calendar — has: `industry.hospitality.reservation.reservationCalendar`
+- trips by boat — calendar — has: `universal.screen.recordCalendar` over `industry.hospitality.reservation.reservation`
 - book a private or shared trip — wizard — has: `universal.screen.booking`
 - seats left on shared trips — list report — pattern: list report
 - weather call with rebooking or refund — worklist — pattern: worklist
@@ -2957,9 +2957,9 @@ Models: `industry.travel.reservation`, `common.event`, `common.agreement`; missi
 The captains and deckhands: Coast Guard licences (six-pack or Master) and their renewals with medical certificates, the
 drug testing program with random selections, crew assigned to each trip, and crew pay with day rates and tips. Users:
 `boatCharter`.
-- captains' licences and medical certificates — list report — has: `industry.publicSector.license.renewalCalendar`
+- captains' licences and medical certificates — list report — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - random drug test selections — worklist — pattern: worklist
-- crew assigned to trips — calendar — has: `industry.professionalServices.utilization.staffingTimeline`
+- crew assigned to trips — calendar — has: `universal.screen.recordCalendar` over `industry.professionalServices.utilization.staffingAssignment`
 - crew day rates and tips — report — has: `business.payroll.payRunWizard`
 
 Models: `common.compliance.credential`, `business.payroll`, `business.humanResources`; missing *captainLicence*
@@ -2969,8 +2969,8 @@ Models: `common.compliance.credential`, `business.payroll`, `business.humanResou
 Fuel the boats burn: fuel taken at the dock by boat, gallons and engine hours per trip, burn per hour against the
 boat's normal, fuel cost per trip, and the fuel surcharge set from the price per gallon. Users: `boatCharter`.
 - fuel taken by boat — transaction entry — pattern: transaction entry
-- gallons and engine hours per trip — list report — has: `science.measurement.seriesTable`
-- burn per hour against normal — analytical list — has: `science.measurement.liveChart`
+- gallons and engine hours per trip — list report — has: `universal.screen.recordTable` over `science.measurement.reading`
+- burn per hour against normal — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - fuel surcharge by price per gallon — create and edit form — has: `universal.quantity.rateTable`
 
 Models: `common.asset`, `science.measurement`; missing *fuelLog*, *fuelSurcharge*.
@@ -2995,8 +2995,8 @@ Users: `boatCharter`.
 - catch report with photos — mobile task — has: `common.media.uploader`
 - size and bag limits by species — list report — has: `universal.rule.decisionTableEditor`
 - for-hire logbook entries to file — worklist — pattern: worklist
-- charter permits and renewals — list report — has: `industry.publicSector.license.licenseList`
-- catch gallery — gallery — has: `common.media.gallery`
+- charter permits and renewals — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- catch gallery — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 
 Models: `common.media`, `common.compliance.credential`; missing *catchReport*, *speciesLimit*, *forHireLogbookEntry*.
 
@@ -3005,7 +3005,7 @@ Stock the distributor keeps at a customer's site: each closet, kitchen or line w
 count on a handheld, the replenishment order made from count against par, what each site used by month, and usage
 reports the facility manager reviews against budget. Users: `jansanDistributor`.
 - customer sites with their par levels — master-detail — pattern: master-detail
-- count a supply closet against par — mobile task — has: `business.inventory.countSheet`
+- count a supply closet against par — mobile task — has: `universal.screen.recordTable` over `business.inventory.stockCount`
 - replenishment orders from counts — worklist — pattern: worklist
 - usage by site and month — analytical list — pattern: analytical list
 - usage against budget for the facility manager — report — pattern: report
@@ -3019,10 +3019,10 @@ proofs approved by the customer, plates and dies charged once and kept on file, 
 minimum and overrun allowance, and the finished stock held for the customer and released against a blanket order.
 Users: `jansanDistributor`.
 - packaging specs by customer — list report — pattern: list report
-- artwork proof for approval — document view — has: `common.document.compare`
-- plates and dies on file — list report — has: `common.asset.register`
+- artwork proof for approval — document view — has: `universal.screen.recordDetail` over `common.document.document`
+- plates and dies on file — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - print runs at converters — kanban — pattern: kanban
-- customer-owned stock and blanket releases — object page — has: `business.inventory.stockList`
+- customer-owned stock and blanket releases — object page — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 
 Models: `business.product`, `business.procurement`, `common.document`, `common.asset`; missing *packagingSpec*,
 *artworkProof*, *printJob*, *plateOrDie*, *blanketOrder*.
@@ -3031,7 +3031,7 @@ Models: `business.product`, `business.procurement`, `common.document`, `common.a
 Towel, tissue and soap dispensers and floor machines placed at customers: each unit installed by location, the
 agreement that loans it against refill purchases, refills bought against the commitment, units pulled when a customer
 leaves, and floor machine repairs and loaners. Users: `jansanDistributor`.
-- dispensers placed by customer and location — list report — has: `common.asset.register`
+- dispensers placed by customer and location — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - loan agreement with refill commitment — object page — has: `common.agreement.signaturePanel`
 - refills bought against commitment — report — pattern: report
 - units to pull back — worklist — pattern: worklist
@@ -3044,11 +3044,11 @@ Models: `common.asset`, `common.agreement`, `business.order`; missing *dispenser
 Manufacturer special pricing for a customer contract: the agreement with contract cost by item and customer, sales
 billed below list cost, the ship-and-debit claim filed with the manufacturer for the difference, claims paid or
 rejected, and contracts that end. Users: `jansanDistributor`.
-- special pricing agreements by manufacturer — list report — has: `common.agreement.agreementsList`
-- contract cost by item and customer — create and edit form — has: `business.pricing.priceListGrid`
+- special pricing agreements by manufacturer — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- contract cost by item and customer — create and edit form — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - claims to file from contract sales — worklist — pattern: worklist
 - claims paid and rejected — report — pattern: report
-- contract end dates — calendar — has: `common.agreement.renewalCalendar`
+- contract end dates — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 
 Models: `common.agreement`, `business.pricing`, `business.order.order`; missing *specialPricingAgreement*,
 *shipDebitClaim*, *claimRejection*.
@@ -3076,7 +3076,7 @@ written notices of allocation, Form 1099-PATR, and retained patronage revolved o
 - allocations by member — list report — pattern: list report
 - notices of allocation and 1099-PATR — document view — has: `business.invoice.printableInvoice`
 - retained patronage to revolve — report — pattern: report
-- dividend checks and store credit paid — list report — has: `business.payment.paymentsList`
+- dividend checks and store credit paid — list report — has: `universal.screen.recordTable` over `business.payment.payment`
 
 Models: `business.tax`, `business.payment`, `retail.pointOfSale`; missing *patronageAllocation*,
 *patronageNotice* (sensitive), *retainedPatronage*.
@@ -3086,7 +3086,7 @@ What membership earns at the register: the member discount and member sale days,
 income-qualified food access program with its larger discount and equity help, and working members' hours that earn a
 discount. Users: `groceryCoop`.
 - member discounts and sale days — create and edit form — has: `business.pricing.promotionEditor`
-- member-only prices — list report — has: `business.pricing.priceListGrid`
+- member-only prices — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - food access enrolment and renewal — worklist — pattern: worklist
 - working member hours — calendar — pattern: calendar
 - discounts given by program — report — pattern: report
@@ -3114,7 +3114,7 @@ Users: seafoodWholesaler.
 Screens:
 - receiving check with temperatures — mobile task — has: `universal.composed.receivingCheck`
 - daily price list — document view — pattern: document view
-- origin and catch method labels — document view — has: `universal.composed.originLabel`
+- origin and catch method labels — document view — has: `universal.composed.paperForm`
 - lot trace — hierarchy view — has: `universal.composed.lotTrace`
 
 Models: uses `business.inventory`, `business.pricing`; missing `seafoodLot`, `dailyPrice`.
@@ -3207,7 +3207,7 @@ Deliveries and haul-aways, installs, protection plans and maker rebates.
 Users: applianceStore.
 
 Screens:
-- delivery and haul-away route — map view — has: `universal.composed.driverRoute`
+- delivery and haul-away route — map view — has: `universal.composed.routeLine`
 - install checklist — checklist — pattern: checklist
 - protection plans sold — list report — pattern: list report
 - maker rebates — list report — pattern: list report
@@ -3232,7 +3232,7 @@ Users: butcherShop.
 Screens:
 - carcass breakdown and yield — transaction entry — pattern: transaction entry
 - custom cut orders — create and edit form — has: `universal.composed.cutSheet`
-- scale labels — document view — has: `universal.composed.scaleLabel`
+- scale labels — document view — has: `universal.composed.paperForm`
 
 Models: uses `business.inventory`; missing `carcassBreakdown`, `scaleLabel`.
 
@@ -3375,7 +3375,7 @@ Users: grainElevator.
 
 Screens:
 - load in with moisture and discounts — transaction entry — pattern: transaction entry
-- bins by grade — list report — has: `universal.composed.binLevels`
+- bins by grade — list report — has: `universal.composed.fillLevels`
 - grower contracts — list report — pattern: list report
 - settlements — document view — has: `universal.composed.grainSettlement`
 
@@ -3431,7 +3431,7 @@ Users: mattressStore.
 Screens:
 - sleep profile — wizard — pattern: transaction entry
 - comfort trials and returns — worklist — pattern: worklist
-- deliveries — map view — has: `universal.composed.driverRoute`
+- deliveries — map view — has: `universal.composed.routeLine`
 
 Models: uses `industry.retail.pointOfSale`; missing `comfortTrial`, `delivery`.
 
@@ -3475,7 +3475,7 @@ Users: nurseryWholesale.
 Screens:
 - availability by size — list report — pattern: list report
 - cart loads — document view — has: `universal.composed.cartLoad`
-- lots by block — map view — has: `universal.composed.spotMap`
+- lots by block — map view — has: `universal.composed.slotBoard`
 
 Models: uses `business.inventory`; missing `plantLot`, `cartLoad`.
 
@@ -3563,7 +3563,7 @@ Users: feedMill.
 Screens:
 - medicated feed record — transaction entry — pattern: transaction entry
 - formulas — transaction entry — has: `universal.composed.feedMix`
-- bulk deliveries — map view — has: `universal.composed.driverRoute`
+- bulk deliveries — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.order`; missing `formula`, `medicatedFeed`.
 
@@ -3573,7 +3573,7 @@ Users: propaneDealer.
 
 Screens:
 - tanks forecast by degree days — analytical list — pattern: analytical list
-- delivery routes — map view — has: `universal.composed.driverRoute`
+- delivery routes — map view — has: `universal.composed.routeLine`
 - leak checks — checklist — pattern: checklist
 
 Models: uses `common.asset`; missing `tank`, `degreeDay`.
@@ -3594,7 +3594,7 @@ Stalls rented by day on the map and vendors' tax permits.
 Users: swapMeet.
 
 Screens:
-- stalls by day — map view — has: `universal.composed.stallMap`
+- stalls by day — map view — has: `universal.composed.slotBoard`
 - vendor tax permits — list report — pattern: list report
 
 Models: uses `common.place`; missing `stall`, `vendorDay`.
@@ -3626,7 +3626,7 @@ Users: livestockHauler.
 
 Screens:
 - haul manifest — transaction entry — pattern: transaction entry
-- routes — map view — has: `universal.composed.driverRoute`
+- routes — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.shipment`; missing `load`, `head`.
 
@@ -3675,7 +3675,7 @@ Aircraft parked on the ramp and fuel uplifts.
 Users: fboOperator.
 
 Screens:
-- aircraft on the ramp — overview — has: `universal.composed.rampMap`
+- aircraft on the ramp — overview — has: `universal.composed.slotBoard`
 - fuel uplifts — list report — has: `universal.composed.fuelOrders`
 
 Models: uses `common.place`; missing `aircraft`, `uplift`.
@@ -3685,7 +3685,7 @@ Vehicles set by row in the yard and parts pulled.
 Users: salvageYard.
 
 Screens:
-- vehicles by row — map view — has: `universal.composed.yardRows`
+- vehicles by row — map view — has: `universal.composed.slotBoard`
 - parts pulled — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `vehicle`, `row`.
@@ -3785,7 +3785,7 @@ Inbound and outbound trailers by dock door and the check of each receipt.
 Users: crossDock.
 
 Screens:
-- dock door board — overview — has: `universal.composed.dockDoorBoard`
+- dock door board — overview — has: `universal.composed.slotBoard`
 - receiving check — checklist — has: `universal.composed.receivingCheck`
 
 Models: uses `business.shipment`; missing `door`, `transfer`.
@@ -3805,7 +3805,7 @@ The pallet built for the flight and the air waybills on it.
 Users: airCargoAgent.
 
 Screens:
-- ULD build-up — document view — has: `universal.composed.uldPlan`
+- ULD build-up — document view — has: `universal.composed.nestingSheet`
 - air waybills — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `uld`, `waybill`.
@@ -3895,7 +3895,7 @@ Booths on the floor plan by dealer and each dealer's sales and rent.
 Users: antiqueMall.
 
 Screens:
-- booth map — map view — has: `universal.composed.boothMap`
+- booth map — map view — has: `universal.composed.slotBoard`
 - dealer sales — list report — pattern: list report
 
 Models: uses `common.place`; missing `booth`, `dealer`.
@@ -3984,7 +3984,7 @@ Seats sold on a coach and the baggage tags of a run.
 Users: intercityBus.
 
 Screens:
-- coach seat map — document view — has: `universal.composed.seatMap`
+- coach seat map — document view — has: `universal.composed.slotBoard`
 - baggage tags — list report — pattern: list report
 
 Models: uses `business.appointment`; missing `seat`, `baggage`.
@@ -4014,7 +4014,7 @@ Users: logHauler.
 
 Screens:
 - load tickets — list report — pattern: list report
-- scale ticket — document view — has: `universal.composed.scaleTicket`
+- scale ticket — document view — has: `universal.composed.paperForm`
 
 Models: uses `business.shipment`; missing `load`, `scale`.
 
@@ -4023,7 +4023,7 @@ The escort route with its clearances and the route permits.
 Users: pilotCar.
 
 Screens:
-- escort route — map view — has: `universal.composed.escortRoutes`
+- escort route — map view — has: `universal.composed.routeLine`
 - route permits — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `route`, `permit`.
@@ -4139,7 +4139,7 @@ Users: hotTubDealer.
 
 Screens:
 - site check — checklist — pattern: checklist
-- delivery path — document view — has: `universal.composed.deliveryPath`
+- delivery path — document view — has: `universal.composed.routeLine`
 
 Models: uses `business.order`; missing `site`, `path`.
 
@@ -4167,7 +4167,7 @@ Stops on a truck's route and the bag manifest of each.
 Users: armoredCarrier.
 
 Screens:
-- route stops — map view — has: `universal.composed.stopRouteMap`
+- route stops — map view — has: `universal.composed.routeLine`
 - bag manifest — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `stop`, `bag`.
@@ -4186,7 +4186,7 @@ The truck's load plan and the stops of the day.
 Users: furnitureDelivery.
 
 Screens:
-- truck load plan — document view — has: `universal.composed.truckLoadPlan`
+- truck load plan — document view — has: `universal.composed.nestingSheet`
 - delivery stops — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `load`, `stop`.
@@ -4243,7 +4243,7 @@ Tire sizes by rack in the warehouse.
 Users: tireWholesaler.
 
 Screens:
-- rack map — map view — has: `universal.composed.tireRackMap`
+- rack map — map view — has: `universal.composed.slotBoard`
 
 Models: uses `business.inventory`; missing `rack`.
 
@@ -4252,7 +4252,7 @@ Press sheets cut down from parent sheets for an order.
 Users: paperDistributor.
 
 Screens:
-- cut-down sheet — document view — has: `universal.composed.paperCutDown`
+- cut-down sheet — document view — has: `universal.composed.nestingSheet`
 
 Models: uses `business.order`; missing `sheet`, `cut`.
 
@@ -4333,7 +4333,7 @@ Tins on the wall by tea and level.
 Users: teaShop.
 
 Screens:
-- tin wall — document view — has: `universal.composed.tinWall`
+- tin wall — document view — has: `universal.composed.fillLevels`
 
 Models: uses `business.inventory`; missing `tin`.
 
@@ -4370,7 +4370,7 @@ Landings around the harbor with the next boat at each.
 Users: waterTaxi.
 
 Screens:
-- landings map — map view — has: `universal.composed.waterTaxiStops`
+- landings map — map view — has: `universal.composed.routeLine`
 
 Models: uses `common.place`; missing `landing`.
 
@@ -4379,7 +4379,7 @@ The trolley loop with its stops and the departures of the day.
 Users: sightseeingTrolley.
 
 Screens:
-- trolley loop — map view — has: `universal.composed.stopRouteMap`
+- trolley loop — map view — has: `universal.composed.routeLine`
 - departures — list report — pattern: list report
 
 Models: uses `common.place`; missing `loop`, `departure`.
@@ -4436,7 +4436,7 @@ The bins of a customer's tool crib with their levels.
 Users: industrialSupply.
 
 Screens:
-- tool crib bins — document view — has: `universal.composed.stockBinWall`
+- tool crib bins — document view — has: `universal.composed.slotBoard`
 
 Models: uses `business.inventory`; missing `bin`.
 
@@ -4482,7 +4482,7 @@ The bins of the shop by region with bottles left.
 Users: wineShop.
 
 Screens:
-- wine bins — document view — has: `universal.composed.stockBinWall`
+- wine bins — document view — has: `universal.composed.slotBoard`
 
 Models: uses `business.inventory`; missing `bin`.
 
@@ -4585,7 +4585,7 @@ The bead wall by color and size and the classes this month.
 Users: beadShop.
 
 Screens:
-- bead wall — document view — has: `universal.composed.stockBinWall`
+- bead wall — document view — has: `universal.composed.slotBoard`
 - class calendar — calendar — pattern: calendar
 
 Models: uses `business.inventory`; missing `bin`, `class`.
@@ -4615,7 +4615,7 @@ Bulk dispensers by fill level and the refill sales by weight.
 Users: refillShop.
 
 Screens:
-- dispenser levels — document view — has: `universal.composed.dispenserLevels`
+- dispenser levels — document view — has: `universal.composed.fillLevels`
 - refill sales — transaction entry — pattern: transaction entry
 
 Models: uses `business.inventory`; missing `dispenser`, `weight`.
@@ -4635,7 +4635,7 @@ Scheduled hops between lakes and the weight and balance of a flight.
 Users: seaplaneOperator.
 
 Screens:
-- lake hops — map view — has: `universal.composed.lakeHops`
+- lake hops — map view — has: `universal.composed.routeLine`
 - weight and balance — document view — has: `universal.composed.weightAndBalance`
 
 Models: uses `business.appointment`; missing `hop`, `balance`.
@@ -4656,7 +4656,7 @@ Users: carriageTours.
 
 Screens:
 - horse hours — analytical list — pattern: analytical list
-- carriage route — map view — has: `universal.composed.stopRouteMap`
+- carriage route — map view — has: `universal.composed.routeLine`
 
 Models: uses `common.asset`; missing `horse`, `route`.
 
@@ -4665,7 +4665,7 @@ Sightings plotted for a trip and the season tally by species.
 Users: whaleWatch.
 
 Screens:
-- sighting chart — map view — has: `universal.composed.sightingChart`
+- sighting chart — map view — has: `universal.composed.routeLine`
 - species tally — analytical list — pattern: analytical list
 
 Models: uses `common.event`; missing `sighting`.
@@ -4675,7 +4675,7 @@ The night's fueling route of fleet yards and gallons by truck.
 Users: mobileFueling.
 
 Screens:
-- fueling route — map view — has: `universal.composed.stopRouteMap`
+- fueling route — map view — has: `universal.composed.routeLine`
 - gallons delivered — list report — pattern: list report
 
 Models: uses `business.shipment`; missing `route`, `gallons`.
@@ -4794,7 +4794,7 @@ The fly bins by pattern and size and the river flows this week.
 Users: flyShop.
 
 Screens:
-- fly bins — document view — has: `universal.composed.flyBins`
+- fly bins — document view — has: `universal.composed.slotBoard`
 - river report — analytical list — pattern: analytical list
 
 Models: uses `business.inventory`; missing `fly`, `bin`, `river`.
@@ -4874,8 +4874,8 @@ Horses in the van stall by stall and the stops of a haul.
 Users: horseTransport.
 
 Screens:
-- van stalls — document view — has: `universal.composed.horseStalls`
-- haul stops — map view — has: `universal.composed.haulStops`
+- van stalls — document view — has: `universal.composed.slotBoard`
+- haul stops — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.order`; missing `stall`, `stop`.
 
@@ -4895,7 +4895,7 @@ Users: boatTransporter.
 
 Screens:
 - trailer load — document view — has: `universal.composed.boatTrailerLoad`
-- transport route — map view — has: `universal.composed.haulStops`
+- transport route — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.order`; missing `trailer`, `route`.
 
@@ -4915,7 +4915,7 @@ Users: heatingOilDealer.
 
 Screens:
 - degree days — analytical list — pattern: analytical list
-- delivery route — map view — has: `universal.composed.stopRouteMap`
+- delivery route — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.order`; missing `degree`, `day`, `route`.
 
@@ -4924,7 +4924,7 @@ The wall of rented boxes and the packages held for box holders.
 Users: mailboxStore.
 
 Screens:
-- mailbox wall — document view — has: `universal.composed.mailboxWall`
+- mailbox wall — document view — has: `universal.composed.slotBoard`
 - package log — list report — pattern: list report
 
 Models: uses `common.party`; missing `box`, `package`.
@@ -5014,7 +5014,7 @@ The farm pickup route with tank readings and samples.
 Users: milkHauler.
 
 Screens:
-- farm route — map view — has: `universal.composed.stopRouteMap`
+- farm route — map view — has: `universal.composed.routeLine`
 - tank pickup — mobile task — has: `universal.composed.custodyScan`
 
 Models: uses `business.order`; missing `pickup`, `sample`.
@@ -5035,7 +5035,7 @@ Users: petTransport.
 
 Screens:
 - trip manifest — list report — pattern: list report
-- trip route — map view — has: `universal.composed.haulStops`
+- trip route — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.order`; missing `trip`, `pet`.
 
@@ -5054,7 +5054,7 @@ Sailings by date and the cabins booked on each deck.
 Users: riverCruise.
 
 Screens:
-- cabin plan — document view — has: `universal.composed.cabinDeckPlan`
+- cabin plan — document view — has: `universal.composed.slotBoard`
 - sailings — calendar — pattern: calendar
 
 Models: uses `business.event`; missing `sailing`, `cabin`.
@@ -5084,7 +5084,7 @@ Home and office stops with bottles out and deposits held.
 Users: waterDelivery.
 
 Screens:
-- delivery stops — map view — has: `universal.composed.stopRouteMap`
+- delivery stops — map view — has: `universal.composed.routeLine`
 - bottle deposits — list report — pattern: list report
 
 Models: uses `business.order`; missing `bottle`, `deposit`.
@@ -5125,7 +5125,7 @@ Users: airboatTours.
 
 Screens:
 - departures — calendar — pattern: calendar
-- tour route — map view — has: `universal.composed.stopRouteMap`
+- tour route — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.event`; missing `tour`, `seat`.
 
@@ -5174,7 +5174,7 @@ The fusti on the tasting wall by fill level and the bottles filled at the counte
 Users: oliveOilShop.
 
 Screens:
-- tasting wall — document view — has: `universal.composed.dispenserLevels`
+- tasting wall — document view — has: `universal.composed.fillLevels`
 - bottles filled — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `fusti`, `bottling`.
@@ -5275,7 +5275,7 @@ Users: touristRailroad.
 
 Screens:
 - train runs — calendar — pattern: calendar
-- seats by car — document view — has: `universal.composed.seatMap`
+- seats by car — document view — has: `universal.composed.slotBoard`
 
 Models: uses `industry.hospitality.reservation`; missing `train`, `run`, `car`, `seat`.
 
@@ -5404,7 +5404,7 @@ Winery stops on the route and the tours booked.
 Users: wineTours.
 
 Screens:
-- tour route — map view — has: `universal.composed.stopRouteMap`
+- tour route — map view — has: `universal.composed.routeLine`
 - bookings — calendar — pattern: calendar
 
 Models: uses `industry.hospitality.reservation`; missing `tour`, `winery`, `stop`.
@@ -5444,7 +5444,7 @@ Specimens by bin on the wall and the sales.
 Users: rockShop.
 
 Screens:
-- bins — document view — has: `universal.composed.stockBinWall`
+- bins — document view — has: `universal.composed.slotBoard`
 - sales — transaction entry — pattern: transaction entry
 
 Models: uses `business.inventory`; missing `specimen`, `sale`.
@@ -5464,7 +5464,7 @@ Pickups from tire shops on the route and the bales shipped.
 Users: tireRecycler.
 
 Screens:
-- pickups — map view — has: `universal.composed.stopRouteMap`
+- pickups — map view — has: `universal.composed.routeLine`
 - bales out — transaction entry — pattern: transaction entry
 
 Models: uses `common.compliance`; missing `pickup`, `bale`.
@@ -5494,7 +5494,7 @@ Donation pickups on the route and the items priced for the floor.
 Users: buildingReuseStore.
 
 Screens:
-- pickups — map view — has: `universal.composed.stopRouteMap`
+- pickups — map view — has: `universal.composed.routeLine`
 - items — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `donation`, `item`.
@@ -5575,7 +5575,7 @@ Users: cattleBuyer.
 
 Screens:
 - orders — list report — pattern: list report
-- loads — transaction entry — has: `universal.composed.scaleTicket`
+- loads — transaction entry — has: `universal.composed.paperForm`
 
 Models: uses `business.order`; missing `order`, `load`.
 
@@ -5584,7 +5584,7 @@ The day's station drops on the route and each load's papers.
 Users: fuelHauler.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - loads — list report — pattern: list report
 
 Models: uses `business.order`; missing `load`, `delivery`.
@@ -5624,7 +5624,7 @@ The day's machines on the route and each one's filter changes and water tests.
 Users: waterVending.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - tests — analytical list — pattern: analytical list
 
 Models: uses `common.asset`; missing `machine`, `service`, `visit`.
@@ -5735,7 +5735,7 @@ Users: restaurantSupply.
 
 Screens:
 - quotes — list report — pattern: list report
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.order`; missing `quote`, `delivery`.
 
@@ -5745,7 +5745,7 @@ Users: weldingSupply.
 
 Screens:
 - cylinders — mobile task — has: `universal.composed.assetCheckout`
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 
 Models: uses `common.asset`; missing `cylinder`, `delivery`.
 
@@ -5764,7 +5764,7 @@ Aircraft on the ramp to detail and the jobs.
 Users: aircraftDetailing.
 
 Screens:
-- ramp — document view — has: `universal.composed.rampMap`
+- ramp — document view — has: `universal.composed.slotBoard`
 - jobs — worklist — pattern: worklist
 
 Models: uses `business.workEffort`; missing `aircraft`, `job`.
@@ -5775,7 +5775,7 @@ Users: pedalPub.
 
 Screens:
 - tours — calendar — pattern: calendar
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 
 Models: uses `industry.hospitality.reservation`; missing `tour`, `waiver`.
 
@@ -5794,7 +5794,7 @@ Antlers bought by weight and the lots sold.
 Users: antlerBuyer.
 
 Screens:
-- purchases — document view — has: `universal.composed.scaleTicket`
+- purchases — document view — has: `universal.composed.paperForm`
 - lots — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `lot`, `purchase`.
@@ -5914,7 +5914,7 @@ The day's stops at job sites and the sales.
 Users: workBootTruck.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - sales — transaction entry — pattern: transaction entry
 
 Models: uses `industry.retail.pointOfSale`; missing `stop`, `sale`.
@@ -6014,7 +6014,7 @@ Loads weighed in at the scale house and the trailers hauled out.
 Users: transferStation.
 
 Screens:
-- tickets — document view — has: `universal.composed.scaleTicket`
+- tickets — document view — has: `universal.composed.paperForm`
 - hauls — list report — pattern: list report
 
 Models: uses `business.order`; missing `load`, `haul`, `out`.
@@ -6024,7 +6024,7 @@ Inbound loads weighed and the bales sold.
 Users: mrf.
 
 Screens:
-- tickets — document view — has: `universal.composed.scaleTicket`
+- tickets — document view — has: `universal.composed.paperForm`
 - bales — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `load`, `bale`.
@@ -6205,7 +6205,7 @@ Users: groundHandler.
 
 Screens:
 - turns — transaction entry — pattern: transaction entry
-- pallets — document view — has: `universal.composed.uldPlan`
+- pallets — document view — has: `universal.composed.nestingSheet`
 
 Models: uses `business.workEffort`; missing `flight`, `turn`.
 
@@ -6264,7 +6264,7 @@ The day's restaurant stops and the gallons collected.
 Users: cookingOilCollector.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - pickups — transaction entry — pattern: transaction entry
 
 Models: uses `business.workEffort`; missing `restaurant`, `pickup`.
@@ -6414,7 +6414,7 @@ Stones with their grading reports and the memos out.
 Users: diamondDealer.
 
 Screens:
-- grading — document view — has: `universal.composed.gemGradingReport`
+- grading — document view — has: `universal.composed.paperForm`
 - memos — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `stone`, `memo`.

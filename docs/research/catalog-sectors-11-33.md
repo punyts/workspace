@@ -764,15 +764,15 @@ Users: mixedFarm, grainFarm, produceFarm, dairyFarm, cattleRanch, vineyardWinery
 customAgServices (customers' fields), regenAgNonprofit (its demonstration farm), `agritourismFarm`.
 
 Screens:
-- fields — map — has: `industry.agriculture.field.fieldMap`
+- fields — map — has: `universal.screen.recordMap` over `industry.agriculture.field.field`
 - field list — list report — has: `industry.agriculture.field.fieldList`
 - field record — object page — has: `industry.agriculture.field.fieldDetail`
-- soil tests — report — has: `industry.agriculture.field.soilChart`
-- crop plan — calendar — has: `industry.agriculture.crop.plantingCalendar`
-- plantings by stage — kanban — has: `industry.agriculture.crop.plantingBoard`
+- soil tests — report — has: `universal.screen.recordTotals` over `industry.agriculture.field.soilSample`
+- crop plan — calendar — has: `universal.screen.recordCalendar` over `industry.agriculture.crop.planting`
+- plantings by stage — kanban — has: `universal.screen.recordBoard` over `industry.agriculture.crop.planting`
 - record an operation or application — mobile task — pattern: mobile task
 - application log for the regulator — report — pattern: report
-- yields — report — has: `industry.agriculture.crop.yieldReport`
+- yields — report — has: `universal.screen.recordTotals` over `industry.agriculture.crop.harvest`
 - enterprise costs per field — analytical list — pattern: analytical list
 
 Models: `industry.agriculture.field.field`, `soilSample`, `industry.agriculture.crop.crop`, `planting`, `harvest`,
@@ -784,10 +784,10 @@ Animals and groups, breeding and births, weights, treatments with withdrawal hol
 dairies and daily flock records for poultry. Users: mixedFarm, dairyFarm, cattleRanch, poultryFarm, regenAgNonprofit.
 
 Screens:
-- herd and groups — card list — has: `industry.agriculture.livestock.herdCards`
-- animal list — list report — has: `industry.agriculture.livestock.animalList`
+- herd and groups — card list — has: `universal.screen.recordCards` over `industry.agriculture.livestock.herd`
+- animal list — list report — has: `universal.screen.recordTable` over `industry.agriculture.livestock.animal`
 - animal record — object page — has: `industry.agriculture.livestock.animalDetail`
-- health calendar — calendar — has: `industry.agriculture.livestock.healthCalendar`
+- health calendar — calendar — has: `universal.screen.recordCalendar` over `industry.agriculture.livestock.healthEvent`
 - chute-side entry (weight, treatment, tag scan) — mobile task — pattern: mobile task
 - breeding and calving — calendar — pattern: calendar
 - withdrawal holds — worklist — pattern: worklist
@@ -835,15 +835,15 @@ Vessels (tanks, fermenters, barrels), bulk lots and the operations that move the
 packaging. Users: vineyardWinery, brewery, craftDistillery.
 
 Screens:
-- vessel map — map — has: `common.place.floorPlan`
+- vessel map — map — has: `universal.screen.recordCards` over `common.place.place`
 - vessels — card list — pattern: card list
 - lot — object page — pattern: object page
-- cellar work orders — kanban — has: `industry.manufacturing.productionRun.runBoard`
+- cellar work orders — kanban — has: `universal.screen.recordBoard` over `industry.manufacturing.productionRun.productionRun`
 - record an operation (transfer, addition, reading) — mobile task — pattern: mobile task
-- lab readings (Brix, gravity, pH, ABV) — report — has: `science.measurement.seriesTable`
-- fermentation curve — report — has: `science.measurement.liveChart`
+- lab readings (Brix, gravity, pH, ABV) — report — has: `universal.screen.recordTable` over `science.measurement.reading`
+- fermentation curve — report — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - lot composition — hierarchy — has: `universal.provenance.lineageGraph`
-- packaging runs — list report — has: `industry.manufacturing.productionRun.runList`
+- packaging runs — list report — has: `universal.screen.recordTable` over `industry.manufacturing.productionRun.productionRun`
 
 Models: `manufacturing.productionRun.productionRun`, `materialConsumption`, `productionOutput`,
 `science.measurement.reading`, `common.place.place`; missing *`vessel`*, *`bulkLot`*, *`cellarOperation`*, *`blend`*,
@@ -872,7 +872,7 @@ ingredient declarations, and printed batch tickets. Users: foodManufacturer, bre
 Screens:
 - formulas — list report — has: `universal.collection.tableList`
 - formula — object page — pattern: object page
-- formula lines — transaction entry — has: `business.product.billOfMaterials`
+- formula lines — transaction entry — has: `universal.screen.recordTree` over `business.product.component`
 - scale and cost — report — has: `business.pricing.priceSimulator`
 - batch ticket — document view — has: `universal.composed.batchRecord`
 - nutrition and label panel — document view — pattern: document view
@@ -889,8 +889,8 @@ Screens:
 - plan — document view — has: `common.document.editor`
 - hazards and controls — list report — pattern: list report
 - monitoring entry — mobile task — pattern: mobile task
-- readings against limits — report — has: `industry.manufacturing.qualityInspection.controlChart`
-- corrective actions — kanban — has: `industry.manufacturing.qualityInspection.nonconformanceBoard`
+- readings against limits — report — has: `universal.screen.recordTotals` over `industry.manufacturing.qualityInspection.inspectionResult`
+- corrective actions — kanban — has: `universal.screen.recordBoard` over `industry.manufacturing.qualityInspection.nonconformance`
 - approved suppliers — list report — has: `business.procurement.supplierScorecard`
 
 Models: `manufacturing.qualityInspection.inspectionPlan`, `inspectionResult`, `nonconformance`,
@@ -904,10 +904,10 @@ plumbingHvac (larger jobs), landscaping (design and build), `restorationContract
 
 Screens:
 - bid packages — list report — has: `industry.construction.bid.bidPackageList`
-- bids by stage — kanban — has: `industry.construction.bid.bidBoard`
+- bids by stage — kanban — has: `universal.screen.recordBoard` over `industry.construction.bid.bidPackage`
 - estimate lines — transaction entry — has: `industry.construction.bid.bidSheet`
 - breakdown by division — report — has: `industry.construction.bid.bidBreakdown`
-- assemblies — hierarchy — has: `business.product.billOfMaterials`
+- assemblies — hierarchy — has: `universal.screen.recordTree` over `business.product.component`
 - takeoff on a plan — has: `universal.composed.planTakeoff`
 - proposal — document view — has: `universal.docs.letter`
 
@@ -920,15 +920,15 @@ remodeler, siteContractor, commercialBuilder, specialtyTrade, `restorationContra
 `fireProtection`, `roofer`, `cablingContractor`, `landDeveloper`, `wellDriller`, `millworkShop`.
 
 Screens:
-- jobs — list report — has: `industry.construction.site.siteList`
+- jobs — list report — has: `universal.screen.recordTable` over `industry.construction.site.jobSite`
 - job — object page — has: `industry.construction.site.siteDetail`
 - budget against committed and actual — analytical list — pattern: analytical list
 - commitments (subcontracts, purchase orders) — list report — pattern: list report
 - code a bill — transaction entry — pattern: transaction entry
 - WIP report — report — pattern: report
-- change impact — report — has: `industry.construction.changeOrder.changeImpact`
+- change impact — report — has: `universal.screen.recordTotals` over `industry.construction.changeOrder.changeOrder`
 - change order log — list report — has: `industry.construction.changeOrder.changeOrderList`
-- change orders by status — kanban — has: `industry.construction.changeOrder.changeOrderBoard`
+- change orders by status — kanban — has: `universal.screen.recordBoard` over `industry.construction.changeOrder.changeOrder`
 - potential change orders (priced before the owner agrees) — worklist — pattern: worklist
 - owner change orders against subcontractor change orders — analytical list — pattern: analytical list
 
@@ -943,9 +943,9 @@ commercialBuilder, homeBuilder, remodeler, siteContractor.
 
 Screens:
 - daily log — create and edit form — has: `industry.construction.site.dailyLogForm`
-- sites on a map — map — has: `industry.construction.site.siteMap`
+- sites on a map — map — has: `universal.screen.recordMap` over `industry.construction.site.jobSite`
 - site photos by date and area — gallery — pattern: gallery
-- site inspections — list report — has: `industry.construction.inspection.inspectionList`
+- site inspections — list report — has: `universal.screen.recordTable` over `industry.construction.inspection.siteInspection`
 - inspection — object page — has: `industry.construction.inspection.inspectionDetail`
 - punch list — worklist — has: `industry.construction.inspection.punchList`
 - three-week lookahead — calendar — pattern: calendar
@@ -1041,7 +1041,7 @@ Screens:
 - tasks by category — hierarchy — has: `universal.hierarchy.tree`
 - task — object page — pattern: object page
 - options on site — card list — has: `business.subscription.planComparison`
-- price update — wizard — has: `business.pricing.priceListGrid`
+- price update — wizard — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - financing offer (monthly payment per option, application) — card list — pattern: card list
 
 Models: `business.pricing.priceList`, `priceComponent`, `business.product.product`; missing *`pricebookTask`*,
@@ -1053,10 +1053,10 @@ inspections booked and passed before the job closes. Users: plumbingHvac, electr
 fireProtection, solarInstaller, `restorationContractor`, `poolBuilder`, `printShop`, `wellDriller`.
 
 Screens:
-- permits by status — kanban — has: `industry.publicSector.permit.permitBoard`
+- permits by status — kanban — has: `universal.screen.recordBoard` over `industry.publicSector.permit.permitApplication`
 - permit (job, jurisdiction, fee, inspections) — object page — has: `industry.publicSector.permit.applicationDetail`
-- inspections booked — calendar — has: `industry.publicSector.inspection.inspectionCalendar`
-- failed inspections and corrections — worklist — has: `industry.publicSector.inspection.violationList`
+- inspections booked — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.inspection.inspection`
+- failed inspections and corrections — worklist — has: `universal.screen.recordTable` over `industry.publicSector.inspection.violation`
 - jurisdictions (fees, portals, rules) — list report — pattern: list report
 
 Models: `industry.publicSector.permit.permitApplication`, `permitFee`, `industry.publicSector.inspection.inspection`,
@@ -1089,9 +1089,9 @@ Screens:
 - report an incident — wizard — has: `universal.composed.wizard`
 - toolbox talk sign-in — mobile task — pattern: mobile task
 - injury log and annual summary — report — pattern: report
-- training records — list report — has: `industry.publicSector.license.licenseList`
+- training records — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - lockout/tagout procedures by machine — document view — pattern: document view
-- safety data sheets — library — has: `common.document.library`
+- safety data sheets — library — has: `universal.screen.recordTable` over `common.document.document`
 - environmental permits and reports — list report — pattern: list report
 
 Models: `common.event.event`, `common.event.participation`, `business.humanResources.employee`; missing
@@ -1104,11 +1104,11 @@ The steps after a solar sale: site survey, permit, utility interconnection appli
 operate, incentive claims. Users: solarInstaller.
 
 Screens:
-- projects by step — kanban — has: `industry.publicSector.permit.permitBoard`
+- projects by step — kanban — has: `universal.screen.recordBoard` over `industry.publicSector.permit.permitApplication`
 - project — object page — has: `business.project.projectOverview`
 - step progress — report — has: `industry.publicSector.permit.reviewProgress`
 - site survey — mobile task — pattern: mobile task
-- inspections — calendar — has: `industry.construction.inspection.inspectionCalendar`
+- inspections — calendar — has: `universal.screen.recordCalendar` over `industry.construction.inspection.siteInspection`
 
 Models: `industry.publicSector.permit.permitApplication`, `reviewStep`, `industry.construction.inspection.siteInspection`;
 missing *`siteSurvey`*, *`systemDesign`*, *`interconnectionApplication`*, *`incentiveClaim`*.
@@ -1119,13 +1119,13 @@ schedule by work center. Users: machineShop, foodManufacturer, apparelMaker, fur
 productManufacturer and the other manufacturing rows that list it.
 
 Screens:
-- work orders — list report — has: `industry.manufacturing.productionRun.runList`
+- work orders — list report — has: `universal.screen.recordTable` over `industry.manufacturing.productionRun.productionRun`
 - work order — object page — has: `industry.manufacturing.productionRun.runDetail`
-- schedule — gantt — has: `industry.manufacturing.productionRun.runSchedule`
-- capacity load — report — has: `industry.manufacturing.workCenter.capacityLoad`
+- schedule — gantt — has: `universal.screen.recordCalendar` over `industry.manufacturing.productionRun.productionRun`
+- capacity load — report — has: `universal.screen.recordTotals` over `industry.manufacturing.workCenter.capacity`
 - routings — object page — has: `industry.manufacturing.routing.routingDetail`
 - material requirements — worklist — pattern: worklist
-- bill of materials — hierarchy — has: `business.product.billOfMaterials`
+- bill of materials — hierarchy — has: `universal.screen.recordTree` over `business.product.component`
 
 Models: `manufacturing.productionRun.productionRun`, `materialConsumption`, `productionOutput`,
 `manufacturing.routing.routing`, `operationStep`, `manufacturing.workCenter.workCenter`, `capacity`,
@@ -1136,7 +1136,7 @@ The operator's screen: clock on and off operations, report good and scrap quanti
 Users: machineShop, furnitureMaker, printShop, `countertopFabricator`, `electronicsMaker`, `productManufacturer`, `contractAssembler`, `machineryBuilder`, `specialtyVehicleBuilder`, `plasticsMolder`, `foundry`.
 
 Screens:
-- floor status — overview — has: `industry.manufacturing.workCenter.floorStatus`
+- floor status — overview — has: `universal.screen.recordBoard` over `industry.manufacturing.workCenter.workCenter`
 - my jobs at this machine — mobile task — pattern: mobile task
 - operation sequence — report — has: `industry.manufacturing.routing.operationSequence`
 - job traveler — document view — pattern: document view
@@ -1151,12 +1151,12 @@ certificates of conformance. Users: machineShop, foodManufacturer (with +foodSaf
 `supplementMaker`, `electronicsMaker`, `dentalLab`, `productManufacturer`, `contractAssembler`, `panelBuilder`, `plasticsMolder`, `foundry`.
 
 Screens:
-- inspection plans — card list — has: `industry.manufacturing.qualityInspection.planCards`
-- results — list report — has: `industry.manufacturing.qualityInspection.resultList`
-- control chart — report — has: `industry.manufacturing.qualityInspection.controlChart`
-- nonconformances — kanban — has: `industry.manufacturing.qualityInspection.nonconformanceBoard`
+- inspection plans — card list — has: `universal.screen.recordCards` over `industry.manufacturing.qualityInspection.inspectionPlan`
+- results — list report — has: `universal.screen.recordTable` over `industry.manufacturing.qualityInspection.inspectionResult`
+- control chart — report — has: `universal.screen.recordTotals` over `industry.manufacturing.qualityInspection.inspectionResult`
+- nonconformances — kanban — has: `universal.screen.recordBoard` over `industry.manufacturing.qualityInspection.nonconformance`
 - nonconformance — object page — has: `industry.manufacturing.qualityInspection.nonconformanceDetail`
-- gauge calibration — list report — has: `science.measurement.calibrationLog`
+- gauge calibration — list report — has: `universal.screen.recordTable` over `science.measurement.calibration`
 - certificate of conformance — document view — has: `universal.composed.conformanceCertificate`
 
 Models: `manufacturing.qualityInspection.inspectionPlan`, `inspectionResult`, `nonconformance`,
@@ -1168,11 +1168,11 @@ Quotes for made-to-order work from material, setup and run time per operation, o
 Users: machineShop, printShop, furnitureMaker, `contractAssembler`, `machineryBuilder`, `panelBuilder`, `plasticsMolder`, `foundry`.
 
 Screens:
-- quote requests — list report — has: `business.procurement.requisitions`
+- quote requests — list report — has: `universal.screen.recordTable` over `business.procurement.requisition`
 - quote — transaction entry — pattern: transaction entry
 - quantity breaks — report — has: `business.pricing.priceSimulator`
 - quote document — document view — has: `universal.docs.letter`
-- win and loss — report — has: `business.customerRelationship.funnelChart`
+- win and loss — report — has: `universal.screen.recordTotals` over `business.customerRelationship.pipelineStage`
 
 Models: `business.pricing.priceQuote`, `manufacturing.routing.operationStep`, `manufacturing.workCenter.workCenter`;
 missing *`partQuote`*, *`quoteOperation`*, *`printSpec`*.
@@ -1183,8 +1183,8 @@ Users: printShop, apparelMaker, furnitureMaker (shop drawings).
 
 Screens:
 - proofs awaiting customers — worklist — pattern: worklist
-- proof with comments — document view — has: `common.document.compare`
-- art files — card list — has: `common.media.gallery`
+- proof with comments — document view — has: `universal.screen.recordDetail` over `common.document.document`
+- art files — card list — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - approve or request changes — mobile task — has: `common.agreement.signaturePanel`
 
 Models: `common.media.mediaItem`, `common.document.document`, `universal.note`; missing *`proof`*, *`proofVersion`*.
@@ -1196,7 +1196,7 @@ send tickets to invoices or settlements. Users: aggregateQuarry, logging, grainF
 Screens:
 - weigh in and out — transaction entry — pattern: transaction entry
 - today's tickets — list report — pattern: list report
-- ticket — document view — has: `universal.composed.scaleTicket`
+- ticket — document view — has: `universal.composed.paperForm`
 - trucks and haulers — list report — has: `business.procurement.supplierCard`
 - loads by customer and material — analytical list — pattern: analytical list
 
@@ -1209,10 +1209,10 @@ Timber tracts, cruises, stumpage contracts with landowners, harvest progress and
 tickets. Users: logging.
 
 Screens:
-- tracts — map — has: `common.place.placeMap`
+- tracts — map — has: `universal.screen.recordMap` over `common.place.place`
 - tract — object page — pattern: object page
 - harvest progress — kanban — pattern: kanban
-- settlements — list report — has: `business.payment.payoutSchedule`
+- settlements — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
 
 Models: `common.place.place`, `common.agreement.agreement`, `business.payment.payout`; missing *`timberTract`*,
 *`timberCruise`*, *`stumpageContract`*, *`landownerSettlement`*.
@@ -1226,7 +1226,7 @@ Screens:
 - record catch at sea — mobile task — pattern: mobile task (works offline)
 - landings and prices — report — pattern: report
 - crew share settlement — transaction entry — has: `business.payroll.payRunWizard`
-- permits and quota — card list — has: `industry.publicSector.license.licenseList`
+- permits and quota — card list — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 
 Models: `common.asset.asset`, `science.taxon`, `business.payroll.payRun`; missing *`fishingTrip`*, *`catchRecord`*,
 *`landingTicket`*, *`crewShare`*, *`fishingPermit`*, *`quotaAllocation`*.
@@ -1235,7 +1235,7 @@ Models: `common.asset.asset`, `science.taxon`, `business.payroll.payRun`; missin
 Wells and leases, daily production readings, run tickets, pumper routes and well work. Users: oilGasOperator.
 
 Screens:
-- wells — map — has: `common.asset.assetMap`
+- wells — map — has: `universal.screen.recordMap` over `common.asset.asset`
 - well — object page — has: `science.earth.borehole.boreholeDetail`
 - pumper route entry — mobile task — pattern: mobile task
 - production — report — has: `science.earth.station.readingChart`
@@ -1254,7 +1254,7 @@ Screens:
 - division of interest — transaction entry — pattern: transaction entry
 - revenue run — wizard — has: `business.payroll.payRunWizard`
 - owner statement — document view — has: `business.invoice.statement`
-- purchaser statement matching — reconciliation — has: `business.accounting.bankReconciliation`
+- purchaser statement matching — reconciliation — has: `universal.screen.recordTable` over `business.accounting.bankStatementLine`
 
 Models: `common.party.party`, `business.payment.payout`, `business.accounting.journalEntry`; missing *`divisionOrder`*,
 *`ownerInterest`*, *`revenueRun`*, *`jointInterestBill`*. Owner tax IDs are sensitive: P1 at least.
@@ -1266,7 +1266,7 @@ waterUtility, `gasUtility`, `electricCoop`, `smallMunicipality`, `specialDistric
 Screens:
 - accounts — list report — pattern: list report
 - account — object page — has: `business.customerRelationship.customerOverview`
-- read route — mobile task — has: `business.shipment.deliveryMap`
+- read route — mobile task — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - read review (high, low, zero) — worklist — pattern: worklist
 - billing run — wizard — has: `universal.composed.wizard`
 - rate schedule — report — has: `universal.quantity.rateTable`
@@ -1293,11 +1293,11 @@ Models: `common.document.document`, `business.support.supportCase` (as a pattern
 ### +cablePlant
 Records a cabling job's plant: the runs and their labels per site, the test results that certify each run, and the
 as-built drawings handed to the customer. Users: `cablingContractor`.
-- sites — map — has: `common.place.placeMap`
+- sites — map — has: `universal.screen.recordMap` over `common.place.place`
 - cable runs — list report — pattern: list report
 - test results — import — has: `universal.composed.importMapper` (from the cable tester's export)
 - certification report — report — pattern: report
-- as-built drawings — document view — has: `common.document.library`
+- as-built drawings — document view — has: `universal.screen.recordTable` over `common.document.document`
 - labels to print — list report — pattern: list report
 - site network — hierarchy view — has: `universal.relationship.relationshipGraph`
 
@@ -1307,10 +1307,10 @@ Models: `common.place`, `common.document`, `common.asset`; missing *cableRun*, *
 ### +deviceRegistry
 Follows each unit an electronics maker builds after it ships: serial number, build, firmware and test results,
 returns and repairs, and the certifications each product holds. Users: `electronicsMaker`, `contractAssembler`.
-- units — list report — has: `common.asset.register`
+- units — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - unit page — object page — pattern: objectPage (history from `common.asset.assetHistory`)
-- bill of materials — master-detail — has: `business.product.billOfMaterials`
-- returns and repairs — worklist — has: `business.support.caseQueue`
+- bill of materials — master-detail — has: `universal.screen.recordTree` over `business.product.component`
+- returns and repairs — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - firmware releases — list report — pattern: list report
 - certifications — list report — pattern: list report
 - component obsolescence — analytical list — pattern: analytical list
@@ -1321,8 +1321,8 @@ Models: `common.asset`, `business.product` (component as BOM), `business.support
 ### +outageManagement
 Runs outages on a power distribution system: outage calls by meter, the outage map, crews and restoration jobs, and
 the reliability measures reported to the board or commission. Users: `electricCoop`.
-- outage map — map — has: `common.place.placeMap`
-- outage calls — worklist — has: `business.support.caseQueue`
+- outage map — map — has: `universal.screen.recordMap` over `common.place.place`
+- outage calls — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - restoration jobs — kanban — has: `business.workEffort.taskBoard`
 - crews on call — calendar — pattern: calendar
 - feeders and devices — hierarchy view — has: `universal.relationship.relationshipGraph`
@@ -1335,10 +1335,10 @@ Models: `common.place`, `common.asset`, `business.workEffort`, `business.support
 Keeps a build-to-print shop's engineering: drawings and their revisions, engineering changes against a bill of
 materials, factory and site acceptance tests, and the punch list at commissioning. Users: `machineryBuilder`,
 `panelBuilder`, `specialtyVehicleBuilder`, `contractAssembler`, `productManufacturer`.
-- drawings — document view — has: `common.document.library`
-- revision compare — document view — has: `common.document.compare`
+- drawings — document view — has: `universal.screen.recordTable` over `common.document.document`
+- revision compare — document view — has: `universal.screen.recordDetail` over `common.document.document`
 - engineering changes — kanban — pattern: kanban
-- bill of materials — master-detail — has: `business.product.billOfMaterials`
+- bill of materials — master-detail — has: `universal.screen.recordTree` over `business.product.component`
 - acceptance tests — task list — pattern: task list
 - commissioning punch list — task list — has: `business.workEffort.taskBoard`
 
@@ -1350,10 +1350,10 @@ Sells and builds configured vehicles and boats: the options and rules a build ma
 floor, serial or hull numbers and certificates of origin, dealer orders and warranty registrations. Users:
 `specialtyVehicleBuilder`.
 - configure a build — wizard — has: `universal.composed.wizard`
-- options and rules — master-detail — has: `business.product.variantMatrix`
+- options and rules — master-detail — has: `universal.screen.recordTable` over `business.product.variant`
 - build orders — kanban — has: `business.order.ordersBoard`
 - build sheet — document view — pattern: document view
-- units and certificates — list report — has: `common.asset.register`
+- units and certificates — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - dealer orders — list report — pattern: list report
 - warranty registrations — list report — pattern: list report
 
@@ -1399,7 +1399,7 @@ training matrix. Users: `machineShop`, `foodManufacturer`, `electronicsMaker`, `
 - supplier corrective action requests — list report — pattern: list report
 - supplier ratings — report — has: `business.procurement.supplierScorecard`
 - customer complaints and returns — worklist — pattern: worklist
-- controlled documents — library — has: `common.document.library`
+- controlled documents — library — has: `universal.screen.recordTable` over `common.document.document`
 - internal audits — checklist — pattern: checklist
 - training matrix — matrix — has: `universal.composed.trainingMatrix`
 
@@ -1435,9 +1435,9 @@ Models: `business.product`, `common.document`; missing *productProject*, *stageG
 ### +toolingRegister
 Keeps the tools a molder or foundry runs: molds, dies, patterns and core boxes, who owns each, where it is, its cycle
 or shot count against its life, and its maintenance. Users: `plasticsMolder`, `foundry`.
-- tools — list report — has: `common.asset.register`
+- tools — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - tool page — object page — pattern: objectPage (history from `common.asset.assetHistory`)
-- tool locations — list report — has: `common.place.floorPlan`
+- tool locations — list report — has: `universal.screen.recordCards` over `common.place.place`
 - maintenance due — worklist — has: `universal.composed.maintenanceCalendar`
 - cycle counts — analytical list — pattern: analytical list
 
@@ -1446,10 +1446,10 @@ Models: `common.asset`, `common.place`; missing *tool*, *toolOwner*, *cycleCount
 ### +meltLog
 Records a foundry's heats: the charge, the chemistry before the pour, pour temperatures, test bars and the material
 certificates sent with castings. Users: `foundry`.
-- heats — list report — has: `industry.manufacturing.productionRun.runList`
+- heats — list report — has: `universal.screen.recordTable` over `industry.manufacturing.productionRun.productionRun`
 - heat entry — transaction entry — pattern: transaction entry
-- chemistry trend — analytical list — has: `industry.manufacturing.qualityInspection.controlChart`
-- test bars — list report — has: `industry.manufacturing.qualityInspection.resultList`
+- chemistry trend — analytical list — has: `universal.screen.recordTotals` over `industry.manufacturing.qualityInspection.inspectionResult`
+- test bars — list report — has: `universal.screen.recordTable` over `industry.manufacturing.qualityInspection.inspectionResult`
 - material certificates — document view — has: `universal.composed.conformanceCertificate`
 
 Models: `manufacturing.productionRun`, `manufacturing.qualityInspection`, `science.sample`; missing *heat*,
@@ -1460,10 +1460,10 @@ Runs a countertop fabricator's yard and jobs: slabs by lot with photos, slabs he
 visits, layouts and the install schedule. Users: `countertopFabricator`.
 - slabs — card list — has: `business.product.catalogGrid`
 - slab holds — list report — pattern: list report
-- remnants — list report — has: `business.inventory.stockList`
+- remnants — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - templating and installs — calendar — pattern: calendar
 - jobs — kanban — has: `business.workEffort.taskBoard`
-- layout — document view — has: `common.document.library`
+- layout — document view — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `business.inventory`, `business.workEffort`, `common.document`; missing *slab*, *slabHold*, *remnant*,
 *templateVisit*, *layout*.
@@ -1471,9 +1471,9 @@ Models: `business.inventory`, `business.workEffort`, `common.document`; missing 
 ### +lumberTally
 Follows lumber through a sawmill: log decks by species, yield per run, kiln charges, grade tallies and the tally sheet
 sent with each order. Users: `sawmill`.
-- log decks — list report — has: `business.inventory.stockList`
-- sawing runs — list report — has: `industry.manufacturing.productionRun.runList`
-- kiln charges — kanban — has: `industry.manufacturing.productionRun.runBoard`
+- log decks — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- sawing runs — list report — has: `universal.screen.recordTable` over `industry.manufacturing.productionRun.productionRun`
+- kiln charges — kanban — has: `universal.screen.recordBoard` over `industry.manufacturing.productionRun.productionRun`
 - grade tally — transaction entry — pattern: transaction entry
 - tally sheet — document view — pattern: document view
 - yield by species — analytical list — pattern: analytical list
@@ -1485,7 +1485,7 @@ Runs a farm labor contractor's crews: crews and their leaders, assignments by gr
 tickets, H-2A job orders, worker housing and transport. Users: `farmLaborContractor`, `produceFarm`.
 - crews — list report — pattern: list report
 - assignments by grower — calendar — has: `universal.composed.shiftRoster`
-- fields — map — has: `common.place.placeMap`
+- fields — map — has: `universal.screen.recordMap` over `common.place.place`
 - piece-rate tickets — transaction entry — pattern: transaction entry
 - time by crew — analytical list — has: `business.workEffort.timesheet`
 - H-2A job orders — list report — pattern: list report
@@ -1496,12 +1496,12 @@ Models: `business.workEffort`, `common.place`, `common.agreement`; missing *crew
 
 ### +fireInspections
 Keeps the inspections the fire code requires: each protected system and its inspection intervals, inspection reports with deficiencies, repair quotes, and reports sent to the fire authority. Users: `fireProtection`, `alarmCompany`.
-- protected sites — map — has: `common.place.placeMap`
-- systems — list report — has: `common.asset.register`
+- protected sites — map — has: `universal.screen.recordMap` over `common.place.place`
+- systems — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - inspections due — worklist — pattern: worklist
 - inspection report — form — has: `universal.composed.fireInspectionReport`
 - deficiencies — kanban — pattern: kanban
-- repair quotes — list report — has: `business.procurement.quoteComparison`
+- repair quotes — list report — has: `universal.screen.recordChart` over `business.procurement.quote`
 - authority submissions — list report — pattern: list report
 
 Models: `common.asset`, `common.place`, `business.workEffort`; missing *protectedSystem*, *inspectionSchedule*,
@@ -1509,9 +1509,9 @@ Models: `common.asset`, `common.place`, `business.workEffort`; missing *protecte
 
 ### +lotDevelopment
 Takes land to finished lots: tracts, approvals and their conditions, development phases with streets and utilities, lots and their sale to builders, and bond releases. Users: `landDeveloper`.
-- tracts and lots — map — has: `common.place.placeMap`
-- approvals — kanban — has: `industry.publicSector.permit.permitBoard`
-- development phases — gantt — has: `business.workEffort.gantt`
+- tracts and lots — map — has: `universal.screen.recordMap` over `common.place.place`
+- approvals — kanban — has: `universal.screen.recordBoard` over `industry.publicSector.permit.permitApplication`
+- development phases — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - lots — list report — pattern: list report
 - lot takedowns — list report — pattern: list report
 - bonds and releases — list report — pattern: list report
@@ -1522,10 +1522,10 @@ Models: `common.place`, `business.project`, `common.agreement`; missing *tract*,
 ### +labCases
 Runs a dental lab's cases: intake from the dentist's prescription and scans, due dates, the case through each department, remakes, and invoices per case. Users: `dentalLab`.
 - case intake — form — pattern: checklist
-- cases by due date — kanban — has: `industry.manufacturing.productionRun.runBoard`
+- cases by due date — kanban — has: `universal.screen.recordBoard` over `industry.manufacturing.productionRun.productionRun`
 - case page — object page — pattern: objectPage
-- scan files — document view — has: `common.document.library`
-- remakes — analytical list — has: `industry.manufacturing.qualityInspection.nonconformanceBoard`
+- scan files — document view — has: `universal.screen.recordTable` over `common.document.document`
+- remakes — analytical list — has: `universal.screen.recordBoard` over `industry.manufacturing.qualityInspection.nonconformance`
 - dentist accounts — list report — pattern: list report
 
 Models: `manufacturing.productionRun`, `manufacturing.qualityInspection`, `common.document`; missing *labCase*,
@@ -1552,9 +1552,9 @@ Models: `business.order.order`, `business.order.orderLine`, `business.product.pr
 The custom operator's book of work: customers and their fields, custom rates per acre, hour, bushel or load, job
 tickets for planting, spraying, harvest and hauling with the acres done, bills split between landlord and tenant, and
 machine cost per acre against the rate charged. Users: `customAgServices`.
-- custom rates per acre, hour and bushel — list report — has: `business.pricing.priceListGrid`
+- custom rates per acre, hour and bushel — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - jobs requested by customer field — kanban — pattern: kanban
-- customer fields on a map — map — has: `industry.agriculture.field.fieldMap`
+- customer fields on a map — map — has: `universal.screen.recordMap` over `industry.agriculture.field.field`
 - job ticket (acres, product, machine, operator) — mobile task — pattern: mobile task
 - landlord and tenant split bills — transaction entry — pattern: transaction entry
 - machine cost per acre against the rate — analytical list — pattern: analytical list
@@ -1567,9 +1567,9 @@ Aerial and drone application under FAA Part 137: the operator certificate and it
 with their certificates and medicals, aircraft and drones with their inspections, flight logs by field with the product
 and swath, drift and sensitive-site checks (hives, organic fields, schools) before each job, and the records Part 137
 requires. Users: `customAgServices`.
-- aircraft and drones with inspections due — list report — has: `common.asset.register`
-- pilot and remote pilot certificates — list report — has: `industry.publicSector.license.licenseList`
-- sensitive sites near a job (hives, organic fields, schools) — map — has: `universal.composed.sensitiveSites`
+- aircraft and drones with inspections due — list report — has: `universal.screen.recordTable` over `common.asset.asset`
+- pilot and remote pilot certificates — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- sensitive sites near a job (hives, organic fields, schools) — map — has: `universal.composed.siteMarks`
 - flight log by field (product, swath, acres, weather) — transaction entry — pattern: transaction entry
 - pre-job drift checklist — checklist — pattern: checklist
 - Part 137 records for the year — report — pattern: report
@@ -1581,7 +1581,7 @@ Models: `common.asset`, `common.compliance.credential`, `common.place`; missing 
 Custom harvest crews that follow the crop: the run from south to north with its stops, bookings and acres per stop,
 crew members and H-2A workers with their contracts, housing trailers and travel, oversize moves of combines and headers,
 and the crew's hours and pay by stop. Users: `customAgServices`.
-- harvest run stops by week — gantt — has: `business.workEffort.gantt`
+- harvest run stops by week — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - bookings and acres per stop — list report — pattern: list report
 - crew and H-2A contracts — list report — pattern: list report
 - crew housing and travel — list report — pattern: list report
@@ -1613,9 +1613,9 @@ dates (liferaft, EPIRB, immersion suits, flares, extinguishers), monthly drills 
 - safety gear with service dates — worklist — pattern: worklist
 - dockside exam and decal — checklist — pattern: checklist
 - drill with crew sign-in — mobile task — pattern: mobile task
-- crew credentials expiring — list report — has: `industry.publicSector.license.licenseList`
-- haul-outs and engine hours — list report — has: `common.asset.assetHistory`
-- hull and P&I policies — list report — has: `common.agreement.agreementsList`
+- crew credentials expiring — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- haul-outs and engine hours — list report — has: `universal.screen.recordTable` over `common.asset.assetEvent`
+- hull and P&I policies — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 
 Models: `common.asset`, `common.agreement`, `common.compliance.credential`; missing *safetyGear*, *dockExam*,
 *safetyDrill*, *crewCredential* (sensitive), *haulOut*.
@@ -1624,7 +1624,7 @@ Models: `common.asset`, `common.agreement`, `common.compliance.credential`; miss
 Selling the catch: dealers and buyers with their price per pound by species and grade, the dealer settlement against the
 landing tickets with deductions for ice, fuel and offloading, dock sales by the pound, and shares in a
 community-supported fishery picked up each week. Users: `commercialFishing`.
-- buyers and prices by species and grade — list report — has: `business.pricing.priceListGrid`
+- buyers and prices by species and grade — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - dealer settlement against landing tickets — transaction entry — pattern: transaction entry
 - dock sale by the pound — transaction entry — pattern: transaction entry
 - fishery share pickups by week — calendar — pattern: calendar
@@ -1641,7 +1641,7 @@ stock and repair. Users: `commercialFishing`.
 - trap tags against the allocation — list report — pattern: list report
 - gear marking and rule checks — checklist — pattern: checklist
 - lost gear reports — worklist — pattern: worklist
-- gear stock and repairs — list report — has: `business.inventory.stockList`
+- gear stock and repairs — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 
 Models: `common.asset`, `business.inventory`, `common.place`; missing *gearSet*, *trapTag*, *gearMarking*, *lostGear*.
 
@@ -1650,7 +1650,7 @@ The records specialty trades keep for lead and silica: the EPA RRP firm certific
 Renovate Right pamphlet signed before work in pre-1978 homes, lead test results, containment and cleaning verification
 with photos, and for concrete, masonry and drywall the silica exposure control plan with its Table 1 tasks and
 respirator fit tests. Users: `specialtyTrade`, `restorationContractor`, `handymanService`.
-- firm certificate and certified renovators — list report — has: `industry.publicSector.license.licenseList`
+- firm certificate and certified renovators — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - pre-renovation pamphlet acknowledgement — document view — has: `common.agreement.signaturePanel`
 - lead test results by job — list report — pattern: list report
 - containment and cleaning verification with photos — mobile task — pattern: mobile task
@@ -1668,7 +1668,7 @@ orders, slump tests and cylinder breaks, and material ordered per job against th
 - color and finish schedule by room — list report — pattern: list report
 - moisture and slab tests before install — transaction entry — pattern: transaction entry
 - concrete pours and ready-mix orders — calendar — pattern: calendar
-- slump tests and cylinder breaks — list report — has: `industry.manufacturing.qualityInspection.resultList`
+- slump tests and cylinder breaks — list report — has: `universal.screen.recordTable` over `industry.manufacturing.qualityInspection.inspectionResult`
 - material ordered against the takeoff — worklist — pattern: worklist
 
 Models: `business.workEffort`, `business.procurement`, `construction.site`; missing *productionRate*, *finishSchedule*,
@@ -1678,10 +1678,10 @@ Models: `business.workEffort`, `business.procurement`, `construction.site`; miss
 The garment spec before production: the tech pack with flats, measurements by point of measure, grade rules across the
 size run, the bill of fabric, trims and labels, proto, fit and pre-production samples with fit comments, and costing
 per style. Users: `apparelMaker`.
-- styles by season — list report — has: `business.product.productList`
+- styles by season — list report — has: `universal.screen.recordTable` over `business.product.product`
 - tech pack (flats, measurements, construction) — document view — pattern: document view
 - points of measure and grade rules — transaction entry — pattern: transaction entry
-- fabric and trim bill of materials — hierarchy view — has: `business.product.billOfMaterials`
+- fabric and trim bill of materials — hierarchy view — has: `universal.screen.recordTree` over `business.product.component`
 - samples and fit comments — kanban — pattern: kanban
 - style costing — analytical list — pattern: analytical list
 
@@ -1692,8 +1692,8 @@ Models: `business.product` (`variant`), `business.product.component`, `common.me
 Cutting and sewing: fabric rolls received with dye lots and shrinkage, markers and the cut ticket by size and color,
 bundles sent to sewing contractors and received back, piece rates by operation with the hourly wage records California
 law requires, and seconds. Users: `apparelMaker`.
-- fabric rolls by dye lot — list report — has: `business.inventory.stockList`
-- cut ticket by size and color — transaction entry — has: `business.product.variantMatrix`
+- fabric rolls by dye lot — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- cut ticket by size and color — transaction entry — has: `universal.screen.recordTable` over `business.product.variant`
 - bundles out to contractors and back — kanban — pattern: kanban
 - sewing contractors and their registrations — list report — pattern: list report
 - piece work by operation and worker — transaction entry — pattern: transaction entry
@@ -1719,10 +1719,10 @@ Models: `business.product`, `business.order`, `business.pricing.priceList`; miss
 Printing blanks to order: designs and their mockups per product, orders routed to print in house or at a provider, the
 print queue by method (DTG, DTF, screen, embroidery), blanks by style, size and color, and misprints and reprints.
 Users: `apparelMaker`, `printShop`.
-- designs and mockups — gallery — has: `common.media.gallery`
-- print queue by method — kanban — has: `industry.manufacturing.productionRun.runBoard`
+- designs and mockups — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
+- print queue by method — kanban — has: `universal.screen.recordBoard` over `industry.manufacturing.productionRun.productionRun`
 - order routing to print providers — list report — pattern: list report
-- blanks by style, size and color — list report — has: `business.product.variantMatrix`
+- blanks by style, size and color — list report — has: `universal.screen.recordTable` over `business.product.variant`
 - misprints and reprints — worklist — pattern: worklist
 
 Models: `business.order`, `business.product` (`variant`), `business.inventory`, `common.media`; missing *printDesign*,
@@ -1732,10 +1732,10 @@ Models: `business.order`, `business.product` (`variant`), `business.inventory`, 
 The land side of an operator: oil and gas leases with their primary term and expiration, delay rentals and shut-in
 royalty payments due, depths and acreage held by production, surface use agreements and damages, rights of way, and the
 title chain behind each tract. Users: `oilGasOperator`.
-- leases and tracts — map — has: `common.place.placeMap`
+- leases and tracts — map — has: `universal.screen.recordMap` over `common.place.place`
 - lease (term, royalty, clauses, held by production) — object page — pattern: object page
-- expirations, rentals and shut-in payments — calendar — has: `common.agreement.renewalCalendar`
-- surface use agreements and damages — list report — has: `common.agreement.agreementsList`
+- expirations, rentals and shut-in payments — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
+- surface use agreements and damages — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - title chain by tract — hierarchy view — has: `universal.hierarchy.tree`
 
 Models: `common.agreement`, `common.place`, `common.party`; missing *oilGasLease*, *leaseObligation*,
@@ -1745,7 +1745,7 @@ Models: `common.agreement`, `common.place`, `common.party`; missing *oilGasLease
 What the state commission and EPA require of each well: drilling and workover permits, completion and plugging reports,
 well tests and mechanical integrity tests, idle wells and plugging bonds, produced water hauled and disposed, spill and
 release reports, and methane leak surveys with their repairs. Users: `oilGasOperator`.
-- well permits by status — kanban — has: `industry.publicSector.permit.permitBoard`
+- well permits by status — kanban — has: `universal.screen.recordBoard` over `industry.publicSector.permit.permitApplication`
 - well tests and integrity tests due — worklist — pattern: worklist
 - idle wells and plugging bonds — list report — pattern: list report
 - produced water hauled and disposed — transaction entry — pattern: transaction entry
@@ -1775,8 +1775,8 @@ samples with chain of custody, lab results against limits, daily chlorine residu
 each tier requires, and the annual Consumer Confidence Report. Users: `waterUtility`, `specialDistrict`.
 - sampling schedule by contaminant and site — calendar — pattern: calendar
 - sample collection with chain of custody — mobile task — pattern: mobile task
-- lab results against limits — list report — has: `science.assay.resultsTable`
-- chlorine residuals by day — analytical list — has: `science.measurement.liveChart`
+- lab results against limits — list report — has: `universal.screen.recordTable` over `science.assay.well`
+- chlorine residuals by day — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - violations and public notices — worklist — pattern: worklist
 - consumer confidence report — document view — has: `universal.docs.report`
 
@@ -1787,11 +1787,11 @@ Models: `science.sample`, `science.measurement`, `common.document`; missing *mon
 The lead service line inventory and its replacement: each service line by material on the system and customer sides,
 how it was verified, the inventory filed with the state and published, notices to customers with lead or galvanized
 lines, and the replacement plan with its work and funding. Users: `waterUtility`, `specialDistrict`.
-- service lines by material on a map — map — has: `common.place.placeMap`
+- service lines by material on a map — map — has: `universal.screen.recordMap` over `common.place.place`
 - verify a service line (dig, camera, records) — mobile task — pattern: mobile task
 - inventory for the state — report — pattern: report
 - customer lead notices — list report — pattern: list report
-- replacements by year and funding — gantt — has: `business.workEffort.gantt`
+- replacements by year and funding — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 
 Models: `common.place`, `common.asset`; missing *serviceLine*, *lineVerification*, *leadNotice*, *lineReplacement*.
 
@@ -1799,11 +1799,11 @@ Models: `common.place`, `common.asset`; missing *serviceLine*, *lineVerification
 The pipe in the ground: mains, valves and hydrants on a map, main breaks with boil water notices, valve exercising and
 hydrant flushing on their cycles, the cross-connection and backflow program, locate tickets, and the capital plan by
 asset condition. Users: `waterUtility`, `specialDistrict`.
-- mains, valves and hydrants — map — has: `common.asset.assetMap`
+- mains, valves and hydrants — map — has: `universal.screen.recordMap` over `common.asset.asset`
 - main breaks and boil water notices — worklist — pattern: worklist
 - valve exercising and hydrant flushing — mobile task — pattern: mobile task
 - backflow devices and annual tests — list report — pattern: list report
-- locate tickets — worklist — has: `business.support.caseQueue`
+- locate tickets — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - capital plan by asset condition — analytical list — pattern: analytical list
 
 Models: `common.asset`, `common.place`, `business.workEffort`; missing *waterMain*, *valve*, *hydrant*, *mainBreak*,
@@ -1813,11 +1813,11 @@ Models: `common.asset`, `common.place`, `business.workEffort`; missing *waterMai
 The plant and the operators who run it: daily operating logs of flows, tank levels, pump hours and chemical feed,
 chemical stock and deliveries, the monthly operating report to the state, operator certificates by grade with
 continuing education, and the sanitary survey with its deficiencies. Users: `waterUtility`, `specialDistrict`.
-- daily operating log — transaction entry — has: `science.measurement.seriesTable`
-- tank levels and pump hours — analytical list — has: `science.measurement.liveChart`
-- chemical stock and deliveries — list report — has: `business.inventory.stockList`
+- daily operating log — transaction entry — has: `universal.screen.recordTable` over `science.measurement.reading`
+- tank levels and pump hours — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
+- chemical stock and deliveries — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - monthly operating report — document view — pattern: document view
-- operator certificates by grade — list report — has: `industry.publicSector.license.licenseList`
+- operator certificates by grade — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - sanitary survey deficiencies — worklist — pattern: worklist
 
 Models: `science.measurement`, `business.inventory`, `common.compliance.credential`; missing *plantLog*, *chemicalFeed*,
@@ -1829,8 +1829,8 @@ mortality picked, growth samples that update the biomass estimate, feed conversi
 and harvests out to buyers or the processor. Users: `aquacultureFarm`.
 - ponds, raceways and tanks with their lots — overview — pattern: overview
 - stock or split a lot of fish — create and edit form — pattern: create and edit form
-- daily feed and mortality by unit — transaction entry — has: `science.measurement.seriesTable`
-- growth samples and biomass by lot — analytical list — has: `science.measurement.liveChart`
+- daily feed and mortality by unit — transaction entry — has: `universal.screen.recordTable` over `science.measurement.reading`
+- growth samples and biomass by lot — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - harvests to buyers and the processor — list report — pattern: list report
 
 Models: `agriculture.livestock`, `science.taxon`, `science.measurement`, `business.inventory`; missing *fishLot*,
@@ -1841,9 +1841,9 @@ Water quality where the fish live: dissolved oxygen, temperature, pH, ammonia an
 probes or by hand on night rounds, low oxygen alarms with the aerators run, water exchanges, and the discharge
 monitoring a permit requires. Users: `aquacultureFarm`.
 - night oxygen round by pond — mobile task — pattern: mobile task
-- readings by pond against limits — analytical list — has: `science.measurement.liveChart`
+- readings by pond against limits — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - low oxygen alarms and aerator runs — worklist — pattern: worklist
-- ponds and aerators on the farm map — map — has: `common.place.placeMap`
+- ponds and aerators on the farm map — map — has: `universal.screen.recordMap` over `common.place.place`
 - discharge monitoring report — report — has: `universal.docs.report`
 
 Models: `science.measurement`, `common.place`, `common.asset`; missing *waterReading*, *waterLimit*, *oxygenAlarm*,
@@ -1856,7 +1856,7 @@ fish, and the farm's biosecurity checks. Users: `aquacultureFarm`.
 - disease cases by lot — worklist — pattern: worklist
 - fish treatment with its withdrawal hold — create and edit form — pattern: create and edit form
 - lots on withdrawal hold — list report — pattern: list report
-- fish health certificates for live shipments — list report — has: `industry.publicSector.license.licenseList`
+- fish health certificates for live shipments — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - farm biosecurity checklist — checklist — pattern: checklist
 
 Models: `agriculture.livestock`, `science.sample`, `common.compliance.credential`; missing *fishCase*, *fishTreatment*,
@@ -1866,12 +1866,12 @@ Models: `agriculture.livestock`, `science.sample`, `common.compliance.credential
 Shellfish on leased beds: lease sites with their state terms and rent, seed planted by bed and gear, the harvest area's
 open or closed status after rain, harvest tags with the area, date and dealer number, and the time from harvest to
 cooling that Vibrio rules limit. Users: `aquacultureFarm`.
-- leases and beds on a map — map — has: `common.place.placeMap`
+- leases and beds on a map — map — has: `universal.screen.recordMap` over `common.place.place`
 - seed and gear by bed — list report — pattern: list report
 - harvest area open or closed — worklist — pattern: worklist
 - print harvest tags for a lot — document view — has: `common.asset.labelPrint`
 - harvest to cooling time — checklist — pattern: checklist
-- lease renewals and rent due — calendar — has: `common.agreement.renewalCalendar`
+- lease renewals and rent due — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 
 Models: `common.place`, `common.agreement`, `business.inventory`; missing *shellfishLease*, *shellfishBed*,
 *seedPlanting*, *harvestAreaStatus*, *harvestTag*, *coolingRecord*.
@@ -1880,9 +1880,9 @@ Models: `common.place`, `common.agreement`, `business.inventory`; missing *shell
 The ground a mine holds: unpatented claims with their annual BLM maintenance fees, patented and private land, mineral
 leases with royalties owed to owners, and the permits to mine (Plan of Operations, state mining permit, air and water)
 with their conditions and renewals. Users: `metalMine`.
-- claims and leases on a map — map — has: `common.place.placeMap`
-- claim maintenance fees due — calendar — has: `industry.publicSector.license.renewalCalendar`
-- mineral leases and royalties owed — list report — has: `common.agreement.agreementsList`
+- claims and leases on a map — map — has: `universal.screen.recordMap` over `common.place.place`
+- claim maintenance fees due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
+- mineral leases and royalties owed — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - royalty statement to an owner — document view — has: `business.invoice.statement`
 - mining permits and their conditions — worklist — pattern: worklist
 
@@ -1906,9 +1906,9 @@ Models: `common.asset`, `science.sample`, `science.earth.borehole`, `business.in
 The mill or process plant: tonnes milled per shift, head grade from the assay lab, recovery and reagent use, the lab's
 samples and results, concentrate or doré shipped, and the smelter or refiner settlement priced against metal prices with
 penalties and deductions. Users: `metalMine`.
-- mill shift with tonnes and grade — transaction entry — has: `science.measurement.seriesTable`
-- recovery and reagents by day — analytical list — has: `science.measurement.liveChart`
-- assay lab samples and results — list report — has: `science.assay.resultsTable`
+- mill shift with tonnes and grade — transaction entry — has: `universal.screen.recordTable` over `science.measurement.reading`
+- recovery and reagents by day — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
+- assay lab samples and results — list report — has: `universal.screen.recordTable` over `science.assay.well`
 - concentrate and doré shipments — list report — pattern: list report
 - smelter settlement against a shipment — object page — pattern: object page
 
@@ -1919,11 +1919,11 @@ Models: `science.measurement`, `science.sample`, `science.assay`, `business.ship
 Putting the land back: disturbed acres by area against the reclamation plan, the bond posted and its release stages,
 concurrent reclamation work, discharge and groundwater sampling, and tailings and water dam inspections with their
 findings. Users: `metalMine`, `aggregateQuarry`.
-- disturbed and reclaimed acres on a map — map — has: `common.place.placeMap`
+- disturbed and reclaimed acres on a map — map — has: `universal.screen.recordMap` over `common.place.place`
 - reclamation bond and its release stages — object page — pattern: object page
-- discharge and groundwater samples — list report — has: `science.assay.resultsTable`
+- discharge and groundwater samples — list report — has: `universal.screen.recordTable` over `science.assay.well`
 - tailings dam inspection — mobile task — pattern: mobile task
-- reclamation work plan — gantt — has: `business.workEffort.gantt`
+- reclamation work plan — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 
 Models: `common.place`, `science.sample`, `business.workEffort`; missing *disturbedArea*, *reclamationBond*,
 *bondRelease*, *damInspection*.
@@ -1933,10 +1933,10 @@ MSHA training and the inspector: new miner, experienced miner, annual refresher 
 46 with a 5000-23 certificate for each, the training plan the district approves, contractors' training checked at the
 gate, and inspector visits with citations, abatement deadlines and contested penalties. Users: `metalMine`,
 `aggregateQuarry`.
-- miner training due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- miner training due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - record a training session with certificates — create and edit form — pattern: create and edit form
 - contractor training check at the gate — mobile task — pattern: mobile task
-- citations and abatement deadlines — worklist — has: `industry.publicSector.inspection.violationList`
+- citations and abatement deadlines — worklist — has: `universal.screen.recordTable` over `industry.publicSector.inspection.violation`
 - mine training plan — document view — has: `common.document.editor`
 
 Models: `common.compliance.credential`, `industry.publicSector.inspection`; missing *mineTrainingRecord*,
@@ -1946,9 +1946,9 @@ Models: `common.compliance.credential`, `industry.publicSector.inspection`; miss
 Every site and what it makes: solar, wind and battery sites with their units, live output against expected from
 irradiance or wind speed, availability and lost energy by cause, curtailment ordered by the grid operator, and monthly
 performance reports to owners and lenders. Users: `powerProducer`.
-- generation sites with live output — map — has: `common.asset.assetMap`
-- output against expected by site — analytical list — has: `science.measurement.liveChart`
-- inverters, turbines and batteries with availability — list report — has: `common.asset.register`
+- generation sites with live output — map — has: `universal.screen.recordMap` over `common.asset.asset`
+- output against expected by site — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
+- inverters, turbines and batteries with availability — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - lost energy and curtailment by cause — report — pattern: report
 - monthly performance report for owners and lenders — document view — has: `universal.docs.report`
 
@@ -1959,11 +1959,11 @@ Models: `common.asset`, `common.place`, `science.measurement`; missing *generati
 Selling the power: power purchase agreements with their price, escalator and delivery terms, monthly invoices from
 revenue meter data, ISO or RTO settlement statements reconciled to the meter, renewable energy certificates issued and
 transferred in the registry, and community solar subscribers with their bill credits. Users: `powerProducer`.
-- power purchase agreements — list report — has: `common.agreement.agreementsList`
+- power purchase agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - offtaker invoice from meter data — object page — has: `business.invoice.printableInvoice`
 - market settlement against the meter — analytical list — pattern: analytical list
 - energy certificates issued and transferred — list report — pattern: list report
-- community solar subscribers and credits — list report — has: `business.subscription.subscriptionsList`
+- community solar subscribers and credits — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 
 Models: `common.agreement`, `business.invoice`, `business.subscription`, `science.measurement`; missing *ppaContract*,
 *settlementStatement*, *recBatch*, *recTransfer*, *subscriberCredit*.
@@ -1974,10 +1974,10 @@ by unit, vegetation management and module washing, spare parts by site, and warr
 their availability guarantees. Users: `powerProducer`.
 - unit alarms turned into work orders — worklist — pattern: worklist
 - technician work order at the unit — mobile task — pattern: mobile task
-- scheduled maintenance and mowing by site — calendar — has: `common.event.eventCalendar`
-- spares by site — list report — has: `business.inventory.stockList`
-- warranty claims to equipment makers — worklist — has: `business.support.caseQueue`
-- unit maintenance history — object page — has: `common.asset.assetHistory`
+- scheduled maintenance and mowing by site — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- spares by site — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- warranty claims to equipment makers — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
+- unit maintenance history — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 
 Models: `common.asset`, `business.workEffort`, `business.inventory`; missing *unitAlarm*, *siteWorkOrder*,
 *vegetationVisit*, *equipmentWarrantyClaim*.
@@ -1986,9 +1986,9 @@ Models: `common.asset`, `business.workEffort`, `business.inventory`; missing *un
 The land under the farms: landowner leases and easements with rent by acre or by megawatt-hour and its escalation,
 payments to each landowner, crop damage paid during work, setbacks and neighbour agreements, and the decommissioning
 plan with its bond. Users: `powerProducer`.
-- leases on a map by landowner — map — has: `common.place.placeMap`
-- leases, easements and escalations — list report — has: `common.agreement.agreementsList`
-- landowner payment run — report — has: `business.payment.payoutSchedule`
+- leases on a map by landowner — map — has: `universal.screen.recordMap` over `common.place.place`
+- leases, easements and escalations — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- landowner payment run — report — has: `universal.screen.recordTotals` over `business.payment.payout`
 - crop damage and neighbour payments — list report — pattern: list report
 - decommissioning plan and bond — object page — pattern: object page
 
@@ -1999,7 +1999,7 @@ Models: `common.agreement`, `common.place`, `business.payment`; missing *landLea
 What the grid and regulators require of a generator: the interconnection agreement's obligations, FERC filings (QF
 self-certification or market-based rate and quarterly reports), NERC registration and standards where size requires it,
 wildlife and eagle monitoring at wind farms with fatality surveys, and the filing calendar. Users: `powerProducer`.
-- generator filing calendar — calendar — has: `industry.legal.filing.deadlineCalendar`
+- generator filing calendar — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - interconnection obligations by site — checklist — pattern: checklist
 - reliability standards and their evidence — list report — pattern: list report
 - wildlife fatality survey at a turbine — mobile task — pattern: mobile task
@@ -2015,8 +2015,8 @@ system, and the leak record kept for the life of the pipe. Users: `gasUtility`.
 - leak survey areas due — calendar — pattern: calendar
 - walk a leak survey with detector readings — mobile task — has: `universal.composed.leakSurvey`
 - graded leaks by repair deadline — worklist — pattern: worklist
-- leaks on the system map — map — has: `common.asset.assetMap`
-- odorant level checks — list report — has: `science.measurement.seriesTable`
+- leaks on the system map — map — has: `universal.screen.recordMap` over `common.asset.asset`
+- odorant level checks — list report — has: `universal.screen.recordTable` over `science.measurement.reading`
 
 Models: `common.asset`, `common.place`, `science.measurement`; missing *leakSurveyArea*, *leakSurvey*, *leakReport*,
 *leakRepair*, *odorantReading*.
@@ -2028,7 +2028,7 @@ damages counted, and the PHMSA annual report built from the records. Users: `gas
 - gas pipe by material and age — analytical list — pattern: analytical list
 - integrity threats ranked by risk — list report — pattern: list report
 - cathodic protection read round — mobile task — pattern: mobile task
-- test stations and rectifiers on a map — map — has: `common.asset.assetMap`
+- test stations and rectifiers on a map — map — has: `universal.screen.recordMap` over `common.asset.asset`
 - annual report to PHMSA — document view — has: `universal.docs.report`
 
 Models: `common.asset`, `science.measurement`; missing *gasMain*, *gasService*, *dimpThreat*, *riskMeasure*,
@@ -2039,7 +2039,7 @@ The people allowed to work on the pipe: covered tasks under the operator qualifi
 contractor's evaluations with requalification dates, abnormal operating conditions training, and drug and alcohol
 testing under Part 199 with random selection. Users: `gasUtility`.
 - covered tasks and who is qualified — list report — pattern: list report
-- requalifications due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- requalifications due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - record a qualification evaluation — create and edit form — pattern: create and edit form
 - random test selection and results — worklist — pattern: worklist
 - contractor qualification check — object page — pattern: object page
@@ -2051,7 +2051,7 @@ Models: `common.compliance.credential`, `business.humanResources`; missing *cove
 Gas emergencies and damage prevention: odor and emergency calls with response times, the crew sent and what it found,
 locate tickets marked before digging, excavation damages with their cause, incident reports to PHMSA and the state, and
 the public awareness program's mailings to customers, excavators and officials. Users: `gasUtility`.
-- odor and emergency calls — worklist — has: `business.support.caseQueue`
+- odor and emergency calls — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - emergency response times by month — report — pattern: report
 - locate tickets before digging — worklist — pattern: worklist
 - excavation damages and incidents — list report — pattern: list report
@@ -2064,9 +2064,9 @@ Models: `business.support`, `common.place`, `business.workEffort`; missing *odor
 Buying the gas: supply contracts with the marketer and the pipeline it comes through, monthly nominations and city gate
 volumes, gas bought against gas sold with lost and unaccounted-for gas, storage, and the purchased gas adjustment that
 passes cost into rates. Users: `gasUtility`.
-- gas supply contracts — list report — has: `common.agreement.agreementsList`
+- gas supply contracts — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - nominations by month — transaction entry — pattern: transaction entry
-- city gate volumes against sales — analytical list — has: `science.measurement.liveChart`
+- city gate volumes against sales — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - lost and unaccounted-for gas — report — pattern: report
 - purchased gas adjustment — create and edit form — has: `business.pricing.priceSimulator`
 
@@ -2077,11 +2077,11 @@ Models: `common.agreement`, `science.measurement`, `business.pricing`; missing *
 Batch records under GMP: the master manufacturing record for each product and size, the batch record issued from it with
 each step, weighing checked by a second person, in-process checks, yield reconciliation, deviations, and quality's
 review and release. Users: `supplementMaker`.
-- master manufacturing records — library — has: `common.document.library`
+- master manufacturing records — library — has: `universal.screen.recordTable` over `common.document.document`
 - batch step with weigh and verify — mobile task — pattern: mobile task
 - batches awaiting quality release — worklist — has: `universal.rule.approvalInbox`
 - batch yield reconciliation — report — pattern: report
-- batch deviations — kanban — has: `industry.manufacturing.qualityInspection.nonconformanceBoard`
+- batch deviations — kanban — has: `universal.screen.recordBoard` over `industry.manufacturing.qualityInspection.nonconformance`
 - completed batch record — document view — pattern: document view
 
 Models: `manufacturing.productionRun`, `manufacturing.qualityInspection`, `common.document`; missing *masterRecord*,
@@ -2093,8 +2093,8 @@ every incoming dietary ingredient, supplier certificates of analysis checked aga
 tests at outside labs, stability pulls on schedule, and retained samples kept past expiry. Users: `supplementMaker`.
 - specifications by material and product — list report — pattern: list report
 - incoming identity test — create and edit form — pattern: create and edit form
-- results against specification — list report — has: `science.assay.resultsTable`
-- stability pulls due — calendar — has: `common.event.eventCalendar`
+- results against specification — list report — has: `universal.screen.recordTable` over `science.assay.well`
+- stability pulls due — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - retained samples by lot — list report — pattern: list report
 
 Models: `science.sample`, `science.assay`, `business.procurement`; missing *specification*, *identityTest*,
@@ -2104,10 +2104,10 @@ Models: `science.sample`, `science.assay`, `business.procurement`; missing *spec
 Rooms and equipment fit for production: room and equipment status (clean, in use, dirty), cleaning logs with the next
 allowed use, line clearance before each batch, environmental monitoring of air and surfaces, temperature and humidity by
 room, and excursions investigated. Users: `supplementMaker`.
-- rooms and equipment by status — overview — has: `common.place.floorPlan`
+- rooms and equipment by status — overview — has: `universal.screen.recordCards` over `common.place.place`
 - cleaning log and line clearance — checklist — pattern: checklist
-- environmental monitoring results — analytical list — has: `science.measurement.liveChart`
-- temperature and humidity by room — list report — has: `science.measurement.seriesTable`
+- environmental monitoring results — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
+- temperature and humidity by room — list report — has: `universal.screen.recordTable` over `science.measurement.reading`
 - room excursions to investigate — worklist — pattern: worklist
 
 Models: `common.place`, `common.asset`, `science.measurement`; missing *roomStatus*, *cleaningLog*, *lineClearance*,
@@ -2117,10 +2117,10 @@ Models: `common.place`, `common.asset`, `science.measurement`; missing *roomStat
 What FDA expects beyond the plant floor: facility registration and its renewal, drug listings and labels,
 structure-function claim notifications, consumer complaints that may be adverse events with the serious ones reported
 within 15 business days, FDA inspections with 483 observations and responses, and recalls. Users: `supplementMaker`.
-- registrations and listings due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- registrations and listings due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - label and claim review — worklist — has: `universal.rule.approvalInbox`
 - adverse event reports — worklist — pattern: worklist
-- inspection observations and responses — list report — has: `industry.publicSector.inspection.violationList`
+- inspection observations and responses — list report — has: `universal.screen.recordTable` over `industry.publicSector.inspection.violation`
 - recall with its affected lots — object page — pattern: object page
 
 Models: `common.document`, `industry.publicSector.inspection`; missing *facilityRegistration*, *drugListing*,
@@ -2130,8 +2130,8 @@ Models: `common.document`, `industry.publicSector.inspection`; missing *facility
 The filling line by run: the run against its work order, fill level, cap torque, carbonation and seal checks on their
 intervals, date codes, rejects and downtime by cause, changeovers between flavours and sizes with their rinse steps, and
 line efficiency by shift. Users: `beverageBottler`, `waterIceCompany`.
-- filling lines and runs today — overview — has: `industry.manufacturing.productionRun.runBoard`
-- in-line fill and carbonation checks — transaction entry — has: `science.measurement.seriesTable`
+- filling lines and runs today — overview — has: `universal.screen.recordBoard` over `industry.manufacturing.productionRun.productionRun`
+- in-line fill and carbonation checks — transaction entry — has: `universal.screen.recordTable` over `science.measurement.reading`
 - downtime and rejects by cause — analytical list — pattern: analytical list
 - flavour changeover checklist — checklist — pattern: checklist
 - line efficiency by shift — report — pattern: report
@@ -2143,9 +2143,9 @@ Models: `manufacturing.productionRun`, `manufacturing.workCenter`, `science.meas
 The water itself: springs and wells with their source protection, source water tests on the schedule bottled water rules
 set, treatment steps (filtration, reverse osmosis, ozone, UV) with their readings, finished water tests, and the annual
 chemical, radiological and microbial testing. Users: `beverageBottler`, `waterIceCompany`.
-- springs and wells with protection areas — map — has: `common.place.placeMap`
-- source and finished water tests — list report — has: `science.assay.resultsTable`
-- treatment readings by step — analytical list — has: `science.measurement.liveChart`
+- springs and wells with protection areas — map — has: `universal.screen.recordMap` over `common.place.place`
+- source and finished water tests — list report — has: `universal.screen.recordTable` over `science.assay.well`
+- treatment readings by step — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - water testing schedule — calendar — pattern: calendar
 - bottled water quality report — document view — has: `universal.docs.report`
 
@@ -2157,7 +2157,7 @@ Syrups and blends before the line: sugar and concentrate received by lot, syrup 
 to the tank, Brix and acidity checked against the target, blend tanks and their cleaning, and each syrup lot handed to a
 run. Users: `beverageBottler`.
 - syrup batch ticket — transaction entry — pattern: transaction entry
-- brix and acidity against target — analytical list — has: `science.measurement.liveChart`
+- brix and acidity against target — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - blend tanks and their status — overview — pattern: overview
 - blend tank cleaning log — checklist — pattern: checklist
 - syrup lots by filling run — list report — pattern: list report
@@ -2169,11 +2169,11 @@ Models: `manufacturing.productionRun`, `business.inventory`, `science.measuremen
 Direct store delivery: routes to stores, offices and homes, presell orders taken by the rep, the driver's handheld for
 delivery, returns and credits, empties and deposits on returnable bottles and jugs, coolers and dispensers placed at
 accounts, route settlement at day end, and state deposit reports. Users: `beverageBottler`.
-- delivery routes and stops — map — has: `business.shipment.deliveryMap`
+- delivery routes and stops — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - presell order at the store — mobile task — pattern: mobile task
 - driver delivery with returns and empties — mobile task — pattern: mobile task
 - route settlement at day end — transaction entry — pattern: transaction entry
-- coolers and dispensers at accounts — list report — has: `common.asset.register`
+- coolers and dispensers at accounts — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - container deposit report by state — report — pattern: report
 
 Models: `business.order`, `business.shipment`, `common.asset`, `business.payment`; missing *deliveryRoute*,
@@ -2183,8 +2183,8 @@ Models: `business.order`, `business.shipment`, `common.asset`, `business.payment
 Green coffee bought and held: contracts with importers by origin, lot and price, offer and pre-shipment samples cupped
 and scored, lots arriving at the warehouse and released by the bag, moisture and density on arrival, and the landed cost
 per pound. Users: `coffeeRoaster`.
-- green lots by origin and warehouse — list report — has: `business.inventory.stockList`
-- importer contracts and positions — list report — has: `common.agreement.agreementsList`
+- green lots by origin and warehouse — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- importer contracts and positions — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - cupping session with scores — transaction entry — pattern: transaction entry
 - green coffee warehouse releases — worklist — pattern: worklist
 - landed cost per pound by lot — report — pattern: report
@@ -2212,8 +2212,8 @@ sized to the roaster, blends, bagging by size with roast date labels, and packed
 - roast plan from orders and subscriptions — worklist — pattern: worklist
 - roast day by roaster — calendar — pattern: calendar
 - bagging run with roast date labels — mobile task — has: `common.asset.labelPrint`
-- packed coffee by roast date — list report — has: `business.inventory.stockList`
-- blends and their components — object page — has: `business.product.billOfMaterials`
+- packed coffee by roast date — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- blends and their components — object page — has: `universal.screen.recordTree` over `business.product.component`
 
 Models: `manufacturing.productionRun`, `business.order`, `business.subscription`, `business.inventory`; missing
 *roastPlan*, *packRun*, *roastDateLabel*.
@@ -2223,9 +2223,9 @@ The cafes a roaster supplies: accounts with their standing orders and pricing, e
 leased to them, barista training sessions, service visits for the equipment, and volume by account against the equipment
 agreement. Users: `coffeeRoaster`.
 - cafe account with volume and orders — object page — has: `business.customerRelationship.customerOverview`
-- espresso equipment loaned to accounts — list report — has: `common.asset.register`
+- espresso equipment loaned to accounts — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - service visit for an espresso machine — mobile task — pattern: mobile task
-- barista training sessions — calendar — has: `common.event.eventCalendar`
+- barista training sessions — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - volume against equipment agreements — analytical list — pattern: analytical list
 
 Models: `business.customerRelationship`, `common.asset`, `common.agreement`; missing *cafeEquipmentLoan*,
@@ -2237,7 +2237,7 @@ assignments from insurer and third-party administrator programs with their respo
 dispatched, and the work authorization signed at the door. Users: `restorationContractor`.
 - first notice of loss call — wizard — has: `universal.composed.wizard`
 - new losses by response deadline — worklist — pattern: worklist
-- on-call crew rotation — calendar — has: `common.event.eventCalendar`
+- on-call crew rotation — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - crews dispatched to losses — map — pattern: map
 - work authorization at the door — mobile task — has: `common.agreement.signaturePanel`
 
@@ -2248,10 +2248,10 @@ Models: `business.customerRelationship`, `industry.insurance.claim`, `common.agr
 Drying a structure to standard: drying chambers by room, moisture readings on each mapped point every day until it
 reaches the dry standard, temperature and humidity inside and out, dehumidifiers and air movers placed and removed with
 the days each ran for billing, and the drying report for the adjuster. Users: `restorationContractor`.
-- moisture map of the affected rooms — drawing — has: `universal.composed.moistureMap`
-- daily readings by drying chamber — transaction entry — has: `science.measurement.seriesTable`
-- drying progress against the dry standard — analytical list — has: `science.measurement.liveChart`
-- drying equipment placed by job — list report — has: `common.asset.register`
+- moisture map of the affected rooms — drawing — has: `universal.composed.siteMarks`
+- daily readings by drying chamber — transaction entry — has: `universal.screen.recordTable` over `science.measurement.reading`
+- drying progress against the dry standard — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
+- drying equipment placed by job — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - drying report for the adjuster — document view — has: `universal.docs.report`
 
 Models: `science.measurement`, `common.asset`, `common.place`; missing *dryingChamber*, *moisturePoint*,
@@ -2291,8 +2291,8 @@ remediator licences a state requires kept apart. Users: `restorationContractor`.
 - remediation protocol by area — object page — pattern: object page
 - containment setup and checks — checklist — pattern: checklist
 - daily remediation log — transaction entry — pattern: transaction entry
-- clearance test results — list report — has: `science.assay.resultsTable`
-- mold assessor and remediator licences — list report — has: `industry.publicSector.license.licenseList`
+- clearance test results — list report — has: `universal.screen.recordTable` over `science.assay.well`
+- mold assessor and remediator licences — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 
 Models: `science.sample`, `science.assay`, `common.compliance.credential`; missing *moldProtocol*, *containmentCheck*,
 *remediationLog*, *clearanceTest*.
@@ -2303,7 +2303,7 @@ features drawn on the plan, options priced from the builder's list (spa, water f
 the proposal with financing, and the signed contract. Users: `poolBuilder`.
 - pool drawn on the site plan — drawing — has: `universal.composed.poolPlan`
 - site visit with measurements and photos — mobile task — pattern: mobile task
-- pool options priced — create and edit form — has: `business.pricing.priceListGrid`
+- pool options priced — create and edit form — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - pool proposal with financing — document view — pattern: document view
 - signed pool contract — document view — has: `common.agreement.signaturePanel`
 
@@ -2315,7 +2315,7 @@ Building the pool by phase: layout, excavation, steel, plumbing and electrical, 
 decking, equipment set, and plaster or liner, each phase scheduled with its sub or crew, the inspections that gate the
 next phase, phase photos shared with the owner, and the draw billed when a phase is done. Users: `poolBuilder`.
 - pool builds by phase — kanban — has: `business.workEffort.taskBoard`
-- phase schedule across builds — gantt — has: `business.workEffort.gantt`
+- phase schedule across builds — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - phase completion with photos — mobile task — has: `common.media.uploader`
 - inspections that gate the next phase — worklist — pattern: worklist
 - owner's pool build page — object page — pattern: object page
@@ -2328,7 +2328,7 @@ Handing the pool over: the startup with fill, brushing and chemistry over the fi
 equipment and safety, barrier, drain cover and alarm checks, warranty registration for the shell and equipment, warranty
 claims, and the hand-off to a service plan. Users: `poolBuilder`.
 - startup visits over the first weeks — calendar — pattern: calendar
-- startup chemistry by visit — transaction entry — has: `science.measurement.seriesTable`
+- startup chemistry by visit — transaction entry — has: `universal.screen.recordTable` over `science.measurement.reading`
 - barrier and drain cover checks — checklist — pattern: checklist
 - shell and equipment warranties and claims — list report — pattern: list report
 - hand-off to a service plan — create and edit form — pattern: create and edit form
@@ -2340,8 +2340,8 @@ Models: `science.measurement`, `common.agreement`, `business.subscription`; miss
 Selling the season ahead as CSA shares: share types (full, half, fruit, an egg add-on) with their prices and payment
 plans, members signed up for a pickup site and day, the weekly box planned from what is ready in the field, holds and
 swaps for vacation weeks, and the pickup checklist at each site. Users: `produceFarm`.
-- share types and season prices — list report — has: `business.pricing.priceListGrid`
-- members by pickup site and day — list report — has: `business.subscription.subscriptionsList`
+- share types and season prices — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
+- members by pickup site and day — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - weekly box planned from the harvest — transaction entry — pattern: transaction entry
 - vacation holds and share swaps — worklist — pattern: worklist
 - pickup checklist at the site — checklist — pattern: checklist
@@ -2354,12 +2354,12 @@ The FSMA Produce Safety Rule's records: agricultural water sources tested and as
 training, toilets and handwash stations checked, harvest bins, tools and the pack shed cleaned and sanitized, animal
 intrusion seen in a field, biological soil amendments with their application intervals, and cooler temperatures, ready
 for the state inspector or a GAP audit. Users: `produceFarm`, `agritourismFarm`.
-- agricultural water sources and test results — list report — has: `science.assay.resultsTable`
+- agricultural water sources and test results — list report — has: `universal.screen.recordTable` over `science.assay.well`
 - pack shed cleaning and sanitizing log — checklist — pattern: checklist
 - animal intrusion seen in a field — mobile task — pattern: mobile task
 - worker food safety training — list report — pattern: list report
-- produce cooler temperatures — transaction entry — has: `science.measurement.seriesTable`
-- GAP audit binder — document view — has: `common.document.library`
+- produce cooler temperatures — transaction entry — has: `universal.screen.recordTable` over `science.measurement.reading`
+- GAP audit binder — document view — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `science.sample`, `science.assay`, `science.measurement`, `common.compliance.credential`; missing *waterSource*,
 *waterAssessment*, *sanitationLog*, *intrusionSighting*, *soilAmendmentRecord*.
@@ -2368,10 +2368,10 @@ Models: `science.sample`, `science.assay`, `science.measurement`, `common.compli
 Growing to a ready date: crops scheduled back from the week they must ship, with sow, stick, transplant and spacing
 dates; plugs and liners ordered from propagators; bench and floor space booked by week; growth regulator and pinch
 treatments; house climate readings; and the weekly availability made from what is finishing. Users: `greenhouseNursery`.
-- crop schedule back from the ship week — gantt — has: `business.workEffort.gantt`
-- bench space booked by week — overview — has: `common.place.floorPlan`
+- crop schedule back from the ship week — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
+- bench space booked by week — overview — has: `universal.screen.recordCards` over `common.place.place`
 - plug and liner orders from propagators — list report — pattern: list report
-- house temperature and humidity — report — has: `science.measurement.seriesTable`
+- house temperature and humidity — report — has: `universal.screen.recordTable` over `science.measurement.reading`
 - weekly availability list — list report — pattern: list report
 - pinch, spacing and growth regulator tasks — checklist — pattern: checklist
 
@@ -2383,12 +2383,12 @@ Plants leaving the nursery: the state nursery licence and its yearly inspection,
 checked on each order (Japanese beetle, boxwood blight, fire ant), phytosanitary and plant health certificates, orders
 pulled and tagged with care labels, trucks loaded with shipping carts, and the carts and racks each customer owes back.
 Users: `greenhouseNursery`.
-- nursery licence and inspections — list report — has: `industry.publicSector.license.licenseList`
+- nursery licence and inspections — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - quarantine check by destination state — worklist — has: `universal.rule.approvalInbox`
 - plant health certificate for a shipment — document view — pattern: document view
 - orders to pull and tag — mobile task — pattern: mobile task
 - truck loads by route and day — calendar — pattern: calendar
-- shipping carts owed by customer — list report — has: `common.asset.register`
+- shipping carts owed by customer — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 
 Models: `business.shipment`, `common.asset`, `common.compliance.credential`; missing *phytoCertificate*,
 *quarantineRule*, *shippingCart*, *cartBalance*.
@@ -2397,7 +2397,7 @@ Models: `business.shipment`, `common.asset`, `common.compliance.credential`; mis
 Selling wood to the mills: each mill's price sheet by product and specification (sawlogs, pulpwood, chips, poles),
 weekly quotas and mills on wood restriction, loads routed to the best paying mill within haul distance, mill settlement
 statements matched to the logger's tickets, and haul rates per ton by distance. Users: `logging`.
-- mill price sheets by product — list report — has: `business.pricing.priceListGrid`
+- mill price sheets by product — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - weekly quotas and restrictions by mill — calendar — pattern: calendar
 - loads delivered against quota — analytical list — pattern: analytical list
 - mill settlement matched to tickets — worklist — pattern: worklist
@@ -2411,10 +2411,10 @@ The rules a harvest must meet: harvest notices and permits filed with the state 
 management zones and stream crossings on the tract map, best management practice inspections during and after the job,
 trained logger credentials (SFI, Master Logger) for each crew, and the certified wood claims a mill asks for. Users:
 `logging`.
-- harvest notices filed by tract — list report — has: `industry.publicSector.permit.applicationList`
-- streamside zones and stream crossings — map — has: `common.place.placeMap`
+- harvest notices filed by tract — list report — has: `universal.screen.recordTable` over `industry.publicSector.permit.permitApplication`
+- streamside zones and stream crossings — map — has: `universal.screen.recordMap` over `common.place.place`
 - BMP inspection on the tract — mobile task — pattern: mobile task
-- trained logger credentials by crew — list report — has: `industry.publicSector.license.licenseList`
+- trained logger credentials by crew — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - certified wood claims by load — report — pattern: report
 
 Models: `common.place`, `industry.publicSector.permit`, `common.compliance.credential`; missing *harvestNotice*,
@@ -2426,11 +2426,11 @@ from monitored breeders, rodent and fly control by house, environmental swabs at
 egg tests when one is positive, cleaning and disinfection between flocks, eggs held at 45 °F, and the NPIP status and
 state egg licence. Users: `poultryFarm`.
 - SE prevention plan — document view — has: `common.document.editor`
-- environmental swabs and egg tests by house — list report — has: `science.assay.resultsTable`
+- environmental swabs and egg tests by house — list report — has: `universal.screen.recordTable` over `science.assay.well`
 - rodent and fly monitoring by house — transaction entry — pattern: transaction entry
-- egg cooler temperatures — transaction entry — has: `science.measurement.seriesTable`
+- egg cooler temperatures — transaction entry — has: `universal.screen.recordTable` over `science.measurement.reading`
 - house cleanout between flocks — checklist — pattern: checklist
-- NPIP status and egg licences — list report — has: `industry.publicSector.license.licenseList`
+- NPIP status and egg licences — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 
 Models: `science.sample`, `science.assay`, `science.measurement`, `common.compliance.credential`; missing
 *sePreventionPlan*, *environmentalSwab*, *pestMonitoring*, *flockCleanout*.
@@ -2454,7 +2454,7 @@ preorders for whole birds and cuts filled from a batch. Users: `poultryFarm`.
 - processing days booked — calendar — pattern: calendar
 - birds counted against the exemption limit — report — pattern: report
 - dressed weights and cuts by batch — transaction entry — pattern: transaction entry
-- freezer stock by cut — list report — has: `business.inventory.stockList`
+- freezer stock by cut — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - preorders filled from a batch — worklist — pattern: worklist
 
 Models: `agriculture.livestock`, `business.inventory`, `business.order`; missing *processingBatch*, *exemptionTally*,
@@ -2465,12 +2465,12 @@ The rules a farm labor contractor works under: the federal MSPA certificate and 
 each vehicle and driver authorized to carry workers with insurance and inspections, the disclosure of terms each worker
 receives in their language, field sanitation units placed and serviced, heat illness and pesticide safety (WPS) training
 by worker, and the records a Wage and Hour investigator asks for. Users: `farmLaborContractor`.
-- contractor certificate, licences and bond — list report — has: `industry.publicSector.license.licenseList`
-- vehicles and drivers authorized to carry workers — list report — has: `common.asset.register`
+- contractor certificate, licences and bond — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- vehicles and drivers authorized to carry workers — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - worker disclosures by language — document view — has: `common.agreement.signaturePanel`
-- field sanitation units placed and serviced — map — has: `common.place.placeMap`
+- field sanitation units placed and serviced — map — has: `universal.screen.recordMap` over `common.place.place`
 - heat illness and pesticide safety training by worker — list report — pattern: list report
-- training and authorizations due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- training and authorizations due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 
 Models: `common.compliance.credential`, `common.asset`, `common.agreement`; missing *contractorRegistration*,
 *vehicleAuthorization*, *workerDisclosure* (sensitive), *sanitationUnit*, *wpsTraining*.
@@ -2494,8 +2494,8 @@ Who may do the work: each worker's state licence or certification (journeyman an
 sprinkler fitter, extinguisher technician), continuing education hours toward renewal, apprentices' hours logged by work
 type toward their exam, the apprentice-to-journeyman ratio checked on each crew, and the qualifier who holds the company
 licence. Users: `electrician`, `fireProtection`.
-- licences and certifications by worker — list report — has: `industry.publicSector.license.licenseList`
-- renewals and CE hours due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- licences and certifications by worker — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- renewals and CE hours due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - apprentice hours by work type — transaction entry — has: `business.workEffort.timesheet`
 - apprentice ratio check by crew — worklist — pattern: worklist
 - company licence and its qualifier — object page — pattern: object page
@@ -2533,7 +2533,7 @@ Models: `common.asset`, `common.place`; missing *impairment*, *impairmentNotice*
 From the roof to the material order: the aerial or drone measurement report with facets, pitch, squares and waste, the
 roof drawn with its penetrations and flashing, the material list for the chosen system (shingles, underlayment, drip
 edge, vents), the supplier order with rooftop delivery, and the dumpster for the tear-off. Users: `roofer`.
-- aerial measurement reports — library — has: `common.document.library`
+- aerial measurement reports — library — has: `universal.screen.recordTable` over `common.document.document`
 - roof diagram with facets and pitch — drawing — has: `universal.composed.roofPlan`
 - material list for the roof system — transaction entry — pattern: transaction entry
 - supplier orders with rooftop delivery — list report — pattern: list report
@@ -2545,7 +2545,7 @@ Models: `common.media`, `business.procurement`; missing *roofMeasurement*, *roof
 Working a storm: hail and wind swaths on the map, territories assigned to canvassers, doors knocked with the result,
 free roof inspections booked, signed contingency agreements with the state's cancellation notice, and each rep's
 commission from the jobs that close. Users: `roofer`.
-- hail swath and canvass territories — map — has: `common.place.placeMap`
+- hail swath and canvass territories — map — has: `universal.screen.recordMap` over `common.place.place`
 - door knock results — mobile task — pattern: mobile task
 - roof inspections booked — calendar — pattern: calendar
 - signed contingency agreements — document view — has: `common.agreement.signaturePanel`
@@ -2575,7 +2575,7 @@ kept in stock for the client and released on order. Users: `printShop`.
 - business card on a locked template — create and edit form — pattern: create and edit form
 - orders waiting for a manager's approval — worklist — has: `universal.rule.approvalInbox`
 - print spend by cost center — analytical list — pattern: analytical list
-- client-owned stock released on order — list report — has: `business.inventory.stockList`
+- client-owned stock released on order — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 
 Models: `business.product`, `business.order`, `business.inventory`; missing *storefront*, *printTemplate*,
 *costCenterOrder*.
@@ -2585,7 +2585,7 @@ Mailing what was printed: mailing lists received and cleaned (address correction
 presort for the best rate, Every Door Direct Mail carrier routes, postage the client deposits before the drop, and the
 postal statement for each mailing. Users: `printShop`.
 - mailing lists received and cleaned — create and edit form — has: `universal.collection.importExport`
-- EDDM carrier routes — map — has: `common.place.placeMap`
+- EDDM carrier routes — map — has: `universal.screen.recordMap` over `common.place.place`
 - postage deposits by client — list report — pattern: list report
 - mail drops by date — calendar — pattern: calendar
 - postal statement for a mailing — document view — pattern: document view
@@ -2598,7 +2598,7 @@ The rules for what a maker sells: the MoCRA facility registration and product li
 cosmetic, adverse event reports kept and serious ones sent to FDA within 15 business days, labels checked (ingredients
 in descending order, net quantity, warnings, the candle fire safety label), and which products are true soap and exempt.
 Users: `smallBatchMaker`.
-- facility registration and product listings — list report — has: `industry.publicSector.license.licenseList`
+- facility registration and product listings — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - safety substantiation by product — object page — pattern: object page
 - adverse event reports — worklist — pattern: worklist
 - label check against the rules — checklist — pattern: checklist
@@ -2623,10 +2623,10 @@ collection checked each shift, air monitoring by worker and task against the act
 fitted and tested, and medical exams for workers above the action level. Users: `countertopFabricator`,
 `aggregateQuarry`.
 - silica exposure control plan — document view — has: `common.document.editor`
-- air monitoring results by task — list report — has: `science.assay.resultsTable`
+- air monitoring results by task — list report — has: `universal.screen.recordTable` over `science.assay.well`
 - wet methods and dust collection checks — checklist — pattern: checklist
 - respirator fit tests — list report — pattern: list report
-- silica medical exams due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- silica medical exams due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 
 Models: `science.sample`, `science.assay`, `common.compliance.credential`; missing *exposureControlPlan*,
 *silicaSample*, *respiratorFitTest*, *silicaMedicalExam* (sensitive).
@@ -2635,9 +2635,9 @@ Models: `science.sample`, `science.assay`, `common.compliance.credential`; missi
 Stone that meets its specification: gradation tests by sieve for each product, the DOT source approval and quality
 control plan, stockpile tonnage from drone or ground surveys against the book, and test certificates sent to customers
 on public jobs. Users: `aggregateQuarry`.
-- gradation tests by product — list report — has: `science.assay.resultsTable`
+- gradation tests by product — list report — has: `universal.screen.recordTable` over `science.assay.well`
 - gradation against the specification band — report — pattern: report
-- DOT source approval and QC plan — document view — has: `common.document.library`
+- DOT source approval and QC plan — document view — has: `universal.screen.recordTable` over `common.document.document`
 - stockpile surveys against the book — analytical list — pattern: analytical list
 - test certificates for a job — document view — pattern: document view
 
@@ -2651,7 +2651,7 @@ pounds picked by row against what was left. Users: `agritourismFarm`.
 - open rows and ripe crops by day — calendar — pattern: calendar
 - picking report for the website — create and edit form — pattern: create and edit form
 - weigh-out at the picking stand — transaction entry — pattern: transaction entry
-- u-pick prices by crop and container — list report — has: `business.pricing.priceListGrid`
+- u-pick prices by crop and container — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - pounds picked by row and day — analytical list — pattern: analytical list
 
 Models: `agriculture.field`, `agriculture.crop`, `industry.retail.pointOfSale`; missing *upickField*, *pickingDay*,
@@ -2662,12 +2662,12 @@ The attractions on a farm: the corn maze, hayrides, petting barn, jumping pillow
 opening inspection of wagons, hitches, tractors and play equipment each day, handwash checks at the animal contact
 areas, the agritourism warning signs posted where the law asks, and lost guests and weather closures logged. Users:
 `agritourismFarm`.
-- corn maze design and its paths — drawing — has: `universal.composed.mazePlan`
+- corn maze design and its paths — drawing — has: `universal.composed.routeLine`
 - attractions open today and their capacity — overview — pattern: overview
 - opening inspection of wagons and play equipment — checklist — pattern: checklist
 - animal contact areas and handwash checks — mobile task — pattern: mobile task
 - incidents, lost guests and weather closures — list report — pattern: list report
-- warning signs posted by location — map — has: `common.place.placeMap`
+- warning signs posted by location — map — has: `universal.screen.recordMap` over `common.place.place`
 
 Models: `common.asset`, `common.place`, `agriculture.livestock`; missing *mazeDesign*, *attractionInspection*,
 *animalContactStation*.
@@ -2676,7 +2676,7 @@ Models: `common.asset`, `common.place`, `agriculture.livestock`; missing *mazeDe
 Weddings, farm dinners and private events in the barn or orchard: dates held and contracted, packages with guest
 counts, tables and tents, the approved caterers and vendors, deposits and the balance, the event's setup and timeline,
 and the assembly or tent permit an event needs. Users: `agritourismFarm`.
-- event dates held and booked — calendar — has: `common.event.eventCalendar`
+- event dates held and booked — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - event inquiries to contracts — kanban — has: `business.customerRelationship.pipelineBoard`
 - event contract and signature — document view — has: `common.agreement.signaturePanel`
 - approved caterers and vendors — list report — pattern: list report
@@ -2690,7 +2690,7 @@ Festival weekends in the fall and spring: gate counts by hour, parking fields an
 vendors with their booth fees, staff and volunteers per shift, and each day's takings against the weather. Users:
 `agritourismFarm`.
 - festival days with weather and gate counts — report — pattern: report
-- parking fields and their fill — map — has: `common.place.placeMap`
+- parking fields and their fill — map — has: `universal.screen.recordMap` over `common.place.place`
 - food and craft vendor booths and fees — list report — pattern: list report
 - shifts per festival day — calendar — pattern: calendar
 - takings by day against the weather — analytical list — pattern: analytical list
@@ -2702,7 +2702,7 @@ Models: `common.event`, `common.place`, `industry.retail.pointOfSale`; missing *
 Boarding horses for their owners: stalls and paddocks on a barn plan, board types (full, partial, pasture, self-care),
 the board contract with its release and care terms, monthly board billed with extras such as blanketing, holding for
 the vet or farrier, supplements and shavings, and the waitlist for stalls. Users: `equestrianCenter`.
-- stalls and paddocks on the barn plan — map — has: `common.place.floorPlan`
+- stalls and paddocks on the barn plan — map — has: `universal.screen.recordCards` over `common.place.place`
 - boarders and their horses — list report — pattern: list report
 - board contract and release — document view — has: `common.agreement.signaturePanel`
 - extras charged to a boarder this month — transaction entry — pattern: transaction entry
@@ -2719,8 +2719,8 @@ certificates for horses arriving or travelling, and injuries and lameness noted 
 - horse record with owner, vet and farrier — object page — pattern: object page
 - feed chart by stall — report — pattern: report
 - turnout groups and paddocks — kanban — pattern: kanban
-- farrier and vet visits — calendar — has: `common.event.eventCalendar`
-- vaccines, deworming and Coggins due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- farrier and vet visits — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- vaccines, deworming and Coggins due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - daily barn check and injuries — mobile task — pattern: mobile task
 
 Models: `agriculture.livestock`, `common.event`, `science.measurement`; missing *horse*, *feedChart*, *farrierVisit*,
@@ -2734,7 +2734,7 @@ Users: `equestrianCenter`.
 - rides per horse against the weekly limit — analytical list — pattern: analytical list
 - riders matched to horses by level — master-detail — pattern: master-detail
 - soundness notes and days off — list report — pattern: list report
-- half and full leases — list report — has: `common.agreement.agreementsList`
+- half and full leases — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 
 Models: `agriculture.livestock`, `business.workEffort`, `common.agreement`; missing *lessonHorseLoad*, *horseLease*.
 
@@ -2744,7 +2744,7 @@ videos sent to owners, sale horses listed with video and price, prepurchase exam
 the owner. Users: `equestrianCenter`.
 - horses in training and their trainers — list report — pattern: list report
 - training ride logged at the barn — mobile task — pattern: mobile task
-- progress videos for owners — gallery — has: `common.media.gallery`
+- progress videos for owners — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - sale horses with price and video — gallery — pattern: gallery
 - sale offers, vet checks and commission — object page — pattern: object page
 
@@ -2758,7 +2758,7 @@ money, and the results file sent to USEF or the breed association. Users: `eques
 - prize list of divisions and classes — hierarchy view — has: `universal.hierarchy.tree`
 - show entries with the Coggins check — worklist — pattern: worklist
 - show stalls sold to haul-ins — list report — pattern: list report
-- ring schedule and order of go — gantt — has: `business.workEffort.gantt`
+- ring schedule and order of go — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - class results and points — list report — pattern: list report
 - prize money and the results file — report — pattern: report
 
@@ -2769,10 +2769,10 @@ Models: `common.event`, `agriculture.livestock`, `business.invoice`, `business.p
 The record of each well drilled: the permit and its setbacks from septic systems and property lines, the drilling log of
 strata by depth, casing and screen set, grout and seal, the static water level and the yield test, the location, and
 the completion report filed with the state; old wells plugged with their plugging reports. Users: `wellDriller`.
-- wells drilled on a map — map — has: `common.place.placeMap`
-- drilling log of strata by depth — drawing — has: `universal.composed.wellLog`
+- wells drilled on a map — map — has: `universal.screen.recordMap` over `common.place.place`
+- drilling log of strata by depth — drawing — has: `universal.composed.depthLog`
 - casing, grout and yield test — create and edit form — pattern: create and edit form
-- completion reports due to the state — calendar — has: `industry.legal.filing.deadlineCalendar`
+- completion reports due to the state — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - wells plugged and their reports — list report — pattern: list report
 
 Models: `common.place`, `industry.publicSector.permit`, `science.measurement`; missing *drillingLog*,
@@ -2783,9 +2783,9 @@ Pumps and pressure tanks: the pump sized from the well's depth and yield and the
 the pump and tank set, no-water calls dispatched as emergencies, pull jobs with the pump hoist truck, parts carried on
 the truck, and manufacturer warranties claimed. Users: `wellDriller`.
 - pump sizing from depth, yield and demand — create and edit form — pattern: create and edit form
-- no-water calls — worklist — has: `business.support.caseQueue`
+- no-water calls — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - pump pull job on site — mobile task — pattern: mobile task
-- pumps and tanks installed by well — list report — has: `common.asset.register`
+- pumps and tanks installed by well — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - pump warranty claims — list report — pattern: list report
 
 Models: `common.asset`, `business.workEffort`, `business.inventory`; missing *pumpInstall*, *pumpServiceCall*,
@@ -2797,7 +2797,7 @@ lead), bottles taken to a certified lab with chain of custody, results against t
 chlorination and a retest when bacteria show, and treatment equipment quoted from the results. Users: `wellDriller`.
 - test orders by reason — list report — pattern: list report
 - sample collection and chain of custody — mobile task — pattern: mobile task
-- lab results against limits — report — has: `science.assay.resultsTable`
+- lab results against limits — report — has: `universal.screen.recordTable` over `science.assay.well`
 - chlorination and retest follow-ups — worklist — pattern: worklist
 - results letter to the owner — document view — has: `universal.docs.letter`
 
@@ -2809,18 +2809,18 @@ water and fuel used, rig moves between sites with the support truck, and the dai
 Users: `wellDriller`.
 - daily rig report — mobile task — pattern: mobile task
 - feet and hours by rig — analytical list — pattern: analytical list
-- bits and hammers with their wear — list report — has: `common.asset.register`
-- rig schedule across jobs — gantt — has: `business.workEffort.gantt`
-- rig service history — object page — has: `common.asset.assetHistory`
+- bits and hammers with their wear — list report — has: `universal.screen.recordTable` over `common.asset.asset`
+- rig schedule across jobs — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
+- rig service history — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 
 Models: `common.asset`, `business.workEffort`, `science.measurement`; missing *rigHours*, *bitWear*, *rigReport*.
 
 ### +sugarbush
 The sugarbush: stands of maple on a map, taps set by stand, the tubing lines and their vacuum readings, leaks walked and
 fixed, sap runs by day with the weather that made them, and the sugar content of the sap. Users: `mapleHoneyProducer`.
-- stands and tubing lines on a map — map — has: `common.place.placeMap`
+- stands and tubing lines on a map — map — has: `universal.screen.recordMap` over `common.place.place`
 - taps set by stand this season — list report — pattern: list report
-- vacuum readings by mainline — report — has: `science.measurement.liveChart`
+- vacuum readings by mainline — report — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - leak walk through a stand — mobile task — pattern: mobile task
 - sap runs by day with weather and sugar — analytical list — pattern: analytical list
 
@@ -2833,7 +2833,7 @@ yield per tap. Users: `mapleHoneyProducer`.
 - boils by day — list report — pattern: list report
 - record a boil with sap in, syrup out and density — transaction entry — pattern: transaction entry
 - syrup grade and colour by lot — report — pattern: report
-- drums in stock by grade — list report — has: `business.inventory.stockList`
+- drums in stock by grade — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - yield per tap by season — analytical list — pattern: analytical list
 
 Models: `manufacturing.productionRun`, `business.inventory`, `science.measurement`; missing *boilBatch*, *syrupGrade*,
@@ -2843,12 +2843,12 @@ Models: `manufacturing.productionRun`, `business.inventory`, `science.measuremen
 The hives: apiary yards on a map with their state registrations, colonies by yard, inspections of brood, queen and
 temperament, mite counts and the varroa treatments applied by label, feeding, splits and swarms caught, and winter
 losses. Users: `mapleHoneyProducer`.
-- apiary yards on a map — map — has: `common.place.placeMap`
+- apiary yards on a map — map — has: `universal.screen.recordMap` over `common.place.place`
 - colonies by yard — list report — pattern: list report
 - hive inspection in the yard — mobile task — pattern: mobile task
-- mite counts and treatments — report — has: `science.measurement.seriesTable`
+- mite counts and treatments — report — has: `universal.screen.recordTable` over `science.measurement.reading`
 - winter losses by yard — analytical list — pattern: analytical list
-- apiary registrations — list report — has: `industry.publicSector.license.licenseList`
+- apiary registrations — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 
 Models: `agriculture.livestock`, `common.place`, `science.measurement`; missing *apiaryYard*, *colony*,
 *hiveInspection*, *miteCount*, *varroaTreatment*.
@@ -2857,9 +2857,9 @@ Models: `agriculture.livestock`, `common.place`, `science.measurement`; missing 
 Hives rented to growers for pollination: contracts by crop with the hive count, the strength standard and the price
 per hive, the dates moved in and out, hive drops placed in the orchard, strength checks the grower can see, and the
 invoice per contract. Users: `mapleHoneyProducer`.
-- pollination contracts by crop — list report — has: `common.agreement.agreementsList`
+- pollination contracts by crop — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - moves in and out by date — calendar — pattern: calendar
-- hive drops in the grower's orchard — map — has: `common.place.placeMap`
+- hive drops in the grower's orchard — map — has: `universal.screen.recordMap` over `common.place.place`
 - strength checks for the grower — report — pattern: report
 - invoices per contract — list report — has: `business.invoice.invoicesList`
 
@@ -2874,7 +2874,7 @@ source, bottling runs with their lot codes and labels, wax rendered and sold, an
 - extraction run with weight and moisture — transaction entry — pattern: transaction entry
 - honey lots by floral source — list report — pattern: list report
 - bottling run with lot codes — checklist — pattern: checklist
-- honey and wax in stock — list report — has: `business.inventory.stockList`
+- honey and wax in stock — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 
 Models: `manufacturing.productionRun`, `business.inventory`, `science.measurement`; missing *honeySuper*,
 *extractionLot*, *bottlingRun*.
@@ -2883,8 +2883,8 @@ Models: `manufacturing.productionRun`, `business.inventory`, `science.measuremen
 Home and office water: accounts on standing orders by frequency and route day, the jugs each account holds and the
 deposits behind them, skips, extras and vacation holds, the driver's handheld with jugs in and out at each stop, and
 returned jugs inspected, washed and retired after their trips. Users: `waterIceCompany`.
-- home and office accounts on standing orders — list report — has: `business.subscription.subscriptionsList`
-- route day stops with jugs due — map — has: `business.shipment.deliveryMap`
+- home and office accounts on standing orders — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
+- route day stops with jugs due — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
 - driver stop with jugs in and out — mobile task — pattern: mobile task
 - jug balance and deposits by account — analytical list — pattern: analytical list
 - skips, extras and vacation holds — worklist — pattern: worklist
@@ -2897,8 +2897,8 @@ Models: `business.subscription`, `business.shipment`, `business.invoice`; missin
 Water coolers and dispensers rented to homes and offices: each unit by serial with its account, the rental agreement
 and monthly fee, sanitizing visits on their interval, swaps and repairs, and units picked up when an account cancels.
 Users: `waterIceCompany`.
-- coolers and dispensers by account — list report — has: `common.asset.register`
-- cooler with sanitizing and repairs — object page — has: `common.asset.assetHistory`
+- coolers and dispensers by account — list report — has: `universal.screen.recordTable` over `common.asset.asset`
+- cooler with sanitizing and repairs — object page — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - cooler rental agreement — document view — has: `common.agreement.signaturePanel`
 - sanitizing visits due — calendar — pattern: calendar
 - swaps and pickups on cancellation — worklist — pattern: worklist
@@ -2910,12 +2910,12 @@ Models: `common.asset`, `common.agreement`, `business.subscription`; missing *co
 The ice plant: ice machines and baggers by run, bags made by size, the freezer warehouse and its temperatures, machine
 cleaning and sanitizing on schedule, water tests for the ice, and lot codes on each pallet for a recall. Users:
 `waterIceCompany`.
-- ice machines and baggers today — overview — has: `industry.manufacturing.productionRun.runBoard`
+- ice machines and baggers today — overview — has: `universal.screen.recordBoard` over `industry.manufacturing.productionRun.productionRun`
 - bags made by size and lot — transaction entry — pattern: transaction entry
-- freezer warehouse temperatures — analytical list — has: `science.measurement.seriesTable`
+- freezer warehouse temperatures — analytical list — has: `universal.screen.recordTable` over `science.measurement.reading`
 - ice machine cleaning and sanitizing — checklist — pattern: checklist
-- ice water tests — list report — has: `science.assay.resultsTable`
-- bagged ice in the freezer — list report — has: `business.inventory.stockList`
+- ice water tests — list report — has: `universal.screen.recordTable` over `science.assay.well`
+- bagged ice in the freezer — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 
 Models: `manufacturing.productionRun`, `business.inventory`, `science.measurement`, `science.sample`; missing
 *iceRun*, *iceBagLot*, *freezerReading*.
@@ -2924,7 +2924,7 @@ Models: `manufacturing.productionRun`, `business.inventory`, `science.measuremen
 Ice in stores: freezer merchandisers placed at grocers, gas stations and liquor stores, each store's par by bag size,
 the driver's restock with bags counted in, hot-weather and holiday surges planned ahead, out-of-ice calls, and
 merchandisers serviced or pulled. Users: `waterIceCompany`.
-- merchandisers at stores — map — has: `common.asset.assetMap`
+- merchandisers at stores — map — has: `universal.screen.recordMap` over `common.asset.asset`
 - store pars by bag size — list report — pattern: list report
 - driver restock with bags counted — mobile task — pattern: mobile task
 - hot-weather and holiday surge plan — calendar — pattern: calendar
@@ -2952,7 +2952,7 @@ Shop drawings for millwork packages: the sheet set for each job, revisions and c
 or builder, approval stamps and comments, field dimensions confirmed before release, and the release to the shop.
 Users: `millworkShop`.
 - drawing sets by job — list report — pattern: list report
-- drawing sheet with revisions — document view — has: `common.document.compare`
+- drawing sheet with revisions — document view — has: `universal.screen.recordDetail` over `common.document.document`
 - submitted, approved and returned — kanban — has: `universal.status.statusBoard`
 - field dimensions to confirm — worklist — pattern: worklist
 - release to the shop — checklist — pattern: checklist
@@ -2967,7 +2967,7 @@ Users: `millworkShop`.
 - parts labels for the CNC run — document view — has: `common.asset.labelPrint`
 - cabinets through machining and assembly — kanban — has: `business.workEffort.taskBoard`
 - remakes for damaged parts — worklist — pattern: worklist
-- sheet goods and hardware on hand — list report — has: `business.inventory.stockList`
+- sheet goods and hardware on hand — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 
 Models: `manufacturing.productionRun`, `business.inventory`, `business.product`; missing *cutList*, *sheetNest*,
 *partLabel*, *remake*.
@@ -2977,7 +2977,7 @@ The finish room: the finish schedule by job and colour, finish samples approved 
 booth runs, coatings used with their VOC content for the air permit, and booth filter changes and cleaning.
 Users: `millworkShop`.
 - finish schedule by job — calendar — pattern: calendar
-- finish samples for approval — gallery — has: `common.media.gallery`
+- finish samples for approval — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - coatings used and VOC by month — analytical list — pattern: analytical list
 - spray booth filters and cleaning — checklist — pattern: checklist
 - air permit VOC report — document view — has: `universal.docs.report`
@@ -3002,7 +3002,7 @@ Tree blocks by planting year and variety, shearing and spraying passes, tags sol
 Users: christmasTreeFarm.
 
 Screens:
-- blocks by planting year and variety — map view — has: `universal.composed.blockMap`
+- blocks by planting year and variety — map view — has: `universal.composed.slotBoard`
 - shearing and spraying passes — worklist — pattern: worklist
 - tree tags sold at the lot — point of sale register — pattern: point of sale register
 - wholesale loads by bale count — list report — pattern: list report
@@ -3041,7 +3041,7 @@ Spray jobs on the grower's field map with sensitive sites, the application recor
 Users: aerialApplicator.
 
 Screens:
-- spray job on the field map — map view — has: `universal.composed.sensitiveSites`
+- spray job on the field map — map view — has: `universal.composed.siteMarks`
 - application record for a flight — create and edit form — pattern: create and edit form
 - aircraft hours and inspections — list report — pattern: list report
 - pilot licences and endorsements — list report — pattern: list report
@@ -3095,7 +3095,7 @@ Users: pavingContractor.
 Screens:
 - measure a lot — map view — has: `universal.composed.propertyMeasure`
 - asphalt estimate from area and depth — transaction entry — pattern: transaction entry
-- plant tickets by truck — list report — has: `universal.composed.scaleTicket`
+- plant tickets by truck — list report — has: `universal.composed.paperForm`
 - striping layout — document view — has: `universal.composed.stripingLayout`
 - crew schedule — calendar — pattern: calendar
 
@@ -3194,7 +3194,7 @@ Users: signMaker.
 Screens:
 - proof with comments — document view — has: `universal.composed.proofPins`
 - sign on the building elevation — document view — has: `universal.composed.signElevation`
-- material nest — document view — has: `universal.composed.nestParts`
+- material nest — document view — has: `universal.composed.nestingSheet`
 - install schedule — calendar — pattern: calendar
 
 Models: uses `business.order`; missing `signJob`, `signPermit`.
@@ -3204,7 +3204,7 @@ Rows by variety and rootstock, picking days by variety, pressing runs and the fa
 Users: appleOrchard.
 
 Screens:
-- rows by variety and rootstock — map view — has: `universal.composed.orchardRows`
+- rows by variety and rootstock — map view — has: `universal.composed.slotBoard`
 - what is ripe to pick this week — list report — pattern: list report
 - cider pressing runs — transaction entry — pattern: transaction entry
 - farm stand sales — point of sale register — pattern: point of sale register
@@ -3218,7 +3218,7 @@ Users: sodFarm.
 Screens:
 - fields by grass and readiness — list report — pattern: list report
 - harvest by pallet — transaction entry — pattern: transaction entry
-- delivery loads — map view — has: `universal.composed.driverRoute`
+- delivery loads — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.order`; missing `turfField`, `harvestCut`.
 
@@ -3283,7 +3283,7 @@ Modules received by grower, bales ginned and their classing, and the grower's se
 Users: cottonGin.
 
 Screens:
-- modules received by grower — list report — has: `universal.composed.scaleTicket`
+- modules received by grower — list report — has: `universal.composed.paperForm`
 - bales and classing — list report — pattern: list report
 - grower settlement — document view — has: `universal.composed.grainSettlement`
 
@@ -3460,7 +3460,7 @@ Build sheets by model, the VIN and certification label, and dealer orders.
 Users: trailerManufacturer.
 
 Screens:
-- certification label — document view — has: `universal.composed.vinCertLabel`
+- certification label — document view — has: `universal.composed.paperForm`
 - build sheet — document view — pattern: document view
 - dealer orders — list report — pattern: list report
 
@@ -3483,7 +3483,7 @@ Users: medicalDeviceMaker.
 
 Screens:
 - device history record — document view — pattern: document view
-- UDI label — document view — has: `universal.composed.udiLabel`
+- UDI label — document view — has: `universal.composed.paperForm`
 - requirement to test trace — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `deviceHistory`, `udi`, `requirement`.
@@ -3493,7 +3493,7 @@ Build sheets by model and the law tag sewn on each mattress.
 Users: mattressMaker.
 
 Screens:
-- law tag — document view — has: `universal.composed.lawTag`
+- law tag — document view — has: `universal.composed.paperForm`
 - build sheet — document view — pattern: document view
 
 Models: uses `business.product`; missing `lawTag`, `buildSpec`.
@@ -3534,7 +3534,7 @@ Zones with heads and run times, and the yearly backflow tests sent to the water 
 Users: irrigationContractor.
 
 Screens:
-- zones with heads and run times — document view — has: `universal.composed.irrigationZones`
+- zones with heads and run times — document view — has: `universal.composed.siteMarks`
 - backflow tests — list report — pattern: list report
 
 Models: uses `business.support`; missing `zone`, `backflowTest`.
@@ -3574,7 +3574,7 @@ Stands on the map and cruise plots with volume by species.
 Users: timberlandManager.
 
 Screens:
-- stands on the map — map view — has: `universal.composed.blockMap`
+- stands on the map — map view — has: `universal.composed.slotBoard`
 - cruise plots — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `stand`, `plot`.
@@ -3645,7 +3645,7 @@ Users: packagedIceMaker.
 
 Screens:
 - freezers at stores — list report — pattern: list report
-- routes — map view — has: `universal.composed.driverRoute`
+- routes — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.shipment`; missing `merchandiser`, `route`.
 
@@ -3704,7 +3704,7 @@ Bags and cages on the lease by grade, and the shellfish tag on every bag sold.
 Users: oysterFarm.
 
 Screens:
-- shellfish harvest tag — document view — has: `universal.composed.shellfishTags`
+- shellfish harvest tag — document view — has: `universal.composed.paperForm`
 - gear on the lease — map view — has: `universal.composed.leaseGear`
 
 Models: uses `common.compliance`; missing `lease`, `gear`, `tag`.
@@ -3755,7 +3755,7 @@ Users: farrier.
 
 Screens:
 - shoeing by foot — transaction entry — pattern: transaction entry
-- barn rounds — map view — has: `universal.composed.driverRoute`
+- barn rounds — map view — has: `universal.composed.routeLine`
 
 Models: uses `personal.pets`; missing `horse`, `shoeing`.
 
@@ -3764,7 +3764,7 @@ The beds of the marsh on a map and the harvest of each bed by barrel.
 Users: cranberryGrower.
 
 Screens:
-- bog bed map — map view — has: `universal.composed.blockMap`
+- bog bed map — map view — has: `universal.composed.slotBoard`
 - harvest by bed — list report — pattern: list report
 
 Models: uses `common.place`; missing `bed`, `harvest`.
@@ -3774,7 +3774,7 @@ Varieties on the trellis rows and each kiln load dried to moisture.
 Users: hopFarm.
 
 Screens:
-- trellis rows — map view — has: `universal.composed.orchardRows`
+- trellis rows — map view — has: `universal.composed.slotBoard`
 - kiln drying log — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `trellis`, `kiln`.
@@ -3785,7 +3785,7 @@ Users: hydroponicGrower.
 
 Screens:
 - nutrient dosing — transaction entry — pattern: transaction entry
-- grow towers — overview — has: `universal.composed.towerGrid`
+- grow towers — overview — has: `universal.composed.slotBoard`
 
 Models: uses `business.product`; missing `tower`, `dosing`.
 
@@ -3874,7 +3874,7 @@ Pattern pieces nested on a hide and hides in stock by weight.
 Users: leatherGoodsMaker.
 
 Screens:
-- pieces nested on a hide — document view — has: `universal.composed.hideNesting`
+- pieces nested on a hide — document view — has: `universal.composed.nestingSheet`
 - hides in stock — list report — pattern: list report
 
 Models: uses `business.product`; missing `hide`, `pattern`.
@@ -3933,7 +3933,7 @@ The turbines on the site plan by status and availability by month.
 Users: windFarmOperator.
 
 Screens:
-- turbine layout — map view — has: `universal.composed.turbineLayout`
+- turbine layout — map view — has: `universal.composed.siteMarks`
 - turbine availability — analytical list — pattern: analytical list
 
 Models: uses `common.asset`; missing `turbine`, `availability`.
@@ -3953,7 +3953,7 @@ The diffusers on the floor plan and the airflow report against design.
 Users: testAndBalance.
 
 Screens:
-- diffuser plan — document view — has: `universal.composed.diffuserPlan`
+- diffuser plan — document view — has: `universal.composed.siteMarks`
 - airflow report — document view — pattern: document view
 
 Models: uses `common.compliance`; missing `airflow`, `diffuser`.
@@ -4138,7 +4138,7 @@ Users: renderingPlant.
 
 Screens:
 - grease barrels — list report — pattern: list report
-- route — map view — has: `universal.composed.driverRoute`
+- route — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.shipment`; missing `barrel`, `route`.
 
@@ -4157,7 +4157,7 @@ Blocks by shake and sweep day on the orchard map and the huller receipts of each
 Users: almondOrchard.
 
 Screens:
-- shake schedule map — map view — has: `universal.composed.blockMap`
+- shake schedule map — map view — has: `universal.composed.slotBoard`
 - huller receipts — list report — pattern: list report
 
 Models: uses `common.place`; missing `shake`, `huller`.
@@ -4186,7 +4186,7 @@ Flight pens by species and count and the hatch log of each setting.
 Users: gameBirdFarm.
 
 Screens:
-- flight pens — map view — has: `universal.composed.flightPens`
+- flight pens — map view — has: `universal.composed.slotBoard`
 - hatch log — list report — pattern: list report
 
 Models: uses `common.asset`; missing `pen`, `hatch`.
@@ -4272,7 +4272,7 @@ The panel cutting layout of a tent top on the roll.
 Users: tentMaker.
 
 Screens:
-- panel cutting layout — document view — has: `universal.composed.panelNesting`
+- panel cutting layout — document view — has: `universal.composed.nestingSheet`
 
 Models: uses `business.order`; missing `panel`, `cut`.
 
@@ -4369,7 +4369,7 @@ Bays and rows of the greenhouse and the trusses picked in each.
 Users: tomatoGreenhouse.
 
 Screens:
-- bay map — map view — has: `universal.composed.greenhouseBays`
+- bay map — map view — has: `universal.composed.slotBoard`
 - truss harvest — list report — pattern: list report
 
 Models: uses `common.place`; missing `bay`, `truss`.
@@ -4427,7 +4427,7 @@ Salami hung in the drying room and each lot's weight loss toward target.
 Users: charcuterieMaker.
 
 Screens:
-- drying room — document view — has: `universal.composed.charcuterieRoom`
+- drying room — document view — has: `universal.composed.slotBoard`
 - weight loss — analytical list — pattern: analytical list
 
 Models: uses `common.compliance`; missing `drying`, `loss`.
@@ -4505,7 +4505,7 @@ Parts hung on racks in the oven and the cure profile of a run.
 Users: powderCoater.
 
 Screens:
-- oven racks — document view — has: `universal.composed.ovenRacks`
+- oven racks — document view — has: `universal.composed.slotBoard`
 - cure profile — analytical list — pattern: analytical list
 
 Models: uses `business.order`; missing `rack`, `cure`.
@@ -4536,7 +4536,7 @@ Users: eyeglassLab.
 
 Screens:
 - lens jobs — kanban — pattern: kanban
-- frame trace — document view — has: `universal.composed.frameTrace`
+- frame trace — document view — has: `universal.composed.bodySites`
 
 Models: uses `business.order`; missing `job`, `trace`.
 
@@ -4545,7 +4545,7 @@ Hutches in the barn by doe and the litters due.
 Users: rabbitry.
 
 Screens:
-- hutch rows — document view — has: `universal.composed.hutchRows`
+- hutch rows — document view — has: `universal.composed.slotBoard`
 - kindling dates — calendar — pattern: calendar
 
 Models: uses `common.asset`; missing `hutch`, `litter`.
@@ -4555,7 +4555,7 @@ Beds under shade cloth by planting year and the roots dug.
 Users: ginsengGrower.
 
 Screens:
-- shade beds — map view — has: `universal.composed.shadeBeds`
+- shade beds — map view — has: `universal.composed.slotBoard`
 - root dig — list report — pattern: list report
 
 Models: uses `common.place`; missing `shade`, `bed`, `dig`.
@@ -4665,7 +4665,7 @@ Racks in the smoker by lot and the temperature log of a run.
 Users: fishSmokehouse.
 
 Screens:
-- smoker racks — document view — has: `universal.composed.smokerRacks`
+- smoker racks — document view — has: `universal.composed.slotBoard`
 - smoke temperatures — analytical list — pattern: analytical list
 
 Models: uses `common.compliance`; missing `rack`, `temperature`.
@@ -4694,7 +4694,7 @@ The cut list of a toy and the orders by finish stage.
 Users: woodenToyMaker.
 
 Screens:
-- toy cut list — document view — has: `universal.composed.toyCutList`
+- toy cut list — document view — has: `universal.composed.nestingSheet`
 - finish stages — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `part`, `finish`.
@@ -4724,7 +4724,7 @@ A foot tracing with its measurements and the boots on the bench.
 Users: bootMaker.
 
 Screens:
-- foot tracing — document view — has: `universal.composed.footTracing`
+- foot tracing — document view — has: `universal.composed.bodySites`
 - boot bench — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `last`, `measure`.
@@ -4764,7 +4764,7 @@ Raceway tanks by stocking date and the water readings of each tank.
 Users: shrimpFarm.
 
 Screens:
-- raceway tanks — document view — has: `universal.composed.shrimpRaceways`
+- raceway tanks — document view — has: `universal.composed.slotBoard`
 - tank water — analytical list — has: `universal.composed.waterReadingsChart`
 
 Models: uses `common.asset`; missing `tank`, `water`.
@@ -4774,7 +4774,7 @@ Inoculated trees in their grid and the dog hunts with the finds.
 Users: truffleOrchard.
 
 Screens:
-- tree grid — document view — has: `universal.composed.orchardRows`
+- tree grid — document view — has: `universal.composed.slotBoard`
 - dog hunts — list report — pattern: list report
 
 Models: uses `common.place`; missing `tree`, `hunt`.
@@ -4784,7 +4784,7 @@ The lake beds by ripeness and the green rice bought from ricers.
 Users: wildRiceHarvester.
 
 Screens:
-- lake beds — map view — has: `universal.composed.blockMap`
+- lake beds — map view — has: `universal.composed.slotBoard`
 - green rice buys — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `bed`, `green`, `rice`.
@@ -4874,7 +4874,7 @@ Play equipment with its fall zones and the safety audit of a site.
 Users: playgroundInstaller.
 
 Screens:
-- fall zones — document view — has: `universal.composed.playgroundFallZones`
+- fall zones — document view — has: `universal.composed.siteMarks`
 - safety audit — checklist — pattern: checklist
 
 Models: uses `business.work`; missing `fall`, `zone`, `audit`.
@@ -4964,7 +4964,7 @@ Corm beds and the daily flower pick dried to threads.
 Users: saffronGrower.
 
 Screens:
-- corm beds — document view — has: `universal.composed.shadeBeds`
+- corm beds — document view — has: `universal.composed.slotBoard`
 - flower picks — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `bed`, `pick`.
@@ -5024,7 +5024,7 @@ Shaded beds by planting and the rhizomes sold by grade.
 Users: wasabiGrower.
 
 Screens:
-- shade beds — document view — has: `universal.composed.shadeBeds`
+- shade beds — document view — has: `universal.composed.slotBoard`
 - rhizome grades — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `bed`, `rhizome`.
@@ -5034,7 +5034,7 @@ Bog fields milled and the stockpiles with restoration duties.
 Users: peatHarvester.
 
 Screens:
-- bog fields — map view — has: `universal.composed.blockMap`
+- bog fields — map view — has: `universal.composed.slotBoard`
 - stockpiles — list report — pattern: list report
 
 Models: uses `common.place`; missing `field`, `stockpile`.
@@ -5084,8 +5084,8 @@ The pile plan by number and the driving record of each pile.
 Users: pileDriver.
 
 Screens:
-- pile plan — document view — has: `universal.composed.pilePlan`
-- driving record — transaction entry — has: `universal.composed.pileDrivingLog`
+- pile plan — document view — has: `universal.composed.siteMarks`
+- driving record — transaction entry — has: `universal.composed.depthLog`
 
 Models: uses `business.project`; missing `pile`, `blow`.
 
@@ -5124,7 +5124,7 @@ Orchard blocks by variety and the loads delivered to the huller.
 Users: pistachioOrchard.
 
 Screens:
-- orchard blocks — map view — has: `universal.composed.blockMap`
+- orchard blocks — map view — has: `universal.composed.slotBoard`
 - huller loads — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `block`, `huller`, `load`.
@@ -5144,7 +5144,7 @@ Rows by variety and pollinizer and the nuts swept from the orchard floor.
 Users: hazelnutOrchard.
 
 Screens:
-- orchard rows — document view — has: `universal.composed.orchardRows`
+- orchard rows — document view — has: `universal.composed.slotBoard`
 - sweep harvests — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `row`, `sweep`.
@@ -5164,7 +5164,7 @@ The shearing run from farm to farm and the tally of sheep shorn at each.
 Users: sheepShearer.
 
 Screens:
-- shearing run — map view — has: `universal.composed.stopRouteMap`
+- shearing run — map view — has: `universal.composed.routeLine`
 - clip tally — transaction entry — pattern: transaction entry
 
 Models: uses `business.invoice`; missing `flock`, `visit`, `clip`, `tally`.
@@ -5174,7 +5174,7 @@ Straws in the semen tank by bull and the cows bred at each farm.
 Users: cattleAiTechnician.
 
 Screens:
-- semen tank — document view — has: `universal.composed.dewarMap`
+- semen tank — document view — has: `universal.composed.slotBoard`
 - breedings — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `breeding`, `semen`, `straw`.
@@ -5234,7 +5234,7 @@ The air terminals, conductors and ground rods on each roof and the certification
 Users: lightningProtection.
 
 Screens:
-- protection plan — document view — has: `universal.composed.lightningProtectionPlan`
+- protection plan — document view — has: `universal.composed.siteMarks`
 - certification inspection — checklist — pattern: checklist
 
 Models: uses `business.project`; missing `air`, `terminal`, `down`, `conductor`.
@@ -5304,8 +5304,8 @@ The bores of each loop field and the log of each bore.
 Users: geothermalDriller.
 
 Screens:
-- loop field — document view — has: `universal.composed.boringPlan`
-- bore log — document view — has: `universal.composed.wellLog`
+- loop field — document view — has: `universal.composed.siteMarks`
+- bore log — document view — has: `universal.composed.depthLog`
 
 Models: uses `science.earth.borehole`; missing `bore`, `loop`.
 
@@ -5414,7 +5414,7 @@ Grove blocks by variety and the bins picked to the packer.
 Users: avocadoGrove.
 
 Screens:
-- grove blocks — map view — has: `universal.composed.blockMap`
+- grove blocks — map view — has: `universal.composed.slotBoard`
 - picked bins — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `block`, `bin`.
@@ -5435,7 +5435,7 @@ Users: clamFarm.
 
 Screens:
 - lease bags — document view — has: `universal.composed.leaseGear`
-- harvest tags — document view — has: `universal.composed.shellfishTags`
+- harvest tags — document view — has: `universal.composed.paperForm`
 
 Models: uses `common.place`; missing `bag`, `harvest`, `tag`.
 
@@ -5454,7 +5454,7 @@ Rows by variety and the lugs picked by each crew.
 Users: cherryOrchard.
 
 Screens:
-- orchard rows — document view — has: `universal.composed.orchardRows`
+- orchard rows — document view — has: `universal.composed.slotBoard`
 - crew picks — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `row`, `lug`.
@@ -5484,7 +5484,7 @@ Fields by variety and the modules built and hauled to the gin.
 Users: cottonFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - module tickets — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `field`, `module`.
@@ -5505,7 +5505,7 @@ Users: aquaponicsFarm.
 
 Screens:
 - tank water — analytical list — has: `universal.composed.waterReadingsChart`
-- grow towers — document view — has: `universal.composed.towerGrid`
+- grow towers — document view — has: `universal.composed.slotBoard`
 
 Models: uses `science.measurement`; missing `tank`, `tower`.
 
@@ -5614,7 +5614,7 @@ Piers on the footprint and the floor elevations before and after.
 Users: foundationRepair.
 
 Screens:
-- pier plan — document view — has: `universal.composed.pilePlan`
+- pier plan — document view — has: `universal.composed.siteMarks`
 - elevations — analytical list — pattern: analytical list
 
 Models: uses `business.project`; missing `pier`, `elevation`.
@@ -5714,7 +5714,7 @@ Groves by species and the culm and plant orders.
 Users: bambooGrower.
 
 Screens:
-- groves — map view — has: `universal.composed.blockMap`
+- groves — map view — has: `universal.composed.slotBoard`
 - orders — list report — pattern: list report
 
 Models: uses `common.place`; missing `grove`, `culm`, `order`.
@@ -5774,7 +5774,7 @@ Fields by gourd variety and the orders from crafters.
 Users: gourdFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - crafter orders — list report — pattern: list report
 
 Models: uses `common.place`; missing `field`, `crafter`, `order`.
@@ -5784,7 +5784,7 @@ Fields in bloom and the timed visits sold for each weekend.
 Users: sunflowerFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - visits — calendar — pattern: calendar
 
 Models: uses `industry.hospitality.reservation`; missing `field`, `visit`.
@@ -5794,7 +5794,7 @@ Rows by variety and the packouts each day.
 Users: figOrchard.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - packouts — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `row`, `packout`.
@@ -5804,7 +5804,7 @@ Vine blocks by variety and the bins in cold storage by sugar reading.
 Users: kiwiVineyard.
 
 Screens:
-- blocks — map view — has: `universal.composed.blockMap`
+- blocks — map view — has: `universal.composed.slotBoard`
 - cold storage — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `block`, `storage`, `bin`.
@@ -5814,7 +5814,7 @@ Rows by cultivar and the fruit and pulp sold.
 Users: pawpawGrower.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - sales — list report — pattern: list report
 
 Models: uses `business.product`; missing `row`, `sale`.
@@ -5834,7 +5834,7 @@ Fields of shrubs and the seed harvested from each.
 Users: jojobaFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - harvests — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `field`, `harvest`.
@@ -5854,7 +5854,7 @@ Beds by variety and the bundles cut and sold.
 Users: willowGrower.
 
 Screens:
-- beds — document view — has: `universal.composed.bedPlantings`
+- beds — document view — has: `universal.composed.slotBoard`
 - bundles — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `bed`, `bundle`.
@@ -5864,7 +5864,7 @@ Tapped trees in the stand and the resin collected each round.
 Users: pineResin.
 
 Screens:
-- tapped trees — map view — has: `universal.composed.treeSurvey`
+- tapped trees — map view — has: `universal.composed.siteMarks`
 - collections — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `tree`, `collection`.
@@ -5895,7 +5895,7 @@ Users: pumiceQuarry.
 
 Screens:
 - faces — map view — pattern: map view
-- scale tickets — transaction entry — has: `universal.composed.scaleTicket`
+- scale tickets — transaction entry — has: `universal.composed.paperForm`
 
 Models: uses `business.order`; missing `face`, `load`.
 
@@ -5924,7 +5924,7 @@ Depths sounded before and after and the jobs by stage.
 Users: dredgingContractor.
 
 Screens:
-- soundings — map view — has: `universal.composed.soundingsMap`
+- soundings — map view — has: `universal.composed.siteMarks`
 - jobs — list report — pattern: list report
 
 Models: uses `business.project`; missing `sounding`, `job`.
@@ -6015,7 +6015,7 @@ Users: strawBaleBuilder.
 
 Screens:
 - wall plan — document view — pattern: document view
-- moisture — document view — has: `universal.composed.moistureMap`
+- moisture — document view — has: `universal.composed.siteMarks`
 
 Models: uses `business.project`; missing `wall`, `moisture`, `reading`.
 
@@ -6184,7 +6184,7 @@ Each foot traced and the pairs in work.
 Users: clogMaker.
 
 Screens:
-- foot tracing — document view — has: `universal.composed.footTracing`
+- foot tracing — document view — has: `universal.composed.bodySites`
 - pairs — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `pair`, `tracing`.
@@ -6234,7 +6234,7 @@ Cover panels nested on the canvas roll and the orders.
 Users: tipiMaker.
 
 Screens:
-- panel nesting — document view — has: `universal.composed.panelNesting`
+- panel nesting — document view — has: `universal.composed.nestingSheet`
 - orders — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `cover`, `order`.
@@ -6254,7 +6254,7 @@ Grower loads received by weight and each lot traced to its buyer.
 Users: pistachioProcessor.
 
 Screens:
-- receiving — transaction entry — has: `universal.composed.scaleTicket`
+- receiving — transaction entry — has: `universal.composed.paperForm`
 - lot trace — document view — has: `universal.composed.lotTrace`
 
 Models: uses `business.order`; missing `grower`, `load`, `lot`.
@@ -6274,7 +6274,7 @@ Seed loads weighed in and the oil and meal sold.
 Users: cottonseedOil.
 
 Screens:
-- seed loads — transaction entry — has: `universal.composed.scaleTicket`
+- seed loads — transaction entry — has: `universal.composed.paperForm`
 - sales — list report — pattern: list report
 
 Models: uses `business.order`; missing `seed`, `load`, `meal`, `sale`.
@@ -6284,8 +6284,8 @@ Fields by variety and the seed held in each bin.
 Users: flaxFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
-- bins — document view — has: `universal.composed.binLevels`
+- fields — map view — has: `universal.composed.slotBoard`
+- bins — document view — has: `universal.composed.fillLevels`
 
 Models: uses `business.inventory`; missing `field`, `bin`.
 
@@ -6294,7 +6294,7 @@ Rows by cultivar and the syrup batches made.
 Users: elderberryFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - syrup batches — list report — pattern: list report
 
 Models: uses `business.product`; missing `row`, `syrup`, `batch`.
@@ -6304,7 +6304,7 @@ Rows by planting year and the harvest by row.
 Users: aroniaFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - harvest — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `row`, `harvest`.
@@ -6314,7 +6314,7 @@ Ponds by planting and the roots dug and sold.
 Users: lotusFarm.
 
 Screens:
-- ponds — map view — has: `universal.composed.blockMap`
+- ponds — map view — has: `universal.composed.slotBoard`
 - harvest — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `pond`, `harvest`.
@@ -6324,7 +6324,7 @@ Wetland patches by planting and the poi and corm orders.
 Users: taroFarm.
 
 Screens:
-- patches — map view — has: `universal.composed.blockMap`
+- patches — map view — has: `universal.composed.slotBoard`
 - orders — list report — pattern: list report
 
 Models: uses `common.place`; missing `patch`, `poi`, `order`.
@@ -6334,7 +6334,7 @@ Vines by greenhouse bay and the beans curing by batch.
 Users: vanillaGrower.
 
 Screens:
-- greenhouse bays — document view — has: `universal.composed.greenhouseBays`
+- greenhouse bays — document view — has: `universal.composed.slotBoard`
 - curing batches — list report — pattern: list report
 
 Models: uses `business.product`; missing `vine`, `curing`, `batch`.
@@ -6344,7 +6344,7 @@ Blocks of trees and the fermentation boxes turned each day.
 Users: cacaoFarm.
 
 Screens:
-- blocks — map view — has: `universal.composed.blockMap`
+- blocks — map view — has: `universal.composed.slotBoard`
 - ferments — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `block`, `ferment`.
@@ -6354,7 +6354,7 @@ Blocks by variety and the cherry weighed per picker.
 Users: coffeeFarm.
 
 Screens:
-- blocks — map view — has: `universal.composed.blockMap`
+- blocks — map view — has: `universal.composed.slotBoard`
 - picks — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `block`, `cherry`, `pick`.
@@ -6364,7 +6364,7 @@ Rows by cultivar and each flush processed by batch.
 Users: teaGarden.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - batches — list report — pattern: list report
 
 Models: uses `business.product`; missing `row`, `processing`, `batch`.
@@ -6374,7 +6374,7 @@ Fields by planting and the vats fermenting the leaf.
 Users: indigoFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - vats — list report — pattern: list report
 
 Models: uses `business.product`; missing `field`, `vat`.
@@ -6404,7 +6404,7 @@ Each hutch's rabbit and the wool harvested from each.
 Users: angoraRabbitry.
 
 Screens:
-- hutches — document view — has: `universal.composed.hutchRows`
+- hutches — document view — has: `universal.composed.slotBoard`
 - wool — transaction entry — pattern: transaction entry
 
 Models: uses `common.asset`; missing `rabbit`, `harvest`.
@@ -6484,7 +6484,7 @@ Trees tagged on the tract and the slabs cut and sold.
 Users: burlCutter.
 
 Screens:
-- tagged trees — map view — has: `universal.composed.treeSurvey`
+- tagged trees — map view — has: `universal.composed.siteMarks`
 - slabs — list report — pattern: list report
 
 Models: uses `business.product`; missing `tree`, `slab`.
@@ -6504,7 +6504,7 @@ Trees marked in the stand and the loads skidded out.
 Users: horseLogging.
 
 Screens:
-- stand — map view — has: `universal.composed.treeSurvey`
+- stand — map view — has: `universal.composed.siteMarks`
 - loads — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `stand`, `load`.
@@ -6564,7 +6564,7 @@ The yard's irrigation zones fed by the tank and the installs.
 Users: cisternBuilder.
 
 Screens:
-- zones — document view — has: `universal.composed.irrigationZones`
+- zones — document view — has: `universal.composed.siteMarks`
 - installs — calendar — pattern: calendar
 
 Models: uses `business.project`; missing `system`, `zone`.
@@ -6584,7 +6584,7 @@ The route of the move and the permits it needs.
 Users: houseMover.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - permits — worklist — pattern: worklist
 
 Models: uses `business.project`; missing `move`, `route`, `permit`.
@@ -6695,7 +6695,7 @@ Users: paletaMaker.
 
 Screens:
 - runs — transaction entry — pattern: transaction entry
-- cart routes — map view — has: `universal.composed.stopRouteMap`
+- cart routes — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.product`; missing `run`, `cart`, `route`.
 
@@ -6704,7 +6704,7 @@ Rows by cultivar and the berries raked by row.
 Users: lingonberryFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - harvest — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `row`, `harvest`.
@@ -6714,7 +6714,7 @@ Rows by cultivar and the juice and oil batches pressed.
 Users: seaBuckthornFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - batches — list report — pattern: list report
 
 Models: uses `business.product`; missing `row`, `juice`, `batch`.
@@ -6724,7 +6724,7 @@ Rows by cultivar and pollinator and the pick by day.
 Users: haskapFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - picks — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `row`, `pick`.
@@ -6734,7 +6734,7 @@ Tree rows by variety and the fruit milled into flour.
 Users: breadfruitGrove.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - flour batches — list report — pattern: list report
 
 Models: uses `business.product`; missing `tree`, `row`, `flour`, `batch`.
@@ -6744,7 +6744,7 @@ Flooded paddies by planting and the corms dug.
 Users: waterChestnutFarm.
 
 Screens:
-- paddies — map view — has: `universal.composed.blockMap`
+- paddies — map view — has: `universal.composed.slotBoard`
 - harvest — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `paddy`, `harvest`.
@@ -6754,7 +6754,7 @@ Beds of madder, woad and weld and the dried roots and leaf sold.
 Users: madderGrower.
 
 Screens:
-- beds — map view — has: `universal.composed.blockMap`
+- beds — map view — has: `universal.composed.slotBoard`
 - lots — list report — pattern: list report
 
 Models: uses `business.product`; missing `bed`, `root`, `lot`.
@@ -6764,7 +6764,7 @@ Fields by year and the heads sorted for the woollen mills.
 Users: teaselGrower.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `field`, `mill`, `order`.
@@ -6774,7 +6774,7 @@ Trellis beds and the gourds peeled and dried by lot.
 Users: loofahFarm.
 
 Screens:
-- beds — map view — has: `universal.composed.blockMap`
+- beds — map view — has: `universal.composed.slotBoard`
 - cure lots — list report — pattern: list report
 
 Models: uses `business.product`; missing `trellis`, `bed`, `cure`, `lot`.
@@ -6784,7 +6784,7 @@ Birds by pen and the keet orders.
 Users: guineaFowlFarm.
 
 Screens:
-- pens — document view — has: `universal.composed.flightPens`
+- pens — document view — has: `universal.composed.slotBoard`
 - keet orders — list report — pattern: list report
 
 Models: uses `common.asset`; missing `pen`, `keet`, `order`.
@@ -6794,7 +6794,7 @@ Breeding birds by pen and the chicks sold by color.
 Users: peafowlBreeder.
 
 Screens:
-- pens — document view — has: `universal.composed.flightPens`
+- pens — document view — has: `universal.composed.slotBoard`
 - sales — list report — pattern: list report
 
 Models: uses `common.asset`; missing `pen`, `sale`.
@@ -6864,7 +6864,7 @@ Sawdust loads weighed in and the bagged lots sold.
 Users: pelletMill.
 
 Screens:
-- loads in — transaction entry — has: `universal.composed.scaleTicket`
+- loads in — transaction entry — has: `universal.composed.paperForm`
 - lots — list report — pattern: list report
 
 Models: uses `business.product`; missing `load`, `in`, `bag`, `lot`.
@@ -6925,7 +6925,7 @@ Users: noodleMaker.
 
 Screens:
 - batch record — document view — has: `universal.composed.batchRecord`
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.order`; missing `batch`, `route`.
 
@@ -6934,7 +6934,7 @@ Grain loads weighed in and each flour lot traced to its bakery.
 Users: flourMill.
 
 Screens:
-- grain in — transaction entry — has: `universal.composed.scaleTicket`
+- grain in — transaction entry — has: `universal.composed.paperForm`
 - lot trace — document view — has: `universal.composed.lotTrace`
 
 Models: uses `business.product`; missing `grain`, `load`, `flour`, `lot`.
@@ -6954,7 +6954,7 @@ Barley in each bin and each batch through steep, germination and kiln.
 Users: maltHouse.
 
 Screens:
-- bins — document view — has: `universal.composed.binLevels`
+- bins — document view — has: `universal.composed.fillLevels`
 - batches — kanban — pattern: kanban
 
 Models: uses `business.product`; missing `bin`, `batch`.
@@ -6964,7 +6964,7 @@ The day's stops on the route and the sales at each.
 Users: churroCart.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - sales — transaction entry — pattern: transaction entry
 
 Models: uses `industry.retail.pointOfSale`; missing `stop`, `sale`.
@@ -7094,7 +7094,7 @@ Panel loads weighed in and the glass, aluminum and silicon sold.
 Users: solarRecycler.
 
 Screens:
-- loads — transaction entry — has: `universal.composed.scaleTicket`
+- loads — transaction entry — has: `universal.composed.paperForm`
 - materials — list report — pattern: list report
 
 Models: uses `common.compliance`; missing `load`, `in`, `material`, `lot`.
@@ -7104,7 +7104,7 @@ Bales weighed in and the grades sorted for resale.
 Users: textileRecycler.
 
 Screens:
-- bales in — transaction entry — has: `universal.composed.scaleTicket`
+- bales in — transaction entry — has: `universal.composed.paperForm`
 - grades — list report — pattern: list report
 
 Models: uses `business.product`; missing `bale`, `in`, `grade`.
@@ -7114,7 +7114,7 @@ Carpet loads weighed in and the fiber and pad lots sold.
 Users: carpetRecycler.
 
 Screens:
-- loads in — transaction entry — has: `universal.composed.scaleTicket`
+- loads in — transaction entry — has: `universal.composed.paperForm`
 - lots — list report — pattern: list report
 
 Models: uses `business.product`; missing `load`, `in`, `fiber`, `lot`.
@@ -7124,7 +7124,7 @@ Drums bought from beekeepers by weight and each packed lot traced to its buyer.
 Users: honeyPacker.
 
 Screens:
-- drums in — transaction entry — has: `universal.composed.scaleTicket`
+- drums in — transaction entry — has: `universal.composed.paperForm`
 - lot trace — document view — has: `universal.composed.lotTrace`
 
 Models: uses `business.product`; missing `drum`, `lot`.
@@ -7134,7 +7134,7 @@ Rows by variety and the fruit picked and packed.
 Users: pomegranateFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - packout — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `row`, `pick`.
@@ -7144,7 +7144,7 @@ Rows by cultivar and the fresh and dried fruit sold.
 Users: jujubeFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - sales — list report — pattern: list report
 
 Models: uses `business.product`; missing `row`, `sale`.
@@ -7154,7 +7154,7 @@ Rows by planting and the berries dried by lot.
 Users: gojiFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - dry lots — list report — pattern: list report
 
 Models: uses `business.product`; missing `row`, `dry`, `lot`.
@@ -7164,7 +7164,7 @@ Rows of currants and gooseberries and the pick by day.
 Users: currantFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - picks — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `row`, `pick`.
@@ -7174,7 +7174,7 @@ Rows by variety and the fruit and leaf orders.
 Users: mulberryFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - orders — list report — pattern: list report
 
 Models: uses `business.product`; missing `row`, `order`.
@@ -7194,7 +7194,7 @@ Fields by planting and the roots sold to processors.
 Users: horseradishFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - sales — list report — pattern: list report
 
 Models: uses `business.order`; missing `field`, `root`, `sale`.
@@ -7204,7 +7204,7 @@ Beds of ginger and turmeric and the harvest by bed.
 Users: gingerFarm.
 
 Screens:
-- beds — map view — has: `universal.composed.blockMap`
+- beds — map view — has: `universal.composed.slotBoard`
 - harvest — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `bed`, `harvest`.
@@ -7214,7 +7214,7 @@ Fields by variety and the roasting orders at the stand.
 Users: chileFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - roasts — transaction entry — pattern: transaction entry
 
 Models: uses `industry.retail.pointOfSale`; missing `field`, `roast`, `order`.
@@ -7224,7 +7224,7 @@ Fields by variety and the roots curing and stored by room.
 Users: sweetPotatoFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - storage — list report — pattern: list report
 
 Models: uses `business.product`; missing `field`, `storage`, `room`.
@@ -7234,7 +7234,7 @@ Blocks by planting year and the packs shipped.
 Users: artichokeFarm.
 
 Screens:
-- blocks — map view — has: `universal.composed.blockMap`
+- blocks — map view — has: `universal.composed.slotBoard`
 - packs — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `block`, `pack`.
@@ -7244,7 +7244,7 @@ Beds by crown year and the spears cut each day.
 Users: asparagusFarm.
 
 Screens:
-- beds — map view — has: `universal.composed.blockMap`
+- beds — map view — has: `universal.composed.slotBoard`
 - cuttings — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `bed`, `cutting`.
@@ -7274,7 +7274,7 @@ Greenhouse bays by variety and the chefs' orders.
 Users: edibleFlowerFarm.
 
 Screens:
-- bays — document view — has: `universal.composed.greenhouseBays`
+- bays — document view — has: `universal.composed.slotBoard`
 - orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `bay`, `chef`, `order`.
@@ -7284,7 +7284,7 @@ Fields by variety and the stems cut and held in the cooler.
 Users: peonyFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - stem orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `field`, `stem`, `order`.
@@ -7294,7 +7294,7 @@ Fields in bloom by variety and the bulb orders for fall.
 Users: tulipBulbFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - bulb orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `field`, `bulb`, `order`.
@@ -7304,7 +7304,7 @@ Bays of plants by stage and the lots ready to ship.
 Users: orchidGrower.
 
 Screens:
-- bays — document view — has: `universal.composed.greenhouseBays`
+- bays — document view — has: `universal.composed.slotBoard`
 - lots — list report — pattern: list report
 
 Models: uses `business.product`; missing `bay`, `lot`.
@@ -7314,7 +7314,7 @@ Greenhouse bays by genus and the web orders.
 Users: cactusNursery.
 
 Screens:
-- bays — document view — has: `universal.composed.greenhouseBays`
+- bays — document view — has: `universal.composed.slotBoard`
 - orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `bay`, `order`.
@@ -7355,7 +7355,7 @@ Users: nightcrawlerPicker.
 
 Screens:
 - flats — list report — pattern: list report
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.order`; missing `flat`, `route`.
 
@@ -7504,7 +7504,7 @@ Loads sold by weight and the deliveries scheduled.
 Users: mulchYard.
 
 Screens:
-- loads — transaction entry — has: `universal.composed.scaleTicket`
+- loads — transaction entry — has: `universal.composed.paperForm`
 - deliveries — calendar — pattern: calendar
 
 Models: uses `business.order`; missing `load`, `delivery`.
@@ -7574,7 +7574,7 @@ Rows by variety and the fruit and paste sold.
 Users: quinceOrchard.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - sales — list report — pattern: list report
 
 Models: uses `business.product`; missing `row`, `sale`.
@@ -7584,7 +7584,7 @@ Blocks by variety and the nut-in-husk weighed in by block.
 Users: macadamiaFarm.
 
 Screens:
-- blocks — map view — has: `universal.composed.blockMap`
+- blocks — map view — has: `universal.composed.slotBoard`
 - harvest — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `block`, `harvest`.
@@ -7594,7 +7594,7 @@ Rows by cultivar and the fruit packed by grade.
 Users: lycheeFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - packout — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `row`, `pack`.
@@ -7604,7 +7604,7 @@ Trellis rows by variety and each flush harvested.
 Users: dragonFruitFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - harvest — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `trellis`, `row`, `harvest`.
@@ -7614,7 +7614,7 @@ Trellis rows by vine and the fruit orders.
 Users: passionFruitFarm.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - orders — list report — pattern: list report
 
 Models: uses `business.product`; missing `trellis`, `row`, `order`.
@@ -7624,7 +7624,7 @@ Fields by planting and the brush lots sold to broom makers.
 Users: broomcornFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - lots — list report — pattern: list report
 
 Models: uses `business.product`; missing `field`, `brush`, `lot`.
@@ -7634,7 +7634,7 @@ Blocks by variety and the fruit packed for market.
 Users: starfruitFarm.
 
 Screens:
-- blocks — map view — has: `universal.composed.blockMap`
+- blocks — map view — has: `universal.composed.slotBoard`
 - packout — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `block`, `pack`.
@@ -7644,7 +7644,7 @@ Blocks by cultivar and the fruit sold by the box.
 Users: mangoGrove.
 
 Screens:
-- blocks — map view — has: `universal.composed.blockMap`
+- blocks — map view — has: `universal.composed.slotBoard`
 - sales — list report — pattern: list report
 
 Models: uses `business.product`; missing `block`, `sale`.
@@ -7654,7 +7654,7 @@ Blocks by planting and the harvest by grade.
 Users: papayaFarm.
 
 Screens:
-- blocks — map view — has: `universal.composed.blockMap`
+- blocks — map view — has: `universal.composed.slotBoard`
 - harvest — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `block`, `harvest`.
@@ -7674,7 +7674,7 @@ Rows by variety and the holiday orders.
 Users: kumquatGrove.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - orders — list report — pattern: list report
 
 Models: uses `business.product`; missing `row`, `order`.
@@ -7694,7 +7694,7 @@ Rows by planting year and the chef orders.
 Users: yuzuGrove.
 
 Screens:
-- rows — document view — has: `universal.composed.orchardRows`
+- rows — document view — has: `universal.composed.slotBoard`
 - orders — list report — pattern: list report
 
 Models: uses `business.product`; missing `row`, `order`.
@@ -7704,8 +7704,8 @@ Fields by variety and ratoon and the loads weighed at the mill.
 Users: sugarcaneFarm.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
-- tickets — document view — has: `universal.composed.scaleTicket`
+- fields — map view — has: `universal.composed.slotBoard`
+- tickets — document view — has: `universal.composed.paperForm`
 
 Models: uses `business.product`; missing `field`, `mill`, `load`.
 
@@ -7755,7 +7755,7 @@ Users: muleBreeder.
 
 Screens:
 - foals — list report — pattern: list report
-- certificates — document view — has: `universal.composed.healthCertificate`
+- certificates — document view — has: `universal.composed.paperForm`
 
 Models: uses `common.asset`; missing `foal`, `sale`.
 
@@ -7785,7 +7785,7 @@ Users: turtleFarm.
 
 Screens:
 - ponds — list report — pattern: list report
-- certificates — document view — has: `universal.composed.healthCertificate`
+- certificates — document view — has: `universal.composed.paperForm`
 
 Models: uses `common.compliance`; missing `pond`, `shipment`.
 
@@ -7944,7 +7944,7 @@ Each design's parts cut from the boards and the orders.
 Users: birdhouseMaker.
 
 Screens:
-- cuts — document view — has: `universal.composed.toyCutList`
+- cuts — document view — has: `universal.composed.nestingSheet`
 - orders — list report — pattern: list report
 
 Models: uses `business.product`; missing `design`, `order`.
@@ -8095,7 +8095,7 @@ Users: waterjet.
 
 Screens:
 - jobs — kanban — pattern: kanban
-- nest — document view — has: `universal.composed.nestParts`
+- nest — document view — has: `universal.composed.nestingSheet`
 
 Models: uses `business.order`; missing `job`, `nest`.
 
@@ -8105,7 +8105,7 @@ Users: gasketCutter.
 
 Screens:
 - orders — list report — pattern: list report
-- nest — document view — has: `universal.composed.nestParts`
+- nest — document view — has: `universal.composed.nestingSheet`
 
 Models: uses `business.order`; missing `order`, `sheet`.
 
@@ -8155,7 +8155,7 @@ Users: bookPrinter.
 
 Screens:
 - runs — kanban — pattern: kanban
-- paper — document view — has: `universal.composed.paperCutDown`
+- paper — document view — has: `universal.composed.nestingSheet`
 
 Models: uses `business.order`; missing `title`, `press`, `run`.
 
@@ -8435,7 +8435,7 @@ Users: laserCutter.
 
 Screens:
 - jobs — kanban — pattern: kanban
-- nest — document view — has: `universal.composed.nestParts`
+- nest — document view — has: `universal.composed.nestingSheet`
 
 Models: uses `business.order`; missing `job`, `nest`.
 
@@ -8564,7 +8564,7 @@ The day's meter route and the exchanges done.
 Users: meterServices.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - exchanges — transaction entry — pattern: transaction entry
 
 Models: uses `business.workEffort`; missing `meter`, `route`.
@@ -8655,7 +8655,7 @@ Users: crawlSpace.
 
 Screens:
 - jobs — kanban — pattern: kanban
-- moisture — document view — has: `universal.composed.moistureMap`
+- moisture — document view — has: `universal.composed.siteMarks`
 
 Models: uses `business.project`; missing `home`, `reading`.
 
@@ -9034,7 +9034,7 @@ Each hole on the course map and the phases.
 Users: golfCourseBuilder.
 
 Screens:
-- holes — document view — has: `universal.composed.holeCourseMap`
+- holes — document view — has: `universal.composed.routeLine`
 - phases — kanban — pattern: kanban
 
 Models: uses `business.project`; missing `course`, `hole`.
@@ -9134,7 +9134,7 @@ Paddy loads weighed in and the milled lots.
 Users: riceMill.
 
 Screens:
-- tickets — document view — has: `universal.composed.scaleTicket`
+- tickets — document view — has: `universal.composed.paperForm`
 - lots — list report — pattern: list report
 
 Models: uses `business.inventory`; missing `load`, `lot`.
@@ -9154,7 +9154,7 @@ The day's lawn stops and the applications made.
 Users: lawnTreatment.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - applications — transaction entry — pattern: transaction entry
 
 Models: uses `business.workEffort`; missing `lawn`, `application`.
@@ -9344,7 +9344,7 @@ Turbines by status on the site and the work orders.
 Users: windTurbineService.
 
 Screens:
-- turbines — document view — has: `universal.composed.turbineLayout`
+- turbines — document view — has: `universal.composed.siteMarks`
 - orders — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `turbine`, `work`, `order`.
@@ -9354,7 +9354,7 @@ Turbines by status on the site and the blade repairs.
 Users: turbineBladeRepair.
 
 Screens:
-- turbines — document view — has: `universal.composed.turbineLayout`
+- turbines — document view — has: `universal.composed.siteMarks`
 - repairs — kanban — pattern: kanban
 
 Models: uses `business.workEffort`; missing `blade`, `repair`.
@@ -9564,7 +9564,7 @@ Shareholders' water on the canal map and the assessments.
 Users: ditchCompany.
 
 Screens:
-- canal — document view — has: `universal.composed.canalMap`
+- canal — document view — has: `universal.composed.siteMarks`
 - assessments — list report — pattern: list report
 
 Models: uses `business.subscription`; missing `share`, `headgate`.
@@ -9594,7 +9594,7 @@ Loads scaled on each ticket and the mills.
 Users: logScalingBureau.
 
 Screens:
-- tickets — document view — has: `universal.composed.scaleTicket`
+- tickets — document view — has: `universal.composed.paperForm`
 - mills — list report — pattern: list report
 
 Models: uses `science.measurement`; missing `load`, `scale`.
@@ -9635,7 +9635,7 @@ Users: invasiveSpeciesControl.
 
 Screens:
 - treatments — list report — pattern: list report
-- sensitive — document view — has: `universal.composed.sensitiveSites`
+- sensitive — document view — has: `universal.composed.siteMarks`
 
 Models: uses `business.workEffort`; missing `site`, `treatment`.
 
@@ -9644,7 +9644,7 @@ Each property's trees surveyed and the jobs by stage.
 Users: wildfireMitigation.
 
 Screens:
-- trees — document view — has: `universal.composed.treeSurvey`
+- trees — document view — has: `universal.composed.siteMarks`
 - jobs — kanban — pattern: kanban
 
 Models: uses `business.project`; missing `property`, `assessment`.
@@ -9685,7 +9685,7 @@ Users: bespokeShoemaker.
 
 Screens:
 - pairs — kanban — pattern: kanban
-- tracings — create and edit form — has: `universal.composed.footTracing`
+- tracings — create and edit form — has: `universal.composed.bodySites`
 
 Models: uses `business.order`; missing `client`, `pair`.
 

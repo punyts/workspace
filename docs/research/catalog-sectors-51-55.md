@@ -499,9 +499,9 @@ integrations and feature requests. Users: `softwareCompany`.
 - roadmap — gantt — has: `business.project.milestoneTimeline`
 - releases — list report — pattern: listReport
 - release notes — document view — has: `common.document.reader`
-- feature requests — kanban — has: `business.support.feedbackBoard`
-- beta waitlist — list report — has: `industry.software.betaProgram.waitlist`
-- integrations — list report — has: `industry.software.connection.connectionList`
+- feature requests — kanban — has: `universal.screen.recordBoard` over `business.support.feedback`
+- beta waitlist — list report — has: `universal.screen.recordBoard` over `industry.software.betaProgram.waitlistEntry`
+- integrations — list report — has: `universal.screen.recordTable` over `industry.software.connection.connection`
 - incidents — worklist — pattern: worklist
 - status page — overview — pattern: overview
 
@@ -540,13 +540,13 @@ Models: `business.subscription.subscription`, `common.agreement.agreement`; miss
 ### +managedServices
 Runs IT for clients on contract: managed devices per client site, monitoring alerts into tickets, block hours and SLAs,
 site documentation, a credential vault. Users: `itServicesMsp`.
-- client contracts — list report — has: `common.agreement.agreementsList`
-- devices — list report — has: `common.asset.register`
+- client contracts — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- devices — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - device page — object page — pattern: objectPage (history from `common.asset.assetHistory`)
-- alerts and tickets — worklist — has: `business.support.caseQueue`
-- SLA dashboard — overview — has: `business.support.slaDashboard`
+- alerts and tickets — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
+- SLA dashboard — overview — has: `universal.screen.recordTotals` over `business.support.supportTotal`
 - block hours used — analytical list — has: `business.subscription.usageChart`
-- site documentation — document view — has: `common.document.library`
+- site documentation — document view — has: `universal.screen.recordTable` over `common.document.document`
 - network diagram — hierarchy view — has: `universal.relationship.relationshipGraph`
 - credential vault — list report — pattern: list report (values kept in `$.server`, reads logged)
 
@@ -559,14 +559,14 @@ Sells and delivers client work: proposals, statements of work, rate cards, deliv
 against actual, change requests, retainers. Users: `webAgency`, `marketingAgency`, `managementConsultancy`,
 `freelanceDesigner`, `interiorDesigner`, `architectureFirm`, `engineeringFirm`, `cpaFirm`, `cybersecurityFirm`,
 `environmentalConsultancy`, `marketResearchFirm`, `chipDesignFirm`.
-- engagements — list report — has: `industry.professionalServices.engagement.engagementList`
+- engagements — list report — has: `universal.screen.recordTable` over `industry.professionalServices.engagement.engagement`
 - engagement page — object page — has: `industry.professionalServices.engagement.engagementDetail`
 - proposal builder — transaction entry — pattern: transactionEntry
-- deliverables — kanban — has: `industry.professionalServices.engagement.deliverableBoard`
-- deliverable dates — calendar — has: `industry.professionalServices.engagement.deliverableCalendar`
+- deliverables — kanban — has: `universal.screen.recordBoard` over `industry.professionalServices.engagement.deliverable`
+- deliverable dates — calendar — has: `universal.screen.recordCalendar` over `industry.professionalServices.engagement.deliverable`
 - rate cards — settings — has: `industry.professionalServices.rateCard.rateCardEditor`
-- staffing — gantt — has: `industry.professionalServices.utilization.staffingTimeline`
-- utilization — analytical list — has: `industry.professionalServices.utilization.utilizationChart`
+- staffing — gantt — has: `universal.screen.recordCalendar` over `industry.professionalServices.utilization.staffingAssignment`
+- utilization — analytical list — has: `universal.screen.recordTotals` over `industry.professionalServices.utilization.utilization`
 - timesheet — transaction entry — has: `business.workEffort.timesheet`
 - budget against actual — report — has: `business.budget.varianceChart`
 - change requests — worklist — has: `universal.rule.approvalInbox`
@@ -578,11 +578,11 @@ missing proposal (the finance app's salesQuote), changeRequest, retainer, engage
 ### +editorial
 Plans and produces published content: editorial calendar, assignments, manuscripts through review, issues,
 contributors and their payments, rights, and royalty statements for books. Users: `publisher`.
-- editorial calendar — calendar — has: `common.event.eventCalendar`
-- story board — kanban — has: `science.publication.manuscriptBoard`
+- editorial calendar — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- story board — kanban — has: `universal.screen.recordBoard` over `science.publication.manuscript`
 - manuscript — document view — has: `common.document.editor`
-- versions — document view — has: `common.document.compare`
-- contributors — list report — has: `science.publication.authorList`
+- versions — document view — has: `universal.screen.recordDetail` over `common.document.document`
+- contributors — list report — has: `universal.screen.recordTable` over `science.publication.authorship`
 - submissions — gantt — has: `science.publication.submissionTimeline`
 - issue plan (flatplan) — has: `universal.composed.flatplan`
 - contributor payments — list report — pattern: listReport
@@ -596,9 +596,9 @@ contentItem, contributorPayment, rightsGrant, adInsertion, royaltyContract, roya
 Produces shows and shoots: shows and episodes, shoot schedule, call sheets, media assets and review, talent and
 location releases, sponsorships and ad reads, distribution. Users: `mediaProducer`, `podcastNetwork`.
 - productions — kanban — has: `business.workEffort.taskBoard`
-- shoot schedule — calendar — has: `common.event.eventCalendar`
+- shoot schedule — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - call sheet — document view — pattern: document view
-- asset library — card list — has: `common.media.gallery`
+- asset library — card list — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - review and playback — document view — has: `common.media.player`
 - releases — document view — has: `common.agreement.signaturePanel`
 - sponsorships — list report — pattern: listReport
@@ -612,9 +612,9 @@ distributionTarget.
 Delivers a photo session: client galleries, proof selection, album design, downloads and print sales. Users:
 `photoStudio`.
 - upload — wizard — has: `common.media.uploader`
-- client gallery — card list — has: `common.media.gallery`
+- client gallery — card list — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - proof selection — card list — has: `universal.composed.proofSelection` (favorites and selection limits)
-- album design — kanban — has: `common.media.albumBoard`
+- album design — kanban — has: `universal.screen.recordBoard` over `common.media.mediaItem`
 - packages — card list — has: `business.subscription.planComparison`
 - print shop — card list — has: `business.product.catalogGrid`
 - checkout — checkout — has: `business.order.checkoutWizard`
@@ -625,13 +625,13 @@ proofSelection, galleryAccess, modelRelease.
 ### +network
 Runs a small ISP's service: coverage and serviceability, subscribers at service addresses, customer equipment,
 provisioning, installs, outages and usage. Users: `internetServiceProvider`, `regionalCarrier`.
-- coverage map — map — has: `common.place.placeMap`
+- coverage map — map — has: `universal.screen.recordMap` over `common.place.place`
 - serviceability check — wizard — has: `universal.composed.wizard`
-- subscribers — list report — has: `business.subscription.subscriptionsList`
-- customer equipment — list report — has: `common.asset.register`
+- subscribers — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
+- customer equipment — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - provisioning queue — worklist — pattern: worklist
 - install schedule — calendar — has: `business.shipment.dispatchBoard`
-- outages — map — has: `industry.publicSector.caseManagement.requestMap`
+- outages — map — has: `universal.screen.recordMap` over `industry.publicSector.caseManagement.serviceRequest`
 - usage — analytical list — has: `business.subscription.usageChart`
 - IP address pools — list report — pattern: list report
 
@@ -642,13 +642,13 @@ missing serviceAddress, coverageArea, cpeDevice, ipAssignment, outage, broadband
 Runs a hosting or colocation provider: cabinets with their power and circuits per customer, the servers it runs for
 them, cross-connects, remote hands, power and bandwidth billing, and the log of who entered the facility. Users:
 `dataCenterHost`.
-- cabinets — list report — has: `common.asset.register`
+- cabinets — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - cabinet page — object page — pattern: objectPage (history from `common.asset.assetHistory`)
-- customer services — list report — has: `business.subscription.subscriptionsList`
+- customer services — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - cross-connects — list report — pattern: list report
-- remote hands tickets — worklist — has: `business.support.caseQueue`
+- remote hands tickets — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - power and bandwidth used — analytical list — has: `business.subscription.usageChart`
-- SLA dashboard — overview — has: `business.support.slaDashboard`
+- SLA dashboard — overview — has: `universal.screen.recordTotals` over `business.support.supportTotal`
 - maintenance windows — calendar — pattern: calendar
 - facility access log — list report — pattern: list report
 
@@ -661,11 +661,11 @@ circuit orders through installation, the circuit inventory with each circuit's p
 trouble tickets against a circuit. Users: `regionalCarrier`.
 - serviceability and quote — wizard — has: `universal.composed.wizard`
 - circuit orders — kanban — has: `business.order.ordersBoard`
-- circuit inventory — list report — has: `common.asset.register`
+- circuit inventory — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - circuit path — hierarchy view — has: `universal.relationship.relationshipGraph`
 - telephone numbers and ports — list report — pattern: list report
-- trouble tickets — worklist — has: `business.support.caseQueue`
-- customer contracts — list report — has: `common.agreement.agreementsList`
+- trouble tickets — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
+- customer contracts — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - CPNI access log — list report — pattern: list report
 
 Models: `common.asset`, `business.order`, `business.support`, `common.agreement`, `common.place`; missing circuit,
@@ -674,12 +674,12 @@ circuitPath, telephoneNumber, portRequest, cpniAccess.
 ### +tapeouts
 Takes a fabless firm's designs to silicon: the tape-out schedule, shuttle and wafer bookings with foundries, the IP it
 licenses in and out, wafer and die lots received, and bring-up and test results. Users: `chipDesignFirm`.
-- tape-out schedule — gantt — has: `business.workEffort.gantt`
+- tape-out schedule — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - shuttle and wafer bookings — list report — pattern: list report
-- IP licences — list report — has: `common.agreement.agreementsList`
+- IP licences — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - wafer and die lots — list report — pattern: list report
-- bring-up results — analytical list — has: `science.measurement.seriesTable`
-- design files — document view — has: `common.document.library`
+- bring-up results — analytical list — has: `universal.screen.recordTable` over `science.measurement.reading`
+- design files — document view — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `business.project`, `common.agreement`, `common.document`, `science.measurement`; missing tapeout,
 shuttleBooking, ipLicence, waferLot, bringUpResult.
@@ -691,7 +691,7 @@ Sells and schedules a station's advertising: ad orders, the spot schedule, the o
 - on-air log — list report — pattern: list report
 - make-goods — worklist — pattern: worklist
 - affidavits — document view — pattern: document view
-- public file — document view — has: `common.document.library`
+- public file — document view — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `business.order`, `business.invoice`, `common.document`; missing adOrder, spotSchedule, airLog, makeGood,
 affidavit, publicFileItem.
@@ -701,7 +701,7 @@ Runs pawn loans: the pledged item and the loan, interest and extensions, forfeit
 - new pawn — transaction entry — pattern: transaction entry
 - loans due — worklist — pattern: worklist
 - loan page — object page — pattern: objectPage
-- forfeits to stock — list report — has: `business.inventory.stockList`
+- forfeits to stock — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - police holds and reports — list report — pattern: list report
 - customer identity records — list report — pattern: list report
 
@@ -711,11 +711,11 @@ loanExtension, forfeiture, policeHold, customerIdRecord.
 ### +franchiseNetwork
 Runs a franchise system: franchisees and territories, royalty and ad fund reports, opening checklists, disclosure documents and renewals, and field visits. Users: `franchisor`.
 - franchisees — list report — pattern: list report
-- territories — map — has: `common.place.placeMap`
+- territories — map — has: `universal.screen.recordMap` over `common.place.place`
 - royalty reports — list report — pattern: list report
 - openings — task list — has: `business.workEffort.taskBoard`
-- agreements and renewals — calendar — has: `common.agreement.renewalCalendar`
-- disclosure documents — document view — has: `common.document.library`
+- agreements and renewals — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
+- disclosure documents — document view — has: `universal.screen.recordTable` over `common.document.document`
 - field visits — list report — pattern: list report
 
 Models: `common.agreement`, `common.place`, `common.document`; missing franchisee, territory, royaltyReport,
@@ -725,15 +725,15 @@ adFundContribution, openingChecklist, disclosureDocument, fieldVisit.
 Agency management: clients and households, policies across carriers, quotes marketed to carriers, renewals,
 certificates of insurance, commission reconciliation, claims follow-up, producer licences. Users: `insuranceAgency`.
 - clients — overview — has: `business.customerRelationship.customerOverview`
-- policies — list report — has: `industry.insurance.policy.policyList`
+- policies — list report — has: `universal.screen.recordTable` over `industry.insurance.policy.policy`
 - policy page — object page — has: `industry.insurance.policy.policyDetail`
-- premium schedule — report — has: `industry.insurance.policy.premiumSchedule`
-- quote marketing — kanban — has: `industry.insurance.underwriting.submissionPipeline`
-- carrier quote comparison — report — has: `business.procurement.quoteComparison` (through a lens)
-- renewals — calendar — has: `common.agreement.renewalCalendar`
+- premium schedule — report — has: `universal.screen.recordTotals` over `industry.insurance.policy.premiumInstallment`
+- quote marketing — kanban — has: `universal.screen.recordBoard` over `industry.insurance.underwriting.submission`
+- carrier quote comparison — report — has: `universal.screen.recordChart` over `business.procurement.quote` (through a lens)
+- renewals — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 - commission statements — reconciliation — pattern: reconcile
-- claims — kanban — has: `industry.insurance.claim.claimBoard`
-- producer licences — calendar — has: `industry.publicSector.license.renewalCalendar` (through a lens)
+- claims — kanban — has: `universal.screen.recordBoard` over `industry.insurance.claim.claim`
+- producer licences — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal` (through a lens)
 
 Models: `industry.insurance.policy` (policy, coverage, premiumInstallment), `industry.insurance.claim` (claim,
 claimSummary, adjusterAssignment), `industry.insurance.underwriting` (submission, riskAssessment); missing
@@ -754,7 +754,7 @@ From a lead to a bound policy: rates compared for personal lines, ACORD applicat
 answers, the client proposal and the binder. Users: `insuranceAgency`.
 - comparative rater — transaction entry — pattern: transaction entry
 - ACORD application — create and edit form — pattern: create and edit form
-- submissions — list report — has: `industry.insurance.underwriting.submissionList`
+- submissions — list report — has: `universal.screen.recordTable` over `industry.insurance.underwriting.submission`
 - carrier answers — object page — has: `industry.insurance.underwriting.riskDecision`
 - client proposal — document view — has: `common.document.editor`
 - binder — document view — pattern: document view
@@ -774,7 +774,7 @@ Users: `insuranceAgency`.
 - premium audits (workers comp, general liability) — worklist — pattern: worklist
 - first notice of loss — wizard — pattern: wizard
 - claim file — object page — has: `industry.insurance.claim.claimFile`
-- claims list — list report — has: `industry.insurance.claim.claimList`
+- claims list — list report — has: `universal.screen.recordTable` over `industry.insurance.claim.claim`
 
 Models: `industry.insurance.policy` (policy, coverage), `industry.insurance.claim` (claim); missing
 certificateOfInsurance, *certificateHolder*, *endorsement*, *cancellation*, *premiumAudit*, *lossNotice*.
@@ -784,7 +784,7 @@ Money through the agency: direct or agency bill per policy, agency-billed premiu
 premium fiduciary account and remitted to carriers net of commission, direct bill commissions reconciled to the line,
 producer commission plans and statements, and contingency bonuses. Users: `insuranceAgency`.
 - agency bill invoices — list report — has: `business.invoice.invoicesList`
-- premium fiduciary account — register — has: `business.accounting.ledger`
+- premium fiduciary account — register — has: `universal.screen.recordTable` over `business.accounting.journalLine`
 - remit to carriers net of commission — wizard — pattern: wizard
 - direct bill commissions by line — reconciliation — pattern: reconciliation
 - producer commission plans (new, renewal) — settings — pattern: settings
@@ -812,7 +812,7 @@ security laws, a complaint log, and signed applications and coverage rejections 
 - privacy notices sent — list report — pattern: list report
 - data security certification — create and edit form — pattern: create and edit form
 - complaints — list report — pattern: list report
-- signed applications and coverage rejections — library — has: `common.document.library`
+- signed applications and coverage rejections — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.document`; missing *ceCredit*, *eoPolicy*, *privacyNotice*, *securityCertification*, *complaint*,
 *coverageRejection*.
@@ -822,12 +822,12 @@ Keeps an adviser's client records: households, accounts and holdings imported fr
 on assets under management, compliance reviews. It holds no recommendations, rebalancing or trading. Users:
 `financialAdviser`.
 - households — object page — pattern: objectPage
-- accounts — list report — has: `industry.finance.account.accountList`
+- accounts — list report — has: `universal.screen.recordTable` over `industry.finance.account.account`
 - account page — object page — has: `industry.finance.account.accountDetail`
-- holdings — list report — has: `industry.finance.position.holdings`
-- allocation — report — has: `industry.finance.position.allocation`
+- holdings — list report — has: `universal.screen.recordTable` over `industry.finance.position.position`
+- allocation — report — has: `universal.screen.recordTotals` over `industry.finance.position.position`
 - valuation history — report — has: `industry.finance.position.valuationHistory`
-- transactions — list report — has: `industry.finance.transaction.transactionList`
+- transactions — list report — has: `universal.screen.recordTable` over `industry.finance.transaction.transaction`
 - statements — document view — has: `industry.finance.transaction.statementView`
 - custodian import — import and mapping — has: `universal.collection.importExport`
 - fee billing run — wizard — has: `universal.composed.wizard`
@@ -844,16 +844,16 @@ organizers, signature authorizations, work in progress, realization and fixed fe
 sign-off and independence. Users: `bookkeepingTaxFirm`, `cpaFirm`.
 - clients — overview — has: `business.customerRelationship.customerOverview`
 - jobs by period — kanban — has: `business.workEffort.taskBoard`
-- due dates — calendar — has: `industry.legal.filing.deadlineCalendar` (through a lens)
+- due dates — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline` (through a lens)
 - document requests — worklist — pattern: worklist
 - client upload — wizard — has: `common.media.uploader`
 - organizer — wizard — has: `universal.composed.wizard`
-- engagement letters — list report — has: `common.agreement.agreementsList`
+- engagement letters — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - e-file authorization signing — document view — has: `common.agreement.signaturePanel`
 - work in progress by client and job — analytical list — pattern: analytical list
 - realization by client and staff — analytical list — pattern: analytical list
 - fixed and value fees by engagement — settings — pattern: settings
-- workpapers — document view — has: `common.document.library`
+- workpapers — document view — has: `universal.screen.recordTable` over `common.document.document`
 - review sign-off — worklist — has: `universal.rule.approvalInbox`
 - independence confirmations — task list — pattern: taskList
 
@@ -865,9 +865,9 @@ workpaper, independenceConfirmation, *wipEntry*, *feeArrangement*.
 Clients' books kept by the firm: the close across clients, bank feeds reviewed per client, client trial balances
 imported and mapped, adjusting entries and the client's financial statements. Users: `bookkeepingTaxFirm`, `cpaFirm`.
 - month-end close by client — worklist — pattern: worklist
-- bank feed review — reconciliation — has: `business.accounting.bankReconciliation`
+- bank feed review — reconciliation — has: `universal.screen.recordTable` over `business.accounting.bankStatementLine`
 - import and map a client trial balance — wizard — has: `universal.composed.accountMapping`
-- client trial balance — report — has: `business.accounting.trialBalance`
+- client trial balance — report — has: `universal.screen.recordTable` over `business.accounting.ledgerAccount`
 - adjusting journal entries — transaction entry — has: `business.accounting.entryForm`
 - client financial statements — report — has: `business.accounting.incomeStatement`
 
@@ -890,7 +890,7 @@ Models: missing taxReturnJob, efileSubmission, *extension*, *estimatedPayment*, 
 ### +clientPayroll
 Payroll run for clients: pay runs by client, tax deposits on their schedule, quarterly and annual filings (941, 940,
 state, W-2 and W-3) and new hire reports. Users: `bookkeepingTaxFirm`, `peoProvider`.
-- pay runs by client — list report — has: `business.payroll.payRunsList`
+- pay runs by client — list report — has: `universal.screen.recordTable` over `business.payroll.payRun`
 - run a client's payroll — wizard — has: `business.payroll.payRunWizard`
 - payroll tax deposits due — calendar — pattern: calendar
 - payroll filings (941, 940, state, W-2, W-3) — worklist — pattern: worklist
@@ -939,13 +939,13 @@ Models: `common.communication` (thread, message), `business.payment`.
 ### +loanOrigination
 Takes a loan from application to closing: application, borrower file, conditions, disclosures and their dates, rate
 locks, lender submissions, adverse action notices, compensation. Users: `mortgageBroker`, `communityLender`.
-- pipeline — kanban — has: `industry.insurance.underwriting.submissionPipeline` (generic stages; a lens)
+- pipeline — kanban — has: `universal.screen.recordBoard` over `industry.insurance.underwriting.submission` (generic stages; a lens)
 - application — wizard — has: `universal.composed.wizard`
 - borrower file — object page — pattern: objectPage
 - conditions — task list — pattern: taskList
 - disclosure dates — gantt — has: `universal.status.stepper`
 - rate locks — list report — pattern: listReport
-- closing calendar — calendar — has: `common.event.eventCalendar`
+- closing calendar — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - adverse action notice — document view — has: `universal.docs.letter`
 - compensation — report — pattern: report
 
@@ -961,7 +961,7 @@ member account statements. Users: `communityLender`.
 - post payments — transaction entry — has: `business.payment.applyPayment`
 - delinquency — analytical list — has: `business.invoice.agingChart`
 - collection notes — activity view — has: `universal.note.notesThread`
-- member accounts — list report — has: `industry.finance.account.accountList`
+- member accounts — list report — has: `universal.screen.recordTable` over `industry.finance.account.account`
 - statements — document view — has: `industry.finance.transaction.statementView`
 
 Models: `industry.finance.account`, `industry.finance.transaction`, `business.payment`; missing loan, amortizationLine,
@@ -972,13 +972,13 @@ A brokerage's listings: the listing agreement, listing input with photos sent to
 comparative market analysis, showings with feedback and open houses with visitor sign-in. Users:
 `realEstateBrokerage`, `landDeveloper`.
 - listings — card list — has: `industry.realEstate.listing.listingCards`
-- listing map — map — has: `industry.realEstate.listing.listingMap`
+- listing map — map — has: `universal.screen.recordMap` over `industry.realEstate.listing.unitListing`
 - listing agreement (price, term, expiration) — document view — has: `common.agreement.signaturePanel`
 - listing input with photos, sent to the MLS — create and edit form — has: `universal.composed.listingEditor`
 - price changes — list report — pattern: list report
 - comparative market analysis — report — pattern: report
-- showings — calendar — has: `industry.realEstate.listing.showingCalendar`
-- showing feedback — list report — has: `industry.realEstate.listing.showingList`
+- showings — calendar — has: `universal.screen.recordCalendar` over `industry.realEstate.listing.showing`
+- showing feedback — list report — has: `universal.screen.recordTable` over `industry.realEstate.listing.showing`
 - open houses and visitor sign-in — mobile task — pattern: mobile task
 
 Models: `industry.realEstate.listing` (unitListing, showing), `industry.realEstate.property` (property, building,
@@ -1003,7 +1003,7 @@ Models: `common.agreement`, `common.document`; missing *realEstateTransaction*, 
 ### +buyerAgency
 The buyer's side since the 2024 NAR settlement: a written buyer agreement with compensation stated before touring,
 the buyer's searches and alerts, and tour requests. Users: `realEstateBrokerage`.
-- buyer agreements (term, compensation) — list report — has: `common.agreement.agreementsList`
+- buyer agreements (term, compensation) — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - sign a buyer agreement before touring — wizard — pattern: wizard
 - buyer searches and alerts — list report — pattern: list report
 - tour requests — worklist — pattern: worklist
@@ -1041,7 +1041,7 @@ The brokerage's agents: recruiting, onboarding, licences and continuing educatio
 production, and advertising reviewed for fair housing and licence disclosure. Users: `realEstateBrokerage`.
 - recruiting — kanban — pattern: kanban
 - agent onboarding — wizard — has: `universal.composed.wizard`
-- agent licences — list report — has: `industry.publicSector.license.licenseList` (through a lens)
+- agent licences — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license` (through a lens)
 - continuing education and renewals — list report — pattern: list report
 - MLS and association dues — list report — pattern: list report
 - agent production and leaderboard — analytical list — pattern: analytical list
@@ -1053,27 +1053,27 @@ Models: missing *agent*, *agentLicense* (a credential), *ceCredit*, *agentDues*,
 Rents residential units: properties and units, vacant units marketed and shown, applications and screening, leases,
 renewals and rent increases, the deposit ledger and move-out deductions, maintenance, move-in and move-out inspections. Named "leasing" in [businesses.md](businesses.md). Users:
 `propertyManager`, `landlord`.
-- properties — list report — has: `industry.realEstate.property.propertyList`
+- properties — list report — has: `universal.screen.recordTable` over `industry.realEstate.property.property`
 - property page — object page — has: `industry.realEstate.property.propertyDetail`
-- property map — map — has: `industry.realEstate.property.propertyMap`
-- units — kanban — has: `industry.realEstate.property.unitBoard`
+- property map — map — has: `universal.screen.recordMap` over `industry.realEstate.property.property`
+- units — kanban — has: `universal.screen.recordBoard` over `industry.realEstate.property.unit`
 - vacant units listed on rental sites — card list — has: `industry.realEstate.listing.listingCards`
 - inquiries — worklist — pattern: worklist
-- showings and self-guided tours — calendar — has: `industry.realEstate.listing.showingCalendar`
+- showings and self-guided tours — calendar — has: `universal.screen.recordCalendar` over `industry.realEstate.listing.showing`
 - days vacant and loss to vacancy — analytical list — pattern: analytical list
 - applications — worklist — pattern: worklist
 - screening result — object page — pattern: object page
-- leases — list report — has: `industry.realEstate.lease.leaseList`
+- leases — list report — has: `universal.screen.recordTable` over `industry.realEstate.lease.lease`
 - lease page — object page — has: `industry.realEstate.lease.leaseDetail`
 - lease expirations — calendar — pattern: calendar
 - renewal offer and rent increase (notice period, local cap) — wizard — pattern: create and edit form
 - security deposits held — register — pattern: register
 - move-out deductions, itemized by the state deadline — transaction entry — pattern: transaction entry
-- tenants — list report — has: `industry.realEstate.lease.tenantList`
-- rent calendar — calendar — has: `industry.realEstate.lease.rentCalendar`
-- maintenance requests — kanban — has: `industry.realEstate.maintenance.requestBoard`
+- tenants — list report — has: `universal.screen.recordTable` over `industry.realEstate.lease.tenant`
+- rent calendar — calendar — has: `universal.screen.recordCalendar` over `industry.realEstate.lease.rentCharge`
+- maintenance requests — kanban — has: `universal.screen.recordBoard` over `industry.realEstate.maintenance.maintenanceRequest`
 - work order — object page — has: `industry.realEstate.maintenance.workOrderDetail`
-- vendor schedule — calendar — has: `industry.realEstate.maintenance.vendorSchedule`
+- vendor schedule — calendar — has: `universal.screen.recordCalendar` over `industry.realEstate.maintenance.workOrder`
 - move-in and move-out inspection — mobile task — pattern: mobileTask
 - deposit return letter — document view — has: `universal.docs.letter`
 
@@ -1089,7 +1089,7 @@ of renters insurance. Users: `propertyManager`, `landlord`.
 - pay rent — checkout — pattern: checkout
 - autopay — settings — pattern: settings
 - request maintenance with photos — create and edit form — pattern: create and edit form
-- lease and notices — library — has: `common.document.library`
+- lease and notices — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `industry.realEstate.lease`, `industry.realEstate.maintenance.maintenanceRequest`, `business.payment`;
 missing *autopayMandate*.
@@ -1097,7 +1097,7 @@ missing *autopayMandate*.
 ### +rentCollection
 Rent from charge to court: the tenant ledger, late fees by rule, the delinquency list, payment plans, pay-or-quit and
 other notices, and eviction cases. Users: `propertyManager`, `landlord`.
-- tenant ledger — register — has: `business.accounting.ledger`
+- tenant ledger — register — has: `universal.screen.recordTable` over `business.accounting.journalLine`
 - late fee rules — settings — has: `universal.rule.decisionTableEditor`
 - delinquent tenants — worklist — pattern: worklist
 - payment plans — list report — pattern: list report
@@ -1116,7 +1116,7 @@ emergencies. Users: `propertyManager`.
 - vendor compliance (insurance, W-9, licence) — worklist — pattern: worklist
 - work over the owner's approval limit — worklist — has: `universal.rule.approvalInbox`
 - vendor bills charged to owners — list report — pattern: list report
-- after-hours emergencies — list report — has: `industry.realEstate.maintenance.requestList`
+- after-hours emergencies — list report — has: `universal.screen.recordTable` over `industry.realEstate.maintenance.maintenanceRequest`
 
 Models: `industry.realEstate.maintenance` (maintenanceRequest, workOrder, vendorVisit); missing *maintenancePlan*,
 *unitTurn*, *vendorCompliance*, *ownerApprovalLimit*, *ownerChargeback*.
@@ -1152,7 +1152,7 @@ Models: `industry.realEstate.property`; missing *rentalRegistration*, *hapContra
 Serves the owners a manager works for: management agreements, management fees, budgets and the P&L against them,
 reserves, monthly owner statements, distributions, 1099s and the owner portal. Users: `propertyManager`, `vacationRentalHost`.
 - owners — list report — has: `common.party.directory`
-- management agreements — list report — has: `common.agreement.agreementsList`
+- management agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - owner statement — document view — has: `business.invoice.statement`
 - distribution run — wizard — has: `universal.composed.wizard`
 - management fees by agreement — report — pattern: report
@@ -1170,9 +1170,9 @@ Holds money for others: trust accounts, a ledger per client (or owner, or file),
 three-way reconciliation of bank, trust journal and the sum of client ledgers, approvals before any disbursement.
 Users: `lawFirm`, `titleCompany`, `propertyManager`, `realEstateBrokerage`, `immigrationPractice`, `ipLawFirm`.
 - trust accounts — list report — pattern: listReport
-- client ledger — register — has: `business.accounting.ledger`
+- client ledger — register — has: `universal.screen.recordTable` over `business.accounting.journalLine`
 - trust entry — transaction entry — has: `business.accounting.entryForm`
-- bank reconciliation — reconciliation — has: `business.accounting.bankReconciliation`
+- bank reconciliation — reconciliation — has: `universal.screen.recordTable` over `business.accounting.bankStatementLine`
 - three-way reconciliation — reconciliation — pattern: object page
 - trust statement per client — document view — has: `business.invoice.statement`
 - transfer earned funds to operating — wizard — pattern: wizard
@@ -1189,17 +1189,17 @@ The law firm's work: intake and engagement, matters and parties, conflict checks
 costs, rates and fee arrangements, pre-bills, write-downs, invoices paid from trust, retainers and collections. Named
 "matters" in [businesses.md](businesses.md). Users: `lawFirm`, `immigrationPractice`, `ipLawFirm`.
 - client intake — wizard — pattern: wizard
-- conflict searches — list report — has: `industry.legal.conflictCheck.searchList`
+- conflict searches — list report — has: `universal.screen.recordTable` over `industry.legal.conflictCheck.conflictSearch`
 - matters awaiting conflict clearance — worklist — has: `universal.rule.approvalInbox`
 - engagement letter — document view — has: `common.agreement.signaturePanel`
 - retainer requests — list report — pattern: list report
-- matters — list report — has: `industry.legal.matter.matterList`
-- matter board — kanban — has: `industry.legal.matter.matterBoard`
+- matters — list report — has: `universal.screen.recordTable` over `industry.legal.matter.matter`
+- matter board — kanban — has: `universal.screen.recordBoard` over `industry.legal.matter.matter`
 - matter page — object page — has: `industry.legal.matter.matterDetail`
 - new conflict check — wizard — has: `industry.legal.conflictCheck.newCheck`
 - conflict hits — worklist — has: `industry.legal.conflictCheck.hitReview`
 - docket — list report — has: `industry.legal.filing.docket`
-- deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
+- deadlines — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - timesheet — transaction entry — has: `industry.legal.timeBilling.legalTimesheet`
 - costs and expenses — transaction entry — pattern: transaction entry
 - rates by timekeeper, client and matter — settings — has: `industry.professionalServices.rateCard.rateCardEditor`
@@ -1212,7 +1212,7 @@ costs, rates and fee arrangements, pre-bills, write-downs, invoices paid from tr
 - collections by matter — analytical list — has: `business.invoice.agingChart`
 - invoices — list report — has: `industry.legal.timeBilling.invoiceList`
 - invoice — document view — has: `industry.legal.timeBilling.invoiceDetail`
-- hours — analytical list — has: `industry.legal.timeBilling.hoursChart`
+- hours — analytical list — has: `universal.screen.recordTotals` over `industry.legal.timeBilling.legalTimeEntry`
 
 Models: `industry.legal.matter` (matter, matterParty), `industry.legal.conflictCheck` (conflictSearch, conflictHit),
 `industry.legal.filing` (filing, courtDeadline), `industry.legal.timeBilling` (legalTimeEntry, legalInvoice),
@@ -1222,16 +1222,16 @@ Models: `industry.legal.matter` (matter, matterParty), `industry.legal.conflictC
 ### +litigation
 The litigator's case work: filings, limitation periods, deadlines counted from court rules, discovery served and
 answered, productions, the privilege log, exhibits, depositions and legal holds. Users: `lawFirm`.
-- filings — list report — has: `industry.legal.filing.filingList`
+- filings — list report — has: `universal.screen.recordTable` over `industry.legal.filing.filing`
 - limitation periods by matter — worklist — pattern: worklist
 - deadlines from a court rule and trigger date — wizard — pattern: wizard
 - discovery requests served and received — list report — pattern: list report
 - document productions — list report — pattern: list report
 - privilege log — register — pattern: register
 - exhibits — list report — pattern: list report
-- depositions — calendar — has: `common.event.eventCalendar`
+- depositions — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - legal holds and custodian acknowledgments — worklist — pattern: worklist
-- case documents — library — has: `common.document.library`
+- case documents — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `industry.legal.filing` (filing, courtDeadline), `common.document`, `common.event`; missing
 *limitationPeriod*, *courtRule*, *discoveryRequest*, *production*, *privilegeLogEntry*, *exhibit*, *deposition*,
@@ -1273,9 +1273,9 @@ disbursements, wire verification, recording, the notary journal. Users: `titleCo
 - order page — object page — pattern: objectPage
 - title commitment — document view — has: `common.document.editor`
 - curative items — task list — pattern: taskList
-- closing calendar — calendar — has: `common.event.eventCalendar`
+- closing calendar — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - settlement statement — transaction entry — pattern: transaction entry
-- disbursements — list report — has: `business.payment.paymentsList`
+- disbursements — list report — has: `universal.screen.recordTable` over `business.payment.payment`
 - wire verification log — list report — pattern: list report
 - recordings — list report — pattern: listReport
 - notary journal — register — has: `universal.composed.notaryJournal`
@@ -1288,7 +1288,7 @@ titleCommitment, curativeItem, settlementStatement, settlementLine, wireInstruct
 Delivers design work by phase: phases with fees and percent complete, the drawing register with revisions, RFIs,
 submittals, transmittals, site observations; specifications and client approvals for interiors. Users:
 `architectureFirm`, `engineeringFirm`, `interiorDesigner`, `chipDesignFirm`.
-- project schedule — gantt — has: `business.workEffort.gantt`
+- project schedule — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - fees by phase — report — pattern: report
 - drawing register — list report — pattern: listReport
 - RFIs — worklist — pattern: worklist
@@ -1307,9 +1307,9 @@ siteObservation, specificationItem.
 Books, performs and reports inspections: checklists on site with photos, findings by severity, a report from a
 template, delivery with the pre-inspection agreement. Users: `homeInspector`.
 - bookings — booking — has: `universal.screen.booking`
-- inspections map — map — has: `industry.publicSector.inspection.inspectionMap`
+- inspections map — map — has: `universal.screen.recordMap` over `industry.publicSector.inspection.inspection`
 - inspection checklist — mobile task — pattern: mobileTask
-- findings — list report — has: `industry.publicSector.inspection.violationList`
+- findings — list report — has: `universal.screen.recordTable` over `industry.publicSector.inspection.violation`
 - report — document view — has: `universal.docs.report`
 - agreement signing — document view — has: `common.agreement.signaturePanel`
 - report templates — settings — pattern: list report
@@ -1321,13 +1321,13 @@ reportTemplate, preInspectionAgreement.
 ### +clientCampaigns
 Runs campaigns for clients: briefs, a content calendar, creative assets with approval rounds, media plans and
 insertion orders, results and client report decks. Users: `marketingAgency`.
-- campaigns — list report — has: `business.marketing.campaignsList`
-- content calendar — calendar — has: `business.marketing.campaignCalendar`
+- campaigns — list report — has: `universal.screen.recordTable` over `business.marketing.campaign`
+- content calendar — calendar — has: `universal.screen.recordCalendar` over `business.marketing.campaign`
 - brief — document view — has: `common.document.editor`
 - creative approvals — worklist — has: `universal.rule.approvalInbox`
-- asset library — card list — has: `common.media.gallery`
+- asset library — card list — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - media plan — transaction entry — pattern: transactionEntry
-- results — analytical list — has: `business.marketing.campaignResults`
+- results — analytical list — has: `universal.screen.recordChart` over `business.marketing.campaign`
 - client report — document view — has: `universal.slides.deck`
 
 Models: `business.marketing` (campaign, campaignResponse, segment), `common.media`; missing brief, creativeAsset
@@ -1338,10 +1338,10 @@ Runs translation and interpreting work: jobs by language pair, quotes from word 
 assignments and purchase orders, a term base, QA review, interpreting bookings. Users: `translationAgency`.
 - jobs — list report — pattern: listReport
 - quote — transaction entry — pattern: transactionEntry
-- linguists — list report — has: `business.humanResources.staffDirectory`
+- linguists — list report — has: `universal.screen.recordTable` over `business.humanResources.employee`
 - assignments — kanban — has: `business.workEffort.taskBoard`
-- linguist purchase orders — list report — has: `business.procurement.requisitions`
-- interpreting schedule — calendar — has: `common.event.eventCalendar`
+- linguist purchase orders — list report — has: `universal.screen.recordTable` over `business.procurement.requisition`
+- interpreting schedule — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - QA review — worklist — pattern: worklist
 - term base — list report — pattern: list report
 
@@ -1352,15 +1352,15 @@ interpretingAssignment.
 ### +stays
 Hosts short-term rentals: a multi-unit calendar, reservations from channels, nightly rates, cleaning turnovers, guest
 check-in, folios and payouts, occupancy tax. Users: `vacationRentalHost`.
-- calendar — calendar — has: `industry.hospitality.reservation.reservationCalendar`
-- reservations — list report — has: `industry.hospitality.reservation.reservationList`
+- calendar — calendar — has: `universal.screen.recordCalendar` over `industry.hospitality.reservation.reservation`
+- reservations — list report — has: `universal.screen.recordTable` over `industry.hospitality.reservation.reservation`
 - reservation page — object page — has: `industry.hospitality.reservation.reservationDetail`
-- units — list report — has: `industry.hospitality.room.roomList`
-- turnovers — kanban — has: `industry.hospitality.room.housekeepingBoard`
+- units — list report — has: `universal.screen.recordTable` over `industry.hospitality.room.room`
+- turnovers — kanban — has: `universal.screen.recordBoard` over `industry.hospitality.room.room`
 - check-in — wizard — has: `industry.hospitality.stay.checkIn`
 - folio — document view — has: `industry.hospitality.stay.folio`
-- nightly rates — settings — has: `business.pricing.priceListGrid`
-- channels — list report — has: `industry.software.connection.connectionList`
+- nightly rates — settings — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
+- channels — list report — has: `universal.screen.recordTable` over `industry.software.connection.connection`
 - occupancy tax — report — pattern: report
 
 Models: `industry.hospitality.reservation.reservation`, `industry.hospitality.room` (room, roomType,
@@ -1370,11 +1370,11 @@ calendarFeed, seasonalRate, occupancyTaxFiling, strPermit.
 ### +spaceRentals
 Rents spaces by the month or hour: a space map, move-in, recurring rent, access codes, delinquency and lien sales for
 storage, room and desk bookings for coworking. Users: `selfStorage`, `coworkingSpace`.
-- space map — map — has: `common.place.floorPlan`
-- units — kanban — has: `industry.realEstate.property.unitBoard`
+- space map — map — has: `universal.screen.recordCards` over `common.place.place`
+- units — kanban — has: `universal.screen.recordBoard` over `industry.realEstate.property.unit`
 - move-in — checkout — has: `business.order.checkoutWizard`
-- rentals — list report — has: `industry.realEstate.lease.leaseList`
-- memberships — list report — has: `business.subscription.subscriptionsList`
+- rentals — list report — has: `universal.screen.recordTable` over `industry.realEstate.lease.lease`
+- memberships — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - room bookings — booking — has: `universal.screen.booking`
 - access codes — list report — pattern: list report
 - delinquency and lien steps — worklist — pattern: worklist
@@ -1389,14 +1389,14 @@ spaceReservation (with *`business.appointment`* resource).
 Rents out equipment or vehicles: a rental catalog, availability per asset, rental contracts, check-out and check-in
 with condition reports, delivery and pickup, damage, fleet upkeep. Users: `equipmentRental`, `carRental`, `musicLessons`.
 - rental catalog — card list — has: `business.product.catalogGrid`
-- availability — calendar — has: `science.instrument.bookingCalendar` (through a lens)
+- availability — calendar — has: `universal.screen.recordCalendar` over `science.instrument.booking` (through a lens)
 - rental contract — transaction entry — pattern: transactionEntry
 - check-out and check-in — mobile task — pattern: mobileTask
 - condition report with photos — mobile task — has: `universal.composed.conditionReport`
 - deliveries — calendar — has: `business.shipment.dispatchBoard`
-- delivery map — map — has: `business.shipment.deliveryMap`
-- fleet — list report — has: `common.asset.register`
-- maintenance history — activity view — has: `common.asset.assetHistory`
+- delivery map — map — has: `universal.screen.recordMap` over `business.shipment.shipment`
+- fleet — list report — has: `universal.screen.recordTable` over `common.asset.asset`
+- maintenance history — activity view — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - utilization — analytical list — pattern: analyticalList
 - damage claims — list report — pattern: listReport
 
@@ -1414,7 +1414,7 @@ currency translation, consolidated statements, management fee allocations. Users
 - intercompany matching — reconciliation — pattern: reconcile
 - consolidation run — wizard — has: `universal.composed.wizard`
 - eliminations — transaction entry — has: `business.accounting.entryForm`
-- trial balance by entity — report — has: `business.accounting.trialBalance`
+- trial balance by entity — report — has: `universal.screen.recordTable` over `business.accounting.ledgerAccount`
 - consolidated income statement — report — has: `business.accounting.incomeStatement`
 - exchange rates — settings — has: `universal.quantity.rateTable`
 - allocations — settings — pattern: transaction entry
@@ -1428,24 +1428,24 @@ Research at the bench: investigations and their study tree, protocols and their 
 instruments and their bookings, and calibration. Defined by the research lab of [businesses.md](businesses.md). Users:
 `testingLab`.
 - investigations — overview — has: `science.investigation.dashboard`
-- study tree — hierarchy view — has: `science.investigation.studyTree`
-- protocols — list report — has: `science.protocol.protocolList`
-- protocol steps — create and edit form — has: `science.protocol.stepEditor`
+- study tree — hierarchy view — has: `universal.screen.recordTree` over `science.investigation.study`
+- protocols — list report — has: `universal.screen.recordTable` over `science.protocol.protocol`
+- protocol steps — create and edit form — has: `universal.screen.recordTable` over `science.protocol.step`
 - run checklist — mobile task — has: `science.protocol.runChecklist`
 - notebook — document view — has: `science.analysis.notebookView`
-- instruments — list report — has: `science.instrument.registry`
-- instrument bookings — calendar — has: `science.instrument.bookingCalendar`
-- calibration — register — has: `science.measurement.calibrationLog`
+- instruments — list report — has: `universal.screen.recordTable` over `science.instrument.instrument`
+- instrument bookings — calendar — has: `universal.screen.recordCalendar` over `science.instrument.booking`
+- calibration — register — has: `universal.screen.recordTable` over `science.measurement.calibration`
 
 Models: `science.protocol`, `science.instrument`, `science.measurement.calibration`; missing *storageUnit*.
 
 ### +samples
 Samples and their custody: the register, freezer boxes, labels, lineage and chain of custody. Defined by the research
 lab of [businesses.md](businesses.md). Users: `testingLab`.
-- sample register — list report — has: `science.sample.sampleRegister`
+- sample register — list report — has: `universal.screen.recordTable` over `science.sample.sample`
 - freezer box — hierarchy view — has: `science.sample.freezerBox`
 - labels — document view — has: `science.sample.labelPrint`
-- lineage — hierarchy view — has: `science.sample.lineageTree`
+- lineage — hierarchy view — has: `universal.screen.recordTree` over `science.sample.sample`
 - custody — activity view — has: `universal.provenance.historyTimeline`
 
 Models: `science.sample` (sample, custodyTransfer, boxPosition, sampleLabel), `science.material.lot`.
@@ -1454,14 +1454,14 @@ Models: `science.sample` (sample, custodyTransfer, boxPosition, sampleLabel), `s
 Testing for clients: the test catalogue, orders and accessioning, run sheets and plate layouts, results, review and
 release, certificates of analysis and QC charts. Defined by the research lab of [businesses.md](businesses.md). Users:
 `testingLab`.
-- test catalogue — list report — has: `business.product.productList`
+- test catalogue — list report — has: `universal.screen.recordTable` over `business.product.product`
 - orders and accessioning — transaction entry — pattern: transaction entry
 - run sheet — worklist — has: `science.assay.runSheet`
 - plate layout — drawing — has: `science.assay.plateLayout`
-- results — list report — has: `science.assay.resultsTable`
+- results — list report — has: `universal.screen.recordTable` over `science.assay.well`
 - review and release — worklist — has: `universal.rule.approvalInbox`
 - certificate of analysis — document view — has: `universal.docs.report`
-- QC chart — analytical list — has: `science.measurement.liveChart`
+- QC chart — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 
 Models: `science.sample` (sample, custodyTransfer, boxPosition, sampleLabel), `science.assay` (assay, assayRun, well,
 deviation), `science.protocol`, `science.instrument`, `science.measurement.calibration`, `science.material.lot`;
@@ -1471,16 +1471,16 @@ missing testMethod, testOrder, resultRelease, coaReport, qcRun, proficiencyTest,
 The veterinary record: animal patients with their owners, visits with SOAP notes, treatment board, vaccines and
 reminders with rabies and travel certificates, lab results, and the visit's charges from estimate to invoice, with
 deposits and pet insurance claim forms. Users: `vetClinic`.
-- patients — list report — has: `industry.healthcare.patient.patientList`
+- patients — list report — has: `universal.screen.recordTable` over `industry.healthcare.patient.patient`
 - patient chart — object page — has: `industry.healthcare.patient.patientChart`
 - patient banner — card — has: `industry.healthcare.patient.patientBannerCard`
 - history — activity view — has: `industry.healthcare.patient.patientHistory`
-- appointments — calendar — has: `industry.healthcare.encounter.clinicCalendar`
+- appointments — calendar — has: `universal.screen.recordCalendar` over `industry.healthcare.encounter.encounter`
 - visit (SOAP) — transaction entry — has: `industry.healthcare.encounter.encounterDetail` (SOAP sections missing)
-- treatment board — kanban — has: `industry.healthcare.carePlan.activityBoard`
+- treatment board — kanban — has: `universal.screen.recordBoard` over `industry.healthcare.carePlan.activity`
 - vaccines and reminders — calendar — has: `personal.pets.careCalendar`
-- vitals — analytical list — has: `personal.health.vitalsChart`
-- lab results — list report — has: `personal.health.labResults`
+- vitals — analytical list — has: `universal.screen.recordChart` over `personal.health.vital`
+- lab results — list report — has: `universal.screen.recordTable` over `personal.health.labResult`
 - estimate — transaction entry — pattern: transactionEntry
 - charges from treatments and medicines given — transaction entry — pattern: transaction entry
 - accepted estimate to invoice — wizard — pattern: wizard
@@ -1489,7 +1489,7 @@ deposits and pet insurance claim forms. Users: `vetClinic`.
 - pet insurance claim form — document view — pattern: document view
 - rabies certificate — document view — has: `universal.composed.vaccineCertificate`
 - county licence reports — list report — pattern: list report
-- travel health certificate (USDA APHIS) — document view — has: `universal.composed.healthCertificate`
+- travel health certificate (USDA APHIS) — document view — has: `universal.composed.paperForm`
 
 Models: `industry.healthcare.patient` (patient, relatedPerson as the owner), `industry.healthcare.encounter`
 (encounter, vitalSignEntry, practitionerRole), `industry.healthcare.carePlan`, `personal.pets.pet` (as a shape),
@@ -1538,7 +1538,7 @@ Models: `personal.health.labResult`; missing *diagnosticOrder*, *imagingStudy*.
 The owner's side: each pet's records and vaccine certificates, the wellness plan and what it has used, refill
 requests, and booking. Users: `vetClinic`.
 - owner home — overview — pattern: overview
-- pet records and certificates — library — has: `common.document.library`
+- pet records and certificates — library — has: `universal.screen.recordTable` over `common.document.document`
 - wellness plan and services used — report — pattern: report
 - request a refill — create and edit form — pattern: create and edit form
 - book a visit — booking — has: `universal.screen.booking`
@@ -1575,7 +1575,7 @@ Runs an RIA's compliance program: the annual Form ADV amendment and state notice
 personal trading and holdings reports by access person, the gifts and entertainment log, marketing pieces reviewed under
 the marketing rule, complaints, the annual compliance review and regulators' exam requests. Users: `financialAdviser`,
 `fundManager`.
-- Form ADV and state notice filing dates — calendar — has: `industry.legal.filing.deadlineCalendar`
+- Form ADV and state notice filing dates — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - code of ethics attestations — checklist — pattern: checklist
 - personal trading and holdings reports — worklist — has: `universal.rule.approvalInbox`
 - gifts and entertainment log — list report — pattern: list report
@@ -1589,9 +1589,9 @@ Models: `common.document`, `common.agreement`; missing *advFiling*, *ethicsAttes
 The lenders a broker places loans with: broker agreements and approvals by lender, rate sheets loaded each morning, a
 borrower's scenario priced across lenders, each lender submission through approval and clear to close, and the broker
 fee received at funding checked against the closing disclosure. Users: `mortgageBroker`.
-- lender approvals and broker agreements — list report — has: `common.agreement.agreementsList`
-- daily rate sheets — library — has: `common.document.library`
-- scenario priced across lenders — report — has: `business.procurement.quoteComparison`
+- lender approvals and broker agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- daily rate sheets — library — has: `universal.screen.recordTable` over `common.document.document`
+- scenario priced across lenders — report — has: `universal.screen.recordChart` over `business.procurement.quote`
 - lender submissions to clear to close — kanban — pattern: kanban
 - funded loans and broker fees received — list report — pattern: list report
 
@@ -1603,8 +1603,8 @@ Keeps a broker licensed and its files defensible: NMLS licences of the company a
 originator continuing education, the quarterly mortgage call report, the HMDA register when volume requires it,
 post-close file audits, complaints, and the originator compensation plan kept free of pay by loan terms. Users:
 `mortgageBroker`.
-- company and originator licences by state — list report — has: `industry.publicSector.license.licenseList`
-- licence renewals and CE due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- company and originator licences by state — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- licence renewals and CE due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - quarterly mortgage call report — report — pattern: report
 - HMDA register — list report — pattern: list report
 - post-close file audit — checklist — pattern: checklist
@@ -1617,9 +1617,9 @@ Models: `industry.publicSector.license`; missing *nmlsLicence*, *originatorEduca
 Watches a data center's rooms: floor space, power and cooling used and reserved by room and cabinet, temperature and
 humidity readings, UPS and generator tests, fuel and battery records, and the capacity forecast checked before the next
 customer is sold. Users: `dataCenterHost`.
-- floor plan with cabinets — map — has: `common.place.floorPlan`
+- floor plan with cabinets — map — has: `universal.screen.recordCards` over `common.place.place`
 - power and cooling used and reserved — analytical list — pattern: analytical list
-- temperature and humidity readings — analytical list — has: `science.measurement.liveChart`
+- temperature and humidity readings — analytical list — has: `universal.screen.recordTotals` over `science.measurement.reading`
 - generator and UPS tests — checklist — pattern: checklist
 - fuel and battery records — list report — pattern: list report
 - capacity forecast by room — report — pattern: report
@@ -1631,7 +1631,7 @@ Models: `common.place`, `common.asset`, `science.measurement`; missing *capacity
 The servers a host runs for its customers: dedicated servers and virtual machines per customer, provisioning from order
 to handover, IP blocks and their assignments, operating system patching, and backup jobs with restore tests. Users:
 `dataCenterHost`.
-- servers and virtual machines by customer — list report — has: `common.asset.register`
+- servers and virtual machines by customer — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 - provisioning from order to handover — kanban — has: `business.order.ordersBoard`
 - IP blocks and assignments — hierarchy view — has: `universal.hierarchy.tree`
 - servers behind on patches — worklist — pattern: worklist
@@ -1649,7 +1649,7 @@ questionnaires answered from a library of approved answers. Users: `dataCenterHo
 - evidence due this period — checklist — pattern: checklist
 - quarterly access reviews — worklist — has: `universal.rule.approvalInbox`
 - auditor requests — worklist — pattern: worklist
-- security questionnaire answers — library — has: `common.document.library`
+- security questionnaire answers — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.document`; missing *securityControl*, *controlEvidence*, *accessReview*, *vendorReview*, *auditRequest*,
 *questionnaireAnswer*.
@@ -1659,7 +1659,7 @@ The money of a production: the budget top sheet and detail by account, purchase 
 against budget in a weekly cost report, and the client's billing milestones on commissioned work. Users:
 `mediaProducer`.
 - budget top sheet and detail by account — transaction entry — pattern: transaction entry
-- purchase orders and petty cash — list report — has: `business.procurement.requisitions`
+- purchase orders and petty cash — list report — has: `universal.screen.recordTable` over `business.procurement.requisition`
 - weekly cost report — report — has: `business.budget.varianceChart`
 - client billing milestones — list report — pattern: list report
 
@@ -1685,9 +1685,9 @@ for locations, the clearance log by episode, the music cue sheet sent to the per
 errors and omissions insurance the distributor asks for. Users: `mediaProducer`, `podcastNetwork`, `creatorBusiness`.
 - clearance log by episode — list report — pattern: list report
 - music cue sheet — transaction entry — pattern: transaction entry
-- licences and filming permits — list report — has: `common.agreement.agreementsList`
-- licence expiries — calendar — has: `common.agreement.renewalCalendar`
-- errors and omissions insurance file — library — has: `common.document.library`
+- licences and filming permits — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- licence expiries — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
+- errors and omissions insurance file — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.agreement`, `common.document`; missing *clearanceItem*, *musicCue*, *footageLicence*, *filmingPermit*,
 *eoPolicy*.
@@ -1695,7 +1695,7 @@ Models: `common.agreement`, `common.document`; missing *clearanceItem*, *musicCu
 ### +postProduction
 The edit: cuts and versions, the client's notes pinned to timecode, the deliverables spec of each distributor, quality
 control reports, and the master files delivered. Users: `mediaProducer`, `podcastNetwork`.
-- cuts and versions — gallery — has: `common.media.gallery`
+- cuts and versions — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - client notes at timecode — document view — pattern: document view
 - deliverables spec by distributor — checklist — pattern: checklist
 - quality control reports — list report — pattern: list report
@@ -1707,7 +1707,7 @@ Models: `common.media`; missing *editVersion*, *timecodeNote*, *deliverableSpec*
 Subscribers of a periodical: print and digital subscriptions with their terms, the mail file for each issue, the annual
 statement of ownership and circulation, renewal and expiry notices under automatic renewal laws, gift subscriptions, and
 paywall access for digital readers. Users: `publisher`.
-- subscribers and terms — list report — has: `business.subscription.subscriptionsList`
+- subscribers and terms — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - mail file for an issue — report — pattern: report
 - renewal and expiry notices — worklist — pattern: worklist
 - statement of ownership and circulation — document view — has: `universal.docs.report`
@@ -1719,11 +1719,11 @@ Models: `business.subscription`, `common.place`; missing *subscriberTerm*, *issu
 ### +publicationAds
 Advertising in print and online: the rate card, insertion orders by issue or campaign, ads placed by issue and page,
 proofs the advertiser approves, tear sheets, and invoices on publication. Users: `publisher`.
-- ad rate card — list report — has: `business.pricing.priceListGrid`
+- ad rate card — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - insertion orders — kanban — has: `business.order.ordersBoard`
 - ads by issue and page — report — pattern: report
 - advertiser proof approvals — worklist — has: `universal.rule.approvalInbox`
-- tear sheets — gallery — has: `common.media.gallery`
+- tear sheets — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - ad invoices — list report — has: `business.invoice.invoicesList`
 
 Models: `business.order`, `business.invoice`, `business.pricing`; missing *adRateCard*, *insertionOrder*, *adInsertion*,
@@ -1733,9 +1733,9 @@ Models: `business.order`, `business.invoice`, `business.pricing`; missing *adRat
 A book publisher's list: titles with their ISBNs and formats, metadata sent to retailers, printer quotes and print runs,
 stock at the distributor, sales and returns statements, and author royalties earned against advances. Users:
 `publisher`.
-- titles and formats — list report — has: `business.product.productList`
+- titles and formats — list report — has: `universal.screen.recordTable` over `business.product.product`
 - retailer metadata feed — list report — pattern: list report
-- printer quotes for a print run — report — has: `business.procurement.quoteComparison`
+- printer quotes for a print run — report — has: `universal.screen.recordChart` over `business.procurement.quote`
 - distributor sales and returns — analytical list — pattern: analytical list
 - royalties earned against advances — report — pattern: report
 
@@ -1746,9 +1746,9 @@ Models: `business.product`, `business.procurement`, `business.inventory`; missin
 Builds an ISP's network: build areas with homes passed, the build schedule, pole attachment and make-ready applications
 to pole owners, permits and locates, splice and strand records, and take rate by area once service is lit. Users:
 `internetServiceProvider`, `regionalCarrier`.
-- build areas and homes passed — map — has: `common.place.placeMap`
-- build schedule — gantt — has: `business.workEffort.gantt`
-- pole attachment and make-ready applications — kanban — has: `industry.publicSector.permit.permitBoard`
+- build areas and homes passed — map — has: `universal.screen.recordMap` over `common.place.place`
+- build schedule — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
+- pole attachment and make-ready applications — kanban — has: `universal.screen.recordBoard` over `industry.publicSector.permit.permitApplication`
 - splice and strand records — hierarchy view — pattern: hierarchy view
 - take rate by build area — analytical list — pattern: analytical list
 
@@ -1759,7 +1759,7 @@ Models: `business.project`, `common.place`, `industry.publicSector.permit`; miss
 The filings of a small ISP: the FCC Broadband Data Collection twice a year, the broadband consumer label of each plan,
 universal service contributions (Form 499), grant milestones and reports for subsidy programs, and lawful intercept
 requests under CALEA. Users: `internetServiceProvider`, `regionalCarrier`.
-- filing dates — calendar — has: `industry.legal.filing.deadlineCalendar`
+- filing dates — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - broadband data collection by location — list report — pattern: list report
 - broadband labels by plan — document view — pattern: document view
 - grant milestones and reports — gantt — has: `business.project.milestoneTimeline`
@@ -1774,7 +1774,7 @@ reports to the performing rights organizations and SoundExchange. Users: `radioS
 - program clocks by daypart — calendar — pattern: calendar
 - music log — list report — pattern: list report
 - shows and hosts — list report — has: `common.party.directory`
-- program schedule — calendar — has: `common.event.eventCalendar`
+- program schedule — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - music royalty reports — report — pattern: report
 
 Models: `common.event`, `common.party`, `common.media`; missing *programClock*, *musicPlay*, *radioShow*,
@@ -1788,7 +1788,7 @@ renewal. Users: `radioStation`.
 - quarterly issues and programs list — document view — pattern: document view
 - political ad requests and rates — list report — pattern: list report
 - tower lighting checks — checklist — pattern: checklist
-- licence renewal and filing dates — calendar — has: `industry.legal.filing.deadlineCalendar`
+- licence renewal and filing dates — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 
 Models: `common.document`; missing *easEvent*, *issuesProgramsList*, *politicalRequest*, *towerCheck*, *licenceFiling*.
 
@@ -1797,8 +1797,8 @@ Contests and events on air: contest rules, entries and winners with prize releas
 remote broadcasts from advertisers' locations, and station events. Users: `radioStation`.
 - contests and rules — list report — pattern: list report
 - winners and prize releases — worklist — pattern: worklist
-- prize inventory — list report — has: `business.inventory.stockList`
-- remote broadcasts and station events — calendar — has: `common.event.eventCalendar`
+- prize inventory — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- remote broadcasts and station events — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 
 Models: `business.inventory`, `common.event`; missing *radioContest*, *contestWinner*, *prizeRelease*, *winnerTaxForm*
 (sensitive), *remoteBroadcast*.
@@ -1807,11 +1807,11 @@ Models: `business.inventory`, `common.event`; missing *radioContest*, *contestWi
 Rounds of proofs to a client: each concept and revision posted, comments pinned on the artwork, the approval of a round,
 rounds counted against those the contract includes, and final files and brand assets handed over. Users:
 `freelanceDesigner`, `marketingAgency`, `webAgency`.
-- proofs by project and round — gallery — has: `common.media.gallery`
+- proofs by project and round — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - comments pinned on artwork — document view — has: `universal.composed.proofPins`
 - round approval — worklist — has: `universal.rule.approvalInbox`
 - revision rounds against the contract — report — pattern: report
-- final files and brand assets — library — has: `common.document.library`
+- final files and brand assets — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.media`, `common.agreement`; missing *proofRound*, *artworkComment*, *roundApproval*, *finalDelivery*.
 
@@ -1820,8 +1820,8 @@ Usage rights in creative work: fonts, stock images and music bought for a job, t
 medium, territory and term, usage expiries, and fees for extended use. Users: `freelanceDesigner`, `photoStudio`,
 `gameStudio`, `marketingAgency`, `webAgency`.
 - fonts and stock bought by job — list report — pattern: list report
-- usage granted to clients — list report — has: `common.agreement.agreementsList`
-- usage expiries — calendar — has: `common.agreement.renewalCalendar`
+- usage granted to clients — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- usage expiries — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 - usage licence — document view — has: `universal.docs.letter`
 
 Models: `common.agreement`; missing *assetLicence*, *usageGrant*, *usageFee*.
@@ -1832,7 +1832,7 @@ credentials and case studies, and the win and loss review. Users: `managementCon
 - pursuits pipeline — kanban — has: `business.customerRelationship.pipelineBoard`
 - go/no-go review — checklist — pattern: checklist
 - RFP response — document view — has: `common.document.editor`
-- credentials and case studies — library — has: `common.document.library`
+- credentials and case studies — library — has: `universal.screen.recordTable` over `common.document.document`
 - win and loss review — analytical list — pattern: analytical list
 
 Models: `business.customerRelationship`, `common.document`; missing *pursuit*, *rfpRequirement*, *goNoGoReview*,
@@ -1853,11 +1853,11 @@ Models: `business.invoice`, `business.payment`; missing *expenseReport*, *expens
 The discovery work of an engagement: stakeholder interviews scheduled and noted, surveys sent to the client's staff,
 workshops, findings tagged by theme, and the firm's knowledge base of frameworks and past deliverables. Users:
 `managementConsultancy`.
-- stakeholder interviews — calendar — has: `common.event.eventCalendar`
+- stakeholder interviews — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - interview notes — document view — has: `common.document.editor`
 - client staff survey — create and edit form — pattern: create and edit form
 - findings by theme — analytical list — pattern: analytical list
-- frameworks and past deliverables — library — has: `common.document.library`
+- frameworks and past deliverables — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.event`, `common.document`; missing *stakeholderInterview*, *clientSurvey*, *workshop*,
 *engagementFinding*, *knowledgeItem*.
@@ -1868,8 +1868,8 @@ sent to a lab, sewer scope video, the wood-destroying insect report on the state
 priced as an add-on. Users: `homeInspector`.
 - add-on tests by inspection — list report — pattern: list report
 - radon monitor placement and pickup — mobile task — pattern: mobile task
-- radon readings over the test — analytical list — has: `science.measurement.seriesTable`
-- lab samples and results — list report — has: `science.sample.sampleRegister`
+- radon readings over the test — analytical list — has: `universal.screen.recordTable` over `science.measurement.reading`
+- lab samples and results — list report — has: `universal.screen.recordTable` over `science.sample.sample`
 - wood-destroying insect report — document view — has: `universal.docs.report`
 
 Models: `science.measurement`, `science.sample`; missing *ancillaryTest*, *radonMonitor*, *radonReading*, *labSample*,
@@ -1889,8 +1889,8 @@ Models: `common.party`, `business.customerRelationship`; missing *agentPartner*,
 ### +inspectorTeam
 The inspectors of a multi-inspector firm: state licences and continuing education, E&O and liability certificates, the
 lead inspector's review of each report before release, and pay per inspection. Users: `homeInspector`.
-- inspector licences and CE — list report — has: `industry.publicSector.license.licenseList`
-- insurance certificates — library — has: `common.document.library`
+- inspector licences and CE — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- insurance certificates — library — has: `universal.screen.recordTable` over `common.document.document`
 - report review before release — worklist — has: `universal.rule.approvalInbox`
 - inspector pay per inspection — report — pattern: report
 
@@ -1913,7 +1913,7 @@ Models: `common.asset`; missing *patchPolicy*, *patchStatus*, *patchWindow*, *ba
 Security services an MSP sells: endpoint detection alerts, MFA coverage by user, phishing simulations and training
 completion, security assessments with their findings, and incident response cases with a timeline. Users:
 `itServicesMsp`, `cybersecurityFirm`.
-- endpoint detection alerts — worklist — has: `business.support.caseQueue`
+- endpoint detection alerts — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - MFA coverage by client — analytical list — pattern: analytical list
 - phishing tests and training — list report — pattern: list report
 - assessment findings — list report — pattern: list report
@@ -1925,7 +1925,7 @@ Models: `business.support`; missing *endpointAlert*, *mfaStatus*, *phishingCampa
 ### +clientRoadmaps
 Quarterly business reviews with each client: device lifecycle with replacement dates, the client's technology budget,
 recommendations proposed and accepted, and the review deck. Users: `itServicesMsp`.
-- device lifecycle and replacements — gantt — has: `business.workEffort.gantt`
+- device lifecycle and replacements — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - technology budget by client — report — has: `business.budget.varianceChart`
 - recommendations proposed and accepted — kanban — pattern: kanban
 - quarterly review deck — document view — has: `universal.slides.deck`
@@ -1939,7 +1939,7 @@ booked, and the payment schedule from retainer to balance. Users: `photoStudio`.
 - client questionnaire — create and edit form — pattern: create and edit form
 - wedding day timeline — document view — pattern: document view
 - shot list — checklist — pattern: checklist
-- second shooters and assistants — calendar — has: `common.event.eventCalendar`
+- second shooters and assistants — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - retainer and balance schedule — list report — pattern: list report
 
 Models: `common.event`, `business.payment`; missing *sessionQuestionnaire*, *eventTimeline*, *shotList*,
@@ -1948,7 +1948,7 @@ Models: `common.event`, `business.payment`; missing *sessionQuestionnaire*, *eve
 ### +photoEditing
 After the shoot: culling to selects, the editing queue with delivery dates, retouch requests from clients, and batches
 sent to an outside editor. Users: `photoStudio`.
-- culling to selects — gallery — has: `common.media.gallery`
+- culling to selects — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - editing queue — kanban — has: `business.workEffort.taskBoard`
 - retouch requests — worklist — pattern: worklist
 - outsourced editing batches — list report — pattern: list report
@@ -1971,7 +1971,7 @@ School and sports picture days: rosters per school or team, subject cards with c
 matched to subjects, package orders by family, and yearbook files. Users: `photoStudio`.
 - rosters by school and team — list report — pattern: list report
 - subject cards with codes — document view — pattern: document view
-- picture day schedule — calendar — has: `common.event.eventCalendar`
+- picture day schedule — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - images matched to subjects — worklist — pattern: worklist
 - family package orders — kanban — has: `business.order.ordersBoard`
 - yearbook export — task list — pattern: task list
@@ -1985,10 +1985,10 @@ rates by language pair and service, quality scores from reviews, and payments by
 `translationAgency`.
 - linguist recruiting — kanban — has: `business.customerRelationship.pipelineBoard`
 - test translations and scores — list report — pattern: list report
-- certifications and NDAs — list report — has: `industry.publicSector.license.licenseList`
+- certifications and NDAs — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - rates by language pair — list report — has: `industry.professionalServices.rateCard.rateCardEditor`
 - quality scores — analytical list — has: `business.procurement.supplierScorecard`
-- linguist payments — list report — has: `business.payment.payoutSchedule`
+- linguist payments — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
 
 Models: `business.procurement.supplier`, `business.humanResources.partySkill`, `business.payment`; missing
 *linguistTest*, *linguistCertification*, *linguistRate*, *qualityScore*, *linguistTaxForm* (sensitive).
@@ -2024,7 +2024,7 @@ invoices downloaded. Users: `translationAgency`.
 - files uploaded for a quote — wizard — has: `common.media.uploader`
 - quote approval — document view — has: `common.agreement.signaturePanel`
 - job status — list report — pattern: list report
-- translations and invoices — library — has: `common.document.library`
+- translations and invoices — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.document`, `business.invoice`; missing *portalUpload*, *quoteApproval*.
 
@@ -2034,8 +2034,8 @@ guests registered and checked in, community events, and member requests. Users: 
 - members and companies — list report — has: `common.party.directory`
 - plan credits used — analytical list — has: `business.subscription.usageChart`
 - guest check-in — mobile task — pattern: mobile task
-- community events — calendar — has: `common.event.eventCalendar`
-- member requests — worklist — has: `business.support.caseQueue`
+- community events — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- member requests — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 
 Models: `business.subscription`, `common.party`, `common.event`; missing *memberCompany*, *planCredit*, *guestPass*,
 *communityEvent*, *memberRequest*.
@@ -2046,7 +2046,7 @@ packages logged on arrival, scan, forward or shred requests, and pickup against 
 - mail and packages logged — transaction entry — pattern: transaction entry
 - scan, forward or shred requests — worklist — pattern: worklist
 - package pickup signature — document view — has: `common.agreement.signaturePanel`
-- address agreements and Form 1583 — list report — has: `common.agreement.agreementsList`
+- address agreements and Form 1583 — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - mailbox holders — list report — pattern: list report
 
 Models: `common.agreement`, `business.shipment`; missing *mailItem*, *mailRequest*, *form1583* (sensitive),
@@ -2058,7 +2058,7 @@ environmental fees, deposits held and applied, tolls and tickets rebilled to ren
 Users: `equipmentRental`, `carRental`.
 - billing cycle run — wizard — has: `universal.composed.wizard`
 - charges and fees by contract — list report — pattern: list report
-- deposits held and applied — list report — has: `business.payment.paymentsList`
+- deposits held and applied — list report — has: `universal.screen.recordTable` over `business.payment.payment`
 - tolls and tickets rebilled — worklist — pattern: worklist
 - overdue returns — worklist — pattern: worklist
 - receivables aging — report — has: `business.invoice.agingChart`
@@ -2072,9 +2072,9 @@ location and hours, repairs and parts, registrations, recalls and annual inspect
 bought and sold. Users: `equipmentRental`, `carRental`.
 - service due by hours or miles — worklist — pattern: worklist
 - inspection before re-rent — checklist — pattern: checklist
-- telematics location and hours — map — has: `common.asset.assetMap`
+- telematics location and hours — map — has: `universal.screen.recordMap` over `common.asset.asset`
 - repairs and parts — list report — pattern: list report
-- registrations, recalls and annual inspections — calendar — has: `industry.publicSector.license.renewalCalendar`
+- registrations, recalls and annual inspections — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - units bought and sold — list report — pattern: list report
 
 Models: `common.asset`, `business.inventory`; missing *serviceInterval*, *meterReading*, *telematicsPing*,
@@ -2086,8 +2086,8 @@ date, linen laundry and counts, and permits for large tents. Users: `equipmentRe
 - event orders — kanban — has: `business.order.ordersBoard`
 - tent and table layout — drawing — has: `universal.composed.tentLayout`
 - setup and teardown schedule — calendar — has: `business.shipment.dispatchBoard`
-- linen laundry and counts — list report — has: `business.inventory.countSheet`
-- tent permits — kanban — has: `industry.publicSector.permit.permitBoard`
+- linen laundry and counts — list report — has: `universal.screen.recordTable` over `business.inventory.stockCount`
+- tent permits — kanban — has: `universal.screen.recordBoard` over `industry.publicSector.permit.permitApplication`
 
 Models: `business.order`, `business.inventory`, `business.shipment`; missing *eventOrder*, *tentLayout*,
 *crewAssignment*, *linenCount*, *tentPermit*.
@@ -2097,10 +2097,10 @@ The car rental counter: reservations by vehicle class, rates by class and season
 insurance and waivers offered and declined, additional drivers and one-way drops, and the fleet available by class.
 Users: `carRental`.
 - reservations by class — list report — has: `industry.travel.reservation.bookingList`
-- rates by class and season — list report — has: `business.pricing.priceListGrid`
+- rates by class and season — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - driver licence and age check — wizard — has: `universal.composed.idCheck`
 - waivers and insurance offered — document view — has: `common.agreement.signaturePanel`
-- fleet available by class — analytical list — has: `industry.travel.carrier.fleetBoard`
+- fleet available by class — analytical list — has: `universal.screen.recordBoard` over `industry.travel.carrier.vehicle`
 
 Models: `common.asset`, `business.pricing`, `industry.travel.reservation`; missing *vehicleClass*, *carReservation*,
 *driverVerification* (sensitive), *waiverElection*, *additionalDriver*.
@@ -2111,8 +2111,8 @@ signing, state registrations and renewals, discovery days, candidate financials,
 Users: `franchisor`.
 - franchise leads — kanban — has: `business.customerRelationship.pipelineBoard`
 - FDD receipts and waiting periods — worklist — pattern: worklist
-- state registrations and renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
-- discovery days — calendar — has: `common.event.eventCalendar`
+- state registrations and renewals — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
+- discovery days — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - franchise agreement signing — document view — has: `common.agreement.signaturePanel`
 
 Models: `business.customerRelationship`, `common.agreement`; missing *franchiseLead*, *fddReceipt*, *stateRegistration*,
@@ -2122,10 +2122,10 @@ Models: `business.customerRelationship`, `common.agreement`; missing *franchiseL
 Teaches the system: the operations manual and its versions, training courses, certifications held by franchisee staff,
 and the new owner training schedule. Users: `franchisor`.
 - operations manual — document view — has: `common.document.editor`
-- manual versions — document view — has: `common.document.compare`
+- manual versions — document view — has: `universal.screen.recordDetail` over `common.document.document`
 - training courses — list report — pattern: list report
 - certifications by franchisee staff — list report — pattern: list report
-- new owner training schedule — calendar — has: `common.event.eventCalendar`
+- new owner training schedule — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 
 Models: `common.document`, `common.event`; missing *manualSection*, *trainingCourse*, *franchiseCertification*.
 
@@ -2145,7 +2145,7 @@ Models: `business.procurement`, `business.budget`; missing *unitSales*, *standar
 ### +storagePricing
 Rates per unit type: street rates by size and features, occupancy by unit type, rate increases for existing tenants with
 the notice each state requires, move-in specials, and online rentals with an e-signed lease. Users: `selfStorage`.
-- street rates by unit type — list report — has: `business.pricing.priceListGrid`
+- street rates by unit type — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - occupancy and rate by unit type — analytical list — pattern: analytical list
 - existing tenant rate increases — wizard — has: `universal.composed.wizard`
 - move-in specials — create and edit form — has: `business.pricing.promotionEditor`
@@ -2159,7 +2159,7 @@ Protection plans and tenant insurance: coverage chosen at move-in, premiums bill
 insurer, proof of the tenant's own insurance when they decline, and tenant claims. Users: `selfStorage`.
 - protection plan enrolment — list report — pattern: list report
 - own insurance on file — list report — pattern: list report
-- tenant claims — kanban — has: `industry.insurance.claim.claimBoard`
+- tenant claims — kanban — has: `universal.screen.recordBoard` over `industry.insurance.claim.claim`
 - premiums remitted to the insurer — report — pattern: report
 
 Models: `business.subscription`, `industry.insurance.claim`; missing *coverageElection*, *ownInsuranceProof*,
@@ -2171,8 +2171,8 @@ move-outs, and maintenance issues found. Users: `selfStorage`.
 - daily walkthrough — checklist — pattern: checklist
 - overlocks placed and removed — worklist — pattern: worklist
 - vacant unit audit — mobile task — pattern: mobile task
-- move-out cleanups — kanban — has: `industry.realEstate.property.unitBoard`
-- maintenance issues — kanban — has: `industry.realEstate.maintenance.requestBoard`
+- move-out cleanups — kanban — has: `universal.screen.recordBoard` over `industry.realEstate.property.unit`
+- maintenance issues — kanban — has: `universal.screen.recordBoard` over `industry.realEstate.maintenance.maintenanceRequest`
 
 Models: `industry.realEstate.property.unit`, `industry.realEstate.maintenance`; missing *walkthrough*, *overlock*,
 *unitAudit*.
@@ -2183,10 +2183,10 @@ by unit, damage found and claimed against the deposit or the channel, cleaner pa
 stays. Users: `vacationRentalHost`.
 - cleanings from checkouts — calendar — pattern: calendar
 - cleaner checklist with photos — mobile task — pattern: mobile task
-- supplies restocked by unit — list report — has: `business.inventory.stockList`
+- supplies restocked by unit — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
 - damage found and claimed — worklist — pattern: worklist
 - cleaner pay per turnover — report — pattern: report
-- repairs between stays — kanban — has: `industry.realEstate.maintenance.requestBoard`
+- repairs between stays — kanban — has: `universal.screen.recordBoard` over `industry.realEstate.maintenance.maintenanceRequest`
 
 Models: `industry.hospitality.room.housekeepingTask`, `business.inventory`; missing *turnoverInspection*, *damageClaim*,
 *cleanerPayLine*, *unitSupplies*.
@@ -2206,8 +2206,8 @@ Models: `common.communication`, `industry.hospitality.reservation`; missing *mes
 ### +strCompliance
 The local rules of a short-term rental: the permit of each unit and its renewals, tax returns by jurisdiction, the guest
 register some cities require, and safety inspections of smoke and CO alarms and egress. Users: `vacationRentalHost`.
-- permits by unit — list report — has: `industry.publicSector.license.licenseList`
-- permit renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+- permits by unit — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- permit renewals — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - tax returns by jurisdiction — list report — pattern: list report
 - guest register — list report — pattern: list report
 - safety inspection by unit — checklist — pattern: checklist
@@ -2219,7 +2219,7 @@ Models: `industry.publicSector.license`; missing *strPermit*, *occupancyTaxFilin
 Publisher and funding deals of a game studio: the deal with its milestone schedule, each milestone's deliverables and
 acceptance, milestone payments, advances recouped against royalties, and royalty statements from the publisher. Users:
 `gameStudio`.
-- publisher and funding deals — list report — has: `common.agreement.agreementsList`
+- publisher and funding deals — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - milestone schedule by game — gantt — has: `business.project.milestoneTimeline`
 - milestone deliverables and acceptance — checklist — pattern: checklist
 - milestone payments due — worklist — pattern: worklist
@@ -2244,9 +2244,9 @@ Models: `common.document`; missing *platformSubmission*, *certRequirement*, *age
 Testing a game before and after launch: playtest sessions with recruited players and their survey answers, bugs triaged
 by build and severity, crash reports grouped by signature, and localisation strings by language with their review
 status. Users: `gameStudio`.
-- playtest sessions and recruits — calendar — has: `common.event.eventCalendar`
+- playtest sessions and recruits — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - playtest survey answers — analytical list — pattern: analytical list
-- bug triage by build — worklist — has: `business.support.caseQueue`
+- bug triage by build — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - crash reports by signature — analytical list — pattern: analytical list
 - localisation strings by language — list report — pattern: list report
 
@@ -2256,8 +2256,8 @@ Models: `common.event`, `business.support`; missing *playtestSession*, *playtest
 ### +gameLiveOps
 Running a game after launch: the live events calendar, store offers and bundles, the virtual currency economy with its
 sinks and sources, player reports and bans, and daily players and revenue by platform. Users: `gameStudio`.
-- live events calendar — calendar — has: `business.marketing.campaignCalendar`
-- store offers and bundles — list report — has: `business.pricing.priceListGrid`
+- live events calendar — calendar — has: `universal.screen.recordCalendar` over `business.marketing.campaign`
+- store offers and bundles — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - virtual currency sinks and sources — report — pattern: report
 - player reports and bans — worklist — pattern: worklist
 - daily players and revenue by platform — analytical list — pattern: analytical list
@@ -2285,8 +2285,8 @@ street date, playlist pitches, vinyl and CD pressings ordered from the plant, an
 - release plan — gantt — has: `business.project.milestoneTimeline`
 - tracks, artwork and credits — object page — pattern: object page
 - distributor delivery and street dates — calendar — pattern: calendar
-- pressing orders from the plant — list report — has: `business.procurement.requisitions`
-- marketing calendar by release — calendar — has: `business.marketing.campaignCalendar`
+- pressing orders from the plant — list report — has: `universal.screen.recordTable` over `business.procurement.requisition`
+- marketing calendar by release — calendar — has: `universal.screen.recordCalendar` over `business.marketing.campaign`
 
 Models: `common.media`, `business.project`, `business.procurement`; missing *musicRelease*, *releaseTrack*,
 *pressingOrder*, *playlistPitch*.
@@ -2294,8 +2294,8 @@ Models: `common.media`, `business.project`, `business.procurement`; missing *mus
 ### +artistDeals
 Signing artists and songwriters: deal terms with royalty rates, options and term, advances paid and their recoupment,
 recording budgets, and the delivery commitments of each album. Users: `recordLabel`.
-- artist and writer deals — list report — has: `common.agreement.agreementsList`
-- option and term dates — calendar — has: `common.agreement.renewalCalendar`
+- artist and writer deals — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- option and term dates — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 - advances and recoupment by artist — report — pattern: report
 - recording budgets — report — has: `business.budget.varianceChart`
 - delivery commitments by album — checklist — pattern: checklist
@@ -2322,7 +2322,7 @@ both sides of a song, licences issued and invoiced, and cue sheets received to c
 `recordLabel`.
 - sync requests — kanban — has: `business.customerRelationship.pipelineBoard`
 - quote by use, media, term and territory — create and edit form — pattern: create and edit form
-- sync licences issued — list report — has: `common.agreement.agreementsList`
+- sync licences issued — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - sync licence — document view — has: `universal.docs.letter`
 - cue sheets received — list report — pattern: list report
 
@@ -2335,8 +2335,8 @@ notices and reports. Users: `fundManager`.
 - fundraise pipeline — kanban — has: `business.customerRelationship.pipelineBoard`
 - subscription documents and accreditation — wizard — has: `universal.composed.wizard`
 - KYC and AML reviews — worklist — pattern: worklist
-- side letter obligations — list report — has: `common.agreement.agreementsList`
-- investor portal documents — library — has: `common.document.library`
+- side letter obligations — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- investor portal documents — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.party`, `common.agreement`, `common.document`; missing *limitedPartner*, *lpSubscription*,
 *accreditationCheck* (sensitive), *kycReview* (sensitive), *sideLetter*.
@@ -2359,7 +2359,7 @@ Finding and closing investments: deals sourced with their stage, diligence check
 committee memos and votes, term sheets, and closings. Users: `fundManager`.
 - deal pipeline — kanban — has: `business.customerRelationship.pipelineBoard`
 - diligence checklist — checklist — pattern: checklist
-- deal data room — library — has: `common.document.library`
+- deal data room — library — has: `universal.screen.recordTable` over `common.document.document`
 - investment committee votes — worklist — has: `universal.rule.approvalInbox`
 - term sheets and closings — list report — pattern: list report
 
@@ -2372,7 +2372,7 @@ tables by round, board seats and meeting packs, and reserves held for follow-on 
 - KPIs by company and quarter — analytical list — pattern: analytical list
 - valuations and marks — report — has: `industry.finance.position.valuationHistory`
 - cap table by round — list report — pattern: list report
-- board meetings and packs — calendar — has: `common.event.eventCalendar`
+- board meetings and packs — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 
 Models: `industry.finance.position`, `common.party`; missing *portfolioCompany*, *companyKpi*, *valuationMark*,
 *capTableEntry*, *boardSeat*.
@@ -2384,7 +2384,7 @@ the annual audit's requests, K-1s by partner, and Form D and state notice filing
 - fund performance (IRR, TVPI, DPI) — report — pattern: report
 - fund audit requests — worklist — pattern: worklist
 - K-1s by partner — list report — pattern: list report
-- Form D and state notice filings — calendar — has: `industry.legal.filing.deadlineCalendar`
+- Form D and state notice filings — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 
 Models: `business.accounting`, `common.document`; missing *lpReport*, *fundPerformance*, *k1Package* (sensitive),
 *formDFiling*.
@@ -2406,8 +2406,8 @@ Moving the money: settlement batches from the processor and the bank, funding to
 reconciliation of ledger, processor and bank, exceptions worked to zero, and interchange and fees billed. Users:
 `paymentsCompany`.
 - settlement batches — list report — pattern: list report
-- funding by merchant — list report — has: `business.payment.payoutSchedule`
-- three-way reconciliation — worklist — has: `business.accounting.bankReconciliation`
+- funding by merchant — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
+- three-way reconciliation — worklist — has: `universal.screen.recordTable` over `business.accounting.bankStatementLine`
 - reconciliation exceptions — worklist — pattern: worklist
 - interchange and fee billing — report — pattern: report
 
@@ -2417,7 +2417,7 @@ Models: `business.payment`, `business.accounting`; missing *settlementBatch*, *m
 ### +paymentDisputes
 Chargebacks and returns: disputes from the card networks and ACH returns, the merchant's evidence, representment before
 the deadline, losses written off, and merchants over the networks' chargeback thresholds. Users: `paymentsCompany`.
-- disputes by deadline — worklist — has: `business.support.caseQueue`
+- disputes by deadline — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - merchant evidence upload — create and edit form — has: `common.media.uploader`
 - representment — create and edit form — pattern: create and edit form
 - ACH returns — list report — pattern: list report
@@ -2442,8 +2442,8 @@ Models: `industry.finance.transaction`, `universal.rule`; missing *amlAlert*, *a
 ### +transmitterLicensing
 Money transmitter licences state by state: licences and their renewals, surety bonds, net worth and permissible
 investment tests, quarterly call reports to NMLS, and state exam requests. Users: `paymentsCompany`.
-- transmitter licences by state — list report — has: `industry.publicSector.license.licenseList`
-- licence renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+- transmitter licences by state — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- licence renewals — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - surety bonds — list report — pattern: list report
 - permissible investments and net worth — report — pattern: report
 - state exam requests — worklist — pattern: worklist
@@ -2466,9 +2466,9 @@ Writing a carrier's own policies: rates and rating rules by line and territory, 
 referrals above an underwriter's authority, policies issued with their forms and endorsements, and renewals with
 non-renewal notices. Users: `insuranceCarrier`.
 - rating tables by line and territory — create and edit form — has: `universal.rule.decisionTableEditor`
-- submissions and quotes — kanban — has: `industry.insurance.underwriting.submissionPipeline`
+- submissions and quotes — kanban — has: `universal.screen.recordBoard` over `industry.insurance.underwriting.submission`
 - underwriting referrals — worklist — has: `universal.rule.approvalInbox`
-- policies in force — list report — has: `industry.insurance.policy.policyList`
+- policies in force — list report — has: `universal.screen.recordTable` over `industry.insurance.policy.policy`
 - policy, forms and endorsements — object page — has: `industry.insurance.policy.policyDetail`
 - renewals and non-renewal notices — calendar — pattern: calendar
 
@@ -2480,7 +2480,7 @@ Claims from first notice to close: the first notice of loss, adjuster assignment
 statements, reserve changes and payments within authority limits, and subrogation and salvage recovered. Users:
 `insuranceCarrier`.
 - first notice of loss — create and edit form — pattern: create and edit form
-- claims by adjuster — kanban — has: `industry.insurance.claim.claimBoard`
+- claims by adjuster — kanban — has: `universal.screen.recordBoard` over `industry.insurance.claim.claim`
 - claim file — object page — has: `industry.insurance.claim.claimFile`
 - reserve changes and payments to approve — worklist — has: `universal.rule.approvalInbox`
 - subrogation and salvage — list report — pattern: list report
@@ -2503,8 +2503,8 @@ Models: `industry.insurance.claim`, `business.accounting`; missing *caseReserve*
 ### +reinsurance
 What the carrier cedes: treaties and facultative certificates, premium ceded by treaty, recoverables on paid and open
 claims, and the reinsurers' statements and collateral. Users: `insuranceCarrier`.
-- treaties and facultative certificates — list report — has: `common.agreement.agreementsList`
-- treaty renewals — calendar — has: `common.agreement.renewalCalendar`
+- treaties and facultative certificates — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- treaty renewals — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 - ceded premium by treaty — report — pattern: report
 - recoverables on claims — worklist — pattern: worklist
 - reinsurer statements and collateral — list report — pattern: list report
@@ -2516,7 +2516,7 @@ Models: `common.agreement`, `industry.insurance.claim`; missing *reinsuranceTrea
 The agents who sell the carrier's policies: agency agreements and appointments by state, commission schedules,
 production and loss ratio by agency, contingent commissions, and appointment terminations filed with the state. Users:
 `insuranceCarrier`.
-- agencies and appointments by state — list report — has: `industry.publicSector.license.licenseList`
+- agencies and appointments by state — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - commission schedules — create and edit form — has: `universal.quantity.rateTable`
 - production and loss ratio by agency — analytical list — pattern: analytical list
 - contingent commissions — report — pattern: report
@@ -2528,8 +2528,8 @@ Models: `common.agreement`, `industry.publicSector.license`; missing *agencyAppo
 ### +statutoryFilings
 What the state insurance department asks for: the NAIC annual and quarterly statements, rate and form filings with their
 status, premium tax returns, the risk-based capital test, and market conduct exams. Users: `insuranceCarrier`.
-- statement and premium tax due dates — calendar — has: `industry.legal.filing.deadlineCalendar`
-- rate and form filings — kanban — has: `industry.publicSector.permit.permitBoard`
+- statement and premium tax due dates — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
+- rate and form filings — kanban — has: `universal.screen.recordBoard` over `industry.publicSector.permit.permitApplication`
 - premium tax by state — report — pattern: report
 - risk-based capital — report — pattern: report
 - market conduct exam requests — worklist — pattern: worklist
@@ -2543,7 +2543,7 @@ testing windows, findings with severity and evidence, the report, and retests th
 `cybersecurityFirm`.
 - scope, targets and exclusions — object page — pattern: object page
 - rules of engagement — document view — has: `common.agreement.signaturePanel`
-- testing windows — calendar — has: `common.event.eventCalendar`
+- testing windows — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - findings by severity — list report — pattern: list report
 - penetration test report — document view — has: `universal.docs.report`
 - retests and closed findings — worklist — pattern: worklist
@@ -2560,7 +2560,7 @@ deadlines by state and regulator. Users: `cybersecurityFirm`.
 - attack timeline — document view — has: `universal.provenance.historyTimeline`
 - evidence and chain of custody — list report — pattern: list report
 - indicators of compromise — list report — pattern: list report
-- breach notification deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
+- breach notification deadlines — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 
 Models: `business.subscription`, `universal.provenance`; missing *irRetainer*, *securityIncident*, *evidenceItem*
 (sensitive), *indicatorOfCompromise*, *breachNotice*.
@@ -2570,9 +2570,9 @@ Getting clients ready for an audit: the framework chosen (SOC 2, HIPAA, PCI DSS,
 controls, policies written for the client, the remediation roadmap, and fractional CISO meetings. Users:
 `cybersecurityFirm`.
 - gap assessment by control — checklist — pattern: checklist
-- client policy library — library — has: `common.document.library`
+- client policy library — library — has: `universal.screen.recordTable` over `common.document.document`
 - policy draft — document view — has: `common.document.editor`
-- remediation roadmap — gantt — has: `business.workEffort.gantt`
+- remediation roadmap — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - fractional CISO meetings — calendar — pattern: calendar
 
 Models: `common.document`, `business.workEffort`; missing *frameworkControl*, *gapFinding*, *remediationItem*.
@@ -2584,7 +2584,7 @@ checks and clearances, the incident on-call rotation, and testing tool licences.
 - CPE credits by analyst — report — pattern: report
 - incident on-call rotation — calendar — pattern: calendar
 - clearances and background checks — list report — pattern: list report
-- testing tool licences — list report — has: `common.asset.register`
+- testing tool licences — list report — has: `universal.screen.recordTable` over `common.asset.asset`
 
 Models: `business.humanResources`, `common.asset`; missing *securityCertification*, *cpeCredit*, *securityClearance*
 (sensitive), *onCallShift*.
@@ -2607,11 +2607,11 @@ Models: `common.place`, `common.document`; missing *siteAssessment*, *recordsSou
 Samples of soil, groundwater, air and building materials: sampling plans, borings and wells with their logs, field
 readings, samples sent to the lab under chain of custody, and results checked against screening levels. Users:
 `environmentalConsultancy`.
-- sampling locations — map — has: `common.place.placeMap`
+- sampling locations — map — has: `universal.screen.recordMap` over `common.place.place`
 - boring and well logs — object page — has: `science.earth.borehole.boreholeDetail`
 - field readings — transaction entry — pattern: transaction entry
 - chain of custody to the lab — document view — pattern: document view
-- results against screening levels — analytical list — has: `science.assay.resultsTable`
+- results against screening levels — analytical list — has: `universal.screen.recordTable` over `science.assay.well`
 
 Models: `science.sample`, `science.earth`, `science.assay`; missing *samplingPlan*, *screeningLevel*,
 *labChainOfCustody*.
@@ -2620,11 +2620,11 @@ Models: `science.sample`, `science.earth`, `science.assay`; missing *samplingPla
 Compliance work for clients' facilities: air, stormwater and wastewater permits with their conditions, monitoring and
 the reports due, SPCC and stormwater plans kept current, Tier II and TRI reports, and agency inspections with their
 findings. Users: `environmentalConsultancy`.
-- client permits and conditions — list report — has: `industry.publicSector.license.licenseList`
-- reports due by client — calendar — has: `industry.legal.filing.deadlineCalendar`
+- client permits and conditions — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- reports due by client — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - monitoring data — report — has: `science.earth.station.readingChart`
-- facility plans (SPCC, SWPPP) — library — has: `common.document.library`
-- agency inspection findings — list report — has: `industry.publicSector.inspection.violationList`
+- facility plans (SPCC, SWPPP) — library — has: `universal.screen.recordTable` over `common.document.document`
+- agency inspection findings — list report — has: `universal.screen.recordTable` over `industry.publicSector.inspection.violation`
 
 Models: `industry.publicSector.license`, `common.document`; missing *facilityPermit*, *permitCondition*,
 *monitoringReport*, *facilityPlan*.
@@ -2659,7 +2659,7 @@ invited and qualified, incentives paid with their tax forms, and do-not-contact 
 - panelists and profiles — list report — has: `common.party.directory`
 - study screener — create and edit form — has: `universal.collection.form`
 - recruits by study — worklist — pattern: worklist
-- incentives paid — list report — has: `business.payment.paymentsList`
+- incentives paid — list report — has: `universal.screen.recordTable` over `business.payment.payment`
 - consent and do-not-contact — list report — pattern: list report
 
 Models: `common.party`, `business.payment`; missing *panelist* (sensitive), *screener*, *studyRecruit*,
@@ -2668,7 +2668,7 @@ Models: `common.party`, `business.payment`; missing *panelist* (sensitive), *scr
 ### +focusGroups
 Qualitative work: focus groups and in-depth interviews at a facility or by video, the moderator guide, client viewers,
 recordings and transcripts, themes coded from them, and facility and recruiting costs. Users: `marketResearchFirm`.
-- sessions by facility and video — calendar — has: `common.event.eventCalendar`
+- sessions by facility and video — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - moderator guide — document view — has: `common.document.editor`
 - session recordings — document view — has: `common.media.player`
 - coded themes — list report — pattern: list report
@@ -2691,7 +2691,7 @@ Models: `common.document`; missing *topline*, *trackingWave*, *dataDelivery*.
 Orders from lenders and appraisal management companies: intake with fee and due date, assignment to an appraiser by area
 and licence, status updates the client sees, revision requests, and fees owed by each AMC. Users: `appraisalFirm`.
 - appraisal order intake — worklist — pattern: worklist
-- assignment by area and licence — map — has: `industry.realEstate.property.propertyMap`
+- assignment by area and licence — map — has: `universal.screen.recordMap` over `industry.realEstate.property.property`
 - orders by status — kanban — has: `universal.status.statusBoard`
 - revision requests — worklist — pattern: worklist
 - fees owed by client — report — has: `business.invoice.agingChart`
@@ -2714,7 +2714,7 @@ Models: `industry.realEstate.property`, `common.media`; missing *appraisalInspec
 Comparables and value: sales pulled from the MLS and public records, comparables on a map, the adjustment grid, the
 reconciliation of value, and the report delivered as the form and its data file. Users: `appraisalFirm`.
 - sales pulled from MLS and records — list report — has: `universal.collection.importExport`
-- comparables on a map — map — has: `industry.realEstate.listing.listingMap`
+- comparables on a map — map — has: `universal.screen.recordMap` over `industry.realEstate.listing.unitListing`
 - adjustment grid — transaction entry — pattern: transaction entry
 - reconciliation of value — create and edit form — pattern: create and edit form
 - appraisal report — document view — has: `universal.docs.report`
@@ -2725,11 +2725,11 @@ Models: `industry.realEstate.listing`, `industry.realEstate.property`; missing *
 ### +appraiserCompliance
 Licences and workfiles: appraiser licences and AMC panel approvals by state, CE hours and the USPAP update course,
 trainee supervision logs, the workfile kept five years, and E&O insurance. Users: `appraisalFirm`.
-- licences and panel approvals — list report — has: `industry.publicSector.license.licenseList`
-- licence renewals and CE — calendar — has: `industry.publicSector.license.renewalCalendar`
+- licences and panel approvals — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- licence renewals and CE — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - trainee supervision log — list report — pattern: list report
-- workfiles by report — library — has: `common.document.library`
-- E&O insurance — list report — has: `common.agreement.agreementsList`
+- workfiles by report — library — has: `universal.screen.recordTable` over `common.document.document`
+- E&O insurance — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 
 Models: `industry.publicSector.license`, `common.document`; missing *appraiserLicence*, *panelApproval*,
 *traineeLogEntry*, *workfile*.
@@ -2737,10 +2737,10 @@ Models: `industry.publicSector.license`, `common.document`; missing *appraiserLi
 ### +devSites
 Sites a developer pursues: sites under LOI and contract, due diligence with its deadlines, entitlements and zoning
 approvals with their conditions, and the go or no-go decision. Users: `realEstateDeveloper`.
-- sites on a map — map — has: `common.place.placeMap`
+- sites on a map — map — has: `universal.screen.recordMap` over `common.place.place`
 - site pipeline — kanban — has: `business.customerRelationship.pipelineBoard`
 - due diligence deadlines — checklist — pattern: checklist
-- entitlements and conditions — kanban — has: `industry.publicSector.permit.permitBoard`
+- entitlements and conditions — kanban — has: `universal.screen.recordBoard` over `industry.publicSector.permit.permitApplication`
 - go or no-go decisions — worklist — has: `universal.rule.approvalInbox`
 
 Models: `common.place`, `industry.publicSector.permit`; missing *devSite*, *sitePurchaseContract*, *diligenceDeadline*,
@@ -2754,7 +2754,7 @@ and uses, returns by scenario (IRR, equity multiple, yield on cost), and version
 - pro forma assumptions — create and edit form — pattern: create and edit form
 - sources and uses — report — pattern: report
 - returns by scenario — analytical list — pattern: analytical list
-- pro forma versions compared — document view — has: `common.document.compare`
+- pro forma versions compared — document view — has: `universal.screen.recordDetail` over `common.document.document`
 
 Models: `business.budget`; missing *proForma*, *sourcesAndUses*, *returnScenario*.
 
@@ -2777,8 +2777,8 @@ orders with their budget impact, the schedule to completion, and the certificate
 `realEstateDeveloper`.
 - contractor agreement and budget — object page — pattern: object page
 - pay applications to approve — worklist — has: `universal.rule.approvalInbox`
-- owner change orders — kanban — has: `industry.construction.changeOrder.changeOrderBoard`
-- schedule to completion — gantt — has: `business.workEffort.gantt`
+- owner change orders — kanban — has: `universal.screen.recordBoard` over `industry.construction.changeOrder.changeOrder`
+- schedule to completion — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - certificate of occupancy and closeout — checklist — pattern: checklist
 
 Models: `industry.construction.changeOrder`, `business.workEffort`; missing *ownerPayApp*, *ownerContingency*,
@@ -2789,7 +2789,7 @@ Leasing before and during construction: prospects and their LOIs, tenant improve
 commissions, the stacking plan, and the pre-leased share against the lender's requirement. Once a building is stabilised
 its leases move to `+commercialLeasing`. Users: `realEstateDeveloper`.
 - prospects and LOIs — kanban — has: `business.customerRelationship.pipelineBoard`
-- stacking plan — drawing — has: `common.place.floorPlan`
+- stacking plan — drawing — has: `universal.screen.recordCards` over `common.place.place`
 - tenant improvement allowances — list report — pattern: list report
 - broker commissions — list report — pattern: list report
 - pre-leased share against the loan — report — pattern: report
@@ -2800,7 +2800,7 @@ Models: `industry.realEstate.lease`, `common.place`; missing *leaseLoi*, *tiAllo
 Buying gold, silver and jewellery outright for scrap: the day's spot price and the shop's buy rate by karat and
 fineness, each buy weighed and tested with the seller's identity kept, items held for the state's waiting period, scrap
 lots sent to a refiner, and the refiner's assay and settlement against what was paid. Users: `pawnShop`, `jewelryStore`.
-- spot price and buy rates by karat — list report — has: `business.pricing.priceListGrid`
+- spot price and buy rates by karat — list report — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - buy offer by weight and karat — transaction entry — pattern: transaction entry
 - buys on hold for the waiting period — worklist — pattern: worklist
 - scrap lots to the refiner — list report — pattern: list report
@@ -2813,8 +2813,8 @@ Models: `business.inventory`, `business.payment`, `business.customerRelationship
 Lending under a state pawnbroker licence: the licence and bond renewed by location, the rate and fee caps of each state
 checked on every loan, covered borrowers checked under the Military Lending Act, the disclosures each loan prints, the
 annual report to the regulator, and examination findings with their answers. Users: `pawnShop`.
-- licences and bonds by location — list report — has: `industry.publicSector.license.licenseList`
-- renewal dates — calendar — has: `industry.publicSector.license.renewalCalendar`
+- licences and bonds by location — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- renewal dates — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - rate and fee caps by state — create and edit form — has: `universal.rule.decisionTableEditor`
 - military lending checks — worklist — pattern: worklist
 - loan disclosure — document view — has: `universal.docs.letter`
@@ -2829,11 +2829,11 @@ certificates opened, the dividend rate set by the board and posted each period, 
 accounts reported as unclaimed property, and members' disputes of electronic transfers worked to their deadlines.
 Users: `communityLender`.
 - member joining with identity check — wizard — has: `universal.composed.wizard`
-- share accounts by member — list report — has: `industry.finance.account.accountList`
-- certificate maturities — calendar — has: `common.event.eventCalendar`
+- share accounts by member — list report — has: `universal.screen.recordTable` over `industry.finance.account.account`
+- certificate maturities — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - dividend rates and posting — create and edit form — has: `universal.quantity.rateTable`
 - holds and stop payments — worklist — pattern: worklist
-- transfer disputes by deadline — worklist — has: `business.support.caseQueue`
+- transfer disputes by deadline — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - dormant accounts and unclaimed property — list report — pattern: list report
 
 Models: `industry.finance.account`, `industry.finance.transaction`, `common.party`; missing *membership*,
@@ -2846,7 +2846,7 @@ supervisory committee's audit, and policies due for yearly approval. Users: `com
 - call report by quarter — report — pattern: report
 - examination findings to resolve — task list — pattern: task list
 - HMDA register — list report — pattern: list report
-- board and committee meetings — calendar — has: `common.event.eventCalendar`
+- board and committee meetings — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - meeting minutes — document view — has: `common.document.editor`
 - policies due for approval — worklist — has: `universal.rule.approvalInbox`
 
@@ -2859,9 +2859,9 @@ identifiers, officers and directors, registered agents, annual reports and franc
 and written consents, and the minute book with each entity's charter and bylaws. Users: `holdingCompany`.
 - legal entities — list report — pattern: list report
 - entity page (officers, directors, agent, filings) — object page — pattern: object page
-- annual reports and franchise taxes due — calendar — has: `industry.legal.filing.deadlineCalendar`
+- annual reports and franchise taxes due — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - board meetings and written consents — worklist — has: `universal.rule.approvalInbox`
-- minute book — library — has: `common.document.library`
+- minute book — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.party` (enterpriseParty, partyRelationship), `common.document`, `industry.legal.filing`; missing
 *legalEntity*, *entityOfficer*, *registeredAgent*, *stateFiling*, *writtenConsent*.
@@ -2884,7 +2884,7 @@ Models: `business.accounting`, `common.party`, `common.agreement`; missing *enti
 The money between carriers: access charges billed to long-distance carriers by minute and facility, bills received from
 other carriers checked against the interconnection agreement, disputes in both directions, universal service support
 received, and 911 and other surcharges collected from subscribers and remitted. Users: `regionalCarrier`.
-- interconnection agreements — list report — has: `common.agreement.agreementsList`
+- interconnection agreements — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - access bills by carrier — list report — has: `business.invoice.invoicesList`
 - usage and minutes by carrier — analytical list — has: `business.subscription.usageChart`
 - bills received to verify — worklist — pattern: worklist
@@ -2924,8 +2924,8 @@ Models: `common.party`, `common.document`, `business.marketing`; missing *mediaC
 Looks after client sites once they are live: each site with its hosting, domain and certificate renewals, CMS and plugin
 updates applied, uptime and backups checked, hours used against the care plan, and the monthly care report sent to
 the client. Users: `webAgency`.
-- sites under care — list report — has: `common.asset.register`
-- domain and certificate renewals — calendar — has: `common.agreement.renewalCalendar`
+- sites under care — list report — has: `universal.screen.recordTable` over `common.asset.asset`
+- domain and certificate renewals — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 - updates to apply — worklist — pattern: worklist
 - uptime and backups — overview — has: `universal.status.statusBoard`
 - hours against the care plan — analytical list — has: `business.subscription.usageChart`
@@ -2951,7 +2951,7 @@ free trials and their conversion, upgrades and downgrades with proration, failed
 movements (new, expansion, contraction, churn) with the reasons customers give for leaving. Users: `softwareCompany`.
 - plans with seat and metered prices — create and edit form — has: `business.subscription.planComparison`
 - usage by account and meter — analytical list — has: `business.subscription.usageChart`
-- free trials and their conversion — report — has: `business.customerRelationship.funnelChart`
+- free trials and their conversion — report — has: `universal.screen.recordTotals` over `business.customerRelationship.pipelineStage`
 - failed card payments and dunning steps — worklist — pattern: worklist
 - MRR movements by month (new, expansion, contraction, churn) — analytical list — pattern: analytical list
 - cancellations with churn reasons — worklist — pattern: worklist
@@ -2965,10 +2965,10 @@ well pump, a second refrigerator), prices by state and home type, contracts sold
 closing and paid from escrow, seller coverage while the home is listed, renewals, and cancellations with prorated
 refunds. Users: `homeWarrantyCompany`.
 - plan tiers with covered items and optional coverage — master-detail — pattern: master-detail
-- plan prices by state, home type and service fee — create and edit form — has: `business.pricing.priceListGrid`
+- plan prices by state, home type and service fee — create and edit form — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - real estate closing orders awaiting escrow payment — worklist — pattern: worklist
-- warranty contracts in force — list report — has: `business.subscription.subscriptionsList`
-- renewals due and renewal offers — calendar — has: `common.agreement.renewalCalendar`
+- warranty contracts in force — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
+- renewals due and renewal offers — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 - cancellations with prorated refunds — worklist — pattern: worklist
 
 Models: `business.subscription`, `business.pricing`, `common.agreement`, `common.place`; missing *warrantyPlan*,
@@ -2981,9 +2981,9 @@ fee collected, the contractor sent, the diagnosis and the decision to repair, re
 back order, recalls within the workmanship period, and denials with their letters. Users: `homeWarrantyCompany`.
 - service request intake with the failed item — create and edit form — pattern: create and edit form
 - coverage check against plan limits and exclusions — object page — pattern: object page
-- open claims by stage — kanban — has: `industry.insurance.claim.claimBoard`
+- open claims by stage — kanban — has: `universal.screen.recordBoard` over `industry.insurance.claim.claim`
 - repair, replace or cash-out decisions above authority — worklist — has: `universal.rule.approvalInbox`
-- parts on back order and recalls — worklist — has: `business.support.caseQueue`
+- parts on back order and recalls — worklist — has: `universal.screen.recordTable` over `business.support.supportCase`
 - claim denial letters — document view — has: `universal.docs.letter`
 
 Models: `industry.insurance.claim`, `business.support`, `business.payment`; missing *serviceRequest*,
@@ -2994,8 +2994,8 @@ The contractor network that does the repairs: contractors by trade and service a
 insurance certificates, agreed rates and the repair amount a contractor may approve without calling, dispatch by zip
 code and trade, scorecards on first-visit fixes, recalls and homeowner surveys, contractor invoices checked against the
 authorization, and reimbursement to the homeowner when no network contractor is near. Users: `homeWarrantyCompany`.
-- network contractors by trade and service area — map — has: `common.place.placeMap`
-- contractor onboarding with licence and insurance — worklist — has: `industry.publicSector.license.licenseList`
+- network contractors by trade and service area — map — has: `universal.screen.recordMap` over `common.place.place`
+- contractor onboarding with licence and insurance — worklist — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
 - rates and authorization limits by trade — create and edit form — has: `universal.quantity.rateTable`
 - dispatch by zip code and trade — kanban — has: `business.shipment.dispatchBoard`
 - contractor scorecards (fixes, recalls, surveys) — analytical list — has: `business.procurement.supplierScorecard`
@@ -3010,11 +3010,11 @@ What the states ask of a home warranty company: the registration or licence in e
 reserve on unearned plan fees or the reimbursement insurance policy that backs the contracts, contract forms filed and
 approved by state, annual reports and fees, and consumer complaints a state department forwards with their response due
 dates. Users: `homeWarrantyCompany`.
-- registrations and licences by state — list report — has: `industry.publicSector.license.licenseList`
-- renewal and annual report due dates — calendar — has: `industry.publicSector.license.renewalCalendar`
+- registrations and licences by state — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- renewal and annual report due dates — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - unearned plan fee reserve by state — report — pattern: report
-- reimbursement insurance policy and certificates — library — has: `common.document.library`
-- contract form filings by state — kanban — has: `industry.publicSector.permit.permitBoard`
+- reimbursement insurance policy and certificates — library — has: `universal.screen.recordTable` over `common.document.document`
+- contract form filings by state — kanban — has: `universal.screen.recordBoard` over `industry.publicSector.permit.permitApplication`
 - state complaints and responses due — worklist — pattern: worklist
 
 Models: `industry.publicSector.license`, `common.agreement`, `business.accounting`; missing *providerRegistration*,
@@ -3026,9 +3026,9 @@ produced spots, CPM rate cards and flat sponsorships, insertion orders by campai
 their targeting and flight dates, baked-in reads tracked by episode, make-goods when a campaign under-delivers, and
 invoices on delivered impressions. Users: `podcastNetwork`.
 - avails by show, episode and position — analytical list — pattern: analytical list
-- CPM rate card and sponsorship packages — create and edit form — has: `business.pricing.priceListGrid`
+- CPM rate card and sponsorship packages — create and edit form — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - insertion orders by campaign — kanban — has: `business.order.ordersBoard`
-- campaign flights across shows — calendar — has: `business.marketing.campaignCalendar`
+- campaign flights across shows — calendar — has: `universal.screen.recordCalendar` over `business.marketing.campaign`
 - host-read scripts and advertiser approvals — worklist — has: `universal.rule.approvalInbox`
 - under-delivered campaigns and make-goods — worklist — pattern: worklist
 
@@ -3053,12 +3053,12 @@ Models: `common.media`, `business.marketing`; missing *episodeDownloads*, *downl
 The deals a network holds with its shows: agreements for owned, licensed and represented shows, revenue shares by income
 type, minimum guarantees and advances recouped from the host's share, exclusivity and ownership of the show, option and
 renewal dates, monthly host statements, and payouts with the payee's tax form. Users: `podcastNetwork`.
-- show deals by type (owned, licensed, represented) — list report — has: `common.agreement.agreementsList`
+- show deals by type (owned, licensed, represented) — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
 - deal terms with revenue shares and guarantee — object page — pattern: object page
 - advances and recoupment by show — report — pattern: report
 - monthly host statements — document view — has: `business.invoice.statement`
-- host payouts — list report — has: `business.payment.payoutSchedule`
-- option and renewal dates — calendar — has: `common.agreement.renewalCalendar`
+- host payouts — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
+- option and renewal dates — calendar — has: `universal.screen.recordCalendar` over `common.agreement.agreement`
 
 Models: `common.agreement`, `business.payment`, `common.party`; missing *showDeal*, *revenueShareRule*, *hostAdvance*,
 *hostStatement*, *payeeTaxForm* (sensitive).
@@ -3068,9 +3068,9 @@ The shows' feeds and release schedule: each show's RSS feed and hosting platform
 the network, episode metadata and show notes with sponsor disclosures, premium subscriber feeds (ad-free and bonus
 episodes) with their subscribers and platform payouts, and cross-promotion swaps between shows. Users: `podcastNetwork`.
 - feeds and hosting settings by show — list report — pattern: list report
-- release calendar across shows — calendar — has: `common.event.eventCalendar`
+- release calendar across shows — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - episode metadata and show notes with sponsor disclosures — create and edit form — pattern: create and edit form
-- premium feed subscribers — list report — has: `business.subscription.subscriptionsList`
+- premium feed subscribers — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
 - platform subscription payouts by show — report — pattern: report
 - cross-promotion swaps between shows — list report — pattern: list report
 
@@ -3081,9 +3081,9 @@ Models: `common.media`, `business.subscription`, `common.event`; missing *showFe
 Each notary's commission: the state, commission number and expiry, the surety bond and E&O policy, the official seal and
 electronic certificate, training and exam renewals, and the loan signing certification and background check that title
 companies ask for. Users: `notarySigningAgency`.
-- notary commissions by state with expiry — list report — has: `industry.publicSector.license.licenseList`
-- commission, bond and E&O renewals due — calendar — has: `industry.publicSector.license.renewalCalendar`
-- surety bond and E&O policy certificates — library — has: `common.document.library`
+- notary commissions by state with expiry — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- commission, bond and E&O renewals due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
+- surety bond and E&O policy certificates — library — has: `universal.screen.recordTable` over `common.document.document`
 - seal, stamp and electronic certificate by notary — list report — pattern: list report
 - signing agent certification and background check by notary — worklist — pattern: worklist
 
@@ -3111,11 +3111,11 @@ type and time, assignment to a notary near the borrower, the package downloaded 
 every page, scanbacks and courier tracking for the return, and the fee per signing with print and travel charges. Users:
 `notarySigningAgency`.
 - signing orders from title and escrow companies — kanban — has: `business.order.ordersBoard`
-- assign a notary near the borrower — map — has: `common.place.placeMap`
-- signing appointments by notary — calendar — has: `common.event.eventCalendar`
+- assign a notary near the borrower — map — has: `universal.screen.recordMap` over `common.place.place`
+- signing appointments by notary — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - page-by-page signing checklist for a loan package — checklist — pattern: checklist
 - scanbacks and courier tracking of returned packages — list report — has: `business.shipment.tracking`
-- signing fees, print and travel charges by client — create and edit form — has: `business.pricing.priceListGrid`
+- signing fees, print and travel charges by client — create and edit form — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 
 Models: `business.order`, `common.event`, `common.place`, `business.shipment`, `business.pricing`; missing
 *signingOrder*, *loanPackage*, *signingChecklist*, *scanback*, *signingFee*.
@@ -3138,11 +3138,11 @@ Models: `common.document`, `common.agreement`, `common.media`; missing *ronSessi
 The agency's notary network: notaries by coverage area and language, their availability, scorecards from title clients
 on errors, re-signs and on-time returns, re-signs by cause, and the contractors paid per signing with their tax forms.
 Users: `notarySigningAgency`.
-- notaries by coverage area and language — map — has: `common.place.placeMap`
+- notaries by coverage area and language — map — has: `universal.screen.recordMap` over `common.place.place`
 - notary availability this week — calendar — pattern: calendar
 - notary scorecards from title clients (errors, re-signs, on time) — analytical list — has: `business.procurement.supplierScorecard`
 - re-signs and errors by cause — worklist — pattern: worklist
-- notary pay per signing — list report — has: `business.payment.payoutSchedule`
+- notary pay per signing — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
 - contractor tax forms by notary — list report — pattern: list report
 
 Models: `common.party`, `business.payment`, `business.procurement`; missing *signingAgent*, *coverageArea*,
@@ -3153,7 +3153,7 @@ Taking the job: a law firm books a deposition, hearing or arbitration with the c
 link, start time and the services it needs (realtime, videographer, interpreter, rough draft, expedite); the firm
 assigns a reporter, books the conference room, confirms, and charges late cancellations. Users: `courtReportingFirm`.
 - deposition bookings with case caption and witness — list report — pattern: list report
-- jobs by reporter — calendar — has: `common.event.eventCalendar`
+- jobs by reporter — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
 - assign a reporter, videographer and interpreter — worklist — pattern: worklist
 - conference rooms and remote video links — calendar — has: `universal.screen.booking`
 - confirmations and late cancellations — worklist — pattern: worklist
@@ -3170,7 +3170,7 @@ Users: `courtReportingFirm`.
 - transcripts by stage (edit, scope, proof, certify) — kanban — pattern: kanban
 - read-and-sign and errata sheets — worklist — pattern: worklist
 - transcript orders for originals and copies by party — list report — pattern: list report
-- page rates and services by client — create and edit form — has: `business.pricing.priceListGrid`
+- page rates and services by client — create and edit form — has: `universal.screen.recordTable` over `business.pricing.priceComponent`
 - transcript invoices per page — list report — has: `business.invoice.invoicesList`
 
 Models: `common.document`, `business.invoice`, `business.pricing`; missing *transcript*, *transcriptOrder*,
@@ -3183,7 +3183,7 @@ the case repository of transcripts and exhibits the attorneys search. Users: `co
 - exhibits by deposition with marking number — list report — pattern: list report
 - exhibit scan with the transcript pages that cite it — document view — has: `common.document.reader`
 - confidential and attorneys' eyes only designations — worklist — pattern: worklist
-- case repository of transcripts and exhibits — library — has: `common.document.library`
+- case repository of transcripts and exhibits — library — has: `universal.screen.recordTable` over `common.document.document`
 - originals held and returned — checklist — pattern: checklist
 
 Models: `common.document`; missing *exhibit*, *exhibitCitation*, *confidentialityDesignation*, *caseRepository*.
@@ -3205,10 +3205,10 @@ The firm's reporters, most of them contractors: certifications (CSR, RPR, RMR, C
 continuing education credits, the notary commission some states require to swear witnesses, coverage areas and
 specialties (medical, technical, realtime), pay per page and appearance fee, and page counts and turnaround. Users:
 `courtReportingFirm`.
-- reporter certifications by state — list report — has: `industry.publicSector.license.licenseList`
-- certification renewals and CE credits due — calendar — has: `industry.publicSector.license.renewalCalendar`
-- reporters by coverage area and specialty — map — has: `common.place.placeMap`
-- reporter pay per page and appearance — list report — has: `business.payment.payoutSchedule`
+- reporter certifications by state — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- certification renewals and CE credits due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
+- reporters by coverage area and specialty — map — has: `universal.screen.recordMap` over `common.place.place`
+- reporter pay per page and appearance — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
 - page counts and turnaround by reporter — analytical list — pattern: analytical list
 
 Models: `industry.publicSector.license`, `personal.learning.certificate`, `business.payment`; missing
@@ -3218,11 +3218,11 @@ Models: `industry.publicSector.license`, `personal.learning.certificate`, `busin
 The case forms: each case with its beneficiary and petitioner, the forms it needs (I-130, I-485, I-765, I-129, I-140,
 N-400, I-589), the filing fees, the questions answered once and reused across forms, the signed packet, receipt numbers
 and case status from USCIS, biometrics and interview notices, and the decision. Users: `immigrationPractice`.
-- immigration cases by stage — kanban — has: `industry.legal.matter.matterBoard`
+- immigration cases by stage — kanban — has: `universal.screen.recordBoard` over `industry.legal.matter.matter`
 - the forms a case needs filled from one questionnaire — wizard — pattern: wizard
 - filing packet with fees and signatures — checklist — pattern: checklist
 - receipt numbers and USCIS case status — list report — pattern: list report
-- biometrics appointments, interviews and hearings — calendar — has: `industry.legal.filing.deadlineCalendar`
+- biometrics appointments, interviews and hearings — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - approvals and denials — list report — pattern: list report
 
 Models: `industry.legal.matter`, `industry.legal.filing`, `common.party`; missing *immigrationCase*, *beneficiary*
@@ -3235,8 +3235,8 @@ their own deadlines. Users: `immigrationPractice`.
 - RFEs and NOIDs by response deadline — worklist — pattern: worklist
 - evidence asked for and gathered — checklist — pattern: checklist
 - RFE response letter — document view — has: `universal.docs.letter`
-- motions and appeals with filing deadlines — list report — has: `industry.legal.filing.filingList`
-- response deadlines — calendar — has: `industry.legal.filing.deadlineCalendar`
+- motions and appeals with filing deadlines — list report — has: `universal.screen.recordTable` over `industry.legal.filing.filing`
+- response deadlines — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 
 Models: `industry.legal.filing`, `common.document`; missing *rfeNotice*, *evidenceItem*, *rfeResponse*,
 *immigrationAppeal*.
@@ -3250,7 +3250,7 @@ Act, and status expiry dates (I-94, the H-1B six-year limit, work permits) that 
 - visa bulletin by month — report — pattern: report
 - cases that became current this month — worklist — pattern: worklist
 - age-out dates for derivative children — worklist — pattern: worklist
-- status and work permit expiries — calendar — has: `industry.publicSector.license.renewalCalendar`
+- status and work permit expiries — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 
 Models: `industry.legal.matter`; missing *priorityDate*, *visaBulletin*, *visaCategory*, *ageOutDate* (sensitive),
 *statusExpiry* (sensitive).
@@ -3264,7 +3264,7 @@ that expire, and the client's history of addresses, jobs and trips reused on eve
 - documents awaiting review or translation — worklist — has: `universal.rule.approvalInbox`
 - addresses, employment and travel history — create and edit form — pattern: create and edit form
 - passports and documents that expire — calendar — pattern: calendar
-- case file — library — has: `common.document.library`
+- case file — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.document`, `common.party`, `common.media`; missing *immigrantDocument* (sensitive), *documentRequest*,
 *personalHistory* (sensitive), *translationRequest*.
@@ -3274,9 +3274,9 @@ Sponsoring workers for an employer: PERM labor certification with the prevailing
 LCAs for H-1B with their public access files, H-1B cap registrations, and each employer's sponsored workers with their
 status and extension dates. Users: `immigrationPractice`.
 - sponsored workers by employer with status and expiry — list report — has: `common.party.directory`
-- PERM steps (prevailing wage, recruitment, filing) — gantt — has: `business.workEffort.gantt`
+- PERM steps (prevailing wage, recruitment, filing) — gantt — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
 - recruitment ads and applicant results for PERM — list report — pattern: list report
-- LCA public access files — library — has: `common.document.library`
+- LCA public access files — library — has: `universal.screen.recordTable` over `common.document.document`
 - H-1B cap registrations — worklist — pattern: worklist
 
 Models: `common.party`, `business.workEffort`, `common.document`; missing *laborCertification*, *prevailingWage*,
@@ -3285,11 +3285,11 @@ Models: `common.party`, `business.workEffort`, `common.document`; missing *labor
 ### +dronePilots
 The remote pilots: Part 107 certificate number, recurrent training due every 24 months, the aircraft each is current on,
 flight hours, assignments to jobs, and pay per job for contract pilots. Users: `droneServices`.
-- remote pilots with Part 107 certificates — list report — has: `industry.publicSector.license.licenseList`
-- recurrent training due — calendar — has: `industry.publicSector.license.renewalCalendar`
+- remote pilots with Part 107 certificates — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- recurrent training due — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - flight hours and currency by aircraft type — analytical list — pattern: analytical list
 - pilot assignments to jobs — calendar — pattern: calendar
-- contract pilot pay per job — list report — has: `business.payment.payoutSchedule`
+- contract pilot pay per job — list report — has: `universal.screen.recordTotals` over `business.payment.payout`
 
 Models: `industry.publicSector.license`, `personal.learning.certificate`, `business.payment`; missing *remotePilot*,
 *part107Certificate*, *pilotCurrency*.
@@ -3300,9 +3300,9 @@ people, over moving vehicles, beyond visual line of sight) with their conditions
 date, landowner and site permissions, and the insurance certificates clients ask for. Users: `droneServices`.
 - airspace over a job site with TFRs and NOTAMs — map — has: `universal.composed.airspaceCheck`
 - LAANC and DroneZone authorisations by job — list report — pattern: list report
-- Part 107 waivers with conditions and expiry — list report — has: `industry.publicSector.permit.applicationList`
+- Part 107 waivers with conditions and expiry — list report — has: `universal.screen.recordTable` over `industry.publicSector.permit.permitApplication`
 - landowner and site permissions — worklist — pattern: worklist
-- insurance certificates for clients — library — has: `common.document.library`
+- insurance certificates for clients — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.place`, `industry.publicSector.permit`, `common.document`; missing *airspaceAuthorization*,
 *part107Waiver*, *sitePermission*, *insuranceCertificate*.
@@ -3313,8 +3313,8 @@ incidents and the accidents reported to the FAA within 10 days, and the aircraft
 Remote ID, cycles and maintenance. Users: `droneServices`.
 - preflight checklist at the site — mobile task — pattern: mobile task
 - flight log by pilot, aircraft and site — list report — pattern: list report
-- aircraft with FAA registration and Remote ID — list report — has: `common.asset.register`
-- battery cycles and aircraft maintenance — list report — has: `common.asset.assetHistory`
+- aircraft with FAA registration and Remote ID — list report — has: `universal.screen.recordTable` over `common.asset.asset`
+- battery cycles and aircraft maintenance — list report — has: `universal.screen.recordTable` over `common.asset.assetEvent`
 - incidents and FAA accident reports — worklist — pattern: worklist
 
 Models: `common.asset`, `common.place`; missing *flightLog*, *droneAircraft*, *droneBattery*, *preflightCheck*,
@@ -3324,12 +3324,12 @@ Models: `common.asset`, `common.place`; missing *flightLog*, *droneAircraft*, *d
 Mapping and survey jobs: the mission plan with the area, altitude, overlap and ground sample distance, ground control
 points and checkpoints with their surveyed coordinates, processing into orthomosaics, point clouds and surface models,
 the accuracy report, stockpile volumes by date, and the deliverables shared with the client. Users: `droneServices`.
-- mission plan over the area with altitude and overlap — map — has: `universal.composed.droneMission`
-- ground control points and checkpoints — map — has: `common.place.placeMap`
+- mission plan over the area with altitude and overlap — map — has: `universal.composed.routeLine`
+- ground control points and checkpoints — map — has: `universal.screen.recordMap` over `common.place.place`
 - processing jobs by stage — kanban — pattern: kanban
 - accuracy report against checkpoints — report — has: `universal.docs.report`
 - stockpile volumes by date — analytical list — pattern: analytical list
-- deliverables shared with the client — library — has: `common.document.library`
+- deliverables shared with the client — library — has: `universal.screen.recordTable` over `common.document.document`
 
 Models: `common.place`, `common.media`, `common.document`; missing *missionPlan*, *groundControlPoint*, *processingJob*,
 *mapDeliverable*, *stockpileVolume*.
@@ -3339,7 +3339,7 @@ Inspection and media jobs: roofs, towers, solar farms, bridges and wind turbines
 thermal images tagged to each component, findings by severity, the report to the client, findings compared with the last
 inspection, and real estate and media shoots delivered as galleries. Users: `droneServices`.
 - inspection jobs by client and asset — list report — pattern: list report
-- photos and thermal images by component — gallery — has: `common.media.gallery`
+- photos and thermal images by component — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 - findings by severity — worklist — pattern: worklist
 - inspection report to the client — document view — has: `universal.docs.report`
 - findings compared with the last inspection — report — pattern: report
@@ -3355,7 +3355,7 @@ fee. Users: `ipLawFirm`.
 - invention disclosures from clients — worklist — pattern: worklist
 - patent applications by status — list report — pattern: list report
 - patent family with priority claims and continuations — hierarchy view — has: `universal.hierarchy.tree`
-- office action response with claim amendments — document view — has: `common.document.compare`
+- office action response with claim amendments — document view — has: `universal.screen.recordDetail` over `common.document.document`
 - information disclosure statements and cited references — list report — pattern: list report
 - allowances and issue fees due — worklist — pattern: worklist
 
@@ -3369,9 +3369,9 @@ watch notices of confusing marks. Users: `ipLawFirm`.
 - marks by client, class and country — list report — pattern: list report
 - clearance search results — report — pattern: report
 - trademark applications by stage — kanban — pattern: kanban
-- section 8 and 9 declarations and renewals — calendar — has: `industry.publicSector.license.renewalCalendar`
+- section 8 and 9 declarations and renewals — calendar — has: `universal.screen.recordCalendar` over `industry.publicSector.license.licenseRenewal`
 - watch notices and oppositions — worklist — pattern: worklist
-- specimens of use — gallery — has: `common.media.gallery`
+- specimens of use — gallery — has: `universal.screen.recordCards` over `common.media.mediaItem`
 
 Models: `industry.legal.matter`, `common.media`; missing *trademarkApplication*, *trademarkRegistration*,
 *goodsServicesClass*, *watchNotice*, *opposition*, *useSpecimen*.
@@ -3382,7 +3382,7 @@ fees, statutory bars, PCT 30-month dates, appeals), entered from the notice and 
 to the attorney, and the docket report each client gets. Users: `ipLawFirm`.
 - deadlines from an office paper with extensions — wizard — pattern: wizard
 - IP docket by attorney and due date — list report — has: `industry.legal.filing.docket`
-- IP deadline calendar — calendar — has: `industry.legal.filing.deadlineCalendar`
+- IP deadline calendar — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
 - docket entries awaiting a second check — worklist — has: `universal.rule.approvalInbox`
 - docket report by client — report — has: `universal.docs.report`
 
@@ -3395,7 +3395,7 @@ the fees billed back to the client. Users: `ipLawFirm`.
 - maintenance fees and annuities due — calendar — pattern: calendar
 - client instructions to pay or abandon — worklist — has: `universal.rule.approvalInbox`
 - fee schedule by office and entity size — create and edit form — has: `universal.quantity.rateTable`
-- payments made with office receipts — list report — has: `business.payment.paymentsList`
+- payments made with office receipts — list report — has: `universal.screen.recordTable` over `business.payment.payment`
 - lapsed and abandoned rights — list report — pattern: list report
 
 Models: `business.payment`, `industry.legal.filing`; missing *maintenanceFee*, *annuity*, *payInstruction*,
@@ -3491,7 +3491,7 @@ Sites on the map, lot rent, submetered water billed to each site and home sales.
 Users: manufacturedHomeCommunity.
 
 Screens:
-- sites on the map — map view — has: `universal.composed.spotMap`
+- sites on the map — map view — has: `universal.composed.slotBoard`
 - lot rent — list report — pattern: list report
 - submetered utility billing — transaction entry — pattern: transaction entry
 - home sales — list report — pattern: list report
@@ -3562,7 +3562,7 @@ Print jobs ganged on a roll and media use.
 Users: wideFormatPrinter.
 
 Screens:
-- jobs ganged on a roll — document view — has: `universal.composed.rollGang`
+- jobs ganged on a roll — document view — has: `universal.composed.nestingSheet`
 - media use — analytical list — pattern: analytical list
 
 Models: uses `business.order`; missing `printJob`, `mediaRoll`.
@@ -3705,7 +3705,7 @@ Users: mysteryShopper.
 Screens:
 - scored shop form — mobile task — pattern: mobile task
 - scores by location — analytical list — pattern: analytical list
-- shops assigned — map view — has: `universal.composed.driverRoute`
+- shops assigned — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.marketing`; missing `shop`, `score`.
 
@@ -3915,7 +3915,7 @@ Users: partyRental.
 
 Screens:
 - pull sheet — checklist — pattern: checklist
-- deliveries — map view — has: `universal.composed.driverRoute`
+- deliveries — map view — has: `universal.composed.routeLine`
 
 Models: uses `business.order`; missing `order`, `pull`.
 
@@ -4210,7 +4210,7 @@ A renter's tour route of properties and referral fees owed.
 Users: aptLocator.
 
 Screens:
-- tour route — map view — has: `universal.composed.stopRouteMap`
+- tour route — map view — has: `universal.composed.routeLine`
 - referral fees — list report — pattern: list report
 
 Models: uses `industry.realEstate.property`; missing `tour`, `referral`.
@@ -4231,7 +4231,7 @@ Users: trailerRental.
 
 Screens:
 - hitch check — checklist — pattern: checklist
-- trailer yard — map view — has: `universal.composed.trailerYard`
+- trailer yard — map view — has: `universal.composed.slotBoard`
 
 Models: uses `common.asset`; missing `hitch`, `yard`.
 
@@ -4290,8 +4290,8 @@ Borings located on the site and the log of each.
 Users: geotechLab.
 
 Screens:
-- boring plan — document view — has: `universal.composed.boringPlan`
-- boring log — document view — has: `universal.composed.boringLog`
+- boring plan — document view — has: `universal.composed.siteMarks`
+- boring log — document view — has: `universal.composed.depthLog`
 
 Models: uses `common.place`; missing `boring`.
 
@@ -4471,7 +4471,7 @@ Soundings of a channel by depth.
 Users: hydrographicSurvey.
 
 Screens:
-- soundings map — map view — has: `universal.composed.soundingsMap`
+- soundings map — map view — has: `universal.composed.siteMarks`
 
 Models: uses `common.place`; missing `sounding`.
 
@@ -4581,7 +4581,7 @@ The flood zone of a parcel on the map and its certificate.
 Users: floodZoneDetermination.
 
 Screens:
-- flood map — map view — has: `universal.composed.floodZoneMap`
+- flood map — map view — has: `universal.composed.siteMarks`
 - flood certificate — document view — pattern: document view
 
 Models: uses `common.document`; missing `zone`, `cert`.
@@ -4665,7 +4665,7 @@ Trees on a site with their species and condition.
 Users: arboristConsultant.
 
 Screens:
-- tree survey — map view — has: `universal.composed.treeSurvey`
+- tree survey — map view — has: `universal.composed.siteMarks`
 
 Models: uses `common.document`; missing `tree`.
 
@@ -4692,7 +4692,7 @@ The component sheet of a game and the print run by factory stage.
 Users: boardGamePublisher.
 
 Screens:
-- component sheet — document view — has: `universal.composed.gameComponentSheet`
+- component sheet — document view — has: `universal.composed.nestingSheet`
 - print run — kanban — pattern: kanban
 
 Models: uses `business.product`; missing `component`, `print`, `run`.
@@ -4751,7 +4751,7 @@ Spaces on the lot by length and the gate log.
 Users: rvStorage.
 
 Screens:
-- space map — map view — has: `universal.composed.spotMap`
+- space map — map view — has: `universal.composed.slotBoard`
 - gate log — list report — pattern: list report
 
 Models: uses `common.place`; missing `space`, `gate`.
@@ -4781,7 +4781,7 @@ A tract with its stands and boundaries and the leases by season.
 Users: huntingLeaseBroker.
 
 Screens:
-- tract map — map view — has: `universal.composed.huntingTractMap`
+- tract map — map view — has: `universal.composed.siteMarks`
 - season leases — list report — pattern: list report
 
 Models: uses `common.place`; missing `tract`, `lease`.
@@ -4831,7 +4831,7 @@ Sample plots and the flagged boundary on a parcel and each plot's data form.
 Users: wetlandConsultant.
 
 Screens:
-- delineation map — map view — has: `universal.composed.delineationMap`
+- delineation map — map view — has: `universal.composed.siteMarks`
 - plot data form — create and edit form — pattern: create and edit form
 
 Models: uses `common.compliance`; missing `plot`, `boundary`.
@@ -4880,7 +4880,7 @@ The day's house calls on a map and the visit record.
 Users: mobileVet.
 
 Screens:
-- house call route — map view — has: `universal.composed.stopRouteMap`
+- house call route — map view — has: `universal.composed.routeLine`
 - visit record — create and edit form — pattern: create and edit form
 
 Models: uses `business.appointment`; missing `route`, `visit`.
@@ -4911,7 +4911,7 @@ Users: foleyStudio.
 
 Screens:
 - cue sheet — list report — pattern: list report
-- stage pits — document view — has: `universal.composed.foleyPits`
+- stage pits — document view — has: `universal.composed.slotBoard`
 
 Models: uses `business.work`; missing `cue`, `pit`.
 
@@ -5001,7 +5001,7 @@ Users: towerLeaseAdvisor.
 
 Screens:
 - rent ladder — analytical list — pattern: analytical list
-- lease sites — map view — has: `universal.composed.leasedTowerSites`
+- lease sites — map view — has: `universal.composed.siteMarks`
 
 Models: uses `common.asset`; missing `rent`, `site`.
 
@@ -5010,7 +5010,7 @@ A row of T-hangars by tenant and the waitlist.
 Users: hangarRental.
 
 Screens:
-- hangar row — document view — has: `universal.composed.hangarRow`
+- hangar row — document view — has: `universal.composed.slotBoard`
 - waitlist — list report — pattern: list report
 
 Models: uses `common.place`; missing `hangar`, `waitlist`.
@@ -5060,7 +5060,7 @@ The flight grid over a site with overlap and the deliverables per job.
 Users: aerialMapping.
 
 Screens:
-- flight grid — document view — has: `universal.composed.droneMission`
+- flight grid — document view — has: `universal.composed.routeLine`
 - deliverables — list report — pattern: list report
 
 Models: uses `business.project`; missing `flight`, `grid`, `deliverable`.
@@ -5161,7 +5161,7 @@ Users: gemLab.
 
 Screens:
 - intake — worklist — pattern: worklist
-- grading report — document view — has: `universal.composed.gemGradingReport`
+- grading report — document view — has: `universal.composed.paperForm`
 
 Models: uses `business.work`; missing `stone`, `report`.
 
@@ -5330,7 +5330,7 @@ The cash load route and each machine's balance and surcharge take.
 Users: atmOperator.
 
 Screens:
-- load route — map view — has: `universal.composed.stopRouteMap`
+- load route — map view — has: `universal.composed.routeLine`
 - machine balances — analytical list — pattern: analytical list
 
 Models: uses `common.asset`; missing `machine`, `cash`, `load`.
@@ -5480,7 +5480,7 @@ The tour route with its stops and the scripts by stage.
 Users: audioTourProducer.
 
 Screens:
-- tour route — document view — has: `universal.composed.houseTourRoute`
+- tour route — document view — has: `universal.composed.routeLine`
 - scripts — kanban — pattern: kanban
 
 Models: uses `business.project`; missing `stop`, `script`.
@@ -5540,7 +5540,7 @@ Each campaign's route through town and the campaigns booked.
 Users: mobileBillboard.
 
 Screens:
-- campaign route — map view — has: `universal.composed.stopRouteMap`
+- campaign route — map view — has: `universal.composed.routeLine`
 - campaigns — list report — pattern: list report
 
 Models: uses `business.order`; missing `campaign`, `route`.
@@ -5740,7 +5740,7 @@ Parcels along the project and the offers to each owner.
 Users: rightOfWayAgent.
 
 Screens:
-- parcels — map view — has: `universal.composed.parcelMap`
+- parcels — map view — has: `universal.composed.siteMarks`
 - offers — worklist — pattern: worklist
 
 Models: uses `common.agreement`; missing `parcel`, `offer`.
@@ -5810,7 +5810,7 @@ The bank's parcels and the credits sold to developers.
 Users: wetlandBanker.
 
 Screens:
-- parcels — map view — has: `universal.composed.parcelMap`
+- parcels — map view — has: `universal.composed.siteMarks`
 - credit sales — list report — pattern: list report
 
 Models: uses `common.agreement`; missing `parcel`, `credit`, `sale`.
@@ -6070,7 +6070,7 @@ Client fields on the farm map and the prescriptions written.
 Users: precisionAg.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - prescriptions — list report — pattern: list report
 
 Models: uses `common.place`; missing `field`, `map`.
@@ -6080,7 +6080,7 @@ Client fields by crop and the scouting reports.
 Users: cropConsultant.
 
 Screens:
-- fields — map view — has: `universal.composed.blockMap`
+- fields — map view — has: `universal.composed.slotBoard`
 - scouting — transaction entry — pattern: transaction entry
 
 Models: uses `common.place`; missing `field`, `scouting`.
@@ -6090,7 +6090,7 @@ Farms managed with their blocks and the cash rent leases.
 Users: farmManager.
 
 Screens:
-- blocks — map view — has: `universal.composed.blockMap`
+- blocks — map view — has: `universal.composed.slotBoard`
 - leases — list report — pattern: list report
 
 Models: uses `common.agreement`; missing `farm`, `lease`.
@@ -6100,7 +6100,7 @@ Parcels with their acres and values and the appraisals ordered.
 Users: farmAppraiser.
 
 Screens:
-- parcels — map view — has: `universal.composed.parcelMap`
+- parcels — map view — has: `universal.composed.siteMarks`
 - appraisals — worklist — pattern: worklist
 
 Models: uses `common.document`; missing `parcel`, `appraisal`.
@@ -6180,7 +6180,7 @@ Vacant parcels on the map by status and the sales to buyers.
 Users: landBank.
 
 Screens:
-- parcels — map view — has: `universal.composed.parcelMap`
+- parcels — map view — has: `universal.composed.siteMarks`
 - sales — worklist — pattern: worklist
 
 Models: uses `common.place`; missing `parcel`, `sale`.
@@ -6190,7 +6190,7 @@ Parcels in the district and each project's schedule.
 Users: redevelopmentAgency.
 
 Screens:
-- parcels — map view — has: `universal.composed.parcelMap`
+- parcels — map view — has: `universal.composed.siteMarks`
 - schedule — document view — has: `universal.composed.ganttChart`
 
 Models: uses `business.project`; missing `project`, `parcel`.
@@ -6250,7 +6250,7 @@ Store visits on each rep's route and the shelf tasks done.
 Users: merchandiser.
 
 Screens:
-- route — map view — has: `universal.composed.stopRouteMap`
+- route — map view — has: `universal.composed.routeLine`
 - tasks — checklist — pattern: checklist
 
 Models: uses `business.workEffort`; missing `store`, `visit`, `task`.
@@ -7300,7 +7300,7 @@ Tracts on the parcel map and the leases by stage.
 Users: landman.
 
 Screens:
-- tracts — document view — has: `universal.composed.parcelMap`
+- tracts — document view — has: `universal.composed.siteMarks`
 - leases — kanban — pattern: kanban
 
 Models: uses `common.agreement`; missing `tract`, `lease`.
