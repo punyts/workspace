@@ -121,7 +121,7 @@ test.describe('The editor', () => {
         await editor.ask('Select me');
         await editor.closeLibrary();
         await editor.button('Select a part of the app (S)').click();
-        for (const tab of ['Properties', 'State']) await expect(editor.editor.getByRole('tab', { name: tab })).toBeVisible();
+        for (const tab of ['Properties', 'Style', 'Events', 'Data']) await expect(editor.editor.getByRole('tab', { name: tab })).toBeVisible();
         // The library is a panel of its own now, not a tab of the inspector
         await expect(editor.editor.getByRole('tab', { name: 'Add' })).toHaveCount(0);
         const text = editor.app.getByText('Select me');

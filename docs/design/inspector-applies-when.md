@@ -1,4 +1,4 @@
-# The inspector shows the node's state and what applies to it
+# The inspector says what applies to a node and what its events write
 
 Status: built (2026-12-18).
 
@@ -38,33 +38,24 @@ header), `_toggleLabel` (a collapsible panel's button), `collapsed` and `dashed`
 
 ## Design
 
-### The node's state first: `"state": true`
+### The node's state: `writtenOn`
 
 What a person inspecting a node wants first is the state the component holds: whether a drawer is open, which tab is
 active, what a field's value is, which rows are selected. These are the properties the component writes back as it is
-used, and the ones its commands change: a modal's `open` (commands `open`, `close`, `toggle`), a disclosure's and a
-popover's `open`, a collapsible panel's `collapsed`, tabs' and a nav's `active`, every field's `value`, a table's and
-a list's `selected`, a split pane's `split`, a viewport's offset and zoom, a calendar's `date` and `view`. Nothing marks
-them today: a component's `commands` and `events` are names, and `exposed` marks only the 67 read-only outputs other
-nodes link to by reference (`list.current`, `document.count`).
+used. Each names the events it is written on, `"writtenOn": ["open", "close"]`, which the Events tab of the inspector
+shows under the events (`docs/design/inspector-tabs.md`). A state property takes `appliesWhen` like any other: a
+panel's `collapsed` is state only while it is collapsible.
 
-A property the component holds as its state is marked `"state": true`. The Properties tab opens with a **State**
-group holding, in order, the node's state properties as controls (a switch for `open`, a choice of the children for
-`active`, the field's own kind for `value`) and its exposed outputs as read-only lines. A state property takes
-`appliesWhen` like any other: a panel's `collapsed` is state only while it is collapsible, so a panel used as a body
-has no State group at all.
+The values show and change the app as it runs on the board, not the document: opening the drawer from them opens it on
+the board, as a press on its trigger would, and nothing is saved. A line under a control whose live value differs from
+the node's own setting offers "Start like this", which writes the live value into the node as its starting value. The
+inspector reads the live values from the app on the board, which it already holds in the page; no route is added.
 
-The State group shows and changes the app as it runs on the board, not the document: opening the drawer from it opens
-it on the board, as a press on its trigger would, and nothing is saved. A line under a control whose live value differs
-from the node's own setting offers "Start like this", which writes the live value into the node as its starting value.
-The group reads the live values from the app on the board, which the inspector already holds in the page; no route is
-added.
-
-The groups are then: State, Text, Settings, Options, Look, Motion, Wording. State and Text start open.
+The Properties tab's groups are Text, Settings, Options, Look, Motion, Wording. Text starts open.
 
 ### Conditions and markers
 
-Five more keys of a property shape (`appliesWhen`, `state`, `part`, `wording`, `written`), read by `PROPERTY_KEYS` (`stateui-app/src/core/shape/table.ts`) and checked by
+Five more keys of a property shape (`appliesWhen`, `writtenOn`, `part`, `wording`, `written`), read by `PROPERTY_KEYS` (`stateui-app/src/core/shape/table.ts`) and checked by
 the component build, and one condition grammar.
 
 ### A condition
@@ -125,7 +116,7 @@ while building.
 
 ### The agent
 
-`ui_component_get` lists `state`, `appliesWhen`, `part`, `wording` and `written` with each property, and its description says
+`ui_component_get` lists `writtenOn`, `appliesWhen`, `part`, `wording` and `written` with each property, and its description says
 to set a property only where its condition holds. `ui_validate` warns with `SUI-STATE-UNUSED` when a
 node sets a property to other than its default where its condition does not hold (a warning: the document is still
 valid). A value equal to the default is not counted, since a node merged with its component holds every property.
@@ -145,8 +136,8 @@ valid). A value equal to the default is not counted, since a node merged with it
   (`docs/design/editor-browser-first.md`).
 - Translations: the notes and the Add menu's words are in en, de, fr and es (the editor's texts in magnetic, the
   property inspector's locales).
-- `state` only on a property a node may set (not `runtime`, not `written`).
-- The State group writes the running app, never the document; only "Start like this" writes the node.
+- `writtenOn` names events of the component and only on a property a node may set (not `runtime`, not `written`).
+- The values the events write change the running app, never the document; only "Start like this" writes the node.
 - Splitting `panel` into a layout box and a section or card is a separate decision, not part of this.
 
 ## As built
@@ -154,10 +145,10 @@ valid). A value equal to the default is not counted, since a node merged with it
 - stateui-app: `src/core/shape/condition.ts` (the grammar, `propertyApplies`, `waitsFor`, `LINKED`, `filled`), exported
   from `/core` and `/document`; `src/core/shape/types.ts` and `table.ts` (the five keys, each `appliesWhen` checked
   for a named property, its type and values, and cycles; the markers' combinations checked); `validate.ts` and
-  `errors/catalog.ts` (`SUI-STATE-UNUSED`); `document/inspectorGroups.ts` (State first, Wording last). The core
+  `errors/catalog.ts` (`SUI-STATE-UNUSED`); `document/inspectorGroups.ts` (Wording last). The core
   runtime gate is 267 400 bytes gzipped. Tests: `src/core/shape/condition.test.ts`.
-- stateui-components: `src/shared/inspector/fields.ts` (the State group from `live`, "Start like this", the waits
-  note, the Add menu, `written` as a line; State and Text open); the property-inspector controller raises `state` for
+- stateui-components: `src/shared/inspector/fields.ts` (the values events write, from `live`, "Start like this", the
+  waits note, the Add menu, `written` as a line); the property-inspector controller raises `state` for
   a live field and writes the node on "Start like this"; its `live` property, words and locales. Markers in about 95
   components and the `interaction`, `interaction3d`, `paint`, `transform` and `strip` partials. `panel.view.html`
   sets `aria-label` only with a landmark. Tests: `src/shared/inspector/fields.test.ts`, `test/graphics.test.ts`.
@@ -169,7 +160,7 @@ valid). A value equal to the default is not counted, since a node merged with it
 
 ## Decisions
 
-- The State group changes the app running on the board, not the document; "Start like this" writes a starting value
+- The values events write change the app running on the board, not the document; "Start like this" writes a starting value
   (owner, 2026-12-18: "Running app").
 - Fix with conditions in the component definitions rather than splitting components (owner, 2026-12-18: "Design the
   fix", on the proposal to say when a property applies first and decide on splitting panel later).
