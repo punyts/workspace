@@ -480,6 +480,24 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | bikeFitStudio | Bike fit studio | 611620 | soleProprietor smallBusiness | FIN BOOK +bikeFits | `industry.hospitality.reservation` | rider, fit | P0 | not looked up | 3 |
 | debrisMonitoring | Disaster debris monitoring firm | 541620 | smallBusiness | FIN DOCS +debrisLoads | `common.compliance`, `business.workEffort` | load, ticket | P1 | not looked up | 3 |
 | disasterRecoveryConsultant | Disaster recovery grants consultancy | 541611 | smallBusiness | FIN CRM DOCS +recoveryProjects | `business.project`, `common.compliance` | project, worksheet | P1 | not looked up | 3 |
+| wildlifeControl | Nuisance wildlife control | 561710 | smallBusiness | FIN CRM WORK +wildlifeTraps | `business.workEffort` | trap, exclusion | P1 | not looked up | 3 |
+| travelVaccineClinic | Travel vaccine clinic | 621111 | smallBusiness | FIN BOOK DOCS +travelShots | `industry.healthcare.encounter`, `personal.health` | destination, certificate | P0 | not looked up | 3 |
+| palliativeCare | Palliative care practice | 621111 | smallBusiness | FIN BOOK DOCS +palliativePlans | `industry.healthcare.carePlan`, `industry.healthcare.encounter` | goals conversation | P1 | not looked up | 3 |
+| medicalAlertMonitoring | Medical alert monitoring | 561621 | smallBusiness | FIN SUBS DESK +alertEvents | `business.subscription`, `common.asset` | device, alarm event | P1 | not looked up | 3 |
+| vetReferenceLab | Veterinary reference lab | 541940 | smallBusiness | FIN DOCS +vetAccessions | `personal.pets` | accession, panel | P1 | not looked up | 3 |
+| rowSpraying | Right-of-way spraying contractor | 561730 | smallBusiness | FIN WORK DOCS +rowSpraying | `business.workEffort`, `common.compliance` | mile, spray record | P1 | not looked up | 3 |
+| methLabCleanup | Meth lab cleanup | 562910 | smallBusiness | FIN WORK DOCS +methCleanups | `business.workEffort`, `common.compliance` | sample, clearance | P2 | not looked up | 3 |
+| documentDrying | Document drying service | 561990 | smallBusiness | FIN WORK DOCS +dryingBoxes | `business.workEffort` | box, freeze-dry cycle | P1 | not looked up | 3 |
+| seminary | Seminary | 611310 | nonProfit | FIN BOOK DOCS +seminaryTerms | `industry.education.course`, `industry.education.grade` | field placement | P0 | not looked up | 3 |
+| uvDisinfection | UV disinfection service | 561720 | smallBusiness | FIN SUBS WORK +uvCycles | `business.workEffort` | room, cycle | P0 | not looked up | 3 |
+| biosafetyCertifier | Biosafety cabinet certifier | 541380 | smallBusiness | FIN WORK DOCS +cabinetTests | `common.asset` | cabinet, airflow test | P1 | not looked up | 3 |
+| vivariumOperator | Vivarium operator | 541715 | smallBusiness | FIN DOCS +vivariumCages | `common.compliance` | cage, protocol | P2 | not looked up | 3 |
+| dosimetryBadges | Dosimetry badge service | 541380 | smallBusiness | FIN SUBS DOCS +doseBadges | `business.subscription` | badge, dose reading | P1 | not looked up | 3 |
+| perfusionService | Perfusion service | 621999 | smallBusiness | FIN DOCS +perfusionCases | `industry.healthcare.encounter` | case, pump record | P1 | not looked up | 3 |
+| catalyticRecycler | Catalytic converter recycler | 423930 | smallBusiness | FIN INV DOCS +converterLots | `business.order` | converter, assay lot | P1 | not looked up | 3 |
+| giftedProgram | Gifted enrichment program | 611710 | nonProfit | FIN BOOK +giftedClusters | `industry.education.course`, `industry.education.enrolment` | testing, cluster | P0 | not looked up | 3 |
+| gleaningNetwork | Gleaning network | 624210 | nonProfit | FIN PEOPLE +gleans | `common.event` | glean, pounds | P0 | not looked up | 3 |
+| timebank | Timebank | 813319 | nonProfit | FIN PEOPLE +timeCredits | `common.membership` | hour credit, request | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -7225,6 +7243,186 @@ Screens:
 - reimbursements — list report — pattern: list report
 
 Models: uses `business.project`; missing `project`, `worksheet`.
+
+### +wildlifeTraps
+Traps set by property, and the exclusion jobs booked.
+Users: wildlifeControl.
+
+Screens:
+- traps — map view — has: `universal.composed.siteMarks`
+- jobs — kanban — has: `universal.screen.recordBoard` over `business.workEffort.workEffort`
+
+Models: uses `business.workEffort`; missing `trap`, `exclusion`.
+
+### +travelShots
+Visits by departure date, and the certificates given.
+Users: travelVaccineClinic.
+
+Screens:
+- visits — calendar — has: `universal.screen.recordCalendar` over `industry.healthcare.encounter.encounter`
+- certificates — document view — has: `universal.composed.vaccineCertificate`
+
+Models: uses `industry.healthcare.encounter`; missing `destination`, `certificate`.
+
+### +palliativePlans
+Patients' goals of care, and the home visits.
+Users: palliativeCare.
+
+Screens:
+- plans — document view — has: `universal.screen.recordDetail` over `industry.healthcare.carePlan.carePlan`
+- visits — calendar — has: `universal.screen.recordCalendar` over `industry.healthcare.encounter.encounter`
+
+Models: uses `industry.healthcare.carePlan`, `industry.healthcare.encounter`; missing `goals`, `conversation`.
+
+### +alertEvents
+Subscribers by device, and the alarms answered.
+Users: medicalAlertMonitoring.
+
+Screens:
+- subscribers — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
+- alarms — kanban — pattern: kanban
+
+Models: uses `business.subscription`; missing `device`, `alarm`, `event`.
+
+### +vetAccessions
+Samples by clinic and panel, and the results sent.
+Users: vetReferenceLab.
+
+Screens:
+- samples — list report — pattern: list report
+- chain — document view — has: `universal.composed.sampleChain`
+
+Models: uses `personal.pets`; missing `accession`, `panel`.
+
+### +rowSpraying
+Miles sprayed by line, and the spray records.
+Users: rowSpraying.
+
+Screens:
+- lines — map view — has: `universal.composed.routeLine`
+- records — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `mile`, `spray`, `record`.
+
+### +methCleanups
+Properties by stage, and the wipe samples before clearance.
+Users: methLabCleanup.
+
+Screens:
+- jobs — kanban — has: `universal.screen.recordBoard` over `business.workEffort.workEffort`
+- samples — document view — has: `universal.composed.sampleChain`
+
+Models: uses `business.workEffort`; missing `sample`, `clearance`.
+
+### +dryingBoxes
+Boxes received by client, and each freeze-dry cycle.
+Users: documentDrying.
+
+Screens:
+- boxes — list report — pattern: list report
+- jobs — kanban — has: `universal.screen.recordBoard` over `business.workEffort.workEffort`
+
+Models: uses `business.workEffort`; missing `box`, `freeze-dry`, `cycle`.
+
+### +seminaryTerms
+Courses by term, and the students' field placements.
+Users: seminary.
+
+Screens:
+- courses — list report — has: `universal.screen.recordTable` over `industry.education.course.classSection`
+- placements — list report — pattern: list report
+
+Models: uses `industry.education.course`; missing `field`, `placement`.
+
+### +uvCycles
+Rooms treated by site, and the cycles run.
+Users: uvDisinfection.
+
+Screens:
+- rooms — list report — pattern: list report
+- visits — calendar — has: `universal.screen.recordCalendar` over `business.workEffort.workEffort`
+
+Models: uses `business.workEffort`; missing `room`, `cycle`.
+
+### +cabinetTests
+Cabinets due by lab, and each certification.
+Users: biosafetyCertifier.
+
+Screens:
+- due — calendar — has: `universal.screen.recordCalendar` over `common.asset.assetEvent`
+- certs — document view — has: `universal.composed.conformanceCertificate`
+
+Models: uses `common.asset`; missing `cabinet`, `airflow`, `test`.
+
+### +vivariumCages
+Cages by room and protocol, and the census.
+Users: vivariumOperator.
+
+Screens:
+- cages — document view — has: `universal.composed.slotBoard`
+- census — analytical list — pattern: analytical list
+
+Models: uses `common.compliance`; missing `cage`, `protocol`.
+
+### +doseBadges
+Badges by wearer, and the doses read each period.
+Users: dosimetryBadges.
+
+Screens:
+- wearers — list report — pattern: list report
+- doses — analytical list — pattern: analytical list
+
+Models: uses `business.subscription`; missing `badge`, `dose`, `reading`.
+
+### +perfusionCases
+Cases by hospital and day, and each pump record.
+Users: perfusionService.
+
+Screens:
+- cases — calendar — has: `universal.screen.recordCalendar` over `industry.healthcare.encounter.encounter`
+- records — list report — pattern: list report
+
+Models: uses `industry.healthcare.encounter`; missing `case`, `pump`, `record`.
+
+### +converterLots
+Converters bought by grade, and the assay lots.
+Users: catalyticRecycler.
+
+Screens:
+- buys — list report — pattern: list report
+- lots — list report — has: `universal.screen.recordTable` over `business.shipment.shipment`
+
+Models: uses `business.shipment`; missing `converter`, `assay`, `lot`.
+
+### +giftedClusters
+Students tested, and the enrichment classes.
+Users: giftedProgram.
+
+Screens:
+- students — list report — has: `universal.screen.recordTable` over `industry.education.student.student`
+- classes — calendar — has: `universal.screen.recordCalendar` over `industry.education.course.classMeeting`
+
+Models: uses `industry.education.student`, `industry.education.course`; missing `testing`, `cluster`.
+
+### +gleans
+Gleans by farm, and the pounds given to pantries.
+Users: gleaningNetwork.
+
+Screens:
+- gleans — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- pounds — analytical list — has: `universal.screen.recordTotals` over `business.inventory.movement`
+
+Models: uses `common.event`, `business.inventory`; missing `glean`, `pounds`.
+
+### +timeCredits
+Members' requests and offers, and the hours traded.
+Users: timebank.
+
+Screens:
+- requests — kanban — pattern: kanban
+- hours — list report — has: `universal.screen.recordTable` over `business.workEffort.timeEntry`
+
+Models: uses `business.workEffort`; missing `hour`, `credit`, `request`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

@@ -752,6 +752,39 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | silversmith | Silversmith | 339910 | soleProprietor smallBusiness | FIN INV SHOP +silverCommissions | `business.product`, `business.order` | piece, commission | P0 | not looked up | 3 |
 | customShirtmaker | Custom shirtmaker | 315220 | soleProprietor smallBusiness | FIN CRM +shirtOrders | `business.order` | client, shirt | P0 | not looked up | 3 |
 | bespokeShoemaker | Bespoke shoemaker | 316210 | soleProprietor smallBusiness | FIN CRM +shoeCommissions | `business.order` | client, pair | P0 | not looked up | 3 |
+| seedPotatoGrower | Certified seed potato grower | 111211 | smallBusiness | FIN INV DOCS +seedPotatoLots | `industry.agriculture.crop`, `common.compliance` | seed lot, field test | P1 | not looked up | 3 |
+| treeSeedNursery | Forest seedling nursery | 111421 | smallBusiness | FIN INV CRM +seedlingBeds | `business.inventory`, `business.order` | seed lot, bed | P1 | not looked up | 3 |
+| retainingWallBuilder | Retaining wall builder | 238990 | smallBusiness | FIN CRM WORK +wallJobs | `industry.construction.bid`, `industry.construction.site` | wall, course | P0 | not looked up | 3 |
+| modularHomeSetter | Modular home set crew | 238130 | smallBusiness | FIN WORK DOCS +moduleSets | `industry.construction.site` | module, crane pick | P1 | not looked up | 3 |
+| heatTreater | Commercial heat treater | 332811 | smallBusiness | FIN CRM DOCS +furnaceLoads | `industry.manufacturing.workCenter`, `industry.manufacturing.qualityInspection` | furnace load, recipe | P1 | not looked up | 3 |
+| cleanroomGarmentLaundry | Cleanroom garment processor | 812332 | smallBusiness | FIN CRM INV +garmentCycles | `common.asset`, `business.order` | garment, particle count | P1 | not looked up | 3 |
+| ruralWaterDistrict | Rural water district | 221310 | government | FIN DOCS SUBS +waterReads | `common.asset` | meter, read, main break | P1 | not looked up | 3 |
+| siloBuilder | Silo builder | 236220 | smallBusiness | FIN CRM WORK +siloBuilds | `industry.construction.bid`, `industry.construction.site` | silo, stave course | P1 | not looked up | 3 |
+| domeKitMaker | Geodesic dome kit maker | 321992 | smallBusiness | FIN INV CRM SHOP +domeKits | `business.order`, `industry.manufacturing.productionRun` | strut, hub | P1 | not looked up | 3 |
+| harpsichordMaker | Harpsichord maker | 339992 | soleProprietor smallBusiness | FIN CRM WORK +harpsichords | `business.workEffort`, `business.order` | instrument, voicing | P1 | not looked up | 3 |
+| handPapermaker | Hand papermaker | 322120 | soleProprietor smallBusiness | FIN INV SHOP +paperBatches | `business.inventory`, `business.order` | vat, sheet batch | P0 | not looked up | 3 |
+| timberCruiser | Timber cruiser | 115310 | soleProprietor smallBusiness | FIN CRM DOCS +cruisePlots | `common.place` | plot, tree tally | P1 | not looked up | 3 |
+| agingInPlaceRemodeler | Aging-in-place remodeler | 236118 | smallBusiness | FIN CRM WORK +homeAccess | `business.pricing`, `business.workEffort` | grab bar, ramp | P0 | not looked up | 3 |
+| tropicalFishBreeder | Tropical fish breeder | 112511 | soleProprietor smallBusiness | FIN INV CRM +fishSpawns | `business.inventory` | tank, spawn | P1 | not looked up | 3 |
+| reptileBreeder | Reptile breeder | 112990 | soleProprietor smallBusiness | FIN INV SHOP +reptileClutches | `personal.pets`, `business.order` | clutch, morph | P1 | not looked up | 3 |
+| dairyHerdTesting | Dairy herd testing association | 541940 | nonProfit | FIN DOCS SUBS +milkTestDays | `industry.agriculture.livestock` | test day, component | P1 | not looked up | 3 |
+| biodieselPlant | Biodiesel plant | 325199 | smallBusiness | FIN INV DOCS +biodieselBatches | `industry.manufacturing.productionRun`, `common.compliance` | feedstock load, batch | P1 | not looked up | 3 |
+| ethanolPlant | Ethanol plant | 325193 | smallBusiness | FIN INV DOCS +ethanolTanks | `industry.manufacturing.productionRun` | grain receipt, tank | P1 | not looked up | 3 |
+| kilnDryingService | Lumber kiln drying service | 321999 | smallBusiness | FIN WORK +kilnCharges | `industry.manufacturing.workCenter` | charge, moisture reading | P1 | not looked up | 3 |
+| railTiePlant | Railroad tie plant | 321114 | smallBusiness | FIN INV CRM +tieCharges | `industry.manufacturing.productionRun`, `business.order` | tie, treating cylinder | P1 | not looked up | 3 |
+| fiberSplicing | Fiber splicing crew | 238210 | smallBusiness | FIN WORK +spliceCases | `business.workEffort` | splice case, test | P1 | not looked up | 3 |
+| dasInstaller | In-building wireless installer | 238210 | smallBusiness | FIN CRM WORK +dasSurveys | `business.project` | antenna, signal survey | P1 | not looked up | 3 |
+| accessControlIntegrator | Access control integrator | 238210 | smallBusiness | FIN CRM WORK +doorControllers | `business.project`, `common.asset` | door, credential | P1 | not looked up | 3 |
+| nurseCallInstaller | Nurse call installer | 238210 | smallBusiness | FIN WORK +callStations | `business.project`, `common.asset` | station, room | P1 | not looked up | 3 |
+| popDisplayMaker | Point-of-purchase display maker | 337215 | smallBusiness | FIN CRM DOCS +popDisplays | `business.order`, `business.project` | display, proof | P1 | not looked up | 3 |
+| animatronicsStudio | Animatronics studio | 339999 | smallBusiness | FIN CRM WORK +animatronics | `business.project` | figure, motion cue | P1 | not looked up | 3 |
+| themedEnvironments | Themed environment builder | 238990 | smallBusiness | FIN CRM WORK +themedBuilds | `business.project`, `industry.construction.site` | scenic element | P1 | not looked up | 3 |
+| groutingContractor | Grouting contractor | 238910 | smallBusiness | FIN WORK DOCS +groutHoles | `industry.construction.site` | hole, take | P1 | not looked up | 3 |
+| caissonDriller | Caisson driller | 238910 | smallBusiness | FIN WORK DOCS +caissonShafts | `industry.construction.site` | shaft, log | P1 | not looked up | 3 |
+| softStoryRetrofit | Soft-story retrofit contractor | 238190 | smallBusiness | FIN CRM WORK DOCS +retrofits | `industry.construction.site`, `industry.publicSector.permit` | frame, permit | P1 | not looked up | 3 |
+| cloudSeeding | Cloud seeding company | 541990 | smallBusiness | FIN DOCS +seedingFlights | `common.agreement` | flight, seeding event | P1 | not looked up | 3 |
+| snowmakingContractor | Snowmaking contractor | 238220 | smallBusiness | FIN WORK +snowGuns | `common.asset`, `business.project` | gun, hydrant | P1 | not looked up | 3 |
+| iceRoadBuilder | Ice road builder | 237310 | smallBusiness | FIN WORK DOCS +iceRoads | `business.workEffort` | ice thickness, segment | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -9688,6 +9721,336 @@ Screens:
 - tracings — create and edit form — has: `universal.composed.bodySites`
 
 Models: uses `business.order`; missing `client`, `pair`.
+
+### +seedPotatoLots
+Seed lots by generation, and the field tests for each.
+Users: seedPotatoGrower.
+
+Screens:
+- lots — list report — pattern: list report
+- tests — list report — has: `universal.screen.recordTable` over `industry.agriculture.field.soilSample`
+
+Models: uses `industry.agriculture.field`; missing `seed`, `lot`, `field`, `test`.
+
+### +seedlingBeds
+Seedling beds by species, and the lifts ordered.
+Users: treeSeedNursery.
+
+Screens:
+- beds — list report — pattern: list report
+- orders — kanban — has: `universal.screen.recordBoard` over `business.order.order`
+
+Models: uses `business.order`; missing `seed`, `lot`, `bed`.
+
+### +wallJobs
+Bids out, and the wall sections built by course.
+Users: retainingWallBuilder.
+
+Screens:
+- bids — kanban — has: `universal.screen.recordBoard` over `industry.construction.bid.bidPackage`
+- logs — list report — has: `universal.screen.recordTable` over `industry.construction.site.dailyLog`
+
+Models: uses `industry.construction.bid`, `industry.construction.site`; missing `wall`, `course`.
+
+### +moduleSets
+Set days by site, and the modules picked in order.
+Users: modularHomeSetter.
+
+Screens:
+- sets — calendar — has: `universal.screen.recordCalendar` over `industry.construction.site.jobSite`
+- modules — document view — has: `universal.composed.moduleStations`
+
+Models: uses `industry.construction.site`; missing `module`, `crane`, `pick`.
+
+### +furnaceLoads
+Furnace loads by furnace, and each load's certificate.
+Users: heatTreater.
+
+Screens:
+- loads — calendar — has: `universal.screen.recordCalendar` over `industry.manufacturing.workCenter.capacity`
+- certs — document view — has: `universal.composed.conformanceCertificate`
+
+Models: uses `industry.manufacturing.workCenter`; missing `furnace`, `load`, `recipe`.
+
+### +garmentCycles
+Garments by customer and cycle, and the particle counts.
+Users: cleanroomGarmentLaundry.
+
+Screens:
+- garments — list report — has: `universal.screen.recordTable` over `common.asset.asset`
+- counts — list report — pattern: list report
+
+Models: uses `common.asset`; missing `garment`, `particle`, `count`.
+
+### +waterReads
+Meter reads by route, and the main breaks fixed.
+Users: ruralWaterDistrict.
+
+Screens:
+- reads — list report — has: `universal.composed.waterReadingsChart`
+- breaks — map view — has: `universal.composed.incidentLocation`
+
+Models: uses `common.asset`; missing `meter`, `read`, `main`, `break`.
+
+### +siloBuilds
+Bids by farm, and each silo's courses laid.
+Users: siloBuilder.
+
+Screens:
+- bids — kanban — has: `universal.screen.recordBoard` over `industry.construction.bid.bidPackage`
+- logs — list report — has: `universal.screen.recordTable` over `industry.construction.site.dailyLog`
+
+Models: uses `industry.construction.bid`, `industry.construction.site`; missing `silo`, `stave`, `course`.
+
+### +domeKits
+Kits by frequency and size, and the struts cut for each.
+Users: domeKitMaker.
+
+Screens:
+- orders — list report — has: `universal.screen.recordTable` over `business.order.order`
+- struts — document view — has: `universal.composed.cutSheet`
+
+Models: uses `business.order`; missing `strut`, `hub`.
+
+### +harpsichords
+Instruments on the bench, and the commissions waiting.
+Users: harpsichordMaker.
+
+Screens:
+- bench — kanban — has: `universal.screen.recordBoard` over `business.workEffort.workEffort`
+- commissions — list report — has: `universal.screen.recordTable` over `business.order.order`
+
+Models: uses `business.workEffort`, `business.order`; missing `instrument`, `voicing`.
+
+### +paperBatches
+Sheets by fibre and weight, and the orders.
+Users: handPapermaker.
+
+Screens:
+- stock — list report — has: `universal.screen.recordCards` over `business.inventory.inventoryItem`
+- orders — list report — has: `universal.screen.recordTable` over `business.order.order`
+
+Models: uses `business.inventory`, `business.order`; missing `vat`, `sheet`, `batch`.
+
+### +cruisePlots
+Stands cruised by plot, and the volumes tallied.
+Users: timberCruiser.
+
+Screens:
+- plots — map view — has: `universal.composed.siteMarks`
+- tally — list report — pattern: list report
+
+Models: uses `common.place`; missing `plot`, `tree`, `tally`.
+
+### +homeAccess
+Home assessments, and the ramps and bath changes built.
+Users: agingInPlaceRemodeler.
+
+Screens:
+- quotes — kanban — has: `universal.screen.recordBoard` over `business.pricing.priceQuote`
+- ramps — document view — has: `universal.composed.rampSlope`
+
+Models: uses `business.pricing`; missing `grab`, `bar`, `ramp`.
+
+### +fishSpawns
+Tanks by species and spawn, and the stores' orders.
+Users: tropicalFishBreeder.
+
+Screens:
+- tanks — document view — has: `universal.composed.reptileRack`
+- orders — list report — has: `universal.screen.recordTable` over `business.order.order`
+
+Models: uses `business.order`; missing `tank`, `spawn`.
+
+### +reptileClutches
+Animals by rack, and the clutches incubating.
+Users: reptileBreeder.
+
+Screens:
+- racks — document view — has: `universal.composed.reptileRack`
+- clutches — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `clutch`, `morph`.
+
+### +milkTestDays
+Test days by farm, and each cow's milk results.
+Users: dairyHerdTesting.
+
+Screens:
+- tests — calendar — has: `universal.screen.recordCalendar` over `industry.agriculture.livestock.healthEvent`
+- cows — list report — has: `universal.screen.recordTable` over `industry.agriculture.livestock.animal`
+
+Models: uses `industry.agriculture.livestock`; missing `test`, `day`, `component`.
+
+### +biodieselBatches
+Feedstock in by load, and the batches tested.
+Users: biodieselPlant.
+
+Screens:
+- loads — list report — has: `universal.composed.fieldTicket`
+- batches — list report — has: `universal.screen.recordTable` over `industry.manufacturing.productionRun.productionRun`
+
+Models: uses `industry.manufacturing.productionRun`; missing `feedstock`, `load`, `batch`.
+
+### +ethanolTanks
+Grain received, and the tanks by level.
+Users: ethanolPlant.
+
+Screens:
+- receipts — list report — has: `universal.composed.fieldTicket`
+- tanks — document view — has: `universal.composed.fillLevels`
+
+Models: uses `industry.manufacturing.productionRun`; missing `grain`, `receipt`, `tank`.
+
+### +kilnCharges
+Charges by kiln, and the moisture readings.
+Users: kilnDryingService.
+
+Screens:
+- charges — calendar — has: `universal.screen.recordCalendar` over `industry.manufacturing.workCenter.capacity`
+- readings — analytical list — pattern: analytical list
+
+Models: uses `industry.manufacturing.workCenter`; missing `charge`, `moisture`, `reading`.
+
+### +tieCharges
+Ties by treating charge, and the railroads' orders.
+Users: railTiePlant.
+
+Screens:
+- charges — list report — has: `universal.screen.recordTable` over `industry.manufacturing.productionRun.productionRun`
+- orders — list report — has: `universal.screen.recordTable` over `business.order.order`
+
+Models: uses `industry.manufacturing.productionRun`, `business.order`; missing `tie`, `treating`, `cylinder`.
+
+### +spliceCases
+Splice cases by route, and the test results.
+Users: fiberSplicing.
+
+Screens:
+- cases — document view — has: `universal.composed.spliceMap`
+- jobs — kanban — has: `universal.screen.recordBoard` over `business.workEffort.workEffort`
+
+Models: uses `business.workEffort`; missing `splice`, `case`, `test`.
+
+### +dasSurveys
+Buildings surveyed for signal, and the antennas placed.
+Users: dasInstaller.
+
+Screens:
+- survey — document view — has: `universal.composed.floorPlan`
+- projects — kanban — has: `universal.screen.recordBoard` over `business.project.project`
+
+Models: uses `business.project`; missing `antenna`, `signal`, `survey`.
+
+### +doorControllers
+Doors by building, and the badges issued.
+Users: accessControlIntegrator.
+
+Screens:
+- doors — document view — has: `universal.composed.floorPlan`
+- badges — list report — has: `universal.screen.recordTable` over `common.access.grant`
+
+Models: uses `common.access`; missing `door`, `credential`.
+
+### +callStations
+Stations by room on each floor, and the projects.
+Users: nurseCallInstaller.
+
+Screens:
+- stations — document view — has: `universal.composed.floorPlan`
+- projects — kanban — has: `universal.screen.recordBoard` over `business.project.project`
+
+Models: uses `business.project`; missing `station`, `room`.
+
+### +popDisplays
+Displays by stage, and the dielines approved.
+Users: popDisplayMaker.
+
+Screens:
+- jobs — kanban — has: `universal.screen.recordBoard` over `business.order.order`
+- dielines — document view — has: `universal.composed.boxBlank`
+
+Models: uses `business.order`; missing `display`, `proof`.
+
+### +animatronics
+Figures in the shop by stage, and their motion cues.
+Users: animatronicsStudio.
+
+Screens:
+- figures — kanban — has: `universal.screen.recordBoard` over `business.project.project`
+- cues — list report — pattern: list report
+
+Models: uses `business.project`; missing `figure`, `motion`, `cue`.
+
+### +themedBuilds
+Projects by phase, and the scenic elements on each.
+Users: themedEnvironments.
+
+Screens:
+- projects — list report — has: `universal.composed.ganttChart`
+- elements — list report — has: `universal.screen.recordTable` over `business.project.projectTask`
+
+Models: uses `business.project`; missing `scenic`, `element`.
+
+### +groutHoles
+Holes drilled on the grid, and the grout each took.
+Users: groutingContractor.
+
+Screens:
+- holes — document view — has: `universal.composed.testPitGrid`
+- logs — list report — has: `universal.screen.recordTable` over `industry.construction.site.dailyLog`
+
+Models: uses `industry.construction.site`; missing `hole`, `take`.
+
+### +caissonShafts
+Shafts drilled, and each one's boring log.
+Users: caissonDriller.
+
+Screens:
+- shafts — list report — has: `universal.screen.recordTable` over `industry.construction.site.dailyLog`
+- logs — document view — has: `universal.composed.depthLog`
+
+Models: uses `industry.construction.site`; missing `shaft`, `log`.
+
+### +retrofits
+Buildings by permit stage, and the frames installed.
+Users: softStoryRetrofit.
+
+Screens:
+- permits — kanban — has: `universal.screen.recordBoard` over `industry.publicSector.permit.permitApplication`
+- frames — document view — has: `universal.composed.floorPlan`
+
+Models: uses `industry.publicSector.permit`; missing `frame`, `permit`.
+
+### +seedingFlights
+Flights by storm, and the seeding events on each.
+Users: cloudSeeding.
+
+Screens:
+- flights — list report — pattern: list report
+- events — map view — pattern: map view
+
+Models: uses `common.agreement`; missing `flight`, `seeding`, `event`.
+
+### +snowGuns
+Guns by trail, and the hours they ran.
+Users: snowmakingContractor.
+
+Screens:
+- guns — map view — has: `universal.composed.siteMarks`
+- hours — list report — has: `universal.screen.recordTable` over `common.asset.assetEvent`
+
+Models: uses `common.asset`; missing `gun`, `hydrant`.
+
+### +iceRoads
+Road segments by ice thickness, and the loads allowed.
+Users: iceRoadBuilder.
+
+Screens:
+- segments — map view — has: `universal.composed.routeLine`
+- readings — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `ice`, `thickness`, `segment`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

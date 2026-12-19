@@ -479,6 +479,13 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | itStaffing | IT staffing firm | 561320 | smallBusiness | FIN CRM PEOPLE +itRequisitions | `business.workEffort` | requisition, consultant | P0 | not looked up | 3 |
 | studentLoanServicer | Student loan servicer | 522390 | smallBusiness | FIN DOCS +studentLoanAccounts | `common.agreement` | borrower, payment | P2 | not looked up | 3 |
 | scholarshipFoundation | Scholarship foundation | 813211 | nonProfit | FIN CRM DOCS +scholarshipAwards | `business.customerRelationship`, `business.project` | applicant, award | P1 | not looked up | 3 |
+| smsGateway | Text message gateway | 517112 | smallBusiness | FIN SUBS DESK +smsVolume | `business.subscription` | sender id, message volume | P0 | not looked up | 3 |
+| creditUnionCuso | Credit union service company | 522320 | smallBusiness | FIN CRM DOCS +cusoServices | `industry.finance.account` | member credit union, service | P0 | not looked up | 3 |
+| deedOfTrustTrustee | Foreclosure trustee | 541191 | smallBusiness | FIN DOCS +trusteeSales | `industry.legal.matter`, `industry.legal.filing` | notice, sale date | P1 | not looked up | 3 |
+| claimsTpa | Third-party claims administrator | 524292 | smallBusiness | FIN DOCS +tpaClaims | `industry.insurance.claim` | reserve, payment | P1 | not looked up | 3 |
+| pharmacovigilance | Pharmacovigilance service | 541690 | smallBusiness | FIN DOCS +adverseEvents | `common.compliance` | adverse event, case report | P2 | not looked up | 3 |
+| gmpAuditor | GMP auditor | 541690 | soleProprietor smallBusiness | FIN CRM DOCS +gmpAudits | `common.compliance` | audit, finding | P1 | not looked up | 3 |
+| consultingMeteorologist | Consulting meteorologist | 541690 | soleProprietor smallBusiness | FIN CRM DOCS +forecastReports | `common.document` | forecast, weather report | P1 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -7434,6 +7441,76 @@ Screens:
 - awards — list report — pattern: list report
 
 Models: uses `business.project`; missing `applicant`, `award`.
+
+### +smsVolume
+Accounts by plan, and the messages sent each day.
+Users: smsGateway.
+
+Screens:
+- accounts — list report — has: `universal.screen.recordTable` over `business.subscription.subscription`
+- volume — analytical list — has: `universal.screen.recordChart` over `business.subscription.usageRecord`
+
+Models: uses `business.subscription`; missing `sender`, `id`, `message`, `volume`.
+
+### +cusoServices
+Member credit unions, and the services each takes.
+Users: creditUnionCuso.
+
+Screens:
+- members — list report — has: `universal.screen.recordTable` over `common.party.party`
+- services — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+
+Models: uses `common.party`, `common.agreement`; missing `member`, `credit`, `union`, `service`.
+
+### +trusteeSales
+Files by sale date, and the notices posted.
+Users: deedOfTrustTrustee.
+
+Screens:
+- sales — calendar — has: `universal.screen.recordCalendar` over `industry.legal.filing.courtDeadline`
+- files — list report — has: `universal.screen.recordTable` over `industry.legal.matter.matter`
+
+Models: uses `industry.legal.filing`, `industry.legal.matter`; missing `notice`, `sale`, `date`.
+
+### +tpaClaims
+Claims by adjuster, and the payments and reserves.
+Users: claimsTpa.
+
+Screens:
+- claims — kanban — has: `universal.screen.recordBoard` over `industry.insurance.claim.claim`
+- payments — list report — has: `universal.screen.recordTable` over `industry.insurance.claim.claimTransaction`
+
+Models: uses `industry.insurance.claim`; missing `reserve`, `payment`.
+
+### +adverseEvents
+Adverse event cases by due date, and the reports filed.
+Users: pharmacovigilance.
+
+Screens:
+- cases — kanban — pattern: kanban
+- reports — list report — has: `universal.screen.recordTable` over `common.document.document`
+
+Models: uses `common.document`; missing `adverse`, `event`, `case`, `report`.
+
+### +gmpAudits
+Audits booked, and the findings open at each site.
+Users: gmpAuditor.
+
+Screens:
+- audits — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- findings — list report — has: `universal.composed.inspectionChecklist`
+
+Models: uses `common.event`; missing `audit`, `finding`.
+
+### +forecastReports
+Clients' forecasts, and the reports on past weather.
+Users: consultingMeteorologist.
+
+Screens:
+- forecasts — calendar — pattern: calendar
+- reports — list report — has: `universal.screen.recordTable` over `common.document.document`
+
+Models: uses `common.document`; missing `forecast`, `weather`, `report`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

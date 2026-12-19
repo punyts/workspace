@@ -592,6 +592,37 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | aquaticCenter | Municipal aquatic center | 713940 | government | FIN SUBS POS PEOPLE +aquaticPasses | `business.subscription` | pass, lane | P0 | not looked up | 3 |
 | waterPoloClub | Water polo club | 813410 | nonProfit | FIN SUBS +poloTournaments | `business.subscription` | player, tournament | P0 | not looked up | 3 |
 | paddlingClub | Paddling club | 813410 | nonProfit | FIN SUBS +paddleTrips | `business.subscription` | member, trip | P0 | not looked up | 3 |
+| fossilPreparator | Fossil preparator | 712110 | soleProprietor smallBusiness | FIN CRM WORK +fossilJackets | `business.workEffort` | specimen, jacket | P1 | not looked up | 3 |
+| foxHuntClub | Mounted hunt club | 713990 | nonProfit | FIN SUBS +huntMeets | `common.membership`, `common.event` | meet, fixture card | P0 | not looked up | 3 |
+| stateWildlifeAgency | State wildlife agency | 924120 | government | FIN DOCS +tagDraws | `industry.publicSector.license` | tag draw, harvest report | P1 | not looked up | 3 |
+| lockAndDam | Lock and dam operator | 488310 | government | FIN WORK DOCS +lockages | `common.asset` | lockage, vessel | P1 | not looked up | 3 |
+| lighthouseSociety | Lighthouse preservation society | 712120 | nonProfit | FIN SUBS BOOK +lighthouseTours | `common.membership`, `common.event` | tour, keeper stay | P0 | not looked up | 3 |
+| canalBoatHire | Canal boat hire | 532284 | smallBusiness | FIN BOOK +canalBoats | `industry.hospitality.reservation`, `common.asset` | boat, mooring | P0 | not looked up | 3 |
+| waxMuseum | Wax museum | 712110 | smallBusiness | FIN POS +waxFigures | `common.asset` | figure, sitting | P0 | not looked up | 3 |
+| travelingCarnival | Traveling carnival | 713990 | smallBusiness | FIN POS WORK +carnivalStops | `common.event`, `common.asset` | ride, lot layout | P1 | not looked up | 3 |
+| beautyPageant | Pageant organizer | 711310 | smallBusiness | FIN BOOK DOCS +pageantScores | `common.event` | contestant, score | P1 | not looked up | 3 |
+| spellingBee | Spelling bee organizer | 611710 | nonProfit | FIN BOOK +beeRounds | `common.event` | speller, round | P1 | not looked up | 3 |
+| serviceClub | Service club | 813410 | nonProfit | FIN SUBS +serviceProjects | `common.membership`, `common.event` | project, meeting | P0 | not looked up | 3 |
+| herbarium | Herbarium | 712120 | nonProfit | FIN DOCS +herbariumSheets | `common.dataset` | specimen, loan | P1 | not looked up | 3 |
+| arboretum | Arboretum | 712130 | nonProfit | FIN SUBS POS +arboretumTrees | `common.membership`, `common.place` | accession, bed | P1 | not looked up | 3 |
+| cryonicsProvider | Cryonics provider | 812990 | nonProfit | FIN SUBS DOCS +cryoDewars | `common.agreement` | patient, dewar | P2 | not looked up | 3 |
+| funeralRemoval | Funeral removal service | 812210 | smallBusiness | FIN WORK DOCS +removalRuns | `business.workEffort` | removal call, decedent | P1 | not looked up | 3 |
+| ashScattering | Ash scattering service | 812220 | soleProprietor smallBusiness | FIN BOOK DOCS +scatterings | `common.event` | scattering, location | P0 | not looked up | 3 |
+| canineRehab | Canine rehabilitation center | 812910 | smallBusiness | FIN BOOK +canineRehab | `personal.pets` | session, gait | P1 | not looked up | 3 |
+| equineMassage | Equine massage therapist | 812990 | soleProprietor smallBusiness | FIN BOOK +horseSessions | `personal.pets` | session, barn | P0 | not looked up | 3 |
+| towerClockRestorer | Tower clock restorer | 811490 | soleProprietor smallBusiness | FIN CRM WORK +towerClocks | `business.workEffort`, `common.asset` | clock, movement | P1 | not looked up | 3 |
+| ultimateClub | Ultimate frisbee club | 713940 | nonProfit | FIN SUBS BOOK +ultimateGames | `common.membership`, `common.event` | team, game | P0 | not looked up | 3 |
+| simRacingCenter | Sim racing center | 713120 | smallBusiness | FIN BOOK POS +simRigs | `industry.hospitality.reservation` | rig, lap time | P0 | not looked up | 3 |
+| snorkelTour | Snorkel tour operator | 487210 | smallBusiness | FIN BOOK POS +snorkelTrips | `industry.hospitality.reservation`, `industry.travel.route` | trip, gear size | P0 | not looked up | 3 |
+| fronton | Jai alai fronton | 713210 | smallBusiness | FIN POS DOCS +frontonMatches | `common.event` | match, wager pool | P2 | not looked up | 3 |
+| sportsbook | Sportsbook | 713290 | smallBusiness | FIN DOCS +betMarkets | `common.compliance` | market, bet slip | P2 | not looked up | 3 |
+| fantasyLeague | Fantasy sports league host | 713990 | smallBusiness | FIN SUBS +fantasyRosters | `common.membership` | roster, matchup | P1 | not looked up | 3 |
+| glacierTours | Glacier tour operator | 487990 | smallBusiness | FIN BOOK +glacierTrips | `industry.travel.route`, `industry.travel.reservation` | trip, crampon size | P0 | not looked up | 3 |
+| stormChaseTours | Storm chasing tours | 561520 | smallBusiness | FIN BOOK +chaseTours | `industry.travel.reservation` | tour week, intercept | P0 | not looked up | 3 |
+| snowcatSkiing | Snowcat skiing operator | 713920 | smallBusiness | FIN BOOK +catSkiing | `industry.hospitality.reservation` | cat, run | P0 | not looked up | 3 |
+| lanternFestival | Lantern festival producer | 711310 | smallBusiness | FIN POS BOOK +lanternNights | `common.event` | lantern, launch site | P1 | not looked up | 3 |
+| regattaCommittee | Sailing regatta committee | 711310 | nonProfit | FIN BOOK +regattaRaces | `common.event` | boat entry, race result | P1 | not looked up | 3 |
+| cookOffCircuit | Barbecue cook-off circuit | 711310 | nonProfit | FIN BOOK +cookOffScores | `common.event` | team, turn-in score | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -8227,6 +8258,316 @@ Screens:
 - members — list report — pattern: list report
 
 Models: uses `business.subscription`; missing `member`, `trip`.
+
+### +fossilJackets
+Jackets on the bench by hours, and the museums waiting.
+Users: fossilPreparator.
+
+Screens:
+- specimens — kanban — pattern: kanban
+- hours — list report — has: `universal.screen.recordTable` over `business.workEffort.timeEntry`
+
+Models: uses `business.workEffort`; missing `specimen`, `jacket`.
+
+### +huntMeets
+The season's meets, and the members riding.
+Users: foxHuntClub.
+
+Screens:
+- meets — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- members — list report — has: `universal.screen.recordTable` over `common.membership.membership`
+
+Models: uses `common.event`, `common.membership`; missing `meet`, `fixture`, `card`.
+
+### +tagDraws
+Licenses and tags drawn, and the harvests reported by unit.
+Users: stateWildlifeAgency.
+
+Screens:
+- licenses — list report — has: `universal.screen.recordTable` over `industry.publicSector.license.license`
+- harvests — analytical list — pattern: analytical list
+
+Models: uses `industry.publicSector.license`; missing `tag`, `draw`, `harvest`, `report`.
+
+### +lockages
+Vessels locked through by hour, and the gates' maintenance.
+Users: lockAndDam.
+
+Screens:
+- lockages — list report — pattern: list report
+- maintenance — calendar — has: `universal.screen.recordCalendar` over `common.asset.assetEvent`
+
+Models: uses `common.asset`; missing `lockage`, `vessel`.
+
+### +lighthouseTours
+Tours and keeper stays booked, and the members.
+Users: lighthouseSociety.
+
+Screens:
+- tours — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- members — list report — has: `universal.screen.recordTable` over `common.membership.membership`
+
+Models: uses `common.event`, `common.membership`; missing `tour`, `keeper`, `stay`.
+
+### +canalBoats
+Boats by week, and the hires booked.
+Users: canalBoatHire.
+
+Screens:
+- boats — calendar — has: `universal.composed.resourceDay`
+- hires — list report — has: `universal.screen.recordTable` over `industry.hospitality.reservation.reservation`
+
+Models: uses `industry.hospitality.reservation`; missing `boat`, `mooring`.
+
+### +waxFigures
+Figures by room, and the tickets sold by hour.
+Users: waxMuseum.
+
+Screens:
+- figures — list report — has: `universal.screen.recordCards` over `common.asset.asset`
+- tickets — analytical list — has: `universal.screen.recordChart` over `industry.retail.pointOfSale.saleReceipt`
+
+Models: uses `common.asset`, `industry.retail.pointOfSale`; missing `figure`, `sitting`.
+
+### +carnivalStops
+The season's stops, and the rides laid out on each lot.
+Users: travelingCarnival.
+
+Screens:
+- stops — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- lot — document view — has: `universal.composed.siteMarks`
+
+Models: uses `common.event`; missing `ride`, `lot`, `layout`.
+
+### +pageantScores
+Contestants entered, and the judges' scores.
+Users: beautyPageant.
+
+Screens:
+- contestants — list report — has: `universal.screen.recordCards` over `common.party.party`
+- scores — list report — pattern: list report
+
+Models: uses `common.party`; missing `contestant`, `score`.
+
+### +beeRounds
+Spellers by school, and each round's words.
+Users: spellingBee.
+
+Screens:
+- spellers — list report — has: `universal.screen.recordTable` over `common.party.party`
+- rounds — document view — has: `universal.composed.tournamentBracket`
+
+Models: uses `common.party`; missing `speller`, `round`.
+
+### +serviceProjects
+Weekly meetings, the members, and the service projects.
+Users: serviceClub.
+
+Screens:
+- meetings — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- projects — kanban — has: `universal.screen.recordBoard` over `business.project.project`
+
+Models: uses `common.event`, `business.project`; missing `project`, `meeting`.
+
+### +herbariumSheets
+Specimen sheets by family, and the loans out.
+Users: herbarium.
+
+Screens:
+- sheets — list report — pattern: list report
+- loans — list report — has: `universal.screen.recordTable` over `personal.collections.loan`
+
+Models: uses `personal.collections`; missing `specimen`, `loan`.
+
+### +arboretumTrees
+Trees by accession on the grounds, and the members.
+Users: arboretum.
+
+Screens:
+- trees — map view — has: `universal.composed.siteMarks`
+- members — list report — has: `universal.screen.recordTable` over `common.membership.membership`
+
+Models: uses `common.membership`; missing `accession`, `bed`.
+
+### +cryoDewars
+Members' contracts, and the patients by dewar.
+Users: cryonicsProvider.
+
+Screens:
+- contracts — list report — has: `universal.screen.recordTable` over `common.agreement.agreement`
+- dewars — document view — has: `universal.composed.slotBoard`
+
+Models: uses `common.agreement`; missing `patient`, `dewar`.
+
+### +removalRuns
+Calls by stage, and the drivers' routes.
+Users: funeralRemoval.
+
+Screens:
+- calls — kanban — has: `universal.screen.recordBoard` over `business.workEffort.workEffort`
+- custody — document view — has: `universal.composed.custodyForm`
+
+Models: uses `business.workEffort`; missing `removal`, `call`, `decedent`.
+
+### +scatterings
+Scatterings booked, and where each took place.
+Users: ashScattering.
+
+Screens:
+- bookings — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- places — map view — has: `universal.composed.siteMarks`
+
+Models: uses `common.event`; missing `scattering`, `location`.
+
+### +canineRehab
+Dogs' sessions, and each one's plan.
+Users: canineRehab.
+
+Screens:
+- sessions — calendar — has: `universal.screen.recordCalendar` over `personal.pets.petCare`
+- dogs — list report — has: `universal.screen.recordCards` over `personal.pets.pet`
+
+Models: uses `personal.pets`; missing `session`, `gait`.
+
+### +horseSessions
+Sessions by barn, and the notes on each horse.
+Users: equineMassage.
+
+Screens:
+- sessions — calendar — has: `universal.screen.recordCalendar` over `personal.calendar.appointment`
+- horses — list report — has: `universal.screen.recordCards` over `personal.pets.pet`
+
+Models: uses `personal.calendar`, `personal.pets`; missing `session`, `barn`.
+
+### +towerClocks
+Clocks under contract, and the winding and repair visits.
+Users: towerClockRestorer.
+
+Screens:
+- clocks — list report — has: `universal.screen.recordTable` over `common.asset.asset`
+- visits — calendar — has: `universal.screen.recordCalendar` over `common.asset.assetEvent`
+
+Models: uses `common.asset`; missing `clock`, `movement`.
+
+### +ultimateGames
+Teams and their games, and the members.
+Users: ultimateClub.
+
+Screens:
+- games — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- bracket — document view — has: `universal.composed.tournamentBracket`
+
+Models: uses `common.event`; missing `team`, `game`.
+
+### +simRigs
+Rigs by hour, and the lap times.
+Users: simRacingCenter.
+
+Screens:
+- rigs — calendar — has: `universal.composed.resourceDay`
+- laps — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `rig`, `lap`, `time`.
+
+### +snorkelTrips
+Trips by tide, and the guests' gear sizes.
+Users: snorkelTour.
+
+Screens:
+- trips — calendar — has: `universal.screen.recordCalendar` over `industry.travel.route.scheduledDeparture`
+- guests — list report — has: `universal.screen.recordTable` over `industry.travel.reservation.passenger`
+
+Models: uses `industry.travel.route`, `industry.travel.reservation`; missing `trip`, `gear`, `size`.
+
+### +frontonMatches
+Matches by night, and the pools wagered.
+Users: fronton.
+
+Screens:
+- matches — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- pools — analytical list — pattern: analytical list
+
+Models: uses `common.event`; missing `match`, `wager`, `pool`.
+
+### +betMarkets
+Markets open, and the liability by market.
+Users: sportsbook.
+
+Screens:
+- markets — list report — pattern: list report
+- liability — analytical list — pattern: analytical list
+
+Models: uses `common.compliance`; missing `market`, `bet`, `slip`.
+
+### +fantasyRosters
+Teams by league, and each week's matchups.
+Users: fantasyLeague.
+
+Screens:
+- matchups — document view — has: `universal.composed.tournamentBracket`
+- teams — list report — has: `universal.screen.recordTable` over `common.membership.membership`
+
+Models: uses `common.membership`; missing `roster`, `matchup`.
+
+### +glacierTrips
+Trips by day, and the guests on each.
+Users: glacierTours.
+
+Screens:
+- trips — calendar — has: `universal.screen.recordCalendar` over `industry.travel.route.scheduledDeparture`
+- guests — list report — has: `universal.screen.recordTable` over `industry.travel.reservation.passenger`
+
+Models: uses `industry.travel.route`, `industry.travel.reservation`; missing `trip`, `crampon`, `size`.
+
+### +chaseTours
+Tour weeks, and each day's route.
+Users: stormChaseTours.
+
+Screens:
+- tours — calendar — has: `universal.screen.recordCalendar` over `industry.travel.route.scheduledDeparture`
+- route — map view — has: `universal.composed.routeLine`
+
+Models: uses `industry.travel.route`; missing `tour`, `week`, `intercept`.
+
+### +catSkiing
+Cats by day, and the guests and runs skied.
+Users: snowcatSkiing.
+
+Screens:
+- days — calendar — has: `universal.composed.resourceDay`
+- guests — list report — has: `universal.screen.recordTable` over `industry.hospitality.reservation.reservation`
+
+Models: uses `industry.hospitality.reservation`; missing `cat`, `run`.
+
+### +lanternNights
+Festival nights by city, and the launch field laid out.
+Users: lanternFestival.
+
+Screens:
+- nights — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- field — document view — has: `universal.composed.siteMarks`
+
+Models: uses `common.event`; missing `lantern`, `launch`, `site`.
+
+### +regattaRaces
+Boats entered by class, and each race's finishes.
+Users: regattaCommittee.
+
+Screens:
+- entries — list report — has: `universal.screen.recordTable` over `common.event.participation`
+- races — list report — pattern: list report
+
+Models: uses `common.event`; missing `boat`, `entry`, `race`, `result`.
+
+### +cookOffScores
+Contests on the circuit, and the teams' turn-in scores.
+Users: cookOffCircuit.
+
+Screens:
+- contests — calendar — has: `universal.screen.recordCalendar` over `common.event.event`
+- scores — list report — pattern: list report
+
+Models: uses `common.event`; missing `team`, `turn-in`, `score`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

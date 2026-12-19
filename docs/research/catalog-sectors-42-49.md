@@ -422,6 +422,17 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | motorcycleRental | Motorcycle rental | 532111 | soleProprietor smallBusiness | FIN BOOK +bikeRentals | `industry.hospitality.reservation`, `common.asset` | bike, rental | P0 | not looked up | 3 |
 | exoticCarRental | Exotic car rental | 532111 | soleProprietor smallBusiness | FIN BOOK DOCS +exoticRentals | `industry.hospitality.reservation`, `common.asset` | car, rental | P0 | not looked up | 3 |
 | designatedDriver | Designated driver service | 485990 | soleProprietor smallBusiness | FIN BOOK +driveHomes | `business.order` | ride, driver | P0 | not looked up | 3 |
+| produceBroker | Produce broker | 424480 | smallBusiness | FIN CRM DOCS +produceLots | `business.order`, `business.shipment` | lot, grower | P1 | not looked up | 3 |
+| batteryStore | Battery and bulb store | 449210 | smallBusiness | FIN POS INV +batteryCores | `business.inventory`, `industry.retail.pointOfSale` | core, recycling drum | P0 | not looked up | 3 |
+| wheelchairVanDealer | Wheelchair van dealer | 441110 | smallBusiness | FIN CRM INV DOCS +vanFittings | `business.inventory`, `business.customerRelationship` | conversion, fitting | P1 | not looked up | 3 |
+| autoTransporter | Car carrier | 484230 | smallBusiness | FIN CRM DOCS +carLoads | `business.shipment` | vehicle, condition | P1 | not looked up | 3 |
+| craneGameRoute | Crane game route operator | 713120 | smallBusiness | FIN WORK INV +clawMachines | `common.asset` | machine, collection | P0 | not looked up | 3 |
+| aerialTramway | Aerial tramway | 487990 | smallBusiness | FIN POS DOCS +tramCabins | `industry.travel.route`, `common.asset` | cabin, rope inspection | P1 | not looked up | 3 |
+| medPackPharmacy | Medication packaging pharmacy | 456110 | smallBusiness | FIN DOCS SUBS +medPouches | `business.order`, `personal.health` | pouch, pass time | P1 | not looked up | 3 |
+| vetPharmacy | Veterinary pharmacy | 456110 | smallBusiness | FIN SHOP DOCS +petScripts | `business.order`, `personal.pets` | prescription, vet approval | P1 | not looked up | 3 |
+| religiousBookstore | Religious bookstore | 451211 | smallBusiness | FIN POS INV +churchOrders | `business.inventory`, `industry.retail.pointOfSale` | title, church account | P0 | not looked up | 3 |
+| abrasivesDistributor | Abrasives distributor | 423840 | smallBusiness | FIN INV CRM +abrasiveOrders | `business.inventory`, `business.order` | grit, belt size | P0 | not looked up | 3 |
+| hydrogenStation | Hydrogen fueling station | 457110 | smallBusiness | FIN POS +hydrogenFills | `common.asset` | dispenser, fill | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6518,6 +6529,116 @@ Screens:
 - drivers — list report — pattern: list report
 
 Models: uses `business.order`; missing `ride`, `driver`.
+
+### +produceLots
+Lots offered by grower, and the trucks sent.
+Users: produceBroker.
+
+Screens:
+- lots — list report — pattern: list report
+- loads — kanban — has: `universal.screen.recordBoard` over `business.shipment.shipment`
+
+Models: uses `business.shipment`; missing `lot`, `grower`.
+
+### +batteryCores
+Batteries by size, and the cores sent for recycling.
+Users: batteryStore.
+
+Screens:
+- stock — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- drums — document view — has: `universal.composed.fillLevels`
+
+Models: uses `business.inventory`; missing `core`, `recycling`, `drum`.
+
+### +vanFittings
+Vans by conversion, and the buyers' seating fittings.
+Users: wheelchairVanDealer.
+
+Screens:
+- vans — list report — has: `universal.screen.recordCards` over `business.inventory.inventoryItem`
+- buyers — kanban — has: `universal.screen.recordBoard` over `business.customerRelationship.opportunity`
+
+Models: uses `business.inventory`, `business.customerRelationship`; missing `conversion`, `fitting`.
+
+### +carLoads
+Cars on each load, and their condition at pickup.
+Users: autoTransporter.
+
+Screens:
+- loads — document view — has: `universal.composed.loadDiagram`
+- conditions — document view — has: `universal.composed.conditionReport`
+
+Models: uses `business.shipment`; missing `vehicle`, `condition`.
+
+### +clawMachines
+Machines by location, and the cash and prizes on each visit.
+Users: craneGameRoute.
+
+Screens:
+- machines — map view — has: `universal.composed.siteMarks`
+- collections — list report — has: `universal.composed.cashCount`
+
+Models: uses `common.asset`; missing `machine`, `collection`.
+
+### +tramCabins
+Departures by hour, and the rope and cabin inspections.
+Users: aerialTramway.
+
+Screens:
+- departures — list report — has: `universal.screen.recordTable` over `industry.travel.route.scheduledDeparture`
+- inspections — list report — has: `universal.composed.inspectionChecklist`
+
+Models: uses `industry.travel.route`; missing `cabin`, `rope`, `inspection`.
+
+### +medPouches
+Patients' pouch runs by date, and the medication lists.
+Users: medPackPharmacy.
+
+Screens:
+- runs — calendar — has: `universal.screen.recordCalendar` over `business.order.order`
+- meds — list report — has: `universal.screen.recordTable` over `personal.health.medication`
+
+Models: uses `business.order`, `personal.health`; missing `pouch`, `pass`, `time`.
+
+### +petScripts
+Prescriptions waiting on the vet, and the refills shipped.
+Users: vetPharmacy.
+
+Screens:
+- approvals — kanban — has: `universal.screen.recordBoard` over `business.order.order`
+- refills — list report — has: `universal.screen.recordTable` over `business.shipment.shipment`
+
+Models: uses `business.order`, `business.shipment`; missing `prescription`, `vet`, `approval`.
+
+### +churchOrders
+Titles in stock, and the church accounts' orders.
+Users: religiousBookstore.
+
+Screens:
+- stock — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- orders — list report — has: `universal.screen.recordTable` over `business.order.order`
+
+Models: uses `business.inventory`, `business.order`; missing `title`, `church`, `account`.
+
+### +abrasiveOrders
+Belts and discs by grit, and the shops' orders.
+Users: abrasivesDistributor.
+
+Screens:
+- stock — list report — has: `universal.screen.recordTable` over `business.inventory.inventoryItem`
+- orders — list report — has: `universal.screen.recordTable` over `business.order.order`
+
+Models: uses `business.inventory`, `business.order`; missing `grit`, `belt`, `size`.
+
+### +hydrogenFills
+Fills by dispenser, and the storage pressure.
+Users: hydrogenStation.
+
+Screens:
+- fills — list report — has: `universal.screen.recordTable` over `industry.retail.pointOfSale.saleReceipt`
+- storage — document view — has: `universal.composed.fillLevels`
+
+Models: uses `industry.retail.pointOfSale`; missing `dispenser`, `fill`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

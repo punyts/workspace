@@ -142,6 +142,10 @@ The local `stateui-mcp/data` store also holds 275 stale 1.0.0 copies of library 
 is next rebuilt.
 
 ## As built
+The twenty-fifth hundred businesses (`docs/design/business-composed-components.md`) were the first filled after the
+general screens: 113 of their 200 screens name a general screen over a library model, and 58 of those were already in
+the catalog under the same part and model. The catalog now counts 7,926 screens, 631 of them on the 17 general parts.
+
 
 - stateui-app: `src/core/blueprint/types.ts` (`field`, `fields`, `codes`, `PATTERN_FIELD_PICKS`, `PatternModel`; the
   param keys `of`, `pick`, `rows`, `count`, `each`), `src/core/convention/patterns.ts` (the reader's checks,
