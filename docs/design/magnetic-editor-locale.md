@@ -24,8 +24,8 @@ Statenet, Theme and Logic, holds it:
   saves after a pause in typing or when it is left;
 - **Show the app in**: the language the board shows the app in, and a button that opens the run page in it.
 
-The inspector gains a **Translations** section under each unlinked text the selected part holds: one field per
-language.
+The inspector gives each unlinked text the selected part holds a **Translations** button: it opens one field per
+language and a choice that adds a language.
 
 Every write goes through the person's own tools with the revision the page holds: `ui_locale_write` for translations,
 `ui_app_configure` for the default language. The validator stays the judge.
@@ -183,14 +183,23 @@ The page plumbing of `views.ts` is one map by view name for Theme, Logic and Loc
 `PAGE_HEARING`, beside `PAGE_APPS` and `PAGE_HIDDEN`.
 
 ### The inspector's Translations
-Under each unlinked string text the selected part holds directly (`_text`, not `options.<key>._label`), when the app,
-the Locale view or the board has a language besides the default: a heading "Translations" and one `textField` per
+Asked for on 2026-12-19: "For any state name that is prefixed with exactly one _ are text values that will need
+translation. Rather than show all the translated values in the properties window, instead provide a button to see the
+translations and add".
+
+Under each unlinked string text the selected part holds directly (`_text`, not `options.<key>._label`; a text is a
+property whose name starts with exactly one `_`, `isTextName`): a button "Translations ({count})", with the count of
+languages that hold a translation. Pressing it opens, in a bordered box under the field, one `textField` per
 language, named "{label} in {language}" (`inspect.translationOf`, "Title in German"), holding the app's translation or
 what was typed and not yet saved, with the component's own word as placeholder. A text left at its component's
 default (an alert's `_closeLabel`, a panel's `_toggleLabel`) is listed too, since the language check counts it; a
 linked text and a content map are not. The languages are the app's (from `/node`) merged with the Locale view's
 page-held languages (`magneticShell.languagesHeld`, which `views.ts` sets from `localeChoice.added`) and the board's
 `previewLocale`, so a language has a field before its first translation. Saving such a field creates the language.
+Under the fields, "Add a language" offers the languages of `TRANSLATION_LANGUAGES` (stateui-app's `/core`, which the
+Locale view offers too) that have no field yet; choosing one draws an empty field for it. Which text is open and the
+languages added to it are the properties section's held state (`translating`, `adding`), so one text is open at a
+time and a part chosen afresh opens none.
 
 Ids are `tr<i>_<n>` (property `i`, language `n`), dynamic and matched in `onRaised` as `prop<i>` is; they are not part
 of the page contract. The inspector computes the overlay path from the node path and `/node`'s `tree` (`root` plus the
