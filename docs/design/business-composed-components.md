@@ -653,11 +653,40 @@ the feed mix for bird seed blends, the moisture map for crawl spaces, the boatya
 None needed a new part. The library holds 473 parts, the catalog 3,001 industry apps. An app code is letters only:
 `bin/catalog.mjs` drops one with a digit.
 
+Asked for on 2026-12-18, a twenty-second time: "Do 100 more businesses we haven't checked". About 700 candidates were
+checked, and those a broader row covers were dropped (the concrete contractor for stamped concrete, the party rental
+for linens and chairs, the party entertainer for magicians and clowns, the event planner for quinceañeras, the
+coaching practice for health and career coaches, the tackle shop for bait, the boat charter for fishing charters, the
+scanning bureau for microfilm, the sports club and youth league for soccer clubs). The twenty-second hundred: home
+trades (indoor air testing, weatherization, historic windows, decorative painting, central vacuums, garage floor
+coatings, attic cleanup, finish carpentry, outdoor kitchens), food makers (yogurt, crackers, salad dressing,
+freeze-dried foods, protein bars, granola, roasted nuts, a rice mill), job shops (blow molding, Swiss screw machining,
+wire forming, injection molds, urethane casting, kiosks, gazebos, bedding, treestands, game calls, trail cameras,
+livestock chutes), farm work (plant breeding, an herb farm, seed certification), freight and aviation (an ocean freight
+consolidator, a ground handler, aircraft deicing, a ship repair yard, office relocation, returns processing, an
+inventory liquidator, used cooking oil collection), professionals (regulatory affairs, medical, technical, proposal
+and resume writing, CRM, data, AI and cloud consultancies, managed backup, a payment card security assessor), money
+(payday lending, money transfer, debt settlement, a pharmacy benefit manager), care (a food testing lab, remote patient
+monitoring, medical interpreters, an egg donor agency, a mail order pharmacy, an AED program, a dyslexia center),
+conservators (paper, textile, fine art, furniture), beauty (spray tans, permanent makeup, hair braiding, energy
+healing, image consultants, personal shoppers, an etiquette school), government (a county auditor, a county jail) and
+community (a handbell choir, a science center, band instrument rental, a writers conference, a book festival, a
+business improvement district, a Main Street program, an event decorator, a gown rental, furniture rental, art
+installers, a church supply store, a community media center, a music arranger, a drone racing league, a beekeepers
+association, community sailing, a ski racing club, a ski patrol, an alumni association, a scout troop, a rescue
+squad). Their US establishment counts were not looked up. Of their 200 screens 178 are patterns and 22 are filled by
+18 existing parts (the insulation certificate for weatherization and attic jobs, the Gantt chart for mold builds,
+ship repairs and regulatory submissions, the floor plan for office furniture and office moves, the color match for
+decorative finishes, the brow map for permanent makeup, the ski hill incident report for the ski patrol, the unit
+status map for the rescue squad, the asset checkout for band instruments, the cargo pallet plan for the ground
+handler, the receiving check for returns, and the like). None needed a new part. The library holds 473 parts, the
+catalog 3,101 industry apps.
+
 The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name these parts instead of planned
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, the tenth hundred's to 197 more, and the eleventh hundred's, reusing 77 parts, to 16 more; the consolidation then moved 1,148 to patterns and merged 64 into others, leaving 471; the twelfth hundred's, reusing 38 parts, came to 2 more; the thirteenth hundred's, reusing 32, to none; the fourteenth hundred's, reusing 41, to none; the fifteenth hundred's, reusing 31, to none; the sixteenth hundred's, reusing 20, to none; the seventeenth hundred's, reusing 21, to none; the eighteenth hundred's, reusing 38, to none; the nineteenth hundred's, reusing 32, to none; the twentieth hundred's, reusing 20, to none; the twenty-first hundred's, reusing 14, to none. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, the tenth hundred's to 197 more, and the eleventh hundred's, reusing 77 parts, to 16 more; the consolidation then moved 1,148 to patterns and merged 64 into others, leaving 471; the twelfth hundred's, reusing 38 parts, came to 2 more; the thirteenth hundred's, reusing 32, to none; the fourteenth hundred's, reusing 41, to none; the fifteenth hundred's, reusing 31, to none; the sixteenth hundred's, reusing 20, to none; the seventeenth hundred's, reusing 21, to none; the eighteenth hundred's, reusing 38, to none; the nineteenth hundred's, reusing 32, to none; the twentieth hundred's, reusing 20, to none; the twenty-first hundred's, reusing 14, to none; the twenty-second hundred's, reusing 18, to none. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -1202,6 +1231,9 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
 - `docs/research/catalog-sectors-*.md`: the twenty-first hundred's rows and their industry apps (`+crushLots` to
   `+pretrialCheckins` and `+aerialShoots`), 19 of whose screens name existing parts and none a new one;
   `bin/catalog.mjs` `VERTICALS` places them.
+- `docs/research/catalog-sectors-*.md`: the twenty-second hundred's rows and their industry apps (`+airTests` to
+  `+squadCalls`), 22 of whose screens name existing parts and none a new one; `bin/catalog.mjs` `VERTICALS` places
+  them.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
 - Tests: stateui-mcp `test/library.test.ts`, `test/libraryTake.test.ts`, `test/libraryTools.test.ts`; statenet

@@ -415,6 +415,27 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | stoneRestoration | Stone restoration company | 561790 | soleProprietor smallBusiness | FIN CRM WORK +stoneJobs | `business.project` | job, floor | P0 | not looked up | 3 |
 | kitchenEquipmentRepair | Commercial kitchen equipment repair | 811310 | smallBusiness | FIN INV CRM WORK +kitchenCalls | `business.workEffort`, `common.asset` | call, part | P0 | not looked up | 3 |
 | cohousing | Cohousing community | 813990 | nonProfit | FIN SUBS +cohousingShifts | `business.subscription`, `common.place` | household, work shift | P0 | not looked up | 3 |
+| foodTestingLab | Food testing lab | 541380 | smallBusiness | FIN DOCS +foodSamples | `science.measurement`, `common.document` | sample, result | P1 | not looked up | 3 |
+| imageConsultant | Image consultant | 812990 | soleProprietor smallBusiness | FIN BOOK CRM +imageSessions | `business.customerRelationship` | client, session | P0 | not looked up | 3 |
+| personalShopper | Personal shopper | 812990 | soleProprietor smallBusiness | FIN CRM +shopperPulls | `business.order` | client, pull | P0 | not looked up | 3 |
+| etiquetteSchool | Etiquette school | 611699 | soleProprietor smallBusiness | FIN BOOK +etiquetteClasses | `business.subscription` | student, class | P0 | not looked up | 3 |
+| paperConservator | Paper conservator | 811490 | soleProprietor smallBusiness | FIN CRM DOCS +paperTreatments | `business.workEffort`, `common.document` | object, treatment | P0 | not looked up | 3 |
+| textileConservator | Textile conservator | 811490 | soleProprietor smallBusiness | FIN CRM DOCS +textileTreatments | `business.workEffort`, `common.document` | textile, treatment | P0 | not looked up | 3 |
+| artConservator | Fine art conservator | 811490 | soleProprietor smallBusiness | FIN CRM DOCS +artTreatments | `business.workEffort`, `common.document` | painting, treatment | P0 | not looked up | 3 |
+| furnitureRestorer | Furniture restorer | 811420 | soleProprietor smallBusiness | FIN CRM WORK +furnitureJobs | `business.workEffort` | piece, job | P0 | not looked up | 3 |
+| aedProgram | AED program manager | 561990 | smallBusiness | FIN DOCS SUBS +aedChecks | `common.asset`, `common.compliance` | device, check | P1 | not looked up | 3 |
+| dyslexiaCenter | Dyslexia tutoring center | 611691 | soleProprietor smallBusiness | FIN BOOK +dyslexiaSessions | `business.subscription` | student, session | P0 | not looked up | 3 |
+| remotePatientMonitoring | Remote patient monitoring service | 621999 | smallBusiness | FIN DOCS +rpmReadings | `science.measurement`, `business.customerRelationship` | patient, reading | P2 | not looked up | 3 |
+| medicalInterpreters | Medical interpreting agency | 541930 | smallBusiness | FIN BOOK PEOPLE +interpreterJobs | `business.order`, `business.workEffort` | appointment, interpreter | P1 | not looked up | 3 |
+| eggDonorAgency | Egg donor agency | 621991 | smallBusiness | FIN CRM DOCS +donorMatches | `business.project` | match, cycle | P2 | not looked up | 3 |
+| sprayTanStudio | Spray tan studio | 812199 | soleProprietor smallBusiness | FIN BOOK POS +tanSessions | `industry.hospitality.reservation` | client, session | P0 | not looked up | 3 |
+| permanentMakeup | Permanent makeup studio | 812199 | soleProprietor smallBusiness | FIN BOOK DOCS +pmuBookings | `industry.hospitality.reservation` | client, procedure | P1 | not looked up | 3 |
+| hairBraiding | Hair braiding salon | 812112 | soleProprietor smallBusiness | FIN BOOK POS +braidBookings | `industry.hospitality.reservation` | client, style | P0 | not looked up | 3 |
+| energyHealing | Energy healing practice | 812199 | soleProprietor smallBusiness | FIN BOOK +healingSessions | `industry.hospitality.reservation` | client, session | P0 | not looked up | 3 |
+| countyJail | County jail | 922140 | government | FIN DOCS +jailCounts | `business.workEffort`, `common.compliance` | inmate, count | P2 | not looked up | 3 |
+| gownRental | Gown rental shop | 532281 | soleProprietor smallBusiness | FIN BOOK POS +gownRentals | `business.order` | gown, rental | P0 | not looked up | 3 |
+| furnitureRental | Furniture rental company | 532310 | smallBusiness | FIN INV CRM +furnitureLeases | `common.agreement`, `business.inventory` | lease, item | P0 | not looked up | 3 |
+| artInstaller | Art installation company | 561990 | soleProprietor smallBusiness | FIN CRM WORK +artInstalls | `business.workEffort` | install, piece | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6510,6 +6531,216 @@ Screens:
 - shifts — calendar — pattern: calendar
 
 Models: uses `business.subscription`; missing `household`, `work`, `shift`.
+
+### +foodSamples
+Samples received with their chain of custody and the results.
+Users: foodTestingLab.
+
+Screens:
+- custody — document view — has: `universal.composed.sampleChain`
+- results — list report — pattern: list report
+
+Models: uses `science.measurement`; missing `sample`, `result`.
+
+### +imageSessions
+Sessions by day and the clients.
+Users: imageConsultant.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- clients — list report — pattern: list report
+
+Models: uses `business.customerRelationship`; missing `client`, `session`.
+
+### +shopperPulls
+Client requests by stage and the items pulled.
+Users: personalShopper.
+
+Screens:
+- requests — kanban — pattern: kanban
+- items — list report — pattern: list report
+
+Models: uses `business.order`; missing `client`, `pull`.
+
+### +etiquetteClasses
+Classes by date and the students.
+Users: etiquetteSchool.
+
+Screens:
+- classes — calendar — pattern: calendar
+- students — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `student`, `class`.
+
+### +paperTreatments
+Objects by stage and the treatment notes.
+Users: paperConservator.
+
+Screens:
+- objects — kanban — pattern: kanban
+- notes — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `object`, `treatment`.
+
+### +textileTreatments
+Textiles by stage and the treatment notes.
+Users: textileConservator.
+
+Screens:
+- objects — kanban — pattern: kanban
+- notes — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `textile`, `treatment`.
+
+### +artTreatments
+Works by stage and the estimates.
+Users: artConservator.
+
+Screens:
+- works — kanban — pattern: kanban
+- estimates — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `painting`, `treatment`.
+
+### +furnitureJobs
+Pieces by stage and the quotes.
+Users: furnitureRestorer.
+
+Screens:
+- pieces — kanban — pattern: kanban
+- quotes — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `piece`, `job`.
+
+### +aedChecks
+Devices by site and each monthly check.
+Users: aedProgram.
+
+Screens:
+- devices — list report — pattern: list report
+- check — create and edit form — has: `universal.composed.inspectionChecklist`
+
+Models: uses `common.compliance`; missing `device`, `check`.
+
+### +dyslexiaSessions
+Sessions by week and the students' progress.
+Users: dyslexiaCenter.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- students — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `student`, `session`.
+
+### +rpmReadings
+Readings out of range and the patients enrolled.
+Users: remotePatientMonitoring.
+
+Screens:
+- alerts — worklist — pattern: worklist
+- patients — list report — pattern: list report
+
+Models: uses `science.measurement`; missing `patient`, `reading`.
+
+### +interpreterJobs
+Appointments by day and the interpreters.
+Users: medicalInterpreters.
+
+Screens:
+- appointments — calendar — pattern: calendar
+- interpreters — list report — pattern: list report
+
+Models: uses `business.order`; missing `appointment`, `interpreter`.
+
+### +donorMatches
+Matches by stage and the donors.
+Users: eggDonorAgency.
+
+Screens:
+- matches — kanban — pattern: kanban
+- donors — list report — pattern: list report
+
+Models: uses `business.project`; missing `match`, `cycle`.
+
+### +tanSessions
+Sessions by slot and the packages.
+Users: sprayTanStudio.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- packages — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `client`, `session`.
+
+### +pmuBookings
+Appointments by day and each client's brow map.
+Users: permanentMakeup.
+
+Screens:
+- appointments — calendar — pattern: calendar
+- map — document view — has: `universal.composed.browMapping`
+
+Models: uses `industry.hospitality.reservation`; missing `client`, `procedure`.
+
+### +braidBookings
+Appointments by braider and the styles.
+Users: hairBraiding.
+
+Screens:
+- appointments — calendar — pattern: calendar
+- styles — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `client`, `style`.
+
+### +healingSessions
+Sessions by day and the clients.
+Users: energyHealing.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- clients — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `client`, `session`.
+
+### +jailCounts
+Inmates by housing unit and the headcounts.
+Users: countyJail.
+
+Screens:
+- inmates — list report — pattern: list report
+- counts — transaction entry — pattern: transaction entry
+
+Models: uses `common.compliance`; missing `inmate`, `count`.
+
+### +gownRentals
+Rentals by date and the gowns.
+Users: gownRental.
+
+Screens:
+- rentals — calendar — pattern: calendar
+- gowns — list report — pattern: list report
+
+Models: uses `business.order`; missing `gown`, `rental`.
+
+### +furnitureLeases
+Leases and the items out.
+Users: furnitureRental.
+
+Screens:
+- leases — list report — pattern: list report
+- items — list report — pattern: list report
+
+Models: uses `common.agreement`; missing `lease`, `item`.
+
+### +artInstalls
+Installs by date and the pieces.
+Users: artInstaller.
+
+Screens:
+- installs — calendar — pattern: calendar
+- pieces — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `install`, `piece`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

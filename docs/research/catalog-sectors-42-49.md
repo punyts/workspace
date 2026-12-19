@@ -385,6 +385,18 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | yachtProvisioning | Yacht provisioning service | 424490 | soleProprietor smallBusiness | FIN CRM +provisionOrders | `business.order` | order, delivery | P0 | not looked up | 3 |
 | charterBroker | Private jet charter broker | 488190 | smallBusiness | FIN CRM +charterTrips | `business.order` | trip, quote | P0 | not looked up | 3 |
 | grainInspection | Official grain inspection agency | 488999 | smallBusiness | FIN DOCS +grainGrades | `science.measurement`, `common.document` | sample, certificate | P1 | not looked up | 3 |
+| safetySupplyDistributor | Safety supply distributor | 423990 | smallBusiness | FIN INV CRM +safetyOrders | `business.order`, `business.inventory` | account, order | P0 | not looked up | 3 |
+| churchSupplyStore | Church supply store | 453998 | soleProprietor smallBusiness | FIN INV POS +churchSupplies | `industry.retail.pointOfSale`, `business.inventory` | item, order | P0 | not looked up | 3 |
+| mailOrderPharmacy | Mail order pharmacy | 446110 | smallBusiness | FIN INV DOCS +rxShipments | `business.order` | prescription, shipment | P2 | not looked up | 3 |
+| officeFurnitureDealer | Office furniture dealer | 423210 | smallBusiness | FIN INV CRM +furnitureProjects | `business.order` | project, order | P0 | not looked up | 3 |
+| nvocc | Ocean freight consolidator | 488510 | smallBusiness | FIN CRM DOCS +oceanBookings | `business.order`, `common.document` | booking, container | P1 | not looked up | 3 |
+| groundHandler | Airport ground handler | 488119 | smallBusiness | FIN PEOPLE +groundTurns | `business.workEffort` | flight, turn | P1 | not looked up | 3 |
+| aircraftDeicing | Aircraft deicing service | 488119 | smallBusiness | FIN DOCS +deiceLog | `business.workEffort`, `common.compliance` | aircraft, treatment | P1 | not looked up | 3 |
+| shipRepairYard | Ship repair yard | 336611 | smallBusiness | FIN CRM WORK +vesselRepairs | `business.project` | vessel, work item | P1 | not looked up | 3 |
+| officeRelocation | Office relocation company | 484210 | smallBusiness | FIN CRM +officeMoves | `business.project` | move, floor | P0 | not looked up | 3 |
+| reverseLogistics | Returns processing center | 493190 | smallBusiness | FIN INV +returnsDesk | `business.inventory`, `business.order` | return, grade | P0 | not looked up | 3 |
+| inventoryLiquidator | Inventory liquidator | 423990 | smallBusiness | FIN INV CRM +liquidationLots | `business.inventory`, `business.order` | lot, buyer | P0 | not looked up | 3 |
+| cookingOilCollector | Used cooking oil collector | 562119 | soleProprietor smallBusiness | FIN CRM +fryerOilPickups | `business.workEffort` | restaurant, pickup | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6111,6 +6123,126 @@ Screens:
 - certificates — list report — pattern: list report
 
 Models: uses `science.measurement`; missing `sample`, `certificate`.
+
+### +safetyOrders
+Orders and the stock.
+Users: safetySupplyDistributor.
+
+Screens:
+- orders — list report — pattern: list report
+- stock — list report — pattern: list report
+
+Models: uses `business.order`; missing `account`, `order`.
+
+### +churchSupplies
+Stock and the parish orders.
+Users: churchSupplyStore.
+
+Screens:
+- stock — list report — pattern: list report
+- orders — kanban — pattern: kanban
+
+Models: uses `industry.retail.pointOfSale`; missing `item`, `order`.
+
+### +rxShipments
+Prescriptions by stage and the shipments.
+Users: mailOrderPharmacy.
+
+Screens:
+- scripts — kanban — pattern: kanban
+- shipments — list report — pattern: list report
+
+Models: uses `business.order`; missing `prescription`, `shipment`.
+
+### +furnitureProjects
+Projects by stage and each floor's layout.
+Users: officeFurnitureDealer.
+
+Screens:
+- projects — kanban — pattern: kanban
+- layout — document view — has: `universal.composed.floorPlan`
+
+Models: uses `business.order`; missing `project`, `order`.
+
+### +oceanBookings
+Bookings by sailing and the bills of lading.
+Users: nvocc.
+
+Screens:
+- bookings — list report — pattern: list report
+- bills — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `booking`, `container`.
+
+### +groundTurns
+Flights by turn and each cargo pallet built.
+Users: groundHandler.
+
+Screens:
+- turns — transaction entry — pattern: transaction entry
+- pallets — document view — has: `universal.composed.uldPlan`
+
+Models: uses `business.workEffort`; missing `flight`, `turn`.
+
+### +deiceLog
+Aircraft treated and the fluid used.
+Users: aircraftDeicing.
+
+Screens:
+- treatments — transaction entry — pattern: transaction entry
+- fluid — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `aircraft`, `treatment`.
+
+### +vesselRepairs
+Vessels in the yard on the time line and the work items.
+Users: shipRepairYard.
+
+Screens:
+- plan — document view — has: `universal.composed.ganttChart`
+- items — list report — pattern: list report
+
+Models: uses `business.project`; missing `vessel`, `work`, `item`.
+
+### +officeMoves
+Moves by date and each floor's plan.
+Users: officeRelocation.
+
+Screens:
+- moves — calendar — pattern: calendar
+- plan — document view — has: `universal.composed.floorPlan`
+
+Models: uses `business.project`; missing `move`, `floor`.
+
+### +returnsDesk
+Returns received against the RMA and the grades.
+Users: reverseLogistics.
+
+Screens:
+- receiving — document view — has: `universal.composed.receivingCheck`
+- grades — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `return`, `grade`.
+
+### +liquidationLots
+Lots bought and the buyers.
+Users: inventoryLiquidator.
+
+Screens:
+- lots — list report — pattern: list report
+- buyers — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `lot`, `buyer`.
+
+### +fryerOilPickups
+The day's restaurant stops and the gallons collected.
+Users: cookingOilCollector.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- pickups — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `restaurant`, `pickup`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

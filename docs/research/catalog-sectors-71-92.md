@@ -541,6 +541,22 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | ignitionInterlock | Ignition interlock provider | 811198 | smallBusiness | FIN BOOK DOCS +interlockClients | `business.workEffort`, `common.compliance` | client, calibration | P1 | not looked up | 3 |
 | electronicMonitoring | Electronic monitoring provider | 561621 | smallBusiness | FIN DOCS +monitorAlerts | `business.workEffort`, `common.compliance` | client, alert | P2 | not looked up | 3 |
 | pretrialServices | Pretrial services agency | 922190 | government | FIN DOCS +pretrialCheckins | `business.workEffort`, `common.compliance` | defendant, check-in | P2 | not looked up | 3 |
+| handbellChoir | Community handbell choir | 711130 | nonProfit | FIN SUBS +ringerSchedule | `business.subscription` | ringer, concert | P0 | not looked up | 3 |
+| scienceCenter | Science center | 712110 | nonProfit | FIN SUBS POS +scienceVisits | `business.subscription`, `business.order` | visit, program | P0 | not looked up | 3 |
+| bandInstrumentRental | School band instrument rental | 532289 | smallBusiness | FIN INV SUBS +bandRentals | `common.agreement`, `common.asset` | instrument, rental | P0 | not looked up | 3 |
+| writersConference | Writers conference | 711310 | nonProfit | FIN BOOK +conferenceSessions | `business.order` | attendee, session | P0 | not looked up | 3 |
+| bookFestival | Book festival | 711310 | nonProfit | FIN CRM +festivalAuthors | `business.project` | author, event | P0 | not looked up | 3 |
+| businessImprovementDistrict | Business improvement district | 813910 | nonProfit | FIN DOCS +bidRequests | `business.workEffort` | property, service request | P0 | not looked up | 3 |
+| mainStreetProgram | Main Street program | 813910 | nonProfit | FIN CRM +mainStreetEvents | `business.project` | business, event | P0 | not looked up | 3 |
+| eventDecorator | Event decorator | 541490 | soleProprietor smallBusiness | FIN CRM WORK +decorEvents | `business.order` | event, decor | P0 | not looked up | 3 |
+| droneRacingLeague | Drone racing league | 711219 | nonProfit | FIN SUBS +droneHeats | `business.subscription` | pilot, heat | P0 | not looked up | 3 |
+| beekeepersAssociation | Beekeepers association | 813910 | nonProfit | FIN SUBS +swarmCalls | `business.subscription` | member, swarm call | P0 | not looked up | 3 |
+| communitySailing | Community sailing center | 713990 | nonProfit | FIN SUBS BOOK +sailCheckouts | `business.subscription` | member, boat | P0 | not looked up | 3 |
+| skiRacingClub | Ski racing club | 813410 | nonProfit | FIN SUBS +skiRaces | `business.subscription` | racer, race | P0 | not looked up | 3 |
+| skiPatrol | Volunteer ski patrol | 813410 | nonProfit | FIN DOCS +patrolIncidents | `business.workEffort` | patroller, incident | P1 | not looked up | 3 |
+| alumniAssociation | Alumni association | 813410 | nonProfit | FIN SUBS CRM +alumniEvents | `business.subscription`, `business.customerRelationship` | alumnus, event | P0 | not looked up | 3 |
+| scoutTroop | Scout troop | 813410 | nonProfit | FIN SUBS +scoutRanks | `business.subscription` | scout, rank | P0 | not looked up | 3 |
+| rescueSquad | Volunteer rescue squad | 621910 | nonProfit | FIN DOCS +squadCalls | `business.workEffort` | call, unit | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -7666,6 +7682,166 @@ Screens:
 - checkins — calendar — pattern: calendar
 
 Models: uses `common.compliance`; missing `defendant`, `check-in`.
+
+### +ringerSchedule
+Rehearsals and concerts and the ringers.
+Users: handbellChoir.
+
+Screens:
+- events — calendar — pattern: calendar
+- ringers — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `ringer`, `concert`.
+
+### +scienceVisits
+School visits booked and the members.
+Users: scienceCenter.
+
+Screens:
+- visits — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.order`; missing `visit`, `program`.
+
+### +bandRentals
+Instruments checked out to students and the rentals.
+Users: bandInstrumentRental.
+
+Screens:
+- checkout — create and edit form — has: `universal.composed.assetCheckout`
+- rentals — list report — pattern: list report
+
+Models: uses `common.agreement`; missing `instrument`, `rental`.
+
+### +conferenceSessions
+Sessions by day and the attendees.
+Users: writersConference.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- attendees — list report — pattern: list report
+
+Models: uses `business.order`; missing `attendee`, `session`.
+
+### +festivalAuthors
+Authors confirmed and the events by stage.
+Users: bookFestival.
+
+Screens:
+- authors — list report — pattern: list report
+- events — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `author`, `event`.
+
+### +bidRequests
+Service requests by block and the assessments.
+Users: businessImprovementDistrict.
+
+Screens:
+- requests — worklist — pattern: worklist
+- assessments — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `property`, `service`, `request`.
+
+### +mainStreetEvents
+Downtown events and the business members.
+Users: mainStreetProgram.
+
+Screens:
+- events — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.project`; missing `business`, `event`.
+
+### +decorEvents
+Events by date and the decor packed.
+Users: eventDecorator.
+
+Screens:
+- events — calendar — pattern: calendar
+- decor — list report — pattern: list report
+
+Models: uses `business.order`; missing `event`, `decor`.
+
+### +droneHeats
+Race days and the heat times.
+Users: droneRacingLeague.
+
+Screens:
+- races — calendar — pattern: calendar
+- heats — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `pilot`, `heat`.
+
+### +swarmCalls
+Members and the swarm calls.
+Users: beekeepersAssociation.
+
+Screens:
+- members — list report — pattern: list report
+- calls — worklist — pattern: worklist
+
+Models: uses `business.subscription`; missing `member`, `swarm`, `call`.
+
+### +sailCheckouts
+Boats out by day and the members.
+Users: communitySailing.
+
+Screens:
+- checkouts — transaction entry — pattern: transaction entry
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `member`, `boat`.
+
+### +skiRaces
+Races and the racers' results.
+Users: skiRacingClub.
+
+Screens:
+- races — calendar — pattern: calendar
+- results — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `racer`, `race`.
+
+### +patrolIncidents
+Shifts and each incident on the hill.
+Users: skiPatrol.
+
+Screens:
+- shifts — calendar — pattern: calendar
+- incident — create and edit form — has: `universal.composed.incidentLocation`
+
+Models: uses `business.workEffort`; missing `patroller`, `incident`.
+
+### +alumniEvents
+Alumni and the reunions.
+Users: alumniAssociation.
+
+Screens:
+- alumni — list report — pattern: list report
+- events — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `alumnus`, `event`.
+
+### +scoutRanks
+Scouts and their rank requirements.
+Users: scoutTroop.
+
+Screens:
+- scouts — list report — pattern: list report
+- ranks — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `scout`, `rank`.
+
+### +squadCalls
+Units by status and the calls run.
+Users: rescueSquad.
+
+Screens:
+- units — map view — has: `universal.composed.unitStatusMap`
+- calls — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `call`, `unit`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

@@ -419,6 +419,24 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | filmFestival | Film festival | 711310 | nonProfit | FIN CRM POS +festivalScreenings | `business.order`, `business.project` | film, screening | P0 | not looked up | 3 |
 | estateManagement | Private estate management firm | 561110 | soleProprietor smallBusiness | FIN CRM PEOPLE +estateTasks | `business.workEffort`, `common.place` | estate, task | P0 | not looked up | 3 |
 | aerialPhotography | Aerial photography firm | 481219 | soleProprietor smallBusiness | FIN CRM ASSET +aerialShoots | `business.order`, `common.asset` | flight, shoot | P0 | not looked up | 3 |
+| regulatoryConsultant | Regulatory affairs consultancy | 541690 | smallBusiness | FIN CRM DOCS +submissions | `business.project`, `common.compliance` | submission, task | P1 | not looked up | 3 |
+| medicalWriter | Medical writing firm | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +medDocs | `business.project`, `common.document` | document, review | P0 | not looked up | 3 |
+| technicalWriter | Technical writing firm | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +manuals | `business.project`, `common.document` | manual, draft | P0 | not looked up | 3 |
+| proposalWriter | Proposal writing firm | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +bidProposals | `business.project` | bid, section | P0 | not looked up | 3 |
+| resumeWriter | Resume writing service | 561410 | soleProprietor smallBusiness | FIN CRM DOCS +resumeOrders | `business.order` | client, draft | P0 | not looked up | 3 |
+| crmConsultancy | CRM implementation consultancy | 541512 | smallBusiness | FIN CRM +crmProjects | `business.project` | client, sprint | P0 | not looked up | 3 |
+| dataAnalyticsFirm | Data analytics firm | 541512 | smallBusiness | FIN CRM +analyticsClients | `business.project` | client, report | P0 | not looked up | 3 |
+| aiConsultancy | AI consultancy | 541512 | smallBusiness | FIN CRM +aiPilots | `business.project` | client, pilot | P0 | not looked up | 3 |
+| cloudConsultancy | Cloud migration consultancy | 541512 | smallBusiness | FIN CRM +migrationWaves | `business.project` | workload, wave | P0 | not looked up | 3 |
+| backupProvider | Managed backup provider | 518210 | smallBusiness | FIN SUBS DESK +backupJobs | `business.subscription`, `common.asset` | client, job | P0 | not looked up | 3 |
+| pciAssessor | Payment card security assessor | 541690 | smallBusiness | FIN CRM DOCS +pciFindings | `common.compliance`, `business.project` | assessment, finding | P1 | not looked up | 3 |
+| communityMediaCenter | Community media center | 519130 | nonProfit | FIN SUBS BOOK +mediaBookings | `business.subscription` | member, studio | P0 | not looked up | 3 |
+| musicArranger | Music arranger | 711510 | soleProprietor smallBusiness | FIN CRM +arrangerCommissions | `business.order` | chart, commission | P0 | not looked up | 3 |
+| paydayLender | Payday lender | 522390 | smallBusiness | FIN DOCS POS +paydayLoans | `common.agreement` | loan, payment | P2 | not looked up | 3 |
+| remittanceAgent | Money transfer agent | 522390 | soleProprietor smallBusiness | FIN DOCS POS +transfers | `business.order`, `common.compliance` | transfer, sender | P2 | not looked up | 3 |
+| debtSettlement | Debt settlement firm | 541990 | smallBusiness | FIN CRM DOCS +settlements | `common.agreement`, `business.workEffort` | client, settlement | P2 | not looked up | 3 |
+| countyAuditor | County auditor's office | 921130 | government | FIN DOCS +auditorClaims | `common.document` | claim, warrant | P1 | not looked up | 3 |
+| pharmacyBenefitManager | Pharmacy benefit manager | 524292 | smallBusiness | FIN DOCS +pbmClaims | `common.agreement` | plan, claim | P2 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -6774,6 +6792,186 @@ Screens:
 - orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `flight`, `shoot`.
+
+### +submissions
+Submissions on the time line and the open questions.
+Users: regulatoryConsultant.
+
+Screens:
+- plan — document view — has: `universal.composed.ganttChart`
+- questions — worklist — pattern: worklist
+
+Models: uses `business.project`; missing `submission`, `task`.
+
+### +medDocs
+Documents by stage and the review comments.
+Users: medicalWriter.
+
+Screens:
+- docs — kanban — pattern: kanban
+- comments — list report — pattern: list report
+
+Models: uses `common.document`; missing `document`, `review`.
+
+### +manuals
+Manuals by stage and the hours.
+Users: technicalWriter.
+
+Screens:
+- manuals — kanban — pattern: kanban
+- hours — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `manual`, `draft`.
+
+### +bidProposals
+Bids by due date and the sections.
+Users: proposalWriter.
+
+Screens:
+- bids — calendar — pattern: calendar
+- sections — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `bid`, `section`.
+
+### +resumeOrders
+Orders by stage and the clients.
+Users: resumeWriter.
+
+Screens:
+- orders — kanban — pattern: kanban
+- clients — list report — pattern: list report
+
+Models: uses `business.order`; missing `client`, `draft`.
+
+### +crmProjects
+Projects by stage and the hours.
+Users: crmConsultancy.
+
+Screens:
+- projects — kanban — pattern: kanban
+- hours — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `client`, `sprint`.
+
+### +analyticsClients
+Each client's headline figures and the projects.
+Users: dataAnalyticsFirm.
+
+Screens:
+- figures — document view — has: `universal.composed.dashboardGrid`
+- projects — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `client`, `report`.
+
+### +aiPilots
+Pilots by stage and the clients.
+Users: aiConsultancy.
+
+Screens:
+- pilots — kanban — pattern: kanban
+- clients — list report — pattern: list report
+
+Models: uses `business.project`; missing `client`, `pilot`.
+
+### +migrationWaves
+Workloads by wave and the cutovers.
+Users: cloudConsultancy.
+
+Screens:
+- workloads — kanban — pattern: kanban
+- cutovers — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `workload`, `wave`.
+
+### +backupJobs
+Backup jobs by result and the clients.
+Users: backupProvider.
+
+Screens:
+- jobs — worklist — pattern: worklist
+- clients — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `client`, `job`.
+
+### +pciFindings
+Assessments by stage and the findings.
+Users: pciAssessor.
+
+Screens:
+- assessments — kanban — pattern: kanban
+- findings — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `assessment`, `finding`.
+
+### +mediaBookings
+Studio and gear bookings by day and the members.
+Users: communityMediaCenter.
+
+Screens:
+- bookings — document view — has: `universal.composed.resourceDay`
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `member`, `studio`.
+
+### +arrangerCommissions
+Commissions by stage and the charts.
+Users: musicArranger.
+
+Screens:
+- commissions — kanban — pattern: kanban
+- charts — list report — pattern: list report
+
+Models: uses `business.order`; missing `chart`, `commission`.
+
+### +paydayLoans
+Loans due and the payments.
+Users: paydayLender.
+
+Screens:
+- loans — calendar — pattern: calendar
+- payments — transaction entry — pattern: transaction entry
+
+Models: uses `common.agreement`; missing `loan`, `payment`.
+
+### +transfers
+Transfers sent and the senders.
+Users: remittanceAgent.
+
+Screens:
+- transfers — transaction entry — pattern: transaction entry
+- senders — list report — pattern: list report
+
+Models: uses `business.order`; missing `transfer`, `sender`.
+
+### +settlements
+Clients' debts and the settlements by stage.
+Users: debtSettlement.
+
+Screens:
+- debts — list report — pattern: list report
+- settlements — kanban — pattern: kanban
+
+Models: uses `common.agreement`; missing `client`, `settlement`.
+
+### +auditorClaims
+Claims in review and the warrants issued.
+Users: countyAuditor.
+
+Screens:
+- claims — worklist — pattern: worklist
+- warrants — list report — pattern: list report
+
+Models: uses `common.document`; missing `claim`, `warrant`.
+
+### +pbmClaims
+Plans and the claims adjudicated.
+Users: pharmacyBenefitManager.
+
+Screens:
+- plans — list report — pattern: list report
+- claims — transaction entry — pattern: transaction entry
+
+Models: uses `common.agreement`; missing `plan`, `claim`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

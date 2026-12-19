@@ -665,6 +665,39 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | targetedGrazing | Targeted grazing service | 115210 | soleProprietor smallBusiness | FIN CRM +grazingSites | `business.workEffort`, `common.place` | site, herd move | P0 | not looked up | 3 |
 | mobileSlaughter | Mobile slaughter unit | 311611 | smallBusiness | FIN CRM DOCS +killDays | `business.workEffort`, `business.order` | farm, kill day | P1 | not looked up | 3 |
 | deerProcessor | Deer processor | 311611 | soleProprietor smallBusiness | FIN CRM POS +deerOrders | `business.order` | deer, order | P0 | not looked up | 3 |
+| indoorAirQuality | Indoor air quality testing firm | 541620 | soleProprietor smallBusiness | FIN CRM DOCS +airTests | `science.measurement`, `business.workEffort` | site, sample | P1 | not looked up | 3 |
+| weatherizationProgram | Weatherization assistance program | 238310 | nonProfit | FIN DOCS +weatherizedHomes | `business.project`, `common.compliance` | home, measure | P1 | not looked up | 3 |
+| windowRestoration | Historic window restorer | 238350 | soleProprietor smallBusiness | FIN CRM WORK +sashJobs | `business.project` | window, sash | P0 | not looked up | 3 |
+| decorativePainter | Decorative painter | 238320 | soleProprietor smallBusiness | FIN CRM WORK +finishJobs | `business.project`, `business.order` | job, finish | P0 | not looked up | 3 |
+| centralVacuum | Central vacuum installer | 238290 | soleProprietor smallBusiness | FIN CRM WORK +vacInstalls | `business.workEffort` | home, install | P0 | not looked up | 3 |
+| garageFloorCoating | Garage floor coating contractor | 238330 | soleProprietor smallBusiness | FIN CRM WORK +garageCoats | `business.project` | garage, coat | P0 | not looked up | 3 |
+| atticCleanup | Attic cleanup and insulation company | 238310 | soleProprietor smallBusiness | FIN CRM WORK +atticJobs | `business.project` | attic, job | P0 | not looked up | 3 |
+| finishCarpenter | Finish carpenter | 238350 | soleProprietor smallBusiness | FIN CRM WORK +trimJobs | `business.project` | house, trim package | P0 | not looked up | 3 |
+| treestandMaker | Treestand and blind maker | 339920 | smallBusiness | FIN INV SHOP +standOrders | `business.product`, `business.order` | model, order | P0 | not looked up | 3 |
+| gameCallMaker | Game call maker | 339920 | soleProprietor smallBusiness | FIN INV SHOP +callOrders | `business.product`, `business.order` | call, order | P0 | not looked up | 3 |
+| trailCameraMaker | Trail camera maker | 334310 | smallBusiness | FIN INV SHOP +cameraReturns | `business.product`, `business.order` | model, return | P0 | not looked up | 3 |
+| yogurtMaker | Yogurt maker | 311511 | smallBusiness | FIN INV CRM +yogurtBatches | `business.product`, `business.inventory` | batch, case | P1 | not looked up | 3 |
+| crackerMaker | Cracker bakery | 311821 | smallBusiness | FIN INV CRM +crackerRuns | `business.product`, `business.order` | run, order | P0 | not looked up | 3 |
+| saladDressingMaker | Salad dressing maker | 311941 | smallBusiness | FIN INV CRM +dressingBatches | `business.product`, `business.inventory` | recipe, batch | P1 | not looked up | 3 |
+| freezeDriedFoods | Freeze-dried food maker | 311423 | smallBusiness | FIN INV SHOP +freezeDryRuns | `business.product`, `business.inventory` | batch, pouch | P0 | not looked up | 3 |
+| proteinBarMaker | Protein bar maker | 311340 | smallBusiness | FIN INV CRM +barRuns | `business.product`, `business.order` | flavor, run | P0 | not looked up | 3 |
+| cerealMaker | Granola and cereal maker | 311230 | smallBusiness | FIN INV CRM +cerealBatches | `business.product`, `business.inventory` | blend, batch | P0 | not looked up | 3 |
+| livestockEquipmentMaker | Livestock handling equipment maker | 333111 | smallBusiness | FIN INV CRM +chuteOrders | `business.order`, `business.product` | chute, order | P0 | not looked up | 3 |
+| nutRoaster | Nut roaster | 311911 | soleProprietor smallBusiness | FIN INV POS +nutRoasts | `business.product`, `business.inventory` | nut, batch | P0 | not looked up | 3 |
+| outdoorKitchenBuilder | Outdoor kitchen builder | 238990 | soleProprietor smallBusiness | FIN CRM WORK +outdoorKitchens | `business.project` | kitchen, build | P0 | not looked up | 3 |
+| gazeboMaker | Gazebo and pergola maker | 321992 | smallBusiness | FIN INV CRM +gazeboOrders | `business.order`, `business.product` | kit, order | P0 | not looked up | 3 |
+| golfCourseBuilder | Golf course builder | 237990 | smallBusiness | FIN CRM WORK +courseBuilds | `business.project` | course, hole | P1 | not looked up | 3 |
+| beddingMaker | Bedding and linens maker | 314120 | smallBusiness | FIN INV SHOP +beddingOrders | `business.product`, `business.order` | product, order | P0 | not looked up | 3 |
+| kioskMaker | Kiosk maker | 337215 | smallBusiness | FIN INV CRM +kioskBuilds | `business.order`, `business.project` | kiosk, build | P0 | not looked up | 3 |
+| blowMolder | Blow molder | 326160 | smallBusiness | FIN INV CRM +bottleRuns | `business.order`, `business.workEffort` | mold, run | P0 | not looked up | 3 |
+| screwMachineShop | Swiss screw machine shop | 332721 | smallBusiness | FIN INV CRM +swissJobs | `business.order`, `business.workEffort` | part, job | P0 | not looked up | 3 |
+| wireFormer | Wire forming shop | 332618 | smallBusiness | FIN INV CRM +wireJobs | `business.order` | part, job | P0 | not looked up | 3 |
+| moldMaker | Injection mold maker | 333511 | smallBusiness | FIN CRM WORK +moldBuilds | `business.project`, `business.order` | mold, build | P0 | not looked up | 3 |
+| urethaneCaster | Urethane caster | 326299 | smallBusiness | FIN INV CRM +urethaneJobs | `business.order` | part, pour | P0 | not looked up | 3 |
+| plantBreeder | Plant breeding company | 541714 | smallBusiness | FIN DOCS +breedingTrials | `business.project`, `science.measurement` | line, trial | P1 | not looked up | 3 |
+| herbFarm | Herb farm | 111998 | soleProprietor smallBusiness | FIN INV POS +herbHarvests | `business.product`, `business.inventory` | crop, harvest | P0 | not looked up | 3 |
+| riceMill | Rice mill | 311212 | smallBusiness | FIN INV CRM +riceLots | `business.inventory`, `business.order` | load, lot | P0 | not looked up | 3 |
+| seedCertification | Seed certification agency | 813910 | nonProfit | FIN DOCS +seedFields | `common.compliance`, `science.measurement` | field, lot | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -8731,6 +8764,336 @@ Screens:
 - orders — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `deer`, `order`.
+
+### +airTests
+Sites tested and each room's readings.
+Users: indoorAirQuality.
+
+Screens:
+- sites — list report — pattern: list report
+- readings — transaction entry — pattern: transaction entry
+
+Models: uses `science.measurement`; missing `site`, `sample`.
+
+### +weatherizedHomes
+Homes by stage and the insulation certificate left in each attic.
+Users: weatherizationProgram.
+
+Screens:
+- homes — kanban — pattern: kanban
+- certificate — document view — has: `universal.composed.insulationCertificate`
+
+Models: uses `business.project`; missing `home`, `measure`.
+
+### +sashJobs
+Jobs by stage and the sashes in the shop.
+Users: windowRestoration.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- sashes — list report — pattern: list report
+
+Models: uses `business.project`; missing `window`, `sash`.
+
+### +finishJobs
+Jobs by stage and each finish's color formula.
+Users: decorativePainter.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- colors — document view — has: `universal.composed.colorMatch`
+
+Models: uses `business.project`; missing `job`, `finish`.
+
+### +vacInstalls
+Installs on the calendar and the service calls.
+Users: centralVacuum.
+
+Screens:
+- installs — calendar — pattern: calendar
+- calls — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `home`, `install`.
+
+### +garageCoats
+Quotes and the jobs by day.
+Users: garageFloorCoating.
+
+Screens:
+- quotes — list report — pattern: list report
+- jobs — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `garage`, `coat`.
+
+### +atticJobs
+Jobs by stage and the insulation certificate left.
+Users: atticCleanup.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- certificate — document view — has: `universal.composed.insulationCertificate`
+
+Models: uses `business.project`; missing `attic`, `job`.
+
+### +trimJobs
+Houses by stage and the trim takeoff.
+Users: finishCarpenter.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- takeoff — list report — pattern: list report
+
+Models: uses `business.project`; missing `house`, `trim`, `package`.
+
+### +standOrders
+Models and the dealer orders.
+Users: treestandMaker.
+
+Screens:
+- models — list report — pattern: list report
+- orders — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `model`, `order`.
+
+### +callOrders
+Calls in stock and the orders.
+Users: gameCallMaker.
+
+Screens:
+- stock — list report — pattern: list report
+- orders — kanban — pattern: kanban
+
+Models: uses `business.product`; missing `call`, `order`.
+
+### +cameraReturns
+Orders by dealer and the warranty returns.
+Users: trailCameraMaker.
+
+Screens:
+- orders — list report — pattern: list report
+- returns — worklist — pattern: worklist
+
+Models: uses `business.order`; missing `model`, `return`.
+
+### +yogurtBatches
+Batches by culture and the cases shipped.
+Users: yogurtMaker.
+
+Screens:
+- batches — transaction entry — pattern: transaction entry
+- shipments — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `batch`, `case`.
+
+### +crackerRuns
+Runs by line and the store orders.
+Users: crackerMaker.
+
+Screens:
+- runs — calendar — pattern: calendar
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `run`, `order`.
+
+### +dressingBatches
+Recipes and each batch's record.
+Users: saladDressingMaker.
+
+Screens:
+- recipes — list report — pattern: list report
+- batch — document view — has: `universal.composed.batchRecord`
+
+Models: uses `business.product`; missing `recipe`, `batch`.
+
+### +freezeDryRuns
+Dryer runs and the pouches in stock.
+Users: freezeDriedFoods.
+
+Screens:
+- runs — transaction entry — pattern: transaction entry
+- stock — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `batch`, `pouch`.
+
+### +barRuns
+Production runs and the retailer orders.
+Users: proteinBarMaker.
+
+Screens:
+- runs — calendar — pattern: calendar
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `flavor`, `run`.
+
+### +cerealBatches
+Batches baked and the bags in stock.
+Users: cerealMaker.
+
+Screens:
+- batches — transaction entry — pattern: transaction entry
+- stock — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `blend`, `batch`.
+
+### +chuteOrders
+Orders by stage and the models.
+Users: livestockEquipmentMaker.
+
+Screens:
+- orders — kanban — pattern: kanban
+- models — list report — pattern: list report
+
+Models: uses `business.order`; missing `chute`, `order`.
+
+### +nutRoasts
+Batches roasted and the tins in stock.
+Users: nutRoaster.
+
+Screens:
+- batches — transaction entry — pattern: transaction entry
+- stock — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `nut`, `batch`.
+
+### +outdoorKitchens
+Builds by stage and the appliance orders.
+Users: outdoorKitchenBuilder.
+
+Screens:
+- builds — kanban — pattern: kanban
+- appliances — list report — pattern: list report
+
+Models: uses `business.project`; missing `kitchen`, `build`.
+
+### +gazeboOrders
+Orders by stage and the kits.
+Users: gazeboMaker.
+
+Screens:
+- orders — kanban — pattern: kanban
+- kits — list report — pattern: list report
+
+Models: uses `business.order`; missing `kit`, `order`.
+
+### +courseBuilds
+Each hole on the course map and the phases.
+Users: golfCourseBuilder.
+
+Screens:
+- holes — document view — has: `universal.composed.holeCourseMap`
+- phases — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `course`, `hole`.
+
+### +beddingOrders
+Products and the wholesale orders.
+Users: beddingMaker.
+
+Screens:
+- products — list report — pattern: list report
+- orders — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `product`, `order`.
+
+### +kioskBuilds
+Builds by stage and the parts.
+Users: kioskMaker.
+
+Screens:
+- builds — kanban — pattern: kanban
+- parts — list report — pattern: list report
+
+Models: uses `business.order`; missing `kiosk`, `build`.
+
+### +bottleRuns
+Runs by machine and the orders.
+Users: blowMolder.
+
+Screens:
+- runs — calendar — pattern: calendar
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `mold`, `run`.
+
+### +swissJobs
+Jobs by machine and the quotes.
+Users: screwMachineShop.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- quotes — list report — pattern: list report
+
+Models: uses `business.order`; missing `part`, `job`.
+
+### +wireJobs
+Jobs by stage and the wire stock.
+Users: wireFormer.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- stock — list report — pattern: list report
+
+Models: uses `business.order`; missing `part`, `job`.
+
+### +moldBuilds
+Molds on the time line and the trials.
+Users: moldMaker.
+
+Screens:
+- builds — document view — has: `universal.composed.ganttChart`
+- trials — list report — pattern: list report
+
+Models: uses `business.project`; missing `mold`, `build`.
+
+### +urethaneJobs
+Jobs by stage and the pours.
+Users: urethaneCaster.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- pours — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `part`, `pour`.
+
+### +breedingTrials
+Lines in trial and the scores by plot.
+Users: plantBreeder.
+
+Screens:
+- lines — list report — pattern: list report
+- scores — transaction entry — pattern: transaction entry
+
+Models: uses `science.measurement`; missing `line`, `trial`.
+
+### +herbHarvests
+Harvests by week and the bunches in stock.
+Users: herbFarm.
+
+Screens:
+- harvests — calendar — pattern: calendar
+- stock — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `crop`, `harvest`.
+
+### +riceLots
+Paddy loads weighed in and the milled lots.
+Users: riceMill.
+
+Screens:
+- tickets — document view — has: `universal.composed.scaleTicket`
+- lots — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `load`, `lot`.
+
+### +seedFields
+Fields inspected and the lots tested.
+Users: seedCertification.
+
+Screens:
+- fields — list report — pattern: list report
+- lots — transaction entry — pattern: transaction entry
+
+Models: uses `common.compliance`; missing `field`, `lot`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices
