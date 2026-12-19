@@ -367,6 +367,15 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | electrolysis | Electrolysis studio | 812199 | soleProprietor smallBusiness | FIN BOOK +electrolysisTreatments | `business.order`, `business.customerRelationship` | client, treatment | P0 | not looked up | 3 |
 | pilgrimageTours | Pilgrimage tour operator | 561520 | soleProprietor smallBusiness | FIN BOOK DOCS +pilgrimageTrips | `industry.hospitality.reservation`, `business.order` | trip, pilgrim | P1 | not looked up | 3 |
 | chaplaincy | Chaplaincy service | 813110 | nonProfit | FIN PEOPLE +chaplainVisits | `business.workEffort` | site, visit | P0 | not looked up | 3 |
+| anaplastologist | Anaplastology clinic | 339113 | soleProprietor smallBusiness | FIN BOOK DOCS +facialProstheses | `business.workEffort`, `business.customerRelationship` | patient, prosthesis | P1 | not looked up | 3 |
+| ayurveda | Ayurveda wellness center | 621399 | soleProprietor smallBusiness | FIN BOOK POS +ayurvedaDays | `business.workEffort`, `business.customerRelationship` | consult, treatment | P0 | not looked up | 3 |
+| dryEyeClinic | Dry eye clinic | 621320 | soleProprietor smallBusiness | FIN BOOK DOCS +dryEyeTreatments | `business.workEffort`, `business.customerRelationship` | patient, treatment | P1 | not looked up | 3 |
+| scarCamouflage | Paramedical tattoo studio | 812199 | soleProprietor smallBusiness | FIN BOOK DOCS +scarSessions | `business.order`, `business.customerRelationship` | client, session | P0 | not looked up | 3 |
+| ghostTour | Ghost walk tour company | 561520 | soleProprietor smallBusiness | FIN BOOK +ghostWalks | `industry.hospitality.reservation`, `business.order` | tour, stop | P0 | not looked up | 3 |
+| chandelierCleaning | Chandelier cleaning service | 561790 | soleProprietor smallBusiness | FIN CRM WORK +chandelierJobs | `business.workEffort` | fixture, job | P0 | not looked up | 3 |
+| searchRescue | Search and rescue team | 624230 | nonProfit | FIN PEOPLE DOCS +sarCallouts | `business.workEffort`, `common.compliance` | callout, member | P1 | not looked up | 3 |
+| wildlifeRehab | Wildlife rehabilitation center | 813312 | nonProfit | FIN DOCS +wildlifePatients | `common.asset`, `common.compliance` | patient, treatment | P1 | not looked up | 3 |
+| animalSanctuary | Farm animal sanctuary | 813312 | nonProfit | FIN SUBS +sanctuaryAnimals | `common.asset`, `business.subscription` | animal, sponsor | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5982,6 +5991,96 @@ Screens:
 - visits — transaction entry — pattern: transaction entry
 
 Models: uses `business.workEffort`; missing `site`, `visit`.
+
+### +facialProstheses
+Patients and their prostheses by stage and the photos.
+Users: anaplastologist.
+
+Screens:
+- patients — list report — pattern: list report
+- photos — document view — has: `universal.composed.clinicalImages`
+
+Models: uses `business.workEffort`; missing `patient`, `prosthesis`.
+
+### +ayurvedaDays
+Consults and the day's treatments across therapists and rooms.
+Users: ayurveda.
+
+Screens:
+- consults — list report — pattern: list report
+- day — document view — has: `universal.composed.resourceDay`
+
+Models: uses `business.workEffort`; missing `consult`, `treatment`.
+
+### +dryEyeTreatments
+Treatments booked and each patient's eyelid images.
+Users: dryEyeClinic.
+
+Screens:
+- treatments — calendar — pattern: calendar
+- images — document view — has: `universal.composed.clinicalImages`
+
+Models: uses `business.workEffort`; missing `patient`, `treatment`.
+
+### +scarSessions
+Clients by session and their before and after photos.
+Users: scarCamouflage.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- photos — document view — has: `universal.composed.clinicalImages`
+
+Models: uses `business.order`; missing `client`, `session`.
+
+### +ghostWalks
+Tours booked and the stops along the walk.
+Users: ghostTour.
+
+Screens:
+- tours — calendar — pattern: calendar
+- route — map view — has: `universal.composed.historyWalkTour`
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `stop`.
+
+### +chandelierJobs
+Jobs by date and each site's fixtures.
+Users: chandelierCleaning.
+
+Screens:
+- jobs — calendar — pattern: calendar
+- fixtures — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `fixture`, `job`.
+
+### +sarCallouts
+Callouts and each member's qualifications.
+Users: searchRescue.
+
+Screens:
+- callouts — list report — pattern: list report
+- qualifications — document view — has: `universal.composed.trainingMatrix`
+
+Models: uses `common.compliance`; missing `callout`, `member`.
+
+### +wildlifePatients
+Animals in care and each one's treatments by hour.
+Users: wildlifeRehab.
+
+Screens:
+- patients — list report — pattern: list report
+- treatments — document view — has: `universal.composed.treatmentSheet`
+
+Models: uses `common.compliance`; missing `patient`, `treatment`.
+
+### +sanctuaryAnimals
+The animals in each barn and their sponsors.
+Users: animalSanctuary.
+
+Screens:
+- barns — document view — has: `universal.composed.pettingBarns`
+- sponsors — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `animal`, `sponsor`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

@@ -362,6 +362,14 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | portableStage | Mobile stage rental | 532490 | smallBusiness | FIN ASSET CRM DOCS +mobileStages | `common.asset`, `business.order` | stage, booking | P1 | not looked up | 3 |
 | merchandiser | Retail merchandising service | 541613 | smallBusiness | FIN PEOPLE +storeVisits | `business.workEffort` | store visit, task | P1 | not looked up | 3 |
 | windowDresser | Visual merchandiser | 541490 | soleProprietor smallBusiness | FIN CRM +windowInstalls | `business.project` | window, install | P0 | not looked up | 3 |
+| autographAuthenticator | Autograph authenticator | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +autographItems | `business.order`, `common.document` | item, opinion | P1 | not looked up | 3 |
+| commissioningAgent | Building commissioning agent | 541330 | smallBusiness | FIN CRM DOCS +commissioningTests | `business.project`, `common.document` | system, test | P1 | not looked up | 3 |
+| craneInspector | Crane inspector | 541350 | soleProprietor smallBusiness | FIN CRM DOCS +craneInspections | `common.asset`, `common.compliance` | crane, inspection | P1 | not looked up | 3 |
+| schoolPhotographer | School photographer | 541921 | smallBusiness | FIN CRM SHOP +pictureDays | `business.order`, `business.project` | picture day, package | P0 | not looked up | 3 |
+| sportsPhotographer | Youth sports photographer | 541921 | soleProprietor smallBusiness | FIN CRM SHOP +sportsGalleries | `business.order` | game, gallery | P0 | not looked up | 3 |
+| livestreamService | Livestream production company | 512110 | smallBusiness | FIN CRM ASSET +streamEvents | `business.project`, `common.asset` | event, signal flow | P1 | not looked up | 3 |
+| propHouse | Prop rental house | 532490 | smallBusiness | FIN ASSET CRM +propRentals | `common.asset`, `business.order` | prop, rental | P0 | not looked up | 3 |
+| iceMachineLeasing | Ice machine leasing | 532490 | smallBusiness | FIN ASSET CRM WORK +iceMachineLeases | `common.asset`, `common.agreement` | machine, service | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -6147,6 +6155,86 @@ Screens:
 - installs — calendar — pattern: calendar
 
 Models: uses `business.project`; missing `window`, `install`.
+
+### +autographItems
+Items in review and each signed letter of opinion.
+Users: autographAuthenticator.
+
+Screens:
+- items — worklist — pattern: worklist
+- opinion — document view — has: `universal.composed.expertReport`
+
+Models: uses `common.document`; missing `item`, `opinion`.
+
+### +commissioningTests
+Projects and each system's functional test report.
+Users: commissioningAgent.
+
+Screens:
+- projects — list report — pattern: list report
+- tests — document view — has: `universal.composed.inspectionReport`
+
+Models: uses `business.project`; missing `system`, `test`.
+
+### +craneInspections
+Cranes by due date and each inspection report.
+Users: craneInspector.
+
+Screens:
+- cranes — list report — pattern: list report
+- reports — document view — has: `universal.composed.inspectionReport`
+
+Models: uses `common.compliance`; missing `crane`, `inspection`.
+
+### +pictureDays
+Picture days by school and the packages families choose.
+Users: schoolPhotographer.
+
+Screens:
+- days — calendar — pattern: calendar
+- proofs — list report — has: `universal.composed.proofSelection`
+
+Models: uses `business.order`; missing `picture`, `day`, `package`.
+
+### +sportsGalleries
+Games shot and each family's picks from the gallery.
+Users: sportsPhotographer.
+
+Screens:
+- games — calendar — pattern: calendar
+- galleries — list report — has: `universal.composed.proofSelection`
+
+Models: uses `business.order`; missing `game`, `gallery`.
+
+### +streamEvents
+Events booked and the signal flow for each.
+Users: livestreamService.
+
+Screens:
+- events — calendar — pattern: calendar
+- signal — document view — pattern: document view
+
+Models: uses `business.project`; missing `event`, `signal`, `flow`.
+
+### +propRentals
+The prop catalog searched by period and kind and the rentals out.
+Users: propHouse.
+
+Screens:
+- catalog — list report — has: `universal.composed.facetedSearch`
+- rentals — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `prop`, `rental`.
+
+### +iceMachineLeases
+Machines on lease and the cleanings due.
+Users: iceMachineLeasing.
+
+Screens:
+- machines — list report — pattern: list report
+- service — calendar — has: `universal.composed.maintenanceCalendar`
+
+Models: uses `common.asset`; missing `machine`, `service`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

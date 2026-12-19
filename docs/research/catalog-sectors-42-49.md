@@ -337,6 +337,18 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | sneakerReseller | Sneaker reseller | 448210 | soleProprietor smallBusiness | FIN INV POS +sneakerStock | `business.inventory`, `business.order` | pair, sale | P0 | not looked up | 3 |
 | mastectomyBoutique | Mastectomy and post-surgery boutique | 446199 | soleProprietor smallBusiness | FIN INV BOOK POS DOCS +postSurgeryFittings | `business.order`, `business.customerRelationship` | fitting, claim | P1 | not looked up | 3 |
 | listBroker | Mailing list broker | 425120 | soleProprietor smallBusiness | FIN CRM +listOrders | `business.order`, `common.agreement` | list, order | P1 | not looked up | 3 |
+| terrariumMaker | Terrarium shop | 453998 | soleProprietor smallBusiness | FIN INV BOOK POS +terrariumWorkshops | `business.product`, `business.order` | workshop, sale | P0 | not looked up | 3 |
+| mapDealer | Antique map dealer | 453310 | soleProprietor smallBusiness | FIN INV SHOP DOCS +mapStock | `business.inventory`, `business.order` | map, sale | P0 | not looked up | 3 |
+| stationeryStore | Stationery store | 453210 | soleProprietor smallBusiness | FIN INV POS +stationeryStock | `business.inventory`, `business.order` | item, sale | P0 | not looked up | 3 |
+| needlepointShop | Needlepoint shop | 451130 | soleProprietor smallBusiness | FIN INV POS +needlepointFinishing | `business.inventory`, `business.order` | canvas, finishing | P0 | not looked up | 3 |
+| pipeShop | Pipe tobacconist | 453991 | soleProprietor smallBusiness | FIN INV POS +tobacconistBlends | `business.inventory`, `industry.retail.pointOfSale` | blend, sale | P1 | not looked up | 3 |
+| petBakery | Dog bakery | 445291 | soleProprietor smallBusiness | FIN INV POS +dogBakeryCase | `business.product`, `business.order` | treat, cake order | P0 | not looked up | 3 |
+| restaurantSupply | Restaurant equipment dealer | 423440 | smallBusiness | FIN INV CRM +restaurantEquipment | `business.order`, `business.inventory` | quote, delivery | P1 | not looked up | 3 |
+| weldingSupply | Welding and gas supply | 424690 | smallBusiness | FIN INV CRM +cylinderRentals | `common.asset`, `business.order` | cylinder, delivery | P1 | not looked up | 3 |
+| signSupply | Sign supply distributor | 423990 | smallBusiness | FIN INV CRM +signSupplyOrders | `business.inventory`, `business.order` | roll, order | P0 | not looked up | 3 |
+| aircraftDetailing | Aircraft detailing | 488190 | soleProprietor smallBusiness | FIN CRM WORK +aircraftDetailJobs | `business.workEffort` | aircraft, job | P0 | not looked up | 3 |
+| pedalPub | Pedal pub tours | 487110 | smallBusiness | FIN BOOK DOCS +pedalTours | `industry.hospitality.reservation`, `business.order` | tour, waiver | P1 | not looked up | 3 |
+| weddingCarHire | Vintage wedding car hire | 485320 | soleProprietor smallBusiness | FIN BOOK +weddingCars | `industry.hospitality.reservation`, `common.asset` | car, booking | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5583,6 +5595,126 @@ Screens:
 - orders — kanban — pattern: kanban
 
 Models: uses `business.order`; missing `list`, `order`.
+
+### +terrariumWorkshops
+Workshops booked and the plants and glass in stock.
+Users: terrariumMaker.
+
+Screens:
+- workshops — calendar — pattern: calendar
+- stock — list report — pattern: list report
+
+Models: uses `business.product`; missing `workshop`, `sale`.
+
+### +mapStock
+The stock searched by region and date and the sales.
+Users: mapDealer.
+
+Screens:
+- catalog — list report — has: `universal.composed.facetedSearch`
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `business.inventory`; missing `map`, `sale`.
+
+### +stationeryStock
+Pens, paper and cards in stock and the sales.
+Users: stationeryStore.
+
+Screens:
+- stock — list report — pattern: list report
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `business.inventory`; missing `item`, `sale`.
+
+### +needlepointFinishing
+Painted canvases in stock and the pieces sent out for finishing.
+Users: needlepointShop.
+
+Screens:
+- canvases — list report — pattern: list report
+- finishing — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `canvas`, `finishing`.
+
+### +tobacconistBlends
+House blends in stock and the sales with age checks.
+Users: pipeShop.
+
+Screens:
+- blends — list report — pattern: list report
+- sales — transaction entry — has: `universal.composed.idCheck`
+
+Models: uses `industry.retail.pointOfSale`; missing `blend`, `sale`.
+
+### +dogBakeryCase
+The case with what is left and the birthday cake orders.
+Users: petBakery.
+
+Screens:
+- case — document view — has: `universal.composed.displayCase`
+- orders — calendar — pattern: calendar
+
+Models: uses `business.product`; missing `treat`, `cake`, `order`.
+
+### +restaurantEquipment
+Quotes by stage and the day's deliveries.
+Users: restaurantSupply.
+
+Screens:
+- quotes — list report — pattern: list report
+- route — map view — has: `universal.composed.stopRouteMap`
+
+Models: uses `business.order`; missing `quote`, `delivery`.
+
+### +cylinderRentals
+Cylinders out to each customer and the route.
+Users: weldingSupply.
+
+Screens:
+- cylinders — mobile task — has: `universal.composed.assetCheckout`
+- route — map view — has: `universal.composed.stopRouteMap`
+
+Models: uses `common.asset`; missing `cylinder`, `delivery`.
+
+### +signSupplyOrders
+Vinyl and substrate stock and the shop orders.
+Users: signSupply.
+
+Screens:
+- stock — list report — pattern: list report
+- orders — transaction entry — pattern: transaction entry
+
+Models: uses `business.inventory`; missing `roll`, `order`.
+
+### +aircraftDetailJobs
+Aircraft on the ramp to detail and the jobs.
+Users: aircraftDetailing.
+
+Screens:
+- ramp — document view — has: `universal.composed.rampMap`
+- jobs — worklist — pattern: worklist
+
+Models: uses `business.workEffort`; missing `aircraft`, `job`.
+
+### +pedalTours
+Tours booked and the stops on each route.
+Users: pedalPub.
+
+Screens:
+- tours — calendar — pattern: calendar
+- route — map view — has: `universal.composed.stopRouteMap`
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `waiver`.
+
+### +weddingCars
+Bookings by date and the cars.
+Users: weddingCarHire.
+
+Screens:
+- bookings — calendar — pattern: calendar
+- cars — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `car`, `booking`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

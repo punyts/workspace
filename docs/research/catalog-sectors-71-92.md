@@ -419,6 +419,41 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | lawLibrary | County law library | 519120 | government | FIN DOCS +lawLibraryRequests | `common.document` | patron, request | P0 | not looked up | 3 |
 | skiJumpClub | Ski jumping club | 711211 | nonProfit | FIN SUBS +jumpMeets | `business.subscription`, `science.measurement` | jumper, meet | P0 | not looked up | 3 |
 | velodrome | Velodrome | 711310 | nonProfit | FIN BOOK SUBS +trackSessions | `business.subscription`, `industry.hospitality.reservation` | track session, race | P0 | not looked up | 3 |
+| furStorage | Fur cleaning and storage | 812320 | soleProprietor smallBusiness | FIN CRM +furVault | `business.order`, `common.asset` | garment, vault | P0 | not looked up | 3 |
+| headlightRestoration | Mobile headlight restoration | 811121 | soleProprietor smallBusiness | FIN CRM WORK +headlightJobs | `business.workEffort` | car, stop | P0 | not looked up | 3 |
+| wetsuitRepair | Wetsuit and drysuit repair | 811490 | soleProprietor smallBusiness | FIN CRM WORK +suitRepairs | `business.workEffort` | suit, repair | P0 | not looked up | 3 |
+| pinstriper | Pinstriping and lettering shop | 811121 | soleProprietor smallBusiness | FIN CRM +pinstripeJobs | `business.order`, `business.project` | design, job | P0 | not looked up | 3 |
+| bouquetPreservation | Wedding bouquet preservation | 812990 | soleProprietor smallBusiness | FIN CRM +bouquetFrames | `business.order`, `business.project` | bouquet, frame | P0 | not looked up | 3 |
+| facePainter | Face painting company | 711510 | soleProprietor smallBusiness | FIN CRM +facePaintEvents | `business.order` | event, artist | P0 | not looked up | 3 |
+| santaPerformer | Santa and holiday performer | 711510 | soleProprietor smallBusiness | FIN CRM DOCS +santaVisits | `business.order`, `common.agreement` | visit, contract | P0 | not looked up | 3 |
+| caricatureArtist | Caricature artist | 711510 | soleProprietor smallBusiness | FIN CRM +caricatureEvents | `business.order` | event, invoice | P0 | not looked up | 3 |
+| reenactors | Living history and reenactment society | 711310 | nonProfit | FIN SUBS +reenactmentEvents | `business.subscription`, `business.project` | event, member | P0 | not looked up | 3 |
+| powwow | Powwow committee | 711310 | nonProfit | FIN DOCS +powwowDancers | `business.project`, `business.order` | dancer, vendor | P0 | not looked up | 3 |
+| highlandGames | Highland games society | 711310 | nonProfit | FIN SUBS +highlandResults | `business.project`, `business.subscription` | athlete, event | P0 | not looked up | 3 |
+| ninjaGym | Ninja obstacle gym | 713940 | smallBusiness | FIN SUBS BOOK +ninjaClasses | `business.subscription`, `business.order` | class, member | P0 | not looked up | 3 |
+| makerspace | Community makerspace | 713940 | nonProfit | FIN SUBS BOOK +makerspaceTools | `business.subscription`, `common.asset` | member, tool | P0 | not looked up | 3 |
+| goldPanning | Gold panning attraction | 713990 | soleProprietor smallBusiness | FIN POS +panningSales | `industry.retail.pointOfSale`, `business.product` | bag, sale | P0 | not looked up | 3 |
+| sleddingHill | Sledding hill | 713990 | smallBusiness | FIN POS SUBS +sledHill | `industry.retail.pointOfSale`, `business.subscription` | lane, pass | P0 | not looked up | 3 |
+| slotCarRaceway | Slot car raceway | 713990 | soleProprietor smallBusiness | FIN POS BOOK +slotCarRaces | `business.order`, `industry.retail.pointOfSale` | race, party | P0 | not looked up | 3 |
+| fireLookoutRental | Fire lookout tower rentals | 721199 | soleProprietor smallBusiness | FIN BOOK +lookoutStays | `industry.hospitality.reservation` | lookout, stay | P0 | not looked up | 3 |
+| swimTeam | Swim club | 711211 | nonProfit | FIN SUBS +swimMeets | `business.subscription` | swimmer, meet | P0 | not looked up | 3 |
+| yachtClub | Yacht club | 713930 | nonProfit | FIN SUBS +clubMoorings | `business.subscription`, `common.place` | member, mooring | P0 | not looked up | 3 |
+| flyingClub | Flying club | 713990 | nonProfit | FIN SUBS BOOK ASSET +clubAircraft | `business.subscription`, `common.asset` | aircraft, booking | P1 | not looked up | 3 |
+| astronomyClub | Astronomy club | 813410 | nonProfit | FIN SUBS ASSET +loanerScopes | `business.subscription`, `common.asset` | member, telescope | P0 | not looked up | 3 |
+| hamRadioClub | Amateur radio club | 813410 | nonProfit | FIN SUBS +clubContacts | `business.subscription` | member, contact | P0 | not looked up | 3 |
+| modelAviation | Model aviation club | 813410 | nonProfit | FIN SUBS +flyingFieldEvents | `business.subscription` | member, event | P0 | not looked up | 3 |
+| dockDiving | Dock diving club | 711219 | nonProfit | FIN SUBS +dockJumps | `business.subscription`, `business.order` | dog, jump | P0 | not looked up | 3 |
+| agilityClub | Dog agility club | 711219 | nonProfit | FIN SUBS +agilityTrials | `business.subscription`, `business.order` | trial, run | P0 | not looked up | 3 |
+| herdingTrial | Sheepdog trial association | 711219 | nonProfit | FIN SUBS +herdingEntries | `business.subscription`, `business.order` | trial, entry | P0 | not looked up | 3 |
+| gardenClub | Garden club | 813410 | nonProfit | FIN SUBS +gardenClubMeetings | `business.subscription` | member, meeting | P0 | not looked up | 3 |
+| quiltGuild | Quilt guild | 813410 | nonProfit | FIN SUBS +quiltShowEntries | `business.subscription` | member, show entry | P0 | not looked up | 3 |
+| watershedCouncil | Watershed council | 813312 | nonProfit | FIN DOCS +streamSamples | `business.project`, `science.measurement` | project, sample | P1 | not looked up | 3 |
+| canineHydrotherapy | Canine hydrotherapy center | 812910 | soleProprietor smallBusiness | FIN BOOK +hydroSessions | `business.workEffort`, `business.customerRelationship` | dog, session | P0 | not looked up | 3 |
+| officeCoffee | Office coffee service | 722310 | smallBusiness | FIN INV CRM +officeCoffeeRoute | `business.order`, `common.asset` | account, delivery | P0 | not looked up | 3 |
+| sbdc | Small business development center | 926110 | government | FIN CRM +sbdcClients | `business.customerRelationship`, `business.workEffort` | client, session | P0 | not looked up | 3 |
+| buildingDepartment | Building department | 926120 | government | FIN DOCS +buildingPermitDesk | `common.compliance`, `business.workEffort` | permit, inspection | P2 | not looked up | 3 |
+| treeBoard | Urban forestry division | 924120 | government | FIN DOCS +streetTrees | `common.place`, `common.asset` | tree, work order | P1 | not looked up | 3 |
+| historicCommission | Historic preservation commission | 925120 | government | FIN DOCS +preservationReviews | `common.compliance`, `common.place` | application, facade | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6324,6 +6359,356 @@ Screens:
 - races — list report — pattern: list report
 
 Models: uses `business.subscription`; missing `track`, `session`, `race`.
+
+### +furVault
+Garments in storage and the vault's temperature.
+Users: furStorage.
+
+Screens:
+- garments — list report — pattern: list report
+- vault — document view — has: `universal.composed.roomTemps`
+
+Models: uses `business.order`; missing `garment`, `vault`.
+
+### +headlightJobs
+The day's stops and the jobs done.
+Users: headlightRestoration.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- jobs — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `car`, `stop`.
+
+### +suitRepairs
+Suits in by stage and the intake.
+Users: wetsuitRepair.
+
+Screens:
+- repairs — kanban — pattern: kanban
+- intake — create and edit form — pattern: create and edit form
+
+Models: uses `business.workEffort`; missing `suit`, `repair`.
+
+### +pinstripeJobs
+Jobs booked and each design proof marked by the owner.
+Users: pinstriper.
+
+Screens:
+- jobs — calendar — pattern: calendar
+- proofs — document view — has: `universal.composed.proofPins`
+
+Models: uses `business.project`; missing `design`, `job`.
+
+### +bouquetFrames
+Bouquets in by stage and each shadow box drawn to size.
+Users: bouquetPreservation.
+
+Screens:
+- orders — kanban — pattern: kanban
+- frame — document view — has: `universal.composed.frameDesign`
+
+Models: uses `business.order`; missing `bouquet`, `frame`.
+
+### +facePaintEvents
+Events booked and the artists sent to each.
+Users: facePainter.
+
+Screens:
+- events — calendar — pattern: calendar
+- artists — list report — pattern: list report
+
+Models: uses `business.order`; missing `event`, `artist`.
+
+### +santaVisits
+Visits by night and each signed contract.
+Users: santaPerformer.
+
+Screens:
+- visits — calendar — pattern: calendar
+- contracts — document view — has: `universal.composed.agreementDocument`
+
+Models: uses `business.order`; missing `visit`, `contract`.
+
+### +caricatureEvents
+Events booked and the invoices.
+Users: caricatureArtist.
+
+Screens:
+- events — calendar — pattern: calendar
+- invoices — list report — pattern: list report
+
+Models: uses `business.order`; missing `event`, `invoice`.
+
+### +reenactmentEvents
+Events by season and the members with their kit.
+Users: reenactors.
+
+Screens:
+- events — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `event`, `member`.
+
+### +powwowDancers
+Dancers by category and the vendor stalls on the grounds.
+Users: powwow.
+
+Screens:
+- dancers — list report — pattern: list report
+- vendors — document view — has: `universal.composed.stallMap`
+
+Models: uses `business.project`; missing `dancer`, `vendor`.
+
+### +highlandResults
+Athletes by class and the heavy event results.
+Users: highlandGames.
+
+Screens:
+- athletes — list report — pattern: list report
+- results — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `athlete`, `event`.
+
+### +ninjaClasses
+Classes by age and members checked in at the door.
+Users: ninjaGym.
+
+Screens:
+- classes — calendar — pattern: calendar
+- checkin — mobile task — has: `universal.composed.passScan`
+
+Models: uses `business.subscription`; missing `class`, `member`.
+
+### +makerspaceTools
+Members cleared on each tool and the tool bookings.
+Users: makerspace.
+
+Screens:
+- clearances — document view — has: `universal.composed.trainingMatrix`
+- bookings — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `member`, `tool`.
+
+### +panningSales
+Paydirt bags sold and the gold vials.
+Users: goldPanning.
+
+Screens:
+- sales — transaction entry — pattern: transaction entry
+- vials — list report — pattern: list report
+
+Models: uses `industry.retail.pointOfSale`; missing `bag`, `sale`.
+
+### +sledHill
+Lanes open and the passes scanned.
+Users: sleddingHill.
+
+Screens:
+- lanes — document view — has: `universal.composed.tubingLanes`
+- passes — mobile task — has: `universal.composed.passScan`
+
+Models: uses `industry.retail.pointOfSale`; missing `lane`, `pass`.
+
+### +slotCarRaces
+Parties booked and the race heats.
+Users: slotCarRaceway.
+
+Screens:
+- parties — calendar — pattern: calendar
+- races — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `race`, `party`.
+
+### +lookoutStays
+Lookouts by night and the guests.
+Users: fireLookoutRental.
+
+Screens:
+- nights — calendar — has: `universal.composed.roomGrid`
+- guests — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `lookout`, `stay`.
+
+### +swimMeets
+Swimmers by group and the meets.
+Users: swimTeam.
+
+Screens:
+- swimmers — list report — pattern: list report
+- meets — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `swimmer`, `meet`.
+
+### +clubMoorings
+The mooring field and the members.
+Users: yachtClub.
+
+Screens:
+- moorings — document view — has: `universal.composed.mooringField`
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `member`, `mooring`.
+
+### +clubAircraft
+Aircraft bookings and the maintenance due.
+Users: flyingClub.
+
+Screens:
+- bookings — calendar — pattern: calendar
+- maintenance — calendar — has: `universal.composed.maintenanceCalendar`
+
+Models: uses `common.asset`; missing `aircraft`, `booking`.
+
+### +loanerScopes
+Star parties and the loaner telescopes out.
+Users: astronomyClub.
+
+Screens:
+- events — calendar — pattern: calendar
+- loans — mobile task — has: `universal.composed.assetCheckout`
+
+Models: uses `business.subscription`; missing `member`, `telescope`.
+
+### +clubContacts
+Members and the contest log.
+Users: hamRadioClub.
+
+Screens:
+- members — list report — pattern: list report
+- log — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `member`, `contact`.
+
+### +flyingFieldEvents
+Members and the fun-flys at the field.
+Users: modelAviation.
+
+Screens:
+- members — list report — pattern: list report
+- events — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `member`, `event`.
+
+### +dockJumps
+Events and each dog's jumps.
+Users: dockDiving.
+
+Screens:
+- events — calendar — pattern: calendar
+- jumps — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `dog`, `jump`.
+
+### +agilityTrials
+Trials and each dog's runs.
+Users: agilityClub.
+
+Screens:
+- trials — calendar — pattern: calendar
+- runs — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `trial`, `run`.
+
+### +herdingEntries
+Trials and the entries for each.
+Users: herdingTrial.
+
+Screens:
+- trials — calendar — pattern: calendar
+- entries — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `trial`, `entry`.
+
+### +gardenClubMeetings
+Members and the meetings and tours.
+Users: gardenClub.
+
+Screens:
+- members — list report — pattern: list report
+- meetings — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `member`, `meeting`.
+
+### +quiltShowEntries
+Members and the quilts entered in the show.
+Users: quiltGuild.
+
+Screens:
+- members — list report — pattern: list report
+- entries — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `member`, `show`, `entry`.
+
+### +streamSamples
+Restoration projects and the stream samples against limits.
+Users: watershedCouncil.
+
+Screens:
+- projects — list report — pattern: list report
+- samples — document view — has: `universal.composed.waterReadingsChart`
+
+Models: uses `science.measurement`; missing `project`, `sample`.
+
+### +hydroSessions
+Dogs on their plans and the day across pool and treadmill.
+Users: canineHydrotherapy.
+
+Screens:
+- dogs — list report — pattern: list report
+- day — document view — has: `universal.composed.resourceDay`
+
+Models: uses `business.workEffort`; missing `dog`, `session`.
+
+### +officeCoffeeRoute
+The delivery route and the brewers placed at each account.
+Users: officeCoffee.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- brewers — list report — pattern: list report
+
+Models: uses `business.order`; missing `account`, `delivery`.
+
+### +sbdcClients
+Clients and their advising sessions.
+Users: sbdc.
+
+Screens:
+- clients — list report — pattern: list report
+- sessions — calendar — pattern: calendar
+
+Models: uses `business.customerRelationship`; missing `client`, `session`.
+
+### +buildingPermitDesk
+Permits in review and the inspector's day.
+Users: buildingDepartment.
+
+Screens:
+- permits — worklist — pattern: worklist
+- route — map view — has: `universal.composed.stopRouteMap`
+
+Models: uses `common.compliance`; missing `permit`, `inspection`.
+
+### +streetTrees
+Street trees on the map and the work orders.
+Users: treeBoard.
+
+Screens:
+- trees — map view — has: `universal.composed.treeSurvey`
+- orders — worklist — pattern: worklist
+
+Models: uses `common.asset`; missing `tree`, `work`, `order`.
+
+### +preservationReviews
+Applications in review and each facade's condition.
+Users: historicCommission.
+
+Screens:
+- applications — worklist — pattern: worklist
+- facade — document view — has: `universal.composed.facadeSurvey`
+
+Models: uses `common.compliance`; missing `application`, `facade`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

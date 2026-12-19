@@ -540,6 +540,42 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | hydroseeding | Hydroseeding contractor | 238990 | soleProprietor smallBusiness | FIN CRM WORK +hydroseedJobs | `business.project` | job, tank load | P0 | not looked up | 3 |
 | pipeBursting | Trenchless sewer contractor | 237110 | smallBusiness | FIN CRM WORK DOCS +sewerLines | `business.project`, `common.document` | line, camera inspection | P1 | not looked up | 3 |
 | flagpoleInstaller | Flagpole installer | 238990 | soleProprietor smallBusiness | FIN CRM WORK +flagpoleJobs | `business.project`, `business.workEffort` | pole, service call | P0 | not looked up | 3 |
+| quinceOrchard | Quince orchard | 111339 | soleProprietor smallBusiness | FIN INV SHOP +quinceRows | `common.place`, `business.product` | row, sale | P0 | not looked up | 3 |
+| macadamiaFarm | Macadamia nut farm | 111335 | soleProprietor smallBusiness | FIN INV +macadamiaBlocks | `common.place`, `business.product` | block, harvest | P0 | not looked up | 3 |
+| lycheeFarm | Lychee and longan farm | 111339 | soleProprietor smallBusiness | FIN INV SHOP +lycheeRows | `common.place`, `business.product` | row, pack | P0 | not looked up | 3 |
+| dragonFruitFarm | Dragon fruit farm | 111339 | soleProprietor smallBusiness | FIN INV SHOP +pitayaRows | `common.place`, `business.product` | trellis row, harvest | P0 | not looked up | 3 |
+| passionFruitFarm | Passion fruit farm | 111339 | soleProprietor smallBusiness | FIN INV SHOP +passionFruitRows | `common.place`, `business.product` | trellis row, order | P0 | not looked up | 3 |
+| broomcornFarm | Broomcorn farm | 111998 | soleProprietor smallBusiness | FIN INV +broomcornLots | `common.place`, `business.product` | field, brush lot | P0 | not looked up | 3 |
+| starfruitFarm | Carambola grove | 111339 | soleProprietor smallBusiness | FIN INV +carambolaBlocks | `common.place`, `business.product` | block, pack | P0 | not looked up | 3 |
+| mangoGrove | Mango grove | 111339 | soleProprietor smallBusiness | FIN INV SHOP +mangoBlocks | `common.place`, `business.product` | block, sale | P0 | not looked up | 3 |
+| papayaFarm | Papaya farm | 111339 | soleProprietor smallBusiness | FIN INV +papayaBlocks | `common.place`, `business.product` | block, harvest | P0 | not looked up | 3 |
+| bananaFarm | Banana farm | 111339 | soleProprietor smallBusiness | FIN INV SHOP +bananaBunches | `common.place`, `business.product` | mat, bunch | P0 | not looked up | 3 |
+| kumquatGrove | Kumquat grove | 111320 | soleProprietor smallBusiness | FIN INV SHOP +kumquatRows | `common.place`, `business.product` | row, order | P0 | not looked up | 3 |
+| guavaFarm | Guava farm | 111339 | soleProprietor smallBusiness | FIN INV SHOP +guavaSales | `common.place`, `business.product` | block, sale | P0 | not looked up | 3 |
+| yuzuGrove | Yuzu grove | 111320 | soleProprietor smallBusiness | FIN INV SHOP +yuzuRows | `common.place`, `business.product` | row, order | P0 | not looked up | 3 |
+| sugarcaneFarm | Sugarcane farm | 111930 | soleProprietor smallBusiness | FIN INV +caneLoads | `common.place`, `business.product` | field, mill load | P1 | not looked up | 3 |
+| lentilFarm | Lentil and pulse farm | 111130 | soleProprietor smallBusiness | FIN INV +pulseFields | `common.place`, `business.product` | field, settlement | P1 | not looked up | 3 |
+| steviaFarm | Stevia farm | 111998 | soleProprietor smallBusiness | FIN INV +steviaLots | `common.place`, `business.product` | field, dry lot | P0 | not looked up | 3 |
+| waterBuffaloDairy | Water buffalo dairy | 112120 | smallBusiness | FIN INV +buffaloHerd | `common.asset`, `business.product` | cow, milking | P1 | not looked up | 3 |
+| sheepDairy | Sheep dairy | 112410 | soleProprietor smallBusiness | FIN INV +ewesInMilk | `common.asset`, `business.product` | ewe, milking | P1 | not looked up | 3 |
+| muleBreeder | Mule breeder | 112920 | soleProprietor smallBusiness | FIN ASSET DOCS +muleFoals | `common.asset`, `business.order` | foal, sale | P0 | not looked up | 3 |
+| gooseFarm | Goose farm | 112390 | soleProprietor smallBusiness | FIN INV SHOP +gooseOrders | `common.asset`, `business.order` | flock, order | P0 | not looked up | 3 |
+| yakRanch | Yak ranch | 112990 | soleProprietor smallBusiness | FIN ASSET SHOP +yakOrders | `common.asset`, `business.order` | animal, meat order | P0 | not looked up | 3 |
+| turtleFarm | Turtle farm | 112519 | soleProprietor smallBusiness | FIN INV DOCS +turtleShipments | `common.asset`, `common.compliance` | pond, shipment | P1 | not looked up | 3 |
+| queenBreeder | Queen bee breeder | 112910 | soleProprietor smallBusiness | FIN INV SHOP +queenOrders | `common.asset`, `business.order` | mating nuc, order | P0 | not looked up | 3 |
+| sundialMaker | Sundial maker | 339999 | soleProprietor smallBusiness | FIN CRM SHOP +sundialOrders | `business.order`, `business.product` | dial, order | P0 | not looked up | 3 |
+| musicBoxMaker | Music box maker | 339992 | soleProprietor smallBusiness | FIN CRM SHOP +musicBoxOrders | `business.order`, `business.product` | movement, order | P0 | not looked up | 3 |
+| carouselCarver | Carousel figure carver | 339999 | soleProprietor smallBusiness | FIN CRM +carouselFigures | `business.project`, `business.order` | figure, restoration | P0 | not looked up | 3 |
+| pewterer | Pewter caster | 339910 | soleProprietor smallBusiness | FIN INV SHOP +pewterCastings | `business.product`, `business.order` | casting, order | P0 | not looked up | 3 |
+| tinsmith | Tinsmith | 332322 | soleProprietor smallBusiness | FIN CRM +tinsmithOrders | `business.order`, `business.project` | piece, pattern | P0 | not looked up | 3 |
+| wheelwright | Wheelwright | 336999 | soleProprietor smallBusiness | FIN CRM +wheelOrders | `business.order`, `business.project` | wheel, order | P0 | not looked up | 3 |
+| coppersmith | Coppersmith | 332322 | soleProprietor smallBusiness | FIN CRM SHOP +copperOrders | `business.order`, `business.project` | piece, pattern | P0 | not looked up | 3 |
+| inkMaker | Ink maker | 325910 | soleProprietor smallBusiness | FIN INV SHOP +inkBatches | `business.product`, `common.compliance` | batch, order | P1 | not looked up | 3 |
+| lampworkBeads | Lampwork bead maker | 339910 | soleProprietor smallBusiness | FIN INV SHOP +beadSets | `business.product`, `business.order` | bead set, order | P0 | not looked up | 3 |
+| signPainter | Hand sign painter | 339950 | soleProprietor smallBusiness | FIN CRM +paintedSigns | `business.order`, `business.project` | sign, permit | P0 | not looked up | 3 |
+| jigsawMaker | Wooden jigsaw puzzle maker | 339930 | soleProprietor smallBusiness | FIN INV SHOP +puzzleOrders | `business.product`, `business.order` | design, order | P0 | not looked up | 3 |
+| cakeDecorator | Custom cake studio | 311811 | soleProprietor smallBusiness | FIN CRM SHOP +cakeOrders | `business.order` | cake, tasting | P0 | not looked up | 3 |
+| hammockMaker | Hammock maker | 314999 | soleProprietor smallBusiness | FIN INV SHOP +hammockOrders | `business.product`, `business.order` | hammock, order | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -7356,6 +7392,366 @@ Screens:
 - service — calendar — pattern: calendar
 
 Models: uses `business.workEffort`; missing `pole`, `service`, `call`.
+
+### +quinceRows
+Rows by variety and the fruit and paste sold.
+Users: quinceOrchard.
+
+Screens:
+- rows — document view — has: `universal.composed.orchardRows`
+- sales — list report — pattern: list report
+
+Models: uses `business.product`; missing `row`, `sale`.
+
+### +macadamiaBlocks
+Blocks by variety and the nut-in-husk weighed in by block.
+Users: macadamiaFarm.
+
+Screens:
+- blocks — map view — has: `universal.composed.blockMap`
+- harvest — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `block`, `harvest`.
+
+### +lycheeRows
+Rows by cultivar and the fruit packed by grade.
+Users: lycheeFarm.
+
+Screens:
+- rows — document view — has: `universal.composed.orchardRows`
+- packout — transaction entry — pattern: transaction entry
+
+Models: uses `business.product`; missing `row`, `pack`.
+
+### +pitayaRows
+Trellis rows by variety and each flush harvested.
+Users: dragonFruitFarm.
+
+Screens:
+- rows — document view — has: `universal.composed.orchardRows`
+- harvest — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `trellis`, `row`, `harvest`.
+
+### +passionFruitRows
+Trellis rows by vine and the fruit orders.
+Users: passionFruitFarm.
+
+Screens:
+- rows — document view — has: `universal.composed.orchardRows`
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `trellis`, `row`, `order`.
+
+### +broomcornLots
+Fields by planting and the brush lots sold to broom makers.
+Users: broomcornFarm.
+
+Screens:
+- fields — map view — has: `universal.composed.blockMap`
+- lots — list report — pattern: list report
+
+Models: uses `business.product`; missing `field`, `brush`, `lot`.
+
+### +carambolaBlocks
+Blocks by variety and the fruit packed for market.
+Users: starfruitFarm.
+
+Screens:
+- blocks — map view — has: `universal.composed.blockMap`
+- packout — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `block`, `pack`.
+
+### +mangoBlocks
+Blocks by cultivar and the fruit sold by the box.
+Users: mangoGrove.
+
+Screens:
+- blocks — map view — has: `universal.composed.blockMap`
+- sales — list report — pattern: list report
+
+Models: uses `business.product`; missing `block`, `sale`.
+
+### +papayaBlocks
+Blocks by planting and the harvest by grade.
+Users: papayaFarm.
+
+Screens:
+- blocks — map view — has: `universal.composed.blockMap`
+- harvest — transaction entry — pattern: transaction entry
+
+Models: uses `common.place`; missing `block`, `harvest`.
+
+### +bananaBunches
+Mats by block and the bunches cut and ripened.
+Users: bananaFarm.
+
+Screens:
+- blocks — list report — pattern: list report
+- bunches — transaction entry — pattern: transaction entry
+
+Models: uses `business.product`; missing `mat`, `bunch`.
+
+### +kumquatRows
+Rows by variety and the holiday orders.
+Users: kumquatGrove.
+
+Screens:
+- rows — document view — has: `universal.composed.orchardRows`
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `row`, `order`.
+
+### +guavaSales
+Blocks and the fruit and pulp sold.
+Users: guavaFarm.
+
+Screens:
+- blocks — list report — pattern: list report
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `business.product`; missing `block`, `sale`.
+
+### +yuzuRows
+Rows by planting year and the chef orders.
+Users: yuzuGrove.
+
+Screens:
+- rows — document view — has: `universal.composed.orchardRows`
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `row`, `order`.
+
+### +caneLoads
+Fields by variety and ratoon and the loads weighed at the mill.
+Users: sugarcaneFarm.
+
+Screens:
+- fields — map view — has: `universal.composed.blockMap`
+- tickets — document view — has: `universal.composed.scaleTicket`
+
+Models: uses `business.product`; missing `field`, `mill`, `load`.
+
+### +pulseFields
+Fields by crop and the loads settled with the elevator.
+Users: lentilFarm.
+
+Screens:
+- fields — list report — pattern: list report
+- settlements — document view — has: `universal.composed.grainSettlement`
+
+Models: uses `business.product`; missing `field`, `settlement`.
+
+### +steviaLots
+Fields cut and the leaf dried by lot.
+Users: steviaFarm.
+
+Screens:
+- fields — list report — pattern: list report
+- lots — transaction entry — pattern: transaction entry
+
+Models: uses `business.product`; missing `field`, `dry`, `lot`.
+
+### +buffaloHerd
+Cows by lactation and the milk to the cheese room.
+Users: waterBuffaloDairy.
+
+Screens:
+- herd — list report — pattern: list report
+- milk — transaction entry — pattern: transaction entry
+
+Models: uses `common.asset`; missing `cow`, `milking`.
+
+### +ewesInMilk
+Ewes by lactation and the milk by day.
+Users: sheepDairy.
+
+Screens:
+- ewes — list report — pattern: list report
+- milk — transaction entry — pattern: transaction entry
+
+Models: uses `common.asset`; missing `ewe`, `milking`.
+
+### +muleFoals
+Foals by dam and the papers for each one sold.
+Users: muleBreeder.
+
+Screens:
+- foals — list report — pattern: list report
+- certificates — document view — has: `universal.composed.healthCertificate`
+
+Models: uses `common.asset`; missing `foal`, `sale`.
+
+### +gooseOrders
+Flocks by hatch and the holiday orders.
+Users: gooseFarm.
+
+Screens:
+- flocks — list report — pattern: list report
+- orders — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `flock`, `order`.
+
+### +yakOrders
+The herd and each customer's cut sheet.
+Users: yakRanch.
+
+Screens:
+- herd — list report — pattern: list report
+- cuts — document view — has: `universal.composed.cutSheet`
+
+Models: uses `business.order`; missing `animal`, `meat`, `order`.
+
+### +turtleShipments
+Ponds by stock and the certificate for each shipment.
+Users: turtleFarm.
+
+Screens:
+- ponds — list report — pattern: list report
+- certificates — document view — has: `universal.composed.healthCertificate`
+
+Models: uses `common.compliance`; missing `pond`, `shipment`.
+
+### +queenOrders
+Mating nucs by graft and the queens shipped.
+Users: queenBreeder.
+
+Screens:
+- nucs — list report — pattern: list report
+- orders — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `mating`, `nuc`, `order`.
+
+### +sundialOrders
+Orders by stage and each dial's engraving proof.
+Users: sundialMaker.
+
+Screens:
+- orders — kanban — pattern: kanban
+- proof — document view — has: `universal.composed.engravingProof`
+
+Models: uses `business.order`; missing `dial`, `order`.
+
+### +musicBoxOrders
+Boxes on order by stage and the movements in stock.
+Users: musicBoxMaker.
+
+Screens:
+- orders — kanban — pattern: kanban
+- movements — list report — pattern: list report
+
+Models: uses `business.order`; missing `movement`, `order`.
+
+### +carouselFigures
+Figures in work by stage and the restorations quoted.
+Users: carouselCarver.
+
+Screens:
+- figures — kanban — pattern: kanban
+- quotes — list report — pattern: list report
+
+Models: uses `business.project`; missing `figure`, `restoration`.
+
+### +pewterCastings
+Castings poured by mold and the wholesale orders.
+Users: pewterer.
+
+Screens:
+- castings — transaction entry — pattern: transaction entry
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `casting`, `order`.
+
+### +tinsmithOrders
+Orders by stage and each piece's flat pattern.
+Users: tinsmith.
+
+Screens:
+- orders — kanban — pattern: kanban
+- patterns — document view — has: `universal.composed.flatPattern`
+
+Models: uses `business.order`; missing `piece`, `pattern`.
+
+### +wheelOrders
+Wheels in work by stage and the orders.
+Users: wheelwright.
+
+Screens:
+- wheels — kanban — pattern: kanban
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `wheel`, `order`.
+
+### +copperOrders
+Commissions by stage and the flat patterns cut for each.
+Users: coppersmith.
+
+Screens:
+- orders — kanban — pattern: kanban
+- patterns — document view — has: `universal.composed.flatPattern`
+
+Models: uses `business.order`; missing `piece`, `pattern`.
+
+### +inkBatches
+Each batch's formula and lots and the orders shipped.
+Users: inkMaker.
+
+Screens:
+- batches — document view — has: `universal.composed.batchRecord`
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `batch`, `order`.
+
+### +beadSets
+Sets made by color and the orders.
+Users: lampworkBeads.
+
+Screens:
+- sets — list report — pattern: list report
+- orders — transaction entry — pattern: transaction entry
+
+Models: uses `business.product`; missing `bead`, `set`, `order`.
+
+### +paintedSigns
+Signs by stage and each wall sign drawn for its permit.
+Users: signPainter.
+
+Screens:
+- signs — kanban — pattern: kanban
+- elevation — document view — has: `universal.composed.signElevation`
+
+Models: uses `business.project`; missing `sign`, `permit`.
+
+### +puzzleOrders
+Designs in work and the custom orders.
+Users: jigsawMaker.
+
+Screens:
+- designs — kanban — pattern: kanban
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `design`, `order`.
+
+### +cakeOrders
+Cakes due by day and the tastings booked.
+Users: cakeDecorator.
+
+Screens:
+- orders — calendar — pattern: calendar
+- tastings — list report — pattern: list report
+
+Models: uses `business.order`; missing `cake`, `tasting`.
+
+### +hammockOrders
+Hammocks woven by style and the orders.
+Users: hammockMaker.
+
+Screens:
+- stock — list report — pattern: list report
+- orders — transaction entry — pattern: transaction entry
+
+Models: uses `business.product`; missing `hammock`, `order`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices
