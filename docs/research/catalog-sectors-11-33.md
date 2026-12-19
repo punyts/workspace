@@ -638,6 +638,33 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | churchFurniture | Church furniture maker | 337127 | soleProprietor smallBusiness | FIN CRM WORK +pewOrders | `business.order`, `business.project` | church, order | P0 | not looked up | 3 |
 | mascotMaker | Mascot costume maker | 315990 | soleProprietor smallBusiness | FIN CRM SHOP +mascotOrders | `business.order` | costume, fitting | P0 | not looked up | 3 |
 | burialVault | Burial vault maker | 327390 | smallBusiness | FIN INV CRM +vaultSettings | `business.order`, `business.inventory` | vault, service | P0 | not looked up | 3 |
+| customCrush | Custom crush winery | 312130 | smallBusiness | FIN INV CRM DOCS +crushLots | `business.order`, `business.inventory` | client lot, tank | P1 | not looked up | 3 |
+| meterServices | Utility meter contractor | 238210 | smallBusiness | FIN CRM WORK +meterRoutes | `business.workEffort`, `common.asset` | meter, route | P0 | not looked up | 3 |
+| poleInspection | Utility pole inspection contractor | 238990 | smallBusiness | FIN CRM WORK DOCS +poleResults | `common.asset`, `common.document` | pole, result | P1 | not looked up | 3 |
+| utilityLocator | Utility locating service | 238910 | smallBusiness | FIN CRM WORK +locateTickets | `business.workEffort` | ticket, locate | P1 | not looked up | 3 |
+| cathodicProtection | Cathodic protection contractor | 238990 | smallBusiness | FIN CRM WORK DOCS +cpSurveys | `common.asset`, `science.measurement` | test station, reading | P1 | not looked up | 3 |
+| leakDetection | Water leak detection service | 238990 | smallBusiness | FIN CRM WORK +leakSurveys | `business.workEffort` | survey, leak | P0 | not looked up | 3 |
+| hydrantService | Hydrant and valve maintenance contractor | 237110 | smallBusiness | FIN CRM WORK +hydrantService | `common.asset`, `business.workEffort` | hydrant, service | P0 | not looked up | 3 |
+| sewerInspection | Sewer video inspection contractor | 237110 | smallBusiness | FIN CRM WORK DOCS +sewerSegments | `common.asset`, `common.document` | segment, defect | P1 | not looked up | 3 |
+| cabinetRefacing | Cabinet refacing company | 238350 | soleProprietor smallBusiness | FIN CRM WORK +refaceJobs | `business.project`, `business.order` | kitchen, door order | P0 | not looked up | 3 |
+| concreteLifting | Concrete lifting contractor | 238110 | soleProprietor smallBusiness | FIN CRM WORK +slabLifts | `business.project` | slab, job | P0 | not looked up | 3 |
+| crawlSpace | Crawl space encapsulation contractor | 238990 | soleProprietor smallBusiness | FIN CRM WORK +crawlSpaces | `business.project`, `science.measurement` | home, reading | P0 | not looked up | 3 |
+| septicDesigner | Septic system designer | 541330 | soleProprietor smallBusiness | FIN CRM DOCS +septicDesigns | `business.project`, `common.compliance` | lot, perc test | P1 | not looked up | 3 |
+| sunroomBuilder | Sunroom builder | 236118 | smallBusiness | FIN CRM WORK +sunroomBuilds | `business.project` | room, build | P0 | not looked up | 3 |
+| commercialRefrigeration | Commercial refrigeration contractor | 238220 | smallBusiness | FIN CRM WORK +coolerService | `common.asset`, `business.workEffort` | unit, service | P0 | not looked up | 3 |
+| ammoniaRefrigeration | Industrial ammonia refrigeration contractor | 238220 | smallBusiness | FIN CRM WORK DOCS +ammoniaSystems | `common.asset`, `common.compliance` | system, inspection | P1 | not looked up | 3 |
+| trailBuilder | Trail builder | 237990 | smallBusiness | FIN CRM WORK +trailSegments | `business.project` | trail, segment | P0 | not looked up | 3 |
+| dyeHouse | Garment dye house | 313310 | smallBusiness | FIN INV CRM WORK +garmentDyeLots | `business.order`, `business.workEffort` | lot, recipe | P1 | not looked up | 3 |
+| knitMill | Knitting mill | 313240 | smallBusiness | FIN INV CRM +knitOrders | `business.order`, `business.inventory` | style, yarn | P0 | not looked up | 3 |
+| petAccessoryMaker | Pet accessory maker | 339999 | soleProprietor smallBusiness | FIN INV SHOP +petGoods | `business.product`, `business.order` | product, order | P0 | not looked up | 3 |
+| birdSeedPacker | Wild bird seed packer | 311119 | smallBusiness | FIN INV CRM +seedBlends | `business.product`, `business.inventory` | blend, batch | P0 | not looked up | 3 |
+| tonerRemanufacturer | Toner cartridge remanufacturer | 333318 | smallBusiness | FIN INV CRM +tonerCores | `business.inventory`, `business.order` | core, order | P0 | not looked up | 3 |
+| vestmentMaker | Vestment and paraments maker | 315990 | soleProprietor smallBusiness | FIN CRM SHOP +vestmentOrders | `business.order` | order, fitting | P0 | not looked up | 3 |
+| limeSpreader | Ag lime spreading contractor | 115112 | smallBusiness | FIN CRM WORK +limeLoads | `business.workEffort`, `common.place` | field, load | P0 | not looked up | 3 |
+| packingHouse | Fruit packinghouse | 115114 | smallBusiness | FIN INV CRM +packoutLots | `business.inventory`, `business.order` | grower lot, pack | P1 | not looked up | 3 |
+| targetedGrazing | Targeted grazing service | 115210 | soleProprietor smallBusiness | FIN CRM +grazingSites | `business.workEffort`, `common.place` | site, herd move | P0 | not looked up | 3 |
+| mobileSlaughter | Mobile slaughter unit | 311611 | smallBusiness | FIN CRM DOCS +killDays | `business.workEffort`, `business.order` | farm, kill day | P1 | not looked up | 3 |
+| deerProcessor | Deer processor | 311611 | soleProprietor smallBusiness | FIN CRM POS +deerOrders | `business.order` | deer, order | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -8434,6 +8461,276 @@ Screens:
 - stock — list report — pattern: list report
 
 Models: uses `business.order`; missing `vault`, `service`.
+
+### +crushLots
+Client lots by stage and the tanks they sit in.
+Users: customCrush.
+
+Screens:
+- lots — kanban — pattern: kanban
+- tanks — list report — pattern: list report
+
+Models: uses `business.order`; missing `client`, `lot`, `tank`.
+
+### +meterRoutes
+The day's meter route and the exchanges done.
+Users: meterServices.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- exchanges — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `meter`, `route`.
+
+### +poleResults
+Poles inspected by circuit and the rejects.
+Users: poleInspection.
+
+Screens:
+- poles — list report — pattern: list report
+- rejects — worklist — pattern: worklist
+
+Models: uses `common.asset`; missing `pole`, `result`.
+
+### +locateTickets
+Tickets by due time and the locates marked.
+Users: utilityLocator.
+
+Screens:
+- tickets — worklist — pattern: worklist
+- locates — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `ticket`, `locate`.
+
+### +cpSurveys
+Test stations and their potentials against the criterion.
+Users: cathodicProtection.
+
+Screens:
+- stations — list report — pattern: list report
+- readings — document view — has: `universal.composed.waterReadingsChart`
+
+Models: uses `science.measurement`; missing `test`, `station`, `reading`.
+
+### +leakSurveys
+Surveys by area and the leaks found.
+Users: leakDetection.
+
+Screens:
+- surveys — list report — pattern: list report
+- leaks — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `survey`, `leak`.
+
+### +hydrantService
+Hydrants on the map and the flushing and exercising done.
+Users: hydrantService.
+
+Screens:
+- hydrants — map view — pattern: map view
+- service — transaction entry — pattern: transaction entry
+
+Models: uses `common.asset`; missing `hydrant`, `service`.
+
+### +sewerSegments
+Segments televised and the defects coded.
+Users: sewerInspection.
+
+Screens:
+- segments — list report — pattern: list report
+- defects — transaction entry — pattern: transaction entry
+
+Models: uses `common.document`; missing `segment`, `defect`.
+
+### +refaceJobs
+Jobs by stage and the door orders.
+Users: cabinetRefacing.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- doors — list report — pattern: list report
+
+Models: uses `business.project`; missing `kitchen`, `door`, `order`.
+
+### +slabLifts
+Estimates and the jobs by day.
+Users: concreteLifting.
+
+Screens:
+- estimates — list report — pattern: list report
+- jobs — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `slab`, `job`.
+
+### +crawlSpaces
+Jobs by stage and the moisture readings on the plan.
+Users: crawlSpace.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- moisture — document view — has: `universal.composed.moistureMap`
+
+Models: uses `business.project`; missing `home`, `reading`.
+
+### +septicDesigns
+Designs by stage and each lot's system on the site plan.
+Users: septicDesigner.
+
+Screens:
+- designs — kanban — pattern: kanban
+- plan — document view — has: `universal.composed.sitePlan`
+
+Models: uses `business.project`; missing `lot`, `perc`, `test`.
+
+### +sunroomBuilds
+Builds by stage and the quotes.
+Users: sunroomBuilder.
+
+Screens:
+- builds — kanban — pattern: kanban
+- quotes — list report — pattern: list report
+
+Models: uses `business.project`; missing `room`, `build`.
+
+### +coolerService
+Walk-ins and cases by site and the maintenance due.
+Users: commercialRefrigeration.
+
+Screens:
+- units — list report — pattern: list report
+- maintenance — calendar — has: `universal.composed.maintenanceCalendar`
+
+Models: uses `common.asset`; missing `unit`, `service`.
+
+### +ammoniaSystems
+Plants' systems and the compliance inspections due.
+Users: ammoniaRefrigeration.
+
+Screens:
+- systems — list report — pattern: list report
+- inspections — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `system`, `inspection`.
+
+### +trailSegments
+Projects by stage and the segments built by week.
+Users: trailBuilder.
+
+Screens:
+- projects — kanban — pattern: kanban
+- segments — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `trail`, `segment`.
+
+### +garmentDyeLots
+Lots by stage and each lot's batch record.
+Users: dyeHouse.
+
+Screens:
+- lots — kanban — pattern: kanban
+- batch — document view — has: `universal.composed.batchRecord`
+
+Models: uses `business.order`; missing `lot`, `recipe`.
+
+### +knitOrders
+Orders by machine and the yarn in stock.
+Users: knitMill.
+
+Screens:
+- orders — kanban — pattern: kanban
+- yarn — list report — pattern: list report
+
+Models: uses `business.order`; missing `style`, `yarn`.
+
+### +petGoods
+Products and the wholesale orders.
+Users: petAccessoryMaker.
+
+Screens:
+- products — list report — pattern: list report
+- orders — kanban — pattern: kanban
+
+Models: uses `business.product`; missing `product`, `order`.
+
+### +seedBlends
+Each blend's mix and the bags packed.
+Users: birdSeedPacker.
+
+Screens:
+- mix — document view — has: `universal.composed.feedMix`
+- packed — transaction entry — pattern: transaction entry
+
+Models: uses `business.product`; missing `blend`, `batch`.
+
+### +tonerCores
+Empty cores received and the orders shipped.
+Users: tonerRemanufacturer.
+
+Screens:
+- cores — transaction entry — pattern: transaction entry
+- orders — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `core`, `order`.
+
+### +vestmentOrders
+Orders by stage and the fabrics.
+Users: vestmentMaker.
+
+Screens:
+- orders — kanban — pattern: kanban
+- fabrics — list report — pattern: list report
+
+Models: uses `business.order`; missing `order`, `fitting`.
+
+### +limeLoads
+Fields by grower and the tons spread.
+Users: limeSpreader.
+
+Screens:
+- fields — list report — pattern: list report
+- loads — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `field`, `load`.
+
+### +packoutLots
+Grower lots received and the packout by grade.
+Users: packingHouse.
+
+Screens:
+- lots — list report — pattern: list report
+- packout — transaction entry — pattern: transaction entry
+
+Models: uses `business.inventory`; missing `grower`, `lot`, `pack`.
+
+### +grazingSites
+Sites under contract and the herd moves.
+Users: targetedGrazing.
+
+Screens:
+- sites — list report — pattern: list report
+- moves — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `site`, `herd`, `move`.
+
+### +killDays
+Farm stops by date and the animals harvested.
+Users: mobileSlaughter.
+
+Screens:
+- stops — calendar — pattern: calendar
+- animals — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `farm`, `kill`, `day`.
+
+### +deerOrders
+Deer checked in and the cut orders.
+Users: deerProcessor.
+
+Screens:
+- checkin — transaction entry — pattern: transaction entry
+- orders — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `deer`, `order`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

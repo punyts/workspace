@@ -369,6 +369,22 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | nuclearPharmacy | Nuclear pharmacy | 446110 | smallBusiness | FIN INV DOCS +radioDoses | `business.order`, `common.compliance` | dose, delivery | P2 | not looked up | 3 |
 | ltcPharmacy | Long-term care pharmacy | 446110 | smallBusiness | FIN INV DOCS +facilityOrders | `business.order`, `business.workEffort` | resident, order | P2 | not looked up | 3 |
 | specialtyPharmacy | Specialty pharmacy | 446110 | smallBusiness | FIN INV DOCS +specialtyReferrals | `business.order`, `business.workEffort` | patient, referral | P2 | not looked up | 3 |
+| wastewaterOperator | Contract wastewater operator | 221320 | smallBusiness | FIN DOCS +plantReadings | `common.compliance`, `science.measurement` | plant, reading | P1 | not looked up | 3 |
+| biosolids | Biosolids land application contractor | 562219 | smallBusiness | FIN CRM DOCS +biosolidsLoads | `common.compliance`, `business.workEffort` | field, load | P1 | not looked up | 3 |
+| transferStation | Waste transfer station | 562111 | smallBusiness | FIN DOCS +transferLoads | `business.order`, `business.workEffort` | load, haul out | P0 | not looked up | 3 |
+| mrf | Materials recovery facility | 562920 | smallBusiness | FIN INV +mrfBales | `business.inventory` | load, bale | P0 | not looked up | 3 |
+| glassRecycler | Glass recycler | 562920 | smallBusiness | FIN INV +culletLoads | `business.inventory`, `business.order` | load, cullet | P0 | not looked up | 3 |
+| batteryRecycler | Battery recycler | 562920 | smallBusiness | FIN INV DOCS +batteryPickups | `business.inventory`, `common.compliance` | pickup, shipment | P1 | not looked up | 3 |
+| solventRecycler | Solvent recycler | 562211 | smallBusiness | FIN INV DOCS +solventDrums | `business.order`, `common.compliance` | drum, manifest | P1 | not looked up | 3 |
+| copierDealer | Copier dealer | 423420 | smallBusiness | FIN INV CRM +copierLeases | `common.agreement`, `common.asset` | machine, meter read | P0 | not looked up | 3 |
+| twoWayRadio | Two-way radio dealer | 423690 | smallBusiness | FIN INV CRM +radioFleets | `business.order`, `common.asset` | radio, programming | P0 | not looked up | 3 |
+| laundryEquipment | Commercial laundry equipment dealer | 423850 | smallBusiness | FIN INV CRM +laundryInstalls | `business.order`, `common.asset` | machine, install | P0 | not looked up | 3 |
+| posDealer | Point of sale dealer | 423430 | smallBusiness | FIN INV CRM +posInstalls | `business.order`, `common.asset` | site, install | P0 | not looked up | 3 |
+| aircraftParts | Used aircraft parts dealer | 423860 | smallBusiness | FIN INV DOCS +partsTrace | `business.inventory`, `common.document` | part, trace | P1 | not looked up | 3 |
+| wildBirdStore | Wild bird supply store | 453910 | soleProprietor smallBusiness | FIN INV POS +birdStoreSales | `industry.retail.pointOfSale`, `business.inventory` | product, sale | P0 | not looked up | 3 |
+| yachtProvisioning | Yacht provisioning service | 424490 | soleProprietor smallBusiness | FIN CRM +provisionOrders | `business.order` | order, delivery | P0 | not looked up | 3 |
+| charterBroker | Private jet charter broker | 488190 | smallBusiness | FIN CRM +charterTrips | `business.order` | trip, quote | P0 | not looked up | 3 |
+| grainInspection | Official grain inspection agency | 488999 | smallBusiness | FIN DOCS +grainGrades | `science.measurement`, `common.document` | sample, certificate | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5935,6 +5951,166 @@ Screens:
 - shipments — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `patient`, `referral`.
+
+### +plantReadings
+Plants and their effluent readings against the permit.
+Users: wastewaterOperator.
+
+Screens:
+- plants — list report — pattern: list report
+- readings — document view — has: `universal.composed.waterReadingsChart`
+
+Models: uses `common.compliance`; missing `plant`, `reading`.
+
+### +biosolidsLoads
+Approved fields and the loads applied.
+Users: biosolids.
+
+Screens:
+- fields — list report — pattern: list report
+- loads — transaction entry — pattern: transaction entry
+
+Models: uses `common.compliance`; missing `field`, `load`.
+
+### +transferLoads
+Loads weighed in at the scale house and the trailers hauled out.
+Users: transferStation.
+
+Screens:
+- tickets — document view — has: `universal.composed.scaleTicket`
+- hauls — list report — pattern: list report
+
+Models: uses `business.order`; missing `load`, `haul`, `out`.
+
+### +mrfBales
+Inbound loads weighed and the bales sold.
+Users: mrf.
+
+Screens:
+- tickets — document view — has: `universal.composed.scaleTicket`
+- bales — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `load`, `bale`.
+
+### +culletLoads
+Loads received and the cullet shipped.
+Users: glassRecycler.
+
+Screens:
+- loads — transaction entry — pattern: transaction entry
+- shipments — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `load`, `cullet`.
+
+### +batteryPickups
+Pickups by account and each shipment's manifest.
+Users: batteryRecycler.
+
+Screens:
+- pickups — list report — pattern: list report
+- manifest — document view — has: `universal.composed.wasteManifest`
+
+Models: uses `common.compliance`; missing `pickup`, `shipment`.
+
+### +solventDrums
+Drums picked up by route and each manifest.
+Users: solventRecycler.
+
+Screens:
+- drums — list report — pattern: list report
+- manifest — document view — has: `universal.composed.wasteManifest`
+
+Models: uses `common.compliance`; missing `drum`, `manifest`.
+
+### +copierLeases
+Machines under lease and the meter reads billed.
+Users: copierDealer.
+
+Screens:
+- machines — list report — pattern: list report
+- reads — transaction entry — pattern: transaction entry
+
+Models: uses `common.agreement`; missing `machine`, `meter`, `read`.
+
+### +radioFleets
+Customer radio fleets and the programming orders.
+Users: twoWayRadio.
+
+Screens:
+- fleets — list report — pattern: list report
+- orders — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `radio`, `programming`.
+
+### +laundryInstalls
+Installs by stage and the machines in the field.
+Users: laundryEquipment.
+
+Screens:
+- installs — kanban — pattern: kanban
+- machines — list report — pattern: list report
+
+Models: uses `business.order`; missing `machine`, `install`.
+
+### +posInstalls
+Installs on the calendar and the support tickets.
+Users: posDealer.
+
+Screens:
+- installs — calendar — pattern: calendar
+- tickets — worklist — pattern: worklist
+
+Models: uses `business.order`; missing `site`, `install`.
+
+### +partsTrace
+Parts in stock and each part's trace back to birth.
+Users: aircraftParts.
+
+Screens:
+- parts — list report — pattern: list report
+- trace — document view — has: `universal.composed.lotTrace`
+
+Models: uses `common.document`; missing `part`, `trace`.
+
+### +birdStoreSales
+Seed and feeders in stock and the sales.
+Users: wildBirdStore.
+
+Screens:
+- stock — list report — pattern: list report
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `industry.retail.pointOfSale`; missing `product`, `sale`.
+
+### +provisionOrders
+Orders by delivery date and the items.
+Users: yachtProvisioning.
+
+Screens:
+- orders — calendar — pattern: calendar
+- items — list report — pattern: list report
+
+Models: uses `business.order`; missing `order`, `delivery`.
+
+### +charterTrips
+Trips by stage and the operator quotes.
+Users: charterBroker.
+
+Screens:
+- trips — kanban — pattern: kanban
+- quotes — list report — pattern: list report
+
+Models: uses `business.order`; missing `trip`, `quote`.
+
+### +grainGrades
+Samples graded and the certificates issued.
+Users: grainInspection.
+
+Screens:
+- samples — transaction entry — pattern: transaction entry
+- certificates — list report — pattern: list report
+
+Models: uses `science.measurement`; missing `sample`, `certificate`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

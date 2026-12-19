@@ -511,6 +511,36 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | ltcOmbudsman | Long-term care ombudsman | 923130 | government | FIN DOCS +ombudsmanCases | `business.workEffort`, `common.document` | complaint, visit | P2 | not looked up | 3 |
 | brandInspector | Livestock brand inspection office | 926140 | government | FIN DOCS +brandInspections | `common.compliance` | inspection, brand | P1 | not looked up | 3 |
 | rentBoard | Rent stabilization board | 925110 | government | FIN DOCS +rentPetitions | `business.workEffort`, `common.document` | petition, hearing | P1 | not looked up | 3 |
+| raftingOutfitter | Whitewater rafting outfitter | 713990 | smallBusiness | FIN BOOK PEOPLE +raftTrips | `industry.hospitality.reservation`, `business.workEffort` | trip, guide | P0 | not looked up | 3 |
+| bikePark | Mountain bike park | 713990 | smallBusiness | FIN SUBS POS +bikePasses | `business.subscription`, `business.order` | pass, trail | P0 | not looked up | 3 |
+| boosterClub | School booster club | 813410 | nonProfit | FIN SUBS +boosterFunds | `business.subscription`, `business.project` | member, fundraiser | P0 | not looked up | 3 |
+| pto | Parent teacher organization | 813410 | nonProfit | FIN SUBS +ptoEvents | `business.subscription`, `business.project` | family, event | P0 | not looked up | 3 |
+| schoolFoundation | School district foundation | 813211 | nonProfit | FIN CRM +teacherGrants | `business.customerRelationship`, `business.project` | donor, grant | P0 | not looked up | 3 |
+| communityFoundation | Community foundation | 813211 | nonProfit | FIN CRM DOCS +foundationGrants | `business.customerRelationship`, `common.agreement` | fund, grant | P1 | not looked up | 3 |
+| commodityBoard | Commodity checkoff board | 813910 | nonProfit | FIN DOCS +checkoffProjects | `business.project`, `business.workEffort` | assessment, project | P1 | not looked up | 3 |
+| culturalCenter | Cultural center | 712110 | nonProfit | FIN SUBS BOOK +culturalPrograms | `business.subscription`, `business.order` | program, member | P0 | not looked up | 3 |
+| retreatCenter | Retreat center | 721214 | nonProfit | FIN BOOK +retreatGroups | `industry.hospitality.reservation` | group, cabin | P0 | not looked up | 3 |
+| missionAgency | Mission sending agency | 813110 | nonProfit | FIN CRM +missionSupport | `business.customerRelationship` | missionary, supporter | P0 | not looked up | 3 |
+| classicalEnsemble | Classical ensemble for events | 711130 | soleProprietor smallBusiness | FIN CRM +ensembleGigs | `business.order` | event, player | P0 | not looked up | 3 |
+| mineralClub | Gem and mineral club | 813410 | nonProfit | FIN SUBS +mineralTrips | `business.subscription` | member, field trip | P0 | not looked up | 3 |
+| autocrossClub | Autocross club | 813410 | nonProfit | FIN SUBS +autocrossRuns | `business.subscription` | event, run | P0 | not looked up | 3 |
+| trackDayOrganizer | Track day organizer | 711320 | soleProprietor smallBusiness | FIN BOOK +trackDays | `business.order` | event, driver | P0 | not looked up | 3 |
+| aircraftPaint | Aircraft paint shop | 811490 | smallBusiness | FIN CRM WORK +aircraftPaintJobs | `business.workEffort` | aircraft, job | P0 | not looked up | 3 |
+| aircraftInterior | Aircraft interior shop | 811420 | smallBusiness | FIN CRM WORK +interiorJobs | `business.workEffort` | aircraft, job | P0 | not looked up | 3 |
+| diveContractor | Commercial diving contractor | 238990 | smallBusiness | FIN CRM WORK DOCS +diveJobs | `business.project`, `common.compliance` | job, dive | P1 | not looked up | 3 |
+| hullCleaning | Hull cleaning service | 811490 | soleProprietor smallBusiness | FIN CRM +hullCleanings | `business.workEffort`, `business.subscription` | boat, cleaning | P0 | not looked up | 3 |
+| marineCanvas | Marine canvas shop | 314910 | soleProprietor smallBusiness | FIN CRM WORK +canvasJobs | `business.order` | boat, job | P0 | not looked up | 3 |
+| marineElectronics | Marine electronics installer | 811211 | soleProprietor smallBusiness | FIN CRM WORK +helmInstalls | `business.workEffort` | boat, install | P0 | not looked up | 3 |
+| boatWinterizing | Boat winterizing and shrink wrap service | 811490 | soleProprietor smallBusiness | FIN CRM WORK +winterizeJobs | `business.workEffort` | boat, service | P0 | not looked up | 3 |
+| mooringService | Mooring service | 488390 | soleProprietor smallBusiness | FIN CRM WORK +mooringChecks | `common.asset`, `business.workEffort` | mooring, inspection | P0 | not looked up | 3 |
+| draperyWorkroom | Drapery workroom | 314120 | soleProprietor smallBusiness | FIN CRM WORK +draperyOrders | `business.order` | order, window | P0 | not looked up | 3 |
+| emissionsTesting | Emissions testing station | 811198 | soleProprietor smallBusiness | FIN POS +emissionsTests | `business.workEffort`, `common.compliance` | vehicle, test | P0 | not looked up | 3 |
+| dieselShop | Diesel truck repair shop | 811111 | smallBusiness | FIN INV CRM WORK +dieselRepairs | `business.workEffort` | truck, repair order | P0 | not looked up | 3 |
+| evRepair | Electric vehicle repair shop | 811111 | soleProprietor smallBusiness | FIN CRM WORK +evRepairs | `business.workEffort` | vehicle, repair | P0 | not looked up | 3 |
+| classicCarRestoration | Classic car restoration shop | 811121 | smallBusiness | FIN CRM WORK +restorationBuilds | `business.project` | car, stage | P0 | not looked up | 3 |
+| ignitionInterlock | Ignition interlock provider | 811198 | smallBusiness | FIN BOOK DOCS +interlockClients | `business.workEffort`, `common.compliance` | client, calibration | P1 | not looked up | 3 |
+| electronicMonitoring | Electronic monitoring provider | 561621 | smallBusiness | FIN DOCS +monitorAlerts | `business.workEffort`, `common.compliance` | client, alert | P2 | not looked up | 3 |
+| pretrialServices | Pretrial services agency | 922190 | government | FIN DOCS +pretrialCheckins | `business.workEffort`, `common.compliance` | defendant, check-in | P2 | not looked up | 3 |
 
 ## Industry apps
 
@@ -7336,6 +7366,306 @@ Screens:
 - hearings — calendar — pattern: calendar
 
 Models: uses `business.workEffort`; missing `petition`, `hearing`.
+
+### +raftTrips
+Trips booked by launch and the guides assigned.
+Users: raftingOutfitter.
+
+Screens:
+- trips — calendar — pattern: calendar
+- guides — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `trip`, `guide`.
+
+### +bikePasses
+Passes sold and the trails open.
+Users: bikePark.
+
+Screens:
+- passes — transaction entry — pattern: transaction entry
+- trails — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `pass`, `trail`.
+
+### +boosterFunds
+Members and the fundraisers.
+Users: boosterClub.
+
+Screens:
+- members — list report — pattern: list report
+- fundraisers — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `member`, `fundraiser`.
+
+### +ptoEvents
+Events and the volunteers signed up.
+Users: pto.
+
+Screens:
+- events — calendar — pattern: calendar
+- volunteers — list report — pattern: list report
+
+Models: uses `business.project`; missing `family`, `event`.
+
+### +teacherGrants
+Donors and the teacher grants by stage.
+Users: schoolFoundation.
+
+Screens:
+- donors — list report — pattern: list report
+- grants — kanban — pattern: kanban
+
+Models: uses `business.customerRelationship`; missing `donor`, `grant`.
+
+### +foundationGrants
+Funds held and the grants in review.
+Users: communityFoundation.
+
+Screens:
+- funds — list report — pattern: list report
+- grants — worklist — pattern: worklist
+
+Models: uses `common.agreement`; missing `fund`, `grant`.
+
+### +checkoffProjects
+Assessments collected and the funded projects.
+Users: commodityBoard.
+
+Screens:
+- assessments — transaction entry — pattern: transaction entry
+- projects — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `assessment`, `project`.
+
+### +culturalPrograms
+Programs by date and the members.
+Users: culturalCenter.
+
+Screens:
+- programs — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `program`, `member`.
+
+### +retreatGroups
+Groups booked and the cabins they hold.
+Users: retreatCenter.
+
+Screens:
+- groups — calendar — pattern: calendar
+- cabins — document view — has: `universal.composed.spotMap`
+
+Models: uses `industry.hospitality.reservation`; missing `group`, `cabin`.
+
+### +missionSupport
+Missionaries and their supporters' gifts.
+Users: missionAgency.
+
+Screens:
+- missionaries — list report — pattern: list report
+- gifts — transaction entry — pattern: transaction entry
+
+Models: uses `business.customerRelationship`; missing `missionary`, `supporter`.
+
+### +ensembleGigs
+Gigs by date and the players booked.
+Users: classicalEnsemble.
+
+Screens:
+- gigs — calendar — pattern: calendar
+- players — list report — pattern: list report
+
+Models: uses `business.order`; missing `event`, `player`.
+
+### +mineralTrips
+Field trips and the members.
+Users: mineralClub.
+
+Screens:
+- trips — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `member`, `field`, `trip`.
+
+### +autocrossRuns
+Events and the timed runs by class.
+Users: autocrossClub.
+
+Screens:
+- events — calendar — pattern: calendar
+- runs — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `event`, `run`.
+
+### +trackDays
+Track days and the drivers by group.
+Users: trackDayOrganizer.
+
+Screens:
+- days — calendar — pattern: calendar
+- drivers — list report — pattern: list report
+
+Models: uses `business.order`; missing `event`, `driver`.
+
+### +aircraftPaintJobs
+Aircraft in the hangar by stage and the schemes.
+Users: aircraftPaint.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- schemes — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `aircraft`, `job`.
+
+### +interiorJobs
+Interiors by stage and the materials.
+Users: aircraftInterior.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- materials — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `aircraft`, `job`.
+
+### +diveJobs
+Jobs by date and the dive logs.
+Users: diveContractor.
+
+Screens:
+- jobs — calendar — pattern: calendar
+- dives — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `job`, `dive`.
+
+### +hullCleanings
+Boats by marina and the cleanings due.
+Users: hullCleaning.
+
+Screens:
+- boats — list report — pattern: list report
+- cleanings — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `boat`, `cleaning`.
+
+### +canvasJobs
+Jobs by stage and the patterns made.
+Users: marineCanvas.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- patterns — list report — pattern: list report
+
+Models: uses `business.order`; missing `boat`, `job`.
+
+### +helmInstalls
+Installs by stage and the boats.
+Users: marineElectronics.
+
+Screens:
+- installs — kanban — pattern: kanban
+- boats — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `boat`, `install`.
+
+### +winterizeJobs
+Boats in the yard with their work and the jobs by stage.
+Users: boatWinterizing.
+
+Screens:
+- yard — document view — has: `universal.composed.boatYardMap`
+- jobs — kanban — pattern: kanban
+
+Models: uses `business.workEffort`; missing `boat`, `service`.
+
+### +mooringChecks
+Moorings by harbor and the inspections due.
+Users: mooringService.
+
+Screens:
+- moorings — list report — pattern: list report
+- inspections — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `mooring`, `inspection`.
+
+### +draperyOrders
+Orders by stage and the windows measured.
+Users: draperyWorkroom.
+
+Screens:
+- orders — kanban — pattern: kanban
+- windows — list report — pattern: list report
+
+Models: uses `business.order`; missing `order`, `window`.
+
+### +emissionsTests
+Tests by day and the results.
+Users: emissionsTesting.
+
+Screens:
+- tests — transaction entry — pattern: transaction entry
+- results — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `vehicle`, `test`.
+
+### +dieselRepairs
+Trucks in by bay and the repair orders.
+Users: dieselShop.
+
+Screens:
+- bays — kanban — pattern: kanban
+- orders — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `truck`, `repair`, `order`.
+
+### +evRepairs
+Vehicles in by stage and the battery tests.
+Users: evRepair.
+
+Screens:
+- repairs — kanban — pattern: kanban
+- tests — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `vehicle`, `repair`.
+
+### +restorationBuilds
+Cars by stage and the hours logged.
+Users: classicCarRestoration.
+
+Screens:
+- builds — kanban — pattern: kanban
+- hours — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `car`, `stage`.
+
+### +interlockClients
+Calibrations booked by slot and the clients.
+Users: ignitionInterlock.
+
+Screens:
+- booking — create and edit form — has: `universal.composed.slotPicker`
+- clients — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `client`, `calibration`.
+
+### +monitorAlerts
+Alerts by urgency and the clients enrolled.
+Users: electronicMonitoring.
+
+Screens:
+- alerts — worklist — pattern: worklist
+- clients — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `client`, `alert`.
+
+### +pretrialCheckins
+Defendants on release and the check-ins due.
+Users: pretrialServices.
+
+Screens:
+- defendants — list report — pattern: list report
+- checkins — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `defendant`, `check-in`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

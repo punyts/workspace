@@ -403,6 +403,18 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | neurofeedback | Neurofeedback practice | 621399 | soleProprietor smallBusiness | FIN BOOK DOCS +neurofeedbackSessions | `business.workEffort`, `business.customerRelationship` | client, session | P1 | not looked up | 3 |
 | willedBody | Willed body program | 621991 | nonProfit | FIN DOCS +donorPlacements | `business.workEffort`, `common.document` | donor, placement | P2 | not looked up | 3 |
 | privateAutopsy | Private autopsy service | 621512 | soleProprietor smallBusiness | FIN CRM DOCS +autopsyCases | `business.workEffort`, `common.document` | case, report | P2 | not looked up | 3 |
+| lawyerReferral | Lawyer referral service | 541199 | nonProfit | FIN CRM +referralCalls | `business.workEffort` | caller, referral | P0 | not looked up | 3 |
+| communityMediation | Community mediation center | 624190 | nonProfit | FIN DOCS +mediationCases | `business.workEffort` | case, session | P1 | not looked up | 3 |
+| restorativeJustice | Restorative justice program | 624190 | nonProfit | FIN DOCS +justiceCircles | `business.workEffort` | referral, circle | P2 | not looked up | 3 |
+| victimServices | Victim services program | 624190 | nonProfit | FIN DOCS +victimClients | `business.workEffort`, `business.customerRelationship` | client, service | P2 | not looked up | 3 |
+| recoveryCenter | Peer recovery community center | 624190 | nonProfit | FIN DOCS +recoveryMeetings | `business.workEffort`, `business.customerRelationship` | participant, meeting | P1 | not looked up | 3 |
+| mobileCrisis | Mobile crisis team | 621420 | nonProfit | FIN DOCS +crisisResponses | `business.workEffort` | call, response | P2 | not looked up | 3 |
+| griefCenter | Children's grief center | 624190 | nonProfit | FIN DOCS +griefGroups | `business.subscription`, `business.workEffort` | family, group | P1 | not looked up | 3 |
+| interiorPlantscaping | Interior plantscaping service | 561730 | smallBusiness | FIN CRM WORK +plantRoutes | `business.workEffort`, `business.subscription` | account, visit | P0 | not looked up | 3 |
+| beerLineCleaning | Draft beer line cleaning service | 561790 | soleProprietor smallBusiness | FIN CRM WORK +lineCleanings | `business.workEffort`, `business.subscription` | account, cleaning | P0 | not looked up | 3 |
+| stoneRestoration | Stone restoration company | 561790 | soleProprietor smallBusiness | FIN CRM WORK +stoneJobs | `business.project` | job, floor | P0 | not looked up | 3 |
+| kitchenEquipmentRepair | Commercial kitchen equipment repair | 811310 | smallBusiness | FIN INV CRM WORK +kitchenCalls | `business.workEffort`, `common.asset` | call, part | P0 | not looked up | 3 |
+| cohousing | Cohousing community | 813990 | nonProfit | FIN SUBS +cohousingShifts | `business.subscription`, `common.place` | household, work shift | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6378,6 +6390,126 @@ Screens:
 - reports — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `case`, `report`.
+
+### +referralCalls
+Calls taken and the referrals made.
+Users: lawyerReferral.
+
+Screens:
+- calls — transaction entry — pattern: transaction entry
+- referrals — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `caller`, `referral`.
+
+### +mediationCases
+Cases by stage and the sessions with volunteer mediators.
+Users: communityMediation.
+
+Screens:
+- cases — kanban — pattern: kanban
+- sessions — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `case`, `session`.
+
+### +justiceCircles
+Referrals by stage and the circles held.
+Users: restorativeJustice.
+
+Screens:
+- referrals — kanban — pattern: kanban
+- circles — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `referral`, `circle`.
+
+### +victimClients
+Clients and the services given.
+Users: victimServices.
+
+Screens:
+- clients — list report — pattern: list report
+- services — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `client`, `service`.
+
+### +recoveryMeetings
+Meetings by week and the participants.
+Users: recoveryCenter.
+
+Screens:
+- meetings — calendar — pattern: calendar
+- participants — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `participant`, `meeting`.
+
+### +crisisResponses
+Calls by urgency and the responses.
+Users: mobileCrisis.
+
+Screens:
+- calls — worklist — pattern: worklist
+- responses — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `call`, `response`.
+
+### +griefGroups
+Groups by night and the families.
+Users: griefCenter.
+
+Screens:
+- groups — calendar — pattern: calendar
+- families — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `family`, `group`.
+
+### +plantRoutes
+The day's account visits and the plants swapped.
+Users: interiorPlantscaping.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- swaps — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `account`, `visit`.
+
+### +lineCleanings
+The day's bar stops and the lines cleaned.
+Users: beerLineCleaning.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- cleanings — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `account`, `cleaning`.
+
+### +stoneJobs
+Jobs by stage and the quotes.
+Users: stoneRestoration.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- quotes — list report — pattern: list report
+
+Models: uses `business.project`; missing `job`, `floor`.
+
+### +kitchenCalls
+Service calls by priority and the parts on order.
+Users: kitchenEquipmentRepair.
+
+Screens:
+- calls — worklist — pattern: worklist
+- parts — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `call`, `part`.
+
+### +cohousingShifts
+Households and the common meal and work shifts.
+Users: cohousing.
+
+Screens:
+- households — list report — pattern: list report
+- shifts — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `household`, `work`, `shift`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

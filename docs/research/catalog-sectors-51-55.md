@@ -404,6 +404,21 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | digitalSignage | Digital signage network | 541850 | smallBusiness | FIN CRM +screenCampaigns | `business.order`, `common.asset` | screen, campaign | P0 | not looked up | 3 |
 | softwareQA | Software testing firm | 541519 | smallBusiness | FIN CRM WORK +testCycles | `business.project`, `business.workEffort` | test run, defect | P0 | not looked up | 3 |
 | publicAdministrator | County public administrator | 921190 | government | FIN DOCS +unclaimedEstates | `business.workEffort`, `common.document` | estate, asset | P2 | not looked up | 3 |
+| phoneSystem | Business phone system installer | 517911 | smallBusiness | FIN CRM WORK +phoneInstalls | `business.project`, `business.subscription` | site, install | P0 | not looked up | 3 |
+| registeredAgent | Registered agent service | 541199 | smallBusiness | FIN CRM DOCS +agentEntities | `common.document`, `business.subscription` | entity, service of process | P1 | not looked up | 3 |
+| fractionalCfo | Fractional CFO firm | 541219 | soleProprietor smallBusiness | FIN CRM +cfoClients | `business.project` | client, close | P0 | not looked up | 3 |
+| turnaroundFirm | Turnaround consulting firm | 541611 | smallBusiness | FIN CRM DOCS +turnaroundCash | `business.project` | engagement, cash week | P0 | not looked up | 3 |
+| receivership | Court-appointed receiver | 541199 | smallBusiness | FIN DOCS +receiverships | `business.project`, `common.document` | receivership, report | P2 | not looked up | 3 |
+| bankruptcyTrustee | Bankruptcy trustee | 541199 | smallBusiness | FIN DOCS +trusteeCases | `business.workEffort`, `common.document` | case, meeting | P2 | not looked up | 3 |
+| judgmentRecovery | Judgment recovery firm | 561440 | smallBusiness | FIN CRM DOCS +judgmentBook | `business.workEffort`, `common.agreement` | judgment, payment | P1 | not looked up | 3 |
+| lienService | Construction notice and lien service | 541199 | smallBusiness | FIN CRM DOCS +lienDeadlines | `common.document`, `business.workEffort` | project, notice | P1 | not looked up | 3 |
+| commodityBroker | Commodity marketing adviser | 523140 | soleProprietor smallBusiness | FIN CRM +marketingPlans | `business.customerRelationship`, `business.order` | grower, order | P1 | not looked up | 3 |
+| h2aAgent | H-2A visa agent | 541612 | smallBusiness | FIN CRM DOCS +visaPetitions | `business.project`, `common.document` | petition, worker | P1 | not looked up | 3 |
+| aircraftBroker | Aircraft broker | 441228 | smallBusiness | FIN CRM +aircraftDeals | `business.order` | aircraft, deal | P0 | not looked up | 3 |
+| yachtCrew | Yacht crew agency | 561311 | smallBusiness | FIN CRM PEOPLE +crewPlacements | `business.workEffort` | placement, candidate | P0 | not looked up | 3 |
+| filmFestival | Film festival | 711310 | nonProfit | FIN CRM POS +festivalScreenings | `business.order`, `business.project` | film, screening | P0 | not looked up | 3 |
+| estateManagement | Private estate management firm | 561110 | soleProprietor smallBusiness | FIN CRM PEOPLE +estateTasks | `business.workEffort`, `common.place` | estate, task | P0 | not looked up | 3 |
+| aerialPhotography | Aerial photography firm | 481219 | soleProprietor smallBusiness | FIN CRM ASSET +aerialShoots | `business.order`, `common.asset` | flight, shoot | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -6609,6 +6624,156 @@ Screens:
 - assets — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `estate`, `asset`.
+
+### +phoneInstalls
+Installs by stage and the lines billed.
+Users: phoneSystem.
+
+Screens:
+- installs — kanban — pattern: kanban
+- lines — list report — pattern: list report
+
+Models: uses `business.project`; missing `site`, `install`.
+
+### +agentEntities
+Entities served and each document received.
+Users: registeredAgent.
+
+Screens:
+- entities — list report — pattern: list report
+- documents — transaction entry — pattern: transaction entry
+
+Models: uses `common.document`; missing `entity`, `service`, `of`, `process`.
+
+### +cfoClients
+Each client's headline figures and the month-end closes.
+Users: fractionalCfo.
+
+Screens:
+- figures — document view — has: `universal.composed.dashboardGrid`
+- closes — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `client`, `close`.
+
+### +turnaroundCash
+Engagements and the weekly cash forecast.
+Users: turnaroundFirm.
+
+Screens:
+- engagements — list report — pattern: list report
+- cash — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `engagement`, `cash`, `week`.
+
+### +receiverships
+Receiverships and the reports due to the court.
+Users: receivership.
+
+Screens:
+- cases — list report — pattern: list report
+- reports — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `receivership`, `report`.
+
+### +trusteeCases
+Cases by stage and the creditor meetings.
+Users: bankruptcyTrustee.
+
+Screens:
+- cases — kanban — pattern: kanban
+- meetings — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `case`, `meeting`.
+
+### +judgmentBook
+Judgments being worked and the payments in.
+Users: judgmentRecovery.
+
+Screens:
+- judgments — worklist — pattern: worklist
+- payments — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `judgment`, `payment`.
+
+### +lienDeadlines
+Notices by deadline and the projects.
+Users: lienService.
+
+Screens:
+- notices — calendar — pattern: calendar
+- projects — list report — pattern: list report
+
+Models: uses `common.document`; missing `project`, `notice`.
+
+### +marketingPlans
+Growers and the sales orders working.
+Users: commodityBroker.
+
+Screens:
+- growers — list report — pattern: list report
+- orders — worklist — pattern: worklist
+
+Models: uses `business.order`; missing `grower`, `order`.
+
+### +visaPetitions
+Petitions by stage and the workers on each.
+Users: h2aAgent.
+
+Screens:
+- petitions — kanban — pattern: kanban
+- workers — list report — pattern: list report
+
+Models: uses `business.project`; missing `petition`, `worker`.
+
+### +aircraftDeals
+Aircraft listed and the deals by stage.
+Users: aircraftBroker.
+
+Screens:
+- listings — list report — pattern: list report
+- deals — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `aircraft`, `deal`.
+
+### +crewPlacements
+Placements by stage and the candidates.
+Users: yachtCrew.
+
+Screens:
+- placements — kanban — pattern: kanban
+- candidates — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `placement`, `candidate`.
+
+### +festivalScreenings
+Films submitted and the screenings by day.
+Users: filmFestival.
+
+Screens:
+- films — worklist — pattern: worklist
+- screenings — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `film`, `screening`.
+
+### +estateTasks
+Each estate's tasks and the vendors.
+Users: estateManagement.
+
+Screens:
+- tasks — kanban — pattern: kanban
+- vendors — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `estate`, `task`.
+
+### +aerialShoots
+Shoots by flight day and the image orders.
+Users: aerialPhotography.
+
+Screens:
+- flights — calendar — pattern: calendar
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `flight`, `shoot`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in
