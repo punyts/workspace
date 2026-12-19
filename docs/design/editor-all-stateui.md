@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 3, 4a and 4b built.
+Status: designed 2026-12-17; stages 1 to 4 and 5a built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -190,6 +190,31 @@ runs its tools:
      (`stepHistory`). The inspector's own layer, shield, overlay and the loop that followed the card are gone.
 5. **The views**: Statenet, Theme, Logic, Locale and the side panel read and write through their pages' own effects.
    `views.ts` is removed.
+   - 5a **Theme**. Asked for on 2026-12-18: "Let's move the theme to the side toolbar. We can select the themes that
+     get included, set the default, and select the current theme used in the screens", then that the cards be apart
+     from each other, raised, bigger, with light and dark versions, and "Anything that changes between dark and light
+     need to show the alts". The Theme view is a diagram of separate raised cards, one layer at a time (themes,
+     palettes, type, shape, spacing, elevation), that wrap without a scroller; a card opens a drill of one theme's
+     parts. A card draws every colour role (accent, secondary, tertiary, neutral, success, info, warning, danger) with
+     its on and soft colours, the twelve plain colours (surfaces, text, borders, focus, backdrop) and the eight data
+     colours, each in light and dark, and its shadows on a light and a dark surface in each mode's own shadow colour.
+     The cards and the drill are computes of stateui-components' `themeLayers` and `themeDrill` over the route's
+     theme values (`themeLayers.ts` in statenet gives each theme's light and dark values). Themes moved from the
+     Screens view to a palette button on the editor's rail: the Themes panel includes a theme in the app or takes it
+     out, makes one the default, and picks the theme the screens show (`appThemes`, `appThemeWrite`); a refusal
+     says the route's reason and the first problem it names. The theme route takes `facet`, `add`, `default`,
+     `remove` and `delete` (a theme no app uses). The Preview and Code switch moved from the top bar to the live
+     screen's card; the Code pane has a Preview button back. A person's copy of a Magnetic page reuses an earlier
+     numbered copy of a part with the same body, and a remade copy deletes the parts its last copy made that nothing
+     uses, so copies no longer pile up (the 26 `magnetic-<n>` themes were deleted).
+     As built: stateui-components `src/shared/views/themeLayers.ts` (tests in `themeLayers.test.ts`); statenet
+     `src/edge/theme/themeLayers.ts`, `ThemePage.ts`, `src/edge/server/viewRoutes.ts` (the theme actions),
+     `src/stateui/application/copyAppParts.ts` (`earlierCopy`; test in `copyAppParts.test.ts`),
+     `src/edge/pages/PersonPages.ts` (`sweep`), `src/edge/http/screens.ts` and `code.ts` (the card's switch);
+     magnetic `scripts/system/editor/theme.mjs`, `editor.mjs` (the Themes panel, the Code pane's Preview) and
+     `screens.mjs`. The theme org's duplicate shape, spacing and elevation facets were merged (stateui-mcp
+     `scripts/themes`).
+   - 5b Locale, 5c Logic, 5d Statenet and the side panel: still read and written by `views.ts`.
 6. **The board and the shell**: tiles, fit, menus, the chat, share, mounts, the address and keys as the editor's and
    the board's logic. `screens.ts`, `shell.ts`, `code.ts` and the hearing tables and own maps are removed; the editor
    page is the boot.
