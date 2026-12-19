@@ -437,6 +437,27 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | debtSettlement | Debt settlement firm | 541990 | smallBusiness | FIN CRM DOCS +settlements | `common.agreement`, `business.workEffort` | client, settlement | P2 | not looked up | 3 |
 | countyAuditor | County auditor's office | 921130 | government | FIN DOCS +auditorClaims | `common.document` | claim, warrant | P1 | not looked up | 3 |
 | pharmacyBenefitManager | Pharmacy benefit manager | 524292 | smallBusiness | FIN DOCS +pbmClaims | `common.agreement` | plan, claim | P2 | not looked up | 3 |
+| bimConsultant | BIM coordination consultancy | 541330 | smallBusiness | FIN CRM DOCS +clashReviews | `business.project` | model, clash | P0 | not looked up | 3 |
+| leadGeneration | Lead generation firm | 541613 | smallBusiness | FIN CRM +leadCampaigns | `business.order`, `business.customerRelationship` | lead, campaign | P0 | not looked up | 3 |
+| appointmentSetting | Appointment setting firm | 561422 | smallBusiness | FIN CRM PEOPLE +setMeetings | `business.workEffort` | call, meeting | P0 | not looked up | 3 |
+| salesTraining | Sales training firm | 611430 | smallBusiness | FIN CRM BOOK +salesWorkshops | `business.order` | client, workshop | P0 | not looked up | 3 |
+| interimExecutive | Interim executive firm | 541611 | smallBusiness | FIN CRM +interimPlacements | `business.order` | placement, executive | P0 | not looked up | 3 |
+| angelNetwork | Angel investor network | 523910 | nonProfit | FIN SUBS CRM +angelDeals | `business.subscription`, `business.project` | company, pitch | P0 | not looked up | 3 |
+| startupAccelerator | Startup accelerator | 523910 | smallBusiness | FIN CRM +cohortCompanies | `business.project` | company, cohort | P0 | not looked up | 3 |
+| businessIncubator | Business incubator | 531120 | nonProfit | FIN SUBS +incubatorTenants | `business.subscription`, `common.place` | tenant, office | P0 | not looked up | 3 |
+| electionEquipmentVendor | Election equipment vendor | 334118 | smallBusiness | FIN INV CRM +electionUnits | `business.order`, `common.asset` | county, unit | P1 | not looked up | 3 |
+| ballotPrinter | Ballot printer | 323111 | smallBusiness | FIN CRM DOCS +ballotOrders | `business.order` | election, ballot style | P1 | not looked up | 3 |
+| grantsManagement | Grants management consultancy | 541611 | smallBusiness | FIN CRM DOCS +grantDrawdowns | `common.agreement`, `common.compliance` | grant, drawdown | P1 | not looked up | 3 |
+| dataBroker | Data broker | 518210 | smallBusiness | FIN DOCS +dataRequests | `business.subscription`, `common.compliance` | dataset, request | P1 | not looked up | 3 |
+| dataLabeling | Data labeling firm | 518210 | smallBusiness | FIN PEOPLE +labelBatches | `business.project`, `business.workEffort` | batch, task | P0 | not looked up | 3 |
+| contentModeration | Content moderation firm | 561990 | smallBusiness | FIN PEOPLE +moderationQueues | `business.workEffort` | queue, decision | P1 | not looked up | 3 |
+| factChecker | Fact-checking organization | 519130 | nonProfit | FIN DOCS +claimChecks | `business.workEffort`, `common.document` | claim, check | P0 | not looked up | 3 |
+| corporateTravel | Corporate travel management company | 561510 | smallBusiness | FIN CRM +corporateTrips | `business.order` | traveler, trip | P0 | not looked up | 3 |
+| employerOfRecord | Employer of record | 561330 | smallBusiness | FIN PEOPLE DOCS +eorWorkers | `common.agreement` | worker, country | P2 | not looked up | 3 |
+| filmCommission | Film commission | 926110 | government | FIN DOCS +filmPermits | `common.compliance` | production, permit | P0 | not looked up | 3 |
+| vfxStudio | Visual effects studio | 512191 | smallBusiness | FIN CRM WORK +vfxShots | `business.project`, `business.workEffort` | shot, version | P0 | not looked up | 3 |
+| motionCapture | Motion capture studio | 512191 | soleProprietor smallBusiness | FIN BOOK +mocapSessions | `business.order` | session, take | P0 | not looked up | 3 |
+| unclaimedPropertyFinder | Unclaimed property finder | 561990 | soleProprietor smallBusiness | FIN CRM DOCS +propertyClaims | `business.workEffort`, `common.agreement` | owner, claim | P1 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -6972,6 +6993,216 @@ Screens:
 - claims — transaction entry — pattern: transaction entry
 
 Models: uses `common.agreement`; missing `plan`, `claim`.
+
+### +clashReviews
+Projects and the clashes to resolve.
+Users: bimConsultant.
+
+Screens:
+- projects — list report — pattern: list report
+- clashes — worklist — pattern: worklist
+
+Models: uses `business.project`; missing `model`, `clash`.
+
+### +leadCampaigns
+Campaigns and the leads delivered.
+Users: leadGeneration.
+
+Screens:
+- campaigns — list report — pattern: list report
+- leads — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `lead`, `campaign`.
+
+### +setMeetings
+Calls logged and the meetings set.
+Users: appointmentSetting.
+
+Screens:
+- calls — transaction entry — pattern: transaction entry
+- meetings — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `call`, `meeting`.
+
+### +salesWorkshops
+Workshops by date and the clients.
+Users: salesTraining.
+
+Screens:
+- workshops — calendar — pattern: calendar
+- clients — list report — pattern: list report
+
+Models: uses `business.order`; missing `client`, `workshop`.
+
+### +interimPlacements
+Placements by stage and the executives on the bench.
+Users: interimExecutive.
+
+Screens:
+- placements — kanban — pattern: kanban
+- bench — list report — pattern: list report
+
+Models: uses `business.order`; missing `placement`, `executive`.
+
+### +angelDeals
+Companies applying by stage and the members.
+Users: angelNetwork.
+
+Screens:
+- companies — kanban — pattern: kanban
+- members — list report — pattern: list report
+
+Models: uses `business.project`; missing `company`, `pitch`.
+
+### +cohortCompanies
+Applications by stage and the cohort's companies.
+Users: startupAccelerator.
+
+Screens:
+- applications — kanban — pattern: kanban
+- cohort — list report — pattern: list report
+
+Models: uses `business.project`; missing `company`, `cohort`.
+
+### +incubatorTenants
+Tenant companies and the offices they hold.
+Users: businessIncubator.
+
+Screens:
+- tenants — list report — pattern: list report
+- offices — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `tenant`, `office`.
+
+### +electionUnits
+Counties' units and the elections supported.
+Users: electionEquipmentVendor.
+
+Screens:
+- units — list report — pattern: list report
+- elections — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `county`, `unit`.
+
+### +ballotOrders
+Ballot orders by election and the proofs.
+Users: ballotPrinter.
+
+Screens:
+- orders — kanban — pattern: kanban
+- proofs — list report — pattern: list report
+
+Models: uses `business.order`; missing `election`, `ballot`, `style`.
+
+### +grantDrawdowns
+Grants managed and the reports due.
+Users: grantsManagement.
+
+Screens:
+- grants — list report — pattern: list report
+- reports — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `grant`, `drawdown`.
+
+### +dataRequests
+Datasets licensed and the removal requests.
+Users: dataBroker.
+
+Screens:
+- licenses — list report — pattern: list report
+- requests — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `dataset`, `request`.
+
+### +labelBatches
+Batches by stage and the labelers' throughput.
+Users: dataLabeling.
+
+Screens:
+- batches — kanban — pattern: kanban
+- throughput — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `batch`, `task`.
+
+### +moderationQueues
+Queues by backlog and the decisions.
+Users: contentModeration.
+
+Screens:
+- queues — worklist — pattern: worklist
+- decisions — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `queue`, `decision`.
+
+### +claimChecks
+Claims by stage and the rulings.
+Users: factChecker.
+
+Screens:
+- claims — kanban — pattern: kanban
+- rulings — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `claim`, `check`.
+
+### +corporateTrips
+Trips by date and the travelers.
+Users: corporateTravel.
+
+Screens:
+- trips — calendar — pattern: calendar
+- travelers — list report — pattern: list report
+
+Models: uses `business.order`; missing `traveler`, `trip`.
+
+### +eorWorkers
+Workers by country and the onboarding steps.
+Users: employerOfRecord.
+
+Screens:
+- workers — list report — pattern: list report
+- onboarding — kanban — pattern: kanban
+
+Models: uses `common.agreement`; missing `worker`, `country`.
+
+### +filmPermits
+Permits by stage and the productions.
+Users: filmCommission.
+
+Screens:
+- permits — kanban — pattern: kanban
+- productions — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `production`, `permit`.
+
+### +vfxShots
+Shots by stage and the versions.
+Users: vfxStudio.
+
+Screens:
+- shots — kanban — pattern: kanban
+- versions — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `shot`, `version`.
+
+### +mocapSessions
+Sessions by day and the takes.
+Users: motionCapture.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- takes — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `session`, `take`.
+
+### +propertyClaims
+Claims by stage and the owners found.
+Users: unclaimedPropertyFinder.
+
+Screens:
+- claims — kanban — pattern: kanban
+- owners — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `owner`, `claim`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

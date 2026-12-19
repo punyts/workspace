@@ -397,6 +397,17 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | reverseLogistics | Returns processing center | 493190 | smallBusiness | FIN INV +returnsDesk | `business.inventory`, `business.order` | return, grade | P0 | not looked up | 3 |
 | inventoryLiquidator | Inventory liquidator | 423990 | smallBusiness | FIN INV CRM +liquidationLots | `business.inventory`, `business.order` | lot, buyer | P0 | not looked up | 3 |
 | cookingOilCollector | Used cooking oil collector | 562119 | soleProprietor smallBusiness | FIN CRM +fryerOilPickups | `business.workEffort` | restaurant, pickup | P0 | not looked up | 3 |
+| offRoadShop | Off-road outfitter | 441310 | soleProprietor smallBusiness | FIN INV CRM WORK +offRoadBuilds | `business.order`, `business.workEffort` | vehicle, build | P0 | not looked up | 3 |
+| halloweenStore | Seasonal Halloween store | 453998 | soleProprietor smallBusiness | FIN INV POS +seasonalSales | `industry.retail.pointOfSale`, `business.inventory` | item, sale | P0 | not looked up | 3 |
+| generalStore | Rural general store | 452319 | soleProprietor smallBusiness | FIN INV POS +generalSales | `industry.retail.pointOfSale`, `business.inventory` | item, sale | P0 | not looked up | 3 |
+| productionTrailers | Production trailer rental | 532120 | smallBusiness | FIN CRM +trailerBookings | `common.agreement`, `common.asset` | trailer, booking | P0 | not looked up | 3 |
+| pictureCars | Picture car supplier | 532111 | soleProprietor smallBusiness | FIN CRM +pictureCarBookings | `business.order`, `common.asset` | car, booking | P0 | not looked up | 3 |
+| oversizePermits | Oversize load permit service | 488510 | smallBusiness | FIN CRM DOCS +oversizePermitLoads | `common.compliance`, `business.order` | load, permit | P1 | not looked up | 3 |
+| fuelCardProvider | Fleet fuel card provider | 522320 | smallBusiness | FIN DOCS +fuelCards | `common.agreement` | card, transaction | P2 | not looked up | 3 |
+| telematicsProvider | Fleet telematics provider | 517919 | smallBusiness | FIN SUBS DESK +telematicsAlerts | `business.subscription`, `common.asset` | vehicle, alert | P0 | not looked up | 3 |
+| suspensionShop | Truck spring and suspension shop | 811118 | soleProprietor smallBusiness | FIN INV CRM WORK +springRepairs | `business.workEffort` | truck, repair | P0 | not looked up | 3 |
+| boatDetailing | Boat detailing service | 811192 | soleProprietor smallBusiness | FIN CRM +boatDetails | `business.workEffort` | boat, detail | P0 | not looked up | 3 |
+| storageAuctioneer | Storage unit auction service | 561990 | smallBusiness | FIN CRM +unitAuctions | `business.order` | unit, bid | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6243,6 +6254,116 @@ Screens:
 - pickups — transaction entry — pattern: transaction entry
 
 Models: uses `business.workEffort`; missing `restaurant`, `pickup`.
+
+### +offRoadBuilds
+Builds by bay and the parts on order.
+Users: offRoadShop.
+
+Screens:
+- builds — kanban — pattern: kanban
+- parts — list report — pattern: list report
+
+Models: uses `business.order`; missing `vehicle`, `build`.
+
+### +seasonalSales
+Stock and the sales by day.
+Users: halloweenStore.
+
+Screens:
+- stock — list report — pattern: list report
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `industry.retail.pointOfSale`; missing `item`, `sale`.
+
+### +generalSales
+Stock and the sales.
+Users: generalStore.
+
+Screens:
+- stock — list report — pattern: list report
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `industry.retail.pointOfSale`; missing `item`, `sale`.
+
+### +trailerBookings
+Trailers by status and the shows booked.
+Users: productionTrailers.
+
+Screens:
+- fleet — document view — has: `universal.composed.fleetStatusBoard`
+- bookings — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `trailer`, `booking`.
+
+### +pictureCarBookings
+Cars on hand and the productions booked.
+Users: pictureCars.
+
+Screens:
+- cars — list report — pattern: list report
+- bookings — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `car`, `booking`.
+
+### +oversizePermitLoads
+Permits by state and each load's axle weights.
+Users: oversizePermits.
+
+Screens:
+- permits — worklist — pattern: worklist
+- load — document view — has: `universal.composed.loadDiagram`
+
+Models: uses `common.compliance`; missing `load`, `permit`.
+
+### +fuelCards
+Cards by fleet and the transactions.
+Users: fuelCardProvider.
+
+Screens:
+- cards — list report — pattern: list report
+- transactions — transaction entry — pattern: transaction entry
+
+Models: uses `common.agreement`; missing `card`, `transaction`.
+
+### +telematicsAlerts
+Alerts by fleet and the devices installed.
+Users: telematicsProvider.
+
+Screens:
+- alerts — worklist — pattern: worklist
+- devices — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `vehicle`, `alert`.
+
+### +springRepairs
+Trucks in by bay and the parts.
+Users: suspensionShop.
+
+Screens:
+- repairs — kanban — pattern: kanban
+- parts — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `truck`, `repair`.
+
+### +boatDetails
+Details by marina and day and the boats.
+Users: boatDetailing.
+
+Screens:
+- details — calendar — pattern: calendar
+- boats — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `boat`, `detail`.
+
+### +unitAuctions
+Units listed by facility and the bids.
+Users: storageAuctioneer.
+
+Screens:
+- units — list report — pattern: list report
+- bids — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `unit`, `bid`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

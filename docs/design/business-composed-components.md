@@ -682,11 +682,47 @@ status map for the rescue squad, the asset checkout for band instruments, the ca
 handler, the receiving check for returns, and the like). None needed a new part. The library holds 473 parts, the
 catalog 3,101 industry apps.
 
+Asked for on 2026-12-18, a twenty-third time: "Do 100 more businesses we haven't checked and let's see if we are
+reducing the number of screens, components, models, etc.?" About 600 candidates were checked, and those a broader row
+covers were dropped (the retail shop for toy, gift and variety stores, the craft store for scrapbooking and stamps,
+the wildlife removal company for moles and raccoons, the specialty vehicle builder for police and ambulance upfits,
+the cosmetics maker for shaving and beard care, the marketing agency for social media and email). The twenty-third
+hundred: technical services (cleanroom and lab equipment certification, geophysical survey, vibration and air
+monitoring, leak detection and repair, thermography, confined space rescue, BIM coordination), energy (battery
+storage, solar O&M, wind turbine and blade service, building automation, submetering, load bank testing, substation
+and power line contractors), farm (an ag retailer, land leveling, a stocker backgrounder, a wool pool, lawn
+treatment, lab animals), makers (dry ice, acrylic fabrication, reclaimed lumber, woodenware, camper vans, tire
+retreading, seafood processing, an industrial gas distributor), vehicles (off-road, truck springs, oversize permits,
+fuel cards, telematics), business services (lead generation, appointment setting, sales training, interim
+executives, an angel network, an accelerator, an incubator, grants management, election equipment, ballot printing,
+data brokers, data labeling, content moderation, fact-checking, corporate travel, an employer of record, unclaimed
+property, storage auctions, home inventories), film (a film commission, VFX, motion capture, background casting,
+craft services, production trailers, picture cars, costume design, makeup, intimacy coordination, a modeling agency),
+care (a biobank, a marrow registry, substitute teachers, a caregiver registry, house sitting, household staffing,
+personal training, concierge medicine, newborn care, babyproofing, infant sleep, childbirth classes, deaf services,
+service dogs, orientation and mobility, assistive technology, contract athletic trainers) and community (a homeless
+day center, a tiny home village, safe parking, street outreach, a denominational office, campus and prison
+ministries, a wrestling club, an all-star cheer gym, a winter guard, a pipe band, folk dance and bluegrass societies,
+a Halloween store, a rural general store). Their US establishment counts were not looked up. Of their 200 screens 183
+are patterns and 17 are filled by 14 existing parts (the inspection report for lab cabinets, thermography and load
+bank tests, the turbine layout for wind service and blade repair, the panel array for solar O&M, the noise contours
+for vibration monitoring, the training matrix for confined space rescuers, the availability grid for the caregiver
+registry, the body chart for athletic trainers, the bracket for wrestling, the case map for street outreach, the
+fleet board for production trailers, the load diagram for oversize permits, and the like). None needed a new part.
+The library holds 473 parts, the catalog 3,201 industry apps.
+
+What each hundred adds, from the catalog at each round's commit: new parts fell from 120 to 200 a hundred (the third
+through tenth hundreds) to 2 in the twelfth and none since the thirteenth. New model names fell from 78 (the twelfth)
+to between 21 and 35 (the eighteenth through twenty-third); each business still names a record or two of its own.
+New screens do not fall: every business brings two, and since the twentieth hundred only about 20 of each 200 land on
+a library part, against 40 to 65 in the thirteenth through nineteenth, so 178 to 183 a hundred are new pattern screens.
+The businesses left are narrower, and fewer of their screens fit a part already built.
+
 The catalog's screen types (`TYPE_COMPONENTS` in `bin/catalog.mjs`) now name these parts instead of planned
 components, so its diagram shows them as composed.
 
 ### The parts for single businesses
-The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, the tenth hundred's to 197 more, and the eleventh hundred's, reusing 77 parts, to 16 more; the consolidation then moved 1,148 to patterns and merged 64 into others, leaving 471; the twelfth hundred's, reusing 38 parts, came to 2 more; the thirteenth hundred's, reusing 32, to none; the fourteenth hundred's, reusing 41, to none; the fifteenth hundred's, reusing 31, to none; the sixteenth hundred's, reusing 20, to none; the seventeenth hundred's, reusing 21, to none; the eighteenth hundred's, reusing 38, to none; the nineteenth hundred's, reusing 32, to none; the twentieth hundred's, reusing 20, to none; the twenty-first hundred's, reusing 14, to none; the twenty-second hundred's, reusing 18, to none. Most also
+The liquor store's 23 missing screens, and those of the four businesses after it, came to 50 more parts, the dental office's nine to 9 more, the veterinary clinic's to 6 more, and the farms', vending operator's and uniform service's to 11 more, the plumber's and daycare's to 2 more, the auto repair shop's, bakery's and accountant's to 12 more, the dry cleaner's to 4 more, the machine shop's, airport desk's, home health's, mine's and courier's to 12 more, the hundred businesses' to 64 more, the second hundred's to 161 more, the hundred new businesses' to 118 more, the third hundred's to 140 more, the fourth hundred's to 126 more, the fifth hundred's to 141 more, the sixth hundred's to 150 more, the seventh hundred's to 134 more, the eighth hundred's to 129 more, the ninth hundred's to 185 more, the tenth hundred's to 197 more, and the eleventh hundred's, reusing 77 parts, to 16 more; the consolidation then moved 1,148 to patterns and merged 64 into others, leaving 471; the twelfth hundred's, reusing 38 parts, came to 2 more; the thirteenth hundred's, reusing 32, to none; the fourteenth hundred's, reusing 41, to none; the fifteenth hundred's, reusing 31, to none; the sixteenth hundred's, reusing 20, to none; the seventeenth hundred's, reusing 21, to none; the eighteenth hundred's, reusing 38, to none; the nineteenth hundred's, reusing 32, to none; the twentieth hundred's, reusing 20, to none; the twenty-first hundred's, reusing 14, to none; the twenty-second hundred's, reusing 18, to none; the twenty-third hundred's, reusing 14, to none. Most also
 fill the shared apps (INV, BUY, POS, SHOP, CRM, PEOPLE, SUBS, MKT, DOCS, ASSET, MAIL and BOOK), so every business
 using those apps gains them.
 
@@ -1234,6 +1270,9 @@ A table column's `total` is shown on group rows only, so the parts' totals appea
 - `docs/research/catalog-sectors-*.md`: the twenty-second hundred's rows and their industry apps (`+airTests` to
   `+squadCalls`), 22 of whose screens name existing parts and none a new one; `bin/catalog.mjs` `VERTICALS` places
   them.
+- `docs/research/catalog-sectors-*.md`: the twenty-third hundred's rows and their industry apps (`+lawnApplications`
+  to `+homeInventories`), 17 of whose screens name existing parts and none a new one; `bin/catalog.mjs` `VERTICALS`
+  places them.
 - stateui-components `components/composites/table/table.controller.ts`: columns pass `date` and `dateTime`; test
   `test/composites/table.browser.test.ts` ("should show each format through the shared formatter for the locale").
 - Tests: stateui-mcp `test/library.test.ts`, `test/libraryTake.test.ts`, `test/libraryTools.test.ts`; statenet

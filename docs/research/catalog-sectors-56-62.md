@@ -436,6 +436,27 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | gownRental | Gown rental shop | 532281 | soleProprietor smallBusiness | FIN BOOK POS +gownRentals | `business.order` | gown, rental | P0 | not looked up | 3 |
 | furnitureRental | Furniture rental company | 532310 | smallBusiness | FIN INV CRM +furnitureLeases | `common.agreement`, `business.inventory` | lease, item | P0 | not looked up | 3 |
 | artInstaller | Art installation company | 561990 | soleProprietor smallBusiness | FIN CRM WORK +artInstalls | `business.workEffort` | install, piece | P0 | not looked up | 3 |
+| biobank | Biobank | 621991 | nonProfit | FIN INV DOCS +biobankSpecimens | `business.inventory`, `common.compliance` | specimen, consent | P2 | not looked up | 3 |
+| marrowRegistry | Bone marrow donor registry | 621991 | nonProfit | FIN CRM DOCS +donorSearches | `business.customerRelationship`, `business.workEffort` | donor, search | P2 | not looked up | 3 |
+| substituteTeacherAgency | Substitute teacher agency | 561320 | smallBusiness | FIN PEOPLE +subAssignments | `business.workEffort` | absence, sub | P0 | not looked up | 3 |
+| homeCareRegistry | Caregiver registry | 561311 | smallBusiness | FIN CRM PEOPLE +caregiverMatches | `business.workEffort` | client, caregiver | P1 | not looked up | 3 |
+| houseSitter | House sitting service | 812990 | soleProprietor smallBusiness | FIN BOOK +houseSits | `industry.hospitality.reservation` | home, stay | P0 | not looked up | 3 |
+| householdStaffing | Household staffing agency | 561311 | smallBusiness | FIN CRM +householdPlacements | `business.order` | family, placement | P0 | not looked up | 3 |
+| personalTrainer | Independent personal trainer | 812990 | soleProprietor smallBusiness | FIN BOOK SUBS +trainingSessions | `industry.hospitality.reservation`, `business.subscription` | client, session | P0 | not looked up | 3 |
+| conciergeMedicine | Concierge medicine practice | 621111 | soleProprietor smallBusiness | FIN SUBS BOOK DOCS +conciergeMembers | `business.subscription` | member, visit | P2 | not looked up | 3 |
+| newbornCare | Newborn care specialist agency | 621610 | soleProprietor smallBusiness | FIN BOOK PEOPLE +nightShifts | `business.workEffort` | family, night | P0 | not looked up | 3 |
+| babyproofing | Babyproofing service | 238990 | soleProprietor smallBusiness | FIN CRM WORK +babyproofJobs | `business.workEffort` | home, install | P0 | not looked up | 3 |
+| sleepConsultant | Infant sleep consultant | 812990 | soleProprietor smallBusiness | FIN BOOK +sleepPlans | `business.customerRelationship` | family, plan | P0 | not looked up | 3 |
+| childbirthEducator | Childbirth educator | 611699 | soleProprietor smallBusiness | FIN BOOK +birthClasses | `business.subscription` | couple, series | P0 | not looked up | 3 |
+| deafServicesCenter | Deaf services center | 624120 | nonProfit | FIN DOCS +deafServices | `business.workEffort`, `business.customerRelationship` | client, service | P1 | not looked up | 3 |
+| serviceDogTrainer | Service dog organization | 812910 | nonProfit | FIN CRM +serviceDogs | `business.workEffort` | dog, placement | P0 | not looked up | 3 |
+| orientationMobility | Orientation and mobility instructor | 621399 | soleProprietor smallBusiness | FIN BOOK DOCS +mobilityLessons | `business.workEffort` | client, lesson | P1 | not looked up | 3 |
+| assistiveTechnology | Assistive technology provider | 621399 | smallBusiness | FIN INV DOCS +atDevices | `business.order`, `common.asset` | client, device | P1 | not looked up | 3 |
+| athleticTrainerService | Contract athletic trainer service | 621340 | smallBusiness | FIN DOCS PEOPLE +athleteInjuries | `business.workEffort` | athlete, injury | P2 | not looked up | 3 |
+| homelessDayCenter | Homeless day center | 624221 | nonProfit | FIN DOCS +dayCenterVisits | `business.workEffort`, `business.customerRelationship` | guest, service | P1 | not looked up | 3 |
+| tinyHomeVillage | Tiny home village | 624229 | nonProfit | FIN DOCS +villageHomes | `business.subscription`, `common.place` | home, resident | P1 | not looked up | 3 |
+| safeParking | Safe parking program | 624229 | nonProfit | FIN DOCS +safeLots | `business.workEffort`, `common.place` | lot, space | P1 | not looked up | 3 |
+| streetOutreach | Street outreach team | 624221 | nonProfit | FIN DOCS +outreachContacts | `business.workEffort`, `business.customerRelationship` | contact, location | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6741,6 +6762,216 @@ Screens:
 - pieces — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `install`, `piece`.
+
+### +biobankSpecimens
+Specimens by freezer and the release requests.
+Users: biobank.
+
+Screens:
+- specimens — list report — pattern: list report
+- requests — worklist — pattern: worklist
+
+Models: uses `business.inventory`; missing `specimen`, `consent`.
+
+### +donorSearches
+Searches by stage and the donors.
+Users: marrowRegistry.
+
+Screens:
+- searches — kanban — pattern: kanban
+- donors — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `donor`, `search`.
+
+### +subAssignments
+Absences to fill by day and the subs available.
+Users: substituteTeacherAgency.
+
+Screens:
+- absences — worklist — pattern: worklist
+- subs — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `absence`, `sub`.
+
+### +caregiverMatches
+Client requests and the caregivers' availability.
+Users: homeCareRegistry.
+
+Screens:
+- requests — worklist — pattern: worklist
+- availability — create and edit form — has: `universal.composed.availabilityGrid`
+
+Models: uses `business.workEffort`; missing `client`, `caregiver`.
+
+### +houseSits
+Sits by date and the homes.
+Users: houseSitter.
+
+Screens:
+- sits — calendar — pattern: calendar
+- homes — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `home`, `stay`.
+
+### +householdPlacements
+Placements by stage and the candidates.
+Users: householdStaffing.
+
+Screens:
+- placements — kanban — pattern: kanban
+- candidates — list report — pattern: list report
+
+Models: uses `business.order`; missing `family`, `placement`.
+
+### +trainingSessions
+Sessions by day and the clients' packages.
+Users: personalTrainer.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- clients — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `client`, `session`.
+
+### +conciergeMembers
+Members and the visits.
+Users: conciergeMedicine.
+
+Screens:
+- members — list report — pattern: list report
+- visits — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `member`, `visit`.
+
+### +nightShifts
+Nights booked by family and the specialists.
+Users: newbornCare.
+
+Screens:
+- nights — calendar — pattern: calendar
+- specialists — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `family`, `night`.
+
+### +babyproofJobs
+Assessments and the installs by day.
+Users: babyproofing.
+
+Screens:
+- assessments — list report — pattern: list report
+- installs — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `home`, `install`.
+
+### +sleepPlans
+Families and the nightly sleep logs.
+Users: sleepConsultant.
+
+Screens:
+- families — list report — pattern: list report
+- logs — transaction entry — pattern: transaction entry
+
+Models: uses `business.customerRelationship`; missing `family`, `plan`.
+
+### +birthClasses
+Class series by date and the couples.
+Users: childbirthEducator.
+
+Screens:
+- classes — calendar — pattern: calendar
+- couples — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `couple`, `series`.
+
+### +deafServices
+Clients and the services given.
+Users: deafServicesCenter.
+
+Screens:
+- clients — list report — pattern: list report
+- services — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `client`, `service`.
+
+### +serviceDogs
+Dogs by training stage and the waiting list.
+Users: serviceDogTrainer.
+
+Screens:
+- dogs — kanban — pattern: kanban
+- waitlist — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `dog`, `placement`.
+
+### +mobilityLessons
+Lessons by day and each client's goals.
+Users: orientationMobility.
+
+Screens:
+- lessons — calendar — pattern: calendar
+- goals — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `client`, `lesson`.
+
+### +atDevices
+Evaluations by stage and the devices issued.
+Users: assistiveTechnology.
+
+Screens:
+- evaluations — kanban — pattern: kanban
+- devices — list report — pattern: list report
+
+Models: uses `business.order`; missing `client`, `device`.
+
+### +athleteInjuries
+Injuries reported on the body chart and the games covered.
+Users: athleticTrainerService.
+
+Screens:
+- injury — create and edit form — has: `universal.composed.bodyChart`
+- games — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `athlete`, `injury`.
+
+### +dayCenterVisits
+Guests in today and the services given.
+Users: homelessDayCenter.
+
+Screens:
+- visits — transaction entry — pattern: transaction entry
+- guests — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `guest`, `service`.
+
+### +villageHomes
+Homes and the residents in them.
+Users: tinyHomeVillage.
+
+Screens:
+- homes — list report — pattern: list report
+- residents — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `home`, `resident`.
+
+### +safeLots
+Lots and the spaces held tonight.
+Users: safeParking.
+
+Screens:
+- lots — list report — pattern: list report
+- spaces — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `lot`, `space`.
+
+### +outreachContacts
+Contacts pinned on the street map and the follow-ups.
+Users: streetOutreach.
+
+Screens:
+- contacts — map view — has: `universal.composed.caseMap`
+- followups — worklist — pattern: worklist
+
+Models: uses `business.workEffort`; missing `contact`, `location`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

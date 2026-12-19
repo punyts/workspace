@@ -557,6 +557,22 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | alumniAssociation | Alumni association | 813410 | nonProfit | FIN SUBS CRM +alumniEvents | `business.subscription`, `business.customerRelationship` | alumnus, event | P0 | not looked up | 3 |
 | scoutTroop | Scout troop | 813410 | nonProfit | FIN SUBS +scoutRanks | `business.subscription` | scout, rank | P0 | not looked up | 3 |
 | rescueSquad | Volunteer rescue squad | 621910 | nonProfit | FIN DOCS +squadCalls | `business.workEffort` | call, unit | P1 | not looked up | 3 |
+| wrestlingClub | Youth wrestling club | 611620 | nonProfit | FIN SUBS +wrestlingMeets | `business.subscription` | wrestler, tournament | P0 | not looked up | 3 |
+| cheerGym | All-star cheer gym | 611620 | smallBusiness | FIN SUBS BOOK +cheerTeams | `business.subscription` | athlete, team | P0 | not looked up | 3 |
+| colorGuard | Winter guard | 711190 | nonProfit | FIN SUBS +guardShows | `business.subscription` | member, show | P0 | not looked up | 3 |
+| pipeBand | Pipe band | 711130 | nonProfit | FIN SUBS +pipeGigs | `business.subscription` | piper, gig | P0 | not looked up | 3 |
+| folkDanceSociety | Folk dance society | 813410 | nonProfit | FIN SUBS +folkDances | `business.subscription` | dancer, dance | P0 | not looked up | 3 |
+| bluegrassAssociation | Bluegrass association | 813410 | nonProfit | FIN SUBS +bluegrassEvents | `business.subscription`, `business.project` | member, festival | P0 | not looked up | 3 |
+| denominationOffice | Denominational regional office | 813110 | nonProfit | FIN DOCS +congregationReports | `business.customerRelationship` | congregation, report | P0 | not looked up | 3 |
+| campusMinistry | Campus ministry | 813110 | nonProfit | FIN SUBS +campusGatherings | `business.subscription` | student, gathering | P0 | not looked up | 3 |
+| prisonMinistry | Prison ministry | 813110 | nonProfit | FIN DOCS +prisonVisits | `business.workEffort` | volunteer, visit | P1 | not looked up | 3 |
+| modelingAgency | Modeling agency | 711410 | smallBusiness | FIN CRM +modelBookings | `business.order` | model, booking | P0 | not looked up | 3 |
+| intimacyCoordinator | Intimacy coordinator | 711510 | soleProprietor smallBusiness | FIN CRM DOCS +intimacyScenes | `business.workEffort` | production, scene | P0 | not looked up | 3 |
+| extrasCasting | Background casting agency | 711410 | smallBusiness | FIN CRM +extrasCalls | `business.order` | shoot day, extra | P0 | not looked up | 3 |
+| craftServices | Film craft services | 722320 | soleProprietor smallBusiness | FIN CRM +craftDays | `business.order` | production, shoot day | P0 | not looked up | 3 |
+| costumeDesigner | Costume designer for productions | 711510 | soleProprietor smallBusiness | FIN CRM WORK +costumeBuilds | `business.project` | actor, costume | P0 | not looked up | 3 |
+| makeupArtist | Makeup artist | 812199 | soleProprietor smallBusiness | FIN BOOK +makeupBookings | `industry.hospitality.reservation` | client, booking | P0 | not looked up | 3 |
+| homeInventory | Home inventory service | 561990 | soleProprietor smallBusiness | FIN CRM DOCS +homeInventories | `common.document` | home, item | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -7842,6 +7858,166 @@ Screens:
 - calls — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `call`, `unit`.
+
+### +wrestlingMeets
+Wrestlers and each tournament's bracket.
+Users: wrestlingClub.
+
+Screens:
+- wrestlers — list report — pattern: list report
+- bracket — document view — has: `universal.composed.tournamentBracket`
+
+Models: uses `business.subscription`; missing `wrestler`, `tournament`.
+
+### +cheerTeams
+Teams and the competitions.
+Users: cheerGym.
+
+Screens:
+- teams — list report — pattern: list report
+- competitions — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `athlete`, `team`.
+
+### +guardShows
+Shows and the members.
+Users: colorGuard.
+
+Screens:
+- shows — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `member`, `show`.
+
+### +pipeGigs
+Gigs and competitions by date and the members.
+Users: pipeBand.
+
+Screens:
+- gigs — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `piper`, `gig`.
+
+### +folkDances
+Dances by night and the callers booked.
+Users: folkDanceSociety.
+
+Screens:
+- dances — calendar — pattern: calendar
+- callers — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `dancer`, `dance`.
+
+### +bluegrassEvents
+Jams and festivals and the members.
+Users: bluegrassAssociation.
+
+Screens:
+- events — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `member`, `festival`.
+
+### +congregationReports
+Congregations and their annual reports.
+Users: denominationOffice.
+
+Screens:
+- congregations — list report — pattern: list report
+- reports — worklist — pattern: worklist
+
+Models: uses `business.customerRelationship`; missing `congregation`, `report`.
+
+### +campusGatherings
+Gatherings by week and the students.
+Users: campusMinistry.
+
+Screens:
+- gatherings — calendar — pattern: calendar
+- students — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `student`, `gathering`.
+
+### +prisonVisits
+Visits by facility and the volunteers cleared.
+Users: prisonMinistry.
+
+Screens:
+- visits — calendar — pattern: calendar
+- volunteers — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `volunteer`, `visit`.
+
+### +modelBookings
+Bookings by date and the models.
+Users: modelingAgency.
+
+Screens:
+- bookings — calendar — pattern: calendar
+- models — list report — pattern: list report
+
+Models: uses `business.order`; missing `model`, `booking`.
+
+### +intimacyScenes
+Productions and the scenes with their consents.
+Users: intimacyCoordinator.
+
+Screens:
+- productions — list report — pattern: list report
+- scenes — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `production`, `scene`.
+
+### +extrasCalls
+Shoot days and the extras booked.
+Users: extrasCasting.
+
+Screens:
+- days — calendar — pattern: calendar
+- extras — list report — pattern: list report
+
+Models: uses `business.order`; missing `shoot`, `day`, `extra`.
+
+### +craftDays
+Shoot days and the crew counts.
+Users: craftServices.
+
+Screens:
+- days — calendar — pattern: calendar
+- counts — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `production`, `shoot`, `day`.
+
+### +costumeBuilds
+Costumes by stage and each actor's measurements.
+Users: costumeDesigner.
+
+Screens:
+- costumes — kanban — pattern: kanban
+- measurements — create and edit form — has: `universal.composed.bodyMeasurements`
+
+Models: uses `business.project`; missing `actor`, `costume`.
+
+### +makeupBookings
+Bookings by date and the kits.
+Users: makeupArtist.
+
+Screens:
+- bookings — calendar — pattern: calendar
+- kits — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `client`, `booking`.
+
+### +homeInventories
+Homes inventoried and the items recorded.
+Users: homeInventory.
+
+Screens:
+- homes — list report — pattern: list report
+- items — transaction entry — pattern: transaction entry
+
+Models: uses `common.document`; missing `home`, `item`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in
