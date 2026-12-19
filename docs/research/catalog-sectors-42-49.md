@@ -408,6 +408,20 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | suspensionShop | Truck spring and suspension shop | 811118 | soleProprietor smallBusiness | FIN INV CRM WORK +springRepairs | `business.workEffort` | truck, repair | P0 | not looked up | 3 |
 | boatDetailing | Boat detailing service | 811192 | soleProprietor smallBusiness | FIN CRM +boatDetails | `business.workEffort` | boat, detail | P0 | not looked up | 3 |
 | storageAuctioneer | Storage unit auction service | 561990 | smallBusiness | FIN CRM +unitAuctions | `business.order` | unit, bid | P0 | not looked up | 3 |
+| cuttingToolDistributor | Cutting tool distributor | 423830 | smallBusiness | FIN INV CRM +toolOrders | `business.order`, `business.inventory` | account, order | P0 | not looked up | 3 |
+| containerDistributor | Industrial container distributor | 423840 | smallBusiness | FIN INV CRM +containerOrders | `business.order`, `business.inventory` | container, order | P0 | not looked up | 3 |
+| dentalSupplyDistributor | Dental supply distributor | 423450 | smallBusiness | FIN INV CRM +dentalOrders | `business.order` | office, order | P0 | not looked up | 3 |
+| diamondDealer | Wholesale diamond dealer | 423940 | smallBusiness | FIN INV CRM +diamondMemos | `business.inventory`, `business.order` | stone, memo | P1 | not looked up | 3 |
+| sneakerResale | Sneaker resale shop | 448210 | soleProprietor smallBusiness | FIN INV POS SHOP +sneakerResales | `industry.retail.pointOfSale`, `business.inventory` | pair, sale | P0 | not looked up | 3 |
+| sourcingAgent | Overseas sourcing agent | 425120 | smallBusiness | FIN CRM DOCS +sourcingOrders | `business.order` | product, factory | P0 | not looked up | 3 |
+| preshipmentInspection | Pre-shipment inspection company | 541380 | smallBusiness | FIN CRM DOCS +shipmentInspections | `common.compliance` | order, inspection | P1 | not looked up | 3 |
+| airportParking | Off-airport parking lot | 812930 | smallBusiness | FIN BOOK POS +parkingStays | `industry.hospitality.reservation` | car, stay | P0 | not looked up | 3 |
+| employeeShuttle | Employee shuttle operator | 485999 | smallBusiness | FIN PEOPLE +employeeShuttleRuns | `business.workEffort`, `common.agreement` | route, run | P0 | not looked up | 3 |
+| vanpool | Vanpool program | 485999 | nonProfit | FIN SUBS +vanpoolRiders | `business.subscription`, `common.asset` | van, rider | P0 | not looked up | 3 |
+| carShare | Car sharing host fleet | 532111 | soleProprietor smallBusiness | FIN BOOK +carTrips | `industry.hospitality.reservation`, `common.asset` | car, trip | P0 | not looked up | 3 |
+| motorcycleRental | Motorcycle rental | 532111 | soleProprietor smallBusiness | FIN BOOK +bikeRentals | `industry.hospitality.reservation`, `common.asset` | bike, rental | P0 | not looked up | 3 |
+| exoticCarRental | Exotic car rental | 532111 | soleProprietor smallBusiness | FIN BOOK DOCS +exoticRentals | `industry.hospitality.reservation`, `common.asset` | car, rental | P0 | not looked up | 3 |
+| designatedDriver | Designated driver service | 485990 | soleProprietor smallBusiness | FIN BOOK +driveHomes | `business.order` | ride, driver | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6364,6 +6378,146 @@ Screens:
 - bids — transaction entry — pattern: transaction entry
 
 Models: uses `business.order`; missing `unit`, `bid`.
+
+### +toolOrders
+Orders and the vending machines restocked.
+Users: cuttingToolDistributor.
+
+Screens:
+- orders — list report — pattern: list report
+- vending — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `account`, `order`.
+
+### +containerOrders
+Drums, totes and pails in stock and the orders.
+Users: containerDistributor.
+
+Screens:
+- stock — list report — pattern: list report
+- orders — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `container`, `order`.
+
+### +dentalOrders
+Office orders and the stock.
+Users: dentalSupplyDistributor.
+
+Screens:
+- orders — list report — pattern: list report
+- stock — list report — pattern: list report
+
+Models: uses `business.order`; missing `office`, `order`.
+
+### +diamondMemos
+Stones with their grading reports and the memos out.
+Users: diamondDealer.
+
+Screens:
+- grading — document view — has: `universal.composed.gemGradingReport`
+- memos — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `stone`, `memo`.
+
+### +sneakerResales
+Pairs in stock with their checks and the sales.
+Users: sneakerResale.
+
+Screens:
+- stock — list report — pattern: list report
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `industry.retail.pointOfSale`; missing `pair`, `sale`.
+
+### +sourcingOrders
+Orders by stage and the factories.
+Users: sourcingAgent.
+
+Screens:
+- orders — kanban — pattern: kanban
+- factories — list report — pattern: list report
+
+Models: uses `business.order`; missing `product`, `factory`.
+
+### +shipmentInspections
+Inspections booked and each report.
+Users: preshipmentInspection.
+
+Screens:
+- bookings — calendar — pattern: calendar
+- report — document view — has: `universal.composed.inspectionReport`
+
+Models: uses `common.compliance`; missing `order`, `inspection`.
+
+### +parkingStays
+Reservations by day and the cars on the lot.
+Users: airportParking.
+
+Screens:
+- reservations — calendar — pattern: calendar
+- cars — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `car`, `stay`.
+
+### +employeeShuttleRuns
+Runs by route and the riders counted.
+Users: employeeShuttle.
+
+Screens:
+- runs — list report — pattern: list report
+- riders — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `route`, `run`.
+
+### +vanpoolRiders
+Vans and their riders.
+Users: vanpool.
+
+Screens:
+- vans — list report — pattern: list report
+- riders — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `van`, `rider`.
+
+### +carTrips
+Cars by status and the trips booked.
+Users: carShare.
+
+Screens:
+- fleet — document view — has: `universal.composed.fleetStatusBoard`
+- trips — calendar — pattern: calendar
+
+Models: uses `industry.hospitality.reservation`; missing `car`, `trip`.
+
+### +bikeRentals
+Bikes by status and the rentals.
+Users: motorcycleRental.
+
+Screens:
+- fleet — document view — has: `universal.composed.fleetStatusBoard`
+- rentals — calendar — pattern: calendar
+
+Models: uses `industry.hospitality.reservation`; missing `bike`, `rental`.
+
+### +exoticRentals
+Cars by status and the rentals with deposits.
+Users: exoticCarRental.
+
+Screens:
+- fleet — document view — has: `universal.composed.fleetStatusBoard`
+- rentals — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `car`, `rental`.
+
+### +driveHomes
+Rides tonight and the driver pairs.
+Users: designatedDriver.
+
+Screens:
+- rides — worklist — pattern: worklist
+- drivers — list report — pattern: list report
+
+Models: uses `business.order`; missing `ride`, `driver`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

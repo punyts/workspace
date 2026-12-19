@@ -729,6 +729,29 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | woodenwareMaker | Woodenware maker | 321999 | soleProprietor smallBusiness | FIN INV SHOP +boardOrders | `business.product`, `business.order` | product, order | P0 | not looked up | 3 |
 | camperVanBuilder | Camper van builder | 336214 | smallBusiness | FIN CRM WORK +vanBuilds | `business.project`, `business.order` | van, build | P0 | not looked up | 3 |
 | tireRetreader | Tire retreader | 326212 | smallBusiness | FIN INV CRM +retreadOrders | `business.order`, `business.inventory` | casing, retread | P0 | not looked up | 3 |
+| chillerService | Chiller service contractor | 238220 | smallBusiness | FIN CRM WORK +chillerVisits | `common.asset`, `business.workEffort` | chiller, service | P0 | not looked up | 3 |
+| refrigerantReclaimer | Refrigerant reclaimer | 562920 | smallBusiness | FIN INV DOCS +reclaimBatches | `business.inventory`, `common.compliance` | cylinder, batch | P1 | not looked up | 3 |
+| steamTrapSurvey | Steam trap survey company | 541380 | soleProprietor smallBusiness | FIN CRM DOCS +trapSurveys | `common.asset`, `science.measurement` | trap, test | P0 | not looked up | 3 |
+| pumpRepair | Industrial pump repair shop | 811310 | smallBusiness | FIN INV CRM WORK +pumpRepairs | `business.workEffort` | pump, repair | P0 | not looked up | 3 |
+| conveyorBeltService | Conveyor belt service company | 811310 | smallBusiness | FIN INV CRM WORK +beltSplices | `business.workEffort` | belt, splice | P0 | not looked up | 3 |
+| scadaIntegrator | Industrial controls integrator | 541330 | smallBusiness | FIN CRM WORK +controlsProjects | `business.project` | system, task | P0 | not looked up | 3 |
+| arcFlashStudy | Arc flash study engineer | 541330 | soleProprietor smallBusiness | FIN CRM DOCS +arcFlashStudies | `business.project`, `common.compliance` | facility, study | P1 | not looked up | 3 |
+| oilAnalysisLab | Oil analysis lab | 541380 | smallBusiness | FIN DOCS +oilSamples | `science.measurement` | sample, result | P0 | not looked up | 3 |
+| lubricationService | Industrial lubrication service | 811310 | soleProprietor smallBusiness | FIN CRM WORK +lubeRoutes | `business.workEffort`, `common.asset` | machine, lube point | P0 | not looked up | 3 |
+| boilerInspector | Boiler and pressure vessel inspector | 541990 | soleProprietor smallBusiness | FIN DOCS +vesselInspections | `common.compliance`, `common.asset` | vessel, inspection | P1 | not looked up | 3 |
+| ditchCompany | Mutual ditch company | 221310 | nonProfit | FIN DOCS +ditchShares | `business.subscription`, `common.place` | share, headgate | P0 | not looked up | 3 |
+| grazingAssociation | Grazing association | 813910 | nonProfit | FIN DOCS +grazingAllotments | `business.subscription`, `common.place` | member, allotment | P0 | not looked up | 3 |
+| consultingForester | Consulting forester | 115310 | soleProprietor smallBusiness | FIN CRM DOCS +timberCruises | `business.project`, `common.place` | tract, cruise | P0 | not looked up | 3 |
+| logScalingBureau | Log scaling bureau | 115310 | smallBusiness | FIN DOCS +logScales | `science.measurement`, `business.order` | load, scale | P0 | not looked up | 3 |
+| stormwaterInspector | Stormwater inspection firm | 541620 | soleProprietor smallBusiness | FIN CRM DOCS +swpppInspections | `common.compliance` | site, inspection | P1 | not looked up | 3 |
+| greenInfrastructure | Green infrastructure contractor | 237990 | smallBusiness | FIN CRM WORK +bioswaleBuilds | `business.project` | site, feature | P0 | not looked up | 3 |
+| ecologicalRestoration | Ecological restoration contractor | 237990 | smallBusiness | FIN CRM WORK DOCS +restorationSites | `business.project`, `common.compliance` | site, monitoring | P1 | not looked up | 3 |
+| invasiveSpeciesControl | Invasive species control contractor | 561730 | smallBusiness | FIN CRM DOCS +invasiveTreatments | `business.workEffort`, `common.compliance` | site, treatment | P1 | not looked up | 3 |
+| wildfireMitigation | Wildfire mitigation contractor | 561730 | soleProprietor smallBusiness | FIN CRM WORK +defensibleSpace | `business.project` | property, assessment | P0 | not looked up | 3 |
+| floodBarrierInstaller | Flood barrier installer | 238990 | soleProprietor smallBusiness | FIN CRM WORK +floodBarriers | `business.project` | building, barrier | P0 | not looked up | 3 |
+| silversmith | Silversmith | 339910 | soleProprietor smallBusiness | FIN INV SHOP +silverCommissions | `business.product`, `business.order` | piece, commission | P0 | not looked up | 3 |
+| customShirtmaker | Custom shirtmaker | 315220 | soleProprietor smallBusiness | FIN CRM +shirtOrders | `business.order` | client, shirt | P0 | not looked up | 3 |
+| bespokeShoemaker | Bespoke shoemaker | 316210 | soleProprietor smallBusiness | FIN CRM +shoeCommissions | `business.order` | client, pair | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -9435,6 +9458,236 @@ Screens:
 - orders — list report — pattern: list report
 
 Models: uses `business.order`; missing `casing`, `retread`.
+
+### +chillerVisits
+Chillers by site and the service visits due.
+Users: chillerService.
+
+Screens:
+- chillers — list report — pattern: list report
+- visits — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `chiller`, `service`.
+
+### +reclaimBatches
+Cylinders received and the batches reclaimed.
+Users: refrigerantReclaimer.
+
+Screens:
+- cylinders — transaction entry — pattern: transaction entry
+- batches — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `cylinder`, `batch`.
+
+### +trapSurveys
+Traps tested by plant and the failed ones.
+Users: steamTrapSurvey.
+
+Screens:
+- traps — list report — pattern: list report
+- failed — worklist — pattern: worklist
+
+Models: uses `common.asset`; missing `trap`, `test`.
+
+### +pumpRepairs
+Pumps in by stage and the parts.
+Users: pumpRepair.
+
+Screens:
+- repairs — kanban — pattern: kanban
+- parts — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `pump`, `repair`.
+
+### +beltSplices
+Service calls by plant and the belts in stock.
+Users: conveyorBeltService.
+
+Screens:
+- calls — worklist — pattern: worklist
+- belts — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `belt`, `splice`.
+
+### +controlsProjects
+Projects on the time line and the panels built.
+Users: scadaIntegrator.
+
+Screens:
+- plan — document view — has: `universal.composed.ganttChart`
+- panels — list report — pattern: list report
+
+Models: uses `business.project`; missing `system`, `task`.
+
+### +arcFlashStudies
+Studies by stage and the panels labeled.
+Users: arcFlashStudy.
+
+Screens:
+- studies — kanban — pattern: kanban
+- panels — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `facility`, `study`.
+
+### +oilSamples
+Samples received and the results flagged.
+Users: oilAnalysisLab.
+
+Screens:
+- samples — transaction entry — pattern: transaction entry
+- flagged — worklist — pattern: worklist
+
+Models: uses `science.measurement`; missing `sample`, `result`.
+
+### +lubeRoutes
+Lube routes by plant and the points done.
+Users: lubricationService.
+
+Screens:
+- routes — list report — pattern: list report
+- points — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `machine`, `lube`, `point`.
+
+### +vesselInspections
+Vessels due and each inspection report.
+Users: boilerInspector.
+
+Screens:
+- due — calendar — pattern: calendar
+- report — document view — has: `universal.composed.inspectionReport`
+
+Models: uses `common.compliance`; missing `vessel`, `inspection`.
+
+### +ditchShares
+Shareholders' water on the canal map and the assessments.
+Users: ditchCompany.
+
+Screens:
+- canal — document view — has: `universal.composed.canalMap`
+- assessments — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `share`, `headgate`.
+
+### +grazingAllotments
+Members' head counts and the pasture moves.
+Users: grazingAssociation.
+
+Screens:
+- members — list report — pattern: list report
+- moves — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `member`, `allotment`.
+
+### +timberCruises
+Tracts and the timber sales by stage.
+Users: consultingForester.
+
+Screens:
+- tracts — list report — pattern: list report
+- sales — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `tract`, `cruise`.
+
+### +logScales
+Loads scaled on each ticket and the mills.
+Users: logScalingBureau.
+
+Screens:
+- tickets — document view — has: `universal.composed.scaleTicket`
+- mills — list report — pattern: list report
+
+Models: uses `science.measurement`; missing `load`, `scale`.
+
+### +swpppInspections
+Sites due and each inspection checklist.
+Users: stormwaterInspector.
+
+Screens:
+- sites — calendar — pattern: calendar
+- checklist — create and edit form — has: `universal.composed.inspectionChecklist`
+
+Models: uses `common.compliance`; missing `site`, `inspection`.
+
+### +bioswaleBuilds
+Projects by stage and the plantings.
+Users: greenInfrastructure.
+
+Screens:
+- projects — kanban — pattern: kanban
+- plantings — list report — pattern: list report
+
+Models: uses `business.project`; missing `site`, `feature`.
+
+### +restorationSites
+Projects by stage and the monitoring visits.
+Users: ecologicalRestoration.
+
+Screens:
+- projects — kanban — pattern: kanban
+- visits — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `site`, `monitoring`.
+
+### +invasiveTreatments
+Treatments by site and the sensitive sites near each job.
+Users: invasiveSpeciesControl.
+
+Screens:
+- treatments — list report — pattern: list report
+- sensitive — document view — has: `universal.composed.sensitiveSites`
+
+Models: uses `business.workEffort`; missing `site`, `treatment`.
+
+### +defensibleSpace
+Each property's trees surveyed and the jobs by stage.
+Users: wildfireMitigation.
+
+Screens:
+- trees — document view — has: `universal.composed.treeSurvey`
+- jobs — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `property`, `assessment`.
+
+### +floodBarriers
+Jobs by stage and the barriers in stock.
+Users: floodBarrierInstaller.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- stock — list report — pattern: list report
+
+Models: uses `business.project`; missing `building`, `barrier`.
+
+### +silverCommissions
+Commissions by stage and the stock.
+Users: silversmith.
+
+Screens:
+- commissions — kanban — pattern: kanban
+- stock — list report — pattern: list report
+
+Models: uses `business.order`; missing `piece`, `commission`.
+
+### +shirtOrders
+Orders by stage and each client's measurements.
+Users: customShirtmaker.
+
+Screens:
+- orders — kanban — pattern: kanban
+- measurements — create and edit form — has: `universal.composed.bodyMeasurements`
+
+Models: uses `business.order`; missing `client`, `shirt`.
+
+### +shoeCommissions
+Pairs by stage and each client's foot tracings.
+Users: bespokeShoemaker.
+
+Screens:
+- pairs — kanban — pattern: kanban
+- tracings — create and edit form — has: `universal.composed.footTracing`
+
+Models: uses `business.order`; missing `client`, `pair`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

@@ -457,6 +457,29 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | tinyHomeVillage | Tiny home village | 624229 | nonProfit | FIN DOCS +villageHomes | `business.subscription`, `common.place` | home, resident | P1 | not looked up | 3 |
 | safeParking | Safe parking program | 624229 | nonProfit | FIN DOCS +safeLots | `business.workEffort`, `common.place` | lot, space | P1 | not looked up | 3 |
 | streetOutreach | Street outreach team | 624221 | nonProfit | FIN DOCS +outreachContacts | `business.workEffort`, `business.customerRelationship` | contact, location | P1 | not looked up | 3 |
+| dentalStaffing | Dental staffing agency | 561320 | smallBusiness | FIN PEOPLE +dentalShifts | `business.workEffort` | office, shift | P0 | not looked up | 3 |
+| wheelchairSeating | Wheelchair seating clinic | 621399 | soleProprietor smallBusiness | FIN DOCS +seatingOrders | `business.order`, `business.workEffort` | client, chair | P1 | not looked up | 3 |
+| compressionFitter | Compression garment fitter | 446199 | soleProprietor smallBusiness | FIN BOOK POS +compressionFittings | `business.order` | client, garment | P1 | not looked up | 3 |
+| mobileGrooming | Mobile pet groomer | 812910 | soleProprietor smallBusiness | FIN BOOK +groomStops | `industry.hospitality.reservation` | pet, appointment | P0 | not looked up | 3 |
+| mobileShower | Mobile shower and laundry program | 624229 | nonProfit | FIN DOCS +showerSites | `business.workEffort` | site, guest | P0 | not looked up | 3 |
+| mobileClinic | Mobile health clinic | 621498 | nonProfit | FIN BOOK DOCS +clinicStops | `business.workEffort` | stop, visit | P1 | not looked up | 3 |
+| teenCourt | Teen court | 624190 | nonProfit | FIN DOCS +teenHearings | `business.workEffort` | case, hearing | P1 | not looked up | 3 |
+| kinshipCare | Kinship navigator program | 624110 | nonProfit | FIN DOCS +kinshipFamilies | `business.workEffort`, `business.customerRelationship` | family, referral | P1 | not looked up | 3 |
+| familyPreservation | Family preservation program | 624190 | nonProfit | FIN DOCS +preservationVisits | `business.workEffort` | family, visit | P2 | not looked up | 3 |
+| homeVisiting | Nurse home visiting program | 621610 | nonProfit | FIN DOCS +nurseVisits | `business.workEffort` | mother, visit | P2 | not looked up | 3 |
+| earlyIntervention | Early intervention provider | 621340 | smallBusiness | FIN BOOK DOCS +eiSessions | `business.workEffort` | child, session | P2 | not looked up | 3 |
+| fatherhoodProgram | Fatherhood program | 624190 | nonProfit | FIN DOCS +fatherClasses | `business.subscription` | father, class | P1 | not looked up | 3 |
+| youthCenter | Youth center | 624110 | nonProfit | FIN SUBS +youthPrograms | `business.subscription` | member, program | P0 | not looked up | 3 |
+| apprenticeshipProgram | Registered apprenticeship sponsor | 611519 | nonProfit | FIN DOCS +apprenticeHours | `business.workEffort` | apprentice, hours | P1 | not looked up | 3 |
+| supportedEmployment | Supported employment provider | 624310 | nonProfit | FIN DOCS +jobCoaching | `business.workEffort` | client, job | P2 | not looked up | 3 |
+| onlineProctoring | Online proctoring service | 611710 | smallBusiness | FIN BOOK +proctorSessions | `business.workEffort` | exam, session | P0 | not looked up | 3 |
+| studyAbroadProvider | Study abroad provider | 611710 | smallBusiness | FIN CRM DOCS +abroadPrograms | `business.order` | student, program | P1 | not looked up | 3 |
+| exchangeStudentProgram | Exchange student program | 611710 | nonProfit | FIN DOCS +hostPlacements | `business.workEffort` | student, host family | P1 | not looked up | 3 |
+| militaryAcademy | Military boarding school | 611110 | smallBusiness | FIN SUBS DOCS +cadetRoster | `business.subscription` | cadet, term | P1 | not looked up | 3 |
+| sportsAcademy | Sports boarding academy | 611620 | smallBusiness | FIN SUBS BOOK +academyAthletes | `business.subscription` | athlete, session | P0 | not looked up | 3 |
+| bikeFitStudio | Bike fit studio | 611620 | soleProprietor smallBusiness | FIN BOOK +bikeFits | `industry.hospitality.reservation` | rider, fit | P0 | not looked up | 3 |
+| debrisMonitoring | Disaster debris monitoring firm | 541620 | smallBusiness | FIN DOCS +debrisLoads | `common.compliance`, `business.workEffort` | load, ticket | P1 | not looked up | 3 |
+| disasterRecoveryConsultant | Disaster recovery grants consultancy | 541611 | smallBusiness | FIN CRM DOCS +recoveryProjects | `business.project`, `common.compliance` | project, worksheet | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6972,6 +6995,236 @@ Screens:
 - followups — worklist — pattern: worklist
 
 Models: uses `business.workEffort`; missing `contact`, `location`.
+
+### +dentalShifts
+Open shifts and the hygienists' availability.
+Users: dentalStaffing.
+
+Screens:
+- shifts — worklist — pattern: worklist
+- availability — create and edit form — has: `universal.composed.availabilityGrid`
+
+Models: uses `business.workEffort`; missing `office`, `shift`.
+
+### +seatingOrders
+Evaluations and the chairs on order.
+Users: wheelchairSeating.
+
+Screens:
+- evaluations — calendar — pattern: calendar
+- orders — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `client`, `chair`.
+
+### +compressionFittings
+Fittings by day and the garments ordered.
+Users: compressionFitter.
+
+Screens:
+- fittings — calendar — pattern: calendar
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `client`, `garment`.
+
+### +groomStops
+The day's stops on the route and the pets.
+Users: mobileGrooming.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- pets — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `pet`, `appointment`.
+
+### +showerSites
+The week's sites on the route and the guests served.
+Users: mobileShower.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- guests — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `site`, `guest`.
+
+### +clinicStops
+Stops by day and the visits.
+Users: mobileClinic.
+
+Screens:
+- stops — calendar — pattern: calendar
+- visits — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `stop`, `visit`.
+
+### +teenHearings
+Hearings by night and the sanctions to finish.
+Users: teenCourt.
+
+Screens:
+- hearings — calendar — pattern: calendar
+- sanctions — worklist — pattern: worklist
+
+Models: uses `business.workEffort`; missing `case`, `hearing`.
+
+### +kinshipFamilies
+Families and the referrals made.
+Users: kinshipCare.
+
+Screens:
+- families — list report — pattern: list report
+- referrals — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `family`, `referral`.
+
+### +preservationVisits
+Families by stage and the home visits.
+Users: familyPreservation.
+
+Screens:
+- families — kanban — pattern: kanban
+- visits — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `family`, `visit`.
+
+### +nurseVisits
+Visits by week and the mothers enrolled.
+Users: homeVisiting.
+
+Screens:
+- visits — calendar — pattern: calendar
+- mothers — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `mother`, `visit`.
+
+### +eiSessions
+Sessions by week and each child's plan.
+Users: earlyIntervention.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- plans — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `child`, `session`.
+
+### +fatherClasses
+Classes and the fathers enrolled.
+Users: fatherhoodProgram.
+
+Screens:
+- classes — calendar — pattern: calendar
+- fathers — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `father`, `class`.
+
+### +youthPrograms
+Members checked in and the programs.
+Users: youthCenter.
+
+Screens:
+- checkins — transaction entry — pattern: transaction entry
+- programs — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `member`, `program`.
+
+### +apprenticeHours
+Apprentices' skills on the matrix and the hours logged.
+Users: apprenticeshipProgram.
+
+Screens:
+- skills — document view — has: `universal.composed.trainingMatrix`
+- hours — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `apprentice`, `hours`.
+
+### +jobCoaching
+Clients and the job coaching hours.
+Users: supportedEmployment.
+
+Screens:
+- clients — list report — pattern: list report
+- hours — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `client`, `job`.
+
+### +proctorSessions
+Sessions by slot and the flags raised.
+Users: onlineProctoring.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- flags — worklist — pattern: worklist
+
+Models: uses `business.workEffort`; missing `exam`, `session`.
+
+### +abroadPrograms
+Programs by term and the students enrolled.
+Users: studyAbroadProvider.
+
+Screens:
+- programs — list report — pattern: list report
+- students — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `student`, `program`.
+
+### +hostPlacements
+Students by stage and the host families.
+Users: exchangeStudentProgram.
+
+Screens:
+- students — kanban — pattern: kanban
+- hosts — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `student`, `host`, `family`.
+
+### +cadetRoster
+Cadets by company and the term's grades.
+Users: militaryAcademy.
+
+Screens:
+- cadets — list report — pattern: list report
+- grades — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `cadet`, `term`.
+
+### +academyAthletes
+Athletes and the training sessions.
+Users: sportsAcademy.
+
+Screens:
+- athletes — list report — pattern: list report
+- sessions — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `athlete`, `session`.
+
+### +bikeFits
+Fits by day and each rider's frame geometry.
+Users: bikeFitStudio.
+
+Screens:
+- fits — calendar — pattern: calendar
+- geometry — document view — has: `universal.composed.frameGeometry`
+
+Models: uses `industry.hospitality.reservation`; missing `rider`, `fit`.
+
+### +debrisLoads
+Load tickets written and the haul totals.
+Users: debrisMonitoring.
+
+Screens:
+- tickets — document view — has: `universal.composed.scaleTicket`
+- totals — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `load`, `ticket`.
+
+### +recoveryProjects
+Project worksheets by stage and the reimbursements.
+Users: disasterRecoveryConsultant.
+
+Screens:
+- projects — kanban — pattern: kanban
+- reimbursements — list report — pattern: list report
+
+Models: uses `business.project`; missing `project`, `worksheet`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

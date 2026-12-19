@@ -573,6 +573,25 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | costumeDesigner | Costume designer for productions | 711510 | soleProprietor smallBusiness | FIN CRM WORK +costumeBuilds | `business.project` | actor, costume | P0 | not looked up | 3 |
 | makeupArtist | Makeup artist | 812199 | soleProprietor smallBusiness | FIN BOOK +makeupBookings | `industry.hospitality.reservation` | client, booking | P0 | not looked up | 3 |
 | homeInventory | Home inventory service | 561990 | soleProprietor smallBusiness | FIN CRM DOCS +homeInventories | `common.document` | home, item | P0 | not looked up | 3 |
+| dinosaurPark | Dinosaur park | 713990 | smallBusiness | FIN POS +dinoTickets | `business.order` | ticket, attraction | P0 | not looked up | 3 |
+| mineTour | Historic mine tour | 712120 | smallBusiness | FIN BOOK POS +mineTours | `industry.hospitality.reservation` | tour, guest | P0 | not looked up | 3 |
+| ghostTownAttraction | Ghost town attraction | 712120 | smallBusiness | FIN POS +ghostTownTickets | `business.order` | ticket, building | P0 | not looked up | 3 |
+| murderMysteryDinner | Murder mystery dinner theater | 711110 | smallBusiness | FIN BOOK POS +mysteryShows | `industry.hospitality.reservation` | show, party | P0 | not looked up | 3 |
+| magicTheater | Magic theater | 711110 | smallBusiness | FIN BOOK POS +magicShows | `industry.hospitality.reservation` | show, seat | P0 | not looked up | 3 |
+| stageHypnotist | Stage hypnotist | 711510 | soleProprietor smallBusiness | FIN CRM +hypnoShows | `business.order` | show, client | P0 | not looked up | 3 |
+| gunShowPromoter | Gun show promoter | 561920 | smallBusiness | FIN CRM +gunShowTables | `business.order` | show, table | P0 | not looked up | 3 |
+| collectiblesShow | Coin and card show promoter | 561920 | soleProprietor smallBusiness | FIN CRM +cardShowTables | `business.order` | show, table | P0 | not looked up | 3 |
+| consumerShowProducer | Home and boat show producer | 561920 | smallBusiness | FIN CRM +consumerShows | `business.order`, `business.project` | show, exhibitor | P0 | not looked up | 3 |
+| stateFair | State fair | 711310 | government | FIN POS BOOK +fairVendors | `business.order`, `business.project` | fair, vendor | P0 | not looked up | 3 |
+| monsterTruckShow | Monster truck show | 711212 | smallBusiness | FIN POS +monsterEvents | `business.order` | event, ticket | P0 | not looked up | 3 |
+| mudBogPark | Mud bog park | 713990 | soleProprietor smallBusiness | FIN POS +mudEntries | `business.order` | event, entry | P0 | not looked up | 3 |
+| airShow | Air show | 711310 | nonProfit | FIN POS CRM +airShowActs | `business.project`, `business.order` | performer, ticket | P0 | not looked up | 3 |
+| balloonFestival | Hot air balloon festival | 711310 | nonProfit | FIN POS CRM +balloonLaunches | `business.project` | pilot, launch | P0 | not looked up | 3 |
+| cyclingClub | Cycling club | 813410 | nonProfit | FIN SUBS +clubRides | `business.subscription` | member, ride | P0 | not looked up | 3 |
+| runningClub | Running club | 813410 | nonProfit | FIN SUBS +groupRuns | `business.subscription` | member, run | P0 | not looked up | 3 |
+| aquaticCenter | Municipal aquatic center | 713940 | government | FIN SUBS POS PEOPLE +aquaticPasses | `business.subscription` | pass, lane | P0 | not looked up | 3 |
+| waterPoloClub | Water polo club | 813410 | nonProfit | FIN SUBS +poloTournaments | `business.subscription` | player, tournament | P0 | not looked up | 3 |
+| paddlingClub | Paddling club | 813410 | nonProfit | FIN SUBS +paddleTrips | `business.subscription` | member, trip | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -8018,6 +8037,196 @@ Screens:
 - items — transaction entry — pattern: transaction entry
 
 Models: uses `common.document`; missing `home`, `item`.
+
+### +dinoTickets
+Tickets sold by day and the attractions open.
+Users: dinosaurPark.
+
+Screens:
+- tickets — transaction entry — pattern: transaction entry
+- attractions — list report — pattern: list report
+
+Models: uses `business.order`; missing `ticket`, `attraction`.
+
+### +mineTours
+Tours by time and the guests booked.
+Users: mineTour.
+
+Screens:
+- tours — calendar — pattern: calendar
+- guests — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `tour`, `guest`.
+
+### +ghostTownTickets
+Tickets and the buildings to restore.
+Users: ghostTownAttraction.
+
+Screens:
+- tickets — transaction entry — pattern: transaction entry
+- buildings — list report — pattern: list report
+
+Models: uses `business.order`; missing `ticket`, `building`.
+
+### +mysteryShows
+Shows by date and the parties booked.
+Users: murderMysteryDinner.
+
+Screens:
+- shows — calendar — pattern: calendar
+- parties — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `show`, `party`.
+
+### +magicShows
+Shows by date and the seats sold.
+Users: magicTheater.
+
+Screens:
+- shows — calendar — pattern: calendar
+- seats — document view — has: `universal.composed.seatPicker`
+
+Models: uses `industry.hospitality.reservation`; missing `show`, `seat`.
+
+### +hypnoShows
+Shows booked and the clients.
+Users: stageHypnotist.
+
+Screens:
+- shows — calendar — pattern: calendar
+- clients — list report — pattern: list report
+
+Models: uses `business.order`; missing `show`, `client`.
+
+### +gunShowTables
+Shows by date and the tables sold.
+Users: gunShowPromoter.
+
+Screens:
+- shows — calendar — pattern: calendar
+- tables — list report — pattern: list report
+
+Models: uses `business.order`; missing `show`, `table`.
+
+### +cardShowTables
+Shows and the dealers' tables.
+Users: collectiblesShow.
+
+Screens:
+- shows — calendar — pattern: calendar
+- dealers — list report — pattern: list report
+
+Models: uses `business.order`; missing `show`, `table`.
+
+### +consumerShows
+Shows and the exhibitors by stage.
+Users: consumerShowProducer.
+
+Screens:
+- shows — calendar — pattern: calendar
+- exhibitors — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `show`, `exhibitor`.
+
+### +fairVendors
+The fairgrounds map and the vendors by stage.
+Users: stateFair.
+
+Screens:
+- grounds — document view — has: `universal.composed.midwayMap`
+- vendors — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `fair`, `vendor`.
+
+### +monsterEvents
+Events by date and the tickets sold.
+Users: monsterTruckShow.
+
+Screens:
+- events — calendar — pattern: calendar
+- tickets — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `event`, `ticket`.
+
+### +mudEntries
+Events and the entries by class.
+Users: mudBogPark.
+
+Screens:
+- events — calendar — pattern: calendar
+- entries — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `event`, `entry`.
+
+### +airShowActs
+Performers by stage and the tickets sold.
+Users: airShow.
+
+Screens:
+- acts — kanban — pattern: kanban
+- tickets — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `performer`, `ticket`.
+
+### +balloonLaunches
+Pilots registered and the launches by morning.
+Users: balloonFestival.
+
+Screens:
+- pilots — list report — pattern: list report
+- launches — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `pilot`, `launch`.
+
+### +clubRides
+Rides by date and the members.
+Users: cyclingClub.
+
+Screens:
+- rides — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `member`, `ride`.
+
+### +groupRuns
+Group runs and the members.
+Users: runningClub.
+
+Screens:
+- runs — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `member`, `run`.
+
+### +aquaticPasses
+Passes sold and the lane bookings.
+Users: aquaticCenter.
+
+Screens:
+- passes — transaction entry — pattern: transaction entry
+- lanes — calendar — pattern: calendar
+
+Models: uses `business.subscription`; missing `pass`, `lane`.
+
+### +poloTournaments
+Players and each tournament's bracket.
+Users: waterPoloClub.
+
+Screens:
+- players — list report — pattern: list report
+- bracket — document view — has: `universal.composed.tournamentBracket`
+
+Models: uses `business.subscription`; missing `player`, `tournament`.
+
+### +paddleTrips
+Trips by date and the members.
+Users: paddlingClub.
+
+Screens:
+- trips — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `member`, `trip`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

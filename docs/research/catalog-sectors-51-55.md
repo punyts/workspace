@@ -458,6 +458,27 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | vfxStudio | Visual effects studio | 512191 | smallBusiness | FIN CRM WORK +vfxShots | `business.project`, `business.workEffort` | shot, version | P0 | not looked up | 3 |
 | motionCapture | Motion capture studio | 512191 | soleProprietor smallBusiness | FIN BOOK +mocapSessions | `business.order` | session, take | P0 | not looked up | 3 |
 | unclaimedPropertyFinder | Unclaimed property finder | 561990 | soleProprietor smallBusiness | FIN CRM DOCS +propertyClaims | `business.workEffort`, `common.agreement` | owner, claim | P1 | not looked up | 3 |
+| kosherCertifier | Kosher certification agency | 813910 | nonProfit | FIN DOCS +kosherAccounts | `common.compliance` | company, visit | P1 | not looked up | 3 |
+| halalCertifier | Halal certification agency | 813910 | nonProfit | FIN DOCS +halalAccounts | `common.compliance` | company, audit | P1 | not looked up | 3 |
+| organicCertifier | Organic certification agency | 541990 | smallBusiness | FIN DOCS +organicOperations | `common.compliance` | operation, inspection | P1 | not looked up | 3 |
+| isoRegistrar | ISO certification body | 541990 | smallBusiness | FIN CRM DOCS +isoAudits | `common.compliance` | client, audit | P1 | not looked up | 3 |
+| socialAuditor | Social compliance audit firm | 541990 | smallBusiness | FIN CRM DOCS +factoryAudits | `common.compliance` | factory, audit | P1 | not looked up | 3 |
+| propertyConditionAssessment | Property condition assessment firm | 541350 | smallBusiness | FIN CRM DOCS +pcaReports | `common.document` | property, report | P0 | not looked up | 3 |
+| zoningReportFirm | Zoning report firm | 541990 | smallBusiness | FIN CRM DOCS +zoningReports | `common.document` | property, report | P0 | not looked up | 3 |
+| landman | Independent landman | 533110 | soleProprietor smallBusiness | FIN CRM DOCS +landmanLeases | `common.agreement`, `common.place` | tract, lease | P1 | not looked up | 3 |
+| siteAcquisition | Telecom site acquisition firm | 541990 | smallBusiness | FIN CRM DOCS +siteDeals | `business.project`, `common.agreement` | site, lease | P1 | not looked up | 3 |
+| royaltyBuyer | Mineral and royalty buyer | 523910 | smallBusiness | FIN CRM DOCS +royaltyOffers | `business.order`, `common.agreement` | tract, offer | P1 | not looked up | 3 |
+| tradeFinance | Trade finance firm | 522298 | smallBusiness | FIN DOCS +creditLetters | `common.agreement` | facility, letter of credit | P2 | not looked up | 3 |
+| offshoreDevelopment | Offshore software development firm | 541511 | smallBusiness | FIN CRM PEOPLE +offshoreSprints | `business.project` | client, sprint | P0 | not looked up | 3 |
+| digitalForensics | Digital forensics firm | 541990 | smallBusiness | FIN CRM DOCS +forensicCases | `business.workEffort`, `common.document` | case, device | P2 | not looked up | 3 |
+| softwareAssetManagement | Software license advisory firm | 541512 | smallBusiness | FIN CRM +licenseAudits | `business.project`, `common.agreement` | client, audit | P0 | not looked up | 3 |
+| finopsConsultancy | Cloud cost consultancy | 541512 | smallBusiness | FIN CRM +cloudSavings | `business.project` | client, saving | P0 | not looked up | 3 |
+| remoteDba | Remote database administration firm | 541513 | smallBusiness | FIN SUBS DESK +dbaTickets | `business.subscription`, `common.asset` | database, ticket | P0 | not looked up | 3 |
+| erpConsultancy | ERP consultancy | 541512 | smallBusiness | FIN CRM +erpProjects | `business.project` | client, phase | P0 | not looked up | 3 |
+| mainframeServices | Mainframe services firm | 541513 | smallBusiness | FIN SUBS +mainframeJobs | `business.subscription` | client, job | P0 | not looked up | 3 |
+| itStaffing | IT staffing firm | 561320 | smallBusiness | FIN CRM PEOPLE +itRequisitions | `business.workEffort` | requisition, consultant | P0 | not looked up | 3 |
+| studentLoanServicer | Student loan servicer | 522390 | smallBusiness | FIN DOCS +studentLoanAccounts | `common.agreement` | borrower, payment | P2 | not looked up | 3 |
+| scholarshipFoundation | Scholarship foundation | 813211 | nonProfit | FIN CRM DOCS +scholarshipAwards | `business.customerRelationship`, `business.project` | applicant, award | P1 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -7203,6 +7224,216 @@ Screens:
 - owners — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `owner`, `claim`.
+
+### +kosherAccounts
+Certified companies and the supervision visits.
+Users: kosherCertifier.
+
+Screens:
+- companies — list report — pattern: list report
+- visits — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `company`, `visit`.
+
+### +halalAccounts
+Certified companies and the audits.
+Users: halalCertifier.
+
+Screens:
+- companies — list report — pattern: list report
+- audits — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `company`, `audit`.
+
+### +organicOperations
+Operations by stage and the inspections.
+Users: organicCertifier.
+
+Screens:
+- operations — kanban — pattern: kanban
+- inspections — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `operation`, `inspection`.
+
+### +isoAudits
+Audits by date and the nonconformities.
+Users: isoRegistrar.
+
+Screens:
+- audits — calendar — pattern: calendar
+- findings — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `client`, `audit`.
+
+### +factoryAudits
+Audits by stage and the corrective actions.
+Users: socialAuditor.
+
+Screens:
+- audits — kanban — pattern: kanban
+- actions — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `factory`, `audit`.
+
+### +pcaReports
+Assessments by stage and each report.
+Users: propertyConditionAssessment.
+
+Screens:
+- assessments — kanban — pattern: kanban
+- report — document view — has: `universal.composed.inspectionReport`
+
+Models: uses `common.document`; missing `property`, `report`.
+
+### +zoningReports
+Orders by due date and the reports.
+Users: zoningReportFirm.
+
+Screens:
+- orders — calendar — pattern: calendar
+- reports — list report — pattern: list report
+
+Models: uses `common.document`; missing `property`, `report`.
+
+### +landmanLeases
+Tracts on the parcel map and the leases by stage.
+Users: landman.
+
+Screens:
+- tracts — document view — has: `universal.composed.parcelMap`
+- leases — kanban — pattern: kanban
+
+Models: uses `common.agreement`; missing `tract`, `lease`.
+
+### +siteDeals
+Candidate sites by stage and the leases.
+Users: siteAcquisition.
+
+Screens:
+- sites — kanban — pattern: kanban
+- leases — list report — pattern: list report
+
+Models: uses `business.project`; missing `site`, `lease`.
+
+### +royaltyOffers
+Offers by stage and the interests owned.
+Users: royaltyBuyer.
+
+Screens:
+- offers — kanban — pattern: kanban
+- interests — list report — pattern: list report
+
+Models: uses `business.order`; missing `tract`, `offer`.
+
+### +creditLetters
+Letters of credit by stage and the facilities.
+Users: tradeFinance.
+
+Screens:
+- letters — kanban — pattern: kanban
+- facilities — list report — pattern: list report
+
+Models: uses `common.agreement`; missing `facility`, `letter`, `of`, `credit`.
+
+### +offshoreSprints
+Projects by stage and the developers assigned.
+Users: offshoreDevelopment.
+
+Screens:
+- projects — kanban — pattern: kanban
+- developers — list report — pattern: list report
+
+Models: uses `business.project`; missing `client`, `sprint`.
+
+### +forensicCases
+Cases by stage and the devices in custody.
+Users: digitalForensics.
+
+Screens:
+- cases — kanban — pattern: kanban
+- devices — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `case`, `device`.
+
+### +licenseAudits
+Vendor audits by stage and the licenses held.
+Users: softwareAssetManagement.
+
+Screens:
+- audits — kanban — pattern: kanban
+- licenses — list report — pattern: list report
+
+Models: uses `business.project`; missing `client`, `audit`.
+
+### +cloudSavings
+Each client's headline figures and the savings found.
+Users: finopsConsultancy.
+
+Screens:
+- figures — document view — has: `universal.composed.dashboardGrid`
+- savings — list report — pattern: list report
+
+Models: uses `business.project`; missing `client`, `saving`.
+
+### +dbaTickets
+Tickets by priority and the databases watched.
+Users: remoteDba.
+
+Screens:
+- tickets — worklist — pattern: worklist
+- databases — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `database`, `ticket`.
+
+### +erpProjects
+Projects on the time line and the hours.
+Users: erpConsultancy.
+
+Screens:
+- plan — document view — has: `universal.composed.ganttChart`
+- hours — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `client`, `phase`.
+
+### +mainframeJobs
+Clients and the batch jobs failed.
+Users: mainframeServices.
+
+Screens:
+- clients — list report — pattern: list report
+- failed — worklist — pattern: worklist
+
+Models: uses `business.subscription`; missing `client`, `job`.
+
+### +itRequisitions
+Requisitions by stage and the consultants on assignment.
+Users: itStaffing.
+
+Screens:
+- reqs — kanban — pattern: kanban
+- consultants — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `requisition`, `consultant`.
+
+### +studentLoanAccounts
+Borrowers by status and the payments.
+Users: studentLoanServicer.
+
+Screens:
+- borrowers — list report — pattern: list report
+- payments — transaction entry — pattern: transaction entry
+
+Models: uses `common.agreement`; missing `borrower`, `payment`.
+
+### +scholarshipAwards
+Applications by stage and the awards.
+Users: scholarshipFoundation.
+
+Screens:
+- applications — kanban — pattern: kanban
+- awards — list report — pattern: list report
+
+Models: uses `business.project`; missing `applicant`, `award`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in
