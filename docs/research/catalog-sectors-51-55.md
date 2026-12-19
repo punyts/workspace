@@ -385,6 +385,25 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | cdfi | Community loan fund | 522390 | nonProfit | FIN CRM DOCS +loanFund | `business.workEffort`, `common.agreement` | application, loan | P2 | not looked up | 3 |
 | bannerTowing | Aerial banner towing | 481219 | soleProprietor smallBusiness | FIN CRM +bannerFlights | `business.order` | flight, banner | P0 | not looked up | 3 |
 | promoProducts | Promotional products distributor | 541890 | smallBusiness | FIN CRM +promoOrders | `business.order` | order, proof | P0 | not looked up | 3 |
+| scaleService | Scale sales and service company | 811310 | smallBusiness | FIN CRM WORK DOCS +scaleTests | `common.asset`, `common.compliance` | scale, test | P1 | not looked up | 3 |
+| cmmInspection | Dimensional inspection service | 541380 | soleProprietor smallBusiness | FIN CRM DOCS +cmmReports | `business.order`, `common.document` | part, report | P1 | not looked up | 3 |
+| stackTesting | Stack testing firm | 541380 | smallBusiness | FIN CRM DOCS +stackTests | `business.project`, `common.compliance` | source, run | P1 | not looked up | 3 |
+| dhiaLab | Dairy herd testing lab | 541380 | smallBusiness | FIN CRM +herdTests | `science.measurement`, `business.workEffort` | herd, sample | P0 | not looked up | 3 |
+| livestockNutritionist | Livestock nutritionist | 541690 | soleProprietor smallBusiness | FIN CRM +rationVisits | `business.workEffort` | herd, ration | P0 | not looked up | 3 |
+| buildingEnvelope | Building envelope consultant | 541330 | smallBusiness | FIN CRM DOCS +envelopeReviews | `business.project`, `common.document` | building, finding | P1 | not looked up | 3 |
+| roofConsultant | Roof consultant | 541330 | soleProprietor smallBusiness | FIN CRM DOCS +roofProjects | `business.project` | roof, observation | P0 | not looked up | 3 |
+| appraisalManagement | Appraisal management company | 531320 | smallBusiness | FIN CRM DOCS +amcOrders | `business.order`, `business.workEffort` | order, appraiser | P1 | not looked up | 3 |
+| propertyPreservation | Property preservation company | 561790 | smallBusiness | FIN CRM WORK +preservationOrders | `business.workEffort`, `common.place` | property, work order | P1 | not looked up | 3 |
+| evictionService | Eviction filing service | 541199 | soleProprietor smallBusiness | FIN CRM DOCS +evictionCases | `business.workEffort`, `common.document` | case, hearing | P1 | not looked up | 3 |
+| permitExpediter | Permit expediter | 541990 | soleProprietor smallBusiness | FIN CRM DOCS +permitTracker | `business.project`, `common.compliance` | permit, comment | P1 | not looked up | 3 |
+| dotCompliance | DOT compliance service | 541611 | smallBusiness | FIN CRM DOCS +driverFiles | `common.compliance`, `business.customerRelationship` | driver file, item due | P1 | not looked up | 3 |
+| mcaFunder | Merchant cash advance funder | 522298 | smallBusiness | FIN CRM DOCS +advanceBook | `common.agreement`, `business.workEffort` | advance, remittance | P2 | not looked up | 3 |
+| settlementBuyer | Structured settlement buyer | 522298 | smallBusiness | FIN CRM DOCS +settlementDeals | `common.agreement`, `business.workEffort` | deal, court date | P2 | not looked up | 3 |
+| litigationFunder | Litigation funder | 523999 | smallBusiness | FIN CRM DOCS +fundedCases | `common.agreement`, `business.project` | case, funding | P2 | not looked up | 3 |
+| privateVault | Private safe deposit vault | 531130 | soleProprietor smallBusiness | FIN DOCS +boxRentals | `common.agreement`, `common.asset` | box, visit | P1 | not looked up | 3 |
+| digitalSignage | Digital signage network | 541850 | smallBusiness | FIN CRM +screenCampaigns | `business.order`, `common.asset` | screen, campaign | P0 | not looked up | 3 |
+| softwareQA | Software testing firm | 541519 | smallBusiness | FIN CRM WORK +testCycles | `business.project`, `business.workEffort` | test run, defect | P0 | not looked up | 3 |
+| publicAdministrator | County public administrator | 921190 | government | FIN DOCS +unclaimedEstates | `business.workEffort`, `common.document` | estate, asset | P2 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -6400,6 +6419,196 @@ Screens:
 - proofs — document view — has: `universal.composed.proofPins`
 
 Models: uses `business.order`; missing `order`, `proof`.
+
+### +scaleTests
+Scales due for test by month and each test record.
+Users: scaleService.
+
+Screens:
+- due — calendar — pattern: calendar
+- tests — transaction entry — pattern: transaction entry
+
+Models: uses `common.compliance`; missing `scale`, `test`.
+
+### +cmmReports
+Parts in by stage and the inspection reports.
+Users: cmmInspection.
+
+Screens:
+- parts — kanban — pattern: kanban
+- reports — list report — pattern: list report
+
+Models: uses `common.document`; missing `part`, `report`.
+
+### +stackTests
+Tests by date and the runs measured.
+Users: stackTesting.
+
+Screens:
+- tests — calendar — pattern: calendar
+- runs — transaction entry — pattern: transaction entry
+
+Models: uses `common.compliance`; missing `source`, `run`.
+
+### +herdTests
+Herds on the test route and the samples run.
+Users: dhiaLab.
+
+Screens:
+- herds — list report — pattern: list report
+- samples — transaction entry — pattern: transaction entry
+
+Models: uses `science.measurement`; missing `herd`, `sample`.
+
+### +rationVisits
+Herds visited and the rations written.
+Users: livestockNutritionist.
+
+Screens:
+- visits — calendar — pattern: calendar
+- rations — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `herd`, `ration`.
+
+### +envelopeReviews
+Projects and each elevation's findings.
+Users: buildingEnvelope.
+
+Screens:
+- projects — list report — pattern: list report
+- elevation — document view — has: `universal.composed.facadeSurvey`
+
+Models: uses `business.project`; missing `building`, `finding`.
+
+### +roofProjects
+Roofs measured and the site observations.
+Users: roofConsultant.
+
+Screens:
+- roof — document view — has: `universal.composed.roofPlan`
+- visits — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `roof`, `observation`.
+
+### +amcOrders
+Orders by stage and the appraisers on the panel.
+Users: appraisalManagement.
+
+Screens:
+- orders — kanban — pattern: kanban
+- panel — list report — pattern: list report
+
+Models: uses `business.order`; missing `order`, `appraiser`.
+
+### +preservationOrders
+Work orders by due date and the photos sent.
+Users: propertyPreservation.
+
+Screens:
+- orders — worklist — pattern: worklist
+- properties — map view — pattern: map view
+
+Models: uses `business.workEffort`; missing `property`, `work`, `order`.
+
+### +evictionCases
+Cases by stage and the hearings.
+Users: evictionService.
+
+Screens:
+- cases — kanban — pattern: kanban
+- hearings — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `case`, `hearing`.
+
+### +permitTracker
+Permits by stage and the review comments.
+Users: permitExpediter.
+
+Screens:
+- permits — kanban — pattern: kanban
+- comments — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `permit`, `comment`.
+
+### +driverFiles
+Driver files by carrier and the items due.
+Users: dotCompliance.
+
+Screens:
+- files — list report — pattern: list report
+- due — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `driver`, `file`, `item`, `due`.
+
+### +advanceBook
+Advances out and the daily remittances.
+Users: mcaFunder.
+
+Screens:
+- advances — list report — pattern: list report
+- remits — transaction entry — pattern: transaction entry
+
+Models: uses `common.agreement`; missing `advance`, `remittance`.
+
+### +settlementDeals
+Deals by stage and the court approvals.
+Users: settlementBuyer.
+
+Screens:
+- deals — kanban — pattern: kanban
+- court — calendar — pattern: calendar
+
+Models: uses `common.agreement`; missing `deal`, `court`, `date`.
+
+### +fundedCases
+Cases in review and the funded book.
+Users: litigationFunder.
+
+Screens:
+- review — worklist — pattern: worklist
+- book — list report — pattern: list report
+
+Models: uses `common.agreement`; missing `case`, `funding`.
+
+### +boxRentals
+Boxes rented and the visit log.
+Users: privateVault.
+
+Screens:
+- boxes — list report — pattern: list report
+- visits — transaction entry — pattern: transaction entry
+
+Models: uses `common.agreement`; missing `box`, `visit`.
+
+### +screenCampaigns
+Campaigns by flight and the screens.
+Users: digitalSignage.
+
+Screens:
+- campaigns — calendar — pattern: calendar
+- screens — list report — pattern: list report
+
+Models: uses `business.order`; missing `screen`, `campaign`.
+
+### +testCycles
+Defects by stage and the test runs.
+Users: softwareQA.
+
+Screens:
+- defects — kanban — pattern: kanban
+- runs — list report — pattern: list report
+
+Models: uses `business.project`; missing `test`, `run`, `defect`.
+
+### +unclaimedEstates
+Estates in work and their assets.
+Users: publicAdministrator.
+
+Screens:
+- estates — worklist — pattern: worklist
+- assets — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `estate`, `asset`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

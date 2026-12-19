@@ -391,6 +391,18 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | outplacement | Outplacement firm | 541612 | smallBusiness | FIN CRM +outplacementCandidates | `business.project`, `business.customerRelationship` | candidate, session | P0 | not looked up | 3 |
 | catchBasinCleaning | Catch basin cleaning | 562998 | smallBusiness | FIN CRM WORK DOCS +basinCleanouts | `business.workEffort`, `common.compliance` | basin, manifest | P1 | not looked up | 3 |
 | industrialWaterTreatment | Industrial water treatment service | 562998 | smallBusiness | FIN CRM INV +boilerWaterTests | `business.workEffort`, `science.measurement` | account, test | P1 | not looked up | 3 |
+| executiveProtection | Executive protection firm | 561612 | smallBusiness | FIN CRM PEOPLE +protectionDetails | `business.workEffort` | detail, agent shift | P1 | not looked up | 3 |
+| heavyEquipmentSchool | Heavy equipment operator school | 611519 | smallBusiness | FIN SUBS +operatorStudents | `business.subscription`, `business.workEffort` | student, skill | P0 | not looked up | 3 |
+| commercialDivingSchool | Commercial diving school | 611519 | smallBusiness | FIN SUBS DOCS +diveStudents | `business.subscription`, `common.compliance` | student, dive | P1 | not looked up | 3 |
+| battererIntervention | Batterer intervention program | 624190 | nonProfit | FIN DOCS +interventionGroups | `business.workEffort`, `common.compliance` | participant, session | P2 | not looked up | 3 |
+| religiousSchool | Weekend religious school | 611110 | nonProfit | FIN SUBS +weekendClasses | `business.subscription` | student, class | P0 | not looked up | 3 |
+| utilizationReview | Utilization review organization | 524292 | smallBusiness | FIN DOCS +reviewQueue | `business.workEffort` | request, review | P2 | not looked up | 3 |
+| agingLifeCare | Geriatric care manager | 621399 | soleProprietor smallBusiness | FIN CRM DOCS +careClients | `business.customerRelationship`, `business.workEffort` | client, visit | P1 | not looked up | 3 |
+| medicalTourism | Medical tourism facilitator | 561599 | smallBusiness | FIN CRM DOCS +patientTrips | `business.project`, `industry.hospitality.reservation` | patient, trip | P1 | not looked up | 3 |
+| ketamineClinic | Ketamine clinic | 621112 | smallBusiness | FIN BOOK DOCS +ketamineSeries | `business.workEffort`, `business.customerRelationship` | patient, infusion | P2 | not looked up | 3 |
+| neurofeedback | Neurofeedback practice | 621399 | soleProprietor smallBusiness | FIN BOOK DOCS +neurofeedbackSessions | `business.workEffort`, `business.customerRelationship` | client, session | P1 | not looked up | 3 |
+| willedBody | Willed body program | 621991 | nonProfit | FIN DOCS +donorPlacements | `business.workEffort`, `common.document` | donor, placement | P2 | not looked up | 3 |
+| privateAutopsy | Private autopsy service | 621512 | soleProprietor smallBusiness | FIN CRM DOCS +autopsyCases | `business.workEffort`, `common.document` | case, report | P2 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6246,6 +6258,126 @@ Screens:
 - tests — document view — has: `universal.composed.waterTestDose`
 
 Models: uses `science.measurement`; missing `account`, `test`.
+
+### +protectionDetails
+Details by date and each agent's shifts.
+Users: executiveProtection.
+
+Screens:
+- details — calendar — pattern: calendar
+- shifts — document view — has: `universal.composed.shiftRoster`
+
+Models: uses `business.workEffort`; missing `detail`, `agent`, `shift`.
+
+### +operatorStudents
+Students and each one's machine skills signed off.
+Users: heavyEquipmentSchool.
+
+Screens:
+- students — list report — pattern: list report
+- skills — document view — has: `universal.composed.trainingMatrix`
+
+Models: uses `business.subscription`; missing `student`, `skill`.
+
+### +diveStudents
+Students and their logged dives.
+Users: commercialDivingSchool.
+
+Screens:
+- students — list report — pattern: list report
+- dives — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `student`, `dive`.
+
+### +interventionGroups
+Groups by week and each participant's attendance.
+Users: battererIntervention.
+
+Screens:
+- groups — calendar — pattern: calendar
+- participants — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `participant`, `session`.
+
+### +weekendClasses
+Classes and the students enrolled.
+Users: religiousSchool.
+
+Screens:
+- classes — calendar — pattern: calendar
+- students — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `student`, `class`.
+
+### +reviewQueue
+Requests by deadline and the decisions.
+Users: utilizationReview.
+
+Screens:
+- requests — worklist — pattern: worklist
+- decisions — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `request`, `review`.
+
+### +careClients
+Clients and the visits by week.
+Users: agingLifeCare.
+
+Screens:
+- clients — list report — pattern: list report
+- visits — calendar — pattern: calendar
+
+Models: uses `business.customerRelationship`; missing `client`, `visit`.
+
+### +patientTrips
+Trips by stage and the bookings.
+Users: medicalTourism.
+
+Screens:
+- trips — kanban — pattern: kanban
+- bookings — list report — pattern: list report
+
+Models: uses `business.project`; missing `patient`, `trip`.
+
+### +ketamineSeries
+Infusions on the day across the chairs and the patients.
+Users: ketamineClinic.
+
+Screens:
+- day — document view — has: `universal.composed.resourceDay`
+- patients — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `patient`, `infusion`.
+
+### +neurofeedbackSessions
+Sessions booked and each client's progress.
+Users: neurofeedback.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- clients — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `client`, `session`.
+
+### +donorPlacements
+Registered donors and the placements by stage.
+Users: willedBody.
+
+Screens:
+- donors — list report — pattern: list report
+- placements — kanban — pattern: kanban
+
+Models: uses `business.workEffort`; missing `donor`, `placement`.
+
+### +autopsyCases
+Cases by stage and the reports.
+Users: privateAutopsy.
+
+Screens:
+- cases — kanban — pattern: kanban
+- reports — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `case`, `report`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

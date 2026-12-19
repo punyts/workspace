@@ -607,6 +607,37 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | lineClearance | Utility line clearance contractor | 238990 | smallBusiness | FIN CRM WORK +clearanceCircuits | `business.workEffort`, `common.place` | circuit, crew | P1 | not looked up | 3 |
 | guardrailInstaller | Guardrail installer | 237310 | smallBusiness | FIN CRM WORK +guardrailJobs | `business.project` | job, daily log | P0 | not looked up | 3 |
 | trafficControl | Traffic control and flagging company | 237310 | smallBusiness | FIN CRM PEOPLE +trafficSetups | `business.workEffort` | job, setup | P0 | not looked up | 3 |
+| greenhouseBuilder | Greenhouse builder | 236220 | smallBusiness | FIN CRM WORK +greenhouseBuilds | `business.project` | greenhouse, job | P1 | not looked up | 3 |
+| pondManagement | Lake and pond management company | 115310 | smallBusiness | FIN CRM WORK +pondTreatments | `business.workEffort`, `science.measurement` | pond, treatment | P1 | not looked up | 3 |
+| forestryMulching | Forestry mulching and land clearing | 115310 | smallBusiness | FIN CRM WORK +clearingJobs | `business.project`, `common.place` | tract, job | P0 | not looked up | 3 |
+| bullTestStation | Bull test station | 112111 | smallBusiness | FIN INV +bullTests | `business.inventory`, `science.measurement` | bull, weigh day | P1 | not looked up | 3 |
+| rodeoStockContractor | Rodeo stock contractor | 112111 | smallBusiness | FIN INV CRM +buckingStock | `common.asset`, `business.order` | animal, rodeo | P0 | not looked up | 3 |
+| dewatering | Dewatering contractor | 238910 | smallBusiness | FIN CRM WORK DOCS +dewateringWells | `business.project`, `science.measurement` | well, reading | P1 | not looked up | 3 |
+| siteFurnishing | Bollard and site furnishing installer | 238990 | smallBusiness | FIN CRM WORK +siteFurnishings | `business.project` | site, install | P0 | not looked up | 3 |
+| safeRoom | Safe room builder | 236118 | smallBusiness | FIN CRM WORK +safeRoomBuilds | `business.project` | room, build | P0 | not looked up | 3 |
+| ballisticGlazing | Bullet-resistant glazing contractor | 238150 | smallBusiness | FIN CRM WORK DOCS +ballisticOpenings | `business.project`, `common.document` | opening, rating | P1 | not looked up | 3 |
+| storeFixtures | Store fixture installer | 238390 | smallBusiness | FIN CRM WORK +fixtureRollouts | `business.project` | store, rollout | P0 | not looked up | 3 |
+| railroadContractor | Railroad track contractor | 237990 | smallBusiness | FIN CRM WORK DOCS +trackJobs | `business.project`, `common.compliance` | milepost, job | P1 | not looked up | 3 |
+| elevatorInspector | Elevator inspection firm | 541350 | smallBusiness | FIN CRM DOCS +liftInspections | `common.asset`, `common.compliance` | elevator, inspection | P1 | not looked up | 3 |
+| containerModifier | Shipping container modifier | 332311 | smallBusiness | FIN INV CRM +containerBuilds | `business.order`, `business.inventory` | container, build | P0 | not looked up | 3 |
+| drumReconditioner | Drum and tote reconditioner | 332439 | smallBusiness | FIN INV CRM DOCS +drumLoads | `business.inventory`, `business.order` | drum, load | P0 | not looked up | 3 |
+| forgeShop | Open-die forge shop | 332111 | smallBusiness | FIN CRM WORK DOCS +forgeOrders | `business.order`, `common.document` | forging, heat | P1 | not looked up | 3 |
+| dieCaster | Die caster | 331523 | smallBusiness | FIN INV CRM WORK +castingRuns | `business.order`, `business.workEffort` | die, shot | P1 | not looked up | 3 |
+| metalSpinning | Metal spinning shop | 332119 | soleProprietor smallBusiness | FIN CRM WORK +spinningOrders | `business.order` | order, chuck | P0 | not looked up | 3 |
+| rollForming | Roll forming shop | 332322 | smallBusiness | FIN INV CRM +rollFormRuns | `business.order`, `business.inventory` | profile, coil | P0 | not looked up | 3 |
+| tubeBending | Tube bending shop | 332996 | soleProprietor smallBusiness | FIN CRM WORK +bendOrders | `business.order` | part, bend | P0 | not looked up | 3 |
+| laserCutter | Laser cutting service | 332710 | soleProprietor smallBusiness | FIN CRM WORK +laserJobs | `business.order` | job, nest | P0 | not looked up | 3 |
+| laserEngraver | Laser engraving shop | 339950 | soleProprietor smallBusiness | FIN CRM SHOP +engraveOrders | `business.order` | order, proof | P0 | not looked up | 3 |
+| coilWinder | Coil and transformer winder | 335311 | smallBusiness | FIN INV CRM WORK +coilOrders | `business.order`, `business.workEffort` | coil, test | P1 | not looked up | 3 |
+| rotomolder | Rotational molder | 326199 | smallBusiness | FIN INV CRM +rotoRuns | `business.order`, `business.product` | mold, cycle | P0 | not looked up | 3 |
+| thermoformer | Thermoformer | 326199 | smallBusiness | FIN INV CRM +thermoRuns | `business.order`, `business.product` | tool, run | P0 | not looked up | 3 |
+| foamFabricator | Foam fabricator | 326150 | smallBusiness | FIN INV CRM +foamOrders | `business.order`, `business.inventory` | order, bun | P0 | not looked up | 3 |
+| rubberMolder | Custom rubber molder | 326299 | smallBusiness | FIN INV CRM +rubberRuns | `business.order` | compound, press run | P0 | not looked up | 3 |
+| compositeShop | Composite fabricator | 326199 | smallBusiness | FIN INV CRM WORK +layupJobs | `business.order`, `business.workEffort` | part, layup | P1 | not looked up | 3 |
+| scenicShop | Theatrical scenery shop | 339999 | smallBusiness | FIN CRM WORK +sceneryBuilds | `business.project` | show, piece | P0 | not looked up | 3 |
+| churchFurniture | Church furniture maker | 337127 | soleProprietor smallBusiness | FIN CRM WORK +pewOrders | `business.order`, `business.project` | church, order | P0 | not looked up | 3 |
+| mascotMaker | Mascot costume maker | 315990 | soleProprietor smallBusiness | FIN CRM SHOP +mascotOrders | `business.order` | costume, fitting | P0 | not looked up | 3 |
+| burialVault | Burial vault maker | 327390 | smallBusiness | FIN INV CRM +vaultSettings | `business.order`, `business.inventory` | vault, service | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -8093,6 +8124,316 @@ Screens:
 - crews — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `job`, `setup`.
+
+### +greenhouseBuilds
+Builds by stage and the crews by week.
+Users: greenhouseBuilder.
+
+Screens:
+- builds — kanban — pattern: kanban
+- crews — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `greenhouse`, `job`.
+
+### +pondTreatments
+Ponds on the route and each water test with the treatment to add.
+Users: pondManagement.
+
+Screens:
+- ponds — list report — pattern: list report
+- test — document view — has: `universal.composed.waterTestDose`
+
+Models: uses `science.measurement`; missing `pond`, `treatment`.
+
+### +clearingJobs
+Jobs by stage and the acres cleared by day.
+Users: forestryMulching.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- acres — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `tract`, `job`.
+
+### +bullTests
+Bulls on test and their gains at each weigh day.
+Users: bullTestStation.
+
+Screens:
+- bulls — list report — pattern: list report
+- weighs — transaction entry — pattern: transaction entry
+
+Models: uses `science.measurement`; missing `bull`, `weigh`, `day`.
+
+### +buckingStock
+The bucking stock and the rodeos they go to.
+Users: rodeoStockContractor.
+
+Screens:
+- stock — list report — pattern: list report
+- rodeos — calendar — pattern: calendar
+
+Models: uses `common.asset`; missing `animal`, `rodeo`.
+
+### +dewateringWells
+Wells by site and the drawdown readings against limits.
+Users: dewatering.
+
+Screens:
+- wells — list report — pattern: list report
+- readings — document view — has: `universal.composed.waterReadingsChart`
+
+Models: uses `science.measurement`; missing `well`, `reading`.
+
+### +siteFurnishings
+Installs by stage and each site's layout.
+Users: siteFurnishing.
+
+Screens:
+- installs — kanban — pattern: kanban
+- layout — document view — has: `universal.composed.sitePlan`
+
+Models: uses `business.project`; missing `site`, `install`.
+
+### +safeRoomBuilds
+Builds by stage and the quotes.
+Users: safeRoom.
+
+Screens:
+- builds — kanban — pattern: kanban
+- quotes — list report — pattern: list report
+
+Models: uses `business.project`; missing `room`, `build`.
+
+### +ballisticOpenings
+Openings by job with their ratings and the installs by stage.
+Users: ballisticGlazing.
+
+Screens:
+- openings — list report — pattern: list report
+- installs — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `opening`, `rating`.
+
+### +fixtureRollouts
+Store rollouts by week and each store's crew.
+Users: storeFixtures.
+
+Screens:
+- rollouts — calendar — pattern: calendar
+- stores — list report — pattern: list report
+
+Models: uses `business.project`; missing `store`, `rollout`.
+
+### +trackJobs
+Jobs by milepost and the daily track logs.
+Users: railroadContractor.
+
+Screens:
+- jobs — list report — pattern: list report
+- logs — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `milepost`, `job`.
+
+### +liftInspections
+Inspections due by month and each inspection report.
+Users: elevatorInspector.
+
+Screens:
+- due — calendar — pattern: calendar
+- reports — document view — has: `universal.composed.inspectionReport`
+
+Models: uses `common.compliance`; missing `elevator`, `inspection`.
+
+### +containerBuilds
+Builds by stage and the containers in the yard.
+Users: containerModifier.
+
+Screens:
+- builds — kanban — pattern: kanban
+- yard — list report — pattern: list report
+
+Models: uses `business.order`; missing `container`, `build`.
+
+### +drumLoads
+Drums received by load and the reconditioned stock.
+Users: drumReconditioner.
+
+Screens:
+- loads — transaction entry — pattern: transaction entry
+- stock — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `drum`, `load`.
+
+### +forgeOrders
+Orders by stage and each heat's certificate.
+Users: forgeShop.
+
+Screens:
+- orders — kanban — pattern: kanban
+- certs — document view — has: `universal.composed.conformanceCertificate`
+
+Models: uses `business.order`; missing `forging`, `heat`.
+
+### +castingRuns
+Runs by machine and the scrap by shift.
+Users: dieCaster.
+
+Screens:
+- runs — kanban — pattern: kanban
+- scrap — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `die`, `shot`.
+
+### +spinningOrders
+Orders by stage and the chucks on the shelf.
+Users: metalSpinning.
+
+Screens:
+- orders — kanban — pattern: kanban
+- chucks — list report — pattern: list report
+
+Models: uses `business.order`; missing `order`, `chuck`.
+
+### +rollFormRuns
+Runs by profile and the coils in stock.
+Users: rollForming.
+
+Screens:
+- runs — kanban — pattern: kanban
+- coils — list report — pattern: list report
+
+Models: uses `business.order`; missing `profile`, `coil`.
+
+### +bendOrders
+Orders by stage and each part's bends.
+Users: tubeBending.
+
+Screens:
+- orders — kanban — pattern: kanban
+- bends — list report — pattern: list report
+
+Models: uses `business.order`; missing `part`, `bend`.
+
+### +laserJobs
+Jobs by stage and the parts nested on each sheet.
+Users: laserCutter.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- nest — document view — has: `universal.composed.nestParts`
+
+Models: uses `business.order`; missing `job`, `nest`.
+
+### +engraveOrders
+Orders by stage and each proof marked by the customer.
+Users: laserEngraver.
+
+Screens:
+- orders — kanban — pattern: kanban
+- proofs — document view — has: `universal.composed.proofPins`
+
+Models: uses `business.order`; missing `order`, `proof`.
+
+### +coilOrders
+Orders by stage and the test results.
+Users: coilWinder.
+
+Screens:
+- orders — kanban — pattern: kanban
+- tests — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `coil`, `test`.
+
+### +rotoRuns
+Runs by arm and the molds.
+Users: rotomolder.
+
+Screens:
+- runs — kanban — pattern: kanban
+- molds — list report — pattern: list report
+
+Models: uses `business.order`; missing `mold`, `cycle`.
+
+### +thermoRuns
+Runs by machine and the sheet in stock.
+Users: thermoformer.
+
+Screens:
+- runs — kanban — pattern: kanban
+- sheet — list report — pattern: list report
+
+Models: uses `business.order`; missing `tool`, `run`.
+
+### +foamOrders
+Orders by stage and the foam buns in stock.
+Users: foamFabricator.
+
+Screens:
+- orders — kanban — pattern: kanban
+- buns — list report — pattern: list report
+
+Models: uses `business.order`; missing `order`, `bun`.
+
+### +rubberRuns
+Press runs by compound and the orders.
+Users: rubberMolder.
+
+Screens:
+- runs — kanban — pattern: kanban
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `compound`, `press`, `run`.
+
+### +layupJobs
+Parts by stage and each cure's log.
+Users: compositeShop.
+
+Screens:
+- parts — kanban — pattern: kanban
+- cures — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `part`, `layup`.
+
+### +sceneryBuilds
+Shows in build by load-in date and the pieces.
+Users: scenicShop.
+
+Screens:
+- shows — calendar — pattern: calendar
+- pieces — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `show`, `piece`.
+
+### +pewOrders
+Orders by stage and the measurements of each sanctuary.
+Users: churchFurniture.
+
+Screens:
+- orders — kanban — pattern: kanban
+- measures — create and edit form — pattern: create and edit form
+
+Models: uses `business.order`; missing `church`, `order`.
+
+### +mascotOrders
+Costumes by stage and the fittings.
+Users: mascotMaker.
+
+Screens:
+- costumes — kanban — pattern: kanban
+- fittings — calendar — pattern: calendar
+
+Models: uses `business.order`; missing `costume`, `fitting`.
+
+### +vaultSettings
+Vaults set at each service and the stock in the yard.
+Users: burialVault.
+
+Screens:
+- services — calendar — pattern: calendar
+- stock — list report — pattern: list report
+
+Models: uses `business.order`; missing `vault`, `service`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices

@@ -357,6 +357,18 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | transload | Rail transload terminal | 488210 | smallBusiness | FIN CRM +transloadCars | `business.order`, `common.asset` | railcar, move | P1 | not looked up | 3 |
 | ftz | Foreign trade zone operator | 493190 | smallBusiness | FIN INV DOCS +zoneAdmissions | `business.inventory`, `common.compliance` | admission, withdrawal | P2 | not looked up | 3 |
 | lineHandlers | Ship line handling service | 488320 | smallBusiness | FIN CRM PEOPLE +lineCalls | `business.workEffort` | ship call, crew | P0 | not looked up | 3 |
+| bearingDistributor | Bearing and power transmission distributor | 423840 | smallBusiness | FIN INV CRM +bearingCounter | `business.inventory`, `business.order` | part, order | P0 | not looked up | 3 |
+| truckAccessories | Truck accessories shop | 441330 | soleProprietor smallBusiness | FIN INV POS WORK +truckUpfits | `business.order`, `business.workEffort` | install, part | P0 | not looked up | 3 |
+| autoTint | Window tint and paint protection shop | 811121 | soleProprietor smallBusiness | FIN BOOK POS +tintBookings | `business.order` | vehicle, booking | P0 | not looked up | 3 |
+| trailerHitch | Hitch and trailer repair shop | 811198 | soleProprietor smallBusiness | FIN INV CRM WORK +hitchJobs | `business.workEffort` | trailer, job | P0 | not looked up | 3 |
+| workBootTruck | Mobile work boot truck | 448210 | soleProprietor smallBusiness | FIN INV POS +bootTruckStops | `industry.retail.pointOfSale`, `business.inventory` | stop, sale | P0 | not looked up | 3 |
+| waterTruck | Construction water truck service | 484220 | smallBusiness | FIN CRM ASSET +waterTruckLoads | `business.workEffort`, `common.asset` | truck, load | P0 | not looked up | 3 |
+| safeMover | Safe and heavy equipment mover | 484210 | smallBusiness | FIN CRM WORK +safeMoves | `business.order` | move, crew | P0 | not looked up | 3 |
+| mortuaryTransport | Mortuary transport service | 485991 | smallBusiness | FIN CRM +removalCalls | `business.workEffort` | removal, call | P1 | not looked up | 3 |
+| truckDispatcher | Truck dispatch service | 488510 | soleProprietor smallBusiness | FIN CRM +dispatchLoads | `business.order` | load, carrier | P0 | not looked up | 3 |
+| nuclearPharmacy | Nuclear pharmacy | 446110 | smallBusiness | FIN INV DOCS +radioDoses | `business.order`, `common.compliance` | dose, delivery | P2 | not looked up | 3 |
+| ltcPharmacy | Long-term care pharmacy | 446110 | smallBusiness | FIN INV DOCS +facilityOrders | `business.order`, `business.workEffort` | resident, order | P2 | not looked up | 3 |
+| specialtyPharmacy | Specialty pharmacy | 446110 | smallBusiness | FIN INV DOCS +specialtyReferrals | `business.order`, `business.workEffort` | patient, referral | P2 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5803,6 +5815,126 @@ Screens:
 - crews — list report — pattern: list report
 
 Models: uses `business.workEffort`; missing `ship`, `call`, `crew`.
+
+### +bearingCounter
+Parts found by size and the counter orders.
+Users: bearingDistributor.
+
+Screens:
+- search — document view — has: `universal.composed.facetedSearch`
+- orders — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `part`, `order`.
+
+### +truckUpfits
+Installs on the calendar and the parts on order.
+Users: truckAccessories.
+
+Screens:
+- installs — calendar — pattern: calendar
+- parts — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `install`, `part`.
+
+### +tintBookings
+Bookings by slot and the jobs.
+Users: autoTint.
+
+Screens:
+- booking — create and edit form — has: `universal.composed.slotPicker`
+- jobs — kanban — pattern: kanban
+
+Models: uses `business.order`; missing `vehicle`, `booking`.
+
+### +hitchJobs
+Jobs by stage and the parts in stock.
+Users: trailerHitch.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- parts — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `trailer`, `job`.
+
+### +bootTruckStops
+The day's stops at job sites and the sales.
+Users: workBootTruck.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `industry.retail.pointOfSale`; missing `stop`, `sale`.
+
+### +waterTruckLoads
+Trucks by job and the loads hauled.
+Users: waterTruck.
+
+Screens:
+- trucks — list report — pattern: list report
+- loads — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `truck`, `load`.
+
+### +safeMoves
+Moves by date and the crews.
+Users: safeMover.
+
+Screens:
+- moves — calendar — pattern: calendar
+- crews — list report — pattern: list report
+
+Models: uses `business.order`; missing `move`, `crew`.
+
+### +removalCalls
+Calls in by time and the removals done.
+Users: mortuaryTransport.
+
+Screens:
+- calls — worklist — pattern: worklist
+- removals — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `removal`, `call`.
+
+### +dispatchLoads
+Loads booked for each carrier and the rate confirmations.
+Users: truckDispatcher.
+
+Screens:
+- loads — kanban — pattern: kanban
+- carriers — list report — pattern: list report
+
+Models: uses `business.order`; missing `load`, `carrier`.
+
+### +radioDoses
+Doses ordered by hour and the deliveries.
+Users: nuclearPharmacy.
+
+Screens:
+- doses — worklist — pattern: worklist
+- deliveries — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `dose`, `delivery`.
+
+### +facilityOrders
+Orders from each facility and the drug reviews.
+Users: ltcPharmacy.
+
+Screens:
+- orders — worklist — pattern: worklist
+- review — document view — has: `universal.composed.drugReview`
+
+Models: uses `business.workEffort`; missing `resident`, `order`.
+
+### +specialtyReferrals
+Referrals by stage and the shipments.
+Users: specialtyPharmacy.
+
+Screens:
+- referrals — kanban — pattern: kanban
+- shipments — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `patient`, `referral`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

@@ -485,6 +485,32 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | stadiumAuthority | Stadium authority | 925120 | government | FIN DOCS +stadiumEvents | `common.place`, `common.agreement` | event, lease | P1 | not looked up | 3 |
 | tollBridge | Toll bridge authority | 926120 | government | FIN DOCS +tollAccounts | `business.workEffort`, `common.asset` | account, crossing | P1 | not looked up | 3 |
 | canalAuthority | Canal authority | 926120 | government | FIN DOCS +lockPassages | `common.place`, `business.workEffort` | lock, passage | P1 | not looked up | 3 |
+| kennelClub | All-breed kennel club | 813410 | nonProfit | FIN SUBS +kennelShows | `business.subscription` | member, show | P0 | not looked up | 3 |
+| retrieverClub | Retriever field trial club | 813410 | nonProfit | FIN SUBS +fieldTrials | `business.subscription` | trial, entry | P0 | not looked up | 3 |
+| poultryFanciers | Poultry fanciers association | 813410 | nonProfit | FIN SUBS +poultryShows | `business.subscription` | show, entry | P0 | not looked up | 3 |
+| catFanciers | Cat fanciers club | 813410 | nonProfit | FIN SUBS +catShows | `business.subscription` | show, entry | P0 | not looked up | 3 |
+| barrelRacing | Barrel racing association | 813410 | nonProfit | FIN SUBS +barrelRuns | `business.subscription` | race, run | P0 | not looked up | 3 |
+| juniorLivestockSale | Junior livestock show and sale | 711310 | nonProfit | FIN +juniorSale | `business.order` | exhibitor, lot | P0 | not looked up | 3 |
+| fanConvention | Fan convention organizer | 711310 | smallBusiness | FIN CRM POS +conventionBadges | `business.order` | badge, vendor | P0 | not looked up | 3 |
+| parasailing | Parasail operator | 713990 | soleProprietor smallBusiness | FIN BOOK +parasailFlights | `industry.hospitality.reservation` | flight, booking | P0 | not looked up | 3 |
+| burialAtSea | Burial at sea service | 812220 | soleProprietor smallBusiness | FIN CRM +seaServices | `business.order` | service, voyage | P0 | not looked up | 3 |
+| vintageAudio | Vintage audio restoration | 811211 | soleProprietor smallBusiness | FIN CRM WORK +hifiRepairs | `business.workEffort` | unit, repair | P0 | not looked up | 3 |
+| mobileRvTech | Mobile RV technician | 811198 | soleProprietor smallBusiness | FIN CRM WORK +rvCalls | `business.workEffort` | rig, call | P0 | not looked up | 3 |
+| torqueBolting | Industrial bolting service | 811310 | smallBusiness | FIN CRM WORK DOCS +boltingRecords | `business.workEffort`, `common.document` | joint, torque record | P1 | not looked up | 3 |
+| tenantUnion | Tenant union | 813319 | nonProfit | FIN SUBS +tenantIssues | `business.subscription`, `business.workEffort` | member, issue | P0 | not looked up | 3 |
+| prosecutor | District attorney's office | 922130 | government | FIN DOCS +prosecutionCases | `business.workEffort`, `common.document` | case, court date | P2 | not looked up | 3 |
+| paroleBoard | Parole board | 922150 | government | FIN DOCS +paroleHearings | `business.workEffort`, `common.document` | hearing, decision | P2 | not looked up | 3 |
+| liquorControl | Alcohol control board | 926150 | government | FIN DOCS +liquorLicenses | `common.compliance`, `business.workEffort` | license, inspection | P1 | not looked up | 3 |
+| stateLottery | State lottery | 921130 | government | FIN +lotteryRetailers | `business.workEffort`, `business.customerRelationship` | retailer, draw | P1 | not looked up | 3 |
+| racingCommission | Racing commission | 926150 | government | FIN DOCS +raceDays | `common.compliance` | license, race day | P1 | not looked up | 3 |
+| economicDevelopment | Economic development corporation | 926110 | government | FIN CRM +edcProspects | `business.project`, `common.place` | site, prospect | P0 | not looked up | 3 |
+| visitorsBureau | Convention and visitors bureau | 926110 | government | FIN CRM +groupLeads | `business.project`, `business.customerRelationship` | lead, partner | P0 | not looked up | 3 |
+| leveeDistrict | Levee district | 924110 | government | FIN ASSET DOCS +leveeInspections | `common.asset`, `common.compliance` | levee reach, inspection | P1 | not looked up | 3 |
+| portDistrict | Port district | 926120 | government | FIN ASSET +berthCalls | `common.place`, `common.agreement` | berth, call | P1 | not looked up | 3 |
+| agingAgency | Area agency on aging | 923130 | government | FIN DOCS +agingServices | `business.workEffort` | provider, service unit | P1 | not looked up | 3 |
+| ltcOmbudsman | Long-term care ombudsman | 923130 | government | FIN DOCS +ombudsmanCases | `business.workEffort`, `common.document` | complaint, visit | P2 | not looked up | 3 |
+| brandInspector | Livestock brand inspection office | 926140 | government | FIN DOCS +brandInspections | `common.compliance` | inspection, brand | P1 | not looked up | 3 |
+| rentBoard | Rent stabilization board | 925110 | government | FIN DOCS +rentPetitions | `business.workEffort`, `common.document` | petition, hearing | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -7050,6 +7076,266 @@ Screens:
 - passages — calendar — pattern: calendar
 
 Models: uses `common.place`; missing `lock`, `passage`.
+
+### +kennelShows
+Shows by date and the members.
+Users: kennelClub.
+
+Screens:
+- shows — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `member`, `show`.
+
+### +fieldTrials
+Trials by date and the entries.
+Users: retrieverClub.
+
+Screens:
+- trials — calendar — pattern: calendar
+- entries — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `trial`, `entry`.
+
+### +poultryShows
+Shows and the birds entered.
+Users: poultryFanciers.
+
+Screens:
+- shows — calendar — pattern: calendar
+- entries — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `show`, `entry`.
+
+### +catShows
+Shows and the cats entered by ring.
+Users: catFanciers.
+
+Screens:
+- shows — calendar — pattern: calendar
+- entries — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `show`, `entry`.
+
+### +barrelRuns
+Races by date and the run times.
+Users: barrelRacing.
+
+Screens:
+- races — calendar — pattern: calendar
+- runs — transaction entry — pattern: transaction entry
+
+Models: uses `business.subscription`; missing `race`, `run`.
+
+### +juniorSale
+Exhibitors' animals by lot and the buyers.
+Users: juniorLivestockSale.
+
+Screens:
+- lots — list report — pattern: list report
+- buyers — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `exhibitor`, `lot`.
+
+### +conventionBadges
+Badges sold and the vendor hall.
+Users: fanConvention.
+
+Screens:
+- badges — transaction entry — pattern: transaction entry
+- vendors — list report — pattern: list report
+
+Models: uses `business.order`; missing `badge`, `vendor`.
+
+### +parasailFlights
+Flights booked and the wind by hour.
+Users: parasailing.
+
+Screens:
+- flights — calendar — pattern: calendar
+- forecast — document view — has: `universal.composed.siteForecast`
+
+Models: uses `industry.hospitality.reservation`; missing `flight`, `booking`.
+
+### +seaServices
+Services booked and the sea by hour.
+Users: burialAtSea.
+
+Screens:
+- services — calendar — pattern: calendar
+- forecast — document view — has: `universal.composed.siteForecast`
+
+Models: uses `business.order`; missing `service`, `voyage`.
+
+### +hifiRepairs
+Units in by stage and each intake.
+Users: vintageAudio.
+
+Screens:
+- repairs — kanban — pattern: kanban
+- intake — document view — has: `universal.composed.deviceIntake`
+
+Models: uses `business.workEffort`; missing `unit`, `repair`.
+
+### +rvCalls
+Calls on the day's route and the jobs.
+Users: mobileRvTech.
+
+Screens:
+- route — map view — has: `universal.composed.stopRouteMap`
+- jobs — kanban — pattern: kanban
+
+Models: uses `business.workEffort`; missing `rig`, `call`.
+
+### +boltingRecords
+Joints by job and each torque record.
+Users: torqueBolting.
+
+Screens:
+- joints — list report — pattern: list report
+- records — transaction entry — pattern: transaction entry
+
+Models: uses `common.document`; missing `joint`, `torque`, `record`.
+
+### +tenantIssues
+Members by building and the repair issues.
+Users: tenantUnion.
+
+Screens:
+- members — list report — pattern: list report
+- issues — kanban — pattern: kanban
+
+Models: uses `business.workEffort`; missing `member`, `issue`.
+
+### +prosecutionCases
+Cases by stage and the court dates.
+Users: prosecutor.
+
+Screens:
+- cases — kanban — pattern: kanban
+- court — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `case`, `court`, `date`.
+
+### +paroleHearings
+Hearings by date and the decisions.
+Users: paroleBoard.
+
+Screens:
+- hearings — calendar — pattern: calendar
+- decisions — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `hearing`, `decision`.
+
+### +liquorLicenses
+Licenses by renewal and the inspections.
+Users: liquorControl.
+
+Screens:
+- licenses — list report — pattern: list report
+- inspections — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `license`, `inspection`.
+
+### +lotteryRetailers
+Retailers and the draws.
+Users: stateLottery.
+
+Screens:
+- retailers — list report — pattern: list report
+- draws — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `retailer`, `draw`.
+
+### +raceDays
+Race days and the licensees.
+Users: racingCommission.
+
+Screens:
+- days — calendar — pattern: calendar
+- licensees — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `license`, `race`, `day`.
+
+### +edcProspects
+Prospects by stage and the sites on the parcel map.
+Users: economicDevelopment.
+
+Screens:
+- prospects — kanban — pattern: kanban
+- sites — document view — has: `universal.composed.parcelMap`
+
+Models: uses `business.project`; missing `site`, `prospect`.
+
+### +groupLeads
+Group leads by stage and the member partners.
+Users: visitorsBureau.
+
+Screens:
+- leads — kanban — pattern: kanban
+- partners — list report — pattern: list report
+
+Models: uses `business.project`; missing `lead`, `partner`.
+
+### +leveeInspections
+Reaches and each inspection's checklist.
+Users: leveeDistrict.
+
+Screens:
+- reaches — list report — pattern: list report
+- inspection — checklist — has: `universal.composed.inspectionChecklist`
+
+Models: uses `common.compliance`; missing `levee`, `reach`, `inspection`.
+
+### +berthCalls
+Vessel calls by berth and the tenant leases.
+Users: portDistrict.
+
+Screens:
+- calls — calendar — pattern: calendar
+- leases — list report — pattern: list report
+
+Models: uses `common.place`; missing `berth`, `call`.
+
+### +agingServices
+Contracted providers and the service units reported.
+Users: agingAgency.
+
+Screens:
+- providers — list report — pattern: list report
+- units — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `provider`, `service`, `unit`.
+
+### +ombudsmanCases
+Complaints in work and the facility visits.
+Users: ltcOmbudsman.
+
+Screens:
+- complaints — worklist — pattern: worklist
+- visits — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `complaint`, `visit`.
+
+### +brandInspections
+Inspections by date and the recorded brands.
+Users: brandInspector.
+
+Screens:
+- inspections — calendar — pattern: calendar
+- brands — list report — pattern: list report
+
+Models: uses `common.compliance`; missing `inspection`, `brand`.
+
+### +rentPetitions
+Petitions by stage and the hearings.
+Users: rentBoard.
+
+Screens:
+- petitions — kanban — pattern: kanban
+- hearings — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `petition`, `hearing`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in
