@@ -185,12 +185,12 @@ The page plumbing of `views.ts` is one map by view name for Theme, Logic and Loc
 ### The inspector's Translations
 Asked for on 2026-12-19: "For any state name that is prefixed with exactly one _ are text values that will need
 translation. Rather than show all the translated values in the properties window, instead provide a button to see the
-translations and add".
+translations and add". Then: "Have it pop out a menu rather than keep it in the modal" (2026-12-19).
 
 Under each unlinked string text the selected part holds directly (`_text`, not `options.<key>._label`; a text is a
 property whose name starts with exactly one `_`, `isTextName`): a button "Translations ({count})", with the count of
-languages that hold a translation. Pressing it opens, in a bordered box under the field, one `textField` per
-language, named "{label} in {language}" (`inspect.translationOf`, "Title in German"), holding the app's translation or
+languages that hold a translation. Pressing it opens a `popover` beside the inspector, out toward the board
+(`anchor: end`), with one `textField` per language, named "{label} in {language}" (`inspect.translationOf`, "Title in German"), holding the app's translation or
 what was typed and not yet saved, with the component's own word as placeholder. A text left at its component's
 default (an alert's `_closeLabel`, a panel's `_toggleLabel`) is listed too, since the language check counts it; a
 linked text and a content map are not. The languages are the app's (from `/node`) merged with the Locale view's
@@ -199,7 +199,8 @@ page-held languages (`magneticShell.languagesHeld`, which `views.ts` sets from `
 Under the fields, "Add a language" offers the languages of `TRANSLATION_LANGUAGES` (stateui-app's `/core`, which the
 Locale view offers too) that have no field yet; choosing one draws an empty field for it. Which text is open and the
 languages added to it are the properties section's held state (`translating`, `adding`), so one text is open at a
-time and a part chosen afresh opens none.
+time and a part chosen afresh opens none. The popover's `open` and `close` events send `{ translations, open }`, so
+Escape and a press outside clear the held state, and a redraw after a save or an added language keeps it open.
 
 Ids are `tr<i>_<n>` (property `i`, language `n`), dynamic and matched in `onRaised` as `prop<i>` is; they are not part
 of the page contract. The inspector computes the overlay path from the node path and `/node`'s `tree` (`root` plus the
