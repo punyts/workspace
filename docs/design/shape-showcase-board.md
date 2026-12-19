@@ -34,7 +34,7 @@ scheme select and a link back to the board.
 
 **Limits.** The board's document holds 1091 composed shape trees (about 8100 nodes) and about 2600 nodes of its own:
 over 10000, so `MAX_NODES` (stateui-app `limits.ts`) is 20000 (owner, 2026-12-14: "Raise the node limit", over
-splitting the board in two). Assembled, it is about 2.5 MB, under the runtime's 3 MiB `load`
+splitting the board in two). Assembled, it is about 2.5 MB, under the runtime's 24 MiB `load`
 message: the assembler no longer copies a composed part's `exposes` into the document (they are checked when the part
 is written, and nothing at run time reads them), which had made it 3.8 MB.
 
@@ -48,7 +48,7 @@ store holds it (`peek`) and reads only the aliases (`aliases`) through the store
 - Every notation is in exactly one field (`FIELDS`); the build throws otherwise.
 - A key on the board is never a node word; the viewport's id (`shapeBoard`) must not be any shape's key, or `#` targets
   stop resolving.
-- The assembled board stays under 3 MiB and its nodes under `MAX_NODES`; `ui_validate` and the runtime refuse it
+- The assembled board stays under the 16 MiB document limit and its nodes under `MAX_NODES`; `ui_validate` and the runtime refuse it
   otherwise (the runtime stays on "Loading...").
 
 ## As built

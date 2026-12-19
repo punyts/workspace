@@ -925,7 +925,7 @@ async function app() {
         }],
     } });
     const configured = await call('ui_app_configure', { name: 'catalog-diagram', expectedRevision: created.revision,
-        ephemeral: [...SECTIONS.flatMap((s) => ['opacity', 'stroke', 'strokeWidth', 'picked'].map((field) => `$.data.${s.name}.*.${field}`)), '$.data.sel.*'] });
+        ephemeral: [...SECTIONS.flatMap((s) => ['opacity', 'stroke', 'strokeWidth', 'picked'].map((field) => `$.data.${s.name}.*.${field}`))] });
     const logic = await call('ui_logic_write', { app: 'catalog-diagram', expectedRevision: configured.revision, operations });
     console.log(JSON.stringify({ app: created.name, revision: logic.revision, warnings: [...(created.warnings ?? []), ...(logic.warnings ?? [])] }));
     await client.close();

@@ -103,7 +103,7 @@ W3, 2026-11-23:
   on as they came (`linkClient.ts`, `serving.ts`, `MeshUpstream.ts`). Mesh messages stay maps: they are few per
   frame beside what they carry, and the sync messages inside a `say` are already arrays.
 - A link message is decoded with bytes allowed, then refused unless its byte strings are `say` data (inside `rev` too),
-  so every other value is JSON's, as the rules ask. Limits: `MAX_LINK_MESSAGE_BYTES` (16 MiB, the WebSocket bound at
+  so every other value is JSON's, as the rules ask. Limits: `MAX_LINK_MESSAGE_BYTES` (24 MiB, room for a 16 MiB sync message; the WebSocket bound at
   both ends now) for the input, items and strings; values may nest 16 levels deeper than a sync message's.
 - A message that cannot be encoded (NaN, a class instance, a value nested too deep) is left out of its frame and
   reported by type in a warning, instead of throwing in the frame's flush: closing the link would only
