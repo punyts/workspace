@@ -236,7 +236,7 @@ test.describe('The component library', () => {
         await expect(editor.placingLine).toBeHidden();
         await expect(editor.zone('This app')).toHaveCount(0);
         // The owner's theme takes a free name: an earlier run on the same server may have made night-owl
-        await expect.poll(() => page.evaluate(async () => (await (await fetch(location.pathname.replace(/^(\/edit\/[^/]+).*$/, '$1') + '/views/theme')).json()).themes[0].name)).toMatch(/^night-owl(-\d+)?$/);
+        await expect.poll(() => page.evaluate(async () => (await (await fetch(location.pathname.replace(/^(\/edit\/[^/]+).*$/, '$1') + '/views/theme')).json()).appThemes[0])).toMatch(/^night-owl(-\d+)?$/);
     });
 
     test('a component pressed and then clicked in the app lands there', async ({ page }) => {
