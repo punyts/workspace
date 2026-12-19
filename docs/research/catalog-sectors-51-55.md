@@ -370,6 +370,21 @@ Forms: solo = soleProprietor, small = smallBusiness, ent = enterprise, np = nonP
 | livestreamService | Livestream production company | 512110 | smallBusiness | FIN CRM ASSET +streamEvents | `business.project`, `common.asset` | event, signal flow | P1 | not looked up | 3 |
 | propHouse | Prop rental house | 532490 | smallBusiness | FIN ASSET CRM +propRentals | `common.asset`, `business.order` | prop, rental | P0 | not looked up | 3 |
 | iceMachineLeasing | Ice machine leasing | 532490 | smallBusiness | FIN ASSET CRM WORK +iceMachineLeases | `common.asset`, `common.agreement` | machine, service | P0 | not looked up | 3 |
+| scanning3d | 3D scanning and reverse engineering | 541330 | soleProprietor smallBusiness | FIN CRM +scanProjects | `business.project` | part, scan | P0 | not looked up | 3 |
+| ndtInspection | Nondestructive testing company | 541380 | smallBusiness | FIN CRM DOCS +ndtJobs | `business.workEffort`, `common.document` | job, report | P1 | not looked up | 3 |
+| coatingInspection | Coating inspector | 541350 | soleProprietor smallBusiness | FIN CRM DOCS +coatingReadings | `business.project`, `common.document` | project, reading | P1 | not looked up | 3 |
+| facadeInspection | Facade inspection firm | 541330 | smallBusiness | FIN CRM DOCS +facadeCycles | `business.project`, `common.compliance` | building, elevation | P1 | not looked up | 3 |
+| salesTaxConsultant | Sales tax consultant | 541213 | soleProprietor smallBusiness | FIN CRM DOCS +salesTaxFilings | `business.project`, `common.compliance` | client, filing | P1 | not looked up | 3 |
+| rdTaxCredit | R&D tax credit firm | 541213 | smallBusiness | FIN CRM DOCS +creditStudies | `business.project`, `common.document` | study, employee | P1 | not looked up | 3 |
+| telecomExpense | Telecom expense auditor | 541219 | soleProprietor smallBusiness | FIN CRM +telecomAudits | `business.project` | account, bill | P0 | not looked up | 3 |
+| leaseAuditor | Lease audit firm | 541219 | soleProprietor smallBusiness | FIN CRM DOCS +leaseAudits | `business.project`, `common.agreement` | lease, charge | P1 | not looked up | 3 |
+| chargebackService | Chargeback management service | 522320 | smallBusiness | FIN CRM +disputeQueue | `business.workEffort` | dispute, evidence | P1 | not looked up | 3 |
+| parentingCoordinator | Parenting coordinator | 541199 | soleProprietor smallBusiness | FIN CRM DOCS +coordinationCases | `business.workEffort`, `common.document` | case, session | P1 | not looked up | 3 |
+| retirementTpa | Retirement plan administrator | 524292 | smallBusiness | FIN CRM DOCS +planTesting | `business.project`, `common.compliance` | plan, test | P2 | not looked up | 3 |
+| riskPool | Public entity risk pool | 524126 | government | FIN DOCS +poolClaims | `business.workEffort`, `common.agreement` | member, claim | P2 | not looked up | 3 |
+| cdfi | Community loan fund | 522390 | nonProfit | FIN CRM DOCS +loanFund | `business.workEffort`, `common.agreement` | application, loan | P2 | not looked up | 3 |
+| bannerTowing | Aerial banner towing | 481219 | soleProprietor smallBusiness | FIN CRM +bannerFlights | `business.order` | flight, banner | P0 | not looked up | 3 |
+| promoProducts | Promotional products distributor | 541890 | smallBusiness | FIN CRM +promoOrders | `business.order` | order, proof | P0 | not looked up | 3 |
 
 52 businesses. Priority 1: `softwareCompany`, `webAgency`, `managementConsultancy`, `marketingAgency`,
 `freelanceDesigner`, `realEstateBrokerage`, `landlord`. They are common, reuse CRM, WORK, DOCS and FIN, the library
@@ -6235,6 +6250,156 @@ Screens:
 - service — calendar — has: `universal.composed.maintenanceCalendar`
 
 Models: uses `common.asset`; missing `machine`, `service`.
+
+### +scanProjects
+Projects by stage and the scans delivered.
+Users: scanning3d.
+
+Screens:
+- projects — kanban — pattern: kanban
+- scans — list report — pattern: list report
+
+Models: uses `business.project`; missing `part`, `scan`.
+
+### +ndtJobs
+Jobs by date and each inspection report.
+Users: ndtInspection.
+
+Screens:
+- jobs — calendar — pattern: calendar
+- reports — document view — has: `universal.composed.inspectionReport`
+
+Models: uses `common.document`; missing `job`, `report`.
+
+### +coatingReadings
+Thickness readings by project and the signed reports.
+Users: coatingInspection.
+
+Screens:
+- readings — transaction entry — pattern: transaction entry
+- reports — document view — has: `universal.composed.inspectionReport`
+
+Models: uses `common.document`; missing `project`, `reading`.
+
+### +facadeCycles
+Buildings by filing cycle and each elevation's condition.
+Users: facadeInspection.
+
+Screens:
+- buildings — list report — pattern: list report
+- elevation — document view — has: `universal.composed.facadeSurvey`
+
+Models: uses `common.compliance`; missing `building`, `elevation`.
+
+### +salesTaxFilings
+Clients and each state's filings due.
+Users: salesTaxConsultant.
+
+Screens:
+- clients — list report — pattern: list report
+- filings — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `client`, `filing`.
+
+### +creditStudies
+Studies by stage and the employee time claimed.
+Users: rdTaxCredit.
+
+Screens:
+- studies — kanban — pattern: kanban
+- time — list report — pattern: list report
+
+Models: uses `business.project`; missing `study`, `employee`.
+
+### +telecomAudits
+Accounts and each bill matched against the contract.
+Users: telecomExpense.
+
+Screens:
+- accounts — list report — pattern: list report
+- match — document view — has: `universal.composed.reconciliationMatcher`
+
+Models: uses `business.project`; missing `account`, `bill`.
+
+### +leaseAudits
+Audits by stage and each charge matched to the lease.
+Users: leaseAuditor.
+
+Screens:
+- audits — worklist — pattern: worklist
+- match — document view — has: `universal.composed.reconciliationMatcher`
+
+Models: uses `business.project`; missing `lease`, `charge`.
+
+### +disputeQueue
+Disputes by deadline and the evidence sent.
+Users: chargebackService.
+
+Screens:
+- disputes — worklist — pattern: worklist
+- evidence — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `dispute`, `evidence`.
+
+### +coordinationCases
+Cases and the sessions with each family.
+Users: parentingCoordinator.
+
+Screens:
+- cases — list report — pattern: list report
+- sessions — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `case`, `session`.
+
+### +planTesting
+Plans and the year-end testing by stage.
+Users: retirementTpa.
+
+Screens:
+- plans — list report — pattern: list report
+- testing — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `plan`, `test`.
+
+### +poolClaims
+Member entities and the claims in work.
+Users: riskPool.
+
+Screens:
+- members — list report — pattern: list report
+- claims — worklist — pattern: worklist
+
+Models: uses `business.workEffort`; missing `member`, `claim`.
+
+### +loanFund
+Applications in review and the loans out.
+Users: cdfi.
+
+Screens:
+- applications — worklist — pattern: worklist
+- loans — list report — pattern: list report
+
+Models: uses `common.agreement`; missing `application`, `loan`.
+
+### +bannerFlights
+Flights booked and the wind by hour on the beach.
+Users: bannerTowing.
+
+Screens:
+- flights — calendar — pattern: calendar
+- forecast — document view — has: `universal.composed.siteForecast`
+
+Models: uses `business.order`; missing `flight`, `banner`.
+
+### +promoOrders
+Orders by stage and each proof marked by the client.
+Users: promoProducts.
+
+Screens:
+- orders — kanban — pattern: kanban
+- proofs — document view — has: `universal.composed.proofPins`
+
+Models: uses `business.order`; missing `order`, `proof`.
 
 ## Notes
 - A notary and loan signing agency (2026-12-13), new row `notarySigningAgency`, keeps commissions, bonds and seals in

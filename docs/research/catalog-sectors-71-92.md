@@ -454,6 +454,37 @@ last, judged by commonness, reuse of shared and industry apps, and regulation.
 | buildingDepartment | Building department | 926120 | government | FIN DOCS +buildingPermitDesk | `common.compliance`, `business.workEffort` | permit, inspection | P2 | not looked up | 3 |
 | treeBoard | Urban forestry division | 924120 | government | FIN DOCS +streetTrees | `common.place`, `common.asset` | tree, work order | P1 | not looked up | 3 |
 | historicCommission | Historic preservation commission | 925120 | government | FIN DOCS +preservationReviews | `common.compliance`, `common.place` | application, facade | P1 | not looked up | 3 |
+| flyballClub | Flyball club | 711219 | nonProfit | FIN SUBS +flyballTournaments | `business.subscription` | team, tournament | P0 | not looked up | 3 |
+| carillonSociety | Carillon guild | 813410 | nonProfit | FIN SUBS +carillonRecitals | `business.subscription` | member, recital | P0 | not looked up | 3 |
+| cottonCandy | Cotton candy and concession cart | 722330 | soleProprietor smallBusiness | FIN INV POS +concessionEvents | `business.order`, `industry.retail.pointOfSale` | event, sale | P0 | not looked up | 3 |
+| coffeeCart | Mobile espresso cart | 722330 | soleProprietor smallBusiness | FIN POS +espressoCartEvents | `industry.retail.pointOfSale`, `business.order` | event, sale | P0 | not looked up | 3 |
+| pigRoast | Pig roast caterer | 722320 | soleProprietor smallBusiness | FIN CRM +pigRoastEvents | `business.order` | event, order | P0 | not looked up | 3 |
+| puppetTheater | Puppet theater | 711110 | nonProfit | FIN BOOK POS +puppetShows | `business.order`, `industry.hospitality.reservation` | show, seat | P0 | not looked up | 3 |
+| spearfishing | Spearfishing charter | 713990 | soleProprietor smallBusiness | FIN BOOK DOCS +spearTrips | `industry.hospitality.reservation`, `business.order` | trip, diver | P0 | not looked up | 3 |
+| printmakingStudio | Community print studio | 713940 | nonProfit | FIN SUBS BOOK +pressBookings | `business.subscription`, `common.asset` | member, press booking | P0 | not looked up | 3 |
+| alternatorRebuild | Starter and alternator rebuilder | 811118 | soleProprietor smallBusiness | FIN INV CRM WORK +rebuildUnits | `business.workEffort`, `business.inventory` | unit, core | P0 | not looked up | 3 |
+| radiatorShop | Radiator shop | 811118 | soleProprietor smallBusiness | FIN CRM WORK +radiatorJobs | `business.workEffort` | radiator, job | P0 | not looked up | 3 |
+| driveshaftShop | Driveshaft shop | 811118 | soleProprietor smallBusiness | FIN CRM WORK +driveshaftJobs | `business.workEffort` | shaft, order | P0 | not looked up | 3 |
+| transmissionShop | Transmission repair shop | 811113 | smallBusiness | FIN CRM WORK +transmissionJobs | `business.workEffort`, `business.order` | vehicle, estimate | P0 | not looked up | 3 |
+| injectorShop | Diesel injection shop | 811118 | soleProprietor smallBusiness | FIN INV CRM WORK +injectorTests | `business.workEffort` | injector, bench test | P0 | not looked up | 3 |
+| motorRewind | Electric motor rewind shop | 811310 | smallBusiness | FIN CRM WORK DOCS +motorRepairs | `business.workEffort`, `common.document` | motor, test | P1 | not looked up | 3 |
+| compressorService | Air compressor service | 811310 | smallBusiness | FIN CRM WORK +compressorService | `common.asset`, `business.workEffort` | compressor, service | P0 | not looked up | 3 |
+| valveRepair | Industrial valve repair | 811310 | smallBusiness | FIN CRM WORK DOCS +valveRepairs | `business.workEffort`, `common.document` | valve, test | P1 | not looked up | 3 |
+| gearboxRepair | Gearbox repair shop | 811310 | smallBusiness | FIN CRM WORK DOCS +gearboxTeardowns | `business.workEffort`, `common.document` | gearbox, teardown | P1 | not looked up | 3 |
+| droneRepair | Drone repair shop | 811211 | soleProprietor smallBusiness | FIN CRM WORK +droneRepairs | `business.workEffort` | drone, repair | P0 | not looked up | 3 |
+| psychic | Psychic reader | 812990 | soleProprietor smallBusiness | FIN BOOK +readingBookings | `business.order`, `business.customerRelationship` | client, reading | P0 | not looked up | 3 |
+| balloonDecor | Balloon decor studio | 711510 | soleProprietor smallBusiness | FIN CRM +balloonEvents | `business.order` | event, order | P0 | not looked up | 3 |
+| raceTiming | Race timing company | 711320 | soleProprietor smallBusiness | FIN CRM ASSET +raceResults | `business.order`, `common.asset` | race, result | P0 | not looked up | 3 |
+| roadsideMowing | Roadside mowing contractor | 561730 | smallBusiness | FIN CRM WORK +mowingCycles | `business.workEffort`, `common.place` | segment, cycle | P0 | not looked up | 3 |
+| municipalCourt | Municipal court | 922110 | government | FIN DOCS +municipalDocket | `common.document`, `business.workEffort` | case, payment | P2 | not looked up | 3 |
+| drugCourt | Treatment court | 922110 | government | FIN DOCS +treatmentCourt | `business.workEffort`, `common.compliance` | participant, test | P2 | not looked up | 3 |
+| treasurer | County treasurer | 921130 | government | FIN DOCS +treasurerCollections | `business.workEffort` | collection, deposit | P2 | not looked up | 3 |
+| civilService | Civil service commission | 921190 | government | FIN DOCS +civilServiceExams | `business.workEffort`, `common.document` | exam, eligible list | P1 | not looked up | 3 |
+| fleetDepartment | Municipal fleet department | 921190 | government | FIN ASSET +cityFleet | `common.asset`, `business.workEffort` | vehicle, service | P1 | not looked up | 3 |
+| childSupport | Child support enforcement office | 923130 | government | FIN DOCS +supportCases | `business.workEffort`, `common.document` | case, payment | P2 | not looked up | 3 |
+| stadiumAuthority | Stadium authority | 925120 | government | FIN DOCS +stadiumEvents | `common.place`, `common.agreement` | event, lease | P1 | not looked up | 3 |
+| tollBridge | Toll bridge authority | 926120 | government | FIN DOCS +tollAccounts | `business.workEffort`, `common.asset` | account, crossing | P1 | not looked up | 3 |
+| canalAuthority | Canal authority | 926120 | government | FIN DOCS +lockPassages | `common.place`, `business.workEffort` | lock, passage | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6709,6 +6740,316 @@ Screens:
 - facade — document view — has: `universal.composed.facadeSurvey`
 
 Models: uses `common.compliance`; missing `application`, `facade`.
+
+### +flyballTournaments
+Tournaments and the bracket of each.
+Users: flyballClub.
+
+Screens:
+- tournaments — calendar — pattern: calendar
+- bracket — document view — has: `universal.composed.tournamentBracket`
+
+Models: uses `business.subscription`; missing `team`, `tournament`.
+
+### +carillonRecitals
+Recitals by tower and the members.
+Users: carillonSociety.
+
+Screens:
+- recitals — calendar — pattern: calendar
+- members — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `member`, `recital`.
+
+### +concessionEvents
+Events booked and the sales at each.
+Users: cottonCandy.
+
+Screens:
+- events — calendar — pattern: calendar
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `event`, `sale`.
+
+### +espressoCartEvents
+Events booked and the payments taken.
+Users: coffeeCart.
+
+Screens:
+- events — calendar — pattern: calendar
+- sales — transaction entry — has: `universal.composed.tenderPanel`
+
+Models: uses `industry.retail.pointOfSale`; missing `event`, `sale`.
+
+### +pigRoastEvents
+Events by date and the orders.
+Users: pigRoast.
+
+Screens:
+- events — calendar — pattern: calendar
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `event`, `order`.
+
+### +puppetShows
+Shows by date and the seats chosen.
+Users: puppetTheater.
+
+Screens:
+- shows — calendar — pattern: calendar
+- seats — document view — has: `universal.composed.seatPicker`
+
+Models: uses `business.order`; missing `show`, `seat`.
+
+### +spearTrips
+Trips by tide and the divers booked.
+Users: spearfishing.
+
+Screens:
+- trips — calendar — pattern: calendar
+- divers — list report — pattern: list report
+
+Models: uses `industry.hospitality.reservation`; missing `trip`, `diver`.
+
+### +pressBookings
+Members and the day across the presses.
+Users: printmakingStudio.
+
+Screens:
+- members — list report — pattern: list report
+- day — document view — has: `universal.composed.resourceDay`
+
+Models: uses `business.subscription`; missing `member`, `press`, `booking`.
+
+### +rebuildUnits
+Units on the bench and the cores in stock.
+Users: alternatorRebuild.
+
+Screens:
+- units — kanban — pattern: kanban
+- cores — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `unit`, `core`.
+
+### +radiatorJobs
+Radiators and coolers in by stage and the estimates.
+Users: radiatorShop.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- estimates — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `radiator`, `job`.
+
+### +driveshaftJobs
+Shafts built and balanced by stage and the orders.
+Users: driveshaftShop.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- orders — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `shaft`, `order`.
+
+### +transmissionJobs
+Jobs by stage and each estimate sent to the customer.
+Users: transmissionShop.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- estimates — document view — has: `universal.composed.estimateSend`
+
+Models: uses `business.workEffort`; missing `vehicle`, `estimate`.
+
+### +injectorTests
+Injectors on the bench and the flow tests.
+Users: injectorShop.
+
+Screens:
+- injectors — kanban — pattern: kanban
+- tests — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `injector`, `bench`, `test`.
+
+### +motorRepairs
+Motors by stage and each test report.
+Users: motorRewind.
+
+Screens:
+- motors — kanban — pattern: kanban
+- tests — document view — has: `universal.composed.inspectionReport`
+
+Models: uses `business.workEffort`; missing `motor`, `test`.
+
+### +compressorService
+Compressors by site and the service due.
+Users: compressorService.
+
+Screens:
+- units — list report — pattern: list report
+- service — calendar — has: `universal.composed.maintenanceCalendar`
+
+Models: uses `common.asset`; missing `compressor`, `service`.
+
+### +valveRepairs
+Valves by stage and each one's test report.
+Users: valveRepair.
+
+Screens:
+- valves — kanban — pattern: kanban
+- tests — document view — has: `universal.composed.inspectionReport`
+
+Models: uses `common.document`; missing `valve`, `test`.
+
+### +gearboxTeardowns
+Gearboxes by stage and each teardown report.
+Users: gearboxRepair.
+
+Screens:
+- gearboxes — kanban — pattern: kanban
+- teardown — document view — has: `universal.composed.inspectionReport`
+
+Models: uses `business.workEffort`; missing `gearbox`, `teardown`.
+
+### +droneRepairs
+Drones in by stage and each intake.
+Users: droneRepair.
+
+Screens:
+- repairs — kanban — pattern: kanban
+- intake — document view — has: `universal.composed.deviceIntake`
+
+Models: uses `business.workEffort`; missing `drone`, `repair`.
+
+### +readingBookings
+Readings booked by slot and the clients.
+Users: psychic.
+
+Screens:
+- booking — create and edit form — has: `universal.composed.slotPicker`
+- clients — list report — pattern: list report
+
+Models: uses `business.order`; missing `client`, `reading`.
+
+### +balloonEvents
+Events by date and the orders.
+Users: balloonDecor.
+
+Screens:
+- events — calendar — pattern: calendar
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `event`, `order`.
+
+### +raceResults
+Races booked and the results by bib.
+Users: raceTiming.
+
+Screens:
+- races — calendar — pattern: calendar
+- results — list report — pattern: list report
+
+Models: uses `business.order`; missing `race`, `result`.
+
+### +mowingCycles
+Road segments and the mowing cycles.
+Users: roadsideMowing.
+
+Screens:
+- segments — list report — pattern: list report
+- schedule — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `segment`, `cycle`.
+
+### +municipalDocket
+The docket by day and the fines paid.
+Users: municipalCourt.
+
+Screens:
+- docket — calendar — pattern: calendar
+- payments — transaction entry — pattern: transaction entry
+
+Models: uses `common.document`; missing `case`, `payment`.
+
+### +treatmentCourt
+Participants by phase and the tests scheduled.
+Users: drugCourt.
+
+Screens:
+- participants — list report — pattern: list report
+- tests — calendar — pattern: calendar
+
+Models: uses `common.compliance`; missing `participant`, `test`.
+
+### +treasurerCollections
+Collections taken and the bank matched to the books.
+Users: treasurer.
+
+Screens:
+- collections — transaction entry — pattern: transaction entry
+- match — document view — has: `universal.composed.reconciliationMatcher`
+
+Models: uses `business.workEffort`; missing `collection`, `deposit`.
+
+### +civilServiceExams
+Exams by date with the seats and the eligible lists.
+Users: civilService.
+
+Screens:
+- seats — document view — has: `universal.composed.seatAssignments`
+- lists — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `exam`, `eligible`, `list`.
+
+### +cityFleet
+Vehicles by department and the maintenance due.
+Users: fleetDepartment.
+
+Screens:
+- vehicles — list report — pattern: list report
+- maintenance — calendar — has: `universal.composed.maintenanceCalendar`
+
+Models: uses `common.asset`; missing `vehicle`, `service`.
+
+### +supportCases
+Cases in work and the payments received.
+Users: childSupport.
+
+Screens:
+- cases — worklist — pattern: worklist
+- payments — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `case`, `payment`.
+
+### +stadiumEvents
+Events booked and the tenant leases.
+Users: stadiumAuthority.
+
+Screens:
+- events — calendar — pattern: calendar
+- leases — list report — pattern: list report
+
+Models: uses `common.place`; missing `event`, `lease`.
+
+### +tollAccounts
+Accounts and the crossings charged.
+Users: tollBridge.
+
+Screens:
+- accounts — list report — pattern: list report
+- crossings — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `account`, `crossing`.
+
+### +lockPassages
+Locks and the passages by day.
+Users: canalAuthority.
+
+Screens:
+- locks — list report — pattern: list report
+- passages — calendar — pattern: calendar
+
+Models: uses `common.place`; missing `lock`, `passage`.
 
 ## Notes
 - A crematory and pet cremation service (2026-12-13), new row `petCrematory`, keeps the chain of custody in

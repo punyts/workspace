@@ -502,6 +502,7 @@ The fifteenth hundred filled 150 with patterns and 50 with 31 library parts, and
 The sixteenth hundred filled 145 with patterns and 55 with 20 library parts, and needed no new part.
 The seventeenth hundred filled 153 with patterns and 47 with 21 library parts, and needed no new part.
 The eighteenth hundred filled 135 with patterns and 65 with 38 library parts, and needed no new part.
+The nineteenth hundred filled 154 with patterns and 46 with 32 library parts, and needed no new part.
 
 ## Pattern gaps
 

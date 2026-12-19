@@ -376,6 +376,21 @@ tutoring, cleaning and courses. Hospitals, universities and other enterprise-sca
 | searchRescue | Search and rescue team | 624230 | nonProfit | FIN PEOPLE DOCS +sarCallouts | `business.workEffort`, `common.compliance` | callout, member | P1 | not looked up | 3 |
 | wildlifeRehab | Wildlife rehabilitation center | 813312 | nonProfit | FIN DOCS +wildlifePatients | `common.asset`, `common.compliance` | patient, treatment | P1 | not looked up | 3 |
 | animalSanctuary | Farm animal sanctuary | 813312 | nonProfit | FIN SUBS +sanctuaryAnimals | `common.asset`, `business.subscription` | animal, sponsor | P0 | not looked up | 3 |
+| insuranceSchool | Insurance pre-licensing school | 611410 | smallBusiness | FIN SUBS +prelicenseCourses | `business.subscription`, `business.workEffort` | student, course | P0 | not looked up | 3 |
+| cnaSchool | Nursing assistant school | 611519 | smallBusiness | FIN SUBS DOCS +cnaCohorts | `business.subscription`, `common.compliance` | student, skill | P1 | not looked up | 3 |
+| gunsmithSchool | Gunsmithing school | 611519 | smallBusiness | FIN SUBS +gunsmithStudents | `business.subscription`, `business.workEffort` | student, project | P0 | not looked up | 3 |
+| farrierSchool | Farrier school | 611519 | soleProprietor smallBusiness | FIN SUBS +farrierStudents | `business.subscription`, `business.workEffort` | student, skill | P0 | not looked up | 3 |
+| glassFusing | Glass fusing studio | 611610 | soleProprietor smallBusiness | FIN BOOK POS +fusingClasses | `business.order`, `business.subscription` | class, firing | P0 | not looked up | 3 |
+| paintAndSip | Paint and sip studio | 611610 | soleProprietor smallBusiness | FIN BOOK POS +sipSessions | `business.order` | session, ticket | P0 | not looked up | 3 |
+| weavingStudio | Weaving studio | 611610 | soleProprietor smallBusiness | FIN BOOK SUBS +weavingClasses | `business.order`, `business.subscription` | class, loom | P0 | not looked up | 3 |
+| surrogacyAgency | Surrogacy agency | 624190 | smallBusiness | FIN CRM DOCS +surrogacyMatches | `business.project`, `common.agreement` | match, contract | P2 | not looked up | 3 |
+| needleExchange | Harm reduction program | 624190 | nonProfit | FIN INV DOCS +harmReductionVisits | `business.workEffort`, `business.inventory` | visit, supply | P1 | not looked up | 3 |
+| freeClinic | Free clinic | 621498 | nonProfit | FIN BOOK PEOPLE DOCS +freeClinicNights | `business.workEffort`, `business.customerRelationship` | patient, volunteer shift | P1 | not looked up | 3 |
+| deathDoula | End-of-life doula | 624120 | soleProprietor smallBusiness | FIN CRM +vigilShifts | `business.workEffort`, `business.customerRelationship` | client, vigil shift | P0 | not looked up | 3 |
+| brandAmbassador | Brand ambassador agency | 561320 | smallBusiness | FIN CRM PEOPLE +ambassadorEvents | `business.workEffort` | event, ambassador | P0 | not looked up | 3 |
+| outplacement | Outplacement firm | 541612 | smallBusiness | FIN CRM +outplacementCandidates | `business.project`, `business.customerRelationship` | candidate, session | P0 | not looked up | 3 |
+| catchBasinCleaning | Catch basin cleaning | 562998 | smallBusiness | FIN CRM WORK DOCS +basinCleanouts | `business.workEffort`, `common.compliance` | basin, manifest | P1 | not looked up | 3 |
+| industrialWaterTreatment | Industrial water treatment service | 562998 | smallBusiness | FIN CRM INV +boilerWaterTests | `business.workEffort`, `science.measurement` | account, test | P1 | not looked up | 3 |
 
 ## Industry apps
 
@@ -6081,6 +6096,156 @@ Screens:
 - sponsors — list report — pattern: list report
 
 Models: uses `business.subscription`; missing `animal`, `sponsor`.
+
+### +prelicenseCourses
+Courses by date and the students enrolled.
+Users: insuranceSchool.
+
+Screens:
+- courses — calendar — pattern: calendar
+- students — list report — pattern: list report
+
+Models: uses `business.subscription`; missing `student`, `course`.
+
+### +cnaCohorts
+Students by cohort and each one's skills signed off.
+Users: cnaSchool.
+
+Screens:
+- students — list report — pattern: list report
+- skills — document view — has: `universal.composed.trainingMatrix`
+
+Models: uses `common.compliance`; missing `student`, `skill`.
+
+### +gunsmithStudents
+Students and their bench projects by stage.
+Users: gunsmithSchool.
+
+Screens:
+- students — list report — pattern: list report
+- projects — kanban — pattern: kanban
+
+Models: uses `business.subscription`; missing `student`, `project`.
+
+### +farrierStudents
+Students and each one's skills checked off.
+Users: farrierSchool.
+
+Screens:
+- students — list report — pattern: list report
+- skills — document view — has: `universal.composed.trainingMatrix`
+
+Models: uses `business.subscription`; missing `student`, `skill`.
+
+### +fusingClasses
+Classes booked and the kiln firings.
+Users: glassFusing.
+
+Screens:
+- classes — calendar — pattern: calendar
+- firings — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `class`, `firing`.
+
+### +sipSessions
+Sessions by night and the tickets sold.
+Users: paintAndSip.
+
+Screens:
+- sessions — calendar — pattern: calendar
+- tickets — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `session`, `ticket`.
+
+### +weavingClasses
+Classes and the looms in use.
+Users: weavingStudio.
+
+Screens:
+- classes — calendar — pattern: calendar
+- looms — list report — pattern: list report
+
+Models: uses `business.order`; missing `class`, `loom`.
+
+### +surrogacyMatches
+Matches by stage and the contracts sent for signature.
+Users: surrogacyAgency.
+
+Screens:
+- matches — kanban — pattern: kanban
+- contracts — document view — has: `universal.composed.signatureRequest`
+
+Models: uses `common.agreement`; missing `match`, `contract`.
+
+### +harmReductionVisits
+Visits logged and the supplies on hand.
+Users: needleExchange.
+
+Screens:
+- visits — transaction entry — pattern: transaction entry
+- supplies — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `visit`, `supply`.
+
+### +freeClinicNights
+Patients seen and the volunteers' shifts.
+Users: freeClinic.
+
+Screens:
+- patients — list report — pattern: list report
+- shifts — document view — has: `universal.composed.shiftRoster`
+
+Models: uses `business.workEffort`; missing `patient`, `volunteer`, `shift`.
+
+### +vigilShifts
+Clients and the vigil shifts by doula.
+Users: deathDoula.
+
+Screens:
+- clients — list report — pattern: list report
+- shifts — document view — has: `universal.composed.shiftRoster`
+
+Models: uses `business.workEffort`; missing `client`, `vigil`, `shift`.
+
+### +ambassadorEvents
+Events booked and when each ambassador can work.
+Users: brandAmbassador.
+
+Screens:
+- events — calendar — pattern: calendar
+- availability — document view — has: `universal.composed.availabilityGrid`
+
+Models: uses `business.workEffort`; missing `event`, `ambassador`.
+
+### +outplacementCandidates
+Candidates by employer and their coaching sessions.
+Users: outplacement.
+
+Screens:
+- candidates — list report — pattern: list report
+- sessions — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `candidate`, `session`.
+
+### +basinCleanouts
+Basins cleaned on the map and each load's manifest.
+Users: catchBasinCleaning.
+
+Screens:
+- basins — map view — pattern: map view
+- manifests — document view — has: `universal.composed.wasteManifest`
+
+Models: uses `common.compliance`; missing `basin`, `manifest`.
+
+### +boilerWaterTests
+Accounts on the route and each test with the chemical to add.
+Users: industrialWaterTreatment.
+
+Screens:
+- accounts — list report — pattern: list report
+- tests — document view — has: `universal.composed.waterTestDose`
+
+Models: uses `science.measurement`; missing `account`, `test`.
 
 ## Notes
 - An executive search firm (2026-12-13), new row `executiveSearch` (staffingAgency fills temp and contingent job orders

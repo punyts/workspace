@@ -349,6 +349,14 @@ payroll" means the business runs at P0 until it keeps employee pay records.
 | aircraftDetailing | Aircraft detailing | 488190 | soleProprietor smallBusiness | FIN CRM WORK +aircraftDetailJobs | `business.workEffort` | aircraft, job | P0 | not looked up | 3 |
 | pedalPub | Pedal pub tours | 487110 | smallBusiness | FIN BOOK DOCS +pedalTours | `industry.hospitality.reservation`, `business.order` | tour, waiver | P1 | not looked up | 3 |
 | weddingCarHire | Vintage wedding car hire | 485320 | soleProprietor smallBusiness | FIN BOOK +weddingCars | `industry.hospitality.reservation`, `common.asset` | car, booking | P0 | not looked up | 3 |
+| antlerBuyer | Shed antler buyer | 424590 | soleProprietor smallBusiness | FIN INV +antlerLots | `business.inventory`, `business.order` | lot, purchase | P0 | not looked up | 3 |
+| furBuyer | Raw fur buyer | 424590 | soleProprietor smallBusiness | FIN INV +peltLots | `business.inventory`, `business.order` | pelt, lot | P0 | not looked up | 3 |
+| returnPallets | Returns pallet reseller | 423990 | soleProprietor smallBusiness | FIN INV +returnLots | `business.inventory`, `business.order` | pallet, order | P0 | not looked up | 3 |
+| closeoutStore | Bin store | 452319 | soleProprietor smallBusiness | FIN INV POS +binStoreDays | `business.inventory`, `industry.retail.pointOfSale` | pallet, sale | P0 | not looked up | 3 |
+| metaphysical | Metaphysical shop | 453998 | soleProprietor smallBusiness | FIN INV POS BOOK +crystalStock | `business.inventory`, `business.order` | stock, reading | P0 | not looked up | 3 |
+| transload | Rail transload terminal | 488210 | smallBusiness | FIN CRM +transloadCars | `business.order`, `common.asset` | railcar, move | P1 | not looked up | 3 |
+| ftz | Foreign trade zone operator | 493190 | smallBusiness | FIN INV DOCS +zoneAdmissions | `business.inventory`, `common.compliance` | admission, withdrawal | P2 | not looked up | 3 |
+| lineHandlers | Ship line handling service | 488320 | smallBusiness | FIN CRM PEOPLE +lineCalls | `business.workEffort` | ship call, crew | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -5715,6 +5723,86 @@ Screens:
 - cars — list report — pattern: list report
 
 Models: uses `industry.hospitality.reservation`; missing `car`, `booking`.
+
+### +antlerLots
+Antlers bought by weight and the lots sold.
+Users: antlerBuyer.
+
+Screens:
+- purchases — document view — has: `universal.composed.scaleTicket`
+- lots — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `lot`, `purchase`.
+
+### +peltLots
+Pelts bought and the lots shipped to auction.
+Users: furBuyer.
+
+Screens:
+- purchases — transaction entry — pattern: transaction entry
+- lots — list report — pattern: list report
+
+Models: uses `business.inventory`; missing `pelt`, `lot`.
+
+### +returnLots
+Pallets bought by load and the buyer orders.
+Users: returnPallets.
+
+Screens:
+- pallets — list report — pattern: list report
+- orders — transaction entry — pattern: transaction entry
+
+Models: uses `business.inventory`; missing `pallet`, `order`.
+
+### +binStoreDays
+Pallets put out by day and the sales.
+Users: closeoutStore.
+
+Screens:
+- pallets — list report — pattern: list report
+- sales — transaction entry — pattern: transaction entry
+
+Models: uses `industry.retail.pointOfSale`; missing `pallet`, `sale`.
+
+### +crystalStock
+Crystals and books in stock and the readings booked.
+Users: metaphysical.
+
+Screens:
+- stock — list report — pattern: list report
+- readings — calendar — pattern: calendar
+
+Models: uses `business.inventory`; missing `stock`, `reading`.
+
+### +transloadCars
+Railcars on the spur and the loads moved to trucks.
+Users: transload.
+
+Screens:
+- railcars — list report — pattern: list report
+- moves — transaction entry — pattern: transaction entry
+
+Models: uses `business.order`; missing `railcar`, `move`.
+
+### +zoneAdmissions
+Goods admitted to the zone and the withdrawals.
+Users: ftz.
+
+Screens:
+- admissions — list report — pattern: list report
+- withdrawals — transaction entry — pattern: transaction entry
+
+Models: uses `common.compliance`; missing `admission`, `withdrawal`.
+
+### +lineCalls
+Ship calls by tide and the crews sent.
+Users: lineHandlers.
+
+Screens:
+- calls — calendar — pattern: calendar
+- crews — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `ship`, `call`, `crew`.
 
 ## Notes
 - A packaging and janitorial supply distributor (2026-12-13), new row `jansanDistributor`, keeps stock at customer

@@ -576,6 +576,37 @@ their scope where the scope is plain from the name: `agriculture.field` is `indu
 | jigsawMaker | Wooden jigsaw puzzle maker | 339930 | soleProprietor smallBusiness | FIN INV SHOP +puzzleOrders | `business.product`, `business.order` | design, order | P0 | not looked up | 3 |
 | cakeDecorator | Custom cake studio | 311811 | soleProprietor smallBusiness | FIN CRM SHOP +cakeOrders | `business.order` | cake, tasting | P0 | not looked up | 3 |
 | hammockMaker | Hammock maker | 314999 | soleProprietor smallBusiness | FIN INV SHOP +hammockOrders | `business.product`, `business.order` | hammock, order | P0 | not looked up | 3 |
+| windChimeMaker | Wind chime maker | 339999 | soleProprietor smallBusiness | FIN INV SHOP +chimeOrders | `business.product`, `business.order` | chime, order | P0 | not looked up | 3 |
+| birdhouseMaker | Birdhouse and feeder maker | 321999 | soleProprietor smallBusiness | FIN INV SHOP +birdhouseCuts | `business.product`, `business.order` | design, order | P0 | not looked up | 3 |
+| manureHauler | Manure application contractor | 115112 | smallBusiness | FIN CRM WORK +manureLoads | `business.workEffort`, `common.place` | field, load | P1 | not looked up | 3 |
+| prescribedBurn | Prescribed burn contractor | 115310 | smallBusiness | FIN CRM DOCS +burnUnits | `business.project`, `common.compliance` | burn unit, burn | P1 | not looked up | 3 |
+| terraceBuilder | Farm terrace and waterway builder | 238910 | smallBusiness | FIN CRM WORK +terraceJobs | `business.project`, `common.place` | farm, job | P0 | not looked up | 3 |
+| jointSealant | Joint sealant contractor | 238390 | smallBusiness | FIN CRM WORK +sealantJobs | `business.project` | job, takeoff | P0 | not looked up | 3 |
+| dockLeveler | Loading dock equipment service | 238290 | smallBusiness | FIN CRM WORK +dockService | `common.asset`, `business.workEffort` | dock, service | P0 | not looked up | 3 |
+| overheadCrane | Overhead crane installer | 238290 | smallBusiness | FIN CRM WORK DOCS +overheadCranes | `common.asset`, `business.workEffort` | crane, service | P1 | not looked up | 3 |
+| millwright | Industrial millwright | 238290 | smallBusiness | FIN CRM WORK +millwrightMoves | `business.project` | move, pick | P1 | not looked up | 3 |
+| postTensioning | Post-tensioning contractor | 238110 | smallBusiness | FIN CRM WORK DOCS +stressingRecords | `business.project`, `common.document` | pour, stressing | P1 | not looked up | 3 |
+| greenRoof | Green roof installer | 238160 | smallBusiness | FIN CRM WORK +greenRoofs | `business.project` | roof, visit | P0 | not looked up | 3 |
+| fireproofing | Spray fireproofing contractor | 238310 | smallBusiness | FIN CRM WORK DOCS +fireproofingJobs | `business.project`, `common.compliance` | floor, inspection | P1 | not looked up | 3 |
+| sportFloor | Gym floor contractor | 238330 | smallBusiness | FIN CRM WORK +gymFloors | `business.project` | floor, job | P0 | not looked up | 3 |
+| anodizing | Anodizing shop | 332813 | smallBusiness | FIN CRM WORK +anodizeLots | `business.order`, `business.workEffort` | lot, tank | P1 | not looked up | 3 |
+| galvanizing | Hot-dip galvanizer | 332812 | smallBusiness | FIN CRM WORK DOCS +galvanizeOrders | `business.order`, `common.document` | order, kettle load | P1 | not looked up | 3 |
+| metalStamping | Metal stamping shop | 332119 | smallBusiness | FIN INV CRM +stampingRuns | `business.order`, `business.product` | die run, order | P0 | not looked up | 3 |
+| waterjet | Waterjet cutting service | 332710 | soleProprietor smallBusiness | FIN CRM WORK +waterjetJobs | `business.order` | job, nest | P0 | not looked up | 3 |
+| gasketCutter | Gasket cutter | 339991 | soleProprietor smallBusiness | FIN INV CRM +gasketOrders | `business.order`, `business.product` | order, sheet | P0 | not looked up | 3 |
+| dieShop | Tool and die shop | 333514 | smallBusiness | FIN CRM WORK +dieBuilds | `business.order`, `business.project` | die, repair | P0 | not looked up | 3 |
+| printing3d | 3D printing service | 332999 | soleProprietor smallBusiness | FIN CRM WORK +printJobs | `business.order` | job, quote | P0 | not looked up | 3 |
+| sandblasting | Sandblasting and media blasting shop | 332812 | soleProprietor smallBusiness | FIN CRM WORK +blastJobs | `business.order` | job, quote | P0 | not looked up | 3 |
+| challengeCoin | Challenge coin maker | 339910 | soleProprietor smallBusiness | FIN CRM SHOP +coinOrders | `business.order` | design, order | P0 | not looked up | 3 |
+| bookPrinter | Short-run book printer | 323117 | smallBusiness | FIN CRM WORK +bookRuns | `business.order`, `business.workEffort` | title, press run | P0 | not looked up | 3 |
+| avIntegrator | Audiovisual integrator | 238210 | smallBusiness | FIN CRM WORK +avProjects | `business.project` | room, project | P1 | not looked up | 3 |
+| palletRacking | Pallet racking installer | 238290 | smallBusiness | FIN CRM WORK DOCS +rackInspections | `business.project`, `common.compliance` | warehouse, inspection | P1 | not looked up | 3 |
+| coolingTower | Cooling tower service | 238220 | smallBusiness | FIN CRM WORK +towerReadings | `common.asset`, `science.measurement` | tower, reading | P1 | not looked up | 3 |
+| ropeAccess | Rope access contractor | 238990 | smallBusiness | FIN CRM WORK PEOPLE +ropeTechs | `business.project`, `common.compliance` | job, technician | P1 | not looked up | 3 |
+| parkingRestoration | Parking garage restoration contractor | 238990 | smallBusiness | FIN CRM WORK +garageRepairs | `business.project` | deck, repair | P0 | not looked up | 3 |
+| lineClearance | Utility line clearance contractor | 238990 | smallBusiness | FIN CRM WORK +clearanceCircuits | `business.workEffort`, `common.place` | circuit, crew | P1 | not looked up | 3 |
+| guardrailInstaller | Guardrail installer | 237310 | smallBusiness | FIN CRM WORK +guardrailJobs | `business.project` | job, daily log | P0 | not looked up | 3 |
+| trafficControl | Traffic control and flagging company | 237310 | smallBusiness | FIN CRM PEOPLE +trafficSetups | `business.workEffort` | job, setup | P0 | not looked up | 3 |
 
 ## Industry apps
 
@@ -7752,6 +7783,316 @@ Screens:
 - orders — transaction entry — pattern: transaction entry
 
 Models: uses `business.product`; missing `hammock`, `order`.
+
+### +chimeOrders
+Chimes in work by stage and the wholesale orders.
+Users: windChimeMaker.
+
+Screens:
+- chimes — kanban — pattern: kanban
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `chime`, `order`.
+
+### +birdhouseCuts
+Each design's parts cut from the boards and the orders.
+Users: birdhouseMaker.
+
+Screens:
+- cuts — document view — has: `universal.composed.toyCutList`
+- orders — list report — pattern: list report
+
+Models: uses `business.product`; missing `design`, `order`.
+
+### +manureLoads
+Fields spread on each farm and the loads applied.
+Users: manureHauler.
+
+Screens:
+- fields — map view — pattern: map view
+- loads — transaction entry — pattern: transaction entry
+
+Models: uses `business.workEffort`; missing `field`, `load`.
+
+### +burnUnits
+Burns planned and the hourly weather at each unit.
+Users: prescribedBurn.
+
+Screens:
+- burns — calendar — pattern: calendar
+- forecast — document view — has: `universal.composed.siteForecast`
+
+Models: uses `common.compliance`; missing `burn`, `unit`, `burn`.
+
+### +terraceJobs
+Jobs by stage and the cost-share paperwork.
+Users: terraceBuilder.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- cost share — list report — pattern: list report
+
+Models: uses `business.project`; missing `farm`, `job`.
+
+### +sealantJobs
+Jobs by stage and the joints measured on each plan.
+Users: jointSealant.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- takeoff — document view — has: `universal.composed.planTakeoff`
+
+Models: uses `business.project`; missing `job`, `takeoff`.
+
+### +dockService
+Docks by site and the planned maintenance.
+Users: dockLeveler.
+
+Screens:
+- docks — list report — pattern: list report
+- service — calendar — has: `universal.composed.maintenanceCalendar`
+
+Models: uses `common.asset`; missing `dock`, `service`.
+
+### +overheadCranes
+Cranes at each plant and the inspections and service due.
+Users: overheadCrane.
+
+Screens:
+- cranes — list report — pattern: list report
+- service — calendar — has: `universal.composed.maintenanceCalendar`
+
+Models: uses `common.asset`; missing `crane`, `service`.
+
+### +millwrightMoves
+Machine moves by stage and each pick drawn against the crane chart.
+Users: millwright.
+
+Screens:
+- moves — kanban — pattern: kanban
+- pick — document view — has: `universal.composed.pickPlan`
+
+Models: uses `business.project`; missing `move`, `pick`.
+
+### +stressingRecords
+Pours by date and the stressing records.
+Users: postTensioning.
+
+Screens:
+- pours — calendar — pattern: calendar
+- stressing — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `pour`, `stressing`.
+
+### +greenRoofs
+Roofs in work and the maintenance visits.
+Users: greenRoof.
+
+Screens:
+- projects — kanban — pattern: kanban
+- visits — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `roof`, `visit`.
+
+### +fireproofingJobs
+Floors sprayed by job and the thickness inspections.
+Users: fireproofing.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- inspections — worklist — pattern: worklist
+
+Models: uses `common.compliance`; missing `floor`, `inspection`.
+
+### +gymFloors
+Each court's lines drawn and the refinishing jobs.
+Users: sportFloor.
+
+Screens:
+- lines — document view — has: `universal.composed.courtLayout`
+- jobs — calendar — pattern: calendar
+
+Models: uses `business.project`; missing `floor`, `job`.
+
+### +anodizeLots
+Lots by stage and the tank line.
+Users: anodizing.
+
+Screens:
+- lots — kanban — pattern: kanban
+- tanks — document view — has: `universal.composed.platingLine`
+
+Models: uses `business.order`; missing `lot`, `tank`.
+
+### +galvanizeOrders
+Kettle loads by day and each order's certificate.
+Users: galvanizing.
+
+Screens:
+- loads — transaction entry — pattern: transaction entry
+- certs — document view — has: `universal.composed.conformanceCertificate`
+
+Models: uses `business.order`; missing `order`, `kettle`, `load`.
+
+### +stampingRuns
+Press runs by die and the customer orders.
+Users: metalStamping.
+
+Screens:
+- runs — kanban — pattern: kanban
+- orders — list report — pattern: list report
+
+Models: uses `business.order`; missing `die`, `run`, `order`.
+
+### +waterjetJobs
+Jobs by stage and the parts nested on each plate.
+Users: waterjet.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- nest — document view — has: `universal.composed.nestParts`
+
+Models: uses `business.order`; missing `job`, `nest`.
+
+### +gasketOrders
+Orders and the gaskets nested on each sheet.
+Users: gasketCutter.
+
+Screens:
+- orders — list report — pattern: list report
+- nest — document view — has: `universal.composed.nestParts`
+
+Models: uses `business.order`; missing `order`, `sheet`.
+
+### +dieBuilds
+Dies in build by stage and the repairs.
+Users: dieShop.
+
+Screens:
+- dies — kanban — pattern: kanban
+- repairs — list report — pattern: list report
+
+Models: uses `business.project`; missing `die`, `repair`.
+
+### +printJobs
+Prints by stage and the quotes.
+Users: printing3d.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- quotes — list report — pattern: list report
+
+Models: uses `business.order`; missing `job`, `quote`.
+
+### +blastJobs
+Jobs by stage and the quotes.
+Users: sandblasting.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- quotes — list report — pattern: list report
+
+Models: uses `business.order`; missing `job`, `quote`.
+
+### +coinOrders
+Orders by stage and the art proofs.
+Users: challengeCoin.
+
+Screens:
+- orders — kanban — pattern: kanban
+- proofs — list report — pattern: list report
+
+Models: uses `business.order`; missing `design`, `order`.
+
+### +bookRuns
+Titles in production and each run's sheets on the parent sheet.
+Users: bookPrinter.
+
+Screens:
+- runs — kanban — pattern: kanban
+- paper — document view — has: `universal.composed.paperCutDown`
+
+Models: uses `business.order`; missing `title`, `press`, `run`.
+
+### +avProjects
+Projects by stage and each room's signal flow.
+Users: avIntegrator.
+
+Screens:
+- projects — kanban — pattern: kanban
+- signal — document view — has: `universal.composed.signalFlow`
+
+Models: uses `business.project`; missing `room`, `project`.
+
+### +rackInspections
+Installs by stage and the rack inspections.
+Users: palletRacking.
+
+Screens:
+- installs — kanban — pattern: kanban
+- inspections — checklist — has: `universal.composed.inspectionChecklist`
+
+Models: uses `common.compliance`; missing `warehouse`, `inspection`.
+
+### +towerReadings
+Towers by site and the water readings against limits.
+Users: coolingTower.
+
+Screens:
+- towers — list report — pattern: list report
+- readings — document view — has: `universal.composed.waterReadingsChart`
+
+Models: uses `science.measurement`; missing `tower`, `reading`.
+
+### +ropeTechs
+Jobs by date and each technician's certifications.
+Users: ropeAccess.
+
+Screens:
+- jobs — calendar — pattern: calendar
+- certifications — document view — has: `universal.composed.trainingMatrix`
+
+Models: uses `common.compliance`; missing `job`, `technician`.
+
+### +garageRepairs
+Repairs by level and the project stages.
+Users: parkingRestoration.
+
+Screens:
+- repairs — list report — pattern: list report
+- projects — kanban — pattern: kanban
+
+Models: uses `business.project`; missing `deck`, `repair`.
+
+### +clearanceCircuits
+Circuits trimmed on the map and the crews by day.
+Users: lineClearance.
+
+Screens:
+- circuits — map view — pattern: map view
+- crews — calendar — pattern: calendar
+
+Models: uses `business.workEffort`; missing `circuit`, `crew`.
+
+### +guardrailJobs
+Jobs by stage and the daily logs.
+Users: guardrailInstaller.
+
+Screens:
+- jobs — kanban — pattern: kanban
+- logs — transaction entry — pattern: transaction entry
+
+Models: uses `business.project`; missing `job`, `daily`, `log`.
+
+### +trafficSetups
+Jobs by date and the flaggers sent to each.
+Users: trafficControl.
+
+Screens:
+- jobs — calendar — pattern: calendar
+- crews — list report — pattern: list report
+
+Models: uses `business.workEffort`; missing `job`, `setup`.
 
 ## Notes
 - A bottled water and packaged ice company (2026-12-13), new row `waterIceCompany`, delivers jugs to homes and offices
