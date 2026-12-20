@@ -1,34 +1,78 @@
 # Components view
 
-Status: built (2026-12-20).
+Status: built (2026-12-20): the board, the kinds and the app scope; sharing a personal component proposed.
 
 Asked for on 2026-12-20: "Like the statenet and theme tabs, we have a components tab. There is a side toolbar that
 let's you switch between atoms, molecules, composed components, etc. This let's a user add and edit composed
 components". Then, after Make component (`make-component.md`): "Design and build the components tab".
 
+Then, on 2026-12-20, after the view listed 394 components under Yours (387 of them the shapes org's diagram shapes):
+"We are showing the built-ins and then everything else is Yours. But there are components that I create for the app,
+for the org, or just for myself. Those should still fall into the same categories but be marked appropriately"; the
+app scope stored, not derived from use (owner, 2026-12-20); "For personal it's under the user's owner. For the org or
+apps, under the org owner"; and "Personal components linked or copied to an org could pose a conflict. But we want to
+be able to share our personal components, so it will have to use the access/revoke pattern"; and "We have our
+built-ins which come with the code. We have our stateui composites which go to org 00004, and now these universal
+components and shapes, those go in the universal org".
+
+Then, the same day, on the board: "The cards should be on the diagram, not inside a component on the diagram. When we
+zoom to a certain level the cards should show the name only, like the screens" (cards as board items, owner,
+2026-12-20); "Let's also add a filter and add to the left side toolbar"; "Make the cards all the same size regardless
+of content"; "Let's then use the "..." at the top for diagram setting, like number of columns and zoom elevation
+before the cards go to just a name"; and "Also, add these controls to the components diagram, all of them actually",
+the editor's zoom (−, the zoom, +, Fit).
+
 ## Design
 
-The editor's view selector gains **Components**, after Theme. It is a page of Magnetic's (`magnetic-components`), a
-board like the Theme view's: a canvas that pans and zooms, holding one layer's cards at a time, and a rail of layers in
-its corner.
+The editor's view selector has **Components**, after Theme. It is a page of Magnetic's (`magnetic-components`): a
+canvas (`viewport`, keyed `canvas`) that pans and zooms, holding one category's cards as the items of a board, and a
+rail at the left.
 
-The rail groups components by where they come from rather than by atoms and molecules, since the library has no such
-levels and the owner's components can be any size:
+### Kinds of component and where each lives
+| Kind (the card's mark) | Owner | Who may use it |
+|---|---|---|
+| Built in | none: they ship with the code (stateui-components' root components) | every app |
+| Library | the library org (4): StateUI's composites | every app |
+| Universal | the universal org (6): the universal components, the diagram shapes and the scene's parts | every app |
+| Org | the org's owner, no `app` | every app of the org |
+| This app (or the app's name) | the org's owner, `app` set to one app's name | that app only |
+| Personal | the person's own owner, no `app` | the person's own apps |
 
-- **Yours**: the owner's components (composed parts, kind `components`), which every app of the owner can use. A card
-  says its summary (or that the search finds it by name only), how many parts and exposed paths it has, and the apps
-  that use it, with Open.
-- **The library's categories**: layout, navigation, forms, data, feedback, overlays, content, conversation and
-  graphics. A card is a library component's name, icon and summary; the library's components are read, not edited.
+In a person's own workspace the org and app kinds fold into the person's owner: a component there is Personal, or
+an app's.
 
-The Yours layer has **New component**: a name, and Make. A new component starts as a column panel holding a text, to
-be changed in its tree. The other way to make one is Make component on a screen (`make-component.md`).
+- **The app scope is stored** (owner, 2026-12-20): a component part has `app`, the name of the one app of its owner
+  that may use it. `ui_composed_write` takes `app` (`""` makes it the owner's again). Making a component an app's is
+  refused while another app uses it, and naming an app the owner does not have is refused (`WritePart.scopeProblem`).
+  Assembling or writing any other app leaves the component out, so its use reads as an unknown component
+  (`SUI-USES-MISSING`). Renaming the app renames the scope (`partReferences`).
+- **The universal org** (owner 6, owner, 2026-12-20) holds what the shapes and scene orgs held; the scene org is
+  merged into it.
 
-**Open** shows the component (the drill), beside the cards' place on the board:
+### The board
+- **The rail**, top to bottom: **⋯** (board settings), the nine categories and **Other** (the `puzzle` icon, for
+  components with no category), then **Filter** and **New component**. A category's button says its title and count.
+- **The cards**: the chosen category's components, built in, the library's, the universal org's and the workspace's,
+  each card the same size (176px high) with its name, a mark, its summary, size and users, and Open for the
+  workspace's own. Theirs come first, then universal, library and built in, each by name.
+- **Names only**: below a zoom the cards say their short name alone (after the last dot), at a size that stays
+  readable as the board zooms out, as the screens board does.
+- **⋯ Board settings**: Columns (1 to 8, three at first) and the zoom below which the cards show names only (10% to
+  80%, 40% at first). They hold while the page is open.
+- **Filter**: a text (name or summary) and a mark: All, Yours (org and personal), This app (this app's and other
+  apps'), or one mark.
+- **New component**: a name and whether it is this app's (the default) or the owner's, in the shown category. It starts
+  as a column panel holding a text. Make component on a screen (`make-component.md`) is the other way to make one.
+- **The editor's zoom** (−, the zoom, +, Fit, and their keys) drives the board while the view shows, and shows its
+  zoom. Fit and the zoom work in the area the editor's corners, the rail and the chat bar leave free (the viewport's
+  `inset`).
+
+**Open** shows the component (the drill), with Back to the board:
 
 - **Tree**: its node tree as JSON in a code editor, with Save. A tree that does not parse is not sent; one the
   component check refuses is said with the first problem.
-- **Details**: summary, category and purposes (one per line), with Save, so the component search finds it by need.
+- **Details**: summary, category, purposes (one per line) and scope (this app, the owner's, or another app's as it
+  is), with Save, so the component search finds it by need.
 - **Exposes**: the paths an app sets on it, each with its description.
 - **Used by**: the apps that use it. **Delete** goes only while no app and no other component uses it.
 
@@ -38,40 +82,69 @@ Every write sends the component's revision as read; one written since is refused
 
 The page reads and writes through its own logic, as the Theme view does (`docs/design/editor-all-stateui.md`):
 
-- `GET /edit/{app}/views/components` answers `{ components: [{ name, revision, tree, exposes, summary?, category?,
-  purposes?, usedBy: [app names], usedIn: [component names] }] }`, the owner's components with the apps and
-  components that use each. It is a read of the owner's parts, not of the app's own document.
-- The library's components come from the editor's `GET /edit/{app}/components`, which the Blocks modal reads.
-- `POST /edit/{app}/views/components { action, name, revision?, ... }`: `create` (a name), `details` (summary, category,
-  purposes), `tree` (a tree) and `delete`. They go through `ui_composed_write` and `ui_delete`; the route says a taken
-  name, a library name and a component in use in the person's words.
-- stateui-components' `componentsView.ts` makes the cards (`componentLayers`), the drill (`componentDrill`) and each
-  write's request (`componentWrite`) in the browser; they are `embeddedApp`'s functions.
+- `GET /edit/{app}/views/components` answers `{ app, owner: 'person' | 'org', universal: [{ name, category, summary }],
+  components: [{ name, revision, tree, exposes, summary?, category?, purposes?, app?, usedBy, usedIn }] }`: the
+  owner's components with who uses each, and the universal org's (read once per server start).
+- The built-in and library components come from the editor's `GET /edit/{app}/components`, which the Blocks modal
+  reads; each carries its `tier`.
+- `POST /edit/{app}/views/components { action, name, revision?, ... }`: `create` (a name, a category, and `scope`
+  `owner` or the app), `details` (summary, category, purposes, scope), `tree` and `delete`. They go through
+  `ui_composed_write` and `ui_delete`; the route says a taken name, a library name and a component in use in the
+  person's words, and a refusal as "The component was refused: …".
+- stateui-components' `componentsView.ts` makes the cards (`componentCards`: marks, lanes, rows, the filter, the
+  board's size), the drill (`componentDrill`) and each write's request (`componentWrite`) in the browser; they are
+  `embeddedApp`'s functions.
 
-The views script (`statenet/src/edge/http/views.ts`) only tells the page its app and a new stamp when the view shows,
-as it does for Theme, and tells the editor to redraw once a write lands, since the screens using a component change.
+The views script (`statenet/src/edge/http/views.ts`) tells the page its app and a new stamp when the view shows, hands
+the editor's zoom to the page's canvas, and tells the editor to redraw once a write lands, since the screens using a
+component change.
 
 ## Rules and Constraints
 
-- The library's components are not edited or deleted here; their names stay reserved.
+- The built-in, library and universal components are not edited or deleted here; their names stay reserved.
 - A component is deleted only while nothing uses it (`ui_delete` refuses it otherwise, `in-use`).
 - Writes carry the component's revision; the read is the authority on what exists and who uses it.
+- An app's component is used by that app alone; the scope is stored on the part, never derived from use.
 - No preview of a component is drawn yet: the cards are text. Editing a component's tree on a board, as a screen is
-  edited, is later work.
+  edited, is later work. The component search and the Blocks modal still list other apps' components.
 
 ## As built
 
-- stateui-components: `src/shared/views/componentsView.ts` (`componentLayers`, `componentDrill`, `componentWrite`),
+- stateui-components: `src/shared/views/componentsView.ts` (`componentCards`, `componentDrill`, `componentWrite`),
   registered in `src/functions/embeddedApp.ts`. Test: `src/shared/views/componentsView.test.ts`.
-- statenet: `src/edge/server/viewRoutes.ts` (`components`, `changeComponent`, `NEW_COMPONENT`);
-  `src/edge/components/ComponentsPage.ts` (the contract); the page registered in `src/edge/server/startEdge.ts`,
-  `src/edge/http/shell.ts` and `src/edge/editor/EditorApp.ts` (`componentsPane`), `src/edge/pages/ownMaps.ts`;
-  `src/edge/http/views.ts` (`readComponents`, `componentsChanged`); `shell.view.components` in `src/edge/http/text.ts`.
-- magnetic: `scripts/system/editor/components.mjs` (the page and its logic), `editor.mjs` (the view selector and the
-  canvas page), `pages.mjs`, the `components.*` texts in `texts.mjs`; `seed/` rebuilt.
-- statenet-server: `src/server/viewRoutes.test.ts` ("should make, describe, change and delete the owner's components…").
-- A details write needs 3 to 8 purposes (`ui_composed_write`); the tool's message is shown as it is. A refusal is
-  kept in `failed`, apart from the write's status, which moves on once the press is spent.
-- Checked in the browser on the kestrel app: the rail and counts, a component made and opened, a refused and a good
-  details save, a tree saved and a bad one refused, Delete of an unused component, no Delete for one in use, a library
-  layer.
+- stateui-app: `ComposedPart.app` (`src/core/blueprint/types.ts`).
+- statenet: `src/edge/server/viewRoutes.ts` (`components`, `changeComponent`, `NEW_COMPONENT`, the scope and the
+  universal list); `src/edge/server/startEdge.ts` (the library's tiers, the cached universal reader);
+  `src/edge/components/ComponentsPage.ts` (the contract, with the `canvas` key); `src/edge/http/views.ts`
+  (`readComponents`, `componentsCommand`, `componentsChanged`, the zoom); the app scope in
+  `src/stateui/application/partSource.ts` (`inScope`), `use-cases/WritePart.ts` (`scopeProblem`),
+  `use-cases/WriteComposed.ts` (`app`) and `src/stateui/domain/partReferences.ts`; the universal org in `src/seed.ts`
+  (`installedSeedDirsOf`), `seed/6`, `src/stateui/config/seeds.ts`. Tests: `src/seed.test.ts`,
+  `src/stateui/config/seeds.test.ts`.
+- stateui-mcp: the universal org's seed builds (`scripts/buildShapeSeed.mjs`, `scripts/buildSceneSeed.mjs`); tests
+  `test/composedTools.test.ts`, `test/shapes.test.ts`, `test/scene.test.ts`, `test/library*.test.ts`.
+- magnetic: `scripts/system/editor/components.mjs` (the page and its logic), the `components.*` texts in `texts.mjs`;
+  `seed/` rebuilt.
+- statenet-server: `src/server/viewRoutes.test.ts` ("…make one for the view's app alone by default"),
+  `src/server/startEdge.test.ts`, `src/storage/ownerNumbers.test.ts`.
+- Checked in the browser on the kestrel app: the layers and counts with their marks, the 1562 universal graphics
+  cards, the filter, names only when zoomed out, five columns from the settings, the editor's zoom and Fit, a component
+  made for this app and deleted.
+
+## Sharing a personal component with an org: a grant (proposed)
+
+Copying or linking a personal component into an org would leave two versions to keep apart (owner, 2026-12-20), so a
+personal component reaches an org's apps the way a shared dataset does (`magnetic-shared-data.md`):
+
+- **Address:** `<workspace>/component/<name>`, a scope beside `data`. A share is a standing grant from the person's
+  workspace to the org's, made and revoked by the person, listed on Shared by me with Stop sharing. An org with
+  `grantsInOrg` takes shares only from its members.
+- **Use:** an org app names a shared component through `uses.components.<alias> = { owner, component }`, and its nodes
+  use `component: "<alias>"`, so its name never meets the org's own. Assembling the app loads the body through the
+  grant (`StateGrants.check`) from the person's part, so the org's apps follow the person's latest version; there is
+  no copy.
+- **Revoked:** the next assembly of an app that uses it finds no grant and reports `SUI-USES-MISSING` with "the share
+  ended"; an open app keeps the tree it was assembled with until it is opened again. A deleted component ends the
+  same way. A personal write that would break an org app it is shared with lists that app in `appWarnings`.
+- **The view:** in an org's app the view reads two owners, the org's and the person's own, with the personal
+  components shared with the org marked Shared; a personal card has Share with the org and Stop sharing.

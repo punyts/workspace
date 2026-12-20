@@ -10,8 +10,8 @@ org but not the copy in a person's workspace: "Open the seed's showcase".
 
 ## Design
 Every seed was in `statenet/seed/<owner>`. Two of them belong to a library rather than to the statenet: the component
-showcase (owner 3) shows `@punyts/stateui-components`, and the shapes org (owner 6) is a library of 2D diagram shapes. Each
-moves into the repo it shows, and the shapes org gains a showcase app.
+showcase (owner 3) shows `@punyts/stateui-components`, and the universal org (owner 6) is a library of 2D diagram shapes. Each
+moves into the repo it shows, and the universal org gains a showcase app.
 
 ### A library's seed folder
 A library that ships a seed holds it in `seed/` at its root, in the format of every seed folder (`writeSeed`:
@@ -20,7 +20,7 @@ A library that ships a seed holds it in `seed/` at its root, in the format of ev
 found from the package's name.
 
 - `@punyts/stateui-components/seed`: the component showcase (owner 3), as it was.
-- `@punyts/stateui-2d/seed`: the shapes org (owner 6): its 387 shapes, its 18 bundles and the three showcase apps.
+- `@punyts/stateui-2d/seed`: the universal org (owner 6): its 387 shapes, its 18 bundles and the three showcase apps.
 
 statenet keeps owning the seed owners. `SEED_PACKAGES` names the package that ships a seed owner's seed (`3` →
 `@punyts/stateui-components`, `6` → `@punyts/stateui-2d`); `seedDirOf(owner)` gives that package's `seed` folder, found
@@ -35,7 +35,7 @@ The builders stay in stateui-mcp, since they build through the tools: `showcase:
 (`installSeed`, `installStarters`) or the MCP server; it is StateUI parts, so it needs stateui-components' catalog to draw.
 
 ### The shapes showcase
-One app of the shapes org, `shape-showcase-board`, built by `shapes:build` after the shapes are released, through the
+One app of the universal org, `shape-showcase-board`, built by `shapes:build` after the shapes are released, through the
 tools (`ui_app_create`, `ui_screen_create`, `ui_nodes_write`, `ui_validate`): a pannable, zoomable board of every
 shape, a frame per notation in a column per field, and a screen of the drawing's own controls
 (`shape-showcase-board.md`):
@@ -46,14 +46,14 @@ shape, a frame per notation in a column per field, and a screen of the drawing's
   - snapping and connecting: shapes that drag on a grid with shape alignment, and connectors whose ends drag to
     anchors (`snap: { grid: 10, shapes: true }`).
 
-It uses no composed part of its own, so the shapes org's components stay shapes. The board links to the controls and
+It uses no composed part of its own, so the universal org's components stay shapes. The board links to the controls and
 back, so the build makes each screen with a placeholder root and then writes the real roots with `ui_nodes_write`.
 `--sheets <dir>` screenshots each screen, light and dark. The app is not released, and the shapes' bundles do not list
 it.
 
-### The shapes org's own showcase on the edge
-On the edge every signed-in person opens the shapes org's own board (owner, 2026-12-14), which the start brings up to its
-seed, so a rebuilt seed reaches everyone with the next deploy. `reach` looks in the shapes org's workspace first and
+### The universal org's own showcase on the edge
+On the edge every signed-in person opens the universal org's own board (owner, 2026-12-14), which the start brings up to its
+seed, so a rebuilt seed reaches everyone with the next deploy. `reach` looks in the universal org's workspace first and
 answers `use` there; the tenant serves it as an org app the person may use, with their own instance in that workspace,
 and its editor sends them to the app. Your apps lists the org's apps as "Shapes · use", and leaves out a copy a workspace
 took before, which opens the org's board too, as it has the same starter id. The edge installs the starters with
@@ -61,15 +61,15 @@ took before, which opens the org's board too, as it has the same starter id. The
 
 ### The shapes showcase as starters (stateui-mcp)
 A stateui-mcp owner's workspace gets the board beside the component showcase and the demo (owner, 2026-12-12), without copies
-of the 387 shapes. `shapeStarters()` makes that seed from the shapes org's: the board, and for each shape it
-draws (and each shape such a shape draws) a link to the shapes org's release, `{ "@part": <the shape's>, "@link": {
-owner: the shapes org, id, name, range: "^<version>" } }`, the part a `ui_version take` with `link` makes. The links
+of the 387 shapes. `shapeStarters()` makes that seed from the universal org's: the board, and for each shape it
+draws (and each shape such a shape draws) a link to the universal org's release, `{ "@part": <the shape's>, "@link": {
+owner: the universal org, id, name, range: "^<version>" } }`, the part a `ui_version take` with `link` makes. The links
 keep the shapes' starter ids, which a seed part must have.
 
 `installStarters` installs it as a second seed after the starters, with `alongside`: it lands in a workspace that holds
 parts already, so workspaces made before get it on their next open, and statenet's `installSeed` still leaves it out
 when any of its namespaces was ever written, so a deleted app or link stays deleted. The seed is read once a process.
-The links need the shapes org on the same server: the edge installs it at start, a stateui-mcp server beside its owner.
+The links need the universal org on the same server: the edge installs it at start, a stateui-mcp server beside its owner.
 
 Every drawing in the apps (the notation sheets and the controls) uses the drawing's `fit: "width"`: it spans the
 screen's width at its viewBox's aspect ratio. A fixed pixel height left a 1440 × 1400 sheet 1400 px tall at any width,
@@ -80,12 +80,12 @@ it deletes them; the starters do not reinstall a written app.
 - A library's seed is built, never edited by hand, and its test fails when the committed seed is not the build.
 - statenet never imports code from a library whose seed it installs; it reads the folder only.
 - Only statenet's `seedDirOf` and `seedEmbeddingsFileOf` name a seed's folder or vectors' file.
-- The shapes org's components are only shapes: the showcases are app parts, their navigation inline.
+- The universal org's components are only shapes: the showcases are app parts, their navigation inline.
 - Every notation is in exactly one showcase app (`shapeShowcases` refuses otherwise), and each app stays under the
   document's node limit.
 - Owner numbers and workspace ids do not change: only where the folders are.
 - A workspace holds links to the shapes, never copies; only the three apps are its own parts.
-- On the edge nobody edits the shapes org's apps: a person has `use`, and a change reaches them only through the seed.
+- On the edge nobody edits the universal org's apps: a person has `use`, and a change reaches them only through the seed.
 
 ## As built
 - statenet: `src/seed.ts` (`SEED_PACKAGES`, `seedDirOf` resolving a package's `seed`, `seedEmbeddingsFileOf`),
@@ -103,12 +103,12 @@ it deletes them; the starters do not reinstall a written app.
 - The starters: statenet `src/stateui/config/seeds.ts` (`SHAPE_SHOWCASE_PREFIX`, `shapeStarters`, `SHAPES_INSTALLED`,
   `installStarters` installing it `alongside`), `src/stateui/domain/starterId.ts` (`SeedInstallOptions.alongside`),
   `src/stateui/infrastructure/statenet/StatenetPartRepository.ts`. Tests: `src/stateui/config/seeds.test.ts` ("should
-  hold the shapes showcase apps and a link to the shapes org for every shape they draw", "should add the shapes
+  hold the shapes showcase apps and a link to the universal org for every shape they draw", "should add the shapes
   showcase to a workspace that holds parts, and leave a deleted one deleted"); stateui-mcp `test/showcase.test.ts`
   (the three apps valid in a new workspace, the log line, added beside a part).
 - The edge's own showcase: statenet `src/edge/server/startEdge.ts` (`shapeShowcase`, `reach`, the tenant, Your apps),
   `src/stateui/config/seeds.ts` (`InstallStartersOptions.shapeShowcase`). Tests: statenet-server
-  `src/server/startEdge.test.ts` ("should install the seed owners, … open the shapes org showcase board to everyone, …"),
+  `src/server/startEdge.test.ts` ("should install the seed owners, … open the universal org showcase board to everyone, …"),
   statenet `src/stateui/config/seeds.test.ts` ("should leave the shapes showcase out of a workspace when shapeShowcase
   is off").
 - The sheets' sizing: stateui-components `drawing` (`fit: "width"`: `drawing.view.html`'s inline `aspect-ratio`), test

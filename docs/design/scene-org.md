@@ -1,14 +1,18 @@
-# The scene org: 3D figures, motion, props and staging as blocks
+# The universal org: 3D figures, motion, props and staging as blocks
 
 Status: built (2026-12-08).
+
+The shapes and the scene parts are one org, the universal org (owner 6), since 2026-12-20 (owner: "these universal
+components and shapes, those go in the universal org"; `components-view.md`). Its seed is two folders read as one:
+stateui-2d's `seed/` (the shapes) and statenet's `seed/6` (the scene parts).
 
 Asked for on 2026-12-08: "We've created building blocks for ui (components and layouts), data (models), 2D (shapes),
 theme (colors, etc.) I'm thinking we can do the same for 3D. We have skeletons for articulating, bipedal, etc. Those
 could be generic blocks we can use for 3D animation." Then: "Draft the 3D doc".
 
 ## Design
-The scene org is a new public seed owner, 9 (`SEED_OWNERS.scene`, address name `scene`), beside the library (4), the
-theme org (5), the shapes org (6), the icons org (7) and the images org (8). Like the shapes org it holds parts of kinds that exist (`component`, `data`,
+The universal org is a new public seed owner, 9 (`SEED_OWNERS.scene`, address name `scene`), beside the library (4), the
+theme org (5), the universal org (6), the icons org (7) and the images org (8). Like the universal org it holds parts of kinds that exist (`component`, `data`,
 `model`, `logic`, `theme`), built through the tools, and adds no code repo. Versions, linking, search and the library's
 take work for it as for the other orgs.
 
@@ -56,9 +60,9 @@ the shoulder for a quadruped, 0.3 for a bird. Figures are plain and stylized, no
 robot, a dog, a cat, a horse, a small bird, a large bird, a snake, a fish, a hand, an industrial arm.
 
 ### Clips
-A clip is a record of the `scene.model.clip` model: `{ rig, duration, loop, keys, blend }`, `keys` the `keyframes`
+A clip is a record of the `universal.model.clip` model: `{ rig, duration, loop, keys, blend }`, `keys` the `keyframes`
 animation's keys with `pose` only (at most 256). The org's datasets hold a family's clips, keyed by name:
-`scene.data.biped.walk`. An app binds the dataset in `uses.data`, and a rule sets the figure's `animate` from a record:
+`universal.data.biped.walk`. An app binds the dataset in `uses.data`, and a rule sets the figure's `animate` from a record:
 `{ name: "keyframes", ...$.data.bipedClips[$.data.walker.mode] }`. Clips play in place; moving across the floor is the
 game loop's body speed, `path` or `route`.
 
@@ -72,12 +76,12 @@ game loop's body speed, `path` or `route`.
 | `arm` | rest, pick, place, sweep |
 
 ### The controller
-`scene.logic.walker` is a logic module: a machine with the states `idle`, `walk`, `run`, `jump` and `fall`, driven
+`universal.logic.walker` is a logic module: a machine with the states `idle`, `walk`, `run`, `jump` and `fall`, driven
 by the game loop's body (its speed, its contacts, the held keys) and a pressed floor point (`heading`, `route`). It
 keeps the figure's state at `$.data.walker` (`mode`, `target`, `heading`) and sets the figure's `animate` from the
 bound clips with the clip's `blend`, so the figure eases from one clip to the next. An app takes it, binds a clip
-dataset, and links its figure's `animate` and `rotation` to it. `scene.logic.flyer` (`idle`, `flap`, `glide`, `land`)
-and `scene.logic.swimmer` do the same for birds and chains.
+dataset, and links its figure's `animate` and `rotation` to it. `universal.logic.flyer` (`idle`, `flap`, `glide`, `land`)
+and `universal.logic.swimmer` do the same for birds and chains.
 
 ### Props
 A prop is a composed component, a `group3d` of meshes, made to a real size in metres with its origin on the floor at
@@ -96,7 +100,7 @@ the 3D counterpart of a shape's anchors: `ComposedPart.sockets`, at most 32, sto
 ### Staging
 - **Light rigs**: composed `group3d`s of `light`s: studio (key, fill, rim), daylight, overcast, dusk, night, stage
   spot. Each light's colour is a palette token.
-- **Camera moves**: clips of the `scene.model.cameraClip` model (`keys` with `position` and `target`, or a `path`):
+- **Camera moves**: clips of the `universal.model.cameraClip` model (`keys` with `position` and `target`, or a `path`):
   orbit, dolly in, dolly out, crane up, follow, flythrough, reveal.
 
 ### Materials
@@ -114,7 +118,7 @@ prop kit, and one for staging. Taking the biped pack gives an app the figures, t
 take.
 
 ### Build
-`npm run scene:build -w @punyts/stateui-mcp` builds `statenet/seed/9` through the tools, as `shapes:build` does:
+`npm run scene:build -w @punyts/stateui-mcp` builds `statenet/seed/6` through the tools, as `shapes:build` does:
 `scripts/scene/<family>.mjs` defines a family's figures and clips, `scripts/scene/<kit>.mjs` a kit's props. The build
 renders a sheet per family (`sheet-<family>`: each figure playing each clip, in a validated app) and per kit, and with
 `--sheets <dir>` saves `ui_screenshot`s of them for review.
@@ -130,7 +134,7 @@ renders a sheet per family (`sheet-<family>`: each figure playing each clip, in 
 2. `rig` and `sockets` on `ComposedPart`, written by `ui_composed_write`.
 3. The `material` facet in `FACET_GROUPS`, its tokens in `tokens.default.json`, and token references in a mesh's
    `material` (stateui-components and stateui-3d). The runtime chunk's gate is measured for it.
-4. `SEED_OWNERS.scene` and owner 9 wherever owner 6 was added (statenet, statenet-pg, statenet-server).
+4. `SEED_OWNERS.scene` and owner 6 wherever owner 6 was added (statenet, statenet-pg, statenet-server).
 
 Everything else is data the build writes.
 
@@ -157,7 +161,7 @@ The owner was away while this was built; these are the defaults taken, open to c
 - Part names follow the other orgs, `universal.<subject>.<name>`: `universal.biped.person`,
   `universal.biped.clips` (the dataset), `universal.scene.clip` (the model), `universal.motion.walker` (the
   controller), `universal.room.door`, `universal.staging.studio`, `universal.biped.bundle` (the pack). The names
-  `scene.data.biped.walk` and `scene.logic.walker` above read as these.
+  `universal.data.biped.walk` and `universal.logic.walker` above read as these.
 - The attach groups are siblings of `body` under the root, each following its bone, so a figure's exposes name
   `children.<group>.children` directly.
 - A controller is a lookup table plus a rule per mode, not a machine: a machine's state path names one value, while a
@@ -198,9 +202,9 @@ The owner was away while this was built; these are the defaults taken, open to c
 - stateui-components: `atoms/mesh/mesh.state.json` takes tokens for metalness and roughness. stateui-3d:
   `src/materials.ts` reads them through the token reader; test `src/materials.test.ts`; gate in
   `runtime-chunk/build.test.ts`.
-- statenet: `SEED_OWNERS.scene` (`src/seed.ts`), owner 9 in the edge's lists, `rig` and `sockets` in
+- statenet: `SEED_OWNERS.scene` (`src/seed.ts`), owner 6 in the edge's lists, `rig` and `sockets` in
   `WriteComposed` and `ui_composed_write`, the guide topic `scene3d-blocks` (`src/stateui/infrastructure/mcp/guide.ts`),
-  and `seed/9` (89 parts). statenet-pg: owner 9 in `edge-migrations/0001_edge.sql`. statenet-server:
+  and `seed/6` (89 parts). statenet-pg: owner 6 in `edge-migrations/0001_edge.sql`. statenet-server:
   `src/storage/ownerNumbers.test.ts`.
 - stateui-mcp: `scripts/scene/` (`kit.mjs` the geometry and figure helpers; `biped`, `quadruped`, `bird`,
   `chain`, `hand`, `arm` with 12 figures and 48 clips; `room`, `furniture`, `outdoor`, `play`,

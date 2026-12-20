@@ -50,7 +50,7 @@ Components, the runtime, the logic functions, the closed lists and the default t
 |---|---|---|---|---|
 | Icon domain sets | the icons org | healthcare, laboratory, logistics, farming icons drawn by us | none: icon parts and packs exist | not designed |
 | Images | org, owner 8 | CC0 and public-domain photos, illustrations, backgrounds and textures: each an `image` record of metadata and its bytes in state as blocks | a lossy `webp` block value and a per-image block size; a seed built from a manifest, not git | proposed: `packs.md` |
-| Scene | org, owner 9 | rig figures, clips, controllers, prop kits, light rigs, camera moves | `RIG_FAMILIES` and its checks, `rig` and `sockets` on composed parts | designed: `scene-org.md` |
+| Scene | org, owner 6 | rig figures, clips, controllers, prop kits, light rigs, camera moves | `RIG_FAMILIES` and its checks, `rig` and `sockets` on composed parts | designed: `scene-org.md` |
 | Material facets | the themes org | the `material` facet and a few material themes | the facet, its tokens, token references in a mesh's `material` | decided (owner, 2026-12-08) |
 | Pack terms | every org | `terms` on bundles: `free` now, `sale` and `lease` later | the field, the credit on the take and the preview, the check at take | built for `free`: `packs.md` |
 | Game kits | the library | boards, card decks, dice, turn order, score, inventory | none expected | not designed |

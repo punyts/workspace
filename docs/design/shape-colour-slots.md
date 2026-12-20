@@ -12,7 +12,7 @@ collection. A lot of shapes won't be able to be two or three tone, but more comp
 layers)": the schemes colour a shape's parts, not kinds of shape.
 
 ## Where it stands
-Every shape of the shapes org (`shapes-org.md`) paints with theme roles only: an outline is `{color.surface.raised}`
+Every shape of the universal org (`shapes-org.md`) paints with theme roles only: an outline is `{color.surface.raised}`
 filled and `{color.border.strong}` stroked, text is `{color.text.base}`, and a few shapes use a tone. A theme recolours
 all 387 at once, but only as one colour pair: nothing in a theme says "decisions" or "data stores".
 

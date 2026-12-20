@@ -10,7 +10,7 @@ the whole proposal: "All of them". Ten more notations, additions to ten of the e
 shapes people write on.
 
 ## Design
-The shapes org drew diagram and engineering symbols. These sets add pictures: clip art, infographic figures and subject
+The universal org drew diagram and engineering symbols. These sets add pictures: clip art, infographic figures and subject
 illustrations, each drawn as two to four parts in tone layers (`shape-colour-slots.md`), so duotone and tritone colour
 the parts of one picture: a car's body, windows and wheels; a lightbulb's glass, base and filament; a pyramid's levels.
 

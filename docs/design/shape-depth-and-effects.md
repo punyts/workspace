@@ -8,7 +8,7 @@ offered three pieces: colours for every part of a shape, depth (light and shadow
 shadow and glow effects. The owner replied "Build all three".
 
 ## Where it stood
-A shape of the shapes org (`shapes-org.md`) painted only through the theme's diagram slots (`shape-colour-slots.md`).
+A shape of the universal org (`shapes-org.md`) painted only through the theme's diagram slots (`shape-colour-slots.md`).
 An app could override two colours per shape, the outline's fill and stroke; the other parts kept their slot colours. Every
 fill was flat, and drawings had no shadow or glow. A drawing's `paints` could already hold linear and radial gradients,
 but no shape used them.

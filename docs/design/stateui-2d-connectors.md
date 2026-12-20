@@ -2,8 +2,8 @@
 
 Status: built (2026-12-11).
 
-Asked for on 2026-12-08, with the shapes org: "We can include a whole library of shapes, beyond the primitives." The
-shapes org shipped its shapes with anchors and left "connectors that follow their shapes, routing and automatic
+Asked for on 2026-12-08, with the universal org: "We can include a whole library of shapes, beyond the primitives." The
+universal org shipped its shapes with anchors and left "connectors that follow their shapes, routing and automatic
 layout" to a 2D library ([shapes-org.md](shapes-org.md)). Asked on 2026-12-11, once stateui-2d existed: "Design them",
 then "Build it".
 
@@ -54,7 +54,7 @@ anchors (a group with none, or a primitive) has the midpoints of its bounds' sid
   `arrowStealth`, `diamondFilled`, `diamondHollow`, `circle`, `dot`, `bar`, `one`, `many`, `oneOrMany`, `zeroOrOne`,
   `zeroOrMany`, `cross`, `halfArrow`, `socket`, `ball`); `start` defaults to `none`, `end` to `arrowFilled`. The
   connector draws them in its stroke, scaled with `strokeWidth` and turned to the route's last segment, and trims the
-  line so it stops at a closed end. The lines notation of the shapes org is removed.
+  line so it stops at a closed end. The lines notation of the universal org is removed.
 - `_label` is drawn on the route at `labelAt` (0 to 1 along it, default 0.5) on a backdrop in the connector's `fill`
   (the drawing's surface by default). It is the connector's accessible name too.
 - An end written as a key path that names no shape of the drawing, or an anchor its shape lacks, is a validation error

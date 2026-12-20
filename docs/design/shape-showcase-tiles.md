@@ -12,7 +12,7 @@ families: mechanical, fluid power, electronics and complex shapes (owner, 2026-1
 
 The tiles and the six apps that held them were replaced by one board (`shape-showcase-board.md`).
 
-**New shape sets** (`stateui-mcp/scripts/shapes/`, the shapes org, released with the others):
+**New shape sets** (`stateui-mcp/scripts/shapes/`, the universal org, released with the others):
 
 - `mechanical` (31): machine elements in the style of ISO 3952 kinematic symbols and engineering drawings: gears, rack,
   springs, bearings, shaft, pulleys and belt, chain sprocket, cam and follower, piston and crank, couplings, clutch,

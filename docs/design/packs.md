@@ -1,6 +1,6 @@
 # Packs: content in state, the free global packs, and packs owners sell or lease
 
-Status: pack terms, the library moves and the icons, images and scene orgs built (2026-12-08); photos from public-domain
+Status: pack terms, the library moves and the icons, images and universal orgs built (2026-12-08); photos from public-domain
 collections and sold and leased packs built (2026-12-09).
 
 Asked for on 2026-12-08: "I would like to get as much out of code and into state as seed data as we can. Things like
@@ -250,7 +250,7 @@ packs exercise the path that paid packs will use.
 
 ## As built: pack terms and the library moves
 Built 2026-12-08: `terms` on bundles, the screen patterns and composed components out of code into the library, and
-packs for the library, themes and shapes orgs. Defaults taken without the owner (noted here, to revisit):
+packs for the library, themes and universal orgs. Defaults taken without the owner (noted here, to revisit):
 - **Terms shape.** `{ licence: 'free' | 'sale' | 'lease', credit?, price? }`; a price is `{ amount, currency, period? }`
   with the amount a positive integer in the currency's minor unit, the currency ISO 4217, and a month or year period for
   a lease only. A free pack has no price. A licence or price change is a minor release, a credit change alone a patch.

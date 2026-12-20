@@ -1,13 +1,17 @@
-# The shapes org: diagram shapes by notation, industry and work type
+# The universal org: diagram shapes by notation, industry and work type
 
 Status: built (2026-12-08).
 
+The shapes and the scene parts are one org, the universal org (owner 6), since 2026-12-20 (owner: "these universal
+components and shapes, those go in the universal org"; `components-view.md`). Its seed is two folders read as one:
+stateui-2d's `seed/` (the shapes) and statenet's `seed/6` (the scene parts).
+
 Asked for on 2026-12-08: "What do you think about separating 2D into it's own repo. We can include a whole library of
 shapes, beyond the primitives. We can look through all of the diagram specs and create a catalog of shapes with
-industries and work types. This continues the state data narrative." Then, after theme facets: "Now the shapes org".
+industries and work types. This continues the state data narrative." Then, after theme facets: "Now the universal org".
 
 ## Design
-The shapes org is a new public seed owner, 6 (`SEED_OWNERS.shapes`, address name `shapes`), beside the library (4) and
+The universal org is a new public seed owner, 6 (`SEED_OWNERS.shapes`, address name `shapes`), beside the library (4) and
 the theme org (5). It holds data only: no new code repo. A separate 2D library (connectors, routing, automatic layout)
 comes later, when there is code to put in it.
 
@@ -45,7 +49,7 @@ Every shape has the same structure, so an agent places any shape the same way:
 
 ### The catalog
 Shapes are grouped by notation. A notation's shapes are named `universal.<notation>.<name>`
-(`shapes.component.universal.bpmn.userTask`). Each notation declares the industries and work types it serves; the
+(`universal.component.universal.bpmn.userTask`). Each notation declares the industries and work types it serves; the
 build writes these into every shape's purposes and the notation's bundle, so a search such as "a pump for a process
 diagram" or "shapes for a seating plan" finds them.
 
@@ -83,7 +87,7 @@ validated on every build and kept in the seed; with `--sheets <dir>` it saves `u
 dark, for review.
 
 ### Tools and pages
-- `ui_parts_search` with `library: true` searches the shapes org beside the library and the theme org; the take links
+- `ui_parts_search` with `library: true` searches the universal org beside the library and the theme org; the take links
   or copies a shape as for any component.
 - The guide topic `drawing-shapes` gives the placement rules: centre, `scale`, label, connectors, anchors and arrangement. The
   `drawing` topic was at its size cap, so it is a topic of its own.

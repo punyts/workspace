@@ -8,7 +8,7 @@ chose to raise the limit (owner, 2026-12-13).
 
 ## Design
 
-One app of the shapes org, `shape-showcase-board` ("Shapes"), replaces the eight showcase apps. Its name keeps the
+One app of the universal org, `shape-showcase-board` ("Shapes"), replaces the eight showcase apps. Its name keeps the
 `shape-showcase-` prefix, so statenet's `shapeStarters()` still finds it and its themes.
 
 **The board** (home screen). A `viewport` fills the screen (`grid: true`, zoom 0.05 to 4), as the editor's Statenet
