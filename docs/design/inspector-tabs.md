@@ -5,7 +5,8 @@ Status: built (2026-12-19).
 Asked for on 2026-12-19: "Ok, so each of our base components has a set of state values in a state file. Those are the
 levers that we should show in inspector. Those state values also expose event values, so those should go in the event.
 Components also have a way to override the theme style, so put that in a style tab". Asked which event values: "Values
-each event writes". Asked about the old State tab (the `$.data` tree): "Rename it Data".
+each event writes". Asked about the old State tab (the `$.data` tree): "Rename it Data". Asked later what the tab is for, and offered
+to narrow it to the selected part: "Yes, narrow it".
 
 ## Design
 
@@ -16,7 +17,7 @@ The inspector has four tabs, each drawn by StateUI from what the browser already
 | Properties | the node's settings: Text, Settings, Options, Look, Motion, Wording | a property inspector, `show: properties` |
 | Style | the component's tokens, each left to the theme or set for this node | a property inspector, `show: style` |
 | Events | the values the node's events write, then what each event does | a property inspector, `show: events`, then the events section |
-| Data | `$.data` as a tree, what uses a path, the changes as they happen | as before, renamed from State |
+| Data | the selected part's links to `$.data`: Show data, then each linked property with its path, the path's value and what reads and writes it | the editor's `partData` list, written by `inspect.ts` |
 
 ### The values events write: `writtenOn`
 
@@ -51,6 +52,8 @@ says so.
 
 ## As built
 
+- The Data tab: `dataTab` in magnetic's `editor.mjs` (the `inspector-link` model, the `partData` list),
+  `showPartData` in statenet's `inspect.ts` (from the bindings and logic, refreshed on a change of state).
 - stateui-app: `src/core/shape/table.ts` and `types.ts` (`writtenOn`, its checks), `document/inspectorGroups.ts`
   (`values` for written-on properties, `style`), `document/styleSection.ts` (`styleLines`, `withStyle`),
   `document/reads.ts` (the component's `tokens` in the editor library). Tests: `src/core/document/styleSection.test.ts`,
@@ -68,3 +71,5 @@ says so.
 
 - The Events tab holds the values each event writes (owner, 2026-12-19: "Values each event writes").
 - The State tab is renamed Data (owner, 2026-12-19: "Rename it Data").
+- The Data tab shows only the selected part's data; the tree of the whole state, the path detail and the Changes feed
+  are gone (owner, 2026-12-19: "Yes, narrow it").

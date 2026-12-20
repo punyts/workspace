@@ -345,7 +345,6 @@ test.describe('An app built by hand', () => {
         // Act: When pressed › Add… › Go to a screen, Screen: About
         await choice('Add…').selectOption({ label: 'Go to a screen' });
         await goTo.selectOption({ label: 'Go to About' });
-        await expect(inspector().getByRole('button', { name: 'Undo: Go to a screen', exact: true })).toBeVisible();
 
         // Assert: used, the app shows About when the button is pressed, once the live app has the write
         await expect.poll(liveGoesToAbout).toBe(true);
@@ -364,7 +363,6 @@ test.describe('An app built by hand', () => {
         await expect(goTo).toHaveValue('about');
         await remove().click();
         await expect(goTo).toHaveCount(0);
-        await expect(inspector().getByRole('button', { name: 'Undo: Remove', exact: true })).toBeVisible();
 
         // Assert: the press now stays on Home once the live app rendered the document without the action
         await expect.poll(liveGoesToAbout).toBe(false);
@@ -373,15 +371,12 @@ test.describe('An app built by hand', () => {
         await expect(heading).toBeVisible();
         await expect(about).toBeHidden();
 
-        // Undo brings the action back, and it is removed again: the button is left as the next steps find it
+        // Undo (Ctrl+Z) brings the action back, and it is removed again: the button is left as the next steps find it
         await select(button);
-        await inspector().getByRole('button', { name: 'Undo: Remove', exact: true }).click();
+        await editor.stepHistory('undo');
         await expect(goTo).toHaveValue('about');
-        await expect(inspector().getByRole('button', { name: 'Undo: Go to a screen', exact: true })).toBeVisible();
-        await expect(inspector().getByRole('button', { name: 'Redo: Remove', exact: true })).toBeVisible();
         await remove().click();
         await expect(goTo).toHaveCount(0);
-        await expect(inspector().getByRole('button', { name: /^Redo/ })).toBeHidden();
         await expect(heading).toBeVisible();
     });
 
@@ -516,7 +511,6 @@ test.describe('An app built by hand', () => {
         await expect(editor.app.getByText('Emma', { exact: true })).toBeVisible();
         await expect(editor.app.getByText('No books yet')).toHaveCount(0);
         await expect(choice('Each row shows').locator('option:checked')).toHaveText('title');
-        await expect(inspector().getByRole('button', { name: 'Undo: Shows', exact: true })).toBeVisible();
 
         // Act: a field under the list, its Value linked to the title of the row chosen in it
         await place('textField', list);
@@ -529,10 +523,9 @@ test.describe('An app built by hand', () => {
         await from.selectOption(selectedIn as string);
         await choice('Field').selectOption({ label: 'title' });
 
-        // Assert: the linked line, empty until a row is chosen, and one step to take back
+        // Assert: the linked line, empty until a row is chosen
         await expect(inspector().getByText(/^Value: Selected in .+ › title$/)).toBeVisible();
         await expect(inspector().getByText('Empty until a row is chosen', { exact: true })).toBeVisible();
-        await expect(inspector().getByRole('button', { name: 'Undo: Link Value to state', exact: true })).toBeVisible();
         await expect(picked).toHaveValue('');
         // The same write named the list and made it select one row, and the live app has both
         await expect

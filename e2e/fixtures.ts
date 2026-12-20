@@ -259,6 +259,15 @@ export class EditorPage {
         await expect(this.request).toBeVisible();
         await expect(this.page.locator('body')).not.toHaveAttribute('data-status', 'loading');
     }
+    /** Undo (Ctrl+Z) or Redo (Ctrl+Shift+Z) of the last document write, with no field holding the focus: the editor has no buttons for them */
+    async stepHistory(which: 'undo' | 'redo'): Promise<void> {
+        await this.page.evaluate(() => {
+            let focused = document.activeElement;
+            while (focused?.shadowRoot?.activeElement) focused = focused.shadowRoot.activeElement;
+            if (focused instanceof HTMLElement) focused.blur();
+        });
+        await this.page.keyboard.press(which === 'undo' ? 'ControlOrMeta+z' : 'ControlOrMeta+Shift+z');
+    }
     button(name: string | RegExp): Locator {
         return this.editor.getByRole('button', { name, exact: typeof name === 'string' });
     }

@@ -73,7 +73,6 @@ test.describe('The inspector', () => {
         await writeElsewhere(page, [{ op: 'set', path: `${one}.@id`, value: 'first' }, { op: 'set', path: `${two}.<-hidden`, value: '#first.hidden' }]);
         await select(page, 'One');
         await expect(panel().getByText('Named first, used in 1 places', { exact: true })).toBeVisible();
-        await expect(panel().getByRole('button', { name: /^Undo/ })).toBeHidden();
 
         // Act and Assert: a name with a space, then one another part has, are said in words and nothing is written
         await panel().getByRole('button', { name: 'Rename', exact: true }).click();
@@ -97,12 +96,11 @@ test.describe('The inspector', () => {
         expect((await settingsOf(page, one))['@id']).toBe('opening');
         expect((await settingsOf(page, two))['<-hidden']).toBe('#opening.hidden');
 
-        // Undo takes both back, and is then gone
-        await panel().getByRole('button', { name: 'Undo: Rename', exact: true }).click();
+        // Undo (Ctrl+Z) takes both back
+        await editor.stepHistory('undo');
         await expect(panel().getByText('Named first, used in 1 places', { exact: true })).toBeVisible();
         expect((await settingsOf(page, one))['@id']).toBe('first');
         expect((await settingsOf(page, two))['<-hidden']).toBe('#first.hidden');
-        await expect(panel().getByRole('button', { name: /^Undo/ })).toBeHidden();
 
         // The place that uses the name selects its part
         await panel().getByRole('button', { name: 'text · Two', exact: true }).click();
@@ -219,18 +217,18 @@ test.describe('The inspector', () => {
         await expect(panel().getByText('Named first', { exact: true })).toBeVisible();
         expect((await settingsOf(page, one))['@id']).toBe('first');
 
-        // A rename can be undone until the page writes something else: a property changed drops the step
+        // A rename can be undone until the page writes something else: a property changed drops the step, so Ctrl+Z
+        // leaves the name
         await panel().getByRole('button', { name: 'Rename', exact: true }).click();
         const name = panel().getByRole('textbox', { name: 'Rename', exact: true });
         await name.fill('second');
         await name.press('Enter');
         await panel().getByRole('button', { name: 'Save', exact: true }).click();
-        await expect(panel().getByRole('button', { name: 'Undo: Rename', exact: true })).toBeVisible();
         const text = panel().getByRole('textbox', { name: 'Text', exact: true });
         await text.fill('Uno');
         await text.press('Enter');
         await expect(editor.app.getByText('Uno', { exact: true })).toBeVisible();
-        await expect(panel().getByRole('button', { name: /^Undo/ })).toBeHidden();
+        await editor.stepHistory('undo');
         await expect(panel().getByText('Named second', { exact: true })).toBeVisible();
 
         // A rule that names the part: the unit is listed, and Rename says why it is off
@@ -301,11 +299,10 @@ test.describe('The inspector', () => {
         await expect(choice('Add…')).toHaveValue('_unset');
         await expect(panel().getByRole('button', { name: 'Remove action 1 of When pressed', exact: true })).toBeVisible();
 
-        // Undo takes the action back, and is then gone; the action is added again
-        await panel().getByRole('button', { name: 'Undo: Go to a screen', exact: true }).click();
+        // Undo (Ctrl+Z) takes the action back; the action is added again
+        await editor.stepHistory('undo');
         await expect.poll(() => onOf(page, go)).toBeUndefined();
         await expect(anyGoTo()).toHaveCount(0);
-        await expect(panel().getByRole('button', { name: /^Undo/ })).toBeHidden();
         await choice('Add…').selectOption({ label: 'Go to a screen' });
         await goTo().selectOption({ label: 'Go to About' });
         await expect.poll(() => onOf(page, go)).toEqual({ press: { command: 'navigate', target: 'about' } });
@@ -348,7 +345,7 @@ test.describe('The inspector', () => {
         await expect(anyGoTo()).toHaveCount(0);
 
         // Undo brings it back where it was
-        await panel().getByRole('button', { name: 'Undo: Remove', exact: true }).click();
+        await editor.stepHistory('undo');
         await expect.poll(() => onOf(page, go)).toEqual({ press: [{ command: 'navigate', target: 'home' }, hide] });
         await expect(goTo()).toHaveValue('home');
 
@@ -514,7 +511,6 @@ test.describe('The inspector', () => {
         // Act: Go to a screen › About, then the app is used and the button pressed
         await choice('Add…').selectOption({ label: 'Go to a screen' });
         await goTo().selectOption({ label: 'Go to About' });
-        await expect(panel().getByRole('button', { name: 'Undo: Go to a screen', exact: true })).toBeVisible();
         await expect(editor.app.getByText('About here', { exact: true })).toHaveCount(0);
         // The live app follows the write through its sync: the press is made once the document it rendered has it
         await rendered(page, '"command":"navigate","target":"about"');
@@ -823,7 +819,6 @@ test.describe('The inspector', () => {
         // Assert: the linked line says where the text reads from and that it is not translated; the app shows the name
         await expect(panel().getByText('Text: Name › Value', { exact: true })).toBeVisible();
         await expect(panel().getByText('A linked text is not translated', { exact: true })).toBeVisible();
-        await expect(panel().getByRole('button', { name: 'Undo: Link Text to state', exact: true })).toBeVisible();
         expect(await settingsOf(page, echo)).toEqual({ component: 'text', '<-_text': '#name.value' });
         await expect(editor.app.getByText('Ada', { exact: true })).toBeVisible();
 
@@ -866,7 +861,7 @@ test.describe('The inspector', () => {
         await expect(choice('Field')).toBeFocused();
         await choice('Field').selectOption({ label: 'Name › Value' });
         await expect(panel().getByText('Text: Name › Value', { exact: true })).toBeVisible();
-        await panel().getByRole('button', { name: 'Undo: Link Text to state', exact: true }).click();
+        await editor.stepHistory('undo');
         await expect(panel().getByRole('textbox', { name: 'Text', exact: true })).toHaveValue('Echo');
         expect(await settingsOf(page, echo)).toEqual({ component: 'text', _text: 'Echo' });
 
@@ -901,14 +896,13 @@ test.describe('The inspector', () => {
         await choice('Field').selectOption({ label: 'Name › Value' });
         await expect(panel().getByText('Text: Name › Value', { exact: true })).toBeVisible();
         await expect.poll(germanOf).toBeUndefined();
-        await panel().getByRole('button', { name: 'Undo: Link Text to state', exact: true }).click();
+        await editor.stepHistory('undo');
 
         // Assert: the text is its own again, with its German translation back
         await expect(panel().getByRole('textbox', { name: 'Text', exact: true })).toHaveValue('Echo');
         await expect.poll(germanOf).toBe('Widerhall');
         expect(await settingsOf(page, echo)).toEqual({ component: 'text', _text: 'Echo' });
         await expect(panel().getByRole('textbox', { name: 'Text in German', exact: true })).toHaveValue('Widerhall');
-        await expect(panel().getByRole('button', { name: 'Redo: Link Text to state', exact: true })).toBeVisible();
     });
 
     test('a property nothing in an app without data fits is told so, and Open Statenet shows the Statenet view', async ({ page }) => {
@@ -986,12 +980,12 @@ test.describe('The inspector', () => {
         await expect(editor.app.getByText('Deux', { exact: true })).toBeVisible();
     });
 
-    test("Delete in the inspector removes the part from the app", async ({ page }) => {
+    test("the Delete key removes the selected part from the app", async ({ page }) => {
         // Arrange
         await select(page, 'One');
 
         // Act
-        await editor.editor.getByRole('tabpanel').getByRole('button', { name: 'Delete' }).click();
+        await page.keyboard.press('Delete');
 
         // Assert: gone, the other part kept, nothing selected
         await expect(editor.app.getByText('One', { exact: true })).toHaveCount(0);
@@ -1026,43 +1020,6 @@ test.describe('The inspector', () => {
         await expect.poll(async () => (await yOf('Two')) - (await yOf('One'))).toBeGreaterThan(0);
     });
 
-    test('Add to chat puts the part in what the next request is about, and Clear empties it', async ({ page }) => {
-        // Arrange
-        await select(page, 'One');
-        const about = editor.editor.getByText('About:', { exact: true });
-        await expect(about).toBeHidden();
-
-        // Act
-        await editor.editor.getByRole('tabpanel').getByRole('button', { name: 'Add to chat' }).click();
-
-        // Assert: said, and listed above the request
-        await expect(editor.editor.getByText('Added to the chat: the agent sees it with your next request')).toBeVisible();
-        await expect(about).toBeVisible();
-        await editor.button('Close the inspector').click();
-        await editor.button('Clear').click();
-        await expect(about).toBeHidden();
-    });
-
-    test('a part added to the chat goes with the next request, and the list empties after', async ({ page }) => {
-        // Arrange
-        await select(page, 'Two');
-        await editor.editor.getByRole('tabpanel').getByRole('button', { name: 'Add to chat' }).click();
-        const about = editor.editor.getByText('About:', { exact: true });
-        await expect(about).toBeVisible();
-        const sent = page.waitForRequest((request) => request.url().endsWith('/turns') && request.method() === 'POST');
-
-        // Act
-        await editor.button('Close the inspector').click();
-        await editor.button('Show the chat').click();
-        await editor.ask('About two');
-
-        // Assert
-        const body = (await sent).postDataJSON() as { focus?: string[] };
-        expect(body.focus).toHaveLength(1);
-        expect(body.focus?.[0]).toContain('home');
-        await expect(about).toBeHidden();
-    });
-
     test('Escape lets go of the selection, and the inspector says how to select', async ({ page }) => {
         // Arrange
         await select(page, 'One');
@@ -1094,7 +1051,7 @@ test.describe('The inspector', () => {
         await expect(editor.editor.getByText('Press S, then click a part of the app to see its properties.')).toBeVisible();
     });
 
-    test('three Undos take three changes back, the line saying each next one, and Redo and Ctrl+Shift+Z make them again', async ({ page }) => {
+    test('three Ctrl+Zs take three changes back, and Ctrl+Shift+Z makes them again', async ({ page }) => {
         // Arrange: a button given Go to a screen, then an Undo action, then its first action removed
         const go = `${await withAbout(page, { go: { component: 'button', _title: 'Go' } })}.children.go`;
         await selectPart(page, editor.app.getByRole('button', { name: 'Go', exact: true }));
@@ -1106,43 +1063,27 @@ test.describe('The inspector', () => {
         await expect.poll(() => onOf(page, go)).toEqual(both);
         await panel().getByRole('button', { name: 'Remove action 1 of When pressed', exact: true }).click();
         await expect.poll(async () => JSON.stringify(await onOf(page, go))).not.toContain('navigate');
-        const undo = panel().getByRole('button', { name: /^Undo:/ });
-        const redo = panel().getByRole('button', { name: /^Redo:/ });
-        await expect(undo).toHaveAccessibleName('Undo: Remove');
-        await expect(redo).toBeHidden();
 
-        // Act and Assert: the first Undo brings the action back, and Redo says it would remove it again
-        await undo.click();
+        // Act and Assert: the first Ctrl+Z brings the action back, the second takes the Undo action away, the third the first action
+        await editor.stepHistory('undo');
         await expect.poll(() => onOf(page, go)).toEqual(both);
-        await expect(undo).toHaveAccessibleName('Undo: Undo');
-        await expect(redo).toHaveAccessibleName('Redo: Remove');
-
-        // Ctrl+Z, with the focus on a button and not in a text field, is the second
-        await page.keyboard.press('ControlOrMeta+z');
+        await editor.stepHistory('undo');
         await expect.poll(() => onOf(page, go)).toEqual({ press: { command: 'navigate', target: 'about' } });
-        await expect(undo).toHaveAccessibleName('Undo: Go to a screen');
-        await expect(redo).toHaveAccessibleName('Redo: Undo');
-
-        // The third leaves nothing to undo
-        await undo.click();
+        await editor.stepHistory('undo');
         await expect.poll(() => onOf(page, go)).toBeUndefined();
-        await expect(undo).toBeHidden();
-        await expect(redo).toHaveAccessibleName('Redo: Go to a screen');
 
-        // Act and Assert: Redo, then Ctrl+Shift+Z, make the first two again
-        await redo.click();
+        // Act and Assert: Ctrl+Shift+Z makes the first two again
+        await editor.stepHistory('redo');
         await expect.poll(() => onOf(page, go)).toEqual({ press: { command: 'navigate', target: 'about' } });
-        await expect(undo).toHaveAccessibleName('Undo: Go to a screen');
-        await expect(redo).toHaveAccessibleName('Redo: Undo');
-        await page.keyboard.press('ControlOrMeta+Shift+z');
+        await editor.stepHistory('redo');
         await expect.poll(() => onOf(page, go)).toEqual(both);
-        await expect(redo).toHaveAccessibleName('Redo: Remove');
 
-        // A write Undo cannot take back (a property typed) empties both
+        // A write Undo cannot take back (a property typed) empties both: Ctrl+Z then changes nothing
         await panel().getByRole('textbox', { name: 'Title', exact: true }).fill('Away');
         await expect.poll(async () => (await settingsOf(page, go))['_title']).toBe('Away');
-        await expect(undo).toBeHidden();
-        await expect(redo).toBeHidden();
+        await editor.stepHistory('undo');
+        await page.waitForTimeout(500);
+        expect(await onOf(page, go)).toEqual(both);
     });
 });
 
@@ -1206,7 +1147,6 @@ test.describe("The inspector's Data section", () => {
         // Assert: the column shows in the app, with a title made from its field
         await expect(editor.app.getByText('Origin', { exact: true })).toBeVisible();
         await expect(editor.app.getByText('China', { exact: true })).toBeVisible();
-        await expect(panel().getByRole('button', { name: 'Undo: Column origin', exact: true })).toBeVisible();
 
         // Act: retitled
         const title = panel().getByRole('textbox', { name: 'Title of origin', exact: true });
@@ -1239,10 +1179,9 @@ test.describe("The inspector's Data section", () => {
         // Act
         await panel().getByRole('button', { name: 'Edit the row', exact: true }).click();
 
-        // Assert: the row template is the selection, named Row in the breadcrumb, and has no Delete
+        // Assert: the row template is the selection, named Row in the breadcrumb
         const crumbs = panel().getByRole('navigation', { name: 'Breadcrumb' }).getByRole('listitem');
         await expect(crumbs.last()).toHaveText('Row');
-        await expect(panel().getByRole('button', { name: 'Delete' })).toBeHidden();
         await expect(panel().getByRole('button', { name: 'Link Title to state', exact: true })).toHaveCount(0);
         await expect(panel().getByText('Title: This row › name', { exact: true })).toBeVisible();
     });
@@ -1273,7 +1212,7 @@ test.describe("The inspector's Data section", () => {
         await expect.poll(async () => Object.keys((await settingsOf(page, prices))['columns'] as object)).toEqual(['name']);
 
         // Act: Undo
-        await panel().getByRole('button', { name: 'Undo: Column price', exact: true }).click();
+        await editor.stepHistory('undo');
 
         // Assert: the column is first again, as it was
         await expect(editor.app.getByText('Price', { exact: true })).toBeVisible();

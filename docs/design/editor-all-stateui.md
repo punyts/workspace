@@ -173,9 +173,9 @@ runs its tools:
      script's zone layer until stage 6.
      Undo: the write effects keep the history (stateui-app's `LogicRevision` `history` and `step`): a request's
      `undo` field (`{ what, back }`, each write back an effect and its request) is not sent and makes the write a
-     step of `$.data.writes.history` (`{ undo, redo, replayed }`, at most 20 steps). The Undo and Redo buttons
-     write `undo` or `redo` at `history.run`, which replays the step's writes; their titles and whether they show
-     come from the `historyView` compute. A refused write, a write without a step or another revision empties both
+     step of `$.data.writes.history` (`{ undo, redo, replayed }`, at most 20 steps). Writing `undo` or `redo` at
+     `history.run` replays the step's writes; the inspector has no Undo and Redo buttons (owner, 2026-12-19: "Let's
+     remove the undo/redo buttons here"), only the keys. A refused write, a write without a step or another revision empties both
      stacks. Setting writes, translations, logic units, placing (the page names the new node, so the step removes it)
      and moving (the step moves the part back before its old next sibling, with its old placement) are steps. The
      keys stay in the page script until stage 6, because the focus moves between the editor's app and the board's:
@@ -183,8 +183,7 @@ runs its tools:
      Escape are unchanged.
      As built: stateui-app `src/core/logic/effects.ts`, `types.ts` and `read.ts` (tests in `request.test.ts`);
      stateui-2d `src/drawing/svgRenderer.ts` and `canvasRenderer.ts` (`drop`); stateui-components
-     `src/shared/embed/drops.ts` (tests in `drops.test.ts`), `embedded-app`, the card's drag and
-     `propertyInspector`'s `historyView`; magnetic `scripts/system/editor/screens.mjs` and `editor.mjs`; statenet
+     `src/shared/embed/drops.ts` (tests in `drops.test.ts`), `embedded-app` and the card's drag; magnetic `scripts/system/editor/screens.mjs` and `editor.mjs`; statenet
      `src/edge/http/inspect.ts` (`commitDrop`, `freeKey`, `moveBack`, `historyChanged`), `history.ts`
      (`effectWrite`, `undoOf`; tests in `history.test.ts`), `screens.ts`, `views.ts` and `shell.ts`
      (`stepHistory`). The inspector's own layer, shield, overlay and the loop that followed the card are gone.

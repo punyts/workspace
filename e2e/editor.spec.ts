@@ -130,7 +130,6 @@ test.describe('The editor', () => {
         if (box !== null) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
         await expect(page.locator('.inspect-layer .overlay .box.selected')).toBeVisible();
         const panel = editor.editor.getByRole('tabpanel');
-        for (const name of ['Add to chat', 'Delete']) await expect(panel.getByRole('button', { name })).toBeVisible();
         // The Text property, changed by hand, changes the app
         const field = panel.getByRole('textbox', { name: 'Text', exact: true });
         await expect(field).toHaveValue("Select me");

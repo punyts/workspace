@@ -425,7 +425,7 @@ model (`magnetic-editor-<namespace>`, `magnetic-editor-screens-panel`) and a bin
 | `connectionsPanel` | what it says of the workspace's connections |
 | `sharedPanel` | what it says of the datasets shared with the workspace |
 
-The lists (`messages`, `calls`, `links`, `components`, `screens`, `connections`, `shared`, `paths`, `feed`) are
+The lists (`messages`, `calls`, `links`, `components`, `screens`, `connections`, `shared`, `partData`) are
 datasets beside them. A field's name is in one namespace only, so the page script still names a field alone:
 `EDITOR_FIELDS` maps each name to its data path (`status` to `$.data.chat.status`), is made from the models, throws on
 a name in two namespaces, and is `FIELDS` in `/assets/shell.js` (`src/http/shell.ts`, `ed`), where a name the editor
