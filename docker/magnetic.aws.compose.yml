@@ -25,15 +25,15 @@ services:
     volumes: *database-ca
   magnetic-1:
     logging: *logging
-    mem_limit: 5g
-    memswap_limit: 5g
+    mem_limit: 1536m
+    memswap_limit: 1536m
     volumes:
       - models:/models
       - ./rds-ca.pem:/etc/magnetic/rds-ca.pem:ro
   magnetic-2:
     logging: *logging
-    mem_limit: 5g
-    memswap_limit: 5g
+    mem_limit: 1536m
+    memswap_limit: 1536m
     volumes:
       - models:/models
       - ./rds-ca.pem:/etc/magnetic/rds-ca.pem:ro
