@@ -72,7 +72,7 @@ test.describe('Your apps, the profile and the apps', () => {
         await expect(home.card(name)).toContainText(/Changed /);
     });
 
-    test("the Usage tab shows a newcomer's allowance, today's use and the ring", async ({ page }, info) => {
+    test("the Usage tab shows a newcomer's agent use, today's use and the ring", async ({ page }, info) => {
         await signInNew(page, info, 'counter');
         const home = new HomePage(page);
         await home.goto();

@@ -102,10 +102,10 @@ These pieces are new:
 ### A workspace is the owner
 - Today `ownerId` is the user id. Now the owner is a **workspace**, and every row of workspace data carries its
   `workspace_id`.
-- An org has one workspace. Every user also has a personal workspace, whose id is their user id, so existing
+- An org has one workspace. Every user also has their own workspace, whose id is their user id, so existing
   instance keys (`instances.<persona>.<ownerId>.<appId>`), personas and links move over unchanged. People try things
-  there privately, then move an app into the org when it is ready. An org can turn personal workspaces off for its
-  members (policy `personalWorkspaces`, on by default).
+  there privately, then move an app into the org when it is ready. No org can turn a person's own workspace off
+  (owner, 2026-12-20).
 - App URLs stay `/apps/<appId>` and `/edit/<appId>`. App ids are UUIDs and unique across workspaces, and
   `app_directory` maps each to its workspace, so a route finds the workspace first and then asks `AppAccess`. A link
   or bookmark keeps working after the app moves.
@@ -184,14 +184,14 @@ Each app has an **access list** of entries: a member or a group, with one **app 
 - A new section of the inspector lists the instances of an app (who uses it, last used), for people with `manage`.
 
 ### Moving an app into an org
-- From the editor or Your apps, **Move to <org>** moves an app from a person's personal workspace into an org's
+- From the editor or Your apps, **Move to <org>** moves an app from a person's own workspace into an org's
   workspace. The person needs to own the app, and to be a `builder` or above in the org. It is a move, not a copy:
   afterwards the app exists only in the org.
 - What moves with it, in one database transaction (both workspaces are in the same database, so nothing is left
   half done):
   - the app part, with its id, so its URLs and links keep working;
   - the parts it reaches (themes, logic, models, datasets, components, patterns). A part that no other app in the
-    personal workspace uses moves. One that another personal app also uses is copied, so that app keeps working;
+    own workspace uses moves. One that another app of that workspace also uses is copied, so that app keeps working;
   - its instances: the owner's own instance becomes their instance under their user id, and the
     instances of people who opened its `use` links move as they are;
   - person records, shared dataset records, the preview error log, the chat, and
@@ -222,11 +222,12 @@ Each app has an **access list** of entries: a member or a group, with one **app 
   instance, and every sign-in, as `audit_event` rows: who, what, which org and app, when, from which address. Admins
   read and export it from the org settings. App data changes are not audited row by row (that is the apps' own
   business), only the definition.
-- **Policies** per org, in `org_policy`: `personalWorkspaces` (on by default), `externalLinks` (off), `autoJoin` (off),
+- **Policies** per org, in `org_policy`: `externalLinks` (off), `autoJoin` (off),
   `requireSso` (off), `agentModels` (which models the org's people may pick), `retentionDays` for removed members'
   data and for chats (unset: kept).
-- **Budgets.** Each person keeps a daily budget. An org has a monthly budget, which every turn in its workspace spends,
-  and the server's monthly cap stays above all of them. Admins see spend by person and app.
+- **Budgets** ([agent-use.md](agent-use.md)). An org has a monthly budget, which every turn in its workspace spends;
+  without one its apps get no agent. The daily limit per person and the server's monthly cap hold org turns. A turn in
+  a person's own app runs on what they bought or were given. Admins see spend by person and app.
 - **Export and deletion.** An owner can export the org (apps, datasets, members, audit log) as JSON, and delete the org,
   which removes every row of its workspace.
 
@@ -310,7 +311,7 @@ Magnetic tables:
 | `org_group` | `id`, `org_id`, `name` | Unique (`org_id`, `name`) |
 | `org_group_member` | `group_id`, `user_id` | |
 | `org_invite` | `id`, `org_id`, `email`, `role`, `groups` uuid[], `token_hash`, `created_by`, `expires_at`, `accepted_at` | |
-| `workspace` | `id`, `kind` (`personal`, `org`), `user_id` unique null, `org_id` unique null, `created_at` | Check: exactly one of `user_id`, `org_id`; a personal workspace's `id` = `user_id` |
+| `workspace` | `id`, `kind` (`own`, `org`), `user_id` unique null, `org_id` unique null, `created_at` | Check: exactly one of `user_id`, `org_id`; an own workspace's `id` = `user_id` |
 | `app_access` | `workspace_id`, `app_id`, `principal_kind` (`user`, `group`), `principal_id`, `permission`, `granted_by`, `granted_at` | PK (`workspace_id`, `app_id`, `principal_kind`, `principal_id`) |
 | `app_setting` | `workspace_id`, `app_id`, `open_to_org`, `created_by` | |
 | `app_directory` | `app_id` PK, `workspace_id`, `moved_at` null | Which workspace an app lives in, for routes and links |
@@ -323,7 +324,7 @@ Magnetic tables:
 ## Moving the data
 - `magnetic import --data-dir <dir>` is run once, against the new database. It reads a file data folder and writes
   every row: users and identities, live sessions, grants and their members, spend as one `agent_request` per user and
-  day, and each user's personal workspace (parts, instances, persona datasets, file metadata and bytes, error logs,
+  day, and each user's own workspace (parts, instances, persona datasets, file metadata and bytes, error logs,
   chats).
 - It is idempotent per workspace: a workspace already in the database is skipped unless `--replace`.
 - It queues the embeddings rather than making them, so the import is quick and the worker catches up.
@@ -375,8 +376,8 @@ P5 can run beside P3 and P4. P6 and P7 can run beside each other.
     a shared dataset live.
   - Removing a member closes their open views of the org's apps.
   - An invite opens only for the invited verified email, once, before it expires.
-  - Moving an app into the org keeps its id, URLs, instances, data, files and chat; leaves a part another personal app
-    uses working there as a copy; leaves nothing in the personal workspace when it fails halfway; and refuses a person
+  - Moving an app into the org keeps its id, URLs, instances, data, files and chat; leaves a part another app of the own
+    workspace uses working there as a copy; leaves nothing in the own workspace when it fails halfway; and refuses a person
     who is not a `builder` in the org.
 - **P4:**
   - With `requireSso`, a person at the org's domain cannot sign in any other way.
@@ -398,7 +399,7 @@ P5 can run beside P3 and P4. P6 and P7 can run beside each other.
   - A record edit re-embeds only that record and field.
 
 ## Settled
-- Personal workspaces: on by default, and an org can turn them off.
+- Own workspaces: on by default, and an org can turn them off.
 - Bringing an app into an org: a move, with its instances, data, files and chat.
 - Embeddings: the local CPU model, in development and in hosting.
 - Key order: StateUI's JSON is stored as `json`, and record order as `position`.
@@ -460,8 +461,7 @@ Built on `feature/postgres` in the workspace, `magnetic` and `stateui-mcp`, and 
 - Sign-in: "Sign in with your work email" (`/signin/sso`) finds the org that verified the domain and starts its
   provider; every org provider returns to `/auth/sso/callback`, and its identities are `org:<orgId>`. An org's provider
   vouches for an email only at that org's verified domains, so it cannot make someone verified elsewhere.
-- Enforced: `externalLinks` when a link is opened and when its view connects; `personalWorkspaces` when making or
-  remixing an app; `agentModels` on turns and in the editor's model list; `monthlyBudget` before and during each turn
+- Enforced: `externalLinks` when a link is opened and when its view connects; `agentModels` on turns and in the editor's model list; `monthlyBudget` before and during each turn
   in the org's apps (`AgentTurns.workspaceRefusal`).
 - The org settings page shows admins the policies, domains, sign-in and this month's spend by person and app, and
   owners the export and deletion. Each is also a JSON route.

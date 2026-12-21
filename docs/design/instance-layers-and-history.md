@@ -196,7 +196,7 @@ gets the value with its snapshot while the authority holds it. Relays carry the 
 - stateui-mcp: `scripts/system/editor/editor.mjs` and `texts.mjs` (the Team defaults switch); the system seed in
   statenet `seed/1`.
 - Tests of team defaults over the edge: magnetic `src/server/teamDefaults.test.ts` (`?defaults=1` runs an org
-  app over the org's defaults only for someone who may edit it; a personal app ignores it; a default the builder
+  app over the org's defaults only for someone who may edit it; an app in a person's own workspace ignores it; a default the builder
   writes reaches a member's `$.defaults` live, read only) and e2e `defaults.spec.ts` (a builder's change in Team
   defaults mode is a member's starting value, and reaches them live).
 
@@ -228,7 +228,7 @@ gets the value with its snapshot while the authority holds it. Relays carry the 
 - **A mount is write whenever its grant gives write.** There is no choice to mount a writable share read only.
   Recommended: add one only when someone asks.
 - **Branches are shared on the Share sheet, with the people of the app's org.** Built as recommended (2026-12-02): a
-  person, a path and a right, and the branches shared now with Revoke. A personal app has no one to choose; sharing
+  person, a path and a right, and the branches shared now with Revoke. An app in a person's own workspace has no one to choose; sharing
   one with a person outside an org is still only `POST /grants`.
 - **The preview and the test run lay no mounts.** The Mounts sheet manages the person's own instance, the one
   `/apps/<id>` runs; the editor's preview stays the test run.

@@ -97,9 +97,9 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
 - `infra/aws/deploy.mjs`: build the image, push it to ECR, and on the instance (through SSM) pull, migrate, and
   `docker compose up -d`. Plain Node, like the workspace scripts.
 - LinkedIn: add `https://magnetic.ai-minion.com/auth/linkedin/callback` to the app's redirect URLs (you).
-- AI spend: the beta's budgets (`magnetic-beta.md`): `EDGE_MONTHLY_BUDGET=500`, no daily limit
-  (`EDGE_DAILY_BUDGET=off`), and $5 once for each of the first 100 people; a monthly limit on the Anthropic key is
-  the backstop (you, in the Anthropic console).
+- AI spend ([agent-use.md](agent-use.md)): org turns stop at `EDGE_MONTHLY_BUDGET=550` a month, with no daily limit
+  (`EDGE_DAILY_BUDGET=off`); the company org has $50 a month; own turns run on what people bought or were given. A
+  monthly limit on the Anthropic key is the backstop (you, in the Anthropic console).
 - Who may sign in: see the decisions.
 - Before the post: a restore drill (restore the latest backup to a new instance and sign in to it), then the post.
 
@@ -182,8 +182,8 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
     users, this is how a change to the baseline migration reaches the host.
   - `deploy.env` is for compose only: the image, the host names and both database URLs. The owner's URL reaches
     `migrate` alone; the servers get `magnetic_app`'s.
-  - `magnetic.env` is the containers': the secret key, LinkedIn, Anthropic, the beta's budgets (org `beta`, $5 once
-    for each of the first 100 people, no daily limit, $500 a month for the server), the admin emails (or else the
+  - `magnetic.env` is the containers': the secret key, LinkedIn, Anthropic, the agent's budgets (no daily limit, $550 a month
+    for org turns, $50 for the company org), the admin emails (or else the
     privacy contact), Stripe when both its parameters are there, who runs the service, and `NODE_EXTRA_CA_CERTS`, so the database connections verify RDS
     (`sslmode=verify-full`).
   - `docker/magnetic.aws.compose.yml` mounts the authority and sends every container's log to CloudWatch `/magnetic`.

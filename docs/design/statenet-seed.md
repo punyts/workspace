@@ -192,7 +192,7 @@ Where the rest landed (5c):
 ### Settings as data
 Magnetic's settings are the system owner's dataset `settings` (`1/data/settings`), model `magnetic-settings`, one
 record `site`: the name (the brand texts' `{brand}`, the titles, the privacy page, who a server invite comes from),
-the beta's places (0 for everyone), the amounts of agent use to buy, the names the beta and company orgs are made with,
+the amounts of agent use to buy, the name the company org is made with,
 and the operator and privacy contact (both set: `/privacy` shows and feedback is mailed there). The system seed fills
 it with defaults (`stateui-mcp/scripts/system/settings.mjs`) and keeps it (`kept.json`), so an admin's changes stay
 across new versions. The edge reads it through statenet's `Settings`: the seed's record until the seed owners are
@@ -413,7 +413,7 @@ the parts' releases, which consumers depend on by range, and make the export rep
   stateui-mcp's data folder in stdio mode). They are not state (docs/design/statenet-media.md).
 - **Moving an app to an org resumes.** Everything is checked first; a pending move is written (`app_move`); the parts
   are copied as one batch under one write token over `<org>/`; one transaction copies the app's streams and moves chats, links and audit
-  and marks the move done; the aggregate moves each instance's namespace after it; the personal app is deleted last.
+  and marks the move done; the aggregate moves each instance's namespace after it; the app in the mover's own workspace is deleted last.
   A move cut short is finished from its row when tried again.
 - **Writes fail loudly.** A part write whose save did not land, or a part another server holds past the wait, throws
   `PartsUnavailableError`, answered as `unavailable`. A rename and `createAll` check each namespace's revision once
@@ -663,14 +663,14 @@ which the owner decided (Decisions).
   `startPgEdge`; `edgeStores.ts`, the workspace tables' stores; `cli.ts`, `options.ts`; `storage/`, `testing/`);
   exports `.` and `./testing`; the bin `magnetic`; `test:browser` with `vitest.browser.config.ts`; the category
   `magnetic.lock`. stateui-pg: `src/search/` (`Search`, `similar`).
-- magnetic: everything under `src/`, the e2e suite, its Playwright, Vitest and TypeScript configs, `beta.dev.env` and
+- magnetic: everything under `src/`, the e2e suite, its Playwright, Vitest and TypeScript configs and
   its CI deleted; the package kept README, CHANGELOG, CLAUDE.md, LICENSE and `brand/` (the server came back
   to it afterwards: docs/design/statenet-server.md).
 - workspace: `e2e/` (the suite, `fixtures.ts`, `server.mjs`, `shards.mjs`, `playwright.config.ts`, its own
   `tsconfig.json` and `package.json`); `.github/workflows/ci.yml`; `docker/Dockerfile` (entry
-  `stateui-pg/dist/serve/cli.js`, magnetic not built), the compose files, `magnetic.local.env`, `beta.dev.env`,
+  `stateui-pg/dist/serve/cli.js`, magnetic not built), the compose files, `magnetic.local.env`,
   `check.mjs` and `session.mjs`; `infra/aws/host-deploy.sh` and `deploy.mjs`; root scripts `edge`, `edge:migrate`,
-  `edge:build`, `edge:dev`, `edge:live`, `edge:beta`, `edge:beta-full`, `e2e`, `e2e:typecheck` (the `magnetic:*`
+  `edge:build`, `edge:dev`, `edge:live`, `e2e`, `e2e:typecheck` (the `magnetic:*`
   scripts gone); `.claude/launch.json`.
 - Environment names changed (the owner sets the hosted values): every server option `MAGNETIC_<X>` is `EDGE_<X>`
   (`EDGE_DATABASE_URL`, `EDGE_SECRET_KEY`, `EDGE_PUBLIC_ORIGIN`, `EDGE_MAIL_FROM`, `EDGE_EMBEDDING`, and the rest:
@@ -701,12 +701,11 @@ which the owner decided (Decisions).
   the shell's title take the name; `adminRoutes.ts` and `AdminApp.ts` serve the Settings tab and `POST
   /admin/settings`. Your apps' tab: `HomeApp.ts` (`keptTab`, `keepTab`, `isTabKey`), `POST /home/tab`
   (kept under the seed's Your apps id, `HOME_APP_ID`).
-- statenet-pg: `Orgs` answers `invitedBy` only for a person; `Beta` reads its places each time.
+- statenet-pg: `Orgs` answers `invitedBy` only for a person.
 - stateui-mcp: `scripts/system/settings.mjs`, `buildSystemSeed.mjs` (the model, the dataset, kept), `admin.mjs` (the
   Settings tab), `home.mjs` (`tabNow`, `tabKept`, the rule `tab` and the request effect to `/home/tab`).
 - stateui-pg: the options `EDGE_OPERATOR`, `EDGE_CONTACT_EMAIL`, `EDGE_TOP_UPS`/`--top-ups` and
-  `EDGE_ALLOWANCE_USERS`/`--allowance-users` removed; the seeded beta takes its places and org name from the seed's
-  settings. Workspace: `host-deploy.sh`, `deploy.mjs` and `beta.dev.env` drop them; `e2e/server.mjs` saves the
+  `EDGE_ALLOWANCE_USERS`/`--allowance-users` removed. Workspace: `host-deploy.sh` and `deploy.mjs` drop them; `e2e/server.mjs` saves the
   operator, the contact and the amounts as settings.
 - Tests: statenet `src/seed.test.ts` (a kept dataset filled only while empty; `kept.json` read, written and refused
   for a part that is not a dataset), `src/edge/settings/Settings.test.ts`, `src/edge/home/HomeApp.test.ts`; stateui-pg

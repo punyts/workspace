@@ -30,6 +30,13 @@ export function uniqueName(info: TestInfo, stem: string): string {
 export async function signIn(context: BrowserContext, user: string): Promise<void> {
     const response = await context.request.post('/signin/dev', { form: { user, next: '/' }, maxRedirects: 0 });
     expect(response.status(), `dev sign-in of ${user}`).toBeLessThan(400);
+    await credit({ user });
+}
+
+/** A person who signed in gets $5.00 of agent use for their own apps, once: no one has any until they buy or are given it */
+async function credit(who: { user: string } | { email: string }): Promise<void> {
+    const response = await fetch(`${CONTROL}/credit`, { method: 'POST', body: JSON.stringify(who) });
+    if (!response.ok) throw new Error(await response.text());
 }
 
 /** Who the mock provider signs in next */
@@ -48,6 +55,7 @@ export async function signInNew(page: Page, info: TestInfo, stem: string): Promi
     await mockPerson({ sub: id, ...person });
     await page.goto('/auth/mock');
     await page.waitForURL((url) => url.pathname === '/');
+    await credit({ email: person.email });
     return person;
 }
 

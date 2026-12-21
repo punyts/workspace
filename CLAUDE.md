@@ -51,6 +51,9 @@ StateUI vocabulary: an **app is its screens** (`$.screens.<name>`, no shell). A 
 **parts** (apps, themes, models, data, logic, components, patterns, personas) are assembled into an app document. A
 **pattern** is a screen tree with slots and params. A **persona** binding holds per-user data; an **instance** is what
 one persona did in an app, laid over its definition. Logic is machines, rules, lookup tables, computes and effects.
+Workspaces (owner, 2026-12-20): a person's **own** workspace (its id is their user id; every person has one) or an
+org's. An org app that only its maker sees is **private**; **org public** opens it to every member. Never say
+"personal" for either: `personal` is a library scope.
 
 ## Rules library code must not break
 - No `eval`/`new Function`; expressions only through `@punyts/expression`. No `innerHTML` for text; `on*` attributes
@@ -83,7 +86,7 @@ one persona did in an app, laid over its definition. Logic is machines, rules, l
   some. `npm test` runs each library's unit tests only; browser suites need
   `node bin/workspace.mjs run test:browser <lib…>` (stateui, state-sync, stateui-app, stateui-2d, stateui-components,
   stateui-3d, statenet-server).
-- `npm run edge:build` (the edge and every library it uses), then `npm run edge` (also `edge:beta`, `edge:live`);
+- `npm run edge:build` (the edge and every library it uses), then `npm run edge` (also `edge:live`);
   `npm run e2e` (the Playwright suite in `e2e/`) and `npm run e2e:typecheck`; `ui:build`, `mcp:build`. Everything runs from `dist/`, so rebuild after a change; tests of a consumer otherwise run
   against the old code.
 - Never pipe test or build output through `tail`/`head`: the exit code becomes the pipe's.
@@ -158,8 +161,8 @@ Nothing is released, so finishing fast beats verifying each step; problems get f
   `docs/design/magnetic-hosting.md`.
 - `node infra/aws/deploy.mjs` (after `aws sso login --profile magnetic`) builds the image from the working tree, so
   uncommitted changes ship; the tag ends in `-dirty` when any repo the image builds has changes.
-  `infra/aws/host-deploy.sh` runs on the host: it writes the env (beta
-  settings included), prunes old images (the disk filled once), pulls and restarts.
+  `infra/aws/host-deploy.sh` runs on the host: it writes the env (the agent's
+  budgets included), prunes old images (the disk filled once), pulls and restarts.
 - Deploys, SSO sign-in, SSM values, Stripe, IAM changes and LinkedIn redirect URIs are the owner's: ask first.
 
 ## Commits

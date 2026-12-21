@@ -32,7 +32,7 @@ one instance, `instances.<owner>.<owner>.<app>`, so nothing told a test run from
 - **The test person.** A test run is the instance of a reserved person, `test-<ownerId>` (`testPersonOf`), so the
   instance key keeps its shape `{ person, ownerId, appId }`. Its namespace is `instances.test-<owner>.<owner>.<app>`,
   its address `<owner>/apps/<appId>.test` (`userStateAddress`, parsed back by `instanceOfAddress`), and it is stored
-  as a person's instance. In a personal workspace the person of real use equals the owner, so the owner's own instance
+  as a person's instance. In an own workspace the person of real use equals the owner, so the owner's own instance
   could not also be the test run: the reserved person separates them.
 - **Shared bindings as copies.** In a test run a shared binding of a dataset with a model is a person binding of that
   model that still names its dataset (`assembleInstance`). Its records start as the dataset's, its writes stay in the

@@ -10,8 +10,7 @@ M7 put Magnetic on the internet. M8 lets a person build an app without the agent
 
 A Playwright suite covers the whole UI, and it grows with each stage.
 
-The beta's agent budget was changed first and is already in: each person gets $5 of agent use once, with no daily
-pace. The server stops at $100 a month in all (`EDGE_USER_ALLOWANCE`, `EDGE_DAILY_BUDGET=off`).
+Who pays for the agent is [agent-use.md](agent-use.md): since 2026-12-20 no one gets agent use for free.
 
 ## Where things stand
 Found by reading the code on 2026-11-15.
@@ -183,12 +182,6 @@ N6 is the largest: about as much work as N2 to N5 together.
   - a `view` link runs no effect.
 
 ## As built
-### The beta's budget (before N1)
-- Each person gets $5 of agent use once: `--user-allowance` / `EDGE_USER_ALLOWANCE`, summed over the whole ledger.
-- `EDGE_DAILY_BUDGET=off` drops the daily pace, and the server stops at $100 a month.
-- When the $5 is spent, the chat says so, and everything else still works.
-- Deployed on 2026-11-15; the live server's log shows "budget $5 per user in all, $100 per month".
-
 ### N1: the Playwright suite
 - **Where it lives:** `magnetic/e2e` and `magnetic/playwright.config.ts`, run with `@playwright/test` 1.61.1.
   `npm run e2e` builds, then runs it.
@@ -198,7 +191,7 @@ N6 is the largest: about as much work as N2 to N5 together.
   - the dev users alice, bob, carol and dan;
   - the mock provider;
   - the scripted agent;
-  - the beta's budget.
+  - $5.00 of agent use given to each person at sign-in (`POST /credit`).
   
   A control port (the page port + 2) sets who the mock provider signs in next, so a test can be a person with a
   verified email, as an invite needs.
@@ -254,8 +247,7 @@ N6 is the largest: about as much work as N2 to N5 together.
   - `search-box.browser.test.ts`: `input` with each letter.
   - The Playwright suite has a "component library" group: 5 tests at two sizes, with the two drag tests skipped on a
     phone. The suite now runs 64 times: 62 pass and 2 are skipped.
-- **Also fixed:** `importFiles.test.ts` expected the old shape of `Budgets.spent`, from before the beta's allowance
-  added `total`.
+- **Also fixed:** `importFiles.test.ts` expected an old shape of `Budgets.spent`.
 
 ### N3: layout and placement
 - **The sections:** the Properties tab now opens with two sections, above the component's own properties so they

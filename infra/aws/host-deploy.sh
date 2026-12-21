@@ -58,17 +58,12 @@ EDGE_LINKEDIN_CLIENT_SECRET='$LINKEDIN_SECRET'
 # invalid_client. The client secret, state and nonce still hold the flow
 EDGE_LINKEDIN_PKCE='false'
 ANTHROPIC_API_KEY='$ANTHROPIC_KEY'
-# The beta (docs/design/magnetic-beta.md): one org, beta, joined through the link on Admin; its first members get
-# $5 of agent use once (as many as the places on Admin, Settings), with no daily pace, and those after are told it is
-# full. The beta org has $500 a month and the company org, geekshake, which holds Magnetic's own pages, $50; the server
-# stops at $550 a month in all (docs/design/magnetic-orgs-and-invites.md). The admins below are invited to both as
-# owners when the server starts. Who runs the service, for /privacy, is a setting too (Admin, Settings).
-# Anyone else starts with none and may buy agent use when Stripe is on
-EDGE_USER_ALLOWANCE='5'
-EDGE_BETA_ORG='beta'
+# Agent use (docs/design/agent-use.md): a turn in an org's app needs that org's monthly budget, and one in a person's
+# own app needs agent use they bought or an admin gave them. The company org, geekshake, which holds Magnetic's own
+# pages, has $50 a month; the server stops org turns at $550 a month in all. The admins below are invited to it as
+# owners when the server starts. Who runs the service, for /privacy, is a setting (Admin, Settings).
 EDGE_DAILY_BUDGET='off'
 EDGE_MONTHLY_BUDGET='550'
-EDGE_BETA_BUDGET='500'
 EDGE_INTERNAL_ORG='geekshake'
 EDGE_INTERNAL_BUDGET='50'
 # The agent's web tools, the Claude API's web_fetch and web_search; an org turns them off with its agentWeb policy

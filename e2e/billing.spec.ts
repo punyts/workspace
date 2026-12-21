@@ -22,7 +22,7 @@ test.describe('Agent use', () => {
         await signIn(context, buyer(info.project.name));
     });
 
-    test('home opens the Agent use page, with the allowance and the amounts to add', async ({ home, page }) => {
+    test('home opens the Agent use page, with what they have and the amounts to add', async ({ home, page }) => {
         await home.goto();
         await home.openTab('Usage');
         await expect(home.app.getByText('You have used $0.00 of $5.00.')).toBeVisible();
@@ -30,7 +30,7 @@ test.describe('Agent use', () => {
         await page.waitForURL(/\/settings\/billing$/);
         const app = appOf(page);
         await expect(app.getByRole('heading', { name: 'Agent use', level: 1 })).toBeVisible();
-        await expect(amountOf(page, 'Included with your account')).toHaveText('$5.00');
+        await expect(amountOf(page, 'Added')).toHaveText(/^\$\d+\.\d{2}$/);
         await expect(app.getByRole('button', { name: 'Add $10.00' })).toBeVisible();
         await expect(app.getByRole('button', { name: 'Add $25.00' })).toBeVisible();
     });

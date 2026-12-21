@@ -11,7 +11,7 @@ Status: built. Asked for on 2026-11-16: "We'll need ui for us to admin".
 - The host deploy reads the list from SSM `/magnetic/admin-emails`, or else uses the contact `infra/aws/deploy.mjs`
   names.
 - **Settings** (`/admin/settings`): Magnetic's settings, the system owner's dataset `settings` (statenet-seed.md,
-  "Settings as data"): the name, the beta's places, the amounts to buy, the server orgs' names, the operator and the
+  "Settings as data"): the name, the amounts to buy, the company org's name, the operator and the
   privacy contact. Save writes the whole record; a wrong field is refused with why.
 
 ## The pages
@@ -19,16 +19,13 @@ Plain HTML, as the settings pages are, with the same styles; English only, as on
 the top: Overview, Feedback, People, Your apps.
 
 - **Overview** (`/admin`): people, and new this week; agent use today and this month (against the monthly budget);
-  what people paid; what admins gave; open feedback. A line on the free use: how much, to whom, and the places left
-  when it goes only to the first people.
+  what people paid; what admins gave; open feedback.
 - **Feedback** (`/admin/feedback`): open, done or all, and every kind or one; up to 200, newest first. Each shows the
   kind, the sender and their email to reply to, when, the app, the frame size and the language, the text as written
   (escaped, line breaks kept) and the browser. **Done** marks it handled (who and when are kept); **Reopen** undoes it.
   The filters stay as they were after either.
-- **The beta** (on the overview, with `--beta-org`): Start the beta, then the link to hand out and the places taken
-  (`docs/design/magnetic-beta.md`).
-- **People** (`/admin/people`): everyone in the order they signed in, with their beta place when they hold one, which
-  is what the allowance goes by in a beta (otherwise sign-in order); for each, what they got free, paid, were given, used and have left, and a form to **give agent use**.
+- **People** (`/admin/people`): everyone in the order they signed in; for each, what they paid, were given, used in
+  their own apps and have left (their orgs pay for the rest), and a form to **give agent use**.
 
 ## Giving agent use
 - Up to $500 at a time, in cents, more than 0; a leading `$` is fine. A note says why.

@@ -660,7 +660,6 @@ person's own workspace and an org's workspace go by the person's and the org's n
   - `statenet-pg/src/edge/accounts/DeviceLinks.ts` and `device_link` in `migrations/0001_baseline.sql`; routes `GET /settings/device`
     (the link page), `GET /signin/link/<token>` (the sign-in page with one "Continue as" button) and `POST
     /signin/link`. Your apps has the `device` link beside Data. Texts in English, German, French and Spanish.
-  - The beta's gate on `/signin/sso` and the work-email field is gone; `docs/design/magnetic-beta.md` says so.
 - Checked: `localTls.test.ts` (the chain, the names, a real TLS handshake trusting only the authority, a certificate
   kept or made again, the secret key), `deviceLinks.test.ts` (once, ten minutes, only the hash), `network.test.ts` (the
   pages and runtime frame over HTTPS at a second address, no development sign-in there, a link made on loopback that
@@ -673,7 +672,7 @@ person's own workspace and an org's workspace go by the person's and the org's n
   - **A second listener, not a server bound to the network address.** Development sign-in is refused off loopback,
     so a server bound only to the network address would have no way to sign the first person in.
   - **Providers are not offered on the network listener.** Their redirect URIs are the loopback origin's.
-  - **Links the server makes elsewhere** (shares, the beta link) still name the loopback origin on a local server.
+  - **Links the server makes elsewhere** (shares, invites) still name the loopback origin on a local server.
   - **No file-backed aggregate command.** A local Magnetic needs Postgres anyway and keeps the aggregate in its
     process; a statenet with files and no Magnetic has no aggregate process yet.
 
@@ -714,7 +713,7 @@ person's own workspace and an org's workspace go by the person's and the org's n
 - Deviations:
   - **HTTP requests per call, not a socket.** The node runs the tools, so the agent needs no state socket; a call is a
     request with the access token. Data writes go through the tools (`ui_state_set`) like the rest.
-  - **The personal workspace only.** An org's workspace is not offered to the agent yet.
+  - **The own workspace only.** An org's workspace is not offered to the agent yet.
   - **On the network listener a person not signed in signs in with a device link first,** then opens the agent's page
     again: that listener offers no other sign-in (S10).
   - **The open view following is checked through the workspace,** which the views read, not through a live socket.

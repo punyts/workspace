@@ -21,7 +21,6 @@ Every page Magnetic shows is an app of the system seed (owner 1, `statenet/seed/
 | Connections | `/settings/connections` | `magnetic-connections` |
 | Data | `/settings/data` | `magnetic-data` |
 | Requests | `/requests` | `magnetic-requests` |
-| The beta link | `/beta/<code>` | `magnetic-beta` |
 | Privacy | `/privacy` | `magnetic-privacy` |
 | Busy, try again | any page whose instance is on another server for now | `magnetic-busy` |
 | Not found, refused or failed | any page a browser opens that answers 404, 401 or 403, or fails | `magnetic-error` |

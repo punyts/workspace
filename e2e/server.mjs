@@ -6,6 +6,7 @@
 //                          runtime; +2 the test control; +3 a stand-in outside API with an OAuth provider, and a
 //                          stand-in Stripe Checkout)
 import { createServer } from 'node:http';
+import { randomUUID } from 'node:crypto';
 import { report, setCategories } from '@punyts/core';
 import { configureFileLogger, startFileLogger, stopFileLogger } from '@punyts/core/logging/FileLogger.js';
 import { createTestDatabase } from '@punyts/statenet-pg/testing';
@@ -71,7 +72,7 @@ const magnetic = await startPgEdge({
     mailer,
     // Connections may call the stand-in API on loopback, over http
     connectionGuard: { allowHttp: true, allowPrivate: true },
-    agent: { model: new MockAgentModel(), budgets: { perUserTotal: 5, monthly: 100 } },
+    agent: { model: new MockAgentModel(), budgets: { monthly: 100 } },
     // Agent use is bought through the stand-in Stripe on the API port, with test keys made up for it
     payments: { stripe: { secretKey: 'sk_test_e2e', webhookSecret: 'whsec_e2e', api: `http://127.0.0.1:${port + 3}` } }
 });
@@ -332,6 +333,25 @@ const control = createServer((request, response) => {
             const { orgId, domain } = JSON.parse(body);
             test.db
                 .query("INSERT INTO org_domain (org_id, domain, txt_token, verified_at) VALUES ($1, $2, 'e2e', now())", [orgId, domain])
+                .then(
+                    () => response.writeHead(204).end(),
+                    (error) => response.writeHead(400, { 'Content-Type': 'text/plain' }).end(String(error))
+                );
+        } else if (request.method === 'POST' && request.url === '/credit') {
+            // POST /credit { user } or { email }: a person who signed in gets $5.00 of agent use for their own apps, once,
+            // as an admin's gift would give it
+            const { user, email } = JSON.parse(body);
+            const found = user !== undefined
+                ? devUserId(user)
+                : test.db.query('SELECT id::text AS id FROM app_user WHERE email = $1', [email]).then((result) => result.rows[0]?.id);
+            found
+                .then((id) => {
+                    if (id === undefined) throw new Error('no such person');
+                    return test.db.query(
+                        "INSERT INTO agent_credit (id, user_id, kind, dollars, provider, provider_ref, note) VALUES ($1, $2, 'gift', 5, 'admin', $3, 'e2e') ON CONFLICT (provider_ref) DO NOTHING",
+                        [randomUUID(), id, `e2e:${id}`]
+                    );
+                })
                 .then(
                     () => response.writeHead(204).end(),
                     (error) => response.writeHead(400, { 'Content-Type': 'text/plain' }).end(String(error))

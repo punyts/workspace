@@ -60,7 +60,7 @@ Magnetic stay in statenet's `./edge` for now.
 
 - statenet-server: `src/options.ts` (`--product`, `EDGE_PRODUCT`), `src/cli.ts` (the product's seed and vectors;
   log lines `statenet-server:`), `src/edgeStores.ts` (`pgEdgeStores`), `src/testing/product.ts`
-  (`TEST_SYSTEM_SEED`), `src/testing/betaPersonas.ts` (`seedBeta` takes the beta org's name); the advisory locks
+  (`TEST_SYSTEM_SEED`), `src/testing/credit.ts` (`giveCredit`); the advisory locks
   report as `statenet-server.lock`. Tests: every route test, through `TEST_SYSTEM_SEED`;
   `src/storage/workspace/reporting.test.ts`. No dev dependency on magnetic.
 - statenet: `src/edge/server/startEdge.ts` (`systemSeed`), `src/edge/settings/Settings.ts`,

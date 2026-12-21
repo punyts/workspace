@@ -20,7 +20,7 @@ groups.
 - **Pushed groups are the provider's.** Admins give them app access, but cannot rename them, delete them or change their
   members; hand-made groups are untouched by SCIM (owner, 2026-11-20: "Pushed groups are read-only").
 - **Deactivating or deleting a person removes them from the org**, as an admin's removal does; their account and
-  personal workspace stay (owner, 2026-11-20: "Remove from the org").
+  own workspace stay (owner, 2026-11-20: "Remove from the org").
 - The token is a secret: only its SHA-256 is kept, it is shown once, and it is never logged. SCIM bodies hold names
   and emails: they are never logged, and errors name the attribute, never its value.
 - Every change SCIM makes is in the org's audit log, with `via: 'scim'`.
