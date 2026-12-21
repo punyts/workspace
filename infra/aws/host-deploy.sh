@@ -77,6 +77,8 @@ EDGE_MAIL_FROM='magnetic@ai-minion.com'
 EDGE_MAIL_REGION='$STACK_REGION'
 # The name the emails give the service: "Sign in to Magnetic"
 EDGE_MAIL_SERVICE='Magnetic'
+# Each sign-in's provider and outcome (an email link sent, refused, limited or for no account), never the address
+PUNYTS_REPORT='statenet.edge.signin'
 EOF
 if [ -n "$STRIPE_KEY" ] && [ -n "$STRIPE_WEBHOOK" ]; then
   printf "EDGE_STRIPE_SECRET_KEY='%s'\nEDGE_STRIPE_WEBHOOK_SECRET='%s'\n" "$STRIPE_KEY" "$STRIPE_WEBHOOK" >> magnetic.env
