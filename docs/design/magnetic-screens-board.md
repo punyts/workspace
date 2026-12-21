@@ -115,9 +115,10 @@ no data: every field below is a node's own state, named by its path in `$.data.s
 - `lanes`: the board's columns, one per place in a row.
 - `view`: `{ x, y, zoom }`, the viewport's own, kept per person and app on the server as Statenet's is
   (`editor_view` with `view = 'screens'`).
-- `names`: true while zoomed below both the board settings' names zoom (`NAMES_BELOW_ZOOM`, 40%, set by a slider under
-  the rail's "..." from 10% to 80%, as Screens in a row is from 1 to 10, both kept in the browser) and `NAMES_BELOW_FIT` (0.6) of the zoom that fits a
-  card, however many are in view (a count of cards in view no longer counts: with one app mounted it only hid the screen
+- `names`: true while zoomed below the zoom chosen with the board settings' slider (under the rail's "...", 10% to
+  80%, kept in the browser, as Screens in a row is from 1 to 10). Before a choice it is below both `NAMES_BELOW_ZOOM`
+  (40%) and `NAMES_BELOW_FIT` (0.6) of the zoom that fits a card; a choice holds as it is, since the fit's share capped a
+  higher one (owner, 2026-12-21: "The names only below this zoom isn't working"). Names show however many cards are in view (a count of cards in view no longer counts: with one app mounted it only hid the screen
   in view; owner, 2026-11-20: "we're over a screen and it's not rendered"); the cards show their names with no
   head, and only a selected screen's app is live (owner, 2026-11-20: "When zoomed out like this, only a selected screen
   should be rendered, even if there are only a couple of screens in the view. The screen title should not be shown when
