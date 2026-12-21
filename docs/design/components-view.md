@@ -22,6 +22,14 @@ of content"; "Let's then use the "..." at the top for diagram setting, like numb
 before the cards go to just a name"; and "Also, add these controls to the components diagram, all of them actually",
 the editor's zoom (−, the zoom, +, Fit).
 
+Then on the cards: "Can we add more information to the cards", "make is visual" (a live preview, owner, 2026-12-20);
+"Maybe add the settings you can set for the component that way you can adjust the settings to see how the component
+reacts"; "Let's make this checkboxes" and "Could you make the checkboxes a row with wrapping" (the filter); "Also
+let's have the side modals close when you click outside of it"; "You are gonna have to put the component in a
+container. Currently the live preview is making things messy"; "In the container it should be scaled down. The
+container needs to fit below the description"; and "You can have the component on the left side and then if there
+are settings, have those controls on the right side".
+
 ## Design
 
 The editor's view selector has **Components**, after Theme. It is a page of Magnetic's (`magnetic-components`): a
@@ -53,14 +61,19 @@ an app's.
 - **The rail**, top to bottom: **⋯** (board settings), the nine categories and **Other** (the `puzzle` icon, for
   components with no category), then **Filter** and **New component**. A category's button says its title and count.
 - **The cards**: the chosen category's components, built in, the library's, the universal org's and the workspace's,
-  each card the same size (176px high) with its name, a mark, its summary, size and users, and Open for the
-  workspace's own. Theirs come first, then universal, library and built in, each by name.
+  each card the same size (300px high) with its name, a mark, its summary, size and users, Open, and below the
+  summary a preview. Theirs come first, then universal, library and built in, each by name.
+- **Previews**: each card on screen draws its component in a `nodePreview` box at 45%, cut off at the box's edge and
+  inert. The page asks for the previews of the cards that fall on a screen of at most 2400 by 1600 at the board's pan
+  and zoom, at most 48, again as the board moves; zoomed out to names it asks for none. A shape component draws only
+  inside a drawing, so its card has none.
 - **Names only**: below a zoom the cards say their short name alone (after the last dot), at a size that stays
   readable as the board zooms out, as the screens board does.
 - **⋯ Board settings**: Columns (1 to 8, three at first) and the zoom below which the cards show names only (10% to
   80%, 40% at first). They hold while the page is open.
-- **Filter**: a text (name or summary) and a mark: All, Yours (org and personal), This app (this app's and other
-  apps'), or one mark.
+- **Filter**: a text (name or summary) and a checkbox per group, in a wrapping row: Built in, Library, Universal,
+  Yours (org and personal) and This app (this app's and other apps'). Unticked groups are hidden.
+- A tool card (settings, Filter, New component) closes on a press on the empty board.
 - **New component**: a name and whether it is this app's (the default) or the owner's, in the shown category. It starts
   as a column panel holding a text. Make component on a screen (`make-component.md`) is the other way to make one.
 - **The editor's zoom** (−, the zoom, +, Fit, and their keys) drives the board while the view shows, and shows its
@@ -68,6 +81,13 @@ an app's.
   `inset`).
 
 **Open** shows the component (the drill), with Back to the board:
+
+- **Try it**, for every component: the component on the left, drawn live at full size, and its settings on the
+  right. A built-in's settings are its own properties a person sets (true or false as a checkbox, a list as a select,
+  a number, a text); a composed component's are its exposed paths, by the type of the value. A change redraws the
+  component in the browser; nothing is saved. Settings linked to data show empty.
+
+The workspace's own components also show:
 
 - **Tree**: its node tree as JSON in a code editor, with Save. A tree that does not parse is not sent; one the
   component check refuses is said with the first problem.
@@ -91,8 +111,14 @@ The page reads and writes through its own logic, as the Theme view does (`docs/d
   `owner` or the app), `details` (summary, category, purposes, scope), `tree` and `delete`. They go through
   `ui_composed_write` and `ui_delete`; the route says a taken name, a library name and a component in use in the
   person's words, and a refusal as "The component was refused: …".
+- `GET /edit/{app}/views/previews?names=[...]` answers `{ previews: { <name>: node } }`, and `?name=<name>` answers
+  `{ name, preview, settings }` for the drill. A built-in is drawn from its example in the component showcase app (read
+  once per start); a composed component, the workspace's in the app's scope or the universal org's, from its tree.
+  Every composed component inside is resolved, and the node is made inert: no `on`, `@id`, `<-` links, own maps or
+  `{{ }}` text.
 - stateui-components' `componentsView.ts` makes the cards (`componentCards`: marks, lanes, rows, the filter, the
-  board's size), the drill (`componentDrill`) and each write's request (`componentWrite`) in the browser; they are
+  board's size), the drill (`componentDrill`), the previews' read (`componentPreviewAsk`), the drawn trial (`componentTrial`) and
+  each write's request (`componentWrite`) in the browser; they are
   `embeddedApp`'s functions.
 
 The views script (`statenet/src/edge/http/views.ts`) tells the page its app and a new stamp when the view shows, hands
@@ -105,15 +131,18 @@ component change.
 - A component is deleted only while nothing uses it (`ui_delete` refuses it otherwise, `in-use`).
 - Writes carry the component's revision; the read is the authority on what exists and who uses it.
 - An app's component is used by that app alone; the scope is stored on the part, never derived from use.
-- No preview of a component is drawn yet: the cards are text. Editing a component's tree on a board, as a screen is
-  edited, is later work. The component search and the Blocks modal still list other apps' components.
+- A preview reads no data and runs no events: what links to data shows empty. Editing a component's tree on a board,
+  as a screen is edited, is later work. The component search and the Blocks modal still list other apps' components.
 
 ## As built
 
-- stateui-components: `src/shared/views/componentsView.ts` (`componentCards`, `componentDrill`, `componentWrite`),
-  registered in `src/functions/embeddedApp.ts`. Test: `src/shared/views/componentsView.test.ts`.
+- stateui-components: `src/shared/views/componentsView.ts` (`componentCards`, `componentDrill`, `componentPreviewAsk`,
+  `componentTrial`, `componentWrite`), registered in `src/functions/embeddedApp.ts`; the `nodePreview` component
+  (`components/molecules/node-preview/`). Tests: `src/shared/views/componentsView.test.ts`,
+  `test/molecules/node-preview.browser.test.ts`.
 - stateui-app: `ComposedPart.app` (`src/core/blueprint/types.ts`).
-- statenet: `src/edge/server/viewRoutes.ts` (`components`, `changeComponent`, `NEW_COMPONENT`, the scope and the
+- statenet: `src/edge/server/componentPreviews.ts` (the previews and settings; test `componentPreviews.test.ts`),
+  `src/edge/server/viewRoutes.ts` (`GET previews`, `previewSources`, `components`, `changeComponent`, `NEW_COMPONENT`, the scope and the
   universal list); `src/edge/server/startEdge.ts` (the library's tiers, the cached universal reader);
   `src/edge/components/ComponentsPage.ts` (the contract, with the `canvas` key); `src/edge/http/views.ts`
   (`readComponents`, `componentsCommand`, `componentsChanged`, the zoom); the app scope in
@@ -121,7 +150,7 @@ component change.
   `use-cases/WriteComposed.ts` (`app`) and `src/stateui/domain/partReferences.ts`; the universal org in `src/seed.ts`
   (`installedSeedDirsOf`), `seed/6`, `src/stateui/config/seeds.ts`. Tests: `src/seed.test.ts`,
   `src/stateui/config/seeds.test.ts`.
-- stateui-mcp: the universal org's seed builds (`scripts/buildShapeSeed.mjs`, `scripts/buildSceneSeed.mjs`); tests
+- stateui-mcp: the `nodePreview` example in `showcase/examples/content.json`; the universal org's seed builds (`scripts/buildShapeSeed.mjs`, `scripts/buildSceneSeed.mjs`); tests
   `test/composedTools.test.ts`, `test/shapes.test.ts`, `test/scene.test.ts`, `test/library*.test.ts`.
 - magnetic: `scripts/system/editor/components.mjs` (the page and its logic), the `components.*` texts in `texts.mjs`;
   `seed/` rebuilt.
@@ -129,7 +158,8 @@ component change.
   `src/server/startEdge.test.ts`, `src/storage/ownerNumbers.test.ts`.
 - Checked in the browser on the kestrel app: the layers and counts with their marks, the 1562 universal graphics
   cards, the filter, names only when zoomed out, five columns from the settings, the editor's zoom and Fit, a component
-  made for this app and deleted.
+  made for this app and deleted; the previews on the cards, and the accordion opened with its settings at the right,
+  Bordered off redrawing it.
 
 ## Sharing a personal component with an org: a grant (proposed)
 
