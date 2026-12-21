@@ -54,8 +54,11 @@ Why this shape:
   until the cause was found: the local embedding model, embedding the seeds of owners that ship no vectors, grew
   ONNX Runtime's native memory to several GB, while the seed install alone peaks at 769 MB. With the embedder's arena
   off (stateui-pg) it went back to a t3.medium (owner: "Shrink the host back to t3.medium now"). Every seed now ships its vectors
-  (`statenet-server seed-embeddings`), so a server on an empty database embeds nothing at start: it peaks near 1 GB
-  installing the seeds and settles near 800 MB.
+  (`statenet-server seed-embeddings`), so a server on an empty database embeds no seed at start. The first reset deploy with them was
+  still killed three times: the knowledge load and the embedding worker ran during the seed install, and a run of 32
+  full-length texts through the model needed over 1.5 GB on Linux. The model now takes long texts 8 at a time, that work
+  starts after the install, and one server loads the knowledge: two servers in 1.5 GB containers on an empty database
+  peaked at 1.13 GB and 474 MB.
 
 ## Code changes (H1)
 1. **Public origins.** `EDGE_RUNTIME_ORIGIN` (`--runtime-origin`) beside `EDGE_PUBLIC_ORIGIN`. When both are
