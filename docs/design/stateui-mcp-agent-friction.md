@@ -51,6 +51,15 @@ Judgement calls: `.mcp.json` was left as it is, since the duplicate names came f
 pairs count as failing; the placeholder root is a bare panel, and a screen whose root is exactly that and has no
 locales counts as a placeholder; filling it keeps the screen's other fields (`keep`).
 
+## The tool list's size
+
+Asked for on 2026-12-22: "Can we cut the size without sacrificing anything?", then "Do the lossless cuts". The tool
+list repeated text: the working loop and its rules on four tools, the run-target app argument on twelve, the archetype
+argument on three, the part kinds on four, the theme result fields and facet kinds on two theme tools, `uses` on both app
+tools. Each now says it once, and the longest descriptions are reworded with every fact kept. The local server's 44
+tools went from 95,827 to 89,494 characters (about 6.6%); the server instructions (9,162) are unchanged. Cutting more
+would take facts out of the list: argument detail moved into guide topics, or a smaller tool set for small models.
+
 ## As built
 
 - stateui-app: `src/core/shape/validate.ts` (aliases, `reportUnknownName`, `checkValue` hints), `src/core/shape/fit.ts`
@@ -67,3 +76,7 @@ locales counts as a placeholder; filling it keeps the screen's other fields (`ke
   `src/config/startNodeServer.ts`. Tests: `test/nodeTools.test.ts`, `test/partAppTools.test.ts`,
   `test/themeTools.test.ts`, `test/themePresets.test.ts`, `test/tools.test.ts`, `test/serverName.test.ts`,
   `src/infrastructure/mcp/instructions.test.ts`.
+- The size cut: statenet `infrastructure/mcp/agentTools.ts` (`START_HERE_TOOLS`), `toolKit.ts` (`ARCHETYPE_SEARCH_TEXT`),
+  `themeTools.ts` (`describePresets`), `partAppTools.ts`, `appTools.ts`, `partTools.ts`, `runTarget.ts`, `modelTools.ts`,
+  `nodeTools.ts`, `logicTools.ts`, `browserTools.ts`, `runTools.ts`, `catalogTools.ts`, `libraryTools.ts`, `dataTools.ts`.
+  Tests: stateui-mcp `test/toolSet.test.ts`, `test/themePresets.test.ts`.
