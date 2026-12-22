@@ -11,9 +11,9 @@ import { report, setCategories } from '@punyts/core';
 import { configureFileLogger, startFileLogger, stopFileLogger } from '@punyts/core/logging/FileLogger.js';
 import { createTestDatabase } from '@punyts/statenet-pg/testing';
 import { generateKeyPair, startRelayNode } from '@punyts/statenet';
-import { ALL_MIGRATIONS, startPgEdge } from '@punyts/statenet-server';
-import { roleDatabases, TEST_SYSTEM_SEED } from '@punyts/statenet-server/testing';
-import { memoryMailer, SecretBox, signatureOf } from '@punyts/statenet/edge';
+import { ALL_MIGRATIONS } from '@punyts/statenet-server';
+import { editAccount, roleDatabases, startTestEdge, TEST_SYSTEM_SEED } from '@punyts/statenet-server/testing';
+import { memoryMailer, SecretBox, set, signatureOf, textKey } from '@punyts/statenet/edge';
 import { MockAgentModel, startMockOidcProvider } from '@punyts/statenet/edge/testing';
 import { startStatenetAggregate, StatenetAuthority } from '@punyts/statenet/node';
 import { aggregateStorage, PgAuthorityKeys, PgDirectory } from '@punyts/statenet-pg';
@@ -53,7 +53,8 @@ const relayCertificate = await authority.issue('relay-1', 'relay', relayKeys.pub
 const relay = await startRelayNode({ nodeId: 'relay-1', keys: relayKeys, certificate: relayCertificate.certificate, authorityPublicKey: relayCertificate.authorityPublicKey, parents: [aggregate.url], host: '127.0.0.1', meshPort: 0 });
 // Invites are "emailed" into memory; GET /mail on the control port lists them
 const mailer = memoryMailer();
-const magnetic = await startPgEdge({
+// started as startPgEdge starts it, keeping its records for the controls below
+const magnetic = await startTestEdge({
     systemSeed: TEST_SYSTEM_SEED,
     database: roles.server,
     host: '127.0.0.1',
@@ -80,7 +81,8 @@ const magnetic = await startPgEdge({
 await magnetic.settings.save({ ...magnetic.settings.record, operator: 'The test operator', contactEmail: 'operator@example.com', topUps: '10, 25' });
 
 /** The id of a dev user who signed in */
-const devUserId = async (name) => (await test.db.query("SELECT user_id::text AS id FROM identity WHERE provider = 'dev' AND subject = $1", [name])).rows[0]?.id;
+/** The id of a dev user who signed in, by the identity record their sign-in made */
+const devUserId = async (name) => (await magnetic.records.find('identity', `dev\n${name}`))[0]?.owner;
 
 /**
  * POST /dataset: a dev user who signed in gets a verified email (dev users have none) and a dataset of their own, as the
@@ -89,7 +91,7 @@ const devUserId = async (name) => (await test.db.query("SELECT user_id::text AS 
 async function seedDataset({ user, email, dataset, records }) {
     const id = await devUserId(user);
     if (id === undefined) throw new Error(`${user} has not signed in`);
-    await test.db.query('UPDATE app_user SET email = $2, email_verified = true WHERE id = $1', [id, email]);
+    await editAccount(magnetic, id, { email, emailVerified: true });
     const run = await toolsOf(id);
     const fields = [...new Set(Object.values(records).flatMap((record) => Object.keys(record)))];
     await run('ui_model_write', { model: `${dataset}-item`, operations: fields.map((field) => ({ op: 'set', field, type: 'string' })) });
@@ -323,7 +325,7 @@ const control = createServer((request, response) => {
         } else if (request.method === 'POST' && request.url === '/verify') {
             const { user, email } = JSON.parse(body);
             devUserId(user)
-                .then((id) => test.db.query('UPDATE app_user SET email = $2, email_verified = true WHERE id = $1', [id, email]))
+                .then((id) => editAccount(magnetic, id, { email, emailVerified: true }))
                 .then(
                     () => response.writeHead(204).end(),
                     (error) => response.writeHead(400, { 'Content-Type': 'text/plain' }).end(String(error))
@@ -331,8 +333,9 @@ const control = createServer((request, response) => {
         } else if (request.method === 'POST' && request.url === '/domain') {
             // POST /domain { orgId, domain }: the org's domain, verified as its DNS record would verify it
             const { orgId, domain } = JSON.parse(body);
-            test.db
-                .query("INSERT INTO org_domain (org_id, domain, txt_token, verified_at) VALUES ($1, $2, 'e2e', now())", [orgId, domain])
+            const at = new Date().toISOString();
+            magnetic.records
+                .change(orgId, () => ({ writes: [set({ domain, txtToken: 'e2e', createdAt: at, verifiedAt: at }, 'domains', textKey(domain))], result: undefined }))
                 .then(
                     () => response.writeHead(204).end(),
                     (error) => response.writeHead(400, { 'Content-Type': 'text/plain' }).end(String(error))
@@ -343,14 +346,16 @@ const control = createServer((request, response) => {
             const { user, email } = JSON.parse(body);
             const found = user !== undefined
                 ? devUserId(user)
-                : test.db.query('SELECT id::text AS id FROM app_user WHERE email = $1', [email]).then((result) => result.rows[0]?.id);
+                : magnetic.stores.accounts.byVerifiedEmail(email).then((found) => found?.id);
             found
                 .then((id) => {
                     if (id === undefined) throw new Error('no such person');
-                    return test.db.query(
-                        "INSERT INTO agent_credit (id, user_id, kind, dollars, provider, provider_ref, note) VALUES ($1, $2, 'gift', 5, 'admin', $3, 'e2e') ON CONFLICT (provider_ref) DO NOTHING",
-                        [randomUUID(), id, `e2e:${id}`]
-                    );
+                    return magnetic.records.change(id, (records) => {
+                        const credits = Object.values(records['credits'] ?? {});
+                        if (credits.some((credit) => credit.providerRef === `e2e:${id}`)) return { writes: [], result: undefined };
+                        const credit = { kind: 'gift', dollars: 5, provider: 'admin', providerRef: `e2e:${id}`, at: new Date().toISOString(), note: 'e2e', givenBy: 'e2e' };
+                        return { writes: [set(credit, 'credits', randomUUID())], result: undefined };
+                    });
                 })
                 .then(
                     () => response.writeHead(204).end(),
