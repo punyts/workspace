@@ -99,6 +99,54 @@
         "--strictPort"
       ],
       "port": 5173
+    },
+    {
+      "name": "edge-alt",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "edge",
+        "--",
+        "--port",
+        "4320"
+      ],
+      "port": 4320,
+      "url": "http://127.0.0.1:4320"
+    },
+    {
+      "name": "edge-4377",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "edge",
+        "--",
+        "--port",
+        "4377"
+      ],
+      "port": 4377,
+      "url": "http://127.0.0.1:4377"
+    },
+    {
+      "name": "edge-imaging",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "../punyts-imaging/statenet-server/dist/cli.js",
+        "--product",
+        "../punyts-imaging/magnetic",
+        "--database-url",
+        "postgres://magnetic:magnetic@127.0.0.1:5433/magnetic_imaging",
+        "--migrate",
+        "--dev-user",
+        "alice",
+        "--dev-user",
+        "bob",
+        "--mock-provider",
+        "--mock-agent",
+        "--port",
+        "4466"
+      ],
+      "port": 4466,
+      "url": "http://127.0.0.1:4466"
     }
   ]
 }

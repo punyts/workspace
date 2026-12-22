@@ -1,6 +1,7 @@
 # The edge's tables become state
 
-Status: designed (2026-12-22); not built. To be built before sign-ups open (owner, 2026-12-22); two decisions open below.
+Status: built (2026-12-22), before sign-ups open (owner, 2026-12-22). The old tables are dropped by a later migration,
+in the deploy after the carry-over has run on hosted (below).
 
 Asked for on 2026-12-22, after the last reset of the hosted database before Magnetic gets users. Asked how schema
 changes would be made from now on, the owner said: "For migrations, we can do the same things as the seeding, write the
@@ -10,91 +11,110 @@ regular tables and put it all in state", then "Design it now".
 
 ## Why
 - `statenet-direction.md` makes everything state under an owner. The edge's tables (`statenet-pg/edge-migrations`)
-  are the exception: people, orgs, permissions, billing, sign-in settings and Magnetic's pages are rows that no sync,
-  history, guard or rule reaches.
-- With users, every table is a schema to migrate. State has one schema. Once the edge's data is state, a data change is
-  a set of writes through the node, made the way the seed install makes them, and a record's shape changes with its
-  model and a lens.
+  were the exception: people, orgs, permissions, billing, sign-in settings and Magnetic's pages were rows that no sync,
+  history or rule reached.
+- With users, every table is a schema to migrate. State has one schema. With the edge's data in state, a data change is
+  a set of writes through the node, made the way the seed install makes them.
 
-## Where each table goes
-An owner's data goes under its own owner id. A person's own workspace id is their user id, and an org's id is its
-own, so both are already owners. What belongs to no one owner goes under the statenet's system owner (owner 1,
-Magnetic).
+## The records
+Each owner has one namespace of edge records, `<owner number>/edge`: a person (by their user id, which is their own
+workspace id), an org (by its id; its workspace id names the same owner) and the system owner (owner 1,
+`SYSTEM_RECORDS`) for what belongs to no one owner. The node hosts these addresses as server namespaces
+(`EdgeNamespaces`) and refuses every client change to them; no client syncs them.
 
-| Now (table) | Becomes |
-|---|---|
-| `app_user`, `identity` | `[user].account`: profile, verified emails, identities by provider |
-| `session`, `device_link`, `agent_token`, `agent_code`, `agent_request` | `[user].$.server.sessions`, `.devices`, `.agents`: token hashes only, each with `expires` |
-| `org`, `org_member`, `org_group`, `org_group_member`, `org_invite`, `org_domain`, `org_policy` | `[org].org`: members, groups, invites, domains, policy |
-| `org_sso`, `org_saml`, `org_scim`, `saml_request`, `saml_assertion`, `scim_user`, `scim_group_member` | `[org].$.server.signIn`: the settings, the replay caches (with `expires`), the SCIM directory |
-| `permission`, `workspace`, `workspace_stamp`, `app_move`, `dataset_setting` | `[workspace].access`, `[workspace].apps.<app>.settings` |
-| `connection`, `connection_oauth`, `owner_key` | `[workspace].connections` and, for the tokens and keys, `$.server.connections` and `$.server.keys` |
-| `agent_credit`, `pack_licence` | `[user].$.server.billing`: a ledger of keyed entries, and the licences |
-| `chat_entry`, `share_answer`, `feedback`, `preview_error` | under the app's or the person's path, where the UI already shows them |
-| `magnetic_page`, `editor_view` | `[1].pages`, `[user].settings.editor` |
-| `audit_event` | `[org].$.server.audit` and `[user].$.server.audit`, append-only (below) |
-| `part`, `part_release` (stateui-pg) | already designed as state in [statenet-seed.md](statenet-seed.md) ("Parts are state"); this finishes it |
+`EdgeRecords` (statenet `src/edge/records/records.ts`) is the edge's only way in:
+- `read(owner)`: the owner's records, from storage.
+- `change(owner, records => { writes, result })`: one owner's change, run through that owner's authority, serialized
+  per owner, atomic, and durable when it resolves.
+- `find(lookup, key)`: the records a declared lookup keys by that value, with their owner and path.
+- `register(kind, id, workspaceId)`, `owners(kind)`, `remove(owner)`: the owner registry.
+
+Where every record lives is listed in `src/edge/records/layout.ts`:
+- **A person:** `account`, `identities`, `sessions`, `deviceLinks`, `agentAsks`, `agentTokens`, `credits`,
+  `shareAnswers`, `editorViews`, `appMoves`, `spend`.
+- **An org:** `org`, `members`, `groups`, `invites`, `domains`, `policy`, `sso`, `saml`, `scim`, `samlRequests`,
+  `scimUsers`, `audit`.
+- **A workspace owner:** `stamps`, `connections`, `oauthStates`, `packs`, `usage`, `permissions`.
+- **The system owner:** `feedback`, `pages`, `samlAssertions`, `admins`, `serverSpend`, the system audit log and
+  `carriedOver`.
+
+Keys are never integer-like: text keys are `x` + base64url, token keys `k` + a SHA-256, days `d` + the date, audit
+events `e` + time and a random suffix. Tokens are kept only as hashes. Secrets (SSO client secrets, connection secrets)
+stay sealed with the server's `SecretBox`, as strings in the records.
+
+The owner registry is the `statenet_owner` table (number, kind `user`/`org`/`system`, id, workspace id, name). It was
+a view over `app_user` and `org`; migration 0002 made it a table with the numbers it had.
 
 What stays a table:
-- **State's own tables:** `state_node`, `state_change`, `namespace_head`, `statenet_namespace`, `namespace_owner`,
-  `statenet_node`, `statenet_system_owner`, `pending_request`, `stream`, `stream_chunk`, and the authority keys. State
-  is stored in them, so no write can change them.
-- **Derived indexes:** `embedding`, `embedding_job`, `known_embedding`, `catalog_embedding`, `knowledge_chunk`. They
-  need pgvector, are rebuilt from state, and are never migrated: a change rebuilds them.
-- **The lookup table**, below.
+- **State's own tables**, `stream` and `stream_chunk`, `pending_request`, `statenet_namespace`, `owner_key` and the
+  directory's.
+- **`chat_entry`:** the agent's recall embeds its entries by id (stateui-pg's `embedding_job`).
+- **stateui-pg's tables**, the parts and `dataset_setting` among them; parts are designed as state in
+  [statenet-seed.md](statenet-seed.md).
+- **Derived indexes** (embeddings, knowledge), rebuilt from what they index.
 
 ## Lookups
-The edge finds things by value: a person by email or identity, an org by domain, a session or agent token by its hash,
-an invite by its code, a SCIM user by its external id. Today each is an index on its table. State is found by path,
-so the node gains declared lookups:
+The edge finds records by value: a person by email or identity, an org by slug or domain, a session or agent token by
+its hash, an invite by its code, a permission by its token's hash. A lookup is declared in code, one list per store
+group (`ACCOUNTS_LOOKUPS`, `ORGS_LOOKUPS`, `ACCESS_LOOKUPS`, together `EDGE_LOOKUPS`): a name, a path pattern under
+the owner's records, the field it keys by, the fields it carries, an expiry field and whether it is unique.
 
-- A lookup is declared once, in code, by name: a path pattern and the field it keys by, unique or not
-  (`user-email`: `*.account.emails.*`, keyed by the email, unique).
-- Persistence keeps every lookup in one table, `state_lookup (name, key, owner, path)`, written in the same
-  transaction as the state write that changes it. A write that would take a unique key another owner holds is refused.
-- `lookup(name, key)` answers the owner and path; the edge then reads that owner's state as it reads any other.
-- Lookups are the only way the edge reads state by value. Adding one is a code change and a rebuild of that lookup
-  from `state_node`, never a schema change.
+The aggregate writes each edge namespace's lookup rows to `state_lookup` in the same save as the state
+(`writeLookups`). A change that would take a unique key another owner holds is refused before it is written
+(`LookupTaken`). A row past its expiry is never answered and gives up a unique key. Adding a lookup is a code change; its
+rows are written the next time each owner's records change.
 
-## Expiry and append-only
-- **Expiry.** A record with `expires` (an ISO time) under `$.server` is removed by the node's sweep after that time,
-  and a lookup never answers it once expired. Sessions, device links, agent codes and SAML replay caches use it.
-- **Append-only.** The audit paths take a guard that refuses any change or remove of an existing entry. Every write
-  is also in `state_change`, so an audit entry changed some other way still shows in the history.
+## Expiry
+Records that expire (sessions, device links, agent asks and tokens, SAML requests and assertions, invites) carry their
+expiry time. A store treats an expired record as absent and removes expired ones in the changes it already makes; the
+lookup ignores them.
 
-## How the edge reads and writes
-`EdgeStores` keeps its interfaces (`AccountStore`, `SessionStore`, `OrgStore` and the rest), so routes do not change.
-Each store is written once over the node: server writes to the owner's authority (`$.server` writes take no revision
-and never reach a client) and lookups. `statenet-pg/src/edge` and `STATENET_EDGE_MIGRATIONS` are deleted. Billing's
-ledger relies on the authority applying one owner's writes in order: a credit taken is an entry written with a guard
-that refuses a balance below zero.
+## The carry-over
+The hosted database held one person (the owner, owner number 1000000001) and one org (geekshake, 1000000000). At start,
+before the server's orgs are made, `pgCarryOver` (statenet-pg `src/edge/carryOver.ts`) copies the old tables' rows into
+the records, once, when `app_user` still exists and the system records have no `carriedOver`. It copies people,
+identities, orgs with their members, groups, invites, domains and policies, permissions, credits, packs, connections,
+feedback, share answers, published pages, editor views, stamps and the audit log, with their ids; owners keep their
+numbers. Sessions, device links, agent tokens and the agent's request log are not copied: people sign in again, and
+spend starts over.
 
 ## Migrations after this
-- **A data change** is a named, versioned set of writes made through the node by the system identity, the way the
-  seed install makes its writes. It runs at start under the seed lock, records what it has done at
-  `[1].$.server.migrations.<name>` so it resumes after a crash and never writes twice, and works in batches of owners.
-  Every write is audited as the migration's.
-- **A record's shape** changes with its model's version. Old records are read through a lens; a migration rewrites
-  them only when the old shape must go.
-- **SQL migrations** remain only for state's own tables, the lookup table and the derived indexes, as numbered files.
+- **A data change** is a set of writes through `EdgeRecords`, at start, recorded in the system records so it never
+  writes twice, as the carry-over does.
+- **SQL migrations** remain for state's own tables, `state_lookup`, the tables above that stay, and the derived indexes,
+  as numbered files.
 
 ## Rules and Constraints
-- No new edge table. A feature's data is state under its owner; secrets, tokens and keys only under `$.server`.
-- The edge reads state by value only through a declared lookup.
-- Never log a value, a token or a key; lookups store token hashes, never tokens.
-- Store keys are never integer-like; ledger, audit and session entries take generated keys.
-- Derived data (embeddings, search) is rebuilt from state and is never the only copy of anything.
+- No new edge table. A feature's data is records under its owner, found by value only through a declared lookup.
+- Never log a value, a token or a key; records and lookups keep token hashes, never tokens.
+- Store keys are never integer-like.
+- A store changes one owner per `change`. Work across owners (an org and its permissions, an app's move) is several
+  changes in order, each safe to run again.
+
+## Known gaps
+- Org changes and their permission changes are separate changes, not one transaction.
+- Deleting an org removes its audit log except the `org.deleted` event, and leaves its registry row.
+- `refreshDue` (SAML metadata) and `applyRetention` read every org's records; the admin pages read every person's.
+- No guard makes the audit log append-only; every change is in `state_change`, which keeps the history.
 
 ## Decisions
 - **Built before sign-ups open** (owner, 2026-12-22: "Before sign-ups"). Hosted Magnetic was reset on 2026-12-22 as the
   last reset before users, so the move needs no general data migration.
-- **Invites wait for the move** (owner, 2026-12-22: "Invite after the move"). Until it ships, the hosted edge holds at
-  most the owner's own account and the geekshake org. The move copies those few rows into state with their ids kept,
-  since a person's apps are stored under their user id, then drops the edge tables. Other people are invited to
-  geekshake once the move is live.
+- **Invites wait for the move** (owner, 2026-12-22: "Invite after the move"). Until it ships, the hosted edge holds
+  the owner's own account and the geekshake org; the carry-over copies them with their ids kept, since a person's apps
+  are stored under their user id. Other people are invited to geekshake once the move is live.
 
-## Open decisions
-- **System data's owner.** Owner 1 (Magnetic) or a statenet owner of its own for what belongs to no one owner (pages,
-  migrations, the admin list).
-- **Sessions in state.** A session is read on every request. State plus a lookup is assumed fast enough because the
-  owner's state is cached on the node; if measuring says otherwise, sessions alone could stay a table.
+## As built
+- statenet `src/edge/records/`: `records.ts` (`EdgeRecords`, `MemoryEdgeRecords`, write helpers), `lookups.ts`
+  (declarations, `LookupTaken`), `StateEdgeRecords.ts` (over the node and `EdgeRecordStorage`; `EdgeNamespaces`),
+  `layout.ts`, `audit.ts`; `stores/accounts/`, `stores/orgs/`, `stores/access/` (each store of `EdgeStores` over the
+  records). `src/edge/server/startEdge.ts` hosts the edge namespaces and runs the backend's `carryOver`;
+  `backend.ts` adds `records` and `carryOver` to `EdgeBackend`, and `records` and `numbers` to the store context.
+  Tests: `records.test.ts` and each group's `*.test.ts`.
+- statenet-pg: `migrations/0002_owners_and_lookups.sql` (the registry table, `state_lookup`, and the tables that moved
+  from the edge's migrations); `src/state/edgeRecords.ts` (`PgEdgeRecordStorage`, `writeLookups`, called from
+  `PgDirectory`); `src/edge/rows.ts` (`pgWorkspaceRows`, `pgRetentionRows`, `pgAppMoveRows`); `src/edge/carryOver.ts`.
+  `edge-migrations/`, `STATENET_EDGE_MIGRATIONS` and the Postgres stores are deleted.
+- statenet-server: `src/backend.ts` and `src/edgeStores.ts` compose the records' stores; `ALL_MIGRATIONS` drops the
+  edge set; the `import` command is removed. Test: `src/storage/carryOver.test.ts` (the old schema in
+  `src/storage/fixtures/0001_edge.sql`, migrated, then started).
