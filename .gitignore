@@ -31,3 +31,6 @@ e2e/e2e-results/
 e2e/e2e-report/
 e2e/e2e-blobs/
 e2e/e2e-timings.json
+
+# The root data folder a local server writes (its secret key among it)
+/data/

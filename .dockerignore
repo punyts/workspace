@@ -14,3 +14,5 @@ docker/certs
 docker/magnetic.env
 # The local library workspace's data is not part of the image
 library-data
+# The root data folder a local server writes (its secret key among it)
+/data
