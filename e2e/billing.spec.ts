@@ -40,8 +40,9 @@ test.describe('Agent use', () => {
         await page.goto('/settings/billing');
         const app = appOf(page);
         const added = amountOf(page, 'Added');
-        await expect(added).toHaveText(/^\$\d+\.\d{2}$/);
-        const before = Number((await added.innerText()).replace('$', ''));
+        // The buyer has the $5.00 every person who signs in here is given, and has bought nothing yet
+        await expect(added).toHaveText('$5.00');
+        const before = 5;
 
         // Act: buy $10 on the stand-in checkout page
         await app.getByRole('button', { name: 'Add $10.00' }).click();

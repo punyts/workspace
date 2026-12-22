@@ -23,6 +23,27 @@ const liveFrame = (page: Page, title: string): Locator => board(page).getByRole(
 const live = (page: Page): Locator => board(page).locator('ui-embedded-app[live]');
 const runningPreviews = (page: Page): Locator => board(page).locator('ui-embedded-app[mounted]:not([live])');
 const near = (a: number, b: number): void => expect(Math.abs(a - b)).toBeLessThan(4);
+/** A card that shows only its screen's name: its rendered text (it also holds its drawing's hidden layers) */
+const expectName = (page: Page, title: string): Promise<void> => expect(preview(page, title)).toHaveText(title, { useInnerText: true });
+
+/** The board settings' Screens in a row slider, its menu opened under the rail's ... */
+async function columnsSlider(editor: EditorPage): Promise<Locator> {
+    await editor.button('Board settings').click();
+    const slider = editor.editor.getByRole('slider', { name: 'Screens in a row', exact: true });
+    await expect(slider).toBeVisible();
+    return slider;
+}
+
+/** Sets Screens in a row in the board settings with the slider's keys, and closes the menu */
+async function screensInARow(editor: EditorPage, count: number): Promise<void> {
+    const slider = await columnsSlider(editor);
+    await slider.focus();
+    await slider.press('Home');
+    for (let step = 1; step < count; step += 1) await slider.press('ArrowRight');
+    await expect(slider).toHaveAttribute('aria-valuenow', String(count));
+    await editor.button('Board settings').click();
+    await expect(slider).toBeHidden();
+}
 
 test.describe('Screens', () => {
     let editor: EditorPage;
@@ -47,7 +68,7 @@ test.describe('Screens', () => {
         const at = await boxes(page);
         expect(at['home']!.x).toBeLessThan(at['about']!.x);
         // One app runs at a time: the home screen's card shows its name
-        await expect(preview(page, 'Home')).toHaveText('Home');
+        await expectName(page, 'Home');
         await expect(board(page).locator('ui-embedded-app[mounted]')).toHaveCount(1);
     });
 
@@ -110,8 +131,8 @@ test.describe('Screens', () => {
         for (const name of ['one', 'two', 'three', 'four', 'five']) await addScreen(editor, name);
         await preview(page, 'Home').click();
         await expect(liveFrame(page, 'Home')).toBeVisible();
-        const columns = editor.editor.getByRole('combobox', { name: 'Screens in a row', exact: true });
-        await expect(columns).toHaveValue('n5');
+        await expect(await columnsSlider(editor)).toHaveAttribute('aria-valuenow', '5');
+        await editor.button('Board settings').click();
         // Six screens: five in the first row, the sixth under the first
         let at = await boxes(page);
         expect(at['four']!.x).toBeGreaterThan(at['home']!.x);
@@ -120,7 +141,7 @@ test.describe('Screens', () => {
         expect(at['five']!.y).toBeGreaterThan(at['home']!.y);
 
         // Act
-        await columns.selectOption({ label: '2' });
+        await screensInARow(editor, 2);
 
         // Assert: two to a row, and the choice kept for the next editor
         await expect.poll(async () => { const now = await boxes(page); return Math.abs(now['two']!.x - now['home']!.x); }).toBeLessThan(4);
@@ -128,7 +149,7 @@ test.describe('Screens', () => {
         near(at['two']!.y, at['three']!.y);
         // The address keeps the Screens panel open (?open=screens) across the reload
         await page.reload();
-        await expect(editor.editor.getByRole('combobox', { name: 'Screens in a row', exact: true })).toHaveValue('n2');
+        await expect(await columnsSlider(editor)).toHaveAttribute('aria-valuenow', '2');
     });
 
     test('a pan that leaves another card with the most in view works on its screen', async ({ page }) => {
@@ -156,12 +177,14 @@ test.describe('Screens', () => {
         // Assert: one is the screen worked on, the only app running; home shows its name
         await expect(liveFrame(page, 'One')).toBeVisible();
         await expect(board(page).locator('ui-embedded-app[mounted]')).toHaveCount(1);
-        await expect(preview(page, 'Home')).toHaveText('Home');
+        await expectName(page, 'Home');
     });
 
     test('zoomed out until every screen is in view, the cards show only their names', async ({ page }) => {
         // Arrange: six screens two to a row, the home screen live, and the board fitted to it
         await zoomedOutOnSix(page);
+        // The panel covers the zoom bar's Fit: closed first, as for a pan
+        await editor.button('Close the screens').click();
         await editor.button('Fit the app (1)').click();
         await expect(live(page)).toHaveCount(1);
 
@@ -172,8 +195,8 @@ test.describe('Screens', () => {
         // shows it
         await expect(board(page).locator('ui-embedded-app[mounted]')).toHaveCount(0);
         await expect(live(page)).toHaveCount(0);
-        await expect(preview(page, 'Home')).toHaveText('Home');
-        await expect(preview(page, 'Five')).toHaveText('Five');
+        await expectName(page, 'Home');
+        await expectName(page, 'Five');
         // A card in names shows its name once: it has no head, only its app's name and a corner with its ⋯
         await expect(board(page).getByText('Five', { exact: true }).filter({ visible: true })).toHaveCount(1);
         await editor.button('Fit the app (1)').click();
@@ -216,7 +239,7 @@ test.describe('Screens', () => {
         await page.getByRole('dialog', { name: 'Screen Pricing' }).getByRole('button', { name: 'Move earlier' }).click();
 
         // Assert
-        await expect(preview(page, 'Pricing')).toHaveText('Pricing');
+        await expectName(page, 'Pricing');
         await expect.poll(() => order(page)).toEqual(['home', 'two', 'one', 'three', 'four', 'five']);
     });
 
@@ -233,7 +256,7 @@ test.describe('Screens', () => {
         await expect(runningPreviews(page)).toHaveCount(0);
         await page.getByRole('button', { name: 'Show only its name' }).click();
         await expect(live(page)).toHaveCount(0);
-        await expect(preview(page, 'Two')).toHaveText('Two');
+        await expectName(page, 'Two');
         await preview(page, 'Three').click();
         await expect(liveFrame(page, 'Three')).toBeVisible();
         await page.keyboard.press('Escape');
@@ -293,7 +316,7 @@ async function zoomedOutOnSix(page: Page): Promise<void> {
     for (const name of ['one', 'two', 'three', 'four', 'five']) await addScreen(editor, name);
     await preview(page, 'Home').click();
     await expect(liveFrame(page, 'Home')).toBeVisible();
-    await editor.editor.getByRole('combobox', { name: 'Screens in a row', exact: true }).selectOption({ label: '2' });
+    await screensInARow(editor, 2);
     await zoomOut(page);
 }
 

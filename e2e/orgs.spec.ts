@@ -49,7 +49,7 @@ async function invite(page: Page, email: string, role?: string): Promise<string>
 }
 
 /** A titled section of a page, by its title */
-const section = (page: Page, title: string): Locator => appOf(page).locator('div.title').getByText(title, { exact: true });
+const section = (page: Page, title: string): Locator => appOf(page).getByText(title, { exact: true }).filter({ visible: true }).first();
 
 /** A member's row on the People tab, by their name */
 const memberRow = (page: Page, name: string | RegExp): Locator => appOf(page).getByRole('listitem').filter({ has: page.getByText(name, { exact: true }) });
