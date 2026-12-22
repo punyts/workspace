@@ -184,28 +184,31 @@ icons, `brand-*` left out); an app takes every free pack of the icons org, as th
 the six alias names (`close`, `delete`, `warning`, `error`, `success`, `info`) are icons of their own in the core
 pack, drawn like their Tabler target, which their tags name.
 
-- **Icon parts.** `icons` is a part kind (`PART_KINDS`, seed key `icon`, versioned, linked, taken, searched): a body
-  `{ category?, tags?, outline, filled? }` checked by `iconPartProblems` (stateui-app `core/icons/appIcons.ts`, up to
-  32 paths, named in lower-case words joined by hyphens). An app body has no `icons` any more; `ui_icons_write` writes the owner's icon parts (`WriteIcons`, one
-  `WritePart` per operation), and `ui_app_create` takes no icons.
-- **Resolution.** `loadPartSource` (statenet `application/partSource.ts`) loads the owner's icon parts whose names
-  appear as a string in the app (or the component or pattern being checked) or any part it reaches, their own before
-  linked ones, up to 256, and `assembleApp` puts them in the document's `icons`, so the
-  validator and the runtime find them first. Other names resolve through the icons org, read in memory from its seed
-  (`readIconSeed`, `stateUiLibrary.ts`) by `StateUiComponentCatalog` (`isIconName`, `iconPaths`, `searchIcons` with
-  a `pack` filter, `iconPacks`). An unknown name still fails validation. `copyAppParts` copies the icon parts an app
-  names with it (a person's editor takes Magnetic's editor icons); a target's own icon of the same name stays.
+- **Icon assets.** An icon is an asset of type `icon` (the `assets` kind, seed key `asset`, docs/design/assets.md): a
+  body `{ type: 'icon', taxonomy, tags?, outline, filled? }` checked by `assetPartProblems` (stateui-app
+  `core/assets/assetParts.ts`, up to 32 paths a variant, named in lower-case words joined by hyphens). An app body has no
+  `icons`; `ui_assets_write` writes the owner's assets (`WriteAssets`, one `WritePart` per operation), and
+  `ui_app_create` takes no icons.
+- **Resolution.** `loadPartSource` (statenet `application/partSource.ts`) loads the owner's assets whose names appear
+  as a string in the app (or the component or pattern being checked) or any part it reaches, their own before linked
+  ones, up to 256, and `assembleApp` puts the icons among them in the document's `icons`, so the validator and the
+  runtime find them first. Other names resolve through the icons org, read in memory from its seed (`readIconSeed`,
+  `stateUiLibrary.ts`) by `StateUiComponentCatalog` (`isIconName`, `iconPaths`, `orgIcons`, `orgIconPack`). An unknown
+  name still fails validation. `copyAppParts` copies the assets an app names with it (a person's editor takes
+  Magnetic's editor icons); a target's own asset of the same name stays.
 - **The org.** `SEED_OWNERS.icons = "7"`, workspace `00000000-0000-4000-8000-000000000007`, address name `icons`,
   public, installed at start beside owners 4 to 6. `npm run icons:build -w @punyts/stateui-mcp`
   (`scripts/buildIconSeed.mjs`, `scripts/icons/tabler.mjs`, `scripts/icons/convert.ts`) writes `statenet/seed/7`
-  through `ui_icons_write`, `ui_bundle_write` and `ui_version` from the pinned `@tabler/icons` devDependency: 4,831
-  icons and 41 packs, `core` (78) and `tabler.<category>` (40), each `terms: { licence: "free", credit }` crediting
-  Tabler (MIT; the licence is in `scripts/icons/LICENSE-tabler-icons`). `icons:check` fails when the seed is stale.
-- **Out of code.** stateui-components no longer builds `dist/icons.json` or exports the icon name helpers; its build
-  reads the core pack from `statenet/seed/7` (`scripts/core-icons.ts`, `PUNYTS_ICON_SEED` overrides the folder),
-  fails when a name of `CORE_ICON_NAMES` is not in it, and embeds it in `icons/core.js`. `ui_icons_list` lists the
-  owner's icons, then the org's, with the packs and their counts when asked for nothing.
-- **Magnetic.** The editor's glyphs are owner 1's icon parts (`magnetic/seed/icon`), written by `system:build`.
+  through `ui_assets_write`, `ui_bundle_write` and `ui_version` from the pinned `@tabler/icons` devDependency: 4,831
+  icons under `ui.<category>` and 41 packs, `core` (78) and `tabler.<category>` (40), each `terms: { licence: "free",
+  credit }` crediting Tabler (MIT; the licence is in `scripts/icons/LICENSE-tabler-icons`). `icons:check` fails when the
+  seed is stale.
+- **Out of code.** stateui-components does not build `dist/icons.json` or export icon name helpers; its build reads the
+  core pack from `statenet/seed/7` (`scripts/core-icons.ts`, `PUNYTS_ICON_SEED` overrides the folder), fails when a
+  name of `CORE_ICON_NAMES` is not in it, and embeds it in `icons/core.js`. `ui_assets_search` with `type: 'icon'` lists
+  the owner's icons, then the org's, and with no query counts them by taxonomy code.
+- **Magnetic.** The editor's glyphs are owner 1's icon assets (`magnetic/seed/asset`, under `ui.system`), written by
+  `system:build`.
 - **Install cost.** A fresh database installs owner 7's 4,872 namespaces at first start, before the server listens:
   measured 341 s on the development Postgres (the library's 2,523 take 100 s; a whole first start, 470 s). The time is
   spent waiting on Postgres, about 70 ms a namespace, rising with the size of the seed. Later starts compare the seed's

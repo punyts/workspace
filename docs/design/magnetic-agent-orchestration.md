@@ -263,7 +263,7 @@ Built, with each figure checked against the pricing page on 2026-11-28.
 - **Now:** every tool goes in every request (`:430`). The prefix was 22,003 tokens with 32 tools (`magnetic-v1.md`);
   the agent now gets about 39.
 - **Change:** count it again with the token-counting endpoint. If it has grown much, mark rarely used tools
-  (`ui_icons_write`, `ui_locale_write`, `ui_pattern_write`, `ui_rename`, `ui_state_reset`, `ui_logic_trace`,
+  (`ui_assets_write`, `ui_locale_write`, `ui_pattern_write`, `ui_rename`, `ui_state_reset`, `ui_logic_trace`,
   `ui_file_read`) `defer_loading` behind the API's tool search.
 - **Size:** small to measure, medium to defer. **Risk:** a deferred tool is found less often. Cached, the prefix costs
   about $0.0003 a request on Haiku, so this is about tool choice, not money. Do not do it without the measurement.
