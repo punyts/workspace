@@ -61,7 +61,8 @@ the owner's records, the field it keys by, the fields it carries, an expiry fiel
 
 The aggregate writes each edge namespace's lookup rows to `state_lookup` in the same save as the state
 (`writeLookups`). A change that would take a unique key another owner holds is refused before it is written
-(`LookupTaken`). A row past its expiry is never answered and gives up a unique key. Adding a lookup is a code change; its
+(`LookupTaken`). Two changes at once can both pass that check; the aggregate then keeps the first save's row and saves
+the second's state without it, rather than failing a save, which would hold every later change of that owner. A row past its expiry is never answered and gives up a unique key. Adding a lookup is a code change; its
 rows are written the next time each owner's records change.
 
 ## Expiry
@@ -76,7 +77,8 @@ the records, once, when `app_user` still exists and the system records have no `
 identities, orgs with their members, groups, invites, domains and policies, permissions, credits, packs, connections,
 feedback, share answers, published pages, editor views, stamps and the audit log, with their ids; owners keep their
 numbers. Sessions, device links, agent tokens and the agent's request log are not copied: people sign in again, and
-spend starts over.
+spend starts over. Rows of an owner the registry no longer has are left behind and counted. An org's SSO, SAML and SCIM
+settings are not carried over, and neither is `requireSso` in its policy.
 
 ## Migrations after this
 - **A data change** is a set of writes through `EdgeRecords`, at start, recorded in the system records so it never
@@ -95,6 +97,9 @@ spend starts over.
 - Org changes and their permission changes are separate changes, not one transaction.
 - Deleting an org removes its audit log except the `org.deleted` event, and leaves its registry row.
 - `refreshDue` (SAML metadata) and `applyRetention` read every org's records; the admin pages read every person's.
+- `StateEdgeRecords.change` reads the authority's state, awaits the store's work and the unique check, then writes;
+  whether a write to an authority another server took over in that gap fails is not verified.
+- A unique key two owners took at once stays with the first; the second owner's record has no lookup row.
 - No guard makes the audit log append-only; every change is in `state_change`, which keeps the history.
 
 ## Decisions
