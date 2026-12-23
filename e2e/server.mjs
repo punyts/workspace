@@ -133,6 +133,20 @@ async function seedModule({ user, app, module, dataset }) {
 }
 
 /**
+ * POST /theme: a dev user's app gets a theme of its own, as the agent would make it: { user, app, theme } copies the blue
+ * preset under the name `theme` and adds it to the app's themes
+ */
+async function seedTheme({ user, app, theme }) {
+    const id = await devUserId(user);
+    if (id === undefined) throw new Error(`${user} has not signed in`);
+    const run = await toolsOf(id);
+    await run('ui_theme_create', { name: theme, preset: 'blue' });
+    const read = await run('ui_get', { kind: 'apps', name: app, depth: 8 });
+    const uses = read.value.uses ?? {};
+    await run('ui_app_configure', { name: app, expectedRevision: read.revision, uses: { ...uses, themes: [...(uses.themes ?? []), theme] } });
+}
+
+/**
  * POST /person-data: a dev user's app gets a person binding, as the agent would make it: { user, app, binding, fields }
  * with the app's name, the binding's name and its model's fields ({ name: type }). Each person who uses the app keeps
  * their own records at $.data.<binding>.<key>, which the views route POST state writes
@@ -395,8 +409,8 @@ const control = createServer((request, response) => {
                 () => response.writeHead(204).end(),
                 (error) => response.writeHead(400, { 'Content-Type': 'text/plain' }).end(String(error))
             );
-        } else if (request.method === 'POST' && (request.url === '/module' || request.url === '/person-data')) {
-            (request.url === '/module' ? seedModule : seedPersonData)(JSON.parse(body)).then(
+        } else if (request.method === 'POST' && (request.url === '/module' || request.url === '/person-data' || request.url === '/theme')) {
+            ({ '/module': seedModule, '/person-data': seedPersonData, '/theme': seedTheme })[request.url](JSON.parse(body)).then(
                 () => response.writeHead(204).end(),
                 (error) => response.writeHead(400, { 'Content-Type': 'text/plain' }).end(String(error))
             );

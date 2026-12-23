@@ -49,7 +49,6 @@ test.describe('An app built by hand', () => {
     const inspector = (): Locator => editor.editor.getByRole('tabpanel');
     const field = (name: string): Locator => inspector().getByRole('textbox', { name, exact: true });
     const choice = (name: string): Locator => inspector().getByRole('combobox', { name, exact: true });
-    const selection = (): Locator => page.locator('.inspect-layer .overlay .box.selected');
     /** The Screens panel: the innermost element of the editor that holds both its close button and its hint */
     const screensPanel = (): Locator => editor.editor.locator('*')
         .filter({ has: page.getByRole('button', { name: 'Close the screens', exact: true }) })
@@ -114,17 +113,17 @@ test.describe('An app built by hand', () => {
             await page.mouse.click(box.x + Math.min(box.width / 2, 200), box.y + box.height + 6);
         }
         await expect.poll(() => editor.tool()).toBe('select');
-        await expect(selection()).toBeVisible();
+        await expect(editor.nothingSelected).toBeHidden();
         // The inspector is on the part placed, not still on the one selected before: its heading starts with the component
         await expect(inspector().getByText(new RegExp(`^${component.endsWith(' layout') ? 'panel' : component}\. `))).toBeVisible();
     }
 
     /** Selects a part of the app with the Select tool, by a click on it */
     async function select(part: Locator): Promise<void> {
-        if ((await editor.tool()) !== 'select') await editor.button('Select a part of the app (S)').click();
+        await editor.clearOfInspector();
         const box = (await part.boundingBox())!;
         await page.mouse.click(box.x + 4, box.y + box.height / 2);
-        await expect(selection()).toBeVisible();
+        await expect(editor.nothingSelected).toBeHidden();
     }
 
     /** Waits until the board's live app has rendered the document with this text in it */

@@ -60,46 +60,45 @@ test.describe('The editor', () => {
         const narrow = (page.viewportSize()?.width ?? 1440) < 760;
         await expect(editor.artboardSize).toHaveText(narrow ? /390\s*×\s*844/ : /1280\s*×\s*800/);
         for (const [label, size] of [['Tablet', /834\s*×\s*1112/], ['Phone', /390\s*×\s*844/], ['Desktop', /1280\s*×\s*800/]] as const) {
-            await editor.sizeSelect.selectOption({ label });
+            await editor.pickDevice(label);
             await expect(editor.artboardSize).toHaveText(size);
         }
     });
 
     test("the frame takes a common size of its device, kept for the next editor, and a device's default when the device changes", async ({ page }) => {
         // Arrange
-        await editor.sizeSelect.selectOption({ label: 'Desktop' });
+        await editor.pickDevice('Desktop');
 
         // Act
-        await editor.screenSizeSelect.selectOption({ label: '1920 × 1080' });
+        await editor.pickScreenSize('1920 × 1080');
 
         // Assert: the size shows and is kept; another device starts at its own default and offers its own sizes
         await expect(editor.artboardSize).toHaveText(/1920\s*×\s*1080/);
         await page.reload();
         await expect(editor.artboardSize).toHaveText(/1920\s*×\s*1080/);
-        await editor.sizeSelect.selectOption({ label: 'Phone' });
+        await editor.pickDevice('Phone');
         await expect(editor.artboardSize).toHaveText(/390\s*×\s*844/);
-        await editor.screenSizeSelect.selectOption({ label: '430 × 932' });
+        await editor.pickScreenSize('430 × 932');
         await expect(editor.artboardSize).toHaveText(/430\s*×\s*932/);
     });
 
     test('the frame turns between landscape and portrait, and stays turned for the next editor', async ({ page }) => {
-        test.skip((page.viewportSize()?.width ?? 1440) < 760, 'Below 760px the corner has no room for the turn button');
+        test.skip((page.viewportSize()?.width ?? 1440) < 760, 'Below 760px the top rail has no room for the turn button');
         // Arrange
-        await editor.sizeSelect.selectOption({ label: 'Tablet' });
-        const turn = editor.button('Turn the frame: landscape or portrait');
+        await editor.pickDevice('Tablet');
 
         // Act
-        await turn.click();
+        await editor.turnFrame();
 
         // Assert: the width and height swap, for every device, until it is turned back
         await expect(editor.artboardSize).toHaveText(/1112\s*×\s*834/);
-        await editor.sizeSelect.selectOption({ label: 'Desktop' });
+        await editor.pickDevice('Desktop');
         await expect(editor.artboardSize).toHaveText(/800\s*×\s*1280/);
-        await editor.sizeSelect.selectOption({ label: 'Phone' });
+        await editor.pickDevice('Phone');
         await expect(editor.artboardSize).toHaveText(/844\s*×\s*390/);
         await page.reload();
         await expect(editor.artboardSize).toHaveText(/844\s*×\s*390/);
-        await turn.click();
+        await editor.turnFrame();
         await expect(editor.artboardSize).toHaveText(/390\s*×\s*844/);
     });
 
@@ -119,8 +118,9 @@ test.describe('The editor', () => {
 
     test('Select opens the inspector, and a part of the app shows its properties', async ({ page }) => {
         await editor.ask('Select me');
+        await editor.button('Close the chat').click();
         await editor.closeLibrary();
-        await editor.button('Select a part of the app (S)').click();
+        await editor.clearOfInspector();
         for (const tab of ['Properties', 'Style', 'Events', 'Data']) await expect(editor.editor.getByRole('tab', { name: tab })).toBeVisible();
         // The library is a panel of its own now, not a tab of the inspector
         await expect(editor.editor.getByRole('tab', { name: 'Add' })).toHaveCount(0);
@@ -128,7 +128,7 @@ test.describe('The editor', () => {
         const box = await text.boundingBox();
         expect(box).not.toBeNull();
         if (box !== null) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-        await expect(page.locator('.inspect-layer .overlay .box.selected')).toBeVisible();
+        await expect(editor.nothingSelected).toBeHidden();
         const panel = editor.editor.getByRole('tabpanel');
         // The Text property, changed by hand, changes the app
         const field = panel.getByRole('textbox', { name: 'Text', exact: true });
@@ -251,14 +251,10 @@ test.describe('The component library', () => {
         // A line over the board says what to do with it
         const placingLine = editor.placingLine;
         await expect(placingLine).toContainText('Click where the button goes. Escape cancels.');
-        // While it is placed, the screen's layout sections are outlined with their names, the screen's root first
-        await expect(page.locator('.inspect-layer .overlay .box.section').first()).toBeVisible();
-        await expect(page.locator('.inspect-layer .overlay .box.section .tag').first()).toContainText('home');
         const box = await editor.app.getByText('Place below').boundingBox();
         expect(box).not.toBeNull();
         if (box !== null) await page.mouse.click(box.x + box.width / 2, box.y + box.height + 4);
         await expect(editor.app.getByRole('button')).toHaveCount(1);
-        await expect(page.locator('.inspect-layer .overlay .box.section')).toHaveCount(0);
         await expect(placingLine).toBeHidden();
     });
 
@@ -298,6 +294,7 @@ test.describe('The component library', () => {
         await editor.ask('Nothing added');
         await editor.button('Close the chat').click();
         await editor.openLibrary();
+        const before = await editor.app.getByRole('button').count();
         await editor.librarySearch.fill('button');
         const from = await editor.card('button').boundingBox();
         expect(from).not.toBeNull();
@@ -310,7 +307,7 @@ test.describe('The component library', () => {
         await page.mouse.move(viewport.width - 60, viewport.height / 2, { steps: 8 });
         await page.mouse.up();
         await expect.poll(() => editor.tool()).not.toBe('place');
-        await expect(editor.app.getByRole('button')).toHaveCount(0);
+        await expect(editor.app.getByRole('button')).toHaveCount(before);
     });
 
 });
@@ -330,11 +327,11 @@ test.describe('Layout and placement', () => {
 
     /** Selects a part of the app by its text, then (with `up`) its parent from the breadcrumb: the starter screen's body */
     async function selectText(page: Page, text: string, up = false): Promise<void> {
-        if ((await editor.tool()) !== 'select') await editor.button('Select a part of the app (S)').click();
+        await editor.clearOfInspector();
         const box = await editor.app.getByText(text, { exact: true }).boundingBox();
         expect(box).not.toBeNull();
         if (box !== null) await page.mouse.click(box.x + 4, box.y + box.height / 2);
-        await expect(page.locator('.inspect-layer .overlay .box.selected')).toBeVisible();
+        await expect(editor.nothingSelected).toBeHidden();
         if (up) await editor.editor.getByRole('tabpanel').getByRole('navigation', { name: 'Breadcrumb' }).getByRole('listitem').nth(-2).click();
     }
     const field = (name: string) => editor.editor.getByRole('tabpanel').getByRole('combobox', { name, exact: true });

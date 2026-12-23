@@ -6,31 +6,6 @@ async function nodeOf(page: Page, path: string): Promise<unknown> {
     return page.evaluate(async (at) => (window as unknown as { magneticReads: { node(path: string): Promise<unknown> } }).magneticReads.node(at), path);
 }
 
-/**
- * Chooses the Select tool, whose inspector opens over the left of the board (a panel does not move the board), and moves
- * the board with the Move tool until the app is clear of it, so a press on a part reaches the part
- */
-async function clearOfInspector(page: Page, editor: EditorPage): Promise<void> {
-    const panel = editor.editor.getByRole('tabpanel');
-    if ((await editor.tool()) !== 'select' || !(await panel.isVisible())) await editor.button('Select a part of the app (S)').filter({ visible: true }).first().click();
-    await expect(panel).toBeVisible();
-    const inspector = await panel.boundingBox();
-    const app = await editor.app.boundingBox();
-    if (inspector === null || app === null) throw new Error('the inspector and the app are shown');
-    const right = inspector.x + inspector.width + 24;
-    if (app.x >= right) return;
-    await editor.button('Move the canvas (H, or hold Space)').filter({ visible: true }).first().click();
-    const x = right + 40;
-    const y = app.y + Math.min(app.height / 2, 200);
-    await page.mouse.move(x, y);
-    await page.mouse.down();
-    await page.mouse.move(x + (right - app.x) / 2, y, { steps: 5 });
-    await page.mouse.move(x + right - app.x, y, { steps: 5 });
-    await page.mouse.up();
-    await editor.button('Select a part of the app (S)').filter({ visible: true }).first().click();
-    await expect.poll(async () => (await editor.app.boundingBox())?.x ?? 0).toBeGreaterThanOrEqual(right - 1);
-}
-
 /** The inspector's tabs (Properties, Style, Events, Data), its folded sections and the selected part's name above them */
 function inspectorOf(editor: EditorPage) {
     const panel = (): Locator => editor.editor.getByRole('tabpanel');
@@ -83,7 +58,7 @@ test.describe('The inspector', () => {
         await editor.ask('Two');
         await editor.button('Close the chat').click();
         await editor.closeLibrary();
-        await clearOfInspector(page, editor);
+        await editor.clearOfInspector();
     });
 
     const inspector = () => inspectorOf(editor);
@@ -93,7 +68,7 @@ test.describe('The inspector', () => {
 
     /** Selects a part of the app by its text with the Select tool; its Properties show its Text */
     async function select(page: Page, text: string): Promise<void> {
-        await clearOfInspector(page, editor);
+        await editor.clearOfInspector();
         await expect(editor.app.getByText(text, { exact: true })).toBeVisible();
         const box = await editor.app.getByText(text, { exact: true }).boundingBox();
         expect(box).not.toBeNull();
@@ -320,7 +295,7 @@ test.describe('The inspector', () => {
     }
     /** Selects a part of the app by its locator with the Select tool, and opens its Events, which start with When pressed */
     async function selectPart(page: Page, part: Locator): Promise<void> {
-        await clearOfInspector(page, editor);
+        await editor.clearOfInspector();
         await expect(part).toBeVisible();
         const box = await part.boundingBox();
         expect(box).not.toBeNull();
@@ -330,7 +305,7 @@ test.describe('The inspector', () => {
     }
     /** Selects a field of the app by its label; its Properties show its Label */
     async function selectField(page: Page, label: string): Promise<void> {
-        await clearOfInspector(page, editor);
+        await editor.clearOfInspector();
         const box = await editor.app.getByRole('textbox', { name: label, exact: true }).boundingBox();
         expect(box).not.toBeNull();
         if (box !== null) await page.mouse.click(box.x + 4, box.y + box.height / 2);
@@ -475,7 +450,7 @@ test.describe('The inspector', () => {
 
     /** Selects a part of the app by a locator inside it with the Select tool, whatever its events */
     async function selectIn(page: Page, part: Locator): Promise<void> {
-        await clearOfInspector(page, editor);
+        await editor.clearOfInspector();
         await expect(part).toBeVisible();
         const box = await part.boundingBox();
         expect(box).not.toBeNull();
@@ -1188,7 +1163,7 @@ test.describe("The inspector's Data section", () => {
         editor = new EditorPage(page);
         await editor.goto(appId);
         await editor.closeLibrary();
-        await clearOfInspector(page, editor);
+        await editor.clearOfInspector();
     });
 
     const inspector = () => inspectorOf(editor);
@@ -1214,7 +1189,7 @@ test.describe("The inspector's Data section", () => {
     }
     /** Selects a part of the app by a locator inside it with the Select tool, and opens a tab of the inspector */
     async function selectIn(page: Page, part: Locator, section: string | null = 'Data', tab: 'Properties' | 'Events' | 'Data' = 'Properties'): Promise<void> {
-        await clearOfInspector(page, editor);
+        await editor.clearOfInspector();
         await expect(part).toBeVisible();
         const box = await part.boundingBox();
         expect(box).not.toBeNull();

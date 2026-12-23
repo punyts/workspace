@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { BOARD, EditorPage, canvasPage, changeEditor, expect, seedDataset, seedModule, seedPersonData, signIn, test, uniqueName } from './fixtures.js';
+import { BOARD, EditorPage, canvasPage, changeEditor, expect, seedDataset, seedModule, seedPersonData, seedTheme, signIn, test, uniqueName } from './fixtures.js';
 
 const isPhone = (page: Page): boolean => (page.viewportSize()?.width ?? 1440) < 760;
 
@@ -12,61 +12,9 @@ async function pickView(editor: EditorPage, page: Page, name: 'Screens' | 'State
 
 /** The side panel: Magnetic's page magnetic-side, which the editor places */
 const sidePanel = (page: Page) => page.getByRole('region', { name: 'Details' });
-/** The Theme or Logic view's page on the board */
 /** The page of the Theme or the Logic view, whichever shows */
 const viewPage = (page: Page) => page.locator('#editor .stateui-panel[role="region"]:is([aria-label="Theme"], [aria-label="Logic"]):visible');
-/** The theme the Theme view shows */
-const chosenTheme = (page: Page) => viewPage(page).getByRole('combobox', { name: 'Theme', exact: true });
-/**
- * A token's value cell in the Theme view's table. The table draws only the rows in view, so its scroller (in the shadow
- * roots of the table and its list) is moved down until the row is drawn, and the row is brought into the window before
- * it is used: a scroll while a cell has focus draws other rows in the table's slots, the focused one too. On a phone the
- * rows are cards, a few to a screen, so it may take a few hundred screens
- */
-async function tokenCell(page: Page, label: string): Promise<Locator> {
-    const cell = viewPage(page).getByRole('textbox', { name: label, exact: true });
-    for (let step = 0; step < 400 && (await cell.count()) === 0; step += 1) {
-        await viewPage(page).locator('ui-table').evaluate((table) => {
-            const scrollers: Element[] = [];
-            const walk = (root: Element | ShadowRoot): void => {
-                for (const each of Array.from(root.querySelectorAll('*'))) {
-                    if (each.scrollHeight > each.clientHeight + 1 && getComputedStyle(each).overflowY !== 'hidden' && getComputedStyle(each).overflowY !== 'visible') scrollers.push(each);
-                    if (each.shadowRoot) walk(each.shadowRoot);
-                }
-            };
-            walk(table.shadowRoot ?? table);
-            for (const scroller of scrollers) scroller.scrollTop += scroller.clientHeight;
-        });
-        await page.waitForTimeout(25);
-    }
-    for (let step = 0; step < 5; step += 1) {
-        await cell.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(100);
-        const box = await cell.boundingBox();
-        const window = page.viewportSize();
-        if (box && window && box.y >= 0 && box.y + box.height <= window.height) break;
-    }
-    return cell;
-}
 
-/** The name of a new theme, typed in the Theme view's page beside the preset */
-const newThemeName = (page: Page) => viewPage(page).getByRole('textbox', { name: 'The new theme’s name' });
-/**
- * Makes a theme of the app's own from the Theme view's page, under the name typed beside the preset. A page just shown
- * can take what is typed or pressed before its script hears it (on a phone after a long run), so the name is typed and
- * the button pressed again until the theme shows; a name already taken is refused, so no second theme is made
- */
-async function newTheme(page: Page, name: string): Promise<void> {
-    await expect(async () => {
-        if ((await chosenTheme(page).inputValue({ timeout: 1000 }).catch(() => '')) !== name) {
-            await newThemeName(page).fill('');
-            await newThemeName(page).fill(name);
-            await viewPage(page).getByRole('button', { name: 'New theme' }).click();
-        }
-        await expect(chosenTheme(page)).toHaveValue(name, { timeout: 3000 });
-    }).toPass({ intervals: [500, 1000, 2000] });
-    await expect(newThemeName(page)).toHaveValue('');
-}
 /** Presses a button of a page just shown until what it does shows: the page can take a press before its script hears it */
 async function pressUntil(button: Locator, shows: () => Promise<void>): Promise<void> {
     await expect(async () => {
@@ -157,8 +105,7 @@ test.describe("The editor's views", () => {
     test("the Statenet graph is the owner's tree by state path: its branches on both sides of $, each part under its branch, nothing covering anything", async ({ page }, info) => {
         // Arrange: a theme of the app's own
         const name = uniqueName(info, 'tree');
-        await pickView(editor, page, 'Theme');
-        await newTheme(page, name);
+        await seedTheme({ user: 'alice', app: appName, theme: name });
 
         // Act
         await pickView(editor, page, 'Statenet');
@@ -372,8 +319,7 @@ test.describe("The editor's views", () => {
     test('a card of the graph opens its editor beside it: the app leads to its screens, a theme to the Theme view and back', async ({ page }, info) => {
         // Arrange: a theme of the app's own
         const name = uniqueName(info, 'card');
-        await pickView(editor, page, 'Theme');
-        await newTheme(page, name);
+        await seedTheme({ user: 'alice', app: appName, theme: name });
         await pickView(editor, page, 'Statenet');
         const side = sidePanel(page);
 
@@ -392,12 +338,12 @@ test.describe("The editor's views", () => {
         await expect(node(page, `$.themes.${name}`)).toBeVisible();
         await side.getByRole('button', { name: 'Edit in the Theme view' }).click();
         await expect(page.locator('body')).toHaveAttribute('data-view', 'theme');
-        await expect(chosenTheme(page)).toHaveValue(name);
+        await expect(viewPage(page).getByText(name, { exact: true })).toBeVisible();
         await viewPage(page).getByRole('button', { name: '← Statenet' }).click();
         await expect(page.locator('body')).toHaveAttribute('data-view', 'statenet');
-        // Picked from the selector, the Theme view has no way back
+        // Picked from the selector, the Theme view shows every theme and has no way back
         await pickView(editor, page, 'Theme');
-        await expect(chosenTheme(page)).toBeVisible();
+        await expect(viewPage(page).getByRole('button', { name: 'All themes' })).toBeHidden();
         await expect(viewPage(page).getByRole('button', { name: '← Statenet' })).toBeHidden();
     });
     test("a function is hard IP: the host's under $.functions and a component's under its component, each with a panel of what it does and nothing to edit", async ({ page }) => {
@@ -548,63 +494,6 @@ test.describe("The editor's views", () => {
         await expect(page.locator('#alone').getByText('Home words')).toBeVisible();
     });
 
-    test("the Theme view makes a theme and edits a token's value in one mode", async ({ page }, info) => {
-        // Arrange: theme names are the owner's, so each run and project makes its own
-        const name = uniqueName(info, 'theme');
-        await pickView(editor, page, 'Theme');
-        // A new theme needs the name typed beside the preset: no dialog asks for it
-        await pressUntil(viewPage(page).getByRole('button', { name: 'New theme' }), () => expect(viewPage(page).getByRole('alert')).toContainText('Give the theme a name first.', { timeout: 3000 }));
-        await newTheme(page, name);
-        await expect(viewPage(page).getByRole('alert')).toHaveCount(0);
-        // The same name again is refused in the person's words, not the tool's
-        await newThemeName(page).fill(name);
-        await viewPage(page).getByRole('button', { name: 'New theme' }).click();
-        await expect(viewPage(page).getByRole('alert')).toContainText(`There is a theme named ${name} already. Choose another name, or add that theme to the app.`);
-        await newThemeName(page).fill('');
-        const cell = (label: string) => tokenCell(page, `color.accent.base ${label}`);
-        // A specimen of the theme for each mode above the tokens, and the diagram slots in the colours panel
-        await expect(viewPage(page).locator('ui-drawing')).toHaveCount(4);
-        // A token no mode may set has one value, for all modes
-        await expect(viewPage(page).getByRole('textbox', { name: 'palette.neutral.50 Dark', exact: true })).toBeDisabled();
-        await expect(viewPage(page).getByRole('textbox', { name: 'palette.neutral.50 All modes', exact: true })).toBeEnabled();
-
-        // Act
-        await (await cell('Dark')).fill('#ff6600');
-        await (await cell('Dark')).blur();
-
-        // Assert: saved in that mode alone, and shown so once the theme is read again
-        await expect(viewPage(page)).toContainText('Saved');
-        await expect(await cell('Dark')).toHaveValue('#ff6600');
-        await expect(await cell('Light')).not.toHaveValue('#ff6600');
-        await expect(await cell('High contrast')).not.toHaveValue('#ff6600');
-    });
-
-    test('the Theme view clones a theme another app uses into one of the app\'s own', async ({ page, home }, info) => {
-        // Arrange: a theme of this app's, added to a second app, which then shares it
-        const name = uniqueName(info, 'shared');
-        const copy = uniqueName(info, 'copy');
-        await pickView(editor, page, 'Theme');
-        await newTheme(page, name);
-        await home.goto();
-        const second = await home.makeApp(uniqueName(info, 'second'));
-        await second.ask('Home words');
-        await second.button('Close the chat').click();
-        await pickView(second, page, 'Theme');
-        await viewPage(page).getByRole('combobox', { name: 'Add a theme…' }).selectOption(name);
-        await expect(chosenTheme(page)).toHaveValue(name);
-        await expect(viewPage(page)).toContainText('Other apps use this theme too');
-        await expect(viewPage(page).getByRole('textbox', { name: 'palette.neutral.50 All modes', exact: true })).toBeDisabled();
-
-        // Act
-        await newThemeName(page).fill(copy);
-        await viewPage(page).getByRole('button', { name: 'Clone for this app' }).first().click();
-
-        // Assert: the copy is the app's, shown and editable; no other app uses it
-        await expect(chosenTheme(page)).toHaveValue(copy);
-        await expect(viewPage(page)).not.toContainText('Other apps use this theme too');
-        await expect(viewPage(page).getByRole('textbox', { name: 'palette.neutral.50 All modes', exact: true })).toBeEnabled();
-    });
-
     test('the Logic view makes a rule on the server, moves it to the browser and deletes it', async ({ page }) => {
         // Arrange
         await pickView(editor, page, 'Logic');
@@ -677,13 +566,16 @@ test.describe("The editor's views", () => {
         await expect(told).toHaveText(['Statenet']);
     });
 
-    test("the layers draw a screen's layout and data on its tile", async ({ page }) => {
-        test.skip(isPhone(page), 'The layers are drawn on the tiles of the wide canvas');
+    test("the layers draw the x-ray of the screen shown over its card: Layout its parts with a + each, Data without", async ({ page }) => {
+        test.skip(isPhone(page), 'The layers are drawn on the cards of the wide canvas');
+        const addPart = page.getByRole('button', { name: 'Add a part', exact: true });
         await editor.button('Layout').click();
-        await expect(page.locator('.tile-layer .lbox, .tile-layer .schematic').first()).toBeVisible();
+        await expect(addPart.first()).toBeVisible();
+        await editor.button('Layout').click();
+        await expect(addPart.filter({ visible: true })).toHaveCount(0);
         await editor.button('Data').click();
-        await editor.button('Layout').click();
-        await expect(page.locator('.tile-layer .lbox')).toHaveCount(0);
+        await expect(addPart.filter({ visible: true })).toHaveCount(0);
+        await editor.button('Data').click();
     });
 });
 

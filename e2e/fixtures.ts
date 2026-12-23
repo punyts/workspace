@@ -111,6 +111,12 @@ export async function seedLocaleToast(seed: { user: string; app: string }): Prom
     expect(response.status, await response.text()).toBe(204);
 }
 
+/** Gives a dev user's app a theme of its own, a copy of the blue preset, as the agent would make it */
+export async function seedTheme(seed: { user: string; app: string; theme: string }): Promise<void> {
+    const response = await fetch(`${CONTROL}/theme`, { method: 'POST', body: JSON.stringify(seed) });
+    expect(response.status, await response.text()).toBe(204);
+}
+
 /** Gives a dev user's app a logic module working on one of their datasets (seedDataset), as the agent would make it */
 export async function seedModule(seed: { user: string; app: string; module: string; dataset: string }): Promise<void> {
     const response = await fetch(`${CONTROL}/module`, { method: 'POST', body: JSON.stringify(seed) });
@@ -292,13 +298,27 @@ export class EditorPage {
         await expect(this.app.getByText(text, { exact: true })).toBeVisible({ timeout: 30_000 });
         await expect(this.button('Stop')).toBeHidden({ timeout: 30_000 });
     }
-    /** The frame's device: Desktop, Tablet or Phone */
-    get sizeSelect(): Locator {
-        return this.editor.getByRole('combobox').filter({ hasText: 'Desktop' });
+    /**
+     * A control of the frame's size, shown: below 760px the device and size are on the top rail, at a wider window in the
+     * rail's Device popover, opened when it is closed
+     */
+    private async frameControl(role: 'combobox' | 'button', name: string): Promise<Locator> {
+        const control = this.editor.getByRole(role, { name, exact: true }).filter({ visible: true }).first();
+        if (!(await control.isVisible())) await this.editor.getByRole('button', { name: 'Device', exact: true }).filter({ visible: true }).first().click();
+        await expect(control).toBeVisible();
+        return control;
     }
-    /** The frame's size among the common sizes of its device */
-    get screenSizeSelect(): Locator {
-        return this.editor.getByRole('combobox', { name: 'Screen size' });
+    /** Picks the frame's device: Desktop, Tablet or Phone */
+    async pickDevice(label: 'Desktop' | 'Tablet' | 'Phone'): Promise<void> {
+        await (await this.frameControl('combobox', 'Device')).selectOption({ label });
+    }
+    /** Picks the frame's size among the common sizes of its device */
+    async pickScreenSize(label: string): Promise<void> {
+        await (await this.frameControl('combobox', 'Screen size')).selectOption({ label });
+    }
+    /** Turns the frame between landscape and portrait (in the Device popover; a wide window only) */
+    async turnFrame(): Promise<void> {
+        await (await this.frameControl('button', 'Landscape or portrait')).click();
     }
     /** The live screen's size, "W × H", in its card's head */
     get artboardSize(): Locator {
@@ -340,6 +360,36 @@ export class EditorPage {
     /** The tool the page is on: use, move, select or place */
     tool(): Promise<unknown> {
         return this.page.evaluate('window.magneticShell.tool()');
+    }
+    /**
+     * Chooses the Select tool, whose inspector opens over the left of the board (a panel does not move the board), and
+     * moves the board with the Move tool until the app is clear of it, so a press on a part reaches the part. Below
+     * 760px the inspector is a sheet below the app, which the board leaves clear
+     */
+    async clearOfInspector(): Promise<void> {
+        const panel = this.editor.getByRole('tabpanel');
+        if ((await this.tool()) !== 'select' || !(await panel.isVisible())) await this.button('Select a part of the app (S)').filter({ visible: true }).first().click();
+        await expect(panel).toBeVisible();
+        if ((this.page.viewportSize()?.width ?? 1440) < 760) return;
+        const inspector = await panel.boundingBox();
+        const app = await this.app.boundingBox();
+        if (inspector === null || app === null) throw new Error('the inspector and the app are shown');
+        const right = inspector.x + inspector.width + 24;
+        if (app.x >= right) return;
+        await this.button('Move the canvas (H, or hold Space)').filter({ visible: true }).first().click();
+        const x = right + 40;
+        const y = app.y + Math.min(app.height / 2, 200);
+        await this.page.mouse.move(x, y);
+        await this.page.mouse.down();
+        await this.page.mouse.move(x + (right - app.x) / 2, y, { steps: 5 });
+        await this.page.mouse.move(x + right - app.x, y, { steps: 5 });
+        await this.page.mouse.up();
+        await this.button('Select a part of the app (S)').filter({ visible: true }).first().click();
+        await expect.poll(async () => (await this.app.boundingBox())?.x ?? 0).toBeGreaterThanOrEqual(right - 1);
+    }
+    /** The hint the inspector shows while nothing is selected */
+    get nothingSelected(): Locator {
+        return this.editor.getByText('Press S, then click a part of the app to see its properties.');
     }
 }
 
