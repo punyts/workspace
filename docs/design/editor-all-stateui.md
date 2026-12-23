@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 4, 5a and 6a built.
+Status: designed 2026-12-17; stages 1 to 4, 5a, 5b and 6a built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -213,7 +213,26 @@ runs its tools:
      magnetic `scripts/system/editor/theme.mjs`, `editor.mjs` (the Themes panel, the Code pane's Preview) and
      `screens.mjs`. The theme org's duplicate shape, spacing and elevation facets were merged (stateui-mcp
      `scripts/themes`).
-   - 5b Locale, 5c Logic, 5d Statenet and the side panel: still read and written by `views.ts`.
+   - 5b **Locale** (owner, 2026-12-23: "Yes, do Locale"). The Locale page reads the app's texts and translations
+     (`GET /edit/<id>/views/locale`) and draws them from the person's choices through computes of
+     stateui-components' `localeView`, `localeAct`, `localeChange`, `localeSave` and `localeSaid`; its words are
+     hidden texts of the page, so the page's locale translates them. A translation typed is saved 600 ms after typing
+     pauses, as every row that differs from the app's in one change at the revision the page holds; the route writes
+     it tree by tree, each write at the revision the last answered, so translations of a screen and the app node go
+     together. A save refused for a conflict goes again once the revision moves on. Add, Remove (confirmed in a dialog
+     for a language the app holds), the default language and Remove them are the page's rules and its change effect.
+     The editor hands the page the app, the revision, the view shown, the way back and the language the board shows
+     the app in, and keeps the revision, the language translated into (which the agent is told), the languages held
+     unsaved (which the inspector's Translations offer) and what the page asks: Show on the board and Open the run
+     page, which `views.ts` acts on. A re-read while the person types can drop the keystrokes after the save went out,
+     a refused translation stays in its field, and Saved stays until the next save.
+     As built: stateui-components `src/shared/views/localeView.ts` (tests in `localeView.test.ts`) and
+     `src/functions/embeddedApp.ts`; statenet `src/edge/server/viewRoutes.ts` (`changeLocale`),
+     `src/edge/locale/LocalePage.ts`, `localeRefusal.ts` (tests in `localeRefusal.test.ts`; `localeFields.ts` is
+     gone), `src/edge/pages/ownMaps.ts`, `src/edge/http/views.ts` and `src/edge/editor/EditorApp.ts`; magnetic
+     `scripts/system/editor/locale.mjs` (`LOCALE_LOGIC`), `editor.mjs` (`LOCALE_BOUND`) and `texts.mjs`;
+     statenet-server `src/server/viewRoutes.test.ts` (two trees in one save).
+   - 5c Logic, 5d Statenet and the side panel: still read and written by `views.ts`.
 6. **The board and the shell**: tiles, fit, menus, the chat, share, mounts, the address and keys as the editor's and
    the board's logic. `screens.ts`, `shell.ts`, `code.ts` and the hearing tables and own maps are removed; the editor
    page is the boot.
