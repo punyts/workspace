@@ -1,6 +1,6 @@
 # MCP archetype kits
 
-Status: proposed (2026-12-22); not built.
+Status: built (2026-12-23). The kits hold instructions and topic pointers; no tool group has tools of its own yet.
 
 Asked for on 2026-12-22:
 
@@ -24,17 +24,19 @@ The word is kit (owner, 2026-12-22): pack already names a bundle of parts with t
   steps from `ui_guide <archetype>` (`statenet/src/stateui/application/archetypeGuides.ts`).
 - **The instructions are near their cap.** `buildServerInstructions` (`statenet/.../mcp/instructions.ts`) serves the
   always-on topics `start`, `sections` and `keys` in full and one pointer line for each of the other 41 topics.
-  `test/toolSet.test.ts` caps the served text at 15,669 characters; without the catalog it is 8,542 today.
+  `test/toolSet.test.ts` caps the served text at 15,669 characters; without the catalog it is 7,095 with the kit topics moved out (8,542 before).
 - **The edge does not speak MCP to its agent.** `statenet/src/edge/agent/AgentTurns.ts` takes the same tool
   definitions (`createAgentTools`) and sends them to the Anthropic API on each request, tools first, as a cached prefix
   that stays the same bytes for the whole turn.
 
-So a kit today would hold instructions and the archetype's topic pointers, and no tools. It pays off once tools
+So a kit holds instructions and the archetype's topic pointers, and no tools yet. It pays off once tools
 specific to an archetype are wanted (slide and cell operations for office, mesh and rig operations for 3D, tuning the
 play loop for games). Those tools are not designed here.
 
 ## The design
-- **Core.** The 44 tools and the instructions as now, less the pointer lines of the topics that move into kits.
+- **Core.** The 44 tools and the instructions, less the pointer lines of the topics that move into kits: the topics
+  marked `kit` in `guide.ts` (slides, documents, spreadsheets, sheet-commands, drawing-shapes, drawing-play and the
+  eleven 3D topics). drawing and paint-field stay in the core: apps draw charts and sketches too.
   The core is enough to build any archetype, as it is today; a kit makes it shorter and better guided.
 - **A kit per archetype.** The kit's key is the archetype, since the archetype is what the app stores and every
   search reads. The owner's groups are shared tool groups that several kits include: office tools in `deck`,
@@ -47,9 +49,10 @@ play loop for games). Those tools are not designed here.
   archetype's kit and unload the one before. The result carries the kit's instructions: MCP delivers server
   instructions only at `initialize`, and there is no notification to change them. The server then sends
   `tools/list_changed`. The loaded kit is per MCP session.
+- **The edge** does not add `kit` to the result: the next request's system prompt carries the kit's instructions.
 - **A call to a tool of a kit not loaded** fails with a typed error in the catalog (`kit-not-loaded`, naming the
   archetype to load), never as an unknown tool.
-- **Clients that ignore `tools/list_changed`.** A server option (`--kits all`) lists the core and every kit's tools
+- **Clients that ignore `tools/list_changed`.** A server option (`--kits all`, env `STATEUI_MCP_KITS`; the shared server takes it per session as `/mcp?kits=all`, which the bridge sends) lists the core and every kit's tools
   from the start, which is today's behaviour; loading then only returns the instructions.
 - **The node path.** `stateui-mcp` serving a statenet node (`startNodeServer.ts`, `NodeClient`) takes its tools and
   instructions from the node when it starts. The node gives the core and each kit's tools and instructions, and the
@@ -128,11 +131,26 @@ call it and report its code word; otherwise say 'check_second not available'."
   valid document, as the archetypes never refuse a node, component or part.
 - One kit loaded at a time per session. Tool names are unique across the core and all kits; kits share a tool
   group by including the same definitions, not by copying them under new names.
-- `test/expectedTools.ts` pins the core list and each kit's list. `test/toolSet.test.ts` checks that `listTools` is
-  the core with no kit loaded and the core plus the kit after each load, that `--kits all` lists every tool once,
-  that the core instructions stay under the 15,669 cap, and that each kit's instructions stay under `MAX_TOPIC_CHARS`
-  (4,000), since they arrive as a tool result.
+- `test/expectedTools.ts` pins the core list. `kits.test.ts` checks the listed tools with no kit, after each load and
+  in `all` (every tool once), and that each kit's instructions stay under `MAX_TOPIC_CHARS` (4,000), since they arrive
+  as a tool result; `test/toolSet.test.ts` keeps the core instructions under the 15,669 cap. A kit group that gets
+  tools adds them to `expectedTools.ts` per kit.
 - Kit instructions arrive in the load result and through `ui_guide <archetype>`, never by changing the server
   instructions after `initialize`.
 - The edge keeps its tools the same bytes within a request; a kit changes only between requests.
 - No compatibility: tools and pointer lines that move into a kit leave the core.
+
+## As built
+- statenet `src/stateui/infrastructure/mcp/kits.ts`: `KIT_GROUPS`, `KIT_GROUPS_OF`, `createKits` (every archetype's kit from
+  the groups' tools), `kitInstructions`, `KitSession` (the listed tools, `find`, `load`, `afterCall`), `kitNotLoaded`,
+  `archetypeLoadedBy`. `guide.ts` marks the kit topics; `buildServerInstructions` leaves their pointer lines out;
+  `ui_guide <archetype>` answers `kitInstructions`. Test: `kits.test.ts`.
+- statenet's edge: `AgentTurns` reads the app's archetype at the start of a turn, lists the core and its kit, appends
+  the kit's instructions to the system prompt, and loads another kit after a call that sets the archetype;
+  `GET /agent/tools` answers `kits` beside `tools`, and `POST /agent/call` runs any kit's tool. Tests: `AgentTurns.test.ts`,
+  statenet-server's route tests.
+- stateui-mcp: `createStateUiMcpServer` and `createNodeMcpServer` keep a `KitSession` per MCP session, advertise
+  `tools.listChanged` and send `tools/list_changed` when a load changes the list; `--kits <one|all>` in
+  `config/options.ts`, through `startServer`, `startNodeServer`, the shared server and the bridge. Tests:
+  `test/toolSet.test.ts`, `src/config/options.test.ts`, `src/infrastructure/mcp/guide.test.ts`,
+  `src/infrastructure/mcp/instructions.test.ts`.
