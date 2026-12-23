@@ -1,6 +1,6 @@
-# MCP archetype packs
+# MCP archetype kits
 
-Status: proposed (2026-12-22); the owner decides before anything is built.
+Status: proposed (2026-12-22); not built.
 
 Asked for on 2026-12-22:
 
@@ -9,12 +9,11 @@ Asked for on 2026-12-22:
 > expand and be less generalized, with their own description, etc.
 
 ## Recommendation
-One MCP server, not several. It always serves the core tools and loads one **archetype pack** at a time beside them.
-A pack carries its own tools and its own instructions, and grows without touching the core or the other packs. The
-server swaps packs and sends the MCP `notifications/tools/list_changed`, so the client lists the tools again.
+One MCP server, not several. It always serves the core tools and loads one **archetype kit** at a time beside them.
+A kit carries its own tools and its own instructions, and grows without touching the core or the other kits. The
+server swaps kits and sends the MCP `notifications/tools/list_changed`, so the client lists the tools again.
 
-The word pack is already taken: a content pack is a bundle of parts with terms (`packs.md`). The owner picks the word
-before this is built (kit and bench are free).
+The word is kit (owner, 2026-12-22): pack already names a bundle of parts with terms (`packs.md`).
 
 ## What exists today
 - **The tools are generic.** The 44 tools in `stateui-mcp/test/expectedTools.ts` all work on any document: none
@@ -30,50 +29,50 @@ before this is built (kit and bench are free).
   definitions (`createAgentTools`) and sends them to the Anthropic API on each request, tools first, as a cached prefix
   that stays the same bytes for the whole turn.
 
-So a pack today would hold instructions and the archetype's topic pointers, and no tools. It pays off once tools
+So a kit today would hold instructions and the archetype's topic pointers, and no tools. It pays off once tools
 specific to an archetype are wanted (slide and cell operations for office, mesh and rig operations for 3D, tuning the
 play loop for games). Those tools are not designed here.
 
 ## The design
-- **Core.** The 44 tools and the instructions as now, less the pointer lines of the topics that move into packs.
-  The core is enough to build any archetype, as it is today; a pack makes it shorter and better guided.
-- **A pack per archetype.** The pack's key is the archetype, since the archetype is what the app stores and every
-  search reads. The owner's groups are shared tool groups that several packs include: office tools in `deck`,
+- **Core.** The 44 tools and the instructions as now, less the pointer lines of the topics that move into kits.
+  The core is enough to build any archetype, as it is today; a kit makes it shorter and better guided.
+- **A kit per archetype.** The kit's key is the archetype, since the archetype is what the app stores and every
+  search reads. The owner's groups are shared tool groups that several kits include: office tools in `deck`,
   `document` and `workbook`; scene tools in `model3d` and `game3d`; play-loop tools in `game2d` and `game3d`; drawing
-  tools in `diagram` and `game2d`. The `app` pack starts empty.
-- **What a pack holds.** Its tools (names unique across the core and every pack), its instructions (the archetype's
+  tools in `diagram` and `game2d`. The `app` kit starts empty.
+- **What a kit holds.** Its tools (names unique across the core and every kit), its instructions (the archetype's
   steps from `archetypeGuides.ts` and the pointer lines of its topics) and its topics. Every topic stays readable through
-  `ui_guide` whatever pack is loaded.
+  `ui_guide` whatever kit is loaded.
 - **Loading.** `ui_app_create` and `ui_app_configure` with `archetype`, and `ui_guide <archetype>`, load that
-  archetype's pack and unload the one before. The result carries the pack's instructions: MCP delivers server
+  archetype's kit and unload the one before. The result carries the kit's instructions: MCP delivers server
   instructions only at `initialize`, and there is no notification to change them. The server then sends
-  `tools/list_changed`. The loaded pack is per MCP session.
-- **A call to a tool of a pack not loaded** fails with a typed error in the catalog (`pack-not-loaded`, naming the
+  `tools/list_changed`. The loaded kit is per MCP session.
+- **A call to a tool of a kit not loaded** fails with a typed error in the catalog (`kit-not-loaded`, naming the
   archetype to load), never as an unknown tool.
-- **Clients that ignore `tools/list_changed`.** A server option (`--packs all`) lists the core and every pack's tools
+- **Clients that ignore `tools/list_changed`.** A server option (`--kits all`) lists the core and every kit's tools
   from the start, which is today's behaviour; loading then only returns the instructions.
 - **The node path.** `stateui-mcp` serving a statenet node (`startNodeServer.ts`, `NodeClient`) takes its tools and
-  instructions from the node when it starts. The node gives the core and each pack's tools and instructions, and the
+  instructions from the node when it starts. The node gives the core and each kit's tools and instructions, and the
   local server swaps them as above.
-- **The edge.** The agent service chooses the pack when a turn starts, from the app's archetype, and appends the pack's
+- **The edge.** The agent service chooses the kit when a turn starts, from the app's archetype, and appends the kit's
   instructions to the system prompt. The tools stay fixed within a request. When a call in the turn changes the
-  archetype, the next request of the loop carries the new pack: one cache write, since the tools head the cached prefix.
+  archetype, the next request of the loop carries the new kit: one cache write, since the tools head the cached prefix.
   Magnetic's first turn, which sets the archetype today (`edge/agent/instructions.ts`), is the usual case.
 
 ## Separate servers, compared
-| | One server, packs | Separate servers |
+| | One server, kits | Separate servers |
 |---|---|---|
 | Shared tools | the core once | every server needs `ui_list`, `ui_get`, `ui_validate`, the preview and the data tools, so they repeat under prefixed names (`mcp__stateui-office__ui_get` beside `mcp__stateui__ui_get`) and the model must choose between copies |
 | Cross-archetype work | a deck with a chart, a game with a form: the core and an `archetype` argument on a search reach it | the agent needs two servers loaded, or the tool is copied into both |
 | Who switches | the agent, by setting the archetype | the person, by enabling servers in the client's config; the agent cannot |
-| Instructions | core under its cap, each pack under its own | each server has its own, but a client loads every configured server, so the texts add up unless the person disables some |
+| Instructions | core under its cap, each kit under its own | each server has its own, but a client loads every configured server, so the texts add up unless the person disables some |
 | Shared state | one process holds the data dir or node session, the preview server and Chromium | each server opens them again; several processes on one data dir need the shared server (`stateui-local`) |
-| The edge | one tool set with a pack chosen per turn | nothing changes: the edge does not use MCP, so it would compose the same pieces anyway |
-| Clients without `tools/list_changed` | need `--packs all` | work, each server with its fixed list |
-| Own description and instructions | per pack, delivered in the load result | per server, delivered at `initialize` |
+| The edge | one tool set with a kit chosen per turn | nothing changes: the edge does not use MCP, so it would compose the same pieces anyway |
+| Clients without `tools/list_changed` | need `--kits all` | work, each server with its fixed list |
+| Own description and instructions | per kit, delivered in the load result | per server, delivered at `initialize` |
 
-Separate servers win only on clients that never refresh the tool list, and `--packs all` covers those. The archetype is
-a property of the app the agent works on, so one server whose pack follows the app matches the model; a server per
+Separate servers win only on clients that never refresh the tool list, and `--kits all` covers those. The archetype is
+a property of the app the agent works on, so one server whose kit follows the app matches the model; a server per
 archetype ties it to the client's configuration instead.
 
 ### Which clients honor `tools/list_changed`
@@ -84,16 +83,16 @@ tool search when a server lists many, which already cuts what a long list costs 
 client against a test server that swaps a tool after a call.
 
 ## Rules and Constraints
-- The packs are keyed by the closed list of archetypes in stateui-app's core; there is no pack outside it.
-- The core alone can build every archetype. A pack narrows and adds; it never takes a core tool away or refuses a
+- The kits are keyed by the closed list of archetypes in stateui-app's core; there is no kit outside it.
+- The core alone can build every archetype. A kit narrows and adds; it never takes a core tool away or refuses a
   valid document, as the archetypes never refuse a node, component or part.
-- One pack loaded at a time per session. Tool names are unique across the core and all packs; packs share a tool
+- One kit loaded at a time per session. Tool names are unique across the core and all kits; kits share a tool
   group by including the same definitions, not by copying them under new names.
-- `test/expectedTools.ts` pins the core list and each pack's list. `test/toolSet.test.ts` checks that `listTools` is
-  the core with no pack loaded and the core plus the pack after each load, that `--packs all` lists every tool once,
-  that the core instructions stay under the 15,669 cap, and that each pack's instructions stay under `MAX_TOPIC_CHARS`
+- `test/expectedTools.ts` pins the core list and each kit's list. `test/toolSet.test.ts` checks that `listTools` is
+  the core with no kit loaded and the core plus the kit after each load, that `--kits all` lists every tool once,
+  that the core instructions stay under the 15,669 cap, and that each kit's instructions stay under `MAX_TOPIC_CHARS`
   (4,000), since they arrive as a tool result.
-- Pack instructions arrive in the load result and through `ui_guide <archetype>`, never by changing the server
+- Kit instructions arrive in the load result and through `ui_guide <archetype>`, never by changing the server
   instructions after `initialize`.
-- The edge keeps its tools the same bytes within a request; a pack changes only between requests.
-- No compatibility: tools and pointer lines that move into a pack leave the core.
+- The edge keeps its tools the same bytes within a request; a kit changes only between requests.
+- No compatibility: tools and pointer lines that move into a kit leave the core.
