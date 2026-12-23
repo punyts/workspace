@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 4 and 5a built.
+Status: designed 2026-12-17; stages 1 to 4, 5a and 6a built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -217,6 +217,21 @@ runs its tools:
 6. **The board and the shell**: tiles, fit, menus, the chat, share, mounts, the address and keys as the editor's and
    the board's logic. `screens.ts`, `shell.ts`, `code.ts` and the hearing tables and own maps are removed; the editor
    page is the boot.
+   - 6a **The boot and the pages' inputs**, built before 5b to 5d (owner, 2026-12-23: "Boot and inputs first"), so the
+     views move without new glue. The editor page carries the editor's data (the app's id, name and workspace) and
+     writes it as changes the editor's logic hears once it is ready, as `app-page.js` does for every page. An
+     `embeddedApp` binds data of the app inside to the editor's: `inputs` (a path inside to a path here, both below
+     `$.data`) writes each value in when the app mounts and whenever it changes, `outputs` writes back what the app
+     inside changes at a path; a value already there is not written again. The host's `EmbeddedApp` gains `write`,
+     and a page statenet's host attaches gives `write` and `state` (what its own logic changed). The Theme page is bound
+     so: it gets the app, its name, the revision, the view shown, the way back and the theme Statenet opens, and keeps
+     the theme it shows in the editor (`themeChosen`); the shell takes a revision a page keeps in the editor. Its glue
+     left `views.ts`.
+     As built: stateui-app `src/dom/embed/types.ts` and `answer.ts` (`write`; test in `answer.browser.test.ts`);
+     stateui-components `src/shared/embed/bindings.ts` (tests in `bindings.test.ts`) and `embedded-app` (test in
+     `test/composites/embedded-app.browser.test.ts`); statenet `src/stateui/browser/host.ts` (`attachPage`),
+     `src/edge/http/shell.ts` (`editorData`, `EDITOR_DATA`), `views.ts` and `src/edge/editor/EditorApp.ts`; magnetic
+     `scripts/system/editor/editor.mjs` (`THEME_BOUND`) and `theme.mjs` (`rules.shown`, `rules.revised`).
 
 ## Rules and Constraints
 
