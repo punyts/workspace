@@ -58,12 +58,13 @@ group (`ACCOUNTS_LOOKUPS`, `ORGS_LOOKUPS`, `ACCESS_LOOKUPS`, together `EDGE_LOOK
 the owner's records, the field it keys by, the fields it carries, an expiry field and whether it is unique.
 
 The aggregate writes each edge namespace's lookup rows to `state_lookup` in the same save as the state
-(`writeLookups`). Before a change that gives its owner a new unique key is written, the records claim the key in
-storage (`EdgeRecordStorage.claim`): one transaction inserts the change's unique rows, and the unique index on
-`state_lookup (name, key)` refuses a key another owner's row holds, so of two claims at once, from any server, the
-second waits for the first and is refused (`LookupTaken`), as a later one is. A change whose write fails gives up its
-claim (`restore` rewrites the owner's rows from its stored state). A claimed row is found from the claim on, a moment
-before the change is saved. A row past its expiry is never answered and gives up a unique key. Adding a lookup is a code change; its
+(`writeLookups`). A change that gives its owner a new unique key first claims the key (`EdgeRecordStorage.claim`):
+one statement inserts it into `lookup_claim`, keyed by lookup name and key, and a key another owner's change claims
+refuses the change (`LookupTaken`). Of two claims at once, from any server, the second waits for the first's
+transaction and is refused. The change then checks `state_lookup` for another owner's live row (`LookupTaken` again),
+writes, and gives the claim up once the save is durable, when the saved row holds the key; a failed change gives it up
+too. A claim its server never gives up lapses after a minute. The claims are a table of their own because a server may
+only read `state_lookup`, which the aggregate writes. A row past its expiry is never answered and gives up a unique key. Adding a lookup is a code change; its
 rows are written the next time each owner's records change.
 
 ## Expiry
@@ -74,7 +75,7 @@ lookup ignores them.
 ## Migrations after this
 - **A data change** is a set of writes through `EdgeRecords`, at start, recorded in the system records so it never
   writes twice.
-- **SQL migrations** remain for state's own tables, `state_lookup`, the tables above that stay, and the derived indexes,
+- **SQL migrations** remain for state's own tables, `state_lookup`, `lookup_claim`, the tables above that stay, and the derived indexes,
   as numbered files.
 
 ## Rules and Constraints
@@ -107,8 +108,9 @@ lookup ignores them.
   `backend.ts` adds `records` to `EdgeBackend`, and `records` and `numbers` to the store context.
   Tests: `records.test.ts` and each group's `*.test.ts`.
 - statenet-pg: `migrations/0002_owners_and_lookups.sql` (the registry table, `state_lookup`, and the tables that moved
-  from the edge's migrations); `src/state/edgeRecords.ts` (`PgEdgeRecordStorage` with `claim` and `restore`, `writeLookups`, called
-  from `PgDirectory`), tested in `edgeRecords.test.ts` (two owners claiming one key at once); `src/edge/rows.ts` (`pgWorkspaceRows`, `pgRetentionRows`, `pgAppMoveRows`).
+  from the edge's migrations); `src/state/edgeRecords.ts` (`PgEdgeRecordStorage` with `claim` and `release`, `writeLookups`, called
+  from `PgDirectory`), tested in `edgeRecords.test.ts` (two owners claiming one key at once);
+  `migrations/0003_lookup_claims.sql` (`lookup_claim`); `src/edge/rows.ts` (`pgWorkspaceRows`, `pgRetentionRows`, `pgAppMoveRows`).
   `edge-migrations/`, `STATENET_EDGE_MIGRATIONS` and the Postgres stores are deleted.
 - statenet-server: `src/backend.ts` and `src/edgeStores.ts` compose the records' stores; `ALL_MIGRATIONS` drops the
   edge set; the `import` command is removed.
