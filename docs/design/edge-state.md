@@ -1,7 +1,6 @@
 # The edge's tables become state
 
-Status: built (2026-12-22), before sign-ups open (owner, 2026-12-22). The old tables are dropped by a later migration,
-in the deploy after the carry-over has run on hosted (below).
+Status: built (2026-12-22), before sign-ups open (owner, 2026-12-22).
 
 Asked for on 2026-12-22, after the last reset of the hosted database before Magnetic gets users. Asked how schema
 changes would be made from now on, the owner said: "For migrations, we can do the same things as the seeding, write the
@@ -35,8 +34,7 @@ Where every record lives is listed in `src/edge/records/layout.ts`:
 - **An org:** `org`, `members`, `groups`, `invites`, `domains`, `policy`, `sso`, `saml`, `scim`, `samlRequests`,
   `scimUsers`, `audit`.
 - **A workspace owner:** `stamps`, `connections`, `oauthStates`, `packs`, `usage`, `permissions`.
-- **The system owner:** `feedback`, `pages`, `samlAssertions`, `admins`, `serverSpend`, the system audit log and
-  `carriedOver`.
+- **The system owner:** `feedback`, `pages`, `samlAssertions`, `admins`, `serverSpend` and the system audit log.
 
 Keys are never integer-like: text keys are `x` + base64url, token keys `k` + a SHA-256, days `d` + the date, audit
 events `e` + time and a random suffix. Tokens are kept only as hashes. Secrets (SSO client secrets, connection secrets)
@@ -70,19 +68,9 @@ Records that expire (sessions, device links, agent asks and tokens, SAML request
 expiry time. A store treats an expired record as absent and removes expired ones in the changes it already makes; the
 lookup ignores them.
 
-## The carry-over
-The hosted database held one person (the owner, owner number 1000000001) and one org (geekshake, 1000000000). At start,
-before the server's orgs are made, `pgCarryOver` (statenet-pg `src/edge/carryOver.ts`) copies the old tables' rows into
-the records, once, when `app_user` still exists and the system records have no `carriedOver`. It copies people,
-identities, orgs with their members, groups, invites, domains and policies, permissions, credits, packs, connections,
-feedback, share answers, published pages, editor views, stamps and the audit log, with their ids; owners keep their
-numbers. Sessions, device links, agent tokens and the agent's request log are not copied: people sign in again, and
-spend starts over. Rows of an owner the registry no longer has are left behind and counted. An org's SSO, SAML and SCIM
-settings are not carried over, and neither is `requireSso` in its policy.
-
 ## Migrations after this
 - **A data change** is a set of writes through `EdgeRecords`, at start, recorded in the system records so it never
-  writes twice, as the carry-over does.
+  writes twice.
 - **SQL migrations** remain for state's own tables, `state_lookup`, the tables above that stay, and the derived indexes,
   as numbered files.
 
@@ -105,21 +93,20 @@ settings are not carried over, and neither is `requireSso` in its policy.
 ## Decisions
 - **Built before sign-ups open** (owner, 2026-12-22: "Before sign-ups"). Hosted Magnetic was reset on 2026-12-22 as the
   last reset before users, so the move needs no general data migration.
-- **Invites wait for the move** (owner, 2026-12-22: "Invite after the move"). Until it ships, the hosted edge holds
-  the owner's own account and the geekshake org; the carry-over copies them with their ids kept, since a person's apps
-  are stored under their user id. Other people are invited to geekshake once the move is live.
+- **Invites wait for the move** (owner, 2026-12-22: "Invite after the move"). The move shipped with a one-time copy of
+  the old tables into the records, which ran on hosted on 2026-12-22. The owner then had the hosted database reset
+  ("You can do a reset and reseed I haven't created anything yet"), so the copy was removed and no old table exists.
 
 ## As built
 - statenet `src/edge/records/`: `records.ts` (`EdgeRecords`, `MemoryEdgeRecords`, write helpers), `lookups.ts`
   (declarations, `LookupTaken`), `StateEdgeRecords.ts` (over the node and `EdgeRecordStorage`; `EdgeNamespaces`),
   `layout.ts`, `audit.ts`; `stores/accounts/`, `stores/orgs/`, `stores/access/` (each store of `EdgeStores` over the
-  records). `src/edge/server/startEdge.ts` hosts the edge namespaces and runs the backend's `carryOver`;
-  `backend.ts` adds `records` and `carryOver` to `EdgeBackend`, and `records` and `numbers` to the store context.
+  records). `src/edge/server/startEdge.ts` hosts the edge namespaces;
+  `backend.ts` adds `records` to `EdgeBackend`, and `records` and `numbers` to the store context.
   Tests: `records.test.ts` and each group's `*.test.ts`.
 - statenet-pg: `migrations/0002_owners_and_lookups.sql` (the registry table, `state_lookup`, and the tables that moved
   from the edge's migrations); `src/state/edgeRecords.ts` (`PgEdgeRecordStorage`, `writeLookups`, called from
-  `PgDirectory`); `src/edge/rows.ts` (`pgWorkspaceRows`, `pgRetentionRows`, `pgAppMoveRows`); `src/edge/carryOver.ts`.
+  `PgDirectory`); `src/edge/rows.ts` (`pgWorkspaceRows`, `pgRetentionRows`, `pgAppMoveRows`).
   `edge-migrations/`, `STATENET_EDGE_MIGRATIONS` and the Postgres stores are deleted.
 - statenet-server: `src/backend.ts` and `src/edgeStores.ts` compose the records' stores; `ALL_MIGRATIONS` drops the
-  edge set; the `import` command is removed. Test: `src/storage/carryOver.test.ts` (the old schema in
-  `src/storage/fixtures/0001_edge.sql`, migrated, then started).
+  edge set; the `import` command is removed.
