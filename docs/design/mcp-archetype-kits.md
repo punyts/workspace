@@ -25,7 +25,7 @@ The word is kit (owner, 2026-12-22): pack already names a bundle of parts with t
 - **The instructions are near their cap.** `buildServerInstructions` (`statenet/.../mcp/instructions.ts`) serves the
   always-on topics `start`, `sections` and `keys` in full and one pointer line for each of the other 41 topics.
   `test/toolSet.test.ts` caps the served text at 15,669 characters; without the catalog it is 7,095 with the kit topics moved out (8,542 before).
-- **The edge does not speak MCP to its agent.** `statenet/src/edge/agent/AgentTurns.ts` takes the same tool
+- **The edge does not speak MCP to its agent.** `magnetic-agent/src/AgentTurns.ts` takes the same tool
   definitions (`createAgentTools`) and sends them to the Anthropic API on each request, tools first, as a cached prefix
   that stays the same bytes for the whole turn.
 
@@ -60,7 +60,7 @@ play loop for games). Those tools are not designed here.
 - **The edge.** The agent service chooses the kit when a turn starts, from the app's archetype, and appends the kit's
   instructions to the system prompt. The tools stay fixed within a request. When a call in the turn changes the
   archetype, the next request of the loop carries the new kit: one cache write, since the tools head the cached prefix.
-  Magnetic's first turn, which sets the archetype today (`edge/agent/instructions.ts`), is the usual case.
+  Magnetic's first turn, which sets the archetype today (`magnetic-agent/src/instructions.ts`), is the usual case.
 
 ## Separate servers, compared
 | | One server, kits | Separate servers |

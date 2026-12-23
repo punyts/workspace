@@ -645,11 +645,11 @@ which the owner decided (Decisions).
 
 ### Stage 5c, the routes, the agent service and the entry point (2026-12-02)
 - statenet: `src/edge/server/` (`startEdge.ts`, `backend.ts` with `EdgeBackend` and `AgentBrowsers`, the route
-  files), `src/edge/stores/` (the store interfaces), `src/edge/agent/` (the agent service: model, sessions, turns,
-  routes, web tools), `src/edge/http/` (pages, shell, texts, the token socket's pieces), `src/edge/pages/`
+  files), `src/edge/stores/` (the store interfaces), `src/edge/agent/` (the agent's port, sessions and
+  routes; the model, turns and web tools are magnetic-agent's since `magnetic-agent-repo.md`), `src/edge/http/` (pages, shell, texts, the token socket's pieces), `src/edge/pages/`
   (`SeedPages`, `PersonPages`, contracts), the editor, inspector, locale, logic, screens, side, theme, apps, admin,
   home, orgs (`AppAccess`, `Instances`, `Lifecycle`), requests, sharing, grants, workspaces and `statenet` pages,
-  `src/edge/testing/` (`MockAgentModel`, `homeOf`); `src/stateui/` gains the use cases and tools without a browser
+  `src/edge/testing/` (`homeOf`); `src/stateui/` gains the use cases and tools without a browser
   (`createWorkspaceTools`, `createAgentTools`, `createBrowserTools`, the guide and instructions), the HTTP server, the
   seeds, `installStarters`, `copyAppParts` and `testing/library.ts`; `scripts/build-host.mjs` builds the host page's
   script; the categories `statenet.edge.*`, `statenet.preview`, `.index`, `.releases`, `.storage`.

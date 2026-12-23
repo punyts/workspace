@@ -52,7 +52,7 @@ A turn is paid by the workspace of the app it runs in.
 - `statenet-pg/src/edge/agent/Budgets.ts`: the decision per workspace and its refusals; `charge` defaults the
   workspace to the person's own.
 - `statenet/src/edge/server/startEdge.ts`: `ORG_NO_AGENT`, `workspaceRefusal`, the agent's places (own always), the
-  home usage line, `/budget` per workspace. `src/edge/agent/AgentTurns.ts` checks the app's workspace.
+  home usage line, `/budget` per workspace. magnetic-agent's `src/AgentTurns.ts` checks the app's workspace.
 - Removed: the beta (statenet `stores/beta.ts`, `server/betaRoutes.ts`; statenet-pg `src/edge/beta/`; statenet-server
   `src/testing/betaPersonas.ts`, `src/server/beta.test.ts`, the options `--seed`, `--user-allowance`, `--beta-org`,
   `--beta-budget`; magnetic's `magnetic-beta` page), the `ownWorkspaces` policy, the settings `places` and

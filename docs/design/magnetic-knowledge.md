@@ -17,7 +17,7 @@ It is Magnetic's: the tool comes from statenet-server through the edge's search 
 set (`createAgentTools`) and the local `stateui` MCP do not get it, and stateui-mcp's pinned tool list does not change.
 The edge's `/agent/tools` (a remote stateui-mcp) now lists the server's search tools as its own agent has them.
 Where `knowledge_search` is among them, the agent's system prompt and the remote MCP's instructions gain
-`KNOWLEDGE_INSTRUCTIONS` (statenet `src/edge/agent/instructions.ts`): search once for the business or need before
+`KNOWLEDGE_INSTRUCTIONS` (statenet `src/edge/agent/EdgeAgent.ts`): search once for the business or need before
 planning an app, and for the design before choosing a theme or designing a screen; the person's words win. The local
 `stateui` MCP's instructions do not change.
 
@@ -70,7 +70,7 @@ guide) and `limit` (8 by default, at most 25).
 - `statenet-server/src/backend.ts`: the `knowledge` option, `guideKnowledge`, the tool among the search tools;
   `src/cli.ts` reads `<product>/knowledge`. Test: `src/server/search.test.ts` ("Knowledge search").
 - `statenet/src/edge/server/startEdge.ts`: `/agent/tools` lists the server's search tools, with
-  `KNOWLEDGE_INSTRUCTIONS` when knowledge_search is there; `src/edge/agent/instructions.ts`: `KNOWLEDGE_INSTRUCTIONS`
+  `KNOWLEDGE_INSTRUCTIONS` when knowledge_search is there; `src/edge/agent/EdgeAgent.ts`: `KNOWLEDGE_INSTRUCTIONS`
   and `agentSystemPrompt`'s `knowledge`. Test: `src/edge/agent/AgentSessions.test.ts`.
 - `docs/research/design-*.md`: the ten design practice files.
 - `magnetic/scripts/knowledge/chunks.mjs`, `scripts/buildKnowledge.mjs`, `knowledge/`. Test: `test/knowledge.test.ts`.

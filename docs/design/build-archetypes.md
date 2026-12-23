@@ -16,7 +16,7 @@ unused in the code, unlike kind, type, category, format, mode and medium.
   data app: theme, model and dataset, a shell pattern, screens, sections, logic. A deck, document or workbook starts from
   a library pattern (`universal.slides.deck`, `universal.docs.report`, `universal.sheets.editor`) that only its topic
   names, behind one pointer line among about 40. Eleven of the 41 topics are 3D.
-- Magnetic's agent prompt (`statenet/src/edge/agent/instructions.ts`) starts every app from a header, body and footer
+- Magnetic's agent prompt (`magnetic-agent/src/instructions.ts`) starts every app from a header, body and footer
   home screen and a to-do example.
 - `knowledge_search` holds 27,839 passages, about 98% of them business software (research 6,879, screens 7,926,
   models 5,933, apps 3,401, businesses 2,718, components 452, design 438). `KNOWLEDGE_INSTRUCTIONS` asks for a search
@@ -87,7 +87,7 @@ Built on 2026-12-22: "build the archetypes".
   `instructions.test.ts`.
 - **Magnetic.** Magnetic still makes an app of archetype `app` with a header, body and footer; its agent sets another
   archetype with `ui_app_configure` on the first turn and replaces the home root with that archetype's start
-  (`statenet/src/edge/agent/instructions.ts`). Choosing the archetype when the app is made is not built.
+  (`magnetic-agent/src/instructions.ts`). Choosing the archetype when the app is made is not built.
 
 ## Rules and Constraints
 - One closed list of archetypes, in stateui-app's core with the other vocabularies.

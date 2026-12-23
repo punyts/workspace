@@ -14,7 +14,9 @@ import { generateKeyPair, startRelayNode } from '@punyts/statenet';
 import { ALL_MIGRATIONS } from '@punyts/statenet-server';
 import { editAccount, roleDatabases, startTestEdge, TEST_SYSTEM_SEED } from '@punyts/statenet-server/testing';
 import { memoryMailer, SecretBox, set, signatureOf, textKey } from '@punyts/statenet/edge';
-import { MockAgentModel, startMockOidcProvider } from '@punyts/statenet/edge/testing';
+import { startMockOidcProvider } from '@punyts/statenet/edge/testing';
+import { magneticAgent } from '@punyts/magnetic-agent';
+import { MockAgentModel } from '@punyts/magnetic-agent/testing';
 import { startStatenetAggregate, StatenetAuthority } from '@punyts/statenet/node';
 import { aggregateStorage, PgAuthorityKeys, PgDirectory } from '@punyts/statenet-pg';
 import { workspaceSaves } from '@punyts/stateui-pg';
@@ -73,7 +75,7 @@ const magnetic = await startTestEdge({
     mailer,
     // Connections may call the stand-in API on loopback, over http
     connectionGuard: { allowHttp: true, allowPrivate: true },
-    agent: { model: new MockAgentModel(), budgets: { monthly: 100 } },
+    agent: { make: magneticAgent({ model: new MockAgentModel() }), budgets: { monthly: 100 } },
     // Agent use is bought through the stand-in Stripe on the API port, with test keys made up for it
     payments: { stripe: { secretKey: 'sk_test_e2e', webhookSecret: 'whsec_e2e', api: `http://127.0.0.1:${port + 3}` } }
 });

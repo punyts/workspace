@@ -20,6 +20,7 @@ stateui-game/
 stateui-folio/
 stateui-pg/
 magnetic/
+magnetic-agent/
 statenet-server/
 # Build and test output saved locally
 *.log

@@ -14,7 +14,8 @@ Asked for on 2026-11-26:
 
 Decided on 2026-11-27: "Claude API's own web fetch and web search, behind a flag and org policy."
 
-File references are to `magnetic/src/…` unless they name another library. Line numbers are those of 2026-11-26.
+The agent's code is now in magnetic-agent, behind statenet's `EdgeAgent` port (`magnetic-agent-repo.md`). File
+references are to `magnetic/src/…`, where the code was on 2026-11-26, unless they name another library.
 
 ## How the agent works now
 

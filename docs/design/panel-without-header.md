@@ -42,6 +42,6 @@ The library's helpers build this shape: `heading(title)` and `titled(title, chil
   `test/patternWrite.test.ts`, `test/patternCreate.test.ts`, `test/treeTool.test.ts`,
   `test/endToEnd.integration.test.ts`.
 - stateui-app: `src/core/convert/fixtures/`.
-- statenet: `src/edge/agent/instructions.ts`, `src/stateui/testing/`, `seed/2/component/lumen-desktop.json`,
+- magnetic-agent: `src/instructions.ts`; statenet: `src/stateui/testing/`, `seed/2/component/lumen-desktop.json`,
   `northwind-ops.json`, the rebuilt seeds. Test: `src/edge/http/actionSweep.test.ts`.
 - magnetic: `scripts/system/orgPages.mjs`, `admin.mjs`, `billing.mjs`, `connections.mjs`, `home.mjs`, `seed/`.
