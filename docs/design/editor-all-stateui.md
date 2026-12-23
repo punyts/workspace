@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 4, 5a, 5b and 6a built.
+Status: designed 2026-12-17; stages 1 to 4, 5a to 5c and 6a built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -232,7 +232,21 @@ runs its tools:
      gone), `src/edge/pages/ownMaps.ts`, `src/edge/http/views.ts` and `src/edge/editor/EditorApp.ts`; magnetic
      `scripts/system/editor/locale.mjs` (`LOCALE_LOGIC`), `editor.mjs` (`LOCALE_BOUND`) and `texts.mjs`;
      statenet-server `src/server/viewRoutes.test.ts` (two trees in one save).
-   - 5c Logic, 5d Statenet and the side panel: still read and written by `views.ts`.
+   - 5c **Logic** (owner, 2026-12-23: "Yes, do Logic"). The Logic page reads the app's units and the screens' handlers
+     (`GET /edit/<id>/views/logic`) and draws a card per unit in its lane through stateui-components' `logicView`. A
+     card moved to the other lane by its button (`$row.runs`) or dragged on the board, and a unit deleted once a dialog
+     confirms it, make a write (`logicWrite`) with its Undo step that the page hands the editor (its output to
+     `$.data.writes.logicWrite.request`): the editor's own `logicWrite` effect sends it at the revision it holds and
+     records the step, as its other writes do. A module's unit, or one that must stay on the server, is not moved: the
+     line says why and the card goes back. New names the unit (`logicNew`) and asks the editor to open it at the side,
+     as a card pressed does (`logicAsk`). The forms at the side stay in `views.ts` until 5d: it lights the unit open
+     (`logicChosen`) and says the forms' line through the page (`logicSays`), whose `logicSaid` shows the latest of
+     that and its own.
+     As built: stateui-components `src/shared/views/logicView.ts` (tests in `logicView.test.ts`) and
+     `src/functions/embeddedApp.ts`; statenet `src/edge/logic/LogicPage.ts`, `src/edge/pages/ownMaps.ts`,
+     `src/edge/http/views.ts` and `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/logic.mjs`
+     (`LOGIC_LOGIC`), `editor.mjs` (`LOGIC_BOUND`, the `logicWrite` effect) and `texts.mjs`.
+   - 5d Statenet and the side panel: still read and written by `views.ts`.
 6. **The board and the shell**: tiles, fit, menus, the chat, share, mounts, the address and keys as the editor's and
    the board's logic. `screens.ts`, `shell.ts`, `code.ts` and the hearing tables and own maps are removed; the editor
    page is the boot.
