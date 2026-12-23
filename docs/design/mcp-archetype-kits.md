@@ -76,11 +76,51 @@ a property of the app the agent works on, so one server whose kit follows the ap
 archetype ties it to the client's configuration instead.
 
 ### Which clients honor `tools/list_changed`
-To check before building. As of this writing: Claude Code and VS Code's agent mode refresh the list on the notification;
-Cursor added it during 2025; Claude Desktop and claude.ai connectors have been inconsistent; the Anthropic API's MCP
-connector reads the list per request, so a swap applies to the next request. Claude Code also defers MCP tools behind its
-tool search when a server lists many, which already cuts what a long list costs there. The check is one session per
-client against a test server that swaps a tool after a call.
+The check is `bin/mcp-list-changed-check.mjs`, an MCP server over stdio (or Streamable HTTP with `--http <port>`). At
+the start it lists one tool, `check_first`. Calling it adds `check_second` and sends `tools/list_changed` while the call
+is open. A client passes when it lists and calls `check_second` in the same session without a restart; `check_second`
+answers with the code word "kestrel". `--log <file>` records each `initialize`, `tools/list` and `tools/call`, so the
+log shows whether the client listed the tools again.
+
+| Client | Version | Date | Result |
+|---|---|---|---|
+| Claude Code CLI, stdio | 2.1.318 | 2026-12-22 | passes: one print-mode turn listed the tools again 4 ms after the notification and called `check_second` |
+| Claude Code CLI, Streamable HTTP | 2.1.318 | 2026-12-22 | passes, the same way |
+| Claude Code in the desktop app's Code tab | | | not run: needs a new session with the server added (steps below) |
+| Claude Desktop chat | | | not run (steps below) |
+| claude.ai connectors | | | not run: needs a public HTTPS address (steps below) |
+| VS Code agent mode | | | not run: the agent cannot be driven from the command line (steps below) |
+| Cursor | | | not run: not installed on this machine (steps below) |
+| Anthropic API MCP connector | | | not run: needs a public HTTPS address (steps below) |
+
+A client that fails gets the server started with `--kits all`: it lists every kit's tools from the start, so it pays the
+whole list's size on every request, as today, and loading a kit only returns its instructions. The archetype then
+narrows the searches and the guide, not the tool list. A client that defers MCP tools behind a tool search (Claude Code
+does when a server lists many) pays little for the long list either way.
+
+Steps for the clients not yet run. Each passes when the reply gives the code word "kestrel" and the log shows a second
+`tools/list` after the notification. The prompt for each is: "Call check_first. Then, if check_second is available,
+call it and report its code word; otherwise say 'check_second not available'."
+- **The Code tab.** `claude mcp add --scope user check -- node D:/Projects/code/punyts/bin/mcp-list-changed-check.mjs --log D:/check-code-tab.log`,
+  open a new Code tab session, send the prompt, then `claude mcp remove --scope user check`. Note the app's version
+  (Help, About).
+- **Claude Desktop chat.** Add `"check": { "command": "node", "args": ["D:/Projects/code/punyts/bin/mcp-list-changed-check.mjs", "--log", "D:/check-desktop.log"] }`
+  under `mcpServers` in `%APPDATA%\Claude\claude_desktop_config.json`, restart the app, start a new chat, send the
+  prompt. Remove the entry afterwards.
+- **VS Code agent mode.** `code --add-mcp "{\"name\":\"check\",\"command\":\"node\",\"args\":[\"D:/Projects/code/punyts/bin/mcp-list-changed-check.mjs\",\"--log\",\"D:/check-vscode.log\"]}"`,
+  open Copilot Chat in Agent mode, start the server from the MCP list if it is stopped, send the prompt. Note
+  `code --version`. Remove the server from the MCP list afterwards.
+- **Cursor.** The same entry as Claude Desktop's in `%USERPROFILE%\.cursor\mcp.json`; enable it under Settings, MCP,
+  send the prompt in Agent mode, note Help, About.
+- **claude.ai connectors.** `node bin/mcp-list-changed-check.mjs --http 8765 --log D:/check-claude-ai.log`, expose it
+  with a tunnel (`cloudflared tunnel --url http://127.0.0.1:8765`), add `<tunnel url>/mcp` as a custom connector under
+  Settings, Connectors, send the prompt in a new chat with the connector on. The server has no authentication and its
+  two tools return only text: stop the tunnel and remove the connector afterwards.
+- **The Anthropic API MCP connector.** With the same tunnel, one Messages request with the beta header
+  `anthropic-beta: mcp-client-2025-11-20`, `mcp_servers: [{ "type": "url", "url": "<tunnel url>/mcp", "name": "check" }]`
+  and `tools: [{ "type": "mcp_toolset", "mcp_server_name": "check" }]`, and the prompt as the user message. It passes
+  when one response holds both calls. If it calls only `check_first`, send the conversation again: a second request that
+  calls `check_second` means the connector lists the tools per request.
 
 ## Rules and Constraints
 - The kits are keyed by the closed list of archetypes in stateui-app's core; there is no kit outside it.
