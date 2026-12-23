@@ -49,14 +49,14 @@ export async function mockPerson(person: { sub: string; name: string; email: str
  * Signs a person of their own in on the page through the mock provider, with a verified email: someone no other test
  * knows, whose choices (language, appearance, editor) no other test sees. Answers their name and email
  */
-export async function signInNew(page: Page, info: TestInfo, stem: string): Promise<{ name: string; email: string }> {
+export async function signInNew(page: Page, info: TestInfo, stem: string): Promise<{ name: string; email: string; sub: string }> {
     const id = uniqueName(info, stem);
     const person = { name: `${stem[0]!.toUpperCase()}${stem.slice(1)} ${id.slice(id.lastIndexOf('-') + 1)}`, email: `${id}@example.test` };
     await mockPerson({ sub: id, ...person });
     await page.goto('/auth/mock');
     await page.waitForURL((url) => url.pathname === '/');
     await credit({ email: person.email });
-    return person;
+    return { ...person, sub: id };
 }
 
 /** Gives a dev user who signed in a verified email and a dataset of their own, as the agent would make it */
@@ -112,7 +112,7 @@ export async function seedLocaleToast(seed: { user: string; app: string }): Prom
 }
 
 /** Gives a dev user's app a theme of its own, a copy of the blue preset, as the agent would make it */
-export async function seedTheme(seed: { user: string; app: string; theme: string }): Promise<void> {
+export async function seedTheme(seed: ({ user: string } | { sub: string }) & { app: string; theme: string; accent?: string; darkAccent?: string }): Promise<void> {
     const response = await fetch(`${CONTROL}/theme`, { method: 'POST', body: JSON.stringify(seed) });
     expect(response.status, await response.text()).toBe(204);
 }
@@ -252,6 +252,13 @@ export class HomePage {
 }
 
 /** The editor at /edit/<id>, and the app at /apps/<id> under it */
+/** A part's box once it has one: null while the live app draws it again, so this tries again */
+export async function boxOf(part: Locator): Promise<{ x: number; y: number; width: number; height: number }> {
+    let box: { x: number; y: number; width: number; height: number } | null = null;
+    await expect.poll(async () => (box = await part.boundingBox()) !== null).toBe(true);
+    return box!;
+}
+
 export class EditorPage {
     /** Magnetic's editor: the panels, the rail, the chat bar, and the canvas pages under them (the board names the screens too) */
     readonly editor: Locator;
@@ -343,9 +350,10 @@ export class EditorPage {
     zone(label: string): Locator {
         return this.page.locator('.zone-layer .zone', { hasText: label });
     }
-    /** A component's card in the library, by its name */
+    /** A component's card in the library, by its name: a button named by it and its summary (a drawn name on the board is not one) */
     card(name: string): Locator {
-        return this.editor.getByText(name, { exact: true }).first();
+        const escaped = name.split('').map((character) => (/[.*+?^${}()|[\]\\]/.test(character) ? '\\' + character : character)).join('');
+        return this.editor.getByRole('button', { name: new RegExp(`^${escaped}( |$)`) }).filter({ visible: true }).first();
     }
     /** Opens the Blocks modal if it is not open (it starts closed) */
     async openLibrary(): Promise<void> {
@@ -364,13 +372,16 @@ export class EditorPage {
     /**
      * Chooses the Select tool, whose inspector opens over the left of the board (a panel does not move the board), and
      * moves the board with the Move tool until the app is clear of it, so a press on a part reaches the part. Below
-     * 760px the inspector is a sheet below the app, which the board leaves clear
+     * 760px the inspector is a sheet over the bottom of the board: the board is moved up until `part` is above it
      */
-    async clearOfInspector(): Promise<void> {
+    async clearOfInspector(part?: Locator): Promise<void> {
         const panel = this.editor.getByRole('tabpanel');
         if ((await this.tool()) !== 'select' || !(await panel.isVisible())) await this.button('Select a part of the app (S)').filter({ visible: true }).first().click();
         await expect(panel).toBeVisible();
-        if ((this.page.viewportSize()?.width ?? 1440) < 760) return;
+        if ((this.page.viewportSize()?.width ?? 1440) < 760) {
+            if (part !== undefined) await this.aboveSheet(part);
+            return;
+        }
         const inspector = await panel.boundingBox();
         const app = await this.app.boundingBox();
         if (inspector === null || app === null) throw new Error('the inspector and the app are shown');
@@ -387,9 +398,48 @@ export class EditorPage {
         await this.button('Select a part of the app (S)').filter({ visible: true }).first().click();
         await expect.poll(async () => (await this.app.boundingBox())?.x ?? 0).toBeGreaterThanOrEqual(right - 1);
     }
-    /** The hint the inspector shows while nothing is selected */
+    /** The live app's own buttons: not the Select tool's hit areas over its parts, which are named by their paths */
+    get appButtons(): Locator {
+        return this.app.getByRole('button', { name: /^(?!\$\.)/ });
+    }
+    /** The component of the part the inspector is on, read from the page; null with nothing selected, or when the page navigated as it was read (a poll asks again) */
+    selectedComponent(): Promise<string | null> {
+        return this.page.evaluate(async () => {
+            const page = window as unknown as { magneticShell: { selectedPath?: () => string | null }; magneticReads: { node(path: string): Promise<unknown> } };
+            const path = page.magneticShell.selectedPath ? page.magneticShell.selectedPath() : null;
+            if (path === null) return null;
+            const node = (await page.magneticReads.node(path)) as { settings?: { component?: unknown } } | null;
+            return typeof node?.settings?.component === 'string' ? node.settings.component : null;
+        }).catch((error: unknown) => {
+            if (error instanceof Error && /Execution context was destroyed/.test(error.message)) return null;
+            throw error;
+        });
+    }
+    /** Moves the board up with the Move tool, a step at a time, until `part` is above the inspector's sheet */
+    private async aboveSheet(part: Locator): Promise<void> {
+        await expect(part).toBeVisible();
+        // The sheet's top: its header sits above the tabs
+        const tabs = await this.editor.getByRole('tablist').filter({ visible: true }).first().boundingBox();
+        if (tabs === null) throw new Error('the inspector\'s tabs are shown');
+        const limit = tabs.y - 80;
+        const bottom = async (): Promise<number> => { const box = await part.boundingBox(); return box === null ? 0 : box.y + box.height; };
+        if ((await bottom()) <= limit) return;
+        await this.button('Move the canvas (H, or hold Space)').filter({ visible: true }).first().click();
+        for (let step = 0; step < 12 && (await bottom()) > limit; step++) {
+            const by = Math.min((await bottom()) - limit + 16, 100);
+            const y = limit - 8;
+            await this.page.mouse.move(12, y);
+            await this.page.mouse.down();
+            await this.page.mouse.move(12, y - by / 2, { steps: 3 });
+            await this.page.mouse.move(12, y - by, { steps: 3 });
+            await this.page.mouse.up();
+        }
+        await this.button('Select a part of the app (S)').filter({ visible: true }).first().click();
+        expect(await bottom()).toBeLessThanOrEqual(limit);
+    }
+    /** The hint the inspector's open tab shows while nothing is selected (each tab has its own) */
     get nothingSelected(): Locator {
-        return this.editor.getByText('Press S, then click a part of the app to see its properties.');
+        return this.editor.getByText('Press S, then click a part of the app to see its properties.').filter({ visible: true });
     }
 }
 

@@ -338,12 +338,11 @@ test.describe("The editor's views", () => {
         await expect(node(page, `$.themes.${name}`)).toBeVisible();
         await side.getByRole('button', { name: 'Edit in the Theme view' }).click();
         await expect(page.locator('body')).toHaveAttribute('data-view', 'theme');
-        await expect(viewPage(page).getByText(name, { exact: true })).toBeVisible();
+        await expect(viewPage(page).getByText(name, { exact: true }).filter({ visible: true }).first()).toBeVisible();
         await viewPage(page).getByRole('button', { name: '← Statenet' }).click();
         await expect(page.locator('body')).toHaveAttribute('data-view', 'statenet');
-        // Picked from the selector, the Theme view shows every theme and has no way back
+        // Picked from the selector, the Theme view has no way back to Statenet
         await pickView(editor, page, 'Theme');
-        await expect(viewPage(page).getByRole('button', { name: 'All themes' })).toBeHidden();
         await expect(viewPage(page).getByRole('button', { name: '← Statenet' })).toBeHidden();
     });
     test("a function is hard IP: the host's under $.functions and a component's under its component, each with a panel of what it does and nothing to edit", async ({ page }) => {

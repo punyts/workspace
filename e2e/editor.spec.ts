@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { BOARD, EditorPage, expect, signIn, test, uniqueName } from './fixtures.js';
 
 test.describe('The editor', () => {
@@ -241,6 +241,8 @@ test.describe('The component library', () => {
     test('a component pressed and then clicked in the app lands there', async ({ page }) => {
         await editor.ask('Place below');
         await editor.button('Close the chat').click();
+        await expect(editor.app.getByText('Place below')).toBeVisible();
+        const before = await editor.appButtons.count();
         await editor.openLibrary();
         await editor.librarySearch.fill('button');
         await editor.card('button').click();
@@ -254,7 +256,7 @@ test.describe('The component library', () => {
         const box = await editor.app.getByText('Place below').boundingBox();
         expect(box).not.toBeNull();
         if (box !== null) await page.mouse.click(box.x + box.width / 2, box.y + box.height + 4);
-        await expect(editor.app.getByRole('button')).toHaveCount(1);
+        await expect(editor.appButtons).toHaveCount(before + 1);
         await expect(placingLine).toBeHidden();
     });
 
@@ -293,8 +295,9 @@ test.describe('The component library', () => {
         test.skip((page.viewportSize()?.width ?? 1440) < 760, 'No drag on a phone');
         await editor.ask('Nothing added');
         await editor.button('Close the chat').click();
+        await expect(editor.app.getByText('Nothing added')).toBeVisible();
+        const before = await editor.appButtons.count();
         await editor.openLibrary();
-        const before = await editor.app.getByRole('button').count();
         await editor.librarySearch.fill('button');
         const from = await editor.card('button').boundingBox();
         expect(from).not.toBeNull();
@@ -307,7 +310,7 @@ test.describe('The component library', () => {
         await page.mouse.move(viewport.width - 60, viewport.height / 2, { steps: 8 });
         await page.mouse.up();
         await expect.poll(() => editor.tool()).not.toBe('place');
-        await expect(editor.app.getByRole('button')).toHaveCount(before);
+        await expect(editor.appButtons).toHaveCount(before);
     });
 
 });
@@ -325,15 +328,26 @@ test.describe('Layout and placement', () => {
         await editor.closeLibrary();
     });
 
-    /** Selects a part of the app by its text, then (with `up`) its parent from the breadcrumb: the starter screen's body */
+    /** Selects a part of the app by its text, then (with `up`) its parent, the last level of the breadcrumb above the tabs: the starter screen's body */
     async function selectText(page: Page, text: string, up = false): Promise<void> {
         await editor.clearOfInspector();
         const box = await editor.app.getByText(text, { exact: true }).boundingBox();
         expect(box).not.toBeNull();
         if (box !== null) await page.mouse.click(box.x + 4, box.y + box.height / 2);
         await expect(editor.nothingSelected).toBeHidden();
-        if (up) await editor.editor.getByRole('tabpanel').getByRole('navigation', { name: 'Breadcrumb' }).getByRole('listitem').nth(-2).click();
+        if (up) await editor.editor.getByRole('navigation', { name: 'Breadcrumb' }).filter({ visible: true }).getByRole('button').last().click();
     }
+    /** A control of the inspector, shown: its folded sections are unfolded one at a time until it is */
+    const shown = async (control: Locator): Promise<Locator> => {
+        const folded = editor.editor.getByRole('tabpanel').locator('button.toggle[aria-expanded="false"]').filter({ visible: true });
+        for (let step = 0; step < 12 && !(await control.isVisible()); step += 1) {
+            if ((await folded.count()) === 0) break;
+            await folded.first().click();
+            // A section opens over a moment: the control is given that time before the next is unfolded
+            await control.waitFor({ state: 'visible', timeout: 1500 }).catch(() => undefined);
+        }
+        return control;
+    };
     const field = (name: string) => editor.editor.getByRole('tabpanel').getByRole('combobox', { name, exact: true });
     const number = (name: string) => editor.editor.getByRole('tabpanel').getByRole('spinbutton', { name, exact: true });
     const boxOf = async (text: string) => (await editor.app.getByText(text, { exact: true }).boundingBox()) as { x: number; y: number; width: number; height: number };
@@ -341,7 +355,7 @@ test.describe('Layout and placement', () => {
     test('a column made a grid of two lays its parts side by side', async ({ page }) => {
         await selectText(page, 'One', true);
         await expect(editor.editor.getByRole('tabpanel').getByText('Layout', { exact: true })).toBeVisible();
-        await expect(field('Lays out its parts as')).toHaveValue('column');
+        await expect(await shown(field('Lays out its parts as'))).toHaveValue('column');
         const [one, two] = [await boxOf('One'), await boxOf('Two')];
         expect(two.y).toBeGreaterThan(one.y);
         await field('Lays out its parts as').selectOption('grid');
@@ -354,24 +368,24 @@ test.describe('Layout and placement', () => {
 
     test('a part of a grid takes its place in it: spanning two columns pushes the next part down', async ({ page }) => {
         await selectText(page, 'One', true);
-        await field('Lays out its parts as').selectOption('grid');
+        await (await shown(field('Lays out its parts as'))).selectOption('grid');
         await number('Cols').fill('2');
         await number('Cols').press('Enter');
         await expect.poll(async () => Math.abs((await boxOf('Two')).y - (await boxOf('One')).y)).toBeLessThan(4);
         await selectText(page, 'One');
         await expect(editor.editor.getByRole('tabpanel').getByText('Place in its parent')).toBeVisible();
-        await number('Span').fill('2');
-        await number('Span').press('Enter');
+        await (await shown(number('Span'))).fill('2');
+        await page.keyboard.press('Enter');
         await expect.poll(async () => (await boxOf('Two')).y).toBeGreaterThan((await boxOf('One')).y + 4);
     });
 
     test('changing the type keeps the settings both types have', async ({ page }) => {
         await selectText(page, 'One', true);
-        await field('Gap').selectOption('lg');
+        await (await shown(field('Gap'))).selectOption('lg');
         await expect.poll(async () => (await boxOf('Two')).y - (await boxOf('One')).y).toBeGreaterThan(0);
         await field('Lays out its parts as').selectOption('row');
         await expect(field('Gap')).toHaveValue('lg');
-        await expect(field('Wrap').or(editor.editor.getByRole('tabpanel').getByRole('switch', { name: 'Wrap' }))).toBeVisible();
+        await expect(await shown(field('Wrap').or(editor.editor.getByRole('tabpanel').getByRole('switch', { name: 'Wrap' })))).toBeVisible();
         await expect.poll(async () => Math.abs((await boxOf('Two')).y - (await boxOf('One')).y)).toBeLessThan(4);
     });
 });

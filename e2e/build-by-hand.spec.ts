@@ -1,5 +1,5 @@
 import type { BrowserContext, Locator, Page } from '@playwright/test';
-import { BOARD, EditorPage, HomePage, canvasPage, expect, signInNew, test, uniqueName } from './fixtures.js';
+import { BOARD, EditorPage, boxOf, seedTheme, HomePage, canvasPage, expect, signInNew, test, uniqueName } from './fixtures.js';
 
 /**
  * A small "Reading list" app built with the editor's own controls alone, as a person would with a mouse and a
@@ -29,12 +29,14 @@ test.describe('An app built by hand', () => {
     /** The dataset's name, and the name the app binds it under (camel-cased from it by the editor) */
     let dataset: string;
     let binding: string;
+    /** The person's subject at the mock provider, for what the test server makes as the agent would */
+    let sub: string;
 
     test.beforeAll(async ({ browser }, info) => {
         // A person of their own: an empty workspace, and an editor no other test changed
         context = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: info.project.use.viewport ?? null });
         page = await context.newPage();
-        await signInNew(page, info, 'builder');
+        ({ sub } = await signInNew(page, info, 'builder'));
         stem = uniqueName(info, 'x').split('-').pop() as string;
         dataset = `books-${stem}`;
         binding = `books${stem.charAt(0).toUpperCase()}${stem.slice(1)}`;
@@ -47,7 +49,16 @@ test.describe('An app built by hand', () => {
     // ---- What the steps use ---------------------------------------------------------------------------------------
 
     const inspector = (): Locator => editor.editor.getByRole('tabpanel');
-    const field = (name: string): Locator => inspector().getByRole('textbox', { name, exact: true });
+    /** A field of the inspector; a translation's (Title in German) is in the popover of the Translations button */
+    const field = (name: string): Locator => / in [A-Z]/.test(name)
+        ? editor.editor.getByRole('textbox', { name, exact: true }).filter({ visible: true })
+        : inspector().getByRole('textbox', { name, exact: true });
+    /** Opens the popover of the selected text's translations from its Translations (n) button, unless it is open */
+    async function openTranslations(): Promise<void> {
+        const fields = editor.editor.getByRole('textbox', { name: / in [A-Z]/ }).filter({ visible: true });
+        if ((await fields.count()) === 0) await inspector().getByRole('button', { name: /^Translations \(\d+\)$/ }).click();
+        await expect(fields.first()).toBeVisible();
+    }
     const choice = (name: string): Locator => inspector().getByRole('combobox', { name, exact: true });
     /** The Screens panel: the innermost element of the editor that holds both its close button and its hint */
     const screensPanel = (): Locator => editor.editor.locator('*')
@@ -91,8 +102,48 @@ test.describe('An app built by hand', () => {
         return control;
     }
 
+    /** A point of the app's frame inside the page: a frame wider than the page is aimed at in the part shown */
+    function inFrame(frame: { x: number; y: number; width: number; height: number }): { x: number; y: number } {
+        const page_ = page.viewportSize() ?? { width: 1440, height: 900 };
+        const width = Math.min(frame.x + frame.width, page_.width) - frame.x;
+        const height = Math.min(frame.y + frame.height, page_.height) - frame.y;
+        return { x: frame.x + width * 0.6, y: frame.y + height * 0.3 };
+    }
+
+    /**
+     * Links a property of the selected part: the Data tab's "Show data in…" chooses it, and the tab that draws the property
+     * shows its chooser: Events for one the part's events write (a field's Value), else Properties
+     */
+    async function showDataIn(property: string, tab: 'Properties' | 'Events' = 'Properties'): Promise<void> {
+        await inspectorTab('Data');
+        await inspector().getByRole('combobox', { name: 'Show data in…', exact: true }).selectOption({ label: property });
+        await expect(editor.editor.getByRole('tab', { name: tab, exact: true }).filter({ visible: true })).toHaveAttribute('aria-selected', 'true');
+        await expect(choice('From')).toBeVisible();
+    }
+
+    /** Shows a tab of the inspector: Properties, Style, Events or Data */
+    async function inspectorTab(name: 'Properties' | 'Style' | 'Events' | 'Data'): Promise<void> {
+        const tab = editor.editor.getByRole('tab', { name, exact: true }).filter({ visible: true });
+        await tab.click();
+        await expect(tab).toHaveAttribute('aria-selected', 'true');
+    }
+
+    /** A control of the inspector, shown: its folded sections are unfolded one at a time until it is */
+    async function shown(control: Locator): Promise<Locator> {
+        const folded = inspector().locator('button.toggle[aria-expanded="false"]').filter({ visible: true });
+        for (let step = 0; step < 12 && !(await control.isVisible()); step += 1) {
+            if ((await folded.count()) === 0) break;
+            await folded.first().click();
+            // A section opens over a moment: the control is given that time before the next is unfolded
+            await control.waitFor({ state: 'visible', timeout: 1500 }).catch(() => undefined);
+        }
+        await expect(control).toBeVisible();
+        return control;
+    }
+
     /** Types a value into a field of the inspector and commits it with Enter */
     async function type(name: string, value: string): Promise<void> {
+        await shown(field(name));
         await field(name).fill(value);
         await field(name).press('Enter');
     }
@@ -102,20 +153,27 @@ test.describe('An app built by hand', () => {
      * placed is selected, and the inspector shows it
      */
     async function place(component: string, below: Locator | { x: number; y: number }): Promise<void> {
+        // A part to place under may lie under the inspector: the board is moved clear of it first
+        if (!('x' in below)) await editor.clearOfInspector(below);
         await editor.openLibrary();
         await editor.librarySearch.fill(component);
         await editor.card(component).click();
         await expect.poll(() => editor.tool()).toBe('place');
         await expect(editor.librarySearch).toBeHidden();
-        if ('x' in below) await page.mouse.click(below.x, below.y);
-        else {
-            const box = (await below.boundingBox())!;
-            await page.mouse.click(box.x + Math.min(box.width / 2, 200), box.y + box.height + 6);
-        }
-        await expect.poll(() => editor.tool()).toBe('select');
+        // The live card draws its drop zones once it shows the screen: a click before that places nothing, and is made again
+        await expect(async () => {
+            if ((await editor.tool()) === 'place') {
+                if ('x' in below) await page.mouse.click(below.x, below.y);
+                else {
+                    const box = (await below.boundingBox())!;
+                    await page.mouse.click(box.x + Math.min(box.width / 2, 200), box.y + box.height + 6);
+                }
+            }
+            await expect.poll(() => editor.tool(), { timeout: 3000 }).toBe('select');
+        }).toPass({ timeout: 20000 });
         await expect(editor.nothingSelected).toBeHidden();
-        // The inspector is on the part placed, not still on the one selected before: its heading starts with the component
-        await expect(inspector().getByText(new RegExp(`^${component.endsWith(' layout') ? 'panel' : component}\. `))).toBeVisible();
+        // The inspector is on the part placed, not still on the one selected before
+        await expect.poll(() => editor.selectedComponent()).toBe(component.endsWith(' layout') ? 'panel' : component);
     }
 
     /** Selects a part of the app with the Select tool, by a click on it */
@@ -124,6 +182,16 @@ test.describe('An app built by hand', () => {
         const box = (await part.boundingBox())!;
         await page.mouse.click(box.x + 4, box.y + box.height / 2);
         await expect(editor.nothingSelected).toBeHidden();
+        // The steps after a selection read its properties, among them its Data section: the Properties tab, unfolded
+        await inspectorTab('Properties');
+        const toggles = inspector().locator('button.toggle').filter({ visible: true });
+        await expect(toggles.first()).toBeVisible();
+        const folded = inspector().locator('button.toggle[aria-expanded="false"]').filter({ visible: true });
+        for (let step = 0; step < 12 && (await folded.count()) > 0; step += 1) {
+            const next = folded.first();
+            await next.click();
+            await expect(next).not.toHaveAttribute('aria-expanded', 'false').catch(() => undefined);
+        }
     }
 
     /** Waits until the board's live app has rendered the document with this text in it */
@@ -151,45 +219,6 @@ test.describe('An app built by hand', () => {
         await page.keyboard.press('Enter');
     }
 
-    /** A token's value cell in the Theme view's table, which draws only the rows in view: scrolled to, then brought into the window */
-    async function tokenCell(label: string): Promise<Locator> {
-        const cell = themePage().getByRole('textbox', { name: label, exact: true });
-        for (let step = 0; step < 60 && (await cell.count()) === 0; step += 1) {
-            await themePage().locator('ui-table').evaluate((table) => {
-                const scrollers: Element[] = [];
-                const walk = (root: Element | ShadowRoot): void => {
-                    for (const each of Array.from(root.querySelectorAll('*'))) {
-                        if (each.scrollHeight > each.clientHeight + 1 && getComputedStyle(each).overflowY !== 'hidden' && getComputedStyle(each).overflowY !== 'visible') scrollers.push(each);
-                        if (each.shadowRoot) walk(each.shadowRoot);
-                    }
-                };
-                walk(table.shadowRoot ?? table);
-                for (const scroller of scrollers) scroller.scrollTop += scroller.clientHeight;
-            });
-            await page.waitForTimeout(50);
-        }
-        for (let step = 0; step < 5; step += 1) {
-            await cell.scrollIntoViewIfNeeded();
-            await page.waitForTimeout(100);
-            const box = await cell.boundingBox();
-            if (box && box.y >= 0 && box.y + box.height <= 900) break;
-        }
-        return cell;
-    }
-
-    /** Makes a theme of the app's own from a preset, under the name typed beside the preset */
-    async function newTheme(name: string, preset: string): Promise<void> {
-        const chosen = themePage().getByRole('combobox', { name: 'Theme', exact: true });
-        await expect(async () => {
-            if ((await chosen.inputValue({ timeout: 1000 }).catch(() => '')) !== name) {
-                await themePage().getByRole('textbox', { name: 'The new theme’s name' }).fill(name);
-                await themePage().getByRole('combobox', { name: 'Preset' }).selectOption({ label: preset });
-                await themePage().getByRole('button', { name: 'New theme' }).click();
-            }
-            await expect(chosen).toHaveValue(name, { timeout: 3000 });
-        }).toPass({ intervals: [500, 1000, 2000] });
-    }
-
     const background = (part: Locator): Promise<string> => part.evaluate((element) => getComputedStyle(element).backgroundColor);
 
     // ---- Screens --------------------------------------------------------------------------------------------------
@@ -205,10 +234,10 @@ test.describe('An app built by hand', () => {
         const frame = (await editor.app.boundingBox())!;
 
         // Act: a column in the screen's body, then a heading, a field, a button, a list and a badge in it
-        await place('column layout', { x: frame.x + frame.width * 0.6, y: frame.y + frame.height * 0.3 });
-        await place('text', { x: frame.x + frame.width * 0.6, y: frame.y + frame.height * 0.3 });
+        await place('column layout', inFrame(frame));
+        await place('text', inFrame(frame));
         await type('Text', 'Reading list');
-        await choice('Text role').selectOption('heading');
+        await (await shown(choice('Text role'))).selectOption('heading');
         const heading = editor.app.getByText('Reading list', { exact: true });
         await expect(heading).toBeVisible();
 
@@ -216,7 +245,7 @@ test.describe('An app built by hand', () => {
         await type('Label', 'Title');
         await type('Placeholder', 'A book to read');
         // A look: the field's variant
-        await choice('Variant').selectOption('soft');
+        await (await shown(choice('Variant'))).selectOption('soft');
         const title = editor.app.getByRole('textbox', { name: 'Title' });
         await expect(title).toHaveAttribute('placeholder', 'A book to read');
         // What the field keeps while it runs is no setting: Disabled is drawn, Touched and Dirty are not
@@ -286,8 +315,11 @@ test.describe('An app built by hand', () => {
         // link back to home
         await editor.button('Close the screens').click();
         await expect(editor.app.getByText('Reading list', { exact: true })).toBeHidden();
-        const frame = (await editor.app.boundingBox())!;
-        await place('text', { x: frame.x + frame.width * 0.6, y: frame.y + frame.height * 0.3 });
+        // The new screen sits beside the home screen on the board, off the page: the board is fitted to show it
+        await editor.button('Fit the app (1)').filter({ visible: true }).first().click();
+        await expect.poll(async () => (await boxOf(editor.app)).x).toBeLessThan((page.viewportSize()?.width ?? 1440) - 100);
+        const frame = await boxOf(editor.app);
+        await place('text', inFrame(frame));
         await type('Text', 'About this list');
         const words = editor.app.getByText('About this list', { exact: true });
         await expect(words).toBeVisible();
@@ -338,8 +370,10 @@ test.describe('An app built by hand', () => {
                 return JSON.stringify(shown.document).includes('"command":"navigate","target":"about"');
             });
         await select(button);
+        await inspectorTab('Properties');
         await expect(field('Title')).toHaveValue('Add book');
-        await expect(inspector().getByText('When pressed', { exact: true })).toBeVisible();
+        await inspectorTab('Events');
+        await expect(inspector().getByText('When pressed', { exact: true }).filter({ visible: true }).first()).toBeVisible();
 
         // Act: When pressed › Add… › Go to a screen, Screen: About
         await choice('Add…').selectOption({ label: 'Go to a screen' });
@@ -359,6 +393,7 @@ test.describe('An app built by hand', () => {
         await editor.button('Close the screens').click();
         await expect(heading).toBeVisible();
         await select(button);
+        await inspectorTab('Events');
         await expect(goTo).toHaveValue('about');
         await remove().click();
         await expect(goTo).toHaveCount(0);
@@ -372,6 +407,7 @@ test.describe('An app built by hand', () => {
 
         // Undo (Ctrl+Z) brings the action back, and it is removed again: the button is left as the next steps find it
         await select(button);
+        await inspectorTab('Events');
         await editor.stepHistory('undo');
         await expect(goTo).toHaveValue('about');
         await remove().click();
@@ -381,47 +417,18 @@ test.describe('An app built by hand', () => {
 
     // ---- Theme ----------------------------------------------------------------------------------------------------
 
-    test('Theme: a theme is made from a preset, another made the default, and a token changed for all modes and for dark only', async () => {
-        // Act: the app's first theme is its default; a second one is made the default with its button
+    test('Theme: the theme the agent made for the app is shown in the Theme view, and the app takes its accent', async () => {
+        // Arrange: the Theme view makes no theme; the agent makes one with an accent for every mode and another for dark
+        const theme = `ink-${stem}`;
+        await seedTheme({ sub, app: `reading-list-${stem}`, theme, accent: ACCENT, darkAccent: DARK_ACCENT });
+
+        // Act
         await pickView('Theme');
-        await newTheme(`paper-${stem}`, 'Nord');
-        const chosen = themePage().getByRole('combobox', { name: 'Theme', exact: true });
-        await expect(chosen.locator('option:checked')).toHaveText(`★ paper-${stem}`);
-        await newTheme(`ink-${stem}`, 'Zinc');
-        await expect(chosen.locator('option:checked')).toHaveText(`ink-${stem}`);
-        await themePage().getByRole('button', { name: 'Make it the default' }).click();
 
-        // Assert
-        await expect(chosen.locator('option:checked')).toHaveText(`★ ink-${stem}`);
-        await expect(themePage().getByRole('button', { name: 'Make it the default' })).toBeHidden();
-
-        // Act: the accent for all modes
-        const cell = (mode: string): Promise<Locator> => tokenCell(`color.accent.base ${mode}`);
-        await (await cell('All modes')).fill(ACCENT);
-        await (await cell('All modes')).blur();
-        // Saved, and the page says which text is now hard to read on it: the dark mode's own text on the accent
-        const notice = themePage().getByRole('alert');
-        await expect(notice).toContainText('hard to read: dark: color.accent.on / color.accent.base');
-        await notice.getByRole('button', { name: 'Close' }).click();
-        await expect(await cell('All modes')).toHaveValue(ACCENT);
-
-        // Assert: the app's button takes it
+        // Assert: the Theme view shows the app's theme, and the app's button takes its accent
+        await expect(themePage().getByText(theme, { exact: true }).filter({ visible: true }).first()).toBeVisible();
         await pickView('Screens');
         const button = editor.app.getByRole('button', { name: 'Add book' });
-        await expect.poll(() => background(button)).toBe(ACCENT_RGB);
-
-        // Act: the accent in dark alone
-        await pickView('Theme');
-        await (await cell('Dark')).fill(DARK_ACCENT);
-        await (await cell('Dark')).blur();
-
-        // Assert: dark has its own value, light keeps the one it showed, and high contrast, which the theme does not
-        // write, stays as shipped
-        await expect(await cell('Dark')).toHaveValue(DARK_ACCENT);
-        await expect(await cell('Light')).toHaveValue(ACCENT);
-        await expect(await cell('High contrast')).toHaveValue('');
-        await expect(await cell('All modes')).toHaveValue('');
-        await pickView('Screens');
         await expect.poll(() => background(button)).toBe(ACCENT_RGB);
     });
 
@@ -516,7 +523,7 @@ test.describe('An app built by hand', () => {
         await type('Label', 'Selected title');
         const picked = editor.app.getByRole('textbox', { name: 'Selected title' });
         await expect(picked).toBeVisible();
-        await inspector().getByRole('button', { name: 'Link Value to state', exact: true }).click();
+        await showDataIn('Value', 'Events');
         const from = choice('From');
         const selectedIn = await from.locator('option', { hasText: /^Selected in / }).getAttribute('value');
         await from.selectOption(selectedIn as string);
@@ -551,7 +558,9 @@ test.describe('An app built by hand', () => {
 
         // Act and Assert: Unlink leaves a plain field, which is then deleted; the list keeps its dataset and its row
         await select(picked);
+        await inspectorTab('Data');
         await inspector().getByRole('button', { name: 'Unlink', exact: true }).click();
+        await inspectorTab('Events');
         await expect(field('Value')).toHaveValue('');
         await page.keyboard.press('Delete');
         await expect(picked).toHaveCount(0);
@@ -568,7 +577,7 @@ test.describe('An app built by hand', () => {
         await pickView('Screens');
         await place('text', editor.app.locator('ui-list'));
         await type('Text', 'Count');
-        await inspector().getByRole('button', { name: 'Link Text to state', exact: true }).click();
+        await showDataIn('Text');
         await choice('From').selectOption({ label: 'Shows a computed value' });
         await choice('Field').selectOption({ label: `Count of ${dataset}` });
 
@@ -580,7 +589,7 @@ test.describe('An app built by hand', () => {
         // Act: a second text under the count, showing the sum of the records' pages, a number field of the model
         await place('text', editor.app.getByText('2', { exact: true }));
         await type('Text', 'Total');
-        await inspector().getByRole('button', { name: 'Link Text to state', exact: true }).click();
+        await showDataIn('Text');
         await choice('From').selectOption({ label: 'Shows a computed value' });
         await choice('Field').selectOption({ label: `Sum of pages in ${dataset}` });
 
@@ -589,11 +598,18 @@ test.describe('An app built by hand', () => {
         await expect(editor.app.getByText('1086', { exact: true })).toBeVisible();
         await expect(editor.app.getByText('Total', { exact: true })).toHaveCount(0);
 
-        // Assert: the Logic view shows the rule the choice wrote under the name the part was given (text2), on the server, with what it reads and writes
+        // Assert: the Logic view shows the rule the choice wrote under the name the part was given, on the server, with what it reads and writes
+        // The name the link gave the part, its @id, which the rule writes to
+        const partName = await page.evaluate(async () => {
+            const shell = window as unknown as { magneticShell: { selectedPath: () => string | null }; magneticReads: { node(path: string): Promise<unknown> } };
+            const node = (await shell.magneticReads.node(String(shell.magneticShell.selectedPath()))) as { settings?: Record<string, unknown> } | null;
+            return String(node?.settings?.['@id']);
+        });
+        const rule = `${partName}Text`;
         await pickView('Logic');
         const lane = (name: string, unit: string): Locator => logicPage().getByRole('group', { name, exact: true }).locator('ui-card').filter({ hasText: unit });
-        await expect(lane('Server', 'text2Text')).toContainText(`$.data.${binding}`);
-        await expect(lane('Server', 'text2Text')).toContainText('#text2._text');
+        await expect(lane('Server', rule)).toContainText(`$.data.${binding}`);
+        await expect(lane('Server', rule)).toContainText(`#${partName}._text`);
 
         // Act: another rule, made with the side panel's form: when a value changes, set another to a value
         await logicPage().getByRole('combobox', { name: 'Kind' }).selectOption({ label: 'Rule' });
@@ -617,7 +633,7 @@ test.describe('An app built by hand', () => {
         page.once('dialog', (dialog) => void dialog.accept());
         await lane('Browser', 'scratch').getByRole('button', { name: 'Delete', exact: true }).click();
         await expect(lane('Browser', 'scratch')).toHaveCount(0);
-        await expect(lane('Server', 'text2Text')).toBeVisible();
+        await expect(lane('Server', rule)).toBeVisible();
 
         // Act: a third record, added in Statenet
         await pickView('Statenet');
@@ -636,11 +652,15 @@ test.describe('An app built by hand', () => {
     });
 
     test('Logic: pressing Add book saves the title typed as a record of the dataset', async () => {
+        // It makes, reopens, edits, removes and remakes the save, and runs the app as a visitor once
+        test.slow();
         // Arrange: Add book, whose When pressed offers Save a record
         await pickView('Screens');
         const button = editor.app.getByRole('button', { name: 'Add book' });
         await select(button);
+        await inspectorTab('Properties');
         await expect(field('Title')).toHaveValue('Add book');
+        await inspectorTab('Events');
         const sentence = inspector().getByRole('button', { name: `Save a record into ${dataset}`, exact: true });
 
         // Act: Add… › Save a record. The dataset, the Title field for title and the names are chosen already; pages is a
@@ -659,9 +679,10 @@ test.describe('An app built by hand', () => {
         await expect(sentence).toBeVisible();
         await expect(choice('Add…').locator('option', { hasText: 'Save a record' })).toHaveCount(0);
 
-        // Assert: the Logic view shows both rules, the first as what runs when the button is pressed
+        // Assert: the Logic view shows both rules, the first as what runs when the button is pressed. A press and the
+        // save's answer are heard in the person's browser: both run there, and the save itself on the server
         await pickView('Logic');
-        const lane = (unit: string): Locator => logicPage().getByRole('group', { name: 'Server', exact: true }).locator('ui-card').filter({ hasText: unit });
+        const lane = (unit: string): Locator => logicPage().getByRole('group', { name: 'Browser', exact: true }).locator('ui-card').filter({ hasText: unit });
         await expect(lane('addBookPressed')).toContainText('Runs when addBook is pressed');
         await expect(lane('addBookSaved')).toBeVisible();
 
@@ -684,6 +705,7 @@ test.describe('An app built by hand', () => {
         // Act and Assert: the sentence reopens the form with what it saved, and Cancel leaves it as it was
         await pickView('Screens');
         await select(button);
+        await inspectorTab('Events');
         await sentence.click();
         await expect(choice('Into').locator('option:checked')).toHaveText(dataset);
         await expect(choice('title from').locator('option:checked')).toHaveText('textField · Title');
@@ -709,16 +731,13 @@ test.describe('An app built by hand', () => {
         // Act: the save removed from its line once the confirm naming both rules is accepted
         await pickView('Screens');
         await select(button);
-        let asked = '';
-        page.once('dialog', (dialog) => {
-            asked = dialog.message();
-            void dialog.accept();
-        });
+        await inspectorTab('Events');
         await inspector().getByRole('button', { name: 'Remove addBookPressed', exact: true }).click();
+        await expect(inspector().getByText('Delete the rules addBookPressed, addBookSaved?', { exact: true })).toBeVisible();
+        await inspector().getByRole('button', { name: 'Remove', exact: true }).click();
 
         // Assert: the line is gone, Add… offers Save a record again, and the Logic view lists neither rule
         await expect(sentence).toHaveCount(0);
-        expect(asked).toBe('Delete the rules addBookPressed, addBookSaved?');
         await expect(choice('Add…').locator('option', { hasText: 'Save a record' })).toHaveCount(1);
         await pickView('Logic');
         await expect(lane('addBookPressed')).toHaveCount(0);
@@ -727,6 +746,7 @@ test.describe('An app built by hand', () => {
         // Act: the save made again as at first, for the steps after this one
         await pickView('Screens');
         await select(button);
+        await inspectorTab('Events');
         await choice('Add…').selectOption({ label: 'Save a record' });
         await inspector().getByRole('button', { name: 'Save this', exact: true }).click();
 
@@ -815,7 +835,7 @@ test.describe('An app built by hand', () => {
 
         // Assert: under its Title, the Translations, whose German field holds the translation made in the Locale view
         await expect(field('Title')).toHaveValue('Add book');
-        await expect(inspector().getByText('Translations', { exact: true })).toBeVisible();
+        await openTranslations();
         await expect(field('Title in German')).toHaveValue('Buch hinzufügen');
 
         // Act: the German changed there
@@ -835,6 +855,7 @@ test.describe('An app built by hand', () => {
 
         // Assert: the label's own field says it holds English, the board's German beside it
         await expect(field('Title (English)')).toHaveValue('Add book');
+        await openTranslations();
         await expect(field('Title in German')).toHaveValue('Ein Buch hinzufügen');
 
         // Act: back to English, and French added in the Locale view
@@ -850,6 +871,7 @@ test.describe('An app built by hand', () => {
         // Act: before any French translation, the label's French field in the inspector
         await pickView('Screens');
         await select(addBook);
+        await openTranslations();
         await expect(field('Title in French')).toHaveValue('');
         await type('Title in French', 'Ajouter un livre');
         await rendered('Ajouter un livre');

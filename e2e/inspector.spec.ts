@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { EditorPage, expect, seedDataApp, seedDataset, signIn, test, uniqueName } from './fixtures.js';
+import { EditorPage, boxOf, expect, seedDataApp, seedDataset, signIn, test, uniqueName } from './fixtures.js';
 
 /** A node of the app as the editor page reads it (/assets/reads.js), from the document its live view holds */
 async function nodeOf(page: Page, path: string): Promise<unknown> {
@@ -68,10 +68,9 @@ test.describe('The inspector', () => {
 
     /** Selects a part of the app by its text with the Select tool; its Properties show its Text */
     async function select(page: Page, text: string): Promise<void> {
-        await editor.clearOfInspector();
+        await editor.clearOfInspector(editor.app.getByText(text, { exact: true }));
         await expect(editor.app.getByText(text, { exact: true })).toBeVisible();
-        const box = await editor.app.getByText(text, { exact: true }).boundingBox();
-        expect(box).not.toBeNull();
+        const box = await boxOf(editor.app.getByText(text, { exact: true }));
         if (box !== null) await page.mouse.click(box.x + 4, box.y + box.height / 2);
         await openTab('Properties');
         await expect(editor.editor.getByRole('tabpanel').getByRole('textbox', { name: 'Text', exact: true })).toHaveValue(text);
@@ -295,19 +294,17 @@ test.describe('The inspector', () => {
     }
     /** Selects a part of the app by its locator with the Select tool, and opens its Events, which start with When pressed */
     async function selectPart(page: Page, part: Locator): Promise<void> {
-        await editor.clearOfInspector();
+        await editor.clearOfInspector(part);
         await expect(part).toBeVisible();
-        const box = await part.boundingBox();
-        expect(box).not.toBeNull();
+        const box = await boxOf(part);
         if (box !== null) await page.mouse.click(box.x + 4, box.y + box.height / 2);
         await openTab('Events');
         await expect(panel().getByText('When pressed', { exact: true }).filter({ visible: true })).toBeVisible();
     }
     /** Selects a field of the app by its label; its Properties show its Label */
     async function selectField(page: Page, label: string): Promise<void> {
-        await editor.clearOfInspector();
-        const box = await editor.app.getByRole('textbox', { name: label, exact: true }).boundingBox();
-        expect(box).not.toBeNull();
+        await editor.clearOfInspector(editor.app.getByRole('textbox', { name: label, exact: true }));
+        const box = await boxOf(editor.app.getByRole('textbox', { name: label, exact: true }));
         if (box !== null) await page.mouse.click(box.x + 4, box.y + box.height / 2);
         await openTab('Properties');
         await expect(panel().getByRole('textbox', { name: 'Label', exact: true })).toHaveValue(label);
@@ -450,10 +447,9 @@ test.describe('The inspector', () => {
 
     /** Selects a part of the app by a locator inside it with the Select tool, whatever its events */
     async function selectIn(page: Page, part: Locator): Promise<void> {
-        await editor.clearOfInspector();
+        await editor.clearOfInspector(part);
         await expect(part).toBeVisible();
-        const box = await part.boundingBox();
-        expect(box).not.toBeNull();
+        const box = await boxOf(part);
         if (box !== null) await page.mouse.click(box.x + 4, box.y + box.height / 2);
     }
 
@@ -870,7 +866,7 @@ test.describe('The inspector', () => {
 
         // Assert: the linked line says where the text reads from and that it is not translated; the app shows the name
         await expect(panel().getByText('Text: Name › Value', { exact: true })).toBeVisible();
-        await expect(panel().getByText('A linked text is not translated', { exact: true })).toBeVisible();
+        await expect(panel().getByText('A linked text is not translated', { exact: true }).filter({ visible: true })).toBeVisible();
         expect(await settingsOf(page, echo)).toEqual({ component: 'text', '<-_text': '#name.value' });
         await expect(editor.app.getByText('Ada', { exact: true })).toBeVisible();
 
@@ -1189,10 +1185,9 @@ test.describe("The inspector's Data section", () => {
     }
     /** Selects a part of the app by a locator inside it with the Select tool, and opens a tab of the inspector */
     async function selectIn(page: Page, part: Locator, section: string | null = 'Data', tab: 'Properties' | 'Events' | 'Data' = 'Properties'): Promise<void> {
-        await editor.clearOfInspector();
+        await editor.clearOfInspector(part);
         await expect(part).toBeVisible();
-        const box = await part.boundingBox();
-        expect(box).not.toBeNull();
+        const box = await boxOf(part);
         if (box !== null) await page.mouse.click(box.x + 4, box.y + box.height / 2);
         await inspector().openTab(tab);
         if (section !== null) await inspector().openSection(section);

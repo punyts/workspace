@@ -133,14 +133,33 @@ async function seedModule({ user, app, module, dataset }) {
 }
 
 /**
- * POST /theme: a dev user's app gets a theme of its own, as the agent would make it: { user, app, theme } copies the blue
- * preset under the name `theme` and adds it to the app's themes
+ * POST /theme: an app gets a theme of its own, as the agent would make it: { user, app, theme } copies the blue preset
+ * under the name `theme` and adds it to the app's themes. user is a dev user, or { sub } names a person the mock
+ * provider signed in. With accent, color.accent.base is that colour in every mode but dark, and darkAccent its colour
+ * in dark
  */
-async function seedTheme({ user, app, theme }) {
-    const id = await devUserId(user);
-    if (id === undefined) throw new Error(`${user} has not signed in`);
+async function seedTheme({ user, sub, app, theme, accent, darkAccent }) {
+    const id = sub !== undefined ? (await magnetic.records.find('identity', `mock\n${sub}`))[0]?.owner : await devUserId(user);
+    if (id === undefined) throw new Error(`${user ?? sub} has not signed in`);
     const run = await toolsOf(id);
     await run('ui_theme_create', { name: theme, preset: 'blue' });
+    if (accent !== undefined || darkAccent !== undefined) {
+        const made = await run('ui_get', { kind: 'themes', name: theme, depth: 8 });
+        const overlays = Object.entries(made.value.overlays ?? {}).filter(([, overlay]) => overlay.kind === 'mode');
+        const operations = [];
+        if (accent !== undefined) {
+            operations.push({ op: 'set', path: 'color.accent.base', value: accent });
+            for (const [name, overlay] of overlays) {
+                if (!/dark/i.test(name) && overlay.tokens?.color?.accent?.base !== undefined) operations.push({ op: 'set', overlay: name, path: 'color.accent.base', value: accent });
+            }
+        }
+        if (darkAccent !== undefined) {
+            const dark = overlays.find(([name]) => /^dark$/i.test(name));
+            if (dark === undefined) throw new Error(`${theme} has no dark mode`);
+            operations.push({ op: 'set', overlay: dark[0], path: 'color.accent.base', value: darkAccent });
+        }
+        await run('ui_theme_write', { theme, expectedRevision: made.revision, operations });
+    }
     const read = await run('ui_get', { kind: 'apps', name: app, depth: 8 });
     const uses = read.value.uses ?? {};
     await run('ui_app_configure', { name: app, expectedRevision: read.revision, uses: { ...uses, themes: [...(uses.themes ?? []), theme] } });

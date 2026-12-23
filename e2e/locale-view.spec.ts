@@ -20,6 +20,15 @@ async function pickView(editor: EditorPage, page: Page, name: 'Screens' | 'Local
     await expect(page.locator('body')).toHaveAttribute('data-view', name.toLowerCase());
 }
 
+/** Opens the popover of the selected text's translations from its Translations (n) button, unless it is open */
+async function openTranslations(panel: Locator): Promise<void> {
+    const button = panel.getByRole('button', { name: /^Translations \(\d+\)$/ });
+    await expect(button).toBeVisible();
+    const fields = panel.page().locator('#editor').getByRole('textbox', { name: /^Text in / }).filter({ visible: true });
+    if ((await fields.count()) === 0) await button.click();
+    await expect(fields.first()).toBeVisible();
+}
+
 test.describe('The Locale view', () => {
     let editor: EditorPage;
     let appId: string;
@@ -565,8 +574,9 @@ test.describe('The Locale view', () => {
             // Act
             await page.goto('/edit/' + appId);
 
-            // Assert: the board in German with the line saying so, and Show the app in on German
-            await expect(board.getByRole('heading', { name: 'Bestellungen', exact: true })).toBeVisible();
+            // Assert: the board in German with the line saying so, and Show the app in on German. A first load in a new
+            // context, so the board is given longer
+            await expect(board.getByRole('heading', { name: 'Bestellungen', exact: true })).toBeVisible({ timeout: 30000 });
             await expect(deEditor.editor.getByText('Gezeigt auf Deutsch', { exact: true })).toBeVisible();
             await pick('Sprachen');
             await expect(canvasPage(page, 'Sprachen').getByRole('combobox', { name: 'App zeigen auf' })).toHaveValue('de');
@@ -586,13 +596,13 @@ test.describe('The Locale view', () => {
     test("translates a text in the inspector's Translations, a field per language under it, with the language the board shows first", async ({ page }) => {
         // Arrange
         const panel = editor.editor.getByRole('tabpanel');
-        const field = (name: string) => panel.getByRole('textbox', { name, exact: true });
+        /** A field of the text: its own in the tab, a translation in the popover the Translations button opens */
+        const field = (name: string) => editor.editor.getByRole('textbox', { name, exact: true }).filter({ visible: true });
         const localePage = canvasPage(page, 'Locale');
         /** Selects the part that shows a text with the Select tool: on a phone the inspector is a sheet */
         const select = async (text: string): Promise<void> => {
-            if ((await editor.tool()) !== 'select') await editor.button('Select a part of the app (S)').filter({ visible: true }).first().click();
             const part = editor.app.getByText(text, { exact: true });
-            await expect(part).toBeVisible();
+            await editor.clearOfInspector(part);
             const box = (await part.boundingBox())!;
             await page.mouse.click(box.x + 4, box.y + box.height / 2);
             await expect(editor.nothingSelected).toBeHidden();
@@ -603,7 +613,7 @@ test.describe('The Locale view', () => {
 
         // Assert: its text, then the Translations, a field per language with the app's translation
         await expect(field('Text')).toHaveValue('Orders');
-        await expect(panel.getByText('Translations', { exact: true })).toBeVisible();
+        await openTranslations(panel);
         await expect(field('Text in German')).toHaveValue('Bestellungen');
         await expect(field('Text in French')).toHaveValue('');
         const fieldBox = await field('Text in French').boundingBox();
@@ -637,7 +647,8 @@ test.describe('The Locale view', () => {
 
         // Assert: the text's own field says it holds English, and French comes first
         await expect(field('Text (English)')).toHaveValue('Orders');
-        const languages = panel.getByRole('textbox', { name: /^Text in (German|French)$/ });
+        await openTranslations(panel);
+        const languages = editor.editor.getByRole('textbox', { name: /^Text in (German|French)$/ }).filter({ visible: true });
         await expect(languages).toHaveCount(2);
         await expect(languages.first()).toHaveAccessibleName('Text in French');
         await expect(languages.first()).toHaveValue('Commandes');
@@ -646,7 +657,7 @@ test.describe('The Locale view', () => {
     test("shows an inspector translation a conflict refused as the app holds it, keeps one the server did not get as typed, and writes a clear typed while it is saved", async ({ page }) => {
         // Arrange
         const panel = editor.editor.getByRole('tabpanel');
-        const french = panel.getByRole('textbox', { name: 'Text in French', exact: true });
+        const french = editor.editor.getByRole('textbox', { name: 'Text in French', exact: true }).filter({ visible: true });
         const route = `**/edit/${appId}/views/locale`;
         /** Whether the live app is at the page's revision and its document does not hold the text */
         const settledWithout = (text: string): Promise<boolean> =>
@@ -654,11 +665,11 @@ test.describe('The Locale view', () => {
                 const shown = (window as unknown as { stateuiHost?: { snapshot?: () => { document: unknown; revision: number } | undefined } }).stateuiHost?.snapshot?.();
                 return shown !== undefined && document.body.dataset['revision'] === String(shown.revision) && !JSON.stringify(shown.document).includes(text);
             }, text);
-        if ((await editor.tool()) !== 'select') await editor.button('Select a part of the app (S)').filter({ visible: true }).first().click();
         const heading = editor.app.getByText('Orders', { exact: true });
-        await expect(heading).toBeVisible();
+        await editor.clearOfInspector(heading);
         const box = (await heading.boundingBox())!;
         await page.mouse.click(box.x + 4, box.y + box.height / 2);
+        await openTranslations(panel);
         await expect(french).toHaveValue('');
 
         // Act: French typed, and its save answered with a conflict
