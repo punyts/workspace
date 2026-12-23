@@ -79,7 +79,7 @@ minimum toward black or white until it passes: 4.5:1 for body text and each tone
   `src/stateui/infrastructure/mcp/themeTools.ts`, `src/edge/theme/ThemePage.ts` (`themePresetChoices`),
   `src/edge/server/viewRoutes.ts`, `src/edge/http/views.ts`, `src/edge/inspector/constants.ts`,
   `src/edge/server/startEdge.ts`; the seed `seed/5`.
-- statenet-pg: `edge-migrations/0001_edge.sql` (the Themes system owner).
+- statenet: the Themes system owner in `SYSTEM_OWNERS` (`src/edge/inspector/constants.ts`).
 - stateui-mcp: `scripts/themes/sources.mjs`, `scripts/themes/themeParts.mjs`, `scripts/buildThemeSeed.mjs`;
   `scripts/system/editor/theme.mjs` (the Theme page's list), `scripts/system/magneticTheme.json` (Magnetic's own theme
   base, unchanged), `scripts/buildShowcase.mjs` (eight theme org themes in the showcase), `scripts/buildDemoSeed.mjs`

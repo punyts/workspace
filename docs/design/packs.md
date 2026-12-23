@@ -173,7 +173,7 @@ Defaults chosen while building (owner asleep, 2026-12-08: "take the defaults"):
 Files: statenet `src/seed.ts` (`SEED_OWNERS.images`, `builtSeedDirOf`, `installedSeedDirOf`), `.gitignore`,
 `src/stateui/config/{workspaceServices,seeds}.ts`, `src/stateui/application/LibraryReleases.ts`,
 `src/stateui/application/use-cases/LibraryParts.ts` (image search), `src/edge/inspector/constants.ts`,
-`src/edge/server/startEdge.ts`, `seed/8`; statenet-pg `edge-migrations/0001_edge.sql`; stateui-mcp
+`src/edge/server/startEdge.ts`, `seed/8`; stateui-mcp
 `scripts/buildImageSeed.mjs`, `scripts/images/{manifest.json,generate.mjs}`. Tests: stateui-mcp `test/images.test.ts`
 (the sample is the build, its pixels are the recipes', releases and licences, search by alt text, a pack take),
 statenet `src/seed.test.ts`, statenet-server `src/storage/ownerNumbers.test.ts`.
@@ -330,8 +330,8 @@ Built 2026-12-09. Defaults taken without the owner (noted here, to revisit):
   ends the lease, also when it comes before the checkout (kept as an `ended:<subscription>` row, so the lease is
   recorded ended). `charge.refunded` of a pack's payment ends that licence. Money goes to the platform's Stripe account: paying the pack's owner (Connect, payouts, tax) is not
   built and is the owner's decision.
-- **The table.** `pack_licence` is in the edge baseline (`statenet-pg/edge-migrations/0001_edge.sql`), which a hosted
-  database does not re-run: before a deploy it needs the table's SQL applied by hand, or a reset.
+- **The licences.** Each owner's licences are records of its edge namespace (statenet
+  `src/edge/records/stores/access/PackLicences.ts`, docs/design/edge-state.md), so a hosted database needs no change.
 - Files: stateui-app `src/core/models/bundle.ts`; statenet `src/stateui/application/LibraryReleases.ts`
   (`pricedPackOf`, `packKeyOf`), `src/stateui/application/copyAppParts.ts`,
   `src/stateui/application/use-cases/TakeLibraryPart.ts`, `src/stateui/application/ports/ReleasedBodies.ts`

@@ -108,7 +108,7 @@ dark, for review.
 - statenet: `SEED_OWNERS.shapes` (`src/seed.ts`), `SHAPES_ADDRESS_OWNER` and the org in `LibraryReleases`, the seed
   owner in `stateui/config/seeds.ts` and `workspaceServices.ts`, `SHAPES_WORKSPACE_ID` (`edge/inspector/constants.ts`)
   and its seed in `startEdge.ts`; the guide topic `drawing-shapes` (`guide.ts`); the seed, now in stateui-2d's `seed/` (387 components, 18 bundles and the showcase apps). Tests: `src/seed.test.ts`.
-- statenet-pg: owner 6 among the system owners (`edge-migrations/0001_edge.sql`).
+- statenet: owner 6 among the system owners (`SYSTEM_OWNERS` in `src/edge/inspector/constants.ts`).
 - stateui-app: `anchorsProblem` and the `anchors` validator (`core/shape/anchors.ts`, `shape/validators.ts`). Tests:
   `shape/anchors.test.ts`.
 - stateui-mcp: the kit and the 18 notations (`scripts/shapes/`), the build (`scripts/buildShapeSeed.mjs`,

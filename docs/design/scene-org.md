@@ -204,7 +204,7 @@ The owner was away while this was built; these are the defaults taken, open to c
   `runtime-chunk/build.test.ts`.
 - statenet: `SEED_OWNERS.scene` (`src/seed.ts`), owner 6 in the edge's lists, `rig` and `sockets` in
   `WriteComposed` and `ui_composed_write`, the guide topic `scene3d-blocks` (`src/stateui/infrastructure/mcp/guide.ts`),
-  and `seed/6` (89 parts). statenet-pg: owner 6 in `edge-migrations/0001_edge.sql`. statenet-server:
+  and `seed/6` (89 parts). statenet-server:
   `src/storage/ownerNumbers.test.ts`.
 - stateui-mcp: `scripts/scene/` (`kit.mjs` the geometry and figure helpers; `biped`, `quadruped`, `bird`,
   `chain`, `hand`, `arm` with 12 figures and 48 clips; `room`, `furniture`, `outdoor`, `play`,

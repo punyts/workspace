@@ -147,7 +147,7 @@ declares lives in statenet, what it stores in statenet-pg, and only the composit
 |---|---|---|
 | OIDC and LinkedIn sign-in, SAML metadata, secrets (`SecretBox`), cookies, SCIM protocol (filter, PATCH, resources), mail (SES), Stripe, the outside-call guard, local TLS, route reporting, identity types | `@punyts/statenet/edge` | 5a |
 | stand-in OIDC and SAML providers | `@punyts/statenet/edge/testing` | 5a |
-| accounts, sessions, agent tokens, device links, orgs (domains, policies, SSO, SAML, SCIM, sign-in rules, server orgs), permissions, grants, share answers, owner keys, budgets, credits, chats, connections, feedback, beta, admin queries | `@punyts/statenet-pg/edge`, tables in `STATENET_EDGE_MIGRATIONS` | 5a |
+| accounts, sessions, agent tokens, device links, orgs (domains, policies, SSO, SAML, SCIM, sign-in rules, server orgs), permissions, grants, share answers, owner keys, budgets, credits, chats, connections, feedback, beta, admin queries | records in state under `@punyts/statenet/edge` (edge-state.md); chats and owner keys in `@punyts/statenet-pg/edge` | 5a |
 | local claims (servers on one database without a mesh) | `@punyts/statenet-pg` | 5a |
 | the node: `StatenetNode`, `OwnerNumbers`, `StateNamespaces` (`StateWriter`), the aggregate, write tokens | statenet (node services) with their storage in statenet-pg | 5b |
 | the StateUI services per workspace (parts, live and instance views, the hub, stream edge, dataset sessions) | statenet node services, from stateui-mcp; statenet then depends on stateui-app (the logic engine) | 5b |
@@ -459,8 +459,8 @@ which the owner decided (Decisions).
   the Node-only `./edge` subpath.
 - **`@punyts/statenet/edge/testing`** for the stand-in OIDC and SAML providers.
 - **The claim channel renamed** `statenet_claim` (report category `statenet.claims`).
-- **The schema split**: `STATENET_EDGE_MIGRATIONS` (owner `statenet-edge`) holds the edge's tables, the owner numbers
-  and the audit log; Magnetic's baseline keeps its own tables.
+- **The schema split**: statenet-pg's `migrations/` hold the owner numbers; the edge's data is state
+  (edge-state.md); Magnetic's baseline keeps its own tables.
 - **The development database in the workspace**: `docker/db.compose.yml`, scripts `npm run db` and `npm run db:reset`.
 - **5b**: statenet depends on stateui-app for the logic engine.
 - **Two subpaths for 5b**: `@punyts/statenet/node` (the server's node, the aggregate, the authority, owner numbers,
@@ -479,8 +479,8 @@ which the owner decided (Decisions).
   stateui-mcp's `Services` extends it with the use cases, live views, the browser and the catalog. `RunPartApp` and
   `RunCommand` moved too, because the instance views run them. `LOCAL_OWNER_ID` and `LIBRARY_OWNER_ID` are
   statenet's now.
-- **`statenet_namespace` in the edge migrations** (`STATENET_EDGE_MIGRATIONS`), beside the owner numbers it is read
-  with; Magnetic's baseline no longer has it.
+- **`statenet_namespace` in statenet-pg's migrations** (`0002_owners_and_lookups.sql`), beside the owner numbers it
+  is read with; Magnetic's baseline no longer has it.
 - **The report category `statenet.namespaces`** (was `magnetic.statenet`) for the loads, saves, removals and moves
   through the aggregate.
 - **stateui-pg depends on statenet, not stateui-mcp**: everything it used moved to `@punyts/statenet/stateui`.
@@ -610,7 +610,7 @@ which the owner decided (Decisions).
   (`mockOidcProvider.ts`, `mockSamlProvider.ts`); `package.json` exports `./edge` and `./edge/testing`.
 - statenet-pg: `src/edge/` (accounts, admin, agent, auth/SamlSignIn, beta, billing/Credits, connections, feedback,
   grants/OwnerKeys, orgs, permissions, prefs, sharing, storage, `testing.ts` with `edgeTestDatabase`, `index.ts`),
-  `edge-migrations/0001_edge.sql`, `STATENET_EDGE_MIGRATIONS` in `src/migrations.ts`, `src/state/LocalClaims.ts`.
+  `src/state/LocalClaims.ts`.
 - magnetic: the moved files deleted, imports from the packages, `migrations/0001_baseline.sql` down to its own tables,
   `ALL_MIGRATIONS` with the edge set; `docker-compose.yml` gone.
 - workspace: `docker/db.compose.yml`, scripts `db` and `db:reset`.
@@ -629,7 +629,7 @@ which the owner decided (Decisions).
   `index.ts`); `package.json` exports `./node` and `./stateui` and depends on stateui-app.
 - statenet-pg: `src/state/nodeStores.ts` (`PgAuthorityKeys`, `PgOwnerStore`, `PgNamespaceWorkspaces`,
   `aggregateStorage`); `PgDirectory` implements `NodeDirectory` (`view`, `release`); `STATENET_AUTHORITY`; the
-  `statenet_namespace` table in `edge-migrations/0001_edge.sql`.
+  `statenet_namespace` table, now in `migrations/0002_owners_and_lookups.sql`.
 - stateui-mcp: `createServices` over `createWorkspaceServices`; the moved modules and their tests deleted; scripts and
   tests import the moved names from `@punyts/statenet/stateui`.
 - stateui-pg: imports from `@punyts/statenet/stateui`; depends on statenet instead of stateui-mcp.

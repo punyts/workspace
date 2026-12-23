@@ -190,9 +190,9 @@ gets the value with its snapshot while the authority holds it. Relays carry the 
   a person of the org listed and revoked, a stranger, a path that is no branch and a missing right refused) and e2e
   `mounts.spec.ts` (an admin of the org shares their home screen on the Share sheet; alice mounts it on the Mounts
   sheet, sees the admin's value and their next change live, reorders and removes it).
-- statenet-pg: `migrations/0001_state.sql` (`namespace_head.history`), `src/state/PgDirectory.ts` (`HISTORY_WINDOW`),
-  `edge-migrations/0001_edge.sql` and `src/edge/orgs/Orgs.ts` (the `defaults` permission entry). Test:
-  `src/state/directory.test.ts`.
+- statenet-pg: `migrations/0001_state.sql` (`namespace_head.history`), `src/state/PgDirectory.ts` (`HISTORY_WINDOW`).
+  Test: `src/state/directory.test.ts`. statenet: `src/edge/stores/permissions.ts` (the `defaults` kind) and
+  `src/edge/records/stores/orgs/Orgs.ts` (the `defaults` permission entry).
 - stateui-mcp: `scripts/system/editor/editor.mjs` and `texts.mjs` (the Team defaults switch); the system seed in
   statenet `seed/1`.
 - Tests of team defaults over the edge: magnetic `src/server/teamDefaults.test.ts` (`?defaults=1` runs an org

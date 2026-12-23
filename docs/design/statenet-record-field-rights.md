@@ -163,7 +163,7 @@ the `bound` entries as it does now. The record and field entries are kept: they 
   `src/edge/server/startEdge.ts`, `src/stateui/browser/host.ts` (`$.runtime.access`), the Data page in
   `src/edge/settings/DataApp.ts`, `src/edge/server/dataRoutes.ts` (`do: give`, `do: remove`) and
   `src/edge/http/dataText.ts`. Test: `DatasetSession.test.ts` ("writablePatterns").
-- **statenet-pg**: `edge-migrations/0001_edge.sql` (the kinds in `permission_kind_check`). **stateui-pg**:
+- **statenet**: `src/edge/stores/permissions.ts` (the kinds `data` and `created`). **stateui-pg**:
   `migrations/0001_workspace.sql` and `src/workspace/WorkspaceApps.ts` (the setting `read`).
 - **magnetic**: `scripts/system/data.mjs` and `settingsTexts.mjs` ("Who may change what", the third setting), and the
   seed built from them.

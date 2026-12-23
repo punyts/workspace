@@ -148,7 +148,7 @@ Your apps' Profile tab (`GET /`, the system seed's `magnetic-home`):
   `motion`), `src/edge/home/HomeApp.ts` (`persona`, `personas`, `noPersonas`), `src/edge/editor/EditorApp.ts` (the
   `appearance` record). `src/edge/stores/preferences.ts` is deleted. Tests: `settings.test.ts`,
   `PersonSettingsNamespaces.test.ts`, `HomeApp.test.ts`.
-- statenet-pg: `src/edge/prefs/` and the `user_preference` table of `edge-migrations/0001_edge.sql` are deleted.
+- statenet-pg: `src/edge/prefs/` is deleted.
 - magnetic: `src/backend.ts`; `src/server/agentRoutes.test.ts` ("should keep a person's mode and
   language in their settings…", "should lay the persona this device uses over the person's settings…", "should send
   a page the person's settings in use on opening and after a change").
