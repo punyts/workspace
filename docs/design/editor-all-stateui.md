@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 4, 5a to 5c, 6a and the Statenet view of 5d built.
+Status: designed 2026-12-17; stages 1 to 5 and 6a built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -224,7 +224,7 @@ runs its tools:
      The editor hands the page the app, the revision, the view shown, the way back and the language the board shows
      the app in, and keeps the revision, the language translated into (which the agent is told), the languages held
      unsaved (which the inspector's Translations offer) and what the page asks: Show on the board and Open the run
-     page, which `views.ts` acts on. A re-read while the person types can drop the keystrokes after the save went out,
+     page, which the shell's views block acts on. A re-read while the person types can drop the keystrokes after the save went out,
      a refused translation stays in its field, and Saved stays until the next save.
      As built: stateui-components `src/shared/views/localeView.ts` (tests in `localeView.test.ts`) and
      `src/functions/embeddedApp.ts`; statenet `src/edge/server/viewRoutes.ts` (`changeLocale`),
@@ -239,33 +239,47 @@ runs its tools:
      `$.data.writes.logicWrite.request`): the editor's own `logicWrite` effect sends it at the revision it holds and
      records the step, as its other writes do. A module's unit, or one that must stay on the server, is not moved: the
      line says why and the card goes back. New names the unit (`logicNew`) and asks the editor to open it at the side,
-     as a card pressed does (`logicAsk`). The forms at the side stay in `views.ts` until 5d: it lights the unit open
-     (`logicChosen`) and says the forms' line through the page (`logicSays`), whose `logicSaid` shows the latest of
-     that and its own.
+     as a card pressed does (`logicAsk`), which the side panel opens (5d) and lights in its lane (`logicChosen`).
      As built: stateui-components `src/shared/views/logicView.ts` (tests in `logicView.test.ts`) and
      `src/functions/embeddedApp.ts`; statenet `src/edge/logic/LogicPage.ts`, `src/edge/pages/ownMaps.ts`,
      `src/edge/http/views.ts` and `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/logic.mjs`
      (`LOGIC_LOGIC`), `editor.mjs` (`LOGIC_BOUND`, the `logicWrite` effect) and `texts.mjs`.
-   - 5d **Statenet and the side panel** (owner, 2026-12-23: "Yes, do 5d"). Statenet's page reads the owner's tree
-     (`GET /edit/<id>/views/graph`) when it shows, when the app moves on and when a change at the side asks
+   - 5d **Statenet and the side panel** (owner, 2026-12-23: "Yes, do 5d", then "Yes, do the side"). Statenet's page
+     reads the owner's tree (`GET /edit/<id>/views/graph`) when it shows, when the app moves on and when the side asks
      (`statenetAgain`), and draws it through stateui-components' `statenetView`: every part the app uses, six unused
      ones per branch and a pill for the rest, every part of the one branch opened, and the parts made this visit
      (`statenetMade`). It reads where the person left the view (`GET kept`) once a visit and keeps it again 500 ms
      after a pan or zoom ends; with none kept it fits the tree once laid out (`node-command fit` on `#canvas`). The
      tree's `select` brings the card chosen into view (`lookAt` with its box). `statenetPick` turns the card chosen
-     into an ask the editor acts on (`statenetAsk`: open, close, or add from a card's +), or opens or closes a branch
-     from its pill. `statenetSaid` says the line: what the editor said of a change at the side (`statenetSays`) or
-     why the tree could not be read. The page hears nothing through a hearing table and has no own map. The side
-     panel's editors stay in `views.ts` for now: it opens them on the page's asks, reads the tree for them itself,
-     tells the page which card the side shows (`statenetSide`) and what covers its canvas (`statenetInset`), and
-     drives the page's canvas from the editor's zoom, whose level it reads back (`statenetLook`).
+     into an ask (`statenetAsk`: open, close, or add from a card's +), or opens or closes a branch from its pill.
+     `statenetSaid` says why the tree could not be read.
+     The side panel's page hears `statenetAsk` and the Logic view's ask (`sideUnitAsk`, which the shell fills with the
+     app scope the forms choose places from) through its embeddedApp's inputs. Its logic (`SIDE_LOGIC`) reads the tree
+     (the graph route also answers the theme presets), and for what is opened the part (`GET part`), the state
+     (`GET state`) or the logic (`GET logic`), as `sideReads` says; `sideShow` draws every section from them: a
+     part's notes and buttons, its links, the + forms, JSON, a dataset's records, a model's fields, a connection and
+     its endpoints, a logic unit as a form. A press is snapshotted with its argument, and `sideAct` turns it into the
+     write it makes (the app's views routes at the revision the editor holds, a part's, the screens' or a new app),
+     the question a removal asks first (a dialog) and what follows (close, read again, open what was made, go to the
+     app made or the connection's page). `sideUnit` runs the unit forms: choose, add, move up, remove, JSON and back,
+     and Save, which checks the expressions typed and hands the editor's `logicWrite` the unit with its Undo step; a
+     refusal shows on its line, and a read after another writer moved the unit says it changed elsewhere. `sideSaid`
+     says the line. The page hands back the card and unit it shows (`statenetSide`, `logicChosen`), the parts made,
+     the stamp to read again, whether it is hidden (`sideHidden`, which shows `#sidePane`) and where the editor goes
+     (`sideGo`: a screen, a theme, the Logic view, an app, the connections page, a URL, a part in the inspector).
+     `views.ts` is removed. What only the page can do is a block of `SHELL_JS`: the view selector and layers, the
+     editor's zoom over Statenet's and the Components view's canvas, what the side covers of Statenet's canvas
+     (`statenetInset`), the scope for the forms, the board's language and acting on `sideGo` and the Locale view's
+     asks.
      Limits: the card is brought into view before the side panel's inset reaches the page, and one branch is opened at
      a time.
-     As built (the Statenet view): stateui-components `src/shared/views/statenetView.ts` (tests in
-     `statenetView.test.ts`) and `src/functions/embeddedApp.ts`; statenet `src/edge/statenet/StatenetPage.ts`,
-     `src/edge/pages/ownMaps.ts`, `src/edge/http/views.ts` and `src/edge/editor/EditorApp.ts`; magnetic
-     `scripts/system/editor/statenet.mjs` (`STATENET_LOGIC`), `editor.mjs` (`STATENET_BOUND`) and `texts.mjs`.
-     Still to move: the side panel and the unit forms (`logicForms.ts`), after which `views.ts` goes.
+     As built: stateui-components `src/shared/views/statenetView.ts`, `sidePanel.ts`, `sideUnit.ts`,
+     `logicForms.ts` and `recordLabel.ts` (moved from statenet; tests beside each) and `src/functions/embeddedApp.ts`;
+     statenet `src/edge/statenet/StatenetPage.ts`, `src/edge/side/SidePage.ts`, `src/edge/pages/ownMaps.ts`,
+     `src/edge/http/shell.ts` (the views block), `src/edge/server/viewRoutes.ts` (`presets`) and
+     `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/statenet.mjs` (`STATENET_LOGIC`), `side.mjs`
+     (`SIDE_LOGIC`), `editor.mjs` (`STATENET_BOUND`, `SIDE_BOUND`) and `texts.mjs`; statenet-server
+     `src/statenet/StatenetPage.test.ts` and `src/server/sitePages.test.ts`.
 6. **The board and the shell**: tiles, fit, menus, the chat, share, mounts, the address and keys as the editor's and
    the board's logic. `screens.ts`, `shell.ts`, `code.ts` and the hearing tables and own maps are removed; the editor
    page is the boot.
