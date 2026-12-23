@@ -58,9 +58,12 @@ group (`ACCOUNTS_LOOKUPS`, `ORGS_LOOKUPS`, `ACCESS_LOOKUPS`, together `EDGE_LOOK
 the owner's records, the field it keys by, the fields it carries, an expiry field and whether it is unique.
 
 The aggregate writes each edge namespace's lookup rows to `state_lookup` in the same save as the state
-(`writeLookups`). A change that would take a unique key another owner holds is refused before it is written
-(`LookupTaken`). Two changes at once can both pass that check; the aggregate then keeps the first save's row and saves
-the second's state without it, rather than failing a save, which would hold every later change of that owner. A row past its expiry is never answered and gives up a unique key. Adding a lookup is a code change; its
+(`writeLookups`). Before a change that gives its owner a new unique key is written, the records claim the key in
+storage (`EdgeRecordStorage.claim`): one transaction inserts the change's unique rows, and the unique index on
+`state_lookup (name, key)` refuses a key another owner's row holds, so of two claims at once, from any server, the
+second waits for the first and is refused (`LookupTaken`), as a later one is. A change whose write fails gives up its
+claim (`restore` rewrites the owner's rows from its stored state). A claimed row is found from the claim on, a moment
+before the change is saved. A row past its expiry is never answered and gives up a unique key. Adding a lookup is a code change; its
 rows are written the next time each owner's records change.
 
 ## Expiry
@@ -85,9 +88,8 @@ lookup ignores them.
 - Org changes and their permission changes are separate changes, not one transaction.
 - Deleting an org removes its audit log except the `org.deleted` event, and leaves its registry row.
 - `refreshDue` (SAML metadata) and `applyRetention` read every org's records; the admin pages read every person's.
-- `StateEdgeRecords.change` reads the authority's state, awaits the store's work and the unique check, then writes;
+- `StateEdgeRecords.change` reads the authority's state, awaits the store's work and the unique claim, then writes;
   whether a write to an authority another server took over in that gap fails is not verified.
-- A unique key two owners took at once stays with the first; the second owner's record has no lookup row.
 - No guard makes the audit log append-only; every change is in `state_change`, which keeps the history.
 
 ## Decisions
@@ -105,8 +107,8 @@ lookup ignores them.
   `backend.ts` adds `records` to `EdgeBackend`, and `records` and `numbers` to the store context.
   Tests: `records.test.ts` and each group's `*.test.ts`.
 - statenet-pg: `migrations/0002_owners_and_lookups.sql` (the registry table, `state_lookup`, and the tables that moved
-  from the edge's migrations); `src/state/edgeRecords.ts` (`PgEdgeRecordStorage`, `writeLookups`, called from
-  `PgDirectory`); `src/edge/rows.ts` (`pgWorkspaceRows`, `pgRetentionRows`, `pgAppMoveRows`).
+  from the edge's migrations); `src/state/edgeRecords.ts` (`PgEdgeRecordStorage` with `claim` and `restore`, `writeLookups`, called
+  from `PgDirectory`), tested in `edgeRecords.test.ts` (two owners claiming one key at once); `src/edge/rows.ts` (`pgWorkspaceRows`, `pgRetentionRows`, `pgAppMoveRows`).
   `edge-migrations/`, `STATENET_EDGE_MIGRATIONS` and the Postgres stores are deleted.
 - statenet-server: `src/backend.ts` and `src/edgeStores.ts` compose the records' stores; `ALL_MIGRATIONS` drops the
   edge set; the `import` command is removed.
