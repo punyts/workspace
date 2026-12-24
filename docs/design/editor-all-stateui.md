@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a built.
+Status: designed 2026-12-17; stages 1 to 5, 6a and 6b built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -298,6 +298,28 @@ runs its tools:
      `test/composites/embedded-app.browser.test.ts`); statenet `src/stateui/browser/host.ts` (`attachPage`),
      `src/edge/http/shell.ts` (`editorData`, `EDITOR_DATA`), `views.ts` and `src/edge/editor/EditorApp.ts`; magnetic
      `scripts/system/editor/editor.mjs` (`THEME_BOUND`) and `theme.mjs` (`rules.shown`, `rules.revised`).
+   - 6b **The sheets**: Share (its links, whether the org may open the app, the team defaults, and the branches shared
+     with people of the org), Mounts and feedback, and the Connections and Shared data panels beside the rail, as the
+     editor's own logic (`SHEETS_LOGIC`). A sheet shown, or a panel opened, reads its routes as request effects; the
+     sheets' functions draw what they answered (`shareRows`, `branchRows`, `mountRows`, `askRows`). A button presses
+     through its `on` handler, which snapshots what the sheets hold; `sheetAct` makes the request of the route, the
+     question a revoke asks first (a dialog), where the editor goes, or a line, and `sheetSaid` says the line once it is
+     answered. The shell still opens and closes the sheets, which the address names until 6e, and carries out what only
+     a window does (`shellGo`: copy a link, open a page in a new tab, leave for the team defaults, ask the agent) until
+     6f gives StateUI commands for them.
+     As built: stateui-components `src/shared/views/editorSheets.ts` (test beside it) and `src/functions/embeddedApp.ts`;
+     statenet `src/edge/http/shell.ts` (`teamDefaults` in the editor's data, `shellGo`) and `src/edge/pages/ownMaps.ts`;
+     magnetic `scripts/system/editor/editor.mjs` (the `sheets` record, `SHEETS_LOGIC`, `shConfirm`, `shW_<word>`) and
+     `texts.mjs`; magnetic `test/systemSeed.test.ts`.
+   - 6c **The chat**: the messages, the agent's events as a streaming read, the agent use, the models, what the next
+     request is about, Send, Stop and Continue.
+   - 6d **The frame and the choices**: the device and size, the turn, the zoom and fit, the Appearance sheet, the blank
+     app's hint, the tools and the layers' buttons.
+   - 6e **The address and the keys**: where the person is kept in state and the address, Back and Forward, the editor's
+     keys, and zooming between the editor, the running app and the board.
+   - 6f **The board, the code and the inspector**: `screens.ts`, `code.ts` and `inspect.ts` as the board's and the
+     inspector's logic; StateUI commands for what only a window does (copy, open, a streaming read); `shell.ts`, the
+     hearing tables and the own maps removed.
 
 ## Rules and Constraints
 
