@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a to 6f built.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6g built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -370,7 +370,20 @@ runs its tools:
      `src/stateui/browser/host.ts` (`PanelApp.window`), `src/edge/http/shell.ts`, `appPage.ts` and
      `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs` (`WINDOW_LOGIC`); magnetic
      `test/systemSeed.test.ts`.
-   - 6g **Code mode**: `code.ts` as the editor's logic: the parts listed and read, the drafts, saving and formatting.
+   - 6g **Code mode**: `code.ts` as the editor's logic. Each thing a person does in the pane (a part chosen, Stored
+     or Expanded, typing, the cursor, Reload, Save) and each answer of the view route is an event that `codeStep` folds
+     into what the pane holds: the parts listed, a draft per part read this visit, the part read or written now.
+     `codeShown` draws it and makes the requests the list, read and write effects send (`GET` and `POST`
+     `views/code`). The board's Code switch writes the editor's `codeMode`; entering opens the part the view was about
+     (the theme chosen, the app's logic, the selection, the address's screen) and focuses the code editor, and leaving
+     selects the node at the cursor (`goTo`). Format is the code editor's own command. A write's revision moves the
+     editor's `heldRevision`, and that moving reads a part of the app shown here again, or marks an edited one changed
+     elsewhere when what it was read from changed. A save no longer waits for the inspector's queued writes: one in
+     flight on the same part answers 409, changed elsewhere.
+     As built: stateui-components `src/shared/views/editorCode.ts` (test beside it) and `src/functions/embeddedApp.ts`;
+     statenet `src/edge/http/screens.ts`, `inspect.ts`, `shell.ts`, `text.ts`, `src/edge/server/startEdge.ts` and
+     `src/edge/editor/EditorApp.ts` (`code.ts` removed); magnetic `scripts/system/editor/editor.mjs` (`CODE_LOGIC`)
+     and `texts.mjs`.
    - 6h **The board**: `screens.ts` as the board's logic, with the address's screen and board view.
    - 6i **The inspector**: `inspect.ts` as the inspector's logic; a streaming read for the agent's events; `shell.ts`,
      the hearing tables and the own maps removed.
