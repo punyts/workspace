@@ -492,8 +492,24 @@ runs its tools:
      `src/core/keys/keys.ts`; statenet `src/edge/http/shell.ts`, `inspect.ts`, `history.test.ts` and
      `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs` (`KEY_ON`, `rules.keyPress`,
      `rules.keyEscape`) and `test/systemSeed.test.ts`.
-   - 6n **The address**: the editor's address (`/edit/<id>/screens/<name>?open=…#x,y,zoom`) in its state, kept in step
-     with the history (Back and Forward), and the zoom chords that leave the page, by the leave adapter.
+   - 6n **The address**: the editor's address (`/edit/<id>/screens/<name>?open=…#x,y,zoom`) is the editor's logic.
+     StateUI gains an `address` browser effect, which reads the page's address and replaces it, pushes an entry with a
+     value of the app's, or goes back, and the app event `address.moved`, which a page-mounted app hears on Back and
+     Forward. A step compute (`addressStep`, held and next) reads the address once the app is known and opens what it
+     names (`openAsked`), shows its screen (`screenAt`) and tells the board where to look (`boardAddress`); it then
+     moves the address when a side panel or sheet opens or closes (an open pushes an entry, and a close right after it
+     goes back), when the board asks (`boardGo`), and when a language is chosen (the Appearance sheet leaves the
+     address). Ctrl+Shift+= and Ctrl+Shift+- are key bindings (`mod+plus`, `mod+underscore`) that leave the page by
+     the leave adapter: for the running app on the screen picked, with the address's other parameters, and for the
+     board of apps, whose address the page now hands the editor (`boardUrl`). The live app's runtime forwards its
+     zoom chords to the page, which hands them to the editor as keys. The page script keeps only the running app's
+     Ctrl+Shift+- back to the editor, where the editor is not mounted.
+     As built: stateui-app `src/core/logic/types.ts` (`PageAddress`), `src/core/types.ts` (`APP_EVENTS`),
+     `src/dom/mount/requests.ts` (`pageAddress`, test `requests.browser.test.ts`), `mountApp.ts` and
+     `runtime-bundle/build.ts` (the core gate, 270,100 bytes); stateui-components `src/shared/views/editorAddress.ts`
+     (test `editorAddress.test.ts`) and `src/functions/embeddedApp.ts`; statenet `src/edge/http/shell.ts`,
+     `screens.ts` and `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs` (`ADDRESS_LOGIC`,
+     `KEY_CHORDS`).
    - 6o **The canvas and the views**: the free area from the runtime's boxes, the zoom drivers, the placed pages, the
      Statenet inset and the view switch as the editor's logic.
    - 6p **The live app**: its documents and state, the node writes drawn ahead, the screens list, the revision held
