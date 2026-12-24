@@ -384,7 +384,25 @@ runs its tools:
      statenet `src/edge/http/screens.ts`, `inspect.ts`, `shell.ts`, `text.ts`, `src/edge/server/startEdge.ts` and
      `src/edge/editor/EditorApp.ts` (`code.ts` removed); magnetic `scripts/system/editor/editor.mjs` (`CODE_LOGIC`)
      and `texts.mjs`.
-   - 6h **The board**: `screens.ts` as the board's logic, with the address's screen and board view.
+   - 6h **The board**: `screens.ts` as the board's logic. The board page (`magnetic-screens`) holds its own data and
+     logic: each thing it hears (the screens listed, the frame, the areas the panels leave, the address, the settings, a
+     card pressed or moved, the view, a pan, the menu, the Screens panel's asks, Escape, the screens route's answer, the
+     view kept on the server) is a source that `boardStep` folds into what the board holds when it changed, since each
+     unit runs once per chain. `boardShown` draws the cards, lanes, names, theme and menu from it, the panel's rows and
+     status, and asks for the address (`go`, pushed for a choice, replaced for a view), the zoom, the screen to zoom
+     into, a screens write (one at a time, through the editor's `screensWrite`) and the view kept. A rename lands before
+     the list it changes; a refused write puts back what it changed. The editor binds the page (`BOARD_BOUND`): the
+     Screens panel's presses are asks of the board (`boardAsk`), its settings are kept in this browser (`board` in
+     `KEPT`), and the live card's Preview and Code are the editor's `codeMode`. Until 6i, `screens.js` only reads the
+     screens from the live view's document, the frame and areas, the address and the inspector's marks into the
+     editor's fields, moves the address, the zoom control and the live app as the board asks, relays the inspector's
+     presses on the live card, and keeps `magneticScreens` (the live app and the cards' elements) for the inspector.
+     As built: stateui-components `src/shared/views/boardView.ts` (test beside it), `editorPlace.ts` and
+     `src/functions/embeddedApp.ts`; statenet `src/edge/http/screens.ts` (the board's script cut to the glue above),
+     `text.ts`, `src/edge/screens/ScreensPage.ts` (no hearing), `src/edge/pages/ownMaps.ts` and
+     `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/screens.mjs` (`BOARD_LOGIC`), `editor.mjs`
+     (`BOARD_BOUND`, `BOARD_PANEL_LOGIC`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`; statenet-server
+     `src/screens/ScreensPage.test.ts`.
    - 6i **The inspector**: `inspect.ts` as the inspector's logic; a streaming read for the agent's events; `shell.ts`,
      the hearing tables and the own maps removed.
 
