@@ -312,7 +312,7 @@ runs its tools:
      magnetic `scripts/system/editor/editor.mjs` (the `sheets` record, `SHEETS_LOGIC`, `shConfirm`, `shW_<word>`) and
      `texts.mjs`; magnetic `test/systemSeed.test.ts`.
    - 6c **The chat**: the messages, the agent's events, the agent use, the models, what the next request is about,
-     Send, Stop and Continue. The page still holds the agent's event stream until 6i gives a streaming read: it hands
+     Send, Stop and Continue. The page still holds the agent's event stream until 6l gives a streaming read: it hands
      each event it hears, numbered and timed, to `talk.chatInbox`, and lets go of those the editor folded in
      (`talk.chatHeld`). `chatFold` folds them into the conversation and `chatShown` draws it. A request typed,
      Continue, an idea of the blank app or a row's ask is `chatSent`; a rule keeps it with what the editor holds then,
@@ -393,9 +393,8 @@ runs its tools:
      into, a screens write (one at a time, through the editor's `screensWrite`) and the view kept. A rename lands before
      the list it changes; a refused write puts back what it changed. The editor binds the page (`BOARD_BOUND`): the
      Screens panel's presses are asks of the board (`boardAsk`), its settings are kept in this browser (`board` in
-     `KEPT`), and the live card's Preview and Code are the editor's `codeMode`. Until 6i, `screens.js` only reads the
-     screens from the live view's document, the frame and areas, the address and the inspector's marks into the
-     editor's fields, moves the address, the zoom control and the live app as the board asks, relays the inspector's
+     `KEPT`), and the live card's Preview and Code are the editor's `codeMode`. Until 6m, `screens.js` only reads the
+     screens from the live view's document, the frame and areas and the address into the editor's fields, moves the address, the zoom control and the live app as the board asks, relays the inspector's
      presses on the live card, and keeps `magneticScreens` (the live app and the cards' elements) for the inspector.
      As built: stateui-components `src/shared/views/boardView.ts` (test beside it), `editorPlace.ts` and
      `src/functions/embeddedApp.ts`; statenet `src/edge/http/screens.ts` (the board's script cut to the glue above),
@@ -403,8 +402,30 @@ runs its tools:
      `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/screens.mjs` (`BOARD_LOGIC`), `editor.mjs`
      (`BOARD_BOUND`, `BOARD_PANEL_LOGIC`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`; statenet-server
      `src/screens/ScreensPage.test.ts`.
-   - 6i **The inspector**: `inspect.ts` as the inspector's logic; a streaming read for the agent's events; `shell.ts`,
-     the hearing tables and the own maps removed.
+   - 6i **The selection**: what the inspector selects and what it shows of it. The editor's logic
+     (`INSPECT_READ_LOGIC`) reads the part asked for (`inspectPath`) in the browser: `inspectRead` takes the live app's
+     assembled document and part revision (`inspectLive`, which the page hands over with each document the live view
+     gets and with each write it draws ahead of the server), the app's source (`/edit/<id>/source`, read again with each
+     document while a part is asked for) and the editor library (`/assets/editor-library.json`, read once), and writes
+     the node and what it may name (the sections' computes read them), the breadcrumb to its parent, the heading, the
+     Style tab's tokens and theme, and the part outlined on the live card (`boardMark`). A crumb pressed
+     (`inspectCrumb`) and a part a section names (`goTo`) select their part; a part asked for opens the inspector on its
+     Properties tab, and another side panel in its place lets the selection go. A part the document does not hold
+     shows as no selection, and is selected once it does (a part added, Undo of a remove). A write refused stamps
+     `inspectAgain`, so the sections draw the part as it is. Until 6j, `inspect.js` follows the selection for the
+     writes it still makes (a property, the theme, a section's write, a move, a remove) and asks for a part by setting
+     `inspectPath`.
+     As built: stateui-components `src/shared/views/inspectView.ts` (test beside it) and `src/functions/embeddedApp.ts`;
+     statenet `src/edge/http/inspect.ts` (the selection's reads, the breadcrumb and `crumbs.ts` removed), `text.ts`,
+     `src/edge/pages/ownMaps.ts` and `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs`
+     (`INSPECT_READ_LOGIC`, `inW_<word>`) and `texts.mjs`.
+   - 6j **The inspector's writes**: the sections' writes, a property and the theme saved, a move and a remove, sent
+     through the editor's write effects with their Undo steps; the refusals said by their codes; Undo, Redo, Escape,
+     Delete and Alt+Arrow as the editor's keys.
+   - 6k **Blocks and placing**: the Blocks modal's layers, search and cards, and placing a block or a component on the
+     live card through the board's drop zones, as logic.
+   - 6l **The agent's events**: a streaming read for the agent's events in place of the page's event stream.
+   - 6m **The shell removed**: `shell.ts`, `screens.ts`, `inspect.ts`, the hearing tables and the own maps removed.
 
 ## Rules and Constraints
 
