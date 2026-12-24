@@ -412,16 +412,34 @@ runs its tools:
      (`inspectCrumb`) and a part a section names (`goTo`) select their part; a part asked for opens the inspector on its
      Properties tab, and another side panel in its place lets the selection go. A part the document does not hold
      shows as no selection, and is selected once it does (a part added, Undo of a remove). A write refused stamps
-     `inspectAgain`, so the sections draw the part as it is. Until 6j, `inspect.js` follows the selection for the
-     writes it still makes (a property, the theme, a section's write, a move, a remove) and asks for a part by setting
-     `inspectPath`.
+     `inspectAgain`, so the sections draw the part as it is. `inspect.js` follows the selection for the placing
+     writes it still makes until 6k, and asks for a part by setting `inspectPath`.
      As built: stateui-components `src/shared/views/inspectView.ts` (test beside it) and `src/functions/embeddedApp.ts`;
      statenet `src/edge/http/inspect.ts` (the selection's reads, the breadcrumb and `crumbs.ts` removed), `text.ts`,
      `src/edge/pages/ownMaps.ts` and `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs`
      (`INSPECT_READ_LOGIC`, `inW_<word>`) and `texts.mjs`.
-   - 6j **The inspector's writes**: the sections' writes, a property and the theme saved, a move and a remove, sent
-     through the editor's write effects with their Undo steps; the refusals said by their codes; Undo, Redo, Escape,
-     Delete and Alt+Arrow as the editor's keys.
+   - 6j **The inspector's writes**: every change a person makes to the selected part is an ask of the editor's logic
+     (`INSPECT_WRITES_LOGIC`, `inspectAsk`): a section's write (rules take each section's `<section>Write`), a
+     property or the theme a property inspector raised, a part removed (Delete, or the Layout layer's ×) and the part
+     moved before or after its sibling (Alt+Arrow, the order read from the live document). `inspectStep` queues them
+     and sends them one at a time through the inspector's own write effects (`inspectWrite` for nodes,
+     `inspectViewsWrite` for logic units and translations), the first write of a change carrying its Undo step; it
+     reads each answer: Saved, or a refusal in the person's words by its code (a name taken, a link's screen or params,
+     a link to nothing, an action on a linked event, a rule's path or expression, a translation's text, path or
+     language; else the route's message), the rest of the change dropped, the part read again and what the fields typed
+     dropped (the props inspector's `drop`). `inspectShown` gives the requests and what follows a write made: the
+     selection let go of when the part removed held it, a list's row selected, a tab shown (a link chooser opened on a
+     value the events write shows the Events tab), what the events and properties sections hold kept. Ctrl+Z and
+     Ctrl+Shift+Z, Delete and Alt+Arrow are keys the shell hears (`keyHeard`: `undo`, `redo`, `delete`, `moveUp`,
+     `moveDown`); Undo and Redo write the history's `run`. Escape stays the escape the editor's logic passes on. "Saved"
+     now stays until the next status. Until 6m, `inspect.js` draws each node write in the live app before the server
+     answers and takes it back when refused, opens a view or a logic unit a section asks for, and tells the shell the
+     app changed; until 6k, the placing writes stay in it.
+     As built: stateui-components `src/shared/views/inspectWrites.ts` (test beside it) and
+     `src/functions/embeddedApp.ts`; statenet `src/edge/http/inspect.ts` (the property, theme, remove, move, unit,
+     translation and section writes and the keys removed), `shell.ts` (the keys), `history.test.ts`, `text.ts`,
+     `src/edge/editor/EditorApp.ts`, `src/edge/locale/localeRefusal.ts` removed; magnetic
+     `scripts/system/editor/editor.mjs` (`INSPECT_WRITES_LOGIC`, `WRITE_ROUTES`, `iwW_<word>`) and `texts.mjs`.
    - 6k **Blocks and placing**: the Blocks modal's layers, search and cards, and placing a block or a component on the
      live card through the board's drop zones, as logic.
    - 6l **The agent's events**: a streaming read for the agent's events in place of the page's event stream.
