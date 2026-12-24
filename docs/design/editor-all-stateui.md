@@ -391,7 +391,7 @@ runs its tools:
      into, a screens write (one at a time, through the editor's `screensWrite`) and the view kept. A rename lands before
      the list it changes; a refused write puts back what it changed. The editor binds the page (`BOARD_BOUND`): the
      Screens panel's presses are asks of the board (`boardAsk`), its settings are kept in this browser (`board` in
-     `KEPT`), and the live card's Preview and Code are the editor's `codeMode`. Until 6m, `screens.js` only reads the
+     `KEPT`), and the live card's Preview and Code are the editor's `codeMode`. Until 6q, `screens.js` only reads the
      screens from the live view's document, the frame and areas and the address into the editor's fields, moves the address, the zoom control and the live app as the board asks, relays the inspector's
      presses on the live card, and keeps `magneticScreens` (the live app and the cards' elements) for the inspector.
      As built: stateui-components `src/shared/views/boardView.ts` (test beside it), `editorPlace.ts` and
@@ -429,7 +429,7 @@ runs its tools:
      value the events write shows the Events tab), what the events and properties sections hold kept. Ctrl+Z and
      Ctrl+Shift+Z, Delete and Alt+Arrow are keys the shell hears (`keyHeard`: `undo`, `redo`, `delete`, `moveUp`,
      `moveDown`); Undo and Redo write the history's `run`. Escape stays the escape the editor's logic passes on. "Saved"
-     now stays until the next status. Until 6m, `inspect.js` draws each node write in the live app before the server
+     now stays until the next status. Until 6q, `inspect.js` draws each node write in the live app before the server
      answers and takes it back when refused, opens a view or a logic unit a section asks for, and tells the shell the
      app changed.
      As built: stateui-components `src/shared/views/inspectWrites.ts` (test beside it) and
@@ -479,7 +479,27 @@ runs its tools:
      `requests.test.ts`); stateui-components `src/shared/views/editorChat.ts` (test beside it); statenet
      `src/edge/http/shell.ts`, `text.ts` and `src/edge/editor/EditorApp.ts`; magnetic
      `scripts/system/editor/editor.mjs` (`agentEvents` in `CHAT_LOGIC`) and `texts.mjs`.
-   - 6m **The shell removed**: `shell.ts`, `screens.ts`, `inspect.ts`, the hearing tables and the own maps removed.
+   - 6m **The keys**: the editor's keys are key bindings on its screen's root: each chord names the key it is
+     (`keyPress`), which the editor's logic hears as `keyHeard`, as it did from the page (the tools V, H and S, the zoom
+     keys =, -, 0 and 1, the Blocks A, the panels P, C and D, Undo and Redo, Delete and Backspace, Alt+Up and Alt+Down,
+     Escape). StateUI passes a press made in an app inside another, which the inner app ran no binding for, on to the
+     outer app, so the board's and the side's keys reach the editor; a binding's `$event` says whether the press was
+     typed in a field (`typing`), and an Escape typed in one is the field's. Delete and Alt+Up or Alt+Down now take the
+     key also with no part selected; Alt+Left and Alt+Right stay the browser's Back and Forward. The page's key
+     handling and the board's forwarded Escape are gone; the zoom chords (Ctrl+Shift+= and Ctrl+Shift+-), which leave
+     the page, move with the address (6n), and an Escape typed in the open Link chooser stays with the inspector (6p).
+     As built: stateui-app `src/dom/on/keys.ts` (test `keys.browser.test.ts`), `dispatcher.ts` and
+     `src/core/keys/keys.ts`; statenet `src/edge/http/shell.ts`, `inspect.ts`, `history.test.ts` and
+     `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs` (`KEY_ON`, `rules.keyPress`,
+     `rules.keyEscape`) and `test/systemSeed.test.ts`.
+   - 6n **The address**: the editor's address (`/edit/<id>/screens/<name>?open=…#x,y,zoom`) in its state, kept in step
+     with the history (Back and Forward), and the zoom chords that leave the page, by the leave adapter.
+   - 6o **The canvas and the views**: the free area from the runtime's boxes, the zoom drivers, the placed pages, the
+     Statenet inset and the view switch as the editor's logic.
+   - 6p **The live app**: its documents and state, the node writes drawn ahead, the screens list, the revision held
+     and the write plumbing, as the editor's logic and the host's messages.
+   - 6q **The shell removed**: the editor mounted as every page is; `shell.ts`, `screens.ts`, `inspect.ts`, the
+     hearing tables and the own maps removed.
 
 ## Rules and Constraints
 
