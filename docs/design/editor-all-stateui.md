@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a to 6e built.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6f built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -306,20 +306,20 @@ runs its tools:
      question a revoke asks first (a dialog), where the editor goes, or a line, and `sheetSaid` says the line once it is
      answered. The sheets' opening and closing became the editor's logic in 6e; and carries out what only
      a window does (`shellGo`: copy a link, open a page in a new tab, leave for the team defaults, ask the agent) until
-     6f gives StateUI commands for them.
+     6f gave StateUI the window (copy, open, leave).
      As built: stateui-components `src/shared/views/editorSheets.ts` (test beside it) and `src/functions/embeddedApp.ts`;
      statenet `src/edge/http/shell.ts` (`teamDefaults` in the editor's data, `shellGo`) and `src/edge/pages/ownMaps.ts`;
      magnetic `scripts/system/editor/editor.mjs` (the `sheets` record, `SHEETS_LOGIC`, `shConfirm`, `shW_<word>`) and
      `texts.mjs`; magnetic `test/systemSeed.test.ts`.
    - 6c **The chat**: the messages, the agent's events, the agent use, the models, what the next request is about,
-     Send, Stop and Continue. The page still holds the agent's event stream until 6f gives a streaming read: it hands
+     Send, Stop and Continue. The page still holds the agent's event stream until 6i gives a streaming read: it hands
      each event it hears, numbered and timed, to `talk.chatInbox`, and lets go of those the editor folded in
      (`talk.chatHeld`). `chatFold` folds them into the conversation and `chatShown` draws it. A request typed,
      Continue, an idea of the blank app or a row's ask is `chatSent`; a rule keeps it with what the editor holds then,
      and `chatSend` makes the request of POST `/turns`, whose refusal the chat bar says. Stop and the agent use are
      request effects; the chips of what the next request is about are `chatFocus`. An `on` handler's value may now be
      the event's payload (`'$event'`), which the textarea's `send` and the chip list's `remove` hand over. The page keeps
-     the app read again after a turn and the model kept in this browser until 6f.
+     the app read again after a turn; the model kept in this browser became the logic's in 6f.
      As built: stateui-app `src/dom/on/commands.ts` (`$event`, test beside it) and `src/core/logicVocabulary.ts` (the
      logic's vocabulary, which the runtime's `core` may hold); stateui-components `src/shared/views/editorChat.ts` (test
      beside it) and `src/functions/embeddedApp.ts`; statenet `src/edge/http/shell.ts` and
@@ -332,9 +332,9 @@ runs its tools:
      agent working opens the activity, a debounced rule closes it 4 seconds after unless kept open, and `hintShown`
      says whether the hint shows. The Appearance sheet's menus show the look the page reports in use (`lookApplied`,
      `personaApplied`); one chosen otherwise is a request effect of POST `/settings/person`, whose answer the page
-     applies (`lookGo`, settings.js's `written`) and whose refusal shows the look in use again. Until 6f the page keeps
-     what only a window does: the frame and the layers kept in this browser, the board's zoom (`zoomGo`), the look
-     applied, and the home and open buttons. The tool and layer buttons are drawn by node id, since 6e.
+     applies (`lookGo`, settings.js's `written`) and whose refusal shows the look in use again. The page keeps
+     the board's zoom (`zoomGo`) and the look applied; the frame and layers kept, and the home and open buttons, became
+     the logic's in 6f. The tool and layer buttons are drawn by node id, since 6e.
      As built: stateui-components `src/shared/views/editorFrame.ts` (test beside it) and `src/functions/embeddedApp.ts`;
      statenet `src/edge/http/shell.ts`, `src/edge/http/settingsScript.ts`, `src/edge/editor/EditorApp.ts` and
      `src/edge/pages/ownMaps.ts`; magnetic `scripts/system/editor/editor.mjs` (the `choices` record, `FRAME_LOGIC`,
@@ -347,14 +347,33 @@ runs its tools:
      `?open=` to the logic (`openAsked`), which opens what it names and keeps the inspector. A key the page hears
      (`keyHeard`) picks a tool, zooms, opens a side panel or the Blocks modal; Escape closes the Blocks modal, else comes
      back to the page (`escapeAt`), which lets go of placing and the selection, then closes the chat. Kept in the page:
-     the address's screen and board view (screens.js, 6f), the history itself, and zooming between the editor, the
+     the address's screen and board view (screens.js, 6h), the history itself, and zooming between the editor, the
      running app and the board, since the running app's page loads no editor.
      As built: stateui-components `src/shared/views/editorPlace.ts` (test beside it) and `src/functions/embeddedApp.ts`;
      statenet `src/edge/http/shell.ts`, `src/edge/editor/EditorApp.ts` and `src/edge/pages/ownMaps.ts`; magnetic
      `scripts/system/editor/editor.mjs` (the `place` record, `PLACE_LOGIC`); magnetic `test/systemSeed.test.ts`.
-   - 6f **The board, the code and the inspector**: `screens.ts`, `code.ts` and `inspect.ts` as the board's and the
-     inspector's logic; StateUI commands for what only a window does (copy, open, a streaming read); `shell.ts`, the
-     hearing tables and the own maps removed.
+   - 6f **The window**: what only a window does, as StateUI any app may use. A logic effect may ask the window
+     (`browser`): `clipboard` writes a text to the clipboard, `kept` keeps a value by key in this browser or reads it
+     back; `navigate` with `tab: true` opens a page of the origin in a new tab. The host gives the adapters
+     (`pageBrowser`, `pageOpen`, `pageLeave`), and an in-page runtime gets them only as the page itself
+     (`RuntimeOptions.window`), so an app inside another reaches neither the clipboard nor what the page keeps. The
+     editor's `WINDOW_LOGIC` copies Share's links (or shows one the clipboard refused), opens the running app on the
+     address's screen (`screenAt`) and a page in a new tab, leaves for the board and the team defaults, and keeps the
+     frame, the layers, the agent's model and the screens' mode: `keptReads` reads them once the app is known (the
+     frame again when the window turns narrow or wide, whose device it starts on while none is kept), a rule keeps each
+     change, and `keptModel` keeps the model while it is offered. Still the page's: the board's view kept per app and
+     the hint shown once, which go with the board in 6h.
+     As built: stateui-app `src/core/logic/types.ts` (`BROWSER_EFFECTS`), `read.ts`, `effects.ts`, `commands.ts`,
+     `src/core/logicVocabulary.ts`, `src/dom/mount/requests.ts`, `logic.ts`, `types.ts`, `mountApp.ts`,
+     `src/runtime/createRuntime.ts` and `page.ts`, test `src/core/logic/browserEffect.test.ts`; stateui-components
+     `src/shared/views/editorPlace.ts` (test beside it) and `src/functions/embeddedApp.ts`; statenet
+     `src/stateui/browser/host.ts` (`PanelApp.window`), `src/edge/http/shell.ts`, `appPage.ts` and
+     `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs` (`WINDOW_LOGIC`); magnetic
+     `test/systemSeed.test.ts`.
+   - 6g **Code mode**: `code.ts` as the editor's logic: the parts listed and read, the drafts, saving and formatting.
+   - 6h **The board**: `screens.ts` as the board's logic, with the address's screen and board view.
+   - 6i **The inspector**: `inspect.ts` as the inspector's logic; a streaming read for the agent's events; `shell.ts`,
+     the hearing tables and the own maps removed.
 
 ## Rules and Constraints
 
