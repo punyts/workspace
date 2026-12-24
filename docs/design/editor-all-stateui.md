@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a to 6c built.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6d built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -319,14 +319,26 @@ runs its tools:
      and `chatSend` makes the request of POST `/turns`, whose refusal the chat bar says. Stop and the agent use are
      request effects; the chips of what the next request is about are `chatFocus`. An `on` handler's value may now be
      the event's payload (`'$event'`), which the textarea's `send` and the chip list's `remove` hand over. The page keeps
-     the activity drawer's timer, the app read again after a turn and the model kept in this browser until 6d.
+     the app read again after a turn and the model kept in this browser until 6f.
      As built: stateui-app `src/dom/on/commands.ts` (`$event`, test beside it) and `src/core/logicVocabulary.ts` (the
      logic's vocabulary, which the runtime's `core` may hold); stateui-components `src/shared/views/editorChat.ts` (test
      beside it) and `src/functions/embeddedApp.ts`; statenet `src/edge/http/shell.ts` and
      `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs` (the `talk` record, `CHAT_LOGIC`,
      `chW_<word>`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`.
    - 6d **The frame and the choices**: the device and size, the turn, the zoom and fit, the Appearance sheet, the blank
-     app's hint, the tools and the layers' buttons.
+     app's hint, the tools and the layers' buttons. `frameShown` settles the frame on a size its device has; the turn,
+     the tools (`toolNow`, placing shown as Select) and the one layer on are fields their buttons set, which rules draw.
+     The chat, the agent's activity and the hint are fields of the editor's data rather than panes the page writes: the
+     agent working opens the activity, a debounced rule closes it 4 seconds after unless kept open, and `hintShown`
+     says whether the hint shows. The Appearance sheet's menus show the look the page reports in use (`lookApplied`,
+     `personaApplied`); one chosen otherwise is a request effect of POST `/settings/person`, whose answer the page
+     applies (`lookGo`, settings.js's `written`) and whose refusal shows the look in use again. Until 6f the page keeps
+     what only a window does: the frame and the layers kept in this browser, the board's zoom (`zoomGo`), the look
+     applied, and the home and open buttons; Escape and the tools' keys are 6e's.
+     As built: stateui-components `src/shared/views/editorFrame.ts` (test beside it) and `src/functions/embeddedApp.ts`;
+     statenet `src/edge/http/shell.ts`, `src/edge/http/settingsScript.ts`, `src/edge/editor/EditorApp.ts` and
+     `src/edge/pages/ownMaps.ts`; magnetic `scripts/system/editor/editor.mjs` (the `choices` record, `FRAME_LOGIC`,
+     `frW_<word>`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`.
    - 6e **The address and the keys**: where the person is kept in state and the address, Back and Forward, the editor's
      keys, and zooming between the editor, the running app and the board.
    - 6f **The board, the code and the inspector**: `screens.ts`, `code.ts` and `inspect.ts` as the board's and the
