@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a to 6d built.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6e built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -304,7 +304,7 @@ runs its tools:
      sheets' functions draw what they answered (`shareRows`, `branchRows`, `mountRows`, `askRows`). A button presses
      through its `on` handler, which snapshots what the sheets hold; `sheetAct` makes the request of the route, the
      question a revoke asks first (a dialog), where the editor goes, or a line, and `sheetSaid` says the line once it is
-     answered. The shell still opens and closes the sheets, which the address names until 6e, and carries out what only
+     answered. The sheets' opening and closing became the editor's logic in 6e; and carries out what only
      a window does (`shellGo`: copy a link, open a page in a new tab, leave for the team defaults, ask the agent) until
      6f gives StateUI commands for them.
      As built: stateui-components `src/shared/views/editorSheets.ts` (test beside it) and `src/functions/embeddedApp.ts`;
@@ -334,13 +334,24 @@ runs its tools:
      `personaApplied`); one chosen otherwise is a request effect of POST `/settings/person`, whose answer the page
      applies (`lookGo`, settings.js's `written`) and whose refusal shows the look in use again. Until 6f the page keeps
      what only a window does: the frame and the layers kept in this browser, the board's zoom (`zoomGo`), the look
-     applied, and the home and open buttons; Escape and the tools' keys are 6e's.
+     applied, and the home and open buttons. The tool and layer buttons are drawn by node id, since 6e.
      As built: stateui-components `src/shared/views/editorFrame.ts` (test beside it) and `src/functions/embeddedApp.ts`;
      statenet `src/edge/http/shell.ts`, `src/edge/http/settingsScript.ts`, `src/edge/editor/EditorApp.ts` and
      `src/edge/pages/ownMaps.ts`; magnetic `scripts/system/editor/editor.mjs` (the `choices` record, `FRAME_LOGIC`,
      `frW_<word>`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`.
    - 6e **The address and the keys**: where the person is kept in state and the address, Back and Forward, the editor's
-     keys, and zooming between the editor, the running app and the board.
+     keys, and zooming between the editor, the running app and the board. A sheet's button asks for it (`sheetAsk`):
+     one sheet at a time, pressed again it closes; the Blocks modal's button, its close and a view other than Screens
+     set `libraryOpen`, which a rule draws on the modal and its buttons by node id. `openShown` names what is open as
+     the address does (`openNow`); the page keeps that in the address and history, and hands Back, Forward and a link's
+     `?open=` to the logic (`openAsked`), which opens what it names and keeps the inspector. A key the page hears
+     (`keyHeard`) picks a tool, zooms, opens a side panel or the Blocks modal; Escape closes the Blocks modal, else comes
+     back to the page (`escapeAt`), which lets go of placing and the selection, then closes the chat. Kept in the page:
+     the address's screen and board view (screens.js, 6f), the history itself, and zooming between the editor, the
+     running app and the board, since the running app's page loads no editor.
+     As built: stateui-components `src/shared/views/editorPlace.ts` (test beside it) and `src/functions/embeddedApp.ts`;
+     statenet `src/edge/http/shell.ts`, `src/edge/editor/EditorApp.ts` and `src/edge/pages/ownMaps.ts`; magnetic
+     `scripts/system/editor/editor.mjs` (the `place` record, `PLACE_LOGIC`); magnetic `test/systemSeed.test.ts`.
    - 6f **The board, the code and the inspector**: `screens.ts`, `code.ts` and `inspect.ts` as the board's and the
      inspector's logic; StateUI commands for what only a window does (copy, open, a streaming read); `shell.ts`, the
      hearing tables and the own maps removed.
