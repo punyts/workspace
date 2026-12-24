@@ -312,9 +312,7 @@ runs its tools:
      magnetic `scripts/system/editor/editor.mjs` (the `sheets` record, `SHEETS_LOGIC`, `shConfirm`, `shW_<word>`) and
      `texts.mjs`; magnetic `test/systemSeed.test.ts`.
    - 6c **The chat**: the messages, the agent's events, the agent use, the models, what the next request is about,
-     Send, Stop and Continue. The page still holds the agent's event stream until 6l gives a streaming read: it hands
-     each event it hears, numbered and timed, to `talk.chatInbox`, and lets go of those the editor folded in
-     (`talk.chatHeld`). `chatFold` folds them into the conversation and `chatShown` draws it. A request typed,
+     Send, Stop and Continue. The agent's events are a streaming read since 6l. `chatFold` folds them into the conversation and `chatShown` draws it. A request typed,
      Continue, an idea of the blank app or a row's ask is `chatSent`; a rule keeps it with what the editor holds then,
      and `chatSend` makes the request of POST `/turns`, whose refusal the chat bar says. Stop and the agent use are
      request effects; the chips of what the next request is about are `chatFocus`. An `on` handler's value may now be
@@ -467,7 +465,20 @@ runs its tools:
      `text.ts`, `src/edge/server/startEdge.ts` and `src/edge/editor/EditorApp.ts`; magnetic
      `scripts/system/editor/editor.mjs` (`BLOCKS_LOGIC`, `bkW_<word>`, the card's and Cancel's `on`),
      `screens.mjs` (the zones drawing, `zone_<word>`) and `texts.mjs`; `e2e/fixtures.ts` (`zone`).
-   - 6l **The agent's events**: a streaming read for the agent's events in place of the page's event stream.
+   - 6l **The agent's events**: a request effect may be a streaming read (`stream: true`, a `GET` with a `value`):
+     the route answers `text/event-stream`, and each JSON object heard joins the list at `value`, numbered (`seq`,
+     rising over the effect's later calls) and timed (`at`), the last 100 kept. The status is `loading` while the
+     stream is open and `ready` once the route ends it. The page's request adapter (`fetchRequests`) asks for the
+     stream and reads it (`readEvents`). The editor's logic opens `agentEvents` on `/edit/<id>/events` with the app,
+     says it is disconnected when the stream ends or fails and opens it again 3 seconds after, and lets go of what it
+     said once an event comes. `chatFold` folds the list as it did the page's inbox, the time of a message from `at`
+     (24-hour, in the browser's time). The page no longer opens an `EventSource`; it keeps reading the app again when
+     a turn ends, now by the conversation's count of turns done (`chatHeld.done`).
+     As built: stateui-app `src/core/logic/types.ts` (`stream`, `MAX_STREAM_EVENTS`, the adapter's `heard`),
+     `read.ts`, `effects.ts` (tests in `request.test.ts`) and `src/dom/mount/requests.ts` (`readEvents`; tests in
+     `requests.test.ts`); stateui-components `src/shared/views/editorChat.ts` (test beside it); statenet
+     `src/edge/http/shell.ts`, `text.ts` and `src/edge/editor/EditorApp.ts`; magnetic
+     `scripts/system/editor/editor.mjs` (`agentEvents` in `CHAT_LOGIC`) and `texts.mjs`.
    - 6m **The shell removed**: `shell.ts`, `screens.ts`, `inspect.ts`, the hearing tables and the own maps removed.
 
 ## Rules and Constraints
