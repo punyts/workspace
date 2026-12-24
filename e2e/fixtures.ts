@@ -346,9 +346,9 @@ export class EditorPage {
     get placingLine(): Locator {
         return this.editor.locator('ui-panel[state="$.screens.home.children.stage.children.placing"]');
     }
-    /** A zone of a block being placed on the board (the whole board, or a gap between screens), by its tag */
+    /** A zone of a block being placed on the board (the whole board, or a gap between screens), drawn on the board page, by its label */
     zone(label: string): Locator {
-        return this.page.locator('.zone-layer .zone', { hasText: label });
+        return this.page.getByRole('button', { name: label, exact: true });
     }
     /** A component's card in the library, by its name: a button named by it and its summary (a drawn name on the board is not one) */
     card(name: string): Locator {

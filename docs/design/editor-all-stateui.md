@@ -412,8 +412,7 @@ runs its tools:
      (`inspectCrumb`) and a part a section names (`goTo`) select their part; a part asked for opens the inspector on its
      Properties tab, and another side panel in its place lets the selection go. A part the document does not hold
      shows as no selection, and is selected once it does (a part added, Undo of a remove). A write refused stamps
-     `inspectAgain`, so the sections draw the part as it is. `inspect.js` follows the selection for the placing
-     writes it still makes until 6k, and asks for a part by setting `inspectPath`.
+     `inspectAgain`, so the sections draw the part as it is. `inspect.js` asks for a part by setting `inspectPath`.
      As built: stateui-components `src/shared/views/inspectView.ts` (test beside it) and `src/functions/embeddedApp.ts`;
      statenet `src/edge/http/inspect.ts` (the selection's reads, the breadcrumb and `crumbs.ts` removed), `text.ts`,
      `src/edge/pages/ownMaps.ts` and `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs`
@@ -434,14 +433,40 @@ runs its tools:
      `moveDown`); Undo and Redo write the history's `run`. Escape stays the escape the editor's logic passes on. "Saved"
      now stays until the next status. Until 6m, `inspect.js` draws each node write in the live app before the server
      answers and takes it back when refused, opens a view or a logic unit a section asks for, and tells the shell the
-     app changed; until 6k, the placing writes stay in it.
+     app changed.
      As built: stateui-components `src/shared/views/inspectWrites.ts` (test beside it) and
      `src/functions/embeddedApp.ts`; statenet `src/edge/http/inspect.ts` (the property, theme, remove, move, unit,
      translation and section writes and the keys removed), `shell.ts` (the keys), `history.test.ts`, `text.ts`,
      `src/edge/editor/EditorApp.ts`, `src/edge/locale/localeRefusal.ts` removed; magnetic
      `scripts/system/editor/editor.mjs` (`INSPECT_WRITES_LOGIC`, `WRITE_ROUTES`, `iwW_<word>`) and `texts.mjs`.
-   - 6k **Blocks and placing**: the Blocks modal's layers, search and cards, and placing a block or a component on the
-     live card through the board's drop zones, as logic.
+   - 6k **Blocks and placing**: the Blocks modal and placing are the editor's logic (`BLOCKS_LOGIC`). `blocksStep`
+     folds the catalog read once the app is known (`GET /edit/<id>/components`, the layouts' panels first) and each
+     library layer read the first time it is shown (`GET /edit/<id>/views/blocks`), the layer, group and words typed
+     (`blocksSearch`, bound to the search box), a card pressed or grabbed, a drag let go and Cancel (fields the card
+     and the button set, made a stamped `blocksAsk` by rules), Escape, the tool, the modal closed, what the board
+     relays (a drop zone of the live card, a zone of the board, a + of the Layout layer) and its writes' answers.
+     `blocksShown` ranks the cards (`rankLibrary`, moved from the page), draws the groups, the hint and the placing
+     line, and asks the rest: the live card's drop zones (`boardDropping`) or the board's (`boardBlockZones`: the
+     free area for a theme, a logic module or a dataset the screen shows no records for, the gaps between the cards for
+     a screen), the tool, the modal open or closed, the part to select (a part placed is selected at once, as it is
+     drawn before the server answers), a library screen or logic module asked of the agent (`chatSent`), and each
+     write, one at a time: a part placed with its Undo step, or a dataset linked from the records part it was dropped
+     on, through `placeWrite` (`POST /edit/<id>/nodes`); a theme, a dataset or an asset put to use through
+     `blocksWrite` (`POST /edit/<id>/views/blocks`). A drag let go off a zone is kept until the drop that ends it,
+     which may come after the drag's end. The board draws its block zones as a drawing over the canvas, each pressed or
+     dropped on relaying `blockZone`; it knows its page's size from the area the editor hands it. Escape while placing
+     or aimed is the Blocks' alone (`placingBusy`). The cards' icons the core set lacks reach the runtime's icons
+     through the shell, since logic does not write `$.runtime`. The move of a placed part, which nothing started, is
+     gone; so are the page's zone layer, `/assets/layers.css` and the page's copy of `rankLibrary` and the history.
+     As built: stateui-components `src/shared/views/blocksView.ts` (test beside it), `boardView.ts` (the block
+     zones, the page's size; test beside it), `inspectWrites.test.ts` (the link refusal's wording, moved from
+     statenet) and `src/functions/embeddedApp.ts`; statenet `src/edge/http/inspect.ts` (the library, Blocks, placing
+     and their writes removed; it draws `placeWrite` too), `screens.ts` (the `dropZone` and `xrayAdd` relays and
+     `placing` removed, the page's size), `shell.ts` (the board layers, `showBlocks`; the Blocks' icons),
+     `history.ts` (`HISTORY_JS` removed), `libraryRank.ts` removed, `linkChoices.test.ts`, `history.test.ts`,
+     `text.ts`, `src/edge/server/startEdge.ts` and `src/edge/editor/EditorApp.ts`; magnetic
+     `scripts/system/editor/editor.mjs` (`BLOCKS_LOGIC`, `bkW_<word>`, the card's and Cancel's `on`),
+     `screens.mjs` (the zones drawing, `zone_<word>`) and `texts.mjs`; `e2e/fixtures.ts` (`zone`).
    - 6l **The agent's events**: a streaming read for the agent's events in place of the page's event stream.
    - 6m **The shell removed**: `shell.ts`, `screens.ts`, `inspect.ts`, the hearing tables and the own maps removed.
 
