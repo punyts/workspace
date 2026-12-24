@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5, 6a and 6b built.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6c built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -311,8 +311,20 @@ runs its tools:
      statenet `src/edge/http/shell.ts` (`teamDefaults` in the editor's data, `shellGo`) and `src/edge/pages/ownMaps.ts`;
      magnetic `scripts/system/editor/editor.mjs` (the `sheets` record, `SHEETS_LOGIC`, `shConfirm`, `shW_<word>`) and
      `texts.mjs`; magnetic `test/systemSeed.test.ts`.
-   - 6c **The chat**: the messages, the agent's events as a streaming read, the agent use, the models, what the next
-     request is about, Send, Stop and Continue.
+   - 6c **The chat**: the messages, the agent's events, the agent use, the models, what the next request is about,
+     Send, Stop and Continue. The page still holds the agent's event stream until 6f gives a streaming read: it hands
+     each event it hears, numbered and timed, to `talk.chatInbox`, and lets go of those the editor folded in
+     (`talk.chatHeld`). `chatFold` folds them into the conversation and `chatShown` draws it. A request typed,
+     Continue, an idea of the blank app or a row's ask is `chatSent`; a rule keeps it with what the editor holds then,
+     and `chatSend` makes the request of POST `/turns`, whose refusal the chat bar says. Stop and the agent use are
+     request effects; the chips of what the next request is about are `chatFocus`. An `on` handler's value may now be
+     the event's payload (`'$event'`), which the textarea's `send` and the chip list's `remove` hand over. The page keeps
+     the activity drawer's timer, the app read again after a turn and the model kept in this browser until 6d.
+     As built: stateui-app `src/dom/on/commands.ts` (`$event`, test beside it) and `src/core/logicVocabulary.ts` (the
+     logic's vocabulary, which the runtime's `core` may hold); stateui-components `src/shared/views/editorChat.ts` (test
+     beside it) and `src/functions/embeddedApp.ts`; statenet `src/edge/http/shell.ts` and
+     `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs` (the `talk` record, `CHAT_LOGIC`,
+     `chW_<word>`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`.
    - 6d **The frame and the choices**: the device and size, the turn, the zoom and fit, the Appearance sheet, the blank
      app's hint, the tools and the layers' buttons.
    - 6e **The address and the keys**: where the person is kept in state and the address, Back and Forward, the editor's
