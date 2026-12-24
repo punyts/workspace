@@ -11,8 +11,10 @@ like any other)".
 ## The problem
 A theme sets tokens only (docs/design/theme-facets.md): colours, type, spacing, shape, elevation and motion, all CSS
 custom properties. Every choice of how a component is drawn is a node property that the agent writes, or that keeps its
-shape default when the agent does not. Agents leave them at the default, so every app has `titlePosition: top`,
-`variant: solid`, `corners: rounded` and `appearance: fill`, whatever its theme.
+shape default when the agent does not. Agents leave them at the default, and the library writes them too: its seed
+(`statenet/seed/4`) sets `variant` 711 times, nearly all in its composed components, `iconPosition` 41 times and
+`titlePosition` 12 times. So every app has `titlePosition: top`, `variant: solid`, `corners: rounded` and
+`appearance: fill`, whatever its theme.
 
 Theme-like properties today (from every `*.state.json`):
 - The seven shared articulation properties (`stateui-app/src/core/articulation/lists.ts`): `size` (49 components),
@@ -38,40 +40,80 @@ A seventh facet kind, `presentation`, joins `FACET_KINDS`. It holds no tokens. I
 { "facet": "presentation",
   "shared": { "corners": "pill", "variant": "soft", "titlePosition": "inner" },
   "components": { "checkField": { "appearance": "card" }, "tabs": { "appearance": "line" },
-                  "table": { "striped": true, "rowHeight": "sm" } } }
+                  "table": { "striped": true, "rowHeight": "sm" } },
+  "narrow": { "shared": { "titlePosition": "top" } } }
 ```
 
 `shared` sets a shared articulation property for every component that declares it; `components` sets a property of
-one component, by its camelCased name. A theme names a presentation facet like any other (`facets.presentation`) and may
-carry `shared` and `components` of its own, which win over the facet's, as its own tokens win over its facets' tokens.
+one component, by its camelCased name; `narrow` holds the defaults that replace them below the narrow width (see
+"Phones"). A theme names a presentation facet like any other (`facets.presentation`) and may carry `shared`,
+`components` and `narrow` of its own, which win over the facet's, as its own tokens win over its facets' tokens.
 `resolveTheme` merges them in the same order, and assembly puts the result in each entry of `appThemes` beside its
 tokens, so the active theme's presentation is in the app's state like its tokens.
 
-### Which properties a theme may set
+Presentation has no mode or motion overlays: light, dark and contrast change colours, not how a component is laid
+out. Forced colours keep their own handling in the shared sheet.
+
+`FACET_GROUPS` gives `presentation` no token groups; the test that every group of the default tree belongs to exactly
+one facet kind still holds, and a second test checks that the token-less kind is the only one without groups.
+
+### Which properties and values a theme may set
 A shape marks a property a theme may default with `"look": true`. Only an enum or boolean property that is not
-`runtime` may be marked, and every shared articulation property is a look property except `tone` and `category`,
-which say what a node means rather than how the app draws it. A presentation that names an unmarked property, an
-unknown component, or a value outside the property's `values` is `SUI-THEME-PRESENTATION`, with the path and the name,
-never the value.
+`runtime` may be marked. Every shared articulation property is a look property except `tone` and `category`, which say
+what a node means rather than how the app draws it. A look property may also list `nodeOnly` values, which a theme may
+never choose: `titlePosition: hidden` (every label gone is an accessibility failure), `iconPosition: only`, `width:
+fill`. A presentation that names an unmarked property, an unknown component, a value outside the property's `values`
+or a `nodeOnly` value is `SUI-THEME-PRESENTATION`, with the path and the name, never the value.
+
+A facet names components of the catalog it was written against. When the catalog renames or drops a component, a look
+property or a value, the theme's part check fails on the next write, `themes:check` fails for the theme org, and
+`ui_validate` reports an owner's facet with the nearest names, as `SUI-THEME-TOKEN` does for a token path.
 
 ### How a value is chosen
-A property's value is, in order: the node's own value, the active theme's component default, the active theme's shared
-default, the shape default. The form already works this way for one property: a field at `titlePosition: auto` follows
-its form (`form.controller.ts`, `setFormTitlePosition`). The theme becomes the outermost such ancestor.
+A look property's value is, from the nearest: the node's own value written by the app; the nearest ancestor that
+sets a default for it (a form's `titlePosition` for a field at `auto`, or a node's `presentation`, below); the active
+theme's narrow default when the app is narrow; its component default; its shared default; the shape default. A form's
+own `titlePosition` is chosen the same way, so a form with none follows the theme and its fields at `auto` follow it.
 
-`resolveNode` merges a shape's defaults into the node's state (`defaultsOf`), so the resolved state cannot tell a
-value the document set from a default. The theme's defaults therefore go in at that step, as a layer between the
-shape's defaults and the node, and the document node stays the record of what was set. When the person switches
-theme at run time, the runtime rewrites each look property that the node's document does not set, from the new theme,
-so labels move and fields change their look as colours do now.
+A node may carry `presentation` beside `theme`, in the same form as a facet's `shared` and `components`, as defaults
+for its subtree: a dense settings panel sets `{ "shared": { "density": "compact", "titlePosition": "left" } }` once.
+`presentation` joins the node's reserved keys.
+
+The value is chosen where it is shown, not written into state. Today `resolveNode` merges each shape's defaults into
+the node's state (`defaultsOf`); it stops merging the defaults of look properties, so a look property a node does not
+set stays absent from its state. `<sui-node>` reflects the chosen value as the host attribute, and recomputes it when
+`$.theme.active`, the app's width class or an ancestor's default changes. A controller that reads a look property uses
+one helper that makes the same choice, never the store path directly (the form's `titlePosition` read is the first).
+A theme switch is per viewer and writes nothing into the app's nodes or a persona's instance, as it does for tokens now.
+
+### What a library part writes
+A look value inside a library part (a composed component's tree, a pattern's tree, a bundle's preview) is the part
+author's suggestion, not the app's choice. When a pattern or composed component is expanded into an app, its look
+values become defaults of the expanded subtree, below the theme, not node values. A look value the app writes on the
+node after expansion is the app's. The library's `library:build` keeps its values as they are; the 711 `variant`s
+become suggestions with no edit. A part may mark a value it means as fixed with `"look": "fixed"` in its `exposes`
+metadata (a danger button in a confirm dialog), which keeps it a node value.
+
+### Phones
+`field.css` draws `titlePosition: left` as two columns at every width, so a theme that sets `left` breaks a phone form.
+A presentation's `narrow` defaults apply while the app is narrow; the narrow width is the existing `sm` of
+`stackBelow`. The theme org's presentations that set `left` all set `narrow` to `top`.
+
+### Archetypes
+The facet covers every archetype. Its `components` reach the deck, document, diagram and game components by their
+look properties (the slides' `transition` and `background`, the document's `margins` and `font`, the connector's
+`route` and arrowheads); a presentation names only the components it cares about.
 
 ### Names made one before the facet
-Defaults set once only work where components share names. Before the facet:
+Defaults set once only work where components share names:
 - `titlePosition` becomes a shared articulation property (19 components have it), with `labelSide` folded in.
 - `appearance` on nav and tabs becomes a shared `indicator` (fill, line, pill, bar), which list, menu, tree, segmented
   and the table's selected row gain. `appearance` on check and radio fields (plain, card) stays their own.
 - `padding`, `gap`, `indent` and `spacing` (sm, md, lg) are measured against `density`, and any that `density` already
   says are removed.
+
+Hosted apps hold the old names, so these renames ship with a numbered migration that rewrites `labelSide` and
+`appearance` on nav and tabs in stored app, pattern and composed parts, and the library and showcase seeds are rebuilt.
 
 ### Settings to add
 - Typography: `case` (none, upper, smallCaps) and `tracking` on each text role, tokens of the typography facet.
@@ -82,16 +124,22 @@ Defaults set once only work where components share names. Before the facet:
 
 ### Tools, pages and the theme org
 - `ui_theme_write` with `facet: "presentation"` writes one; `set-facet` names it on a theme. `ui_theme_create` takes it
-  in `facets`. A new listing (beside `ui_tokens_list`) gives each look property with its values and components.
-- The Theme page gets a presentation picker beside the other six.
+  in `facets`. `ui_tokens_list` also lists the look properties, each with its values, its `nodeOnly` values and its
+  components; no new tool, so stateui-mcp's pinned tool list does not change.
+- The property inspector shows a look property's chosen value and where it came from (the theme, an ancestor, the
+  part's suggestion), and clearing the node's value returns it to that. The Theme page gets a presentation picker
+  beside the other six.
+- `ui_screenshot` and `ui_tree` show chosen values, so an agent sees what the theme made of its screen.
 - `themes:build` gives each platform theme its own presentation: Material soft fields with inner titles and `line`
   tabs; Cupertino titles at the side, `labelSide: start` and divided lists; Fluent outline fields with titles on top.
-  Hand-made facets give the mix: `editorial`, `denseData`, `playful`, `nativeForm`, and more.
-- The agent's guide chooses a presentation facet in the theme step, as it chooses a palette.
+  Hand-made facets give the mix, at least eight, each described by the kind of app it suits: `editorial`,
+  `denseData`, `playful`, `nativeForm`, and more.
+- The agent's guide chooses a presentation facet in the theme step by the app's subject, as it chooses a palette's
+  mood, and leaves look properties off nodes unless a node must differ from the rest of the app.
 
 ### Not done this way
-- Writing the defaults into the nodes at assembly: switching themes would stop working, and the document could no
-  longer tell an agent's choice from the theme's.
+- Writing the defaults into the nodes at assembly or at a theme switch: a switch is per viewer and would write one
+  viewer's theme into shared state, and the document could no longer tell an agent's choice from the theme's.
 - CSS style queries on custom properties: they reach only properties that CSS alone draws, not those a controller reads
   (`titlePosition` is one), and browser support is uneven.
 
@@ -99,10 +147,11 @@ This widens the variety within a screen. It does not change which patterns and s
 other half of apps looking alike.
 
 ## Rules and Constraints
-- A presentation facet sets only look properties, each within its `values`; a theme may not set any other property.
-- A node's own value always wins over the theme's.
+- A presentation sets only look properties, each within its `values` and never a `nodeOnly` value.
+- A value the app writes on a node always wins over an ancestor's, a library part's and the theme's.
 - `tone` and `category` are never theme defaults.
-- A look property's default from the theme is the same at assembly and after a theme switch at run time.
+- A chosen look value is computed where it is shown and never written into the app's nodes or an instance.
+- A theme switch changes chosen values the same way at assembly and at run time.
 - The theme org's presentation facets are built only by `themes:build`.
 
 ## Decisions
