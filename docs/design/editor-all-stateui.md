@@ -511,7 +511,27 @@ runs its tools:
      `screens.ts` and `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs` (`ADDRESS_LOGIC`,
      `KEY_CHORDS`).
    - 6o **The canvas and the views**: the free area from the runtime's boxes, the zoom drivers, the placed pages, the
-     Statenet inset and the view switch as the editor's logic.
+     Statenet inset and the view switch as the editor's logic. A panel gains `measure`: it keeps its own size and each
+     shown child's box by its key in `boxes`, a runtime property logic reads as `#<id>.boxes`. The editor's stage
+     measures (`#stage`), and `canvasShown` gives from its boxes and the view what the board and Statenet are handed
+     (`boardArea`, `boardInset`, `statenetInset`, the side panel's box included), the frame the board draws, the
+     zoom shown (the board's, Statenet's or the Components view's), each view's page shown alone (`#<pane>.hidden`),
+     the chat's chips, the way back to Statenet, and the window's room (narrow, short, no model menu), which replaces
+     the media queries. The flags that showed nodes through the own maps are rules on the nodes' ids now
+     (`SHOWN_BY`), and the panes' flags are gone. The zoom asked (`zoomGo`) carries the view, and each canvas page
+     runs it on its own `#canvas`; Fit on the board is its own ask. The view is kept per app in this browser like the
+     frame; changing it closes the side and takes the Use tool. Back in Theme, Logic and Locale is the page's output
+     `goBack`, so their hearing tables are empty. Where the side panel asks to go (`sideGo`) and the Locale view's
+     Open the run page are rules. The Components view is bound like the others (`COMPONENTS_BOUND`) and reads again
+     when shown or when the app moves on. The page script keeps for 6p the app scope the side's unit forms get, the
+     board's language, and drawing the editor again after Statenet or the Components view write.
+     As built: stateui-components `components/composites/panel/` (`measure`, `boxes`), `src/shared/views/editorCanvas.ts`
+     (test `editorCanvas.test.ts`), `editorPlace.ts` (the view kept) and `src/functions/embeddedApp.ts`; stateui-app
+     `runtime-bundle/build.ts` (the core gate, 270,500 bytes); statenet `src/edge/http/shell.ts`, `screens.ts`,
+     `src/edge/pages/ownMaps.ts`, `src/edge/editor/EditorApp.ts` and the Theme, Logic and Locale pages' hearing;
+     magnetic `scripts/system/editor/editor.mjs` (`CANVAS_LOGIC`, `SHOWN_BY`, `COMPONENTS_BOUND`), `common.mjs`
+     (`zoomRules`, `backRules`), `screens.mjs`, `statenet.mjs`, `components.mjs`, `theme.mjs`, `logic.mjs` and
+     `locale.mjs`; statenet-server `src/server/editor.browser.test.ts`.
    - 6p **The live app**: its documents and state, the node writes drawn ahead, the screens list, the revision held
      and the write plumbing, as the editor's logic and the host's messages.
    - 6q **The shell removed**: the editor mounted as every page is; `shell.ts`, `screens.ts`, `inspect.ts`, the
