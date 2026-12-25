@@ -307,7 +307,7 @@ test.describe('Screens', () => {
 
 /** The app's screens as the editor lists them (its `boardList`), from the document its live app shows */
 async function screensRead(page: Page): Promise<{ start: string }> {
-    return (await editorRead(page, '$.data.screensPanel.boardList')) as { start: string };
+    return (await editorRead(page, '$.work.screensPanel.boardList')) as { start: string };
 }
 
 /** Six screens two to a row, home live, and zoomed out until all six show only their names */

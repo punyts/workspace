@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a to 6q built; 6r designed.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6r built; the other Magnetic pages' settings (6s) designed.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -580,6 +580,28 @@ runs its tools:
      move to a logic state branch beside `$.data`, which machines, rules and effects read and write and which no
      model or dataset describes (owner, 2026-12-24, choosing it over keeping them in `$.data` or on holder nodes).
      StateUI gains the branch: its path, the logic's targets, validation and the instance's sync.
+     As built: the branch is `$.work`, declared as `logic.work` (each working value by name, with the value it
+     starts with; `ui_logic_write` sets one as `work.<name>`). The engine writes each at start where the state has
+     none; both sides of a Full-mode app hold them, and the host syncs `$.work` as it does `$.data`. The editor's
+     sources still write every field as `e('field')`; `pageSpec` splits the page by the data it names
+     (`EDITOR_DATA`: the app's id, name, workspace, board address, language and editor id, its notice and whether
+     it is blank, the team's defaults, the themes app, the chat's models and the person's personas). A field a node
+     shows whole becomes that node's own property, each node that showed it holding a copy: a link reaches only what
+     a component writes, so the others follow the first by a rule, and the first follows them when the property is
+     one the person changes. Any other field is a working value, `$.work.<namespace>.<field>`, and a node that
+     showed part of one is set from it by a rule. No notice and no personas are rules over the facts; `notBlank`
+     is gone. Of the 21 namespaces, five models remain, and `EDITOR_INPUTS` names only data. The embedded views'
+     own `$.data` paths (Screens, Statenet, Theme, Components, Logic, Locale, the side) are 6s.
+     Files: stateui-app `src/core/logic/{types,read,engine,side}.ts`, `blueprint/read.ts`, `errors/catalog.ts`
+     (`SUI-LOGIC-PATH`), `dom/mount/{mountApp,types}.ts` (tests `logic.test.ts`, `runs.test.ts`); statenet
+     `src/stateui/application/use-cases/WriteLogic.ts`, `infrastructure/mcp/{logicTools,guide}.ts`,
+     `src/stateui/browser/host.ts`, `src/edge/editor/EditorApp.ts` and `src/edge/server/startEdge.ts`; magnetic
+     `scripts/system/editor/split.mjs`, `common.mjs` and `editor.mjs` (test `systemSeed.test.ts`);
+     statenet-server `agentRoutes`, `inspectRoutes` and `statenet` tests; e2e `fixtures.ts` and
+     `screens.spec.ts`.
+   - 6s **The other pages' settings**: the views on the editor's canvas (Screens, Statenet, Theme, Components,
+     Logic, Locale, the side) and Magnetic's other pages (home, orgs, connections and the rest, about 1,000 fields)
+     name their data and split as the editor does.
 
 ## Rules and Constraints
 

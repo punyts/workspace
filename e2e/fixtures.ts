@@ -47,7 +47,7 @@ export function editorRead(page: Page, path: string): Promise<unknown> {
 
 /** What the editor's own logic read of the part it selects (its `nodeInfo`), while one is selected */
 export async function selectedInfo(page: Page): Promise<{ path: string; settings: Record<string, unknown>; translations?: Record<string, Record<string, string>> | null } | null> {
-    const [selected, info] = await Promise.all([editorRead(page, '$.data.inspect.inspectSelected'), editorRead(page, '$.data.inspect.nodeInfo')]) as [unknown, { path?: unknown } | null | undefined];
+    const [selected, info] = await Promise.all([editorRead(page, '$.work.inspect.inspectSelected'), editorRead(page, '$.work.inspect.nodeInfo')]) as [unknown, { path?: unknown } | null | undefined];
     return typeof selected === 'string' && selected !== '' && info && info.path === selected ? (info as never) : null;
 }
 
@@ -396,7 +396,7 @@ export class EditorPage {
     }
     /** The tool the page is on: use, move, select or place */
     tool(): Promise<unknown> {
-        return editorRead(this.page, '$.data.choices.toolNow');
+        return editorRead(this.page, '$.work.choices.toolNow');
     }
     /**
      * Chooses the Select tool, whose inspector opens over the left of the board (a panel does not move the board), and
