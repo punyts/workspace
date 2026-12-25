@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a to 6g built.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6q built; 6r designed.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -554,7 +554,32 @@ runs its tools:
      `scripts/system/editor/editor.mjs` (`LIVE_LOGIC`) and `texts.mjs`; e2e `fixtures.ts` (`liveNode`,
      `selectedInfo`).
    - 6q **The shell removed**: the editor mounted as every page is; `shell.ts`, `screens.ts`, `inspect.ts`, the
-     hearing tables and the own maps removed.
+     hearing tables and the own maps removed. `/edit/<id>` and `/apps/<id>` are `appPage` pages: the editor
+     document (the person's own, else Magnetic's with a notice) or Magnetic's `magnetic-run` page, with the app
+     beside it (`live`: its id, namespace, run, stream paths, grant, 3D chunk, language and the zoom chords it hands
+     on), the placed pages by name (`pages`) and the facts the server knows written by path (`EDITOR_INPUTS`). The
+     host raises `message.hostKey` to the page's app for a chord the live app took, and the page raises
+     `message.settings` when the person's settings change or a write of them is refused. The editor's logic takes
+     what the shell did: Escape's steps, the zoom chords, the inspector's tool, the settings menus, drawing the
+     editor again by navigating, and the editor's icons through StateUI's new `icons` browser effect. The running
+     page shows its hint once per browser (`kept`) and zooms out to the editor. The own marks of the pages compile
+     to rules that set each marked node by its id.
+     As built: stateui-app `src/core/logic/types.ts` (`icons`) and `src/runtime/createRuntime.ts`; statenet
+     `src/stateui/browser/host.ts` (`read`, `event`, `message.hostKey`), `src/edge/http/appPage.ts` (`live`,
+     `pages`, `whole`, `appPageOf`; test `pageScripts.test.ts`), `src/edge/editor/EditorApp.ts`
+     (`EDITOR_INPUTS`, `ZOOM_KEYS`), `src/edge/pages/contracts.ts` and `src/edge/server/startEdge.ts`; removed
+     `http/shell.ts`, `screens.ts`, `inspect.ts`, `raised.ts`, `history.ts`, `pages/own.ts` and
+     `ownMaps.ts`; magnetic `scripts/system/run.mjs`, `editor/editor.mjs`, `editor/own.mjs` and `common.mjs`
+     (test `systemSeed.test.ts`); statenet-server `agentRoutes`, `inspectRoutes`, `sitePages` and `statenet`
+     tests; e2e `fixtures.ts` (`editorRead`), `screens.spec.ts` and `locale-view.spec.ts`.
+   - 6r **Data is only data**: the editor's models keep records and facts (the app's id and name, the chat, the
+     models, the personas), "$.data is only for data, not component settings" (owner, 2026-12-24). A component's
+     setting is the node's own, read and set as `#id.prop`: the own marks' fields and every `no*`, `is*`, open and
+     shown field leave the models, and a fact the page shows as a setting (no notice, a blank app, no personas) is set
+     from the fact by a rule. The logic's working values (effect requests and answers, held writes, pending keys)
+     move to a logic state branch beside `$.data`, which machines, rules and effects read and write and which no
+     model or dataset describes (owner, 2026-12-24, choosing it over keeping them in `$.data` or on holder nodes).
+     StateUI gains the branch: its path, the logic's targets, validation and the instance's sync.
 
 ## Rules and Constraints
 
@@ -569,3 +594,5 @@ runs its tools:
 
 - Everything in the editor is StateUI changed through the MCP; the edge's browser code only boots StateUI (owner,
   2026-12-17).
+- `$.data` holds only data, never component settings (owner, 2026-12-24); the logic's working values go to a logic
+  state branch (owner, 2026-12-24).

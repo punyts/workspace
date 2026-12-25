@@ -454,11 +454,11 @@ test.describe('The Locale view', () => {
         if (!isPhone(page)) {
             // At a narrow desktop window, with the inspector open, nothing lies over the line
             await page.setViewportSize({ width: 1024, height: 768 });
-            await page.evaluate('window.magneticShell.showInspector(true)');
+            await editor.button('Select a part of the app (S)').filter({ visible: true }).first().click();
             await expect(editor.button('Close the inspector')).toBeVisible();
             await line.hover({ trial: true });
             await back.click({ trial: true });
-            await page.evaluate('window.magneticShell.showInspector(false)');
+            await editor.button('Close the inspector').click();
             await editor.closeLibrary();
             await page.setViewportSize({ width: 1440, height: 900 });
         }

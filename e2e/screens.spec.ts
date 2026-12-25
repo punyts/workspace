@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { BOARD, EditorPage, expect, signIn, test, uniqueName } from './fixtures.js';
+import { BOARD, EditorPage, editorRead, expect, signIn, test, uniqueName } from './fixtures.js';
 
 /** Adds a screen from the Screens panel by its name */
 async function addScreen(editor: EditorPage, name: string): Promise<void> {
@@ -307,7 +307,7 @@ test.describe('Screens', () => {
 
 /** The app's screens as the editor lists them (its `boardList`), from the document its live app shows */
 async function screensRead(page: Page): Promise<{ start: string }> {
-    return page.evaluate(() => (window as unknown as { magneticShell: { editor: { state: Record<string, unknown> } } }).magneticShell.editor.state['boardList'] as { start: string });
+    return (await editorRead(page, '$.data.screensPanel.boardList')) as { start: string };
 }
 
 /** Six screens two to a row, home live, and zoomed out until all six show only their names */
@@ -332,11 +332,11 @@ interface Box { x: number; y: number; width: number; height: number }
 
 /** Where each screen's card is in the page, by the screen's name */
 async function boxes(page: Page): Promise<Record<string, Box>> {
-    return page.evaluate(() => {
-        const screens = (window as unknown as { magneticScreens: { cards(): Array<{ name: string; element: Element }> } }).magneticScreens;
-        return Object.fromEntries(screens.cards().map((card) => {
-            const box = card.element.getBoundingClientRect();
-            return [card.name, { x: box.x, y: box.y, width: box.width, height: box.height }];
+    // Each card's frame is named by its screen's title, the screen's name with a capital
+    return board(page).locator('ui-embedded-app .frame').evaluateAll((frames) => {
+        return Object.fromEntries(frames.map((frame) => {
+            const box = frame.getBoundingClientRect();
+            return [(frame.getAttribute('aria-label') ?? '').toLowerCase(), { x: box.x, y: box.y, width: box.width, height: box.height }];
         }));
     });
 }

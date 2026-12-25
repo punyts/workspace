@@ -40,13 +40,15 @@ export async function liveNode(page: Page, path: string): Promise<{ settings: Re
     }, path);
 }
 
+/** A value of the editor's state, the page's app: its `$.data` of the editor's models */
+export function editorRead(page: Page, path: string): Promise<unknown> {
+    return page.evaluate((at) => (window as unknown as { stateuiPageApp: { read(path: string): unknown } }).stateuiPageApp.read(at), path);
+}
+
 /** What the editor's own logic read of the part it selects (its `nodeInfo`), while one is selected */
 export async function selectedInfo(page: Page): Promise<{ path: string; settings: Record<string, unknown>; translations?: Record<string, Record<string, string>> | null } | null> {
-    return page.evaluate(() => {
-        const state = (window as unknown as { magneticShell: { editor: { state: Record<string, unknown> } } }).magneticShell.editor.state;
-        const info = state['nodeInfo'] as { path?: unknown } | null | undefined;
-        return typeof state['inspectSelected'] === 'string' && state['inspectSelected'] !== '' && info && info.path === state['inspectSelected'] ? (info as never) : null;
-    });
+    const [selected, info] = await Promise.all([editorRead(page, '$.data.inspect.inspectSelected'), editorRead(page, '$.data.inspect.nodeInfo')]) as [unknown, { path?: unknown } | null | undefined];
+    return typeof selected === 'string' && selected !== '' && info && info.path === selected ? (info as never) : null;
 }
 
 export function uniqueName(info: TestInfo, stem: string): string {
@@ -394,7 +396,7 @@ export class EditorPage {
     }
     /** The tool the page is on: use, move, select or place */
     tool(): Promise<unknown> {
-        return this.page.evaluate('window.magneticShell.tool()');
+        return editorRead(this.page, '$.data.choices.toolNow');
     }
     /**
      * Chooses the Select tool, whose inspector opens over the left of the board (a panel does not move the board), and
