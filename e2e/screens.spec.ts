@@ -305,9 +305,9 @@ test.describe('Screens', () => {
     });
 });
 
-/** The app's screens as the editor page reads them (/assets/reads.js), from the document its live view holds */
+/** The app's screens as the editor lists them (its `boardList`), from the document its live app shows */
 async function screensRead(page: Page): Promise<{ start: string }> {
-    return page.evaluate(async () => (window as unknown as { magneticReads: { screens(): Promise<{ start: string }> } }).magneticReads.screens());
+    return page.evaluate(() => (window as unknown as { magneticShell: { editor: { state: Record<string, unknown> } } }).magneticShell.editor.state['boardList'] as { start: string });
 }
 
 /** Six screens two to a row, home live, and zoomed out until all six show only their names */

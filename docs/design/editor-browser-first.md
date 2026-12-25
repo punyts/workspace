@@ -44,7 +44,7 @@ Routes are under `/edit/<id>/`.
 
 | Read or write | Where it runs |
 |---|---|
-| a node (`node`), what it may name (`scope`), the screens (`screens`), a screen's layout (`views/screen`) | page: `window.magneticReads` (`/assets/reads.js`); the routes are gone |
+| a node (`node`), what it may name (`scope`), the screens (`screens`), a screen's layout (`views/screen`) | the editor's logic over the live app's document (stateui-app's reads, `editor-all-stateui.md` 6i and 6p); the routes are gone |
 | the State tab (`state`) | page: `$.data` from the live view's store, bindings and logic computed |
 | the page's revision | page: the part revision on each document of the sync (`stateui:document`) |
 | `GET trace` | server: it holds server-lane runs, whose writes can hold `$.server` values, so it never goes over the app's sync socket, which visitors share |
@@ -71,20 +71,19 @@ are the same.
 
 - The part revision on the sync: `statenet/src/stateui/infrastructure/preview/{PreviewHub,InstanceViews}.ts`
   (`part` on the app view message), `src/stateui/browser/{viewChannel,host}.ts` (`stateui:document`, `snapshot().part`,
-  `draw`, `undraw`); `src/edge/http/shell.ts` takes the revision from it (`readRevision` waits for the next document).
+  `draw`, `undraw`); the editor's logic holds the revision from the host's `message.live` (`LIVE_LOGIC`).
 - The reads: `statenet/src/edge/inspector/reads.ts` (`readNode`, `readScope`, `readAppScope`, `readScreens`,
-  `readScreen`, `readState`, `editorLibrary`, `editorSourceParts`; `reads.test.ts`), the browser entry
-  `src/edge/browser/editorReads.ts` (`window.magneticReads`, bundled by `scripts/build-host.mjs` as
-  `dist/edge/browser/reads.js`), used by `src/edge/http/{inspect,screens,views}.ts`.
-- The routes: `src/edge/server/startEdge.ts` serves `/assets/reads.js`, `/assets/editor-library.json` and
+  `readScreen`, `readState`, `editorLibrary`, `editorSourceParts`; `reads.test.ts`)), which the editor's
+  logic computes in the browser over the live app's document (`editor-all-stateui.md`).
+- The routes: `src/edge/server/startEdge.ts` serves `/assets/editor-library.json` and
   `GET /edit/<id>/source`; `GET node`, `scope`, `screens`, `state` and `views/screen` (`viewRoutes.ts`) are removed.
-- A write drawn at once: `src/edge/inspector/drawWrite.ts` (`drawnDocument`, the server's `applyNodeOperation`;
-  `drawWrite.test.ts`), called by `inspect.ts` `sendNodes`.
+- A write drawn at once: `src/stateui/browser/drawWrite.ts` (`drawnDocument`, the server's `applyNodeOperation`;
+  `drawWrite.test.ts`), which the host's `live` ask `draw` runs (`liveAsk.ts`).
 - The reused assembly: `src/stateui/infrastructure/sync/AuthorityInstanceStates.ts` (`watchParts`), started in
   `src/stateui/config/workspaceServices.ts`; `stateui-mcp/src/config/instanceStates.test.ts`.
 - Tests: statenet-server's `inspectRoutes.test.ts` and `viewRoutes.test.ts` compute the moved reads through
-  `reads.ts` over the document the views are sent; `e2e/inspector.spec.ts` and `e2e/screens.spec.ts` read nodes and
-  screens through `window.magneticReads`.
+  `reads.ts` over the document the views are sent; `e2e/inspector.spec.ts` and `e2e/screens.spec.ts` read nodes from
+  the live app's document and the screens from the editor's `boardList`.
 - Two bugs the faster editor made visible: stateui-app's `writeNode` kept a component's old runtime value over one the
   new node sets (a field's `error`; `src/dom/mount/mountApp.ts`, tested in stateui-components'
   `text-field.browser.test.ts`), and an earlier Saved's timer cleared a later one in `src/edge/http/views.ts`. The

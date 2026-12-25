@@ -93,7 +93,7 @@ app itself shows where things land whenever the layers are off.
   Pressing a component adds it at the end of the container and selects it; a layout component placed in a row or
   column takes `grow: 1` and in an `adhoc` layout the whole area, as a drop does. A drag from the library, Cancel or
   Escape lets go of the aim, and the library shows all its tabs again.
-- Everything is computed in the browser from the document the live view holds (`window.magneticReads.screen`) and the
+- Everything is computed in the browser from the document the live view holds (the editor's logic, stateui-app's `readScreen`) and the
   editor library's shapes; no route is asked (`docs/design/editor-browser-first.md`).
 
 ## Rules and Constraints

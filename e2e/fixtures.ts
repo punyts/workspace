@@ -22,6 +22,33 @@ export const BOARD = '#editor .stateui-panel[role="region"][aria-label="The scre
 const CONTROL = `http://127.0.0.1:${Number(process.env['E2E_PORT'] ?? 4390) + 2}`;
 
 /** A name no other test, or the other project's run of this one, uses */
+/**
+ * A node of the app in the document the editor page's live app shows (`stateuiHost.snapshot`): its own settings and its
+ * children's keys; undefined while the document lacks it
+ */
+export async function liveNode(page: Page, path: string): Promise<{ settings: Record<string, unknown>; children: string[] } | undefined> {
+    return page.evaluate((at) => {
+        const shown = (window as unknown as { stateuiHost?: { snapshot?: () => { document: Record<string, unknown> } | undefined } }).stateuiHost?.snapshot?.();
+        const [top, screen, ...rest] = at.slice(2).split('.');
+        const record = (value: unknown): Record<string, unknown> | undefined => (typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined);
+        let node: unknown = top === 'app' ? record(shown?.document['app']) : record(record(record(shown?.document['screens'])?.[screen ?? ''])?.['root']);
+        for (const key of top === 'app' ? [screen, ...rest].filter((step): step is string => step !== undefined) : rest) node = record(node)?.[key];
+        const found = record(node);
+        if (found === undefined) return undefined;
+        const { children, ...settings } = found;
+        return { settings, children: Object.keys(record(children) ?? {}) };
+    }, path);
+}
+
+/** What the editor's own logic read of the part it selects (its `nodeInfo`), while one is selected */
+export async function selectedInfo(page: Page): Promise<{ path: string; settings: Record<string, unknown>; translations?: Record<string, Record<string, string>> | null } | null> {
+    return page.evaluate(() => {
+        const state = (window as unknown as { magneticShell: { editor: { state: Record<string, unknown> } } }).magneticShell.editor.state;
+        const info = state['nodeInfo'] as { path?: unknown } | null | undefined;
+        return typeof state['inspectSelected'] === 'string' && state['inspectSelected'] !== '' && info && info.path === state['inspectSelected'] ? (info as never) : null;
+    });
+}
+
 export function uniqueName(info: TestInfo, stem: string): string {
     return `${stem}-${info.project.name}-${Date.now().toString(36)}`;
 }
@@ -404,13 +431,7 @@ export class EditorPage {
     }
     /** The component of the part the inspector is on, read from the page; null with nothing selected, or when the page navigated as it was read (a poll asks again) */
     selectedComponent(): Promise<string | null> {
-        return this.page.evaluate(async () => {
-            const page = window as unknown as { magneticShell: { selectedPath?: () => string | null }; magneticReads: { node(path: string): Promise<unknown> } };
-            const path = page.magneticShell.selectedPath ? page.magneticShell.selectedPath() : null;
-            if (path === null) return null;
-            const node = (await page.magneticReads.node(path)) as { settings?: { component?: unknown } } | null;
-            return typeof node?.settings?.component === 'string' ? node.settings.component : null;
-        }).catch((error: unknown) => {
+        return selectedInfo(this.page).then((info) => (typeof info?.settings['component'] === 'string' ? info.settings['component'] : null)).catch((error: unknown) => {
             if (error instanceof Error && /Execution context was destroyed/.test(error.message)) return null;
             throw error;
         });

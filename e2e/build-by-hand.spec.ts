@@ -1,5 +1,5 @@
 import type { BrowserContext, Locator, Page } from '@playwright/test';
-import { BOARD, EditorPage, boxOf, seedTheme, HomePage, canvasPage, expect, signInNew, test, uniqueName } from './fixtures.js';
+import { BOARD, EditorPage, boxOf, seedTheme, HomePage, canvasPage, expect, selectedInfo, signInNew, test, uniqueName } from './fixtures.js';
 
 /**
  * A small "Reading list" app built with the editor's own controls alone, as a person would with a mouse and a
@@ -600,11 +600,7 @@ test.describe('An app built by hand', () => {
 
         // Assert: the Logic view shows the rule the choice wrote under the name the part was given, on the server, with what it reads and writes
         // The name the link gave the part, its @id, which the rule writes to
-        const partName = await page.evaluate(async () => {
-            const shell = window as unknown as { magneticShell: { selectedPath: () => string | null }; magneticReads: { node(path: string): Promise<unknown> } };
-            const node = (await shell.magneticReads.node(String(shell.magneticShell.selectedPath()))) as { settings?: Record<string, unknown> } | null;
-            return String(node?.settings?.['@id']);
-        });
+        const partName = String((await selectedInfo(page))?.settings['@id']);
         const rule = `${partName}Text`;
         await pickView('Logic');
         const lane = (name: string, unit: string): Locator => logicPage().getByRole('group', { name, exact: true }).locator('ui-card').filter({ hasText: unit });

@@ -1,9 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
-import { EditorPage, boxOf, expect, seedDataApp, seedDataset, signIn, test, uniqueName } from './fixtures.js';
+import { EditorPage, boxOf, expect, liveNode, seedDataApp, seedDataset, selectedInfo, signIn, test, uniqueName } from './fixtures.js';
 
-/** A node of the app as the editor page reads it (/assets/reads.js), from the document its live view holds */
-async function nodeOf(page: Page, path: string): Promise<unknown> {
-    return page.evaluate(async (at) => (window as unknown as { magneticReads: { node(path: string): Promise<unknown> } }).magneticReads.node(at), path);
+/** A node of the app from the document the editor page's live app shows */
+async function nodeOf(page: Page, path: string): Promise<{ settings: Record<string, unknown>; children: string[] }> {
+    const node = await liveNode(page, path);
+    expect(node, `the node at ${path}`).toBeDefined();
+    return node as { settings: Record<string, unknown>; children: string[] };
 }
 
 /** The inspector's tabs (Properties, Style, Events, Data), its folded sections and the selected part's name above them */
@@ -933,9 +935,10 @@ test.describe('The inspector', () => {
             headers: { Origin: new URL(page.url()).origin }
         });
         expect(translated.status(), await translated.text()).toBe(200);
-        const germanOf = async (): Promise<unknown> => ((await nodeOf(page, echo)) as { translations?: Record<string, Record<string, string>> | null } | undefined)?.translations?.['_text']?.['de'];
-        await expect.poll(germanOf).toBe('Widerhall');
+        // The translation as the editor reads it for the part it selects
+        const germanOf = async (): Promise<unknown> => (await selectedInfo(page))?.translations?.['_text']?.['de'];
         await select(page, 'Echo');
+        await expect.poll(germanOf).toBe('Widerhall');
 
         // Act: the text linked to the field drops its translation
         await inspector().showDataIn('Text');

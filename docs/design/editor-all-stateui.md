@@ -524,7 +524,7 @@ runs its tools:
      `goBack`, so their hearing tables are empty. Where the side panel asks to go (`sideGo`) and the Locale view's
      Open the run page are rules. The Components view is bound like the others (`COMPONENTS_BOUND`) and reads again
      when shown or when the app moves on. The page script keeps for 6p the app scope the side's unit forms get, the
-     board's language, and drawing the editor again after Statenet or the Components view write.
+     board's language, and drawing the editor again after Statenet or the Components view write (all three are 6p's).
      As built: stateui-components `components/composites/panel/` (`measure`, `boxes`), `src/shared/views/editorCanvas.ts`
      (test `editorCanvas.test.ts`), `editorPlace.ts` (the view kept) and `src/functions/embeddedApp.ts`; stateui-app
      `runtime-bundle/build.ts` (the core gate, 270,500 bytes); statenet `src/edge/http/shell.ts`, `screens.ts`,
@@ -533,7 +533,26 @@ runs its tools:
      (`zoomRules`, `backRules`), `screens.mjs`, `statenet.mjs`, `components.mjs`, `theme.mjs`, `logic.mjs` and
      `locale.mjs`; statenet-server `src/server/editor.browser.test.ts`.
    - 6p **The live app**: its documents and state, the node writes drawn ahead, the screens list, the revision held
-     and the write plumbing, as the editor's logic and the host's messages.
+     and the write plumbing, as the editor's logic and the host's messages. StateUI gains a `live` browser effect,
+     which hands its request to the page's `LiveAdapter`. The host raises `message.live` (`LiveShown`: the
+     document, its revision and the part's, the base, the language, the screen, whether a write is drawn) to the apps
+     it mounts each time it changes, and answers their `live` asks (`liveAsk`): navigate, view (a mode the editor
+     pins wins over the person's settings), draw a node write ahead (`drawWrite`, answered with the paths it added),
+     undraw, follow a node's values and the data (`message.liveNode`, `message.liveData`, the data every 150 ms at
+     most), and set a value in the running app only. `LIVE_LOGIC` holds the part's revision the writes carry
+     (`liveRevision`), lists the screens (`boardList`), shows the board in the language chosen, draws an inspector
+     or placing write ahead and lets it go when refused, follows the selected part for the State and Data tabs, sets
+     an event's value in the running app, opens a unit with the app scope, and stamps `editorWritten` when the editor
+     edits itself, Undo replays, or Statenet, the Components view or a turn writes, which draws the editor again.
+     `window.magneticReads` and `/assets/reads.js` are gone; the page script keeps the Select tool's inspector, the
+     Escape of the Link chooser and drawing the editor again.
+     As built: stateui-app `src/core/logic/types.ts` (`LiveAdapter`), `src/dom/mount/requests.ts`,
+     `src/runtime/createRuntime.ts` and `page.ts`; stateui-components `src/shared/views/editorLive.ts` (test
+     `editorLive.test.ts`), `editorChat.ts` and `src/functions/embeddedApp.ts`; statenet
+     `src/stateui/browser/liveAsk.ts` (test `liveAsk.test.ts`), `drawWrite.ts`, `host.ts`, `src/edge/http/shell.ts`,
+     `screens.ts`, `inspect.ts`, `src/edge/server/startEdge.ts` and `src/edge/editor/EditorApp.ts`; magnetic
+     `scripts/system/editor/editor.mjs` (`LIVE_LOGIC`) and `texts.mjs`; e2e `fixtures.ts` (`liveNode`,
+     `selectedInfo`).
    - 6q **The shell removed**: the editor mounted as every page is; `shell.ts`, `screens.ts`, `inspect.ts`, the
      hearing tables and the own maps removed.
 
