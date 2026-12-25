@@ -1,6 +1,6 @@
 # Theme presentation: property defaults a theme chooses
 
-Status: proposed (2026-12-24).
+Status: built (2026-12-25).
 
 Asked for on 2026-12-24: "When agents create apps, they are very cookie cutter. Even with our different themes, there
 isn't much variation. There are settings outside of themes that are theme like, for instance label position on a field
@@ -110,10 +110,14 @@ look properties (the slides' `transition` and `background`, the document's `marg
 - `ui_theme_write` with `facet: "presentation"` writes one; `set-facet` names it on a theme. `ui_theme_create` takes it
   in `facets`. `ui_tokens_list` also lists the look properties, each with its values, its `nodeOnly` values and its
   components; no new tool, so stateui-mcp's pinned tool list does not change.
-- The property inspector shows a look property's chosen value and where it came from (the theme, an ancestor, the
-  part's suggestion), and clearing the node's value returns it to that. The Theme page gets a presentation picker
-  beside the other six.
-- `ui_screenshot` and `ui_tree` show chosen values, so an agent sees what the theme made of its screen.
+- The property inspector shows a look property the node leaves unset with its chosen value and, under the field, where
+  that comes from (the theme, the theme on narrow screens, a part around it, the part's suggestion). `nodeInfo` reads
+  the choices in the browser from the assembled document (`themed`), and `propertiesView` gives each such shape the
+  chosen value as its default and `chosenFrom`. The Theme page has a Presentations layer: each presentation's card
+  lists what it sets, component by component, and a theme's edit panel picks its presentation as it picks the other
+  facets.
+- `ui_screenshot` shows chosen values as drawn. `ui_tree` with `themed: true` puts each node's unset look properties on
+  its line with their value and source (`[titlePosition="inner" theme]`), read under the instance's active theme.
 - `themes:build` gives each platform theme its own presentation (`universal.presentation.<platform>`): Material soft
   fields with inner titles, tab icons on top and a toast at the bottom centre; Cupertino titles beside ghost fields,
   divided lists and a toast at the top; Fluent outline fields with titles on top and divided lists. Nine hand-made
@@ -168,28 +172,31 @@ A theme default that a component ignores does nothing, so these come first:
   hardcoded inverse; one shared tip rule.
 
 ### Names made one
-Defaults set once only reach components that share names:
-- `titlePosition` becomes a shared articulation property (19 components), and `labelSide` (check, switch) folds in.
-  check-field and switch-field gain it and `width`. description-list's `orientation` (where the term sits) becomes
-  `titlePosition`.
-- nav's and tabs' `appearance` becomes the shared `indicator` (below). check-field's `plain|card` and radio-field's
-  `list|card` become one `appearance: plain|card|buttons`, which switch-field gains.
-- `padding` (card, panel), `gap` (repeat), `indent` (tree), `spacing` (tree-diagram), `distance` (figure), `rowHeight`
-  (list, table, tree, record-list) and `cardHeight` (board) are measured against `density`; those `density` already
-  says are removed, the rest take `sm|md|lg|xl`.
-- `bordered` (panel, accordion, slide-view) becomes `variant: outline`; panel gains the shared `variant`.
-- `justify` (nav, tabs) and `align` (toolbar, slide) become one name.
-- `gridlines` (sheet, chart, calendar) and the proposed table `rules` become one: `rules: rows|columns|grid|none`.
-- spinner's `look` becomes `shape`, as on progress and skeleton.
-- segmented's `iconOnly` becomes `iconPosition: only`.
-- editable-text's `level` becomes `textRole`.
-- paint-field's `width` (canvas pixels) is renamed so `width` means the same on every field.
-- badge's and chip's `edge` (none, solid, dashed) gains `dotted` and is the line style of divider and of markdown's and
-  rich-text's rules.
-- link's `plain` becomes `underline: always|hover|none`.
+Defaults set once only reach components that share names, so one idea takes one name (owner chose a Node migration
+for stored apps, 2026-12-25):
+- nav's and tabs' `appearance` is `indicator`; toolbar's `align` is `justify`.
+- `bordered` (panel, accordion, slide-view) is the shared `variant` (`ghost` default, `outline`); the rules of form,
+  window, card, disclosure and the overlays that read `[bordered]` read `[variant=outline]`.
+- sheet's `gridlines` is `rules: grid|none` (themed).
+- spinner's `look` is `shape`, as on progress and skeleton.
+- segmented's `iconOnly` is `iconPosition: start|only`, as on button.
+- editable-text's `level` is the shared `textRole` (`body`, `title`, `heading`).
+- paint-field's `width` and `height` (canvas pixels) are `canvasWidth` and `canvasHeight`, so `width` means the
+  same on every field.
+- link's `plain` is `underline: always|hover|none` (themed).
+- description-list's `orientation` is `titlePosition: left|top` (themed).
+- radio-field's default `appearance` is `plain`, as check-field's.
 
-Hosted apps hold the old names, so the renames ship with a numbered migration that rewrites them in stored app,
-pattern and composed parts, and the library and showcase seeds are rebuilt.
+Left as they are: check's and switch's `labelSide` (a theme that sets titles left would move every checkbox's label
+off its box); slide's `align` (a vertical axis, not toolbar's); the spacing measured against `density` (`padding`,
+`gap`, `indent`, `rowHeight` and the rest), badge's `edge: dotted` and a card `appearance` for switch, which no
+presentation needs yet.
+
+Stored apps are moved by stateui-pg's `migrations/0006_property_renames.mjs`, which statenet-pg's migrator runs as a
+Node module in the migration's transaction. It rewrites every node in the owners' state, the part read model and the
+released bodies (rehashed), renames `suggested` and a presentation's `components`, and writes state through
+`PgStateStore` so revisions move. An instance overlay keyed by path, with no `component`, is not renamed. The library,
+showcase, demo, shape and system sources are rewritten and their seeds rebuilt.
 
 ### Shared settings, new or wider
 | Setting | Values | Components |
@@ -201,8 +208,8 @@ pattern and composed parts, and the library and showcase seeds are rebuilt.
 | `variant` (wider) | solid, soft, outline, ghost, link, and `underline` for fields | fields (`control.css` draws outline, soft, ghost; it gains `underline` and `filled`, and pin, file and multi-select draw through it), tooltip and info-tip (solid inverse, soft raised, outline), pagination, disclosure, steps, sources, panel, composer, code-block, code-editor, file-field, checkbox, toasts (toast-region passes it to its alerts) |
 | `requiredMark` | none, asterisk, optionalText | every field and form |
 | `helpPosition` | below, tip | every field |
-| `errorStyle` | border, text, both | every field, after the fix above |
-| `actionOrder`, `actionAlign` | primaryLast, primaryFirst; end, start, stretch, between | action-confirm, modal footer, form actions, alert |
+| `errorStyle` | text, both | every field, after the fix above |
+| `actionAlign` | end, start, stretch, between | action-confirm, modal footer, form actions, alert |
 | `controls` | below, overlay | carousel, media-player |
 | `markers` | numbers, dots, icons | stepper (has it), timeline, sources |
 | `iconStyle` | outline, filled | every component that draws `ui-icon`; icon's `filled` stays the node's own |
@@ -272,11 +279,22 @@ connector `route`, tree-diagram `edgeStyle`) until they read the chosen value. T
 Left to the node, though they look themable: text and select-field `textAlign`, icon `filled`, sparkline and chart
 `type`, scene3d `environment`, form `width`, button `width`, and `justify`/`align`. Any of them can be marked `themed` later.
 
-### Tokens to add
-For the typography facet: `case` (none, upper, smallCaps) and `tracking` on each text role, which text's `caps` maps
-onto, and an emphasis weight for the literal 600s (tabs, calendar, figure, breadcrumb, pagination, stepper). For the
-palette facet: one `overlay.scrim` for modal, command-palette, tour and lightbox. For the shape facet: the
-switch-thumb inset, the slider track, the progress ring stroke and the avatar-group ring.
+### Tokens
+For the typography facet: `text.<role>.case` (a `textCase`: none, uppercase, lowercase, capitalize) and
+`text.<role>.tracking` (a number of em) on each text role, drawn by text and field titles; and `text.label.emphasis`
+(`font.weight.emphasis`, 600), the weight the chosen tab, today, the current step and page, menu items and the
+option lists' matches used as a literal. For the palette facet: the existing `color.backdrop` is the scrim of every
+dialog (modal, command palette) and of the tour; the lightbox keeps its darker own. Not added: the shape tokens for the
+switch-thumb inset, slider track, progress ring and avatar-group ring, which `switch.thumb` and `avatarGroup.overlap`
+cover as settings.
+
+Left out of the component settings above, each needing a change outside the component: avatar `fallback: icon` (the
+core icons have no person), message-list `messageStyle` (its rows are drawn in record-grid's shadow root), tree
+`guides` and list `dividerInset` (record-list draws the rows and offers no hook), popover `arrow` (CSS cannot tell
+which side a flipped popover took), and rating's glyph. Left out after review, as each draws in another order than the keyboard reaches it: action-confirm
+`actionOrder`, composer `suggestionsPosition` and rich-text-field `toolbarPosition`; and `errorStyle: border`, which shows
+a failure by colour alone. Alert's actions setting is `actionPosition: below|beside`
+(`layout` is a node key).
 
 
 ## Rules and Constraints
@@ -289,3 +307,25 @@ switch-thumb inset, the slider track, the progress ring stroke and the avatar-gr
 
 ## Decisions
 None yet.
+
+## As built
+- stateui-app: `core/theme/presentation.ts` (`chooseThemed`, `chooseThemedFrom`, `nodeDefaults`,
+  `nodeThemedChoices`, `defaultsProblems`), `core/theme/appThemes.ts` (`startPresentation`),
+  `core/articulation/lists.ts` (`iconStyle`), `dom/articulation/sharedSheet.ts` (`--icon-style`, `--text-case`,
+  `--text-tracking`), `core/theme/tokens.default.json` and `defaults.ts`, `value.ts` (`textCase`),
+  `core/document/reads.ts` (`themed`) and `propertiesSection.ts` (`chosenShape`). Tests: `presentation.test.ts`
+  ("should read each themed value a node leaves unset with where it comes from"), `theme.test.ts`,
+  `articulation.test.ts`, `build.test.ts` (golden).
+- stateui-components: the themed properties in the components' `state.json` and their `view.css`; `field.css`
+  (`requiredMark`, `helpPosition`, `errorStyle`); `overlay.css` (the backdrop);
+  `shared/views/themeLayers.ts` (the Presentations layer); `shared/inspector/fields.ts` and property-inspector (the
+  line under a chosen value). Tests: `test/catalog.test.ts`, `test/bundleSize.test.ts`.
+- statenet: `ListTokens` (`includeThemed`), `UiAppValidator.themedReader`, `outline/formatTree.ts` and
+  `OutlinePartApp` (`ui_tree themed`), `edge/theme/themeLayers.ts` (a presentation's values). Test:
+  `formatTree.test.ts`.
+- stateui-mcp: `scripts/themes/presentations.mjs` (the platform and hand-made presentations, with components' own
+  settings), the theme and library seeds. magnetic: `scripts/system/editor/theme.mjs` (the Presentations layer).
+- The renames: the components' `state.json`, `view.css` and views (stateui-components); statenet-pg `db/migrate.ts`
+  (`.mjs` migrations; test `migrate.test.ts`); stateui-pg `migrations/0006_property_renames.mjs` (test
+  `src/migrations/propertyRenames.test.ts`); statenet's `stateui` exports `partContent` and `partHash`; the sources in
+  `stateui-mcp/scripts` and `magnetic/scripts/system` and every seed rebuilt; stateui-app's core gate at 281,000 bytes.
