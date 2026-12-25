@@ -57,9 +57,9 @@ test.describe('The Locale view', () => {
         await expect(localePage.getByText('English · en').filter({ visible: true })).toBeVisible();
         await expect(localePage.getByText('Default', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(localePage.getByText('German · de').filter({ visible: true })).toBeVisible();
-        await expect(localePage.getByText('14 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('15 of 19 translated').filter({ visible: true })).toBeVisible();
         await expect(localePage.getByText('French · fr').filter({ visible: true })).toBeVisible();
-        await expect(localePage.getByText('13 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('14 of 19 translated').filter({ visible: true })).toBeVisible();
         // Every text, German picked to translate into: where it is, the text and its translation
         await expect(localePage.getByRole('combobox', { name: 'Translate into' })).toHaveValue('de');
         await expect(localePage.getByText('Home · title').filter({ visible: true })).toBeVisible();
@@ -126,7 +126,7 @@ test.describe('The Locale view', () => {
         const localePage = canvasPage(page, 'Locale');
         const add = localePage.getByRole('textbox', { name: 'add in German', exact: true });
         await pickView(editor, page, 'Locale');
-        await expect(localePage.getByText('14 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('15 of 19 translated').filter({ visible: true })).toBeVisible();
         const sent: number[] = [];
         page.on('request', (request) => { if (request.url().endsWith('/views/locale') && request.method() === 'POST') sent.push(Date.now()); });
 
@@ -136,7 +136,7 @@ test.describe('The Locale view', () => {
         await add.press('Tab');
 
         // Assert: saved, so German counts one more; read again, it is the app's
-        await expect(localePage.getByText('15 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('16 of 19 translated').filter({ visible: true })).toBeVisible();
         // Sent as the field was left, not after the 600ms pause in typing
         expect(sent.length).toBeGreaterThan(0);
         expect(sent[0]! - left).toBeLessThan(400);
@@ -150,7 +150,7 @@ test.describe('The Locale view', () => {
         await again.press('Tab');
 
         // Assert
-        await expect(canvasPage(page, 'Locale').getByText('14 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(canvasPage(page, 'Locale').getByText('15 of 19 translated').filter({ visible: true })).toBeVisible();
     });
 
     test('adds a language from the list and one by another code, each saved with its first translation, and refuses a code of another shape', async ({ page }) => {
@@ -175,8 +175,8 @@ test.describe('The Locale view', () => {
         await title.press('Tab');
 
         // Assert: Italian is the app's now, and Show the app in offers it without the view being drawn again
-        await expect(localePage.getByText('1 of 18 translated').filter({ visible: true })).toBeVisible();
-        await expect(localePage.getByText('13 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('1 of 19 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('14 of 19 translated').filter({ visible: true })).toBeVisible();
         await expect(localePage.getByText('Saved with its first translation').filter({ visible: true })).toHaveCount(0);
         await expect(localePage.getByRole('combobox', { name: 'Show the app in' }).locator('option', { hasText: /^Italian$/ })).toHaveCount(1);
 
@@ -214,7 +214,7 @@ test.describe('The Locale view', () => {
         // field is left, puts German on two screens and the app node before the confirm counts it
         const localePage = canvasPage(page, 'Locale');
         await pickView(editor, page, 'Locale');
-        await expect(localePage.getByText('14 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('15 of 19 translated').filter({ visible: true })).toBeVisible();
         const heading = localePage.getByRole('textbox', { name: 'heading in German', exact: true });
         await heading.fill('Warenkorb');
 
@@ -235,7 +235,7 @@ test.describe('The Locale view', () => {
         // Arrange: German typed and not left; Remove German pressed without the field losing focus
         const localePage = canvasPage(page, 'Locale');
         await pickView(editor, page, 'Locale');
-        await expect(localePage.getByText('14 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('15 of 19 translated').filter({ visible: true })).toBeVisible();
         const heading = localePage.getByRole('textbox', { name: 'heading in German', exact: true });
         await heading.fill('Warenkorb');
 
@@ -263,7 +263,7 @@ test.describe('The Locale view', () => {
         const localePage = canvasPage(page, 'Locale');
         const into = localePage.getByRole('combobox', { name: 'Translate into' });
         await pickView(editor, page, 'Locale');
-        await expect(localePage.getByText('14 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('15 of 19 translated').filter({ visible: true })).toBeVisible();
         const add = localePage.getByRole('textbox', { name: 'add in German', exact: true });
         await add.fill('Bestellung hinzufügen');
 
@@ -273,7 +273,7 @@ test.describe('The Locale view', () => {
         await into.selectOption({ label: 'German' });
 
         // Assert: saved and shown, also when read again
-        await expect(localePage.getByText('15 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('16 of 19 translated').filter({ visible: true })).toBeVisible();
         await expect(localePage.getByRole('textbox', { name: 'add in German', exact: true })).toHaveValue('Bestellung hinzufügen');
         await editor.goto(appId);
         await pickView(editor, page, 'Locale');
@@ -294,7 +294,7 @@ test.describe('The Locale view', () => {
         });
         const localePage = canvasPage(page, 'Locale');
         await pickView(editor, page, 'Locale');
-        await expect(localePage.getByText('14 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('15 of 19 translated').filter({ visible: true })).toBeVisible();
         const add = localePage.getByRole('textbox', { name: 'add in German', exact: true });
 
         // Act
@@ -302,7 +302,7 @@ test.describe('The Locale view', () => {
         await add.press('Tab');
 
         // Assert: refused once, then saved
-        await expect(localePage.getByText('15 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('16 of 19 translated').filter({ visible: true })).toBeVisible();
         await expect(add).toHaveValue('Bestellung hinzufügen');
         expect(refused).toBe(1);
         await page.unroute(route);
@@ -347,7 +347,7 @@ test.describe('The Locale view', () => {
         await editor.goto(appId);
         const localePage = canvasPage(page, 'Locale');
         await pickView(editor, page, 'Locale');
-        await expect(localePage.getByText('19 of 23 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('20 of 24 translated').filter({ visible: true })).toBeVisible();
 
         // Act
         const add = localePage.getByRole('textbox', { name: 'add in German', exact: true });
@@ -355,7 +355,7 @@ test.describe('The Locale view', () => {
         await add.press('Tab');
 
         // Assert
-        await expect(localePage.getByText('20 of 23 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('21 of 24 translated').filter({ visible: true })).toBeVisible();
     });
 
     test('shows the translations whose texts are gone, removes them, and then saves a translation in that tree', async ({ page }) => {
@@ -419,7 +419,7 @@ test.describe('The Locale view', () => {
         const localePage = canvasPage(page, 'Locale');
         const showIn = localePage.getByRole('combobox', { name: 'Show the app in' });
         await pickView(editor, page, 'Locale');
-        await expect(localePage.getByText('14 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('15 of 19 translated').filter({ visible: true })).toBeVisible();
 
         // Assert: the default, the app's languages, and a library language the app lacks as built-in texts only
         await expect(showIn).toHaveValue('en');
@@ -464,7 +464,7 @@ test.describe('The Locale view', () => {
         const add = localePage.getByRole('textbox', { name: 'add in German', exact: true });
         await add.fill('Bestellung hinzufügen');
         await add.press('Tab');
-        await expect(localePage.getByText('15 of 18 translated').filter({ visible: true })).toBeVisible();
+        await expect(localePage.getByText('16 of 19 translated').filter({ visible: true })).toBeVisible();
         await pickView(editor, page, 'Screens');
 
         // Assert: the board still in German, with the new translation, under the same line
@@ -625,7 +625,7 @@ test.describe('The Locale view', () => {
 
         // Assert: the Locale view counts it and shows it in the list
         await pickView(editor, page, 'Locale');
-        await expect(localePage.getByText('14 of 18 translated')).toHaveCount(2);
+        await expect(localePage.getByText('15 of 19 translated')).toHaveCount(2);
         await localePage.getByRole('button', { name: 'Translate into French', exact: true }).click();
         await expect(localePage.getByRole('textbox', { name: 'title in French', exact: true })).toHaveValue('Commandes');
 
