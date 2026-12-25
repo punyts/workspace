@@ -56,11 +56,11 @@ test.describe('Screens', () => {
         await editor.ask('Home words');
         await editor.button('Close the chat').click();
         await editor.button('Screens (P)').click();
-        await expect(editor.editor.getByText('Press a screen, here or on the canvas, to work on it.')).toBeVisible();
+        await expect(editor.editor.getByText('Press a screen, here or on the canvas, to work on it.').filter({ visible: true })).toBeVisible();
     });
 
     test('the panel lists the screens and adds one; each screen is a card of its own, in order', async ({ page }) => {
-        await expect(panel(editor).getByText('Home', { exact: true })).toBeVisible();
+        await expect(panel(editor).getByText('Home', { exact: true }).filter({ visible: true })).toBeVisible();
         await addScreen(editor, 'about');
         // The new screen is the one worked on; the home screen is a card to its left
         await expect(liveFrame(page, 'About')).toBeVisible();
@@ -84,7 +84,7 @@ test.describe('Screens', () => {
         await expect(liveFrame(page, 'Home')).toBeVisible();
         const now = await liveFrame(page, 'Home').boundingBox();
         near(now!.x, was!.x);
-        await expect(editor.app.getByText('Home words')).toBeVisible();
+        await expect(editor.app.getByText('Home words').filter({ visible: true })).toBeVisible();
         await expect(preview(page, 'About')).toHaveCount(1);
         await expect(preview(page, 'Home')).toHaveCount(0);
         // The panel marks it as the one worked on
@@ -93,8 +93,8 @@ test.describe('Screens', () => {
 
     test('a screen is copied with its parts, renamed, opened on, and the other deleted', async ({ page }) => {
         await editor.button('Copy').click();
-        await expect(panel(editor).getByText('Home copy', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('Home words')).toBeVisible();
+        await expect(panel(editor).getByText('Home copy', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('Home words').filter({ visible: true })).toBeVisible();
         const rename = editor.editor.getByRole('textbox', { name: 'Rename', exact: true });
         await expect(rename).toHaveValue('home-copy');
         await rename.fill('welcome');
@@ -104,10 +104,10 @@ test.describe('Screens', () => {
         await screensRead(page);
         await editor.button('Rename').click();
         // The server's answer: the list names the screen anew (the field alone shows what was typed)
-        await expect(panel(editor).getByText('welcome', { exact: true })).toBeVisible();
+        await expect(panel(editor).getByText('welcome', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(rename).toHaveValue('welcome');
         await editor.button('Open on it').click();
-        await expect(panel(editor).getByText('The app opens on it', { exact: true })).toBeVisible();
+        await expect(panel(editor).getByText('The app opens on it', { exact: true }).filter({ visible: true })).toBeVisible();
         // The old home screen goes
         await preview(page, 'Home').click();
         await expect(liveFrame(page, 'Home')).toBeVisible();
@@ -115,7 +115,7 @@ test.describe('Screens', () => {
         await page.getByRole('dialog', { name: 'Screen Home' }).getByRole('button', { name: 'Delete' }).click();
         await expect(preview(page, 'Home')).toHaveCount(0);
         await expect(liveFrame(page, 'Home')).toHaveCount(0);
-        await expect(panel(editor).getByText('Home', { exact: true })).toBeHidden();
+        await expect(panel(editor).getByText('Home', { exact: true }).filter({ visible: true })).toBeHidden();
         await expect(rename).toHaveValue('welcome');
     });
 
@@ -124,7 +124,7 @@ test.describe('Screens', () => {
         await field.fill('Not A Name');
         await field.press('Tab');
         await editor.button('Add').click();
-        await expect(editor.editor.getByText('A screen name is lower-case letters, digits and dashes, starting with a letter.')).toBeVisible();
+        await expect(editor.editor.getByText('A screen name is lower-case letters, digits and dashes, starting with a letter.').filter({ visible: true })).toBeVisible();
     });
 
     test('the screens are laid out in rows of five, and of as many as chosen', async ({ page }) => {
@@ -240,7 +240,7 @@ test.describe('Screens', () => {
 
         // Assert
         await expectName(page, 'Pricing');
-        await expect.poll(() => order(page)).toEqual(['home', 'two', 'one', 'three', 'four', 'five']);
+        await expect.poll(() => order(page)).toEqual(['home', 'pricing', 'one', 'three', 'four', 'five']);
     });
 
     test('a card pressed in names shows its screen until it is deselected', async ({ page }) => {
@@ -280,10 +280,9 @@ test.describe('Screens', () => {
         }
 
         // Assert: both gone, and the app opens on the next screen
-        await expect(panel(editor).getByText('Two', { exact: true })).toBeHidden();
-        await expect(panel(editor).getByText('Home', { exact: true })).toBeHidden();
-        const answer = await screensRead(page);
-        expect(answer.start).toBe('one');
+        await expect(panel(editor).getByText('Two', { exact: true }).filter({ visible: true })).toBeHidden();
+        await expect(panel(editor).getByText('Home', { exact: true }).filter({ visible: true })).toBeHidden();
+        await expect.poll(async () => (await screensRead(page))?.start).toBe('one');
     });
 
     test('the last screen deleted leaves one card, Add a screen, which adds home and works on it', async ({ page }) => {
@@ -300,14 +299,13 @@ test.describe('Screens', () => {
         await add.click();
         await expect(liveFrame(page, 'Home')).toBeVisible();
         await expect(add).toBeHidden();
-        const answer = await screensRead(page);
-        expect(answer.start).toBe('home');
+        await expect.poll(async () => (await screensRead(page))?.start).toBe('home');
     });
 });
 
 /** The app's screens as the editor lists them (its `boardList`), from the document its live app shows */
-async function screensRead(page: Page): Promise<{ start: string }> {
-    return (await editorRead(page, '$.work.screensPanel.boardList')) as { start: string };
+async function screensRead(page: Page): Promise<{ start: string } | null> {
+    return (await editorRead(page, '$.work.screensPanel.boardList')) as { start: string } | null;
 }
 
 /** Six screens two to a row, home live, and zoomed out until all six show only their names */
@@ -332,8 +330,9 @@ interface Box { x: number; y: number; width: number; height: number }
 
 /** Where each screen's card is in the page, by the screen's name */
 async function boxes(page: Page): Promise<Record<string, Box>> {
-    // Each card's frame is named by its screen's title, the screen's name with a capital
-    return board(page).locator('ui-embedded-app .frame').evaluateAll((frames) => {
+    // Each card's frame is named by its screen's title, the screen's name with a capital; the board, itself an embedded
+    // page, has a frame of no name
+    return board(page).locator('ui-embedded-app .frame[aria-label]').evaluateAll((frames) => {
         return Object.fromEntries(frames.map((frame) => {
             const box = frame.getBoundingClientRect();
             return [(frame.getAttribute('aria-label') ?? '').toLowerCase(), { x: box.x, y: box.y, width: box.width, height: box.height }];

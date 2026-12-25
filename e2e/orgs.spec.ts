@@ -63,7 +63,7 @@ test.describe('Orgs', () => {
         const slug = slugOf('acme');
         await makeOrg(page, `Acme ${slug}`, slug);
         const app = appOf(page);
-        await expect(app.getByText('You are an owner here.')).toBeVisible();
+        await expect(app.getByText('You are an owner here.').filter({ visible: true })).toBeVisible();
         for (const title of ['Members', 'Groups', 'Invite someone']) await expect(section(page, title)).toBeVisible();
         for (const tab of ['People', 'Apps', 'Policies', 'Domains and sign-in', 'Spend', 'Audit log', 'Export and delete']) await expect(app.getByRole('tab', { name: tab, exact: true, includeHidden: true })).toHaveCount(1);
         await app.getByRole('button', { name: 'All orgs' }).click();
@@ -91,11 +91,11 @@ test.describe('Orgs', () => {
         const ada = await context.newPage();
         await ada.goto(link);
         const invitePage = appOf(ada);
-        await expect(invitePage.getByText(/as a builder/)).toBeVisible();
+        await expect(invitePage.getByText(/as a builder/).filter({ visible: true })).toBeVisible();
         await invitePage.getByRole('textbox', { name: 'Your name' }).fill('Ada Lovelace');
         await invitePage.getByRole('button', { name: 'Join' }).click();
         await ada.waitForURL(/\/settings\/orgs\/[0-9a-f-]+$/);
-        await expect(appOf(ada).getByText('You are a builder here.')).toBeVisible();
+        await expect(appOf(ada).getByText('You are a builder here.').filter({ visible: true })).toBeVisible();
         await context.close();
 
         // alice sees Ada among the members
@@ -184,8 +184,8 @@ test.describe('Invites on Your apps', () => {
         await makeOrg(page, `Waiting ${slug}`, slug);
         await invite(page, email, 'Builder');
         const app = appOf(page);
-        await expect(app.getByText(`The invite was emailed to ${email}.`, { exact: false })).toBeVisible();
-        await expect(app.getByText('If they already use Magnetic, the invite also waits on their Your apps.')).toBeVisible();
+        await expect(app.getByText(`The invite was emailed to ${email}.`, { exact: false }).filter({ visible: true })).toBeVisible();
+        await expect(app.getByText('If they already use Magnetic, the invite also waits on their Your apps.').filter({ visible: true })).toBeVisible();
     }
 
     /** A person of their own, signed in with the mock provider with a verified email, on Your apps */
@@ -211,19 +211,19 @@ test.describe('Invites on Your apps', () => {
         const mail = (await mailSent()).filter((sent) => sent.to === email);
         expect(mail).toEqual([expect.objectContaining({ orgName: `Waiting ${slug}`, role: 'builder', link: expect.stringMatching(/\/invites\/[A-Za-z0-9_-]{43}$/) })]);
         const joan = await personWith(browser, email, 'Joan Joiner');
-        await expect(joan.home.app.getByText('Orgs have invited you: see Orgs.')).toBeVisible();
+        await expect(joan.home.app.getByText('Orgs have invited you: see Orgs.').filter({ visible: true })).toBeVisible();
         await joan.home.openTab('Orgs');
-        await expect(joan.home.app.getByText(`Join Waiting ${slug}`)).toBeVisible();
-        await expect(joan.home.app.getByText(/As a builder · from/)).toBeVisible();
+        await expect(joan.home.app.getByText(`Join Waiting ${slug}`).filter({ visible: true })).toBeVisible();
+        await expect(joan.home.app.getByText(/As a builder · from/).filter({ visible: true })).toBeVisible();
         await joan.home.app.getByRole('button', { name: 'Join', exact: true }).click();
         await joan.page.waitForURL(/\/settings\/orgs\/[0-9a-f-]+$/);
-        await expect(appOf(joan.page).getByText('You are a builder here.')).toBeVisible();
+        await expect(appOf(joan.page).getByText('You are a builder here.').filter({ visible: true })).toBeVisible();
         // Back on Your apps: the org is listed and the invite gone
         await joan.home.goto();
-        await expect(joan.home.app.getByText('Orgs have invited you: see Orgs.')).toBeHidden();
+        await expect(joan.home.app.getByText('Orgs have invited you: see Orgs.').filter({ visible: true })).toBeHidden();
         await joan.home.openTab('Orgs');
-        await expect(joan.home.app.getByText(`Waiting ${slug}`, { exact: true })).toBeVisible();
-        await expect(joan.home.app.getByText(`Join Waiting ${slug}`)).toBeHidden();
+        await expect(joan.home.app.getByText(`Waiting ${slug}`, { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(joan.home.app.getByText(`Join Waiting ${slug}`).filter({ visible: true })).toBeHidden();
         await joan.page.context().close();
     });
 
@@ -234,10 +234,10 @@ test.describe('Invites on Your apps', () => {
         await invited(page, slug, email);
         const dee = await personWith(browser, email, 'Dee Decliner');
         await dee.home.openTab('Orgs');
-        await expect(dee.home.app.getByText(`Join Waiting ${slug}`)).toBeVisible();
+        await expect(dee.home.app.getByText(`Join Waiting ${slug}`).filter({ visible: true })).toBeVisible();
         await dee.home.app.getByRole('button', { name: 'Decline', exact: true }).click();
-        await expect(dee.home.app.getByText(`Join Waiting ${slug}`)).toBeHidden();
-        await expect(dee.home.app.getByText('Invitations', { exact: true })).toBeHidden();
+        await expect(dee.home.app.getByText(`Join Waiting ${slug}`).filter({ visible: true })).toBeHidden();
+        await expect(dee.home.app.getByText('Invitations', { exact: true }).filter({ visible: true })).toBeHidden();
         await dee.page.context().close();
     });
 
@@ -247,10 +247,10 @@ test.describe('Invites on Your apps', () => {
         await makeOrg(page, `Listed ${slug}`, slug);
         await home.goto();
         await home.openTab('Orgs');
-        await expect(home.app.getByText('Your orgs', { exact: true })).toBeVisible();
+        await expect(home.app.getByText('Your orgs', { exact: true }).filter({ visible: true })).toBeVisible();
         await home.app.getByRole('button', { name: new RegExp(`^Listed ${slug}`) }).click();
         await page.waitForURL(/\/settings\/orgs\/[0-9a-f-]+$/);
-        await expect(appOf(page).getByText('You are an owner here.')).toBeVisible();
+        await expect(appOf(page).getByText('You are an owner here.').filter({ visible: true })).toBeVisible();
         // Back on Your apps, on the tab last shown
         await page.goto('/');
         await expect(home.tab('Orgs')).toHaveAttribute('aria-selected', 'true');

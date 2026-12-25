@@ -25,7 +25,7 @@ test.describe('Agent use', () => {
     test('home opens the Agent use page, with what they have and the amounts to add', async ({ home, page }) => {
         await home.goto();
         await home.openTab('Usage');
-        await expect(home.app.getByText('You have used $0.00 of $5.00.')).toBeVisible();
+        await expect(home.app.getByText('You have used $0.00 of $5.00.').filter({ visible: true })).toBeVisible();
         await home.app.getByRole('button', { name: 'Agent use', exact: true }).click();
         await page.waitForURL(/\/settings\/billing$/);
         const app = appOf(page);
@@ -47,7 +47,7 @@ test.describe('Agent use', () => {
         // Act: buy $10 on the stand-in checkout page
         await app.getByRole('button', { name: 'Add $10.00' }).click();
         await expect(page.getByRole('heading', { name: 'Stand-in checkout' })).toBeVisible();
-        await expect(page.getByText('Magnetic agent use ($10.00)')).toBeVisible();
+        await expect(page.getByText('Magnetic agent use ($10.00)').filter({ visible: true })).toBeVisible();
         await page.getByRole('button', { name: 'Pay $10.00' }).click();
 
         // Assert

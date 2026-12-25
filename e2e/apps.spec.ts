@@ -59,7 +59,7 @@ test.describe("A workspace's apps", () => {
         // Act
         await page.keyboard.press('Control+Shift+Minus');
         await expect(page).toHaveURL(/\/orgs\?org=me$/);
-        await expect(page.getByText('Yours', { exact: true })).toBeVisible();
+        await expect(page.getByText('Yours', { exact: true }).filter({ visible: true })).toBeVisible();
         await page.keyboard.press('Control+Shift+Equal');
 
         // Assert

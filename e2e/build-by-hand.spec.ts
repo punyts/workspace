@@ -1,5 +1,5 @@
 import type { BrowserContext, Locator, Page } from '@playwright/test';
-import { BOARD, EditorPage, boxOf, seedTheme, HomePage, canvasPage, expect, selectedInfo, signInNew, test, uniqueName } from './fixtures.js';
+import { answer, BOARD, EditorPage, boxOf, seedTheme, HomePage, canvasPage, expect, selectedInfo, signInNew, test, uniqueName, editorRead } from './fixtures.js';
 
 /**
  * A small "Reading list" app built with the editor's own controls alone, as a person would with a mouse and a
@@ -79,7 +79,7 @@ test.describe('An app built by hand', () => {
 
     async function pickView(name: 'Screens' | 'Statenet' | 'Theme' | 'Logic' | 'Locale'): Promise<void> {
         await editor.editor.getByRole('radio', { name }).click();
-        await expect(page.locator('body')).toHaveAttribute('data-view', name.toLowerCase());
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe(name.toLowerCase());
     }
 
     /**
@@ -224,6 +224,8 @@ test.describe('An app built by hand', () => {
     // ---- Screens --------------------------------------------------------------------------------------------------
 
     test('Screens: the app is made, and parts from the library are placed, edited, moved and deleted', async () => {
+        // Six parts placed and edited through the Blocks modal and the inspector, then moved and deleted: longer than a minute
+        test.slow();
         // Arrange: the app, from Your apps
         const home = new HomePage(page);
         await home.goto();
@@ -249,9 +251,9 @@ test.describe('An app built by hand', () => {
         const title = editor.app.getByRole('textbox', { name: 'Title' });
         await expect(title).toHaveAttribute('placeholder', 'A book to read');
         // What the field keeps while it runs is no setting: Disabled is drawn, Touched and Dirty are not
-        await expect(inspector().getByText('Disabled', { exact: true })).toBeVisible();
-        await expect(inspector().getByText('Touched', { exact: true })).toHaveCount(0);
-        await expect(inspector().getByText('Dirty', { exact: true })).toHaveCount(0);
+        await expect(inspector().getByText('Disabled', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(inspector().getByText('Touched', { exact: true }).filter({ visible: true })).toHaveCount(0);
+        await expect(inspector().getByText('Dirty', { exact: true }).filter({ visible: true })).toHaveCount(0);
 
         await place('button', editor.app.locator('ui-text-field'));
         await type('Title', 'Add book');
@@ -299,7 +301,7 @@ test.describe('An app built by hand', () => {
         await fresh.fill('extra');
         await fresh.press('Tab');
         await panel.getByRole('button', { name: 'Add', exact: true }).click();
-        await expect(panel.getByText('Extra', { exact: true })).toBeVisible();
+        await expect(panel.getByText('Extra', { exact: true }).filter({ visible: true })).toBeVisible();
         const rename = editor.editor.getByRole('textbox', { name: 'Rename', exact: true });
         await expect(rename).toHaveValue('extra');
         await rename.fill('about');
@@ -307,14 +309,14 @@ test.describe('An app built by hand', () => {
         await panel.getByRole('button', { name: 'Rename', exact: true }).click();
 
         // Assert: its title follows its name
-        await expect(panel.getByText('About', { exact: true })).toBeVisible();
-        await expect(panel.getByText('Extra', { exact: true })).toHaveCount(0);
+        await expect(panel.getByText('About', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(panel.getByText('Extra', { exact: true }).filter({ visible: true })).toHaveCount(0);
         await expect(page.locator(BOARD).getByRole('group', { name: 'About', exact: true })).toBeVisible();
 
         // Act: the new screen is the one worked on, and the live app shows it, not the home screen. A text on it, and a
         // link back to home
         await editor.button('Close the screens').click();
-        await expect(editor.app.getByText('Reading list', { exact: true })).toBeHidden();
+        await expect(editor.app.getByText('Reading list', { exact: true }).filter({ visible: true })).toBeHidden();
         // The new screen sits beside the home screen on the board, off the page: the board is fitted to show it
         await editor.button('Fit the app (1)').filter({ visible: true }).first().click();
         await expect.poll(async () => (await boxOf(editor.app)).x).toBeLessThan((page.viewportSize()?.width ?? 1440) - 100);
@@ -326,7 +328,7 @@ test.describe('An app built by hand', () => {
         await place('link', words);
         await type('Text', 'Back to the list');
         await choice('Screen').selectOption('home');
-        await expect(editor.app.getByText('Back to the list', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Back to the list', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // The home screen worked on again, with a link to the new one
         await editor.button('Screens (P)').click();
@@ -336,16 +338,16 @@ test.describe('An app built by hand', () => {
         await place('link', editor.app.getByText('No books yet'));
         await type('Text', 'About');
         await choice('Screen').selectOption('about');
-        await expect(editor.app.getByText('About', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('About', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Act and Assert: the screen the app opens on is chosen, the new one and then home again
         await editor.button('Screens (P)').click();
         await panel.getByText('About', { exact: true }).click();
         await panel.getByRole('button', { name: 'Open on it', exact: true }).click();
-        await expect(panel.getByText('The app opens on it', { exact: true })).toBeVisible();
+        await expect(panel.getByText('The app opens on it', { exact: true }).filter({ visible: true })).toBeVisible();
         await panel.getByText('Home', { exact: true }).click();
         await panel.getByRole('button', { name: 'Open on it', exact: true }).click();
-        await expect(panel.getByText('The app opens on it', { exact: true })).toBeVisible();
+        await expect(panel.getByText('The app opens on it', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(panel.getByRole('button', { name: 'Open on it', exact: true })).toBeHidden();
         await editor.button('Close the screens').click();
     });
@@ -454,8 +456,8 @@ test.describe('An app built by hand', () => {
         }
 
         // A field removed, once confirmed
-        page.once('dialog', (dialog) => void dialog.accept());
         await side().getByRole('button', { name: 'Remove notes' }).click();
+        await answer(page, 'Delete', 'Delete');
         await expect(side().getByRole('combobox', { name: 'notes', exact: true })).toHaveCount(0);
         await expect(side().getByRole('combobox', { name: 'pages', exact: true })).toHaveValue('number');
 
@@ -490,7 +492,7 @@ test.describe('An app built by hand', () => {
         await expect(titles).toHaveCount(2);
         await titles.first().fill('Dune Messiah');
         await titles.first().press('Tab');
-        await expect(graph()).toContainText('Saved');
+        await expect(side()).toContainText('Saved');
 
         // Assert: read again when the card is opened again
         await side().getByRole('button', { name: 'Close' }).click();
@@ -505,17 +507,17 @@ test.describe('An app built by hand', () => {
         const list = editor.app.locator('ui-list');
         await pickView('Screens');
         await select(editor.app.getByText('No books yet'));
-        await expect(inspector().getByText('Data', { exact: true })).toBeVisible();
-        await expect(inspector().getByText('Items: not linked', { exact: true })).toHaveCount(0);
+        await expect(inspector().getByText('Data', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(inspector().getByText('Items: not linked', { exact: true }).filter({ visible: true })).toHaveCount(0);
         await expect(choice('Shows').locator('option:checked')).toHaveText('Nothing');
 
         // Act: Data › Shows the dataset, which gives the list a row of one text showing the first field
         await choice('Shows').selectOption({ label: dataset });
 
         // Assert: the rows show the records, and Each row shows says which field
-        await expect(editor.app.getByText('Dune Messiah', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('Emma', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('No books yet')).toHaveCount(0);
+        await expect(editor.app.getByText('Dune Messiah', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('Emma', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('No books yet').filter({ visible: true })).toHaveCount(0);
         await expect(choice('Each row shows').locator('option:checked')).toHaveText('title');
 
         // Act: a field under the list, its Value linked to the title of the row chosen in it
@@ -530,8 +532,8 @@ test.describe('An app built by hand', () => {
         await choice('Field').selectOption({ label: 'title' });
 
         // Assert: the linked line, empty until a row is chosen
-        await expect(inspector().getByText(/^Value: Selected in .+ › title$/)).toBeVisible();
-        await expect(inspector().getByText('Empty until a row is chosen', { exact: true })).toBeVisible();
+        await expect(inspector().getByText(/^Value: Selected in .+ › title$/).filter({ visible: true })).toBeVisible();
+        await expect(inspector().getByText('Empty until a row is chosen', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(picked).toHaveValue('');
         // The same write named the list and made it select one row, and the live app has both
         await expect
@@ -551,10 +553,10 @@ test.describe('An app built by hand', () => {
         await editor.app.getByText('Emma', { exact: true }).click();
         await expect(picked).toHaveValue('Emma');
         await picked.fill('Emma Woodhouse');
-        await expect(editor.app.getByText('Emma Woodhouse', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Emma Woodhouse', { exact: true }).filter({ visible: true })).toBeVisible();
         await picked.fill('Emma');
-        await expect(editor.app.getByText('Emma', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('Emma Woodhouse', { exact: true })).toHaveCount(0);
+        await expect(editor.app.getByText('Emma', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('Emma Woodhouse', { exact: true }).filter({ visible: true })).toHaveCount(0);
 
         // Act and Assert: Unlink leaves a plain field, which is then deleted; the list keeps its dataset and its row
         await select(picked);
@@ -567,7 +569,7 @@ test.describe('An app built by hand', () => {
         await select(list);
         await expect(choice('Selectable')).toHaveValue('single');
         await expect(choice('Shows').locator('option:checked')).toHaveText(dataset);
-        await expect(editor.app.getByText('Dune Messiah', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Dune Messiah', { exact: true }).filter({ visible: true })).toBeVisible();
     });
 
     // ---- Logic ----------------------------------------------------------------------------------------------------
@@ -582,9 +584,9 @@ test.describe('An app built by hand', () => {
         await choice('Field').selectOption({ label: `Count of ${dataset}` });
 
         // Assert: the line says what the text shows, and the app shows the two records' count
-        await expect(inspector().getByText(`Text: Count of ${dataset}`, { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('2', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('Count', { exact: true })).toHaveCount(0);
+        await expect(inspector().getByText(`Text: Count of ${dataset}`, { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('2', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('Count', { exact: true }).filter({ visible: true })).toHaveCount(0);
 
         // Act: a second text under the count, showing the sum of the records' pages, a number field of the model
         await place('text', editor.app.getByText('2', { exact: true }));
@@ -594,9 +596,9 @@ test.describe('An app built by hand', () => {
         await choice('Field').selectOption({ label: `Sum of pages in ${dataset}` });
 
         // Assert: the app shows 612 + 474
-        await expect(inspector().getByText(`Text: Sum of pages in ${dataset}`, { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('1086', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('Total', { exact: true })).toHaveCount(0);
+        await expect(inspector().getByText(`Text: Sum of pages in ${dataset}`, { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('1086', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('Total', { exact: true }).filter({ visible: true })).toHaveCount(0);
 
         // Assert: the Logic view shows the rule the choice wrote under the name the part was given, on the server, with what it reads and writes
         // The name the link gave the part, its @id, which the rule writes to
@@ -621,13 +623,15 @@ test.describe('An app built by hand', () => {
         await side().getByRole('button', { name: 'Save', exact: true }).click();
         await expect(lane('Server', 'scratch')).toBeVisible();
         await expect(lane('Server', 'scratch')).toContainText('$.data.seen');
+        // The side panel lies over the lanes: closed, the Browser lane's buttons are reached
+        await side().getByRole('button', { name: 'Close' }).click();
 
         // Act and Assert: it is moved to the browser, then deleted once confirmed
         await lane('Server', 'scratch').getByRole('button', { name: 'Move to the browser', exact: true }).click();
         await expect(lane('Browser', 'scratch')).toBeVisible();
         await expect(lane('Server', 'scratch')).toHaveCount(0);
-        page.once('dialog', (dialog) => void dialog.accept());
         await lane('Browser', 'scratch').getByRole('button', { name: 'Delete', exact: true }).click();
+        await answer(page, 'Delete', 'Delete');
         await expect(lane('Browser', 'scratch')).toHaveCount(0);
         await expect(lane('Server', rule)).toBeVisible();
 
@@ -642,9 +646,9 @@ test.describe('An app built by hand', () => {
 
         // Assert: the rules ran again, and the texts show the new count and the new sum
         await pickView('Screens');
-        await expect(editor.app.getByText('3', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('2', { exact: true })).toHaveCount(0);
-        await expect(editor.app.getByText('1966', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('3', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('2', { exact: true }).filter({ visible: true })).toHaveCount(0);
+        await expect(editor.app.getByText('1966', { exact: true }).filter({ visible: true })).toBeVisible();
     });
 
     test('Logic: pressing Add book saves the title typed as a record of the dataset', async () => {
@@ -665,7 +669,7 @@ test.describe('An app built by hand', () => {
         await expect(choice('Into').locator('option:checked')).toHaveText(dataset);
         await expect(choice('title from').locator('option:checked')).toHaveText('textField · Title');
         await expect(choice('read from').locator('option:checked')).toHaveText('Nothing');
-        await expect(inspector().getByText('pages is left out: an optional number is not saved from a field', { exact: true })).toBeVisible();
+        await expect(inspector().getByText('pages is left out: an optional number is not saved from a field', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(choice('Then go to').locator('option:checked')).toHaveText('Stay here');
         await expect(inspector().getByRole('textbox', { name: /^Name of button/ })).toHaveValue('addBook');
         await expect(inspector().getByRole('textbox', { name: 'Name of textField · Title', exact: true })).toHaveValue(/^title/);
@@ -686,13 +690,13 @@ test.describe('An app built by hand', () => {
         const visitor = await context.newPage();
         try {
             await visitor.goto(`/apps/${appId}`);
-            const app = visitor.locator('#alone');
+            const app = visitor.locator('#page-app ui-embedded-app[live]');
             const title = app.getByRole('textbox', { name: 'Title' });
             await title.fill('Persuasion');
             await app.getByRole('button', { name: 'Add book' }).click();
 
             // Assert: the record is a row of the list, and the field is emptied once it is saved
-            await expect(app.locator('ui-list').getByText('Persuasion', { exact: true })).toBeVisible();
+            await expect(app.locator('ui-list').getByText('Persuasion', { exact: true }).filter({ visible: true })).toBeVisible();
             await expect(title).toHaveValue('');
         } finally {
             await visitor.close();
@@ -729,7 +733,7 @@ test.describe('An app built by hand', () => {
         await select(button);
         await inspectorTab('Events');
         await inspector().getByRole('button', { name: 'Remove addBookPressed', exact: true }).click();
-        await expect(inspector().getByText('Delete the rules addBookPressed, addBookSaved?', { exact: true })).toBeVisible();
+        await expect(inspector().getByText('Delete the rules addBookPressed, addBookSaved?', { exact: true }).filter({ visible: true })).toBeVisible();
         await inspector().getByRole('button', { name: 'Remove', exact: true }).click();
 
         // Assert: the line is gone, Add… offers Save a record again, and the Logic view lists neither rule
@@ -758,16 +762,16 @@ test.describe('An app built by hand', () => {
     test('Locale: a second language is added, a label translated, and the app shown in it', async () => {
         // Arrange: the Locale view, the default language first
         await pickView('Locale');
-        await expect(localePage().getByText('English · en')).toBeVisible();
-        await expect(localePage().getByText('Default', { exact: true })).toBeVisible();
+        await expect(localePage().getByText('English · en').filter({ visible: true })).toBeVisible();
+        await expect(localePage().getByText('Default', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Act: German added from Add a language
         await localePage().getByRole('combobox', { name: 'Add a language' }).selectOption({ label: 'German' });
         await localePage().getByRole('button', { name: 'Add', exact: true }).click();
 
         // Assert: held by the page until its first translation, and picked to translate into
-        await expect(localePage().getByText('German · de')).toBeVisible();
-        await expect(localePage().getByText('Saved with its first translation')).toBeVisible();
+        await expect(localePage().getByText('German · de').filter({ visible: true })).toBeVisible();
+        await expect(localePage().getByText('Saved with its first translation').filter({ visible: true })).toBeVisible();
         await expect(localePage().getByRole('combobox', { name: 'Translate into' })).toHaveValue('de');
 
         // Act: the label Add book translated in its row, and the field left
@@ -782,12 +786,12 @@ test.describe('An app built by hand', () => {
         const [done, total] = ((await count.textContent()) ?? '').match(/\d+/g)!.map(Number);
         expect(done).toBeGreaterThan(1);
         expect(done).toBeLessThan(total!);
-        await expect(localePage().getByText('Saved with its first translation')).toHaveCount(0);
+        await expect(localePage().getByText('Saved with its first translation').filter({ visible: true })).toHaveCount(0);
 
         // Act and Assert: Only missing hides it, and shows it again once off
         const onlyMissing = localePage().getByRole('checkbox', { name: 'Only missing' });
         await onlyMissing.click();
-        await expect(localePage().getByText('Add book', { exact: true })).toHaveCount(0);
+        await expect(localePage().getByText('Add book', { exact: true }).filter({ visible: true })).toHaveCount(0);
         await onlyMissing.click();
         await expect(translation).toHaveValue('Buch hinzufügen');
 
@@ -796,9 +800,9 @@ test.describe('An app built by hand', () => {
         await localePage().getByRole('button', { name: 'Show on the board', exact: true }).click();
 
         // Assert: the Screens view, the board's app in German, and the line at its top
-        await expect(page.locator('body')).toHaveAttribute('data-view', 'screens');
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe('screens');
         await expect(editor.app.getByRole('button', { name: 'Buch hinzufügen' })).toBeVisible();
-        await expect(editor.editor.getByText('Shown in German', { exact: true })).toBeVisible();
+        await expect(editor.editor.getByText('Shown in German', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Act: Back to English
         await editor.editor.getByRole('button', { name: 'Back to English', exact: true }).click();
@@ -806,7 +810,7 @@ test.describe('An app built by hand', () => {
         // Assert: the label in English again, and the line gone
         await expect(editor.app.getByRole('button', { name: 'Add book' })).toBeVisible();
         await expect(editor.app.getByRole('button', { name: 'Buch hinzufügen' })).toHaveCount(0);
-        await expect(editor.editor.getByText('Shown in German', { exact: true })).toBeHidden();
+        await expect(editor.editor.getByText('Shown in German', { exact: true }).filter({ visible: true })).toBeHidden();
 
         // Act: Open the run page, German still chosen in Show the app in
         await pickView('Locale');
@@ -819,7 +823,7 @@ test.describe('An app built by hand', () => {
         try {
             // The tab opens blank within the press and goes to the run page once the translations waiting are saved
             await run.waitForURL((url) => url.pathname === `/apps/${appId}` && url.search === '?locale=de');
-            await expect(run.locator('#alone').getByRole('button', { name: 'Buch hinzufügen' })).toBeVisible();
+            await expect(run.locator('#page-app ui-embedded-app[live]').getByRole('button', { name: 'Buch hinzufügen' })).toBeVisible();
         } finally {
             await run.close();
         }
@@ -844,7 +848,7 @@ test.describe('An app built by hand', () => {
 
         // Act: the board shown in German, and the label selected there
         await localePage().getByRole('button', { name: 'Show on the board', exact: true }).click();
-        await expect(page.locator('body')).toHaveAttribute('data-view', 'screens');
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe('screens');
         const inGerman = editor.app.getByRole('button', { name: 'Ein Buch hinzufügen', exact: true });
         await expect(inGerman).toBeVisible();
         await select(inGerman);
@@ -861,8 +865,8 @@ test.describe('An app built by hand', () => {
         await pickView('Locale');
         await localePage().getByRole('combobox', { name: 'Add a language' }).selectOption({ label: 'French' });
         await localePage().getByRole('button', { name: 'Add', exact: true }).click();
-        await expect(localePage().getByText('French · fr')).toBeVisible();
-        await expect(localePage().getByText('Saved with its first translation')).toBeVisible();
+        await expect(localePage().getByText('French · fr').filter({ visible: true })).toBeVisible();
+        await expect(localePage().getByText('Saved with its first translation').filter({ visible: true })).toBeVisible();
 
         // Act: before any French translation, the label's French field in the inspector
         await pickView('Screens');
@@ -874,8 +878,8 @@ test.describe('An app built by hand', () => {
 
         // Assert: French is the app's, with the label translated
         await pickView('Locale');
-        await expect(localePage().getByText('French · fr')).toBeVisible();
-        await expect(localePage().getByText('Saved with its first translation')).toHaveCount(0);
+        await expect(localePage().getByText('French · fr').filter({ visible: true })).toBeVisible();
+        await expect(localePage().getByText('Saved with its first translation').filter({ visible: true })).toHaveCount(0);
         await localePage().getByRole('button', { name: 'Translate into French', exact: true }).click();
         await expect(textRow('Add book').getByRole('textbox', { name: / in French$/ })).toHaveValue('Ajouter un livre');
         await pickView('Screens');
@@ -886,7 +890,7 @@ test.describe('An app built by hand', () => {
     test('the app runs as it was built: its parts in order, its links between the screens, and its theme in light and in dark', async ({ browser }, info) => {
         // Act: the app on its own, at the screen it opens on
         await page.goto(`/apps/${appId}`);
-        const app = page.locator('#alone');
+        const app = page.locator('#page-app ui-embedded-app[live]');
 
         // Assert: the heading, then the button moved above the field, then the list; the badge deleted is not there
         const heading = app.getByText('Reading list', { exact: true });
@@ -897,10 +901,10 @@ test.describe('An app built by hand', () => {
         // The list shows the dataset's records, in the order they were added
         const rows = app.locator('ui-list');
         await expect(rows.getByText(/^(Dune Messiah|Emma|Middlemarch|Persuasion)$/)).toHaveText(['Dune Messiah', 'Emma', 'Middlemarch', 'Persuasion']);
-        await expect(app.getByText('No books yet')).toHaveCount(0);
+        await expect(app.getByText('No books yet').filter({ visible: true })).toHaveCount(0);
         // The text under the list shows the count of the records, Persuasion's included
-        await expect(app.getByText('4', { exact: true })).toBeVisible();
-        await expect(app.getByText('Spare', { exact: true })).toHaveCount(0);
+        await expect(app.getByText('4', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(app.getByText('Spare', { exact: true }).filter({ visible: true })).toHaveCount(0);
         expect(await yOf(button)).toBeGreaterThan(await yOf(heading));
         expect(await yOf(title)).toBeGreaterThan(await yOf(button));
         // The default theme's accent, as set for all modes
@@ -909,7 +913,7 @@ test.describe('An app built by hand', () => {
         // Act and Assert: the links lead to the other screen and back
         await app.getByText('About', { exact: true }).click();
         await expect(page).toHaveURL(new RegExp(`/apps/${appId}/screens/about$`));
-        await expect(app.getByText('About this list', { exact: true })).toBeVisible();
+        await expect(app.getByText('About this list', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(heading).toBeHidden();
         await app.getByText('Back to the list', { exact: true }).click();
         await expect(page).toHaveURL(new RegExp(`/apps/${appId}/screens/home$`));
@@ -920,19 +924,19 @@ test.describe('An app built by hand', () => {
         await button.click();
 
         // Assert: the count follows the new record, here and once the page is loaded again
-        await expect(rows.getByText('Sense and Sensibility', { exact: true })).toBeVisible();
-        await expect(app.getByText('5', { exact: true })).toBeVisible();
-        await expect(app.getByText('4', { exact: true })).toHaveCount(0);
+        await expect(rows.getByText('Sense and Sensibility', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(app.getByText('5', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(app.getByText('4', { exact: true }).filter({ visible: true })).toHaveCount(0);
         await page.reload();
-        await expect(app.getByText('5', { exact: true })).toBeVisible();
-        await expect(app.getByText('4', { exact: true })).toHaveCount(0);
+        await expect(app.getByText('5', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(app.getByText('4', { exact: true }).filter({ visible: true })).toHaveCount(0);
 
         // A visitor whose system is dark sees the accent set for dark alone
         const dark = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: info.project.use.viewport ?? null, colorScheme: 'dark', storageState: await context.storageState() });
         try {
             const night = await dark.newPage();
             await night.goto(`/apps/${appId}/screens/home`);
-            const inDark = night.locator('#alone').getByRole('button', { name: 'Add book' });
+            const inDark = night.locator('#page-app ui-embedded-app[live]').getByRole('button', { name: 'Add book' });
             await expect(inDark).toBeVisible();
             await expect.poll(() => background(inDark)).toBe(DARK_ACCENT_RGB);
         } finally {

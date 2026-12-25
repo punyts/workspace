@@ -17,7 +17,7 @@ test.describe('Personas on the Profile tab', () => {
         await home.app.getByRole('button', { name: 'New persona' }).click();
         await form.getByLabel('Name').fill('my work');
         await form.getByRole('button', { name: 'Save' }).click();
-        await expect(form.getByText(/starts with a letter/)).toBeVisible();
+        await expect(form.getByText(/starts with a letter/).filter({ visible: true })).toBeVisible();
 
         // Made: the page loads again with its card, which says what it sets
         await form.getByLabel('Name').fill('work');
@@ -25,7 +25,7 @@ test.describe('Personas on the Profile tab', () => {
         await form.getByRole('combobox', { name: 'Motion' }).selectOption({ label: 'Reduced' });
         await Promise.all([page.waitForEvent('load'), form.getByRole('button', { name: 'Save' }).click()]);
         await home.openTab('Profile');
-        await expect(home.app.getByText('Appearance: Dark · Motion: Reduced')).toBeVisible();
+        await expect(home.app.getByText('Appearance: Dark · Motion: Reduced').filter({ visible: true })).toBeVisible();
         await expect(page.locator('html')).toHaveAttribute('data-mode', 'system');
 
         // Used on this device: its mode and motion apply at once, and stay after a reload

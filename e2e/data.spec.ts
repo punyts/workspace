@@ -58,7 +58,7 @@ test.describe('Data', () => {
         const app = await openDataset(page, dataset);
         // in the list of datasets (not on a phone) and under the opened dataset's name
         await expect(app.getByText(`2 records · model ${dataset}-item`).filter({ visible: true }).last()).toBeVisible();
-        await expect(app.getByText('Not shared with anyone.')).toBeVisible();
+        await expect(app.getByText('Not shared with anyone.').filter({ visible: true })).toBeVisible();
         await share(app, 'bob-data@example.test');
 
         // Assert: both sides see it
@@ -75,7 +75,7 @@ test.describe('Data', () => {
 
         // Assert
         await expect(notice(page)).toHaveText(`${dataset} is no longer shared with them.`);
-        await expect(app.getByText('Not shared with anyone.')).toBeVisible();
+        await expect(app.getByText('Not shared with anyone.').filter({ visible: true })).toBeVisible();
         await bob.page.reload();
         await expect(appOf(bob.page).getByRole('heading', { name: 'Data', level: 1 })).toBeVisible();
         await expect(appOf(bob.page).getByRole('row').filter({ hasText: dataset })).toHaveCount(0);
@@ -98,13 +98,13 @@ test.describe('Data', () => {
         await editor.button('Shared data (D)').click();
 
         // Assert
-        await expect(editor.editor.getByText('Datasets other people and orgs shared with this workspace', { exact: false })).toBeVisible();
+        await expect(editor.editor.getByText('Datasets other people and orgs shared with this workspace', { exact: false }).filter({ visible: true })).toBeVisible();
         const card = editor.editor.getByText(dataset, { exact: true });
         await expect(card).toBeVisible();
         await expect(editor.editor.getByText('shared by bob · name string').first()).toBeVisible();
         await expect(editor.button('Manage data')).toBeVisible();
         await card.click();
-        await expect(editor.app.getByText(`Show the dataset ${dataset} that bob shared in this app.`)).toBeVisible({ timeout: 30_000 });
+        await expect(editor.app.getByText(`Show the dataset ${dataset} that bob shared in this app.`).filter({ visible: true })).toBeVisible({ timeout: 30_000 });
         void page;
     });
 

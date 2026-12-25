@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { EditorPage, canvasPage, expect, seedPersonData, signIn, test, uniqueName } from './fixtures.js';
+import { EditorPage, canvasPage, expect, seedPersonData, signIn, test, uniqueName, editorRead } from './fixtures.js';
 
 /**
  * The Logic view's forms (docs/design/magnetic-editor-logic-forms.md, F1 to F5): a unit is made and edited as lines in
@@ -33,7 +33,7 @@ test.describe('Logic as forms', () => {
 
     async function pickLogic(page: Page): Promise<void> {
         await editor.editor.getByRole('radio', { name: 'Logic' }).click();
-        await expect(page.locator('body')).toHaveAttribute('data-view', 'logic');
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe('logic');
     }
 
     /** A new unit of a kind, opened at the side as an empty form */

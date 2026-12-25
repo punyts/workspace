@@ -19,13 +19,13 @@ test.describe("The editor's chat", () => {
         await editor.button('Stop').click();
 
         // Assert
-        await expect(editor.editor.getByText('Stopped.')).toBeVisible({ timeout: 30_000 });
+        await expect(editor.editor.getByText('Stopped.').filter({ visible: true })).toBeVisible({ timeout: 30_000 });
         await expect(editor.button('Stop')).toBeHidden();
         await page.reload();
         await editor.ready();
         await editor.button('Show the chat').click();
-        await expect(editor.editor.getByText('Stopped.')).toBeVisible();
-        await expect(editor.app.getByText(text, { exact: true })).toHaveCount(0);
+        await expect(editor.editor.getByText('Stopped.').filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText(text, { exact: true }).filter({ visible: true })).toHaveCount(0);
     });
 
     test('the model picker offers the three models, keeps the one chosen, and the turn names it', async ({ page }, info) => {
@@ -49,8 +49,8 @@ test.describe("The editor's chat", () => {
     test('a second turn adds to what the first built, and the chat keeps both', async () => {
         await editor.ask('First words');
         await editor.ask('Second words');
-        await expect(editor.app.getByText('First words', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('Second words', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('First words', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('Second words', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(editor.editor.getByRole('img', { name: 'You' })).toHaveCount(2);
         await expect(editor.editor.getByText('Done: your words are on the first screen.', { exact: false })).toHaveCount(2);
     });
@@ -64,8 +64,8 @@ test.describe("The editor's chat", () => {
 
         // Assert
         await opened.waitForURL(new RegExp(`/apps/${editor.appId}$`));
-        await expect(opened.locator('#alone').getByText('On its own')).toBeVisible();
-        await expect(opened.locator('body')).not.toHaveClass(/(^| )editing( |$)/);
+        await expect(opened.locator('#page-app ui-embedded-app[live]').getByText('On its own').filter({ visible: true })).toBeVisible();
+        await expect(opened.getByPlaceholder('What shall we build?')).toHaveCount(0);
         await opened.close();
     });
 
@@ -79,7 +79,7 @@ test.describe("The editor's chat", () => {
         await editor.button('Send').click();
 
         // Assert: still blank, and no turn asked for
-        await expect(editor.editor.getByText('This app is blank')).toBeVisible();
+        await expect(editor.editor.getByText('This app is blank').filter({ visible: true })).toBeVisible();
         await expect(editor.button('Stop')).toBeHidden();
         expect(sent).toBe(0);
     });
@@ -100,12 +100,12 @@ test.describe('An app on its own', () => {
         await alone.goto(`/apps/${id}`);
 
         // Assert: the hint, then gone; not again on the next visit
-        const hint = alone.locator('#hint');
+        const hint = alone.locator('#page-app').getByText('to edit', { exact: false });
         await expect(hint).toBeVisible();
         await expect(hint).toContainText('to edit');
         await expect(hint).toBeHidden({ timeout: 15_000 });
         await alone.reload();
-        await expect(alone.locator('#alone')).toBeVisible();
+        await expect(alone.locator('#page-app ui-embedded-app[live]')).toBeVisible();
         await expect(hint).toBeHidden();
         await fresh.close();
     });

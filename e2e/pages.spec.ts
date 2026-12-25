@@ -26,12 +26,12 @@ test.describe("Magnetic's own pages", () => {
         await home.goto();
 
         // Assert: the change shows, and stays in German
-        await expect(home.app.getByText('My corner of Magnetic')).toBeVisible();
+        await expect(home.app.getByText('My corner of Magnetic').filter({ visible: true })).toBeVisible();
         await home.openTab('Profile');
         await home.chooseLanguage('Deutsch');
         await home.openTab('Profil');
         await expect(home.app.getByRole('button', { name: 'Abmelden' })).toBeVisible();
-        await expect(home.app.getByText('My corner of Magnetic')).toBeVisible();
+        await expect(home.app.getByText('My corner of Magnetic').filter({ visible: true })).toBeVisible();
         await home.chooseLanguage('English');
         await home.openTab('Profile');
         await expect(home.app.getByRole('button', { name: 'Sign out' })).toBeVisible();
@@ -44,6 +44,6 @@ test.describe("Magnetic's own pages", () => {
         await expect(home.tab('Profile')).toHaveAttribute('aria-selected', 'true');
         await home.openTab('Apps');
         await expect(home.makeButton).toBeVisible();
-        await expect(home.app.getByText('My corner of Magnetic')).toBeHidden();
+        await expect(home.app.getByText('My corner of Magnetic').filter({ visible: true })).toBeHidden();
     });
 });

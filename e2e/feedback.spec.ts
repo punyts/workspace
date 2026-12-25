@@ -21,7 +21,7 @@ test.describe("The editor's bug button", () => {
         await editor.button('Send feedback').click();
 
         // Assert
-        await expect(editor.editor.getByText('Thank you. It was sent.')).toBeVisible();
+        await expect(editor.editor.getByText('Thank you. It was sent.').filter({ visible: true })).toBeVisible();
         await expect(box).toHaveValue('');
         await expect.poll(async () => (await feedbackSent()).find((mail) => mail.text === text)).toMatchObject({ to: 'operator@example.com', kind: 'feature', context: { size: expect.any(String) } });
     });
@@ -36,8 +36,8 @@ test.describe("The editor's bug button", () => {
         await editor.button('Send feedback').click();
 
         // Assert
-        await expect(editor.editor.getByText('Write something first.')).toBeVisible();
+        await expect(editor.editor.getByText('Write something first.').filter({ visible: true })).toBeVisible();
         await editor.button('Report a bug or send feedback').click();
-        await expect(editor.editor.getByText('Write something first.')).toBeHidden();
+        await expect(editor.editor.getByText('Write something first.').filter({ visible: true })).toBeHidden();
     });
 });

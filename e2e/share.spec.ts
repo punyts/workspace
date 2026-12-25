@@ -1,5 +1,5 @@
 import type { Browser, Page } from '@playwright/test';
-import { AppPage, EditorPage, expect, HomePage, signIn, test, uniqueName } from './fixtures.js';
+import { answer, AppPage, EditorPage, expect, HomePage, signIn, test, uniqueName } from './fixtures.js';
 
 /** A page of a person of their own, in a context of its own */
 async function personPage(browser: Browser, user: string, viewport: { width: number; height: number } | null): Promise<Page> {
@@ -15,7 +15,7 @@ async function makeLink(editor: EditorPage, right: RegExp): Promise<string> {
     const option = (await rights.locator('option').allTextContents()).find((text) => right.test(text));
     await rights.selectOption({ label: option as string });
     await editor.button('Make link').click();
-    await expect(editor.editor.getByText('Link made. Copy it and send it.')).toBeVisible();
+    await expect(editor.editor.getByText('Link made. Copy it and send it.').filter({ visible: true })).toBeVisible();
     const note = editor.editor.getByText(/\/s\/[A-Za-z0-9_-]+/).first();
     const url = /(https?:\/\/\S+\/s\/[A-Za-z0-9_-]+)/.exec((await note.textContent()) ?? '')?.[1];
     expect(url, 'the link in the Share panel').toBeDefined();
@@ -38,7 +38,7 @@ test.describe('Sharing an app', () => {
         await editor.button('Share').click();
         const rights = editor.editor.getByRole('combobox').filter({ hasText: 'use it, with their own data' });
         await expect(rights.locator('option')).toHaveText(['use it, with their own data', 'look at it, live and read only', 'copy it, to change their copy']);
-        await expect(editor.editor.getByText(/Everyone signs in to open a link/)).toBeVisible();
+        await expect(editor.editor.getByText(/Everyone signs in to open a link/).filter({ visible: true })).toBeVisible();
         await editor.button('Close').click();
         await expect(editor.button('Make link')).toBeHidden();
     });
@@ -47,25 +47,25 @@ test.describe('Sharing an app', () => {
         const url = await makeLink(editor, /^use/);
         const bob = await personPage(browser, 'bob', page.viewportSize());
         await bob.goto(url);
-        await expect(new AppPage(bob).app.getByText('Shared words')).toBeVisible();
+        await expect(new AppPage(bob).app.getByText('Shared words').filter({ visible: true })).toBeVisible();
         // It waits on bob's Your apps, marked Shared, until bob accepts it; then it opens like his own
         const bobHome = new HomePage(bob);
         await bobHome.goto();
         const tile = bobHome.tile(name);
-        await expect(tile.getByText('Shared', { exact: true })).toBeVisible();
+        await expect(tile.getByText('Shared', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(bobHome.card(name)).toBeHidden();
         await tile.getByRole('button', { name: 'Accept' }).click();
         await expect(bobHome.card(name)).toBeVisible();
         await expect(tile.getByRole('button', { name: 'Accept' })).toBeHidden();
-        await expect(tile.getByText('Shared', { exact: true })).toBeVisible();
+        await expect(tile.getByText('Shared', { exact: true }).filter({ visible: true })).toBeVisible();
         // Revoked, and bob's link no longer opens it
         await editor.goto(editor.appId);
         await editor.button('Share').click();
-        page.once('dialog', (dialog) => void dialog.accept());
         await editor.editor.getByRole('button', { name: 'Revoke' }).first().click();
-        await expect(editor.editor.getByText('Link revoked.')).toBeVisible();
+        await answer(page, 'Revoke', 'Revoke');
+        await expect(editor.editor.getByText('Link revoked.').filter({ visible: true })).toBeVisible();
         await bob.goto(url);
-        await expect(bob.locator('#page-app').getByText('This link was revoked by the person who shared it.')).toBeVisible();
+        await expect(bob.locator('#page-app').getByText('This link was revoked by the person who shared it.').filter({ visible: true })).toBeVisible();
         await bob.context().close();
     });
 
@@ -73,7 +73,7 @@ test.describe('Sharing an app', () => {
         const url = await makeLink(editor, /^look/);
         const dan = await personPage(browser, 'dan', page.viewportSize());
         await dan.goto(url);
-        await expect(new AppPage(dan).app.getByText('Shared words')).toBeVisible();
+        await expect(new AppPage(dan).app.getByText('Shared words').filter({ visible: true })).toBeVisible();
         const danHome = new HomePage(dan);
         await danHome.goto();
         // Reject asks first, in a dialog of the page
@@ -81,7 +81,7 @@ test.describe('Sharing an app', () => {
         await dan.getByRole('dialog').getByRole('button', { name: 'Reject' }).click();
         await expect(danHome.tile(name)).toBeHidden();
         await dan.goto(url);
-        await expect(new AppPage(dan).app.getByText('Shared words')).toBeVisible();
+        await expect(new AppPage(dan).app.getByText('Shared words').filter({ visible: true })).toBeVisible();
         await danHome.goto();
         await expect(danHome.tile(name).getByRole('button', { name: 'Accept' })).toBeVisible();
         await dan.context().close();
@@ -92,12 +92,12 @@ test.describe('Sharing an app', () => {
         const carol = await personPage(browser, 'carol', page.viewportSize());
         await carol.goto(url);
         const offer = carol.locator('#page-app');
-        await expect(offer.getByText(/shared a copy of this app with you/)).toBeVisible();
+        await expect(offer.getByText(/shared a copy of this app with you/).filter({ visible: true })).toBeVisible();
         await offer.getByRole('button', { name: 'Remix' }).click();
         await carol.waitForURL(/\/(edit|apps)\/[0-9a-f-]+$/);
         // The copy is carol's own: it runs in the page, on the editor's board or, without the editor, in #alone
-        const own = carol.url().includes('/edit/') ? new EditorPage(carol).app : carol.locator('#alone');
-        await expect(own.getByText('Shared words')).toBeVisible();
+        const own = carol.url().includes('/edit/') ? new EditorPage(carol).app : carol.locator('#page-app ui-embedded-app[live]');
+        await expect(own.getByText('Shared words').filter({ visible: true })).toBeVisible();
         await carol.context().close();
     });
 });

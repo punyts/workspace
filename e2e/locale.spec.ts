@@ -29,7 +29,7 @@ test.describe('Languages', () => {
         const home = new HomePage(page);
         for (const name of ['Aplicaciones', 'Uso', 'Perfil']) await expect(home.tab(name), name).toHaveCount(1);
         await home.openTab('Uso');
-        await expect(home.app.getByText(/^Has usado /)).toBeVisible();
+        await expect(home.app.getByText(/^Has usado /).filter({ visible: true })).toBeVisible();
         await context.close();
     });
 
@@ -77,7 +77,7 @@ test.describe('Languages', () => {
         const page = await context.newPage();
         await signInNew(page, info, 'leser');
         await page.goto('/s/kein-link');
-        await expect(page.locator('#page-app').getByText('Link nicht gefunden')).toBeVisible();
+        await expect(page.locator('#page-app').getByText('Link nicht gefunden').filter({ visible: true })).toBeVisible();
         await expect(page.locator('#page-app').getByRole('button', { name: 'Deine Apps' })).toBeVisible();
         await context.close();
     });
@@ -91,7 +91,7 @@ test.describe('Languages', () => {
         await page.goto(`/edit/${id}`);
         const editor = new EditorPage(page);
         await expect(editor.editor.getByPlaceholder('Que construisons-nous ?')).toBeVisible({ timeout: 30_000 });
-        await expect(editor.editor.getByText('Cette application est vide')).toBeVisible();
+        await expect(editor.editor.getByText('Cette application est vide').filter({ visible: true })).toBeVisible();
         await context.close();
     });
 });

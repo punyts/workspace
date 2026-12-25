@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { BOARD, EditorPage, canvasPage, changeEditor, expect, seedDataset, seedModule, seedPersonData, seedTheme, signIn, test, uniqueName } from './fixtures.js';
+import { answer, BOARD, EditorPage, canvasPage, changeEditor, expect, seedDataset, seedModule, seedPersonData, seedTheme, signIn, test, uniqueName, editorRead } from './fixtures.js';
 
 const isPhone = (page: Page): boolean => (page.viewportSize()?.width ?? 1440) < 760;
 
@@ -7,13 +7,13 @@ const isPhone = (page: Page): boolean => (page.viewportSize()?.width ?? 1440) < 
 async function pickView(editor: EditorPage, page: Page, name: 'Screens' | 'Statenet' | 'Theme' | 'Logic'): Promise<void> {
     if (isPhone(page)) await editor.editor.getByRole('combobox', { name: 'View' }).selectOption({ label: name });
     else await editor.editor.getByRole('radio', { name }).click();
-    await expect(page.locator('body')).toHaveAttribute('data-view', name.toLowerCase());
+    await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe(name.toLowerCase());
 }
 
 /** The side panel: Magnetic's page magnetic-side, which the editor places */
 const sidePanel = (page: Page) => page.getByRole('region', { name: 'Details' });
 /** The page of the Theme or the Logic view, whichever shows */
-const viewPage = (page: Page) => page.locator('#editor .stateui-panel[role="region"]:is([aria-label="Theme"], [aria-label="Logic"]):visible');
+const viewPage = (page: Page) => page.locator('#page-app .stateui-panel[role="region"]:is([aria-label="Theme"], [aria-label="Logic"]):visible');
 
 /** Presses a button of a page just shown until what it does shows: the page can take a press before its script hears it */
 async function pressUntil(button: Locator, shows: () => Promise<void>): Promise<void> {
@@ -68,7 +68,7 @@ test.describe("The editor's views", () => {
         await expect(page.locator(BOARD)).toBeHidden();
         await expect(editor.button('Zoom in (+)')).toBeVisible();
         await page.reload();
-        await expect(page.locator('body')).toHaveAttribute('data-view', 'statenet');
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe('statenet');
         await expect(appCard(page)).toBeVisible();
         // The board's tools are for the board: hidden in a view without it
         await pickView(editor, page, 'Theme');
@@ -76,7 +76,7 @@ test.describe("The editor's views", () => {
         await expect(graph(page)).toBeHidden();
         await pickView(editor, page, 'Screens');
         await expect(viewPage(page)).toHaveCount(0);
-        await expect(editor.app.getByText('Home words')).toBeVisible();
+        await expect(editor.app.getByText('Home words').filter({ visible: true })).toBeVisible();
     });
 
     test("Statenet's view is the person's: it opens where it was left, in a new browser", async ({ page, browser }) => {
@@ -229,7 +229,7 @@ test.describe("The editor's views", () => {
         // Act: the value edited in place
         await value.fill('Washer');
         await value.press('Tab');
-        await expect(graph(page)).toContainText('Saved');
+        await expect(side).toContainText('Saved');
 
         // Assert: read again when the card is opened again
         await side.getByRole('button', { name: 'Close' }).click();
@@ -266,16 +266,16 @@ test.describe("The editor's views", () => {
 
         // Assert: one write for each field, each saved, and nothing refused
         await expect.poll(() => writes).toEqual([{ fields: 'weight', ok: true }, { fields: 'fragile', ok: true }]);
-        await expect(graph(page).getByRole('alert')).toHaveCount(0);
-        // The graph notes each part's revision; a refused write would say it is not at the revision expected
-        await expect(graph(page)).not.toContainText('not the revision');
+        await expect(side.getByRole('alert')).toHaveCount(0);
+        // The side notes each part's revision; a refused write would say it is not at the revision expected
+        await expect(side).not.toContainText('not the revision');
 
         // Act: the type of a field changed in its row
         await side.getByRole('combobox', { name: 'weight', exact: true }).selectOption('string');
 
         // Assert: written once, at the revision the editor holds
         await expect.poll(() => writes.slice(2)).toEqual([{ fields: 'weight', ok: true }]);
-        await expect(graph(page).getByRole('alert')).toHaveCount(0);
+        await expect(side.getByRole('alert')).toHaveCount(0);
     });
 
     test('a change made elsewhere meanwhile is said in plain words, read again, and the notice closes', async ({ page }, info) => {
@@ -296,24 +296,24 @@ test.describe("The editor's views", () => {
         await side.getByRole('textbox', { name: 'Field name' }).fill('here');
         await side.getByRole('button', { name: 'Add the field' }).click();
 
-        // Assert: the page's own sentence, not the tool's, and the model read again
-        const notice = graph(page).getByRole('alert');
+        // Assert: the side panel's own sentence, not the tool's, and the model read again
+        const notice = side.getByRole('alert');
         await expect(notice).toContainText('This changed somewhere else. It was read again; try once more.');
-        await expect(graph(page)).not.toContainText('ui_get');
+        await expect(side).not.toContainText('ui_get');
         await expect(side.getByRole('combobox', { name: 'elsewhere', exact: true })).toHaveValue('string');
         await expect(side.getByRole('combobox', { name: 'here', exact: true })).toHaveCount(0);
 
         // Act and Assert: the notice closes
         await notice.getByRole('button', { name: 'Close' }).click();
-        await expect(graph(page).getByRole('alert')).toHaveCount(0);
+        await expect(side.getByRole('alert')).toHaveCount(0);
 
         // Act and Assert: once more, and it is written; a later refusal shows again though the last was closed
         await side.getByRole('textbox', { name: 'Field name' }).fill('here');
         await side.getByRole('button', { name: 'Add the field' }).click();
         await expect(side.getByRole('combobox', { name: 'here', exact: true })).toBeVisible();
-        await expect(graph(page).getByRole('alert')).toHaveCount(0);
+        await expect(side.getByRole('alert')).toHaveCount(0);
         await side.getByRole('button', { name: 'Add the field' }).click();
-        await expect(graph(page).getByRole('alert')).toContainText('Give the field a name first.');
+        await expect(side.getByRole('alert')).toContainText('Give the field a name first.');
     });
 
     test('a card of the graph opens its editor beside it: the app leads to its screens, a theme to the Theme view and back', async ({ page }, info) => {
@@ -328,19 +328,19 @@ test.describe("The editor's views", () => {
         await expect(side.getByRole('heading', { name: 'Screens' })).toBeVisible();
         await expect(side).not.toContainText('null');
         await side.getByRole('button', { name: 'home', exact: true }).click();
-        await expect(page.locator('body')).toHaveAttribute('data-view', 'screens');
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe('screens');
 
         // A theme's card: removing asks first, and the Theme view has the way back
         await pickView(editor, page, 'Statenet');
         await press(node(page, `$.themes.${name}`));
-        page.once('dialog', (dialog) => void dialog.dismiss());
         await side.getByRole('button', { name: 'Remove from the app' }).click();
+        await answer(page, 'Delete', 'Cancel');
         await expect(node(page, `$.themes.${name}`)).toBeVisible();
         await side.getByRole('button', { name: 'Edit in the Theme view' }).click();
-        await expect(page.locator('body')).toHaveAttribute('data-view', 'theme');
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe('theme');
         await expect(viewPage(page).getByText(name, { exact: true }).filter({ visible: true }).first()).toBeVisible();
         await viewPage(page).getByRole('button', { name: '← Statenet' }).click();
-        await expect(page.locator('body')).toHaveAttribute('data-view', 'statenet');
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe('statenet');
         // Picked from the selector, the Theme view has no way back to Statenet
         await pickView(editor, page, 'Theme');
         await expect(viewPage(page).getByRole('button', { name: '← Statenet' })).toBeHidden();
@@ -474,7 +474,7 @@ test.describe("The editor's views", () => {
         await sidePanel(page).getByRole('button', { name: 'Open in the Logic view' }).click();
 
         // Assert
-        await expect(page.locator('body')).toHaveAttribute('data-view', 'logic');
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe('logic');
         await expect(viewPage(page).locator('ui-card').filter({ hasText: 'seen' })).toBeVisible();
         await viewPage(page).getByRole('button', { name: '← Statenet' }).click();
         await expect(node(page, `$.logic.${module}`)).toBeVisible();
@@ -488,9 +488,9 @@ test.describe("The editor's views", () => {
         await page.goto(page.url().replace('/edit/', '/apps/'));
 
         // Assert
-        await expect(page.locator('#alone')).toBeVisible();
+        await expect(page.locator('#page-app ui-embedded-app[live]')).toBeVisible();
         await expect(graph(page)).toBeHidden();
-        await expect(page.locator('#alone').getByText('Home words')).toBeVisible();
+        await expect(page.locator('#page-app ui-embedded-app[live]').getByText('Home words').filter({ visible: true })).toBeVisible();
     });
 
     test('the Logic view makes a rule on the server, moves it to the browser and deletes it', async ({ page }) => {
@@ -498,7 +498,7 @@ test.describe("The editor's views", () => {
         await pickView(editor, page, 'Logic');
         const logic = viewPage(page);
         const card = (lane: string) => logic.getByRole('group', { name: lane, exact: true }).locator('ui-card').filter({ hasText: 'remember' });
-        await expect(logic.getByText('The app has no logic yet.')).toBeVisible();
+        await expect(logic.getByText('The app has no logic yet.').filter({ visible: true })).toBeVisible();
 
         // Act: a rule, written as JSON in the side panel
         await logic.getByRole('combobox', { name: 'Kind' }).selectOption({ label: 'Rule' });
@@ -519,11 +519,12 @@ test.describe("The editor's views", () => {
         await expect(card('Browser')).toBeVisible();
         await expect(card('Server')).toHaveCount(0);
 
-        // Its delete asks first
-        page.once('dialog', (dialog) => void dialog.accept());
+        // Its delete asks first, once the side panel, which floats over the lanes, is closed
+        await sidePanel(page).getByRole('button', { name: 'Close', exact: true }).click();
         await card('Browser').getByRole('button', { name: 'Delete', exact: true }).click();
+        await answer(page, 'Delete', 'Delete');
         await expect(card('Browser')).toHaveCount(0);
-        await expect(logic.getByText('The app has no logic yet.')).toBeVisible();
+        await expect(logic.getByText('The app has no logic yet.').filter({ visible: true })).toBeVisible();
     });
 
     test("the Logic view shows on a rule's card why its last run failed", async ({ page }) => {
@@ -605,7 +606,7 @@ test.describe("A person's copy of the editor", () => {
         await side.getByRole('button', { name: 'home', exact: true }).click();
 
         // Assert
-        await expect(page.locator('body')).toHaveAttribute('data-view', 'screens');
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe('screens');
         await expect(side).toBeHidden();
     });
 });

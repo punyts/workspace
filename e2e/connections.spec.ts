@@ -69,13 +69,13 @@ test.describe('Connections', () => {
     test('a connection with a key: its endpoint tried, and the key never on the page', async ({ page }) => {
         const name = nameOf('weather');
         const section = await make(page, name, 'key', { 'Header or parameter name': 'X-Api-Key', 'Key or client secret': 'k-e2e' });
-        await expect(section.getByText('A key in the X-Api-Key header: set.')).toBeVisible();
+        await expect(section.getByText('A key in the X-Api-Key header: set.').filter({ visible: true })).toBeVisible();
         await addEndpoint(page, name, 'today', '/today/{city}');
         const tried = opened(page, name);
         await tried.getByRole('combobox', { name: 'Endpoint', exact: true }).selectOption({ label: 'today' });
         await tried.getByRole('textbox', { name: 'Params, such as city=oslo&units=metric' }).fill('city=oslo');
         await tried.getByRole('button', { name: 'Try', exact: true }).click();
-        await expect(tried.getByText('Answered 200:')).toBeVisible();
+        await expect(tried.getByText('Answered 200:').filter({ visible: true })).toBeVisible();
         await expect(tried.locator('ui-code-block')).toContainText('"today"');
         await expect(tried.locator('ui-code-block')).toContainText('"snow"');
         expect(await page.content()).not.toContain('k-e2e');
@@ -92,11 +92,11 @@ test.describe('Connections', () => {
     test('an OAuth connection is connected through the provider, then called with its token', async ({ page }) => {
         const name = nameOf('profile');
         const section = await make(page, name, 'oauth-code', { 'Client id': 'magnetic', 'Token URL': `${API}/token`, 'Sign-in URL (for Connect)': `${API}/authorize`, 'Key or client secret': 'cs-e2e' });
-        await expect(section.getByText(/not connected yet/)).toBeVisible();
+        await expect(section.getByText(/not connected yet/).filter({ visible: true })).toBeVisible();
         await section.getByRole('button', { name: 'Connect', exact: true }).click();
         // Connect leaves through the server for the provider, which sends the person straight back
         await expect(notice(page)).toHaveText(`${name} is connected.`);
-        await expect(opened(page, name).getByText(/; connected\./)).toBeVisible();
+        await expect(opened(page, name).getByText(/; connected\./).filter({ visible: true })).toBeVisible();
         await addEndpoint(page, name, 'me', '/me');
         await opened(page, name).getByRole('button', { name: 'Try', exact: true }).click();
         await expect(opened(page, name).locator('ui-code-block')).toContainText('"Ada"');
@@ -124,7 +124,7 @@ test.describe('Connections', () => {
         await expect(appOf(page).getByRole('heading', { name: 'Verbindungen', level: 1 })).toBeVisible();
         await fillAndMake(page, name, API, 'none', {}, 'Verbindung anlegen');
         await expect(notice(page)).toHaveText(`Die Verbindung ${name} ist angelegt. Füge ihre Endpunkte hinzu.`);
-        await expect(opened(page, name).getByText('Keine Anmeldung.')).toBeVisible();
+        await expect(opened(page, name).getByText('Keine Anmeldung.').filter({ visible: true })).toBeVisible();
         await context.close();
     });
 });
@@ -142,7 +142,7 @@ test.describe('Connections in the editor', () => {
         const editor = await home.makeApp(uniqueName(info, 'calls'));
         await expect(editor.editor.getByText('Yours', { exact: true }).filter({ visible: true })).toBeVisible();
         await editor.button('Connections (C)').click();
-        await expect(editor.editor.getByText('The outside APIs this app can call.', { exact: false })).toBeVisible();
+        await expect(editor.editor.getByText('The outside APIs this app can call.', { exact: false }).filter({ visible: true })).toBeVisible();
         const card = editor.editor.getByText(`${name} · today`, { exact: true });
         await expect(card).toBeVisible();
         await expect(editor.editor.getByText(/^GET 127\.0\.0\.1:\d+\/today\/\{city\} · city$/).first()).toBeVisible();
@@ -150,7 +150,7 @@ test.describe('Connections in the editor', () => {
         expect(await page.content()).not.toContain('k-e2e');
         await card.click();
         // The scripted agent puts the request on the app's first screen
-        await expect(editor.app.getByText(`Show what the today endpoint of the ${name} connection answers in this app.`)).toBeVisible({ timeout: 30_000 });
+        await expect(editor.app.getByText(`Show what the today endpoint of the ${name} connection answers in this app.`).filter({ visible: true })).toBeVisible({ timeout: 30_000 });
     });
 });
 
@@ -181,7 +181,7 @@ test.describe('An org that turns connections off', () => {
         // The org's connections: an endpoint shows, but cannot be tried
         await page.goto('/settings/connections');
         await app.getByRole('combobox', { name: 'Workspace', exact: true }).selectOption({ label: `Quiet ${slug}` });
-        await expect(app.getByText(`Quiet ${slug} has turned connections off`, { exact: false })).toBeVisible();
+        await expect(app.getByText(`Quiet ${slug} has turned connections off`, { exact: false }).filter({ visible: true })).toBeVisible();
         const name = nameOf('blocked');
         await fillAndMake(page, name, API);
         await expect(notice(page)).toHaveText(`The connection ${name} is made. Add its endpoints.`);
@@ -197,7 +197,7 @@ test.describe('An org that turns connections off', () => {
         await editor.ready();
         await expect(editor.editor.getByText(`Quiet ${slug}`, { exact: true }).filter({ visible: true })).toBeVisible();
         await editor.button('Connections (C)').click();
-        await expect(editor.editor.getByText('This org has turned connections off: its apps cannot call outside APIs.')).toBeVisible();
-        await expect(editor.editor.getByText(`${name} · today`, { exact: true })).toBeVisible();
+        await expect(editor.editor.getByText('This org has turned connections off: its apps cannot call outside APIs.').filter({ visible: true })).toBeVisible();
+        await expect(editor.editor.getByText(`${name} · today`, { exact: true }).filter({ visible: true })).toBeVisible();
     });
 });

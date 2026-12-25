@@ -20,7 +20,7 @@ async function useLink(page: Page, appId: string): Promise<string> {
     const rights = editor.editor.getByRole('combobox').filter({ hasText: 'use it, with their own data' });
     await rights.selectOption({ label: 'use it, with their own data' });
     await editor.button('Make link').click();
-    await expect(editor.editor.getByText('Link made. Copy it and send it.')).toBeVisible();
+    await expect(editor.editor.getByText('Link made. Copy it and send it.').filter({ visible: true })).toBeVisible();
     const url = /(https?:\/\/\S+\/s\/[A-Za-z0-9_-]+)/.exec((await editor.editor.getByText(/\/s\/[A-Za-z0-9_-]+/).first().textContent()) ?? '')?.[1];
     expect(url, 'the link in the Share panel').toBeDefined();
     return url as string;
@@ -77,13 +77,13 @@ test.describe('Requests', () => {
         await bobsApp.app.getByRole('button', { name: 'Change it' }).click();
 
         // Assert: it is sent for approval and not saved
-        await expect(bobsApp.app.getByText('Sent for approval.')).toBeVisible();
+        await expect(bobsApp.app.getByText('Sent for approval.').filter({ visible: true })).toBeVisible();
         await expect(bobsApp.app.getByRole('heading', { name: 'Tea', exact: true })).toBeVisible();
 
         // Act: alice follows the alert on Your apps to the request
         await expect(async () => {
             await home.goto();
-            await expect(home.app.getByText('1 changes people asked for wait for your approval.')).toBeVisible({ timeout: 1_000 });
+            await expect(home.app.getByText('1 changes people asked for wait for your approval.').filter({ visible: true })).toBeVisible({ timeout: 1_000 });
         }).toPass({ timeout: 15_000 });
         await home.app.getByRole('button', { name: 'Review them' }).click();
         await page.waitForURL(/\/requests$/);
@@ -93,7 +93,7 @@ test.describe('Requests', () => {
 
         // Assert: the record as it is and as asked
         const app = appOf(page);
-        await expect(app.getByText('The record tea', { exact: true })).toBeVisible();
+        await expect(app.getByText('The record tea', { exact: true }).filter({ visible: true })).toBeVisible();
         const change = app.getByRole('row').filter({ hasText: 'name' }).filter({ hasText: 'Green tea' });
         await expect(change).toContainText('"Tea"');
         await expect(change).toContainText('"Green tea"');
@@ -110,7 +110,7 @@ test.describe('Requests', () => {
     test("a change alice rejects with a note is not saved, and is no longer waiting", async ({ page }) => {
         // Arrange
         await bobsApp.app.getByRole('button', { name: 'Change it' }).click();
-        await expect(bobsApp.app.getByText('Sent for approval.')).toBeVisible();
+        await expect(bobsApp.app.getByText('Sent for approval.').filter({ visible: true })).toBeVisible();
         const row = requestRow(page, dataset);
         await expect(async () => {
             await page.goto('/requests');

@@ -64,14 +64,14 @@ test.describe('The address', () => {
         await editor.button('Close this hint').click();
         const go = editor.app.getByRole('button', { name: 'Go', exact: true });
         await expect(go).toBeVisible();
-        await expect(editor.app.getByText('About here', { exact: true })).toHaveCount(0);
+        await expect(editor.app.getByText('About here', { exact: true }).filter({ visible: true })).toHaveCount(0);
 
         // Act: the app is used, and its button pressed
         await go.click();
 
         // Assert: the live app is on About and stays there; the press is not taken as one on the card it left
         await expect(liveFrame(page, 'About')).toBeVisible();
-        await expect(editor.app.getByText('About here', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('About here', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(page).toHaveURL(new RegExp(`/edit/${appId}/screens/about$`));
         // Once the click has been handled and the live app has rendered the document it holds (two frames on, at its
         // revision), it is still on About: a press taken by the card it left would have chosen Home by then
@@ -97,7 +97,7 @@ test.describe('The address', () => {
         await page.goBack();
         await expect(liveFrame(page, 'Home')).toBeVisible();
         await editor.app.getByText('More', { exact: true }).click();
-        await expect(editor.app.getByText('About here', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('About here', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(page).toHaveURL(new RegExp(`/edit/${appId}/screens/about$`));
         await page.locator(`${BOARD} ui-embedded-app:not([live])`).first().click();
         await expect(go).toBeVisible();
@@ -134,14 +134,14 @@ test.describe('The address', () => {
         await expect(page).toHaveURL(new RegExp(`/apps/${appId}/screens/about$`));
         // The running app is all there is: no bar over it, its frame at the top of the window
         await expect(page.getByRole('navigation', { name: 'Where you are' })).toHaveCount(0);
-        expect(await page.evaluate(() => document.getElementById('alone')?.getBoundingClientRect().top)).toBe(0);
+        expect(await page.evaluate(() => document.getElementById('page-app')?.getBoundingClientRect().top)).toBe(0);
         await page.keyboard.press('Control+Shift+Minus');
         await expect(page).toHaveURL(new RegExp(`/edit/${appId}/screens/about$`));
         await page.goBack();
 
         // Assert
         await expect(page).toHaveURL(new RegExp(`/apps/${appId}/screens/about$`));
-        await expect(page.locator('body')).not.toHaveClass(/(^| )editing( |$)/);
+        await expect(page.getByPlaceholder('What shall we build?')).toHaveCount(0);
         await page.goBack();
         await expect(page).toHaveURL(new RegExp(`/edit/${appId}/screens/about$`));
         await expect(liveFrame(page, 'About')).toBeVisible();

@@ -41,13 +41,13 @@ test.describe("An org's team defaults", () => {
         await orgPage.getByRole('textbox', { name: 'Email', exact: true }).fill(person.email);
         await orgPage.getByRole('combobox', { name: 'Role', exact: true }).last().selectOption({ label: 'Member' });
         await orgPage.getByRole('button', { name: 'Make the invite link' }).click();
-        await expect(orgPage.getByText(`The invite was emailed to ${person.email}.`, { exact: false })).toBeVisible();
+        await expect(orgPage.getByText(`The invite was emailed to ${person.email}.`, { exact: false }).filter({ visible: true })).toBeVisible();
         const memberHome = new HomePage(member);
         await memberHome.goto();
         await memberHome.openTab('Orgs');
         await memberHome.app.getByRole('button', { name: 'Join', exact: true }).click();
         await member.waitForURL(/\/settings\/orgs\/[0-9a-f-]+$/);
-        await expect(member.locator('#page-app').getByText('You are a member here.')).toBeVisible();
+        await expect(member.locator('#page-app').getByText('You are a member here.').filter({ visible: true })).toBeVisible();
         const appId = await makeOrgApp(page, orgId, `greet-${slug}`);
 
         // Act: alice opens the app to everyone in the org, and turns on Team defaults on the Share sheet. The switch reloads
@@ -58,7 +58,7 @@ test.describe("An org's team defaults", () => {
         await editor.goto(appId);
         await editor.button('Share').click();
         await editor.editor.getByRole('switch', { name: 'Everyone in the org may open and use it', exact: true }).click();
-        await expect(editor.editor.getByText('Everyone in the org may open and use it now.')).toBeVisible();
+        await expect(editor.editor.getByText('Everyone in the org may open and use it now.').filter({ visible: true })).toBeVisible();
         await editor.editor.getByRole('switch', { name: 'Edit the team defaults', exact: true }).click();
         await page.waitForURL(/\/edit\/[0-9a-f-]+\?defaults=1$/);
         await editor.ready();

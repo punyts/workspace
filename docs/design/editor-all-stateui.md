@@ -612,7 +612,20 @@ runs its tools:
      side's data. Left: the side's `act` still holds the secret it sent (clearing it would send the act again);
      `pageBrowser`'s kept values are shared by every page app of the origin; about 600 unused `views.*`,
      `inspect.*` and `shell.*` texts in statenet's `text.ts`; statenet-server's `editor.browser.test.ts` still
-     drives the removed shell and is rewritten in the full verification.
+     drives the removed shell; it was removed in the full verification (its cases are in the e2e specs).
+     The full verification fixed: every field raises `leave` when the focus leaves it (stateui-components
+     `field.ts`), and the Locale view saves a translation then, in the language it was typed in, never one in a
+     language being removed (`localeView.ts`, `locale.mjs`); a save refused as stale reads the app again and goes
+     once more on that read; a refused default shows the app's again; the address drops `?locale` once the board
+     goes back to the app's language (`editorAddress.ts`); logic runs on the writes a language switch makes, so
+     word computes follow it (stateui-app `dom/mount/logic.ts`); the board stays on the address's screen
+     (`boardView.ts`); the run page takes the screen its app shows first and keeps the address on the screen shown
+     (`run.mjs`); the Blocks cards wait for their icons; the logic forms keep a held choice and the side keeps a
+     typed name; the inspector reads its source again on each held revision (`editor.mjs`), and the Locale view
+     saves no row only drawn again from a read (`localeView.ts`); a Full-mode app's browser logic skips a synced
+     write at a `@transient` path (a button's `pressed`), which another window made or the authority held at connect,
+     so a page loaded again saves nothing twice (stateui-app `dom/mount/logic.ts`). The e2e specs read the page app
+     (`#page-app`, visible matches) and the side's `Saved` line.
    - 6s **The other pages' settings**: the views on the editor's canvas (Screens, Statenet, Theme, Components,
      Logic, Locale, the side) and Magnetic's other pages (home, orgs, connections and the rest, about 1,000 fields)
      name their data and split as the editor does.

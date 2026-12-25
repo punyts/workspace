@@ -25,13 +25,13 @@ test.describe('The editor', () => {
         const idea = editor.button(/^A reading list/);
         await expect(idea).toBeVisible();
         await idea.click();
-        await expect(editor.app.getByText(/^A reading list/)).toBeVisible({ timeout: 30_000 });
-        await expect(editor.editor.getByText('This app is blank')).toBeHidden();
+        await expect(editor.app.getByText(/^A reading list/).filter({ visible: true })).toBeVisible({ timeout: 30_000 });
+        await expect(editor.editor.getByText('This app is blank').filter({ visible: true })).toBeHidden();
     });
 
     test('the agent builds what is asked, and the chat shows the turn', async () => {
         await editor.ask('Hello from the suite');
-        await expect(editor.app.getByText('Hello from the suite')).toBeVisible();
+        await expect(editor.app.getByText('Hello from the suite').filter({ visible: true })).toBeVisible();
         await expect(editor.editor.getByRole('img', { name: 'You' })).toBeVisible();
         await expect(editor.editor.getByRole('img', { name: 'Agent' })).toBeVisible();
         await editor.button('Close the chat').click();
@@ -135,7 +135,7 @@ test.describe('The editor', () => {
         await expect(field).toHaveValue("Select me");
         await field.fill("Changed by hand");
         await field.press("Enter");
-        await expect(editor.app.getByText('Changed by hand')).toBeVisible();
+        await expect(editor.app.getByText('Changed by hand').filter({ visible: true })).toBeVisible();
         await editor.button('Close the inspector').click();
         await expect(editor.editor.getByRole('tab', { name: 'Properties' })).toBeHidden();
     });
@@ -146,10 +146,10 @@ test.describe('The editor', () => {
         await page.locator(BOARD).click({ position: { x: 5, y: 5 } });
         await page.keyboard.press('Control+Shift+Equal');
         await page.waitForURL(new RegExp(`/apps/${appId}/screens/[a-z][a-z0-9-]*$`));
-        await expect(page.locator('body')).not.toHaveClass(/(^| )editing( |$)/);
+        await expect(page.getByPlaceholder('What shall we build?')).toHaveCount(0);
         await page.keyboard.press('Control+Shift+Minus');
         await page.waitForURL(new RegExp(`/edit/${appId}/screens/[a-z][a-z0-9-]*$`));
-        await expect(page.locator('body')).toHaveClass(/(^| )editing( |$)/);
+        await expect(page.getByPlaceholder('What shall we build?')).toBeVisible();
     });
 
     test('a tip that reaches past its panel is shown whole, above the canvas', async ({ page }) => {
@@ -218,9 +218,9 @@ test.describe('The component library', () => {
         // The layers' tabs, apart from the groups' chips under them (a component category is also called Data)
         const layers = editor.blocks.locator('ui-segmented').first();
         for (const layer of ['Components', 'Screens', 'Themes', 'Data', 'Logic']) await expect(layers.getByRole('radio', { name: layer })).toBeVisible();
-        await expect(editor.blocks.getByText('Drag a component onto the app', { exact: false })).toBeVisible();
+        await expect(editor.blocks.getByText('Drag a component onto the app', { exact: false }).filter({ visible: true })).toBeVisible();
         await layers.getByRole('radio', { name: 'Screens' }).click();
-        await expect(editor.blocks.getByText('Press a block, then click where it goes', { exact: false })).toBeVisible();
+        await expect(editor.blocks.getByText('Press a block, then click where it goes', { exact: false }).filter({ visible: true })).toBeVisible();
         await layers.getByRole('radio', { name: 'Themes' }).click();
         // The theme presets, narrowed by the search (on a phone the grid shows a few cards at a time)
         await editor.librarySearch.fill('night');
@@ -241,7 +241,7 @@ test.describe('The component library', () => {
     test('a component pressed and then clicked in the app lands there', async ({ page }) => {
         await editor.ask('Place below');
         await editor.button('Close the chat').click();
-        await expect(editor.app.getByText('Place below')).toBeVisible();
+        await expect(editor.app.getByText('Place below').filter({ visible: true })).toBeVisible();
         const before = await editor.appButtons.count();
         await editor.openLibrary();
         await editor.librarySearch.fill('button');
@@ -295,7 +295,7 @@ test.describe('The component library', () => {
         test.skip((page.viewportSize()?.width ?? 1440) < 760, 'No drag on a phone');
         await editor.ask('Nothing added');
         await editor.button('Close the chat').click();
-        await expect(editor.app.getByText('Nothing added')).toBeVisible();
+        await expect(editor.app.getByText('Nothing added').filter({ visible: true })).toBeVisible();
         const before = await editor.appButtons.count();
         await editor.openLibrary();
         await editor.librarySearch.fill('button');
@@ -354,7 +354,7 @@ test.describe('Layout and placement', () => {
 
     test('a column made a grid of two lays its parts side by side', async ({ page }) => {
         await selectText(page, 'One', true);
-        await expect(editor.editor.getByRole('tabpanel').getByText('Layout', { exact: true })).toBeVisible();
+        await expect(editor.editor.getByRole('tabpanel').getByText('Layout', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(await shown(field('Lays out its parts as'))).toHaveValue('column');
         const [one, two] = [await boxOf('One'), await boxOf('Two')];
         expect(two.y).toBeGreaterThan(one.y);
@@ -373,7 +373,7 @@ test.describe('Layout and placement', () => {
         await number('Cols').press('Enter');
         await expect.poll(async () => Math.abs((await boxOf('Two')).y - (await boxOf('One')).y)).toBeLessThan(4);
         await selectText(page, 'One');
-        await expect(editor.editor.getByRole('tabpanel').getByText('Place in its parent')).toBeVisible();
+        await expect(editor.editor.getByRole('tabpanel').getByText('Place in its parent').filter({ visible: true })).toBeVisible();
         await (await shown(number('Span'))).fill('2');
         await page.keyboard.press('Enter');
         await expect.poll(async () => (await boxOf('Two')).y).toBeGreaterThan((await boxOf('One')).y + 4);

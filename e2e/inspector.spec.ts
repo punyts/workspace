@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { EditorPage, boxOf, expect, liveNode, seedDataApp, seedDataset, selectedInfo, signIn, test, uniqueName } from './fixtures.js';
+import { EditorPage, boxOf, expect, liveNode, seedDataApp, seedDataset, selectedInfo, signIn, test, uniqueName, editorRead } from './fixtures.js';
 
 /** A node of the app from the document the editor page's live app shows */
 async function nodeOf(page: Page, path: string): Promise<{ settings: Record<string, unknown>; children: string[] }> {
@@ -130,10 +130,10 @@ test.describe('The inspector', () => {
 
         // Act and Assert: a name with a space, then one another part has, are said in words and nothing is written
         await inspector().rename('first', 'opening line');
-        await expect(editor.editor.getByText('A name has letters, digits, - and _ and no spaces', { exact: true })).toBeVisible();
+        await expect(editor.editor.getByText('A name has letters, digits, - and _ and no spaces', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(named('first')).toBeVisible();
         await inspector().rename('first', 'home');
-        await expect(editor.editor.getByText('Another part is already named home', { exact: true })).toBeVisible();
+        await expect(editor.editor.getByText('Another part is already named home', { exact: true }).filter({ visible: true })).toBeVisible();
         expect((await settingsOf(page, one))['@id']).toBe('first');
 
         // A free name is written with the link that names the part, in one step
@@ -186,7 +186,7 @@ test.describe('The inspector', () => {
 
         // An emptied name is not written while something names the part, and the line says why
         await inspector().rename('opening', '');
-        await expect(editor.editor.getByText('This part is used in 1 places, so it keeps a name', { exact: true })).toBeVisible();
+        await expect(editor.editor.getByText('This part is used in 1 places, so it keeps a name', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(named('opening')).toBeVisible();
         expect((await settingsOf(page, one))['@id']).toBe('opening');
     });
@@ -200,13 +200,13 @@ test.describe('The inspector', () => {
 
         // Act: another writer changes the part; the page reads the new document and takes its revision
         await writeElsewhere(page, [{ op: 'set', path: `${one}._text`, value: 'Uno' }, { op: 'set', path: `${two}._text`, value: 'Dos' }]);
-        await expect(editor.app.getByText('Uno', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Uno', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Assert: the inspector shows the part as the app holds it, and the next change is written at once
         await expect(text).toHaveValue('Uno');
         await text.fill('Un');
         await text.press('Enter');
-        await expect(editor.app.getByText('Un', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Un', { exact: true }).filter({ visible: true })).toBeVisible();
         expect((await settingsOf(page, two))['_text']).toBe('Dos');
     });
 
@@ -224,7 +224,7 @@ test.describe('The inspector', () => {
 
         // Act: another window changes the part's text and its alignment, and Two; the page reads that revision
         await writeElsewhere(page, [{ op: 'set', path: `${one}._text`, value: 'Uno' }, { op: 'set', path: `${one}.align`, value: 'center' }, { op: 'set', path: `${two}._text`, value: 'Dos' }]);
-        await expect(editor.app.getByText('Dos', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Dos', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Assert: the field keeps the text typed and the focus, the other field shows the new revision
         await expect(panel().getByRole('combobox', { name: 'Align', exact: true })).toHaveValue('center');
@@ -238,7 +238,7 @@ test.describe('The inspector', () => {
 
         // Act and Assert: another change while typing, then the field left: it shows the app's value
         await writeElsewhere(page, [{ op: 'set', path: `${one}._text`, value: 'Una' }, { op: 'set', path: `${two}._text`, value: 'Dosa' }]);
-        await expect(editor.app.getByText('Dosa', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Dosa', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(text).toHaveValue('One more!');
         await text.blur();
         await expect(text).toHaveValue('Una');
@@ -264,10 +264,10 @@ test.describe('The inspector', () => {
         const text = panel().getByRole('textbox', { name: 'Text', exact: true });
         await text.fill('Uno');
         await text.press('Enter');
-        await expect(editor.app.getByText('Uno', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Uno', { exact: true }).filter({ visible: true })).toBeVisible();
         await text.blur();
         await editor.stepHistory('undo');
-        await expect(editor.app.getByText('One', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('One', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(named('second')).toBeVisible();
 
         // A rule that names the part: the unit is listed, and Rename says why it is off
@@ -280,7 +280,7 @@ test.describe('The inspector', () => {
         await select(page, 'One');
         await expect(named('second')).toBeVisible();
         await expect((await inspector().usedIn()).getByText('rules.showAgain', { exact: true }).filter({ visible: true })).toBeVisible();
-        await expect(panel().getByText('A rule names this part', { exact: true })).toBeVisible();
+        await expect(panel().getByText('A rule names this part', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(named('second')).toBeDisabled();
     });
 
@@ -347,10 +347,10 @@ test.describe('The inspector', () => {
 
         // The app on its own: the press shows the other screen
         await page.goto(`/apps/${editor.appId}`);
-        const app = page.locator('#alone');
+        const app = page.locator('#page-app ui-embedded-app[live]');
         await app.getByRole('button', { name: 'Go', exact: true }).click();
         await expect(page).toHaveURL(new RegExp(`/apps/${editor.appId}/screens/about$`));
-        await expect(app.getByText('About here', { exact: true })).toBeVisible();
+        await expect(app.getByText('About here', { exact: true }).filter({ visible: true })).toBeVisible();
     });
 
     test('actions are moved up, changed and removed, Undo brings one back, and one the sentences do not cover is a read-only line never rewritten', async ({ page }) => {
@@ -363,7 +363,7 @@ test.describe('The inspector', () => {
         await selectPart(page, editor.app.getByRole('button', { name: 'Go', exact: true }));
 
         // Assert: the set is one line in words of its command and target; the navigate is the sentence with its screen
-        await expect(panel().getByText('Does: set #first._text', { exact: true })).toBeVisible();
+        await expect(panel().getByText('Does: set #first._text', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(goTo(2)).toHaveValue('about');
         await expect(moveUp()).toHaveAccessibleName('Move action 2 of When pressed up');
         await expect(moveUp()).toHaveCount(1);
@@ -475,7 +475,7 @@ test.describe('The inspector', () => {
         if ((page.viewportSize()?.width ?? 1440) < 760) return;
         await selectIn(page, editor.app.getByText('Sign here', { exact: true }));
         await openTab('Events');
-        await expect(more.locator('option')).toHaveText(['…', 'changed', 'it changes', 'a field is wrong', 'valid']);
+        await expect(more.locator('option')).toHaveText(['…', 'changed', 'it changes', 'leave', 'a field is wrong', 'valid']);
     });
 
     test('the inspector names a part above its tabs; its Properties are sections from its own words to where it sits, and its Events list what it does, then the events it may add', async ({ page }) => {
@@ -525,7 +525,7 @@ test.describe('The inspector', () => {
         await goTo().selectOption({ label: 'Go to About' });
 
         // Assert: said in words; the choice waits for a screen again and nothing was written
-        await expect(editor.editor.getByText('That screen is no longer there', { exact: true })).toBeVisible();
+        await expect(editor.editor.getByText('That screen is no longer there', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(goTo()).toHaveValue('_unset');
         expect(await onOf(page, go)).toBeUndefined();
 
@@ -533,7 +533,7 @@ test.describe('The inspector', () => {
         await page.unroute(`**/edit/${editor.appId}/nodes`);
         await refuse('SUI-ROUTE-SCREEN', '$.screens.about.children.back.on.press');
         await goTo().selectOption({ label: 'Go to Home' });
-        await expect(editor.editor.getByText('Another part of the app goes to a screen that is not there: $.screens.about.children.back.on.press', { exact: true })).toBeVisible();
+        await expect(editor.editor.getByText('Another part of the app goes to a screen that is not there: $.screens.about.children.back.on.press', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Act and Assert: a link's Screen refused for its params is said, and the choice shows the screen it holds
         await page.unroute(`**/edit/${editor.appId}/nodes`);
@@ -541,7 +541,7 @@ test.describe('The inspector', () => {
         await select(page, 'More');
         await openSection('Settings');
         await choice('Screen').selectOption({ label: 'About' });
-        await expect(editor.editor.getByText('That screen needs values the editor cannot give yet', { exact: true })).toBeVisible();
+        await expect(editor.editor.getByText('That screen needs values the editor cannot give yet', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(choice('Screen')).toHaveValue('_unset');
         await page.unroute(`**/edit/${editor.appId}/nodes`);
     });
@@ -559,14 +559,14 @@ test.describe('The inspector', () => {
         // Act: Go to a screen › About, then the app is used and the button pressed
         await choice('Add…').selectOption({ label: 'Go to a screen' });
         await goTo().selectOption({ label: 'Go to About' });
-        await expect(editor.app.getByText('About here', { exact: true })).toHaveCount(0);
+        await expect(editor.app.getByText('About here', { exact: true }).filter({ visible: true })).toHaveCount(0);
         // The live app follows the write through its sync: the press is made once the document it rendered has it
         await rendered(page, '"command":"navigate","target":"about"');
         await useTheApp();
         await editor.app.getByRole('button', { name: 'Go', exact: true }).click();
 
         // Assert
-        await expect(editor.app.getByText('About here', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('About here', { exact: true }).filter({ visible: true })).toBeVisible();
     });
 
     /** Waits until the live app has rendered the document with this text in it, so a press in it is made with what was written */
@@ -742,7 +742,7 @@ test.describe('The inspector', () => {
         await rendered(page, '"target":"#secret.hidden","value":true');
         await useTheApp();
         await editor.app.getByRole('button', { name: 'Go', exact: true }).click();
-        await expect(editor.app.getByText('Secret', { exact: true })).toBeHidden();
+        await expect(editor.app.getByText('Secret', { exact: true }).filter({ visible: true })).toBeHidden();
 
         // Act and Assert: Show it writes it shown, and pressed in the app it shows the text again
         await selectPart(page, editor.app.getByRole('button', { name: 'Go', exact: true }));
@@ -751,7 +751,7 @@ test.describe('The inspector', () => {
         await rendered(page, '"target":"#secret.hidden","value":false');
         await useTheApp();
         await editor.app.getByRole('button', { name: 'Go', exact: true }).click();
-        await expect(editor.app.getByText('Secret', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Secret', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Act and Assert: Show it or hide it in turn is a toggle
         await selectPart(page, editor.app.getByRole('button', { name: 'Go', exact: true }));
@@ -764,9 +764,9 @@ test.describe('The inspector', () => {
         await editor.app.getByRole('button', { name: 'Go', exact: true }).click();
 
         // Assert
-        await expect(editor.app.getByText('Secret', { exact: true })).toBeHidden();
+        await expect(editor.app.getByText('Secret', { exact: true }).filter({ visible: true })).toBeHidden();
         await editor.app.getByRole('button', { name: 'Go', exact: true }).click();
-        await expect(editor.app.getByText('Secret', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Secret', { exact: true }).filter({ visible: true })).toBeVisible();
     });
 
     test('Tell a part to… lists the parts with commands in words, writes the command chosen, keeps it when another part has it, and the field is emptied when the app is used', async ({ page }) => {
@@ -818,7 +818,7 @@ test.describe('The inspector', () => {
 
         // Assert
         await expect(editor.app.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('');
-        await expect(editor.app.getByText('Saved', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Saved', { exact: true }).filter({ visible: true })).toBeVisible();
     });
 
     test('Tell a part to… offers the form around a button as The form around it, and a part linked to a switch is not set on its own change', async ({ page }) => {
@@ -867,10 +867,10 @@ test.describe('The inspector', () => {
         await choice('Field').selectOption({ label: 'Name › Value' });
 
         // Assert: the linked line says where the text reads from and that it is not translated; the app shows the name
-        await expect(panel().getByText('Text: Name › Value', { exact: true })).toBeVisible();
+        await expect(panel().getByText('Text: Name › Value', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(panel().getByText('A linked text is not translated', { exact: true }).filter({ visible: true })).toBeVisible();
         expect(await settingsOf(page, echo)).toEqual({ component: 'text', '<-_text': '#name.value' });
-        await expect(editor.app.getByText('Ada', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Ada', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Act: Unlink
         await panel().getByRole('button', { name: 'Unlink', exact: true }).click();
@@ -878,7 +878,7 @@ test.describe('The inspector', () => {
         // Assert: the text it had comes back, in its own field
         await expect(panel().getByRole('textbox', { name: 'Text', exact: true })).toHaveValue('Echo');
         expect(await settingsOf(page, echo)).toEqual({ component: 'text', _text: 'Echo' });
-        await expect(editor.app.getByText('Echo', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Echo', { exact: true }).filter({ visible: true })).toBeVisible();
     });
 
     test('Show data in… opens the link chooser with the focus on From, then Field, Escape closes it keeping the selection, Undo takes a link back, and a linked text follows the field', async ({ page }) => {
@@ -909,7 +909,7 @@ test.describe('The inspector', () => {
         await choice('From').selectOption({ label: 'Parts of this screen' });
         await expect(choice('Field')).toBeEnabled();
         await choice('Field').selectOption({ label: 'Name › Value' });
-        await expect(panel().getByText('Text: Name › Value', { exact: true })).toBeVisible();
+        await expect(panel().getByText('Text: Name › Value', { exact: true }).filter({ visible: true })).toBeVisible();
         await editor.stepHistory('undo');
         await expect(panel().getByRole('textbox', { name: 'Text', exact: true })).toHaveValue('Echo');
         expect(await settingsOf(page, echo)).toEqual({ component: 'text', _text: 'Echo' });
@@ -919,11 +919,11 @@ test.describe('The inspector', () => {
         await link();
         await choice('From').selectOption({ label: 'Parts of this screen' });
         await choice('Field').selectOption({ label: 'Name › Value' });
-        await expect(editor.app.getByText('Ada', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Ada', { exact: true }).filter({ visible: true })).toBeVisible();
         await editor.button('Use the app (V)').filter({ visible: true }).first().click();
         await expect.poll(() => editor.tool()).toBe('use');
         await editor.app.getByRole('textbox', { name: 'Name', exact: true }).fill('Grace');
-        await expect(editor.app.getByText('Grace', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Grace', { exact: true }).filter({ visible: true })).toBeVisible();
     });
 
     test("Undo of a link puts back the text's translations the link dropped", async ({ page }) => {
@@ -944,7 +944,7 @@ test.describe('The inspector', () => {
         await inspector().showDataIn('Text');
         await choice('From').selectOption({ label: 'Parts of this screen' });
         await choice('Field').selectOption({ label: 'Name › Value' });
-        await expect(panel().getByText('Text: Name › Value', { exact: true })).toBeVisible();
+        await expect(panel().getByText('Text: Name › Value', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect.poll(germanOf).toBeUndefined();
         await editor.stepHistory('undo');
 
@@ -962,7 +962,7 @@ test.describe('The inspector', () => {
         const parent = await withAbout(page, { more: { component: 'link', _text: 'More' } });
         const texts = (await Promise.all(['One', 'Two'].map((text) => pathOf(page, text)))).map((path) => ({ op: 'remove', path }));
         await writeElsewhere(page, texts);
-        await expect(editor.app.getByText('One', { exact: true })).toBeHidden();
+        await expect(editor.app.getByText('One', { exact: true }).filter({ visible: true })).toBeHidden();
         expect(parent).toContain('$.screens.home');
         await selectIn(page, editor.app.getByText('More', { exact: true }));
 
@@ -978,7 +978,7 @@ test.describe('The inspector', () => {
 
         // Act and Assert
         await panel().getByRole('button', { name: 'Open Statenet', exact: true }).filter({ visible: true }).first().click();
-        await expect(page.locator('body')).toHaveAttribute('data-view', 'statenet');
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe('statenet');
     });
 
     test("a list's Data section in an app without data says so, with Open Statenet, and its items are not among its properties", async ({ page }) => {
@@ -999,7 +999,7 @@ test.describe('The inspector', () => {
 
         // Act and Assert
         await panel().getByRole('button', { name: 'Open Statenet', exact: true }).filter({ visible: true }).first().click();
-        await expect(page.locator('body')).toHaveAttribute('data-view', 'statenet');
+        await expect.poll(() => editorRead(page, '$.work.canvas.view')).toBe('statenet');
     });
 
     test('a change after the app changed elsewhere is not written: the part is read again and the person is told in their words', async ({ page }) => {
@@ -1023,18 +1023,18 @@ test.describe('The inspector', () => {
 
         // Assert: said in words, nothing written; the field keeps what was typed while it has the focus, and once left
         // shows what the app holds
-        await expect(editor.editor.getByText('This changed somewhere else. It was read again; try once more.', { exact: true })).toBeVisible();
+        await expect(editor.editor.getByText('This changed somewhere else. It was read again; try once more.', { exact: true }).filter({ visible: true })).toBeVisible();
         await text.blur();
         await expect(text).toHaveValue('One');
-        await expect(editor.app.getByText('One', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('Deux', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('One', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('Deux', { exact: true }).filter({ visible: true })).toBeVisible();
         await page.unroute(`**/edit/${editor.appId}/nodes`);
 
         // Once more, and it is written
         await text.fill('Uno');
         await text.press('Enter');
-        await expect(editor.app.getByText('Uno', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('Deux', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Uno', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('Deux', { exact: true }).filter({ visible: true })).toBeVisible();
     });
 
     test("the Delete key removes the selected part from the app", async ({ page }) => {
@@ -1045,8 +1045,8 @@ test.describe('The inspector', () => {
         await page.keyboard.press('Delete');
 
         // Assert: gone, the other part kept, nothing selected
-        await expect(editor.app.getByText('One', { exact: true })).toHaveCount(0);
-        await expect(editor.app.getByText('Two', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('One', { exact: true }).filter({ visible: true })).toHaveCount(0);
+        await expect(editor.app.getByText('Two', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(panel().getByRole('textbox', { name: 'Text', exact: true })).toHaveCount(0);
     });
 
@@ -1058,11 +1058,11 @@ test.describe('The inspector', () => {
         await page.keyboard.press('Delete');
 
         // Assert
-        await expect(editor.app.getByText('Two', { exact: true })).toHaveCount(0);
+        await expect(editor.app.getByText('Two', { exact: true }).filter({ visible: true })).toHaveCount(0);
         await page.reload();
         await editor.ready();
-        await expect(editor.app.getByText('One', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('Two', { exact: true })).toHaveCount(0);
+        await expect(editor.app.getByText('One', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('Two', { exact: true }).filter({ visible: true })).toHaveCount(0);
     });
 
     test('Alt+Up moves the selected part before the one above it, and Alt+Down back', async ({ page }) => {
@@ -1086,7 +1086,7 @@ test.describe('The inspector', () => {
 
         // Assert
         await expect(panel().getByRole('textbox', { name: 'Text', exact: true })).toHaveCount(0);
-        await expect(panel().getByText('Press S, then click a part of the app to see its properties.')).toBeVisible();
+        await expect(panel().getByText('Press S, then click a part of the app to see its properties.').filter({ visible: true })).toBeVisible();
     });
 
     test('a part of the screen just left is let go of, and the inspector says how to select', async ({ page }) => {
@@ -1099,13 +1099,13 @@ test.describe('The inspector', () => {
         await editor.button('Use the app (V)').filter({ visible: true }).first().click();
         await expect.poll(() => editor.tool()).toBe('use');
         await editor.app.getByRole('button', { name: 'Go', exact: true }).click();
-        await expect(editor.app.getByText('About here', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('About here', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Assert: back on the Select tool, nothing of the home screen is selected any more
         await editor.button('Select a part of the app (S)').filter({ visible: true }).first().click();
         await expect.poll(() => editor.tool()).toBe('select');
         await expect(panel().getByRole('textbox', { name: 'Text', exact: true })).toHaveCount(0);
-        await expect(panel().getByText('Press S, then click a part of the app to see its properties.')).toBeVisible();
+        await expect(panel().getByText('Press S, then click a part of the app to see its properties.').filter({ visible: true })).toBeVisible();
     });
 
     test('three Ctrl+Zs take three changes back, and Ctrl+Shift+Z makes them again', async ({ page }) => {
@@ -1211,8 +1211,8 @@ test.describe("The inspector's Data section", () => {
         await toggle('origin').click();
 
         // Assert: the column shows in the app, with a title made from its field
-        await expect(editor.app.getByText('Origin', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('China', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Origin', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('China', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Act: retitled
         const title = columnTitle('origin');
@@ -1220,14 +1220,14 @@ test.describe("The inspector's Data section", () => {
         await title.fill('Grown in');
 
         // Assert
-        await expect(editor.app.getByText('Grown in', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Grown in', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Act: name turned off
         await toggle('name').click();
 
         // Assert: its column is gone (the app's heading still shows Tea), and the other kept
-        await expect(editor.app.getByText('Coffee', { exact: true })).toHaveCount(0);
-        await expect(editor.app.getByText('Grown in', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Coffee', { exact: true }).filter({ visible: true })).toHaveCount(0);
+        await expect(editor.app.getByText('Grown in', { exact: true }).filter({ visible: true })).toBeVisible();
     });
 
     test("a list's row made of parts is kept, and Edit the row selects it as the Row, which cannot be deleted", async ({ page }) => {
@@ -1239,7 +1239,7 @@ test.describe("The inspector's Data section", () => {
 
         // Assert: a click on a row selects the list; its row is not one text, so it is never replaced
         await expect(choice('Shows').locator('option:checked')).toHaveText(dataset);
-        await expect(panel().getByText('A row made of parts', { exact: true })).toBeVisible();
+        await expect(panel().getByText('A row made of parts', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(choice('Each row shows')).toHaveCount(0);
 
         // Act
@@ -1248,7 +1248,7 @@ test.describe("The inspector's Data section", () => {
         // Assert: the row template is the selection, below the list in the breadcrumb, its Title read from the row
         await expect(crumbs().last()).toHaveText('shelf');
         await inspector().openTab('Properties');
-        await expect(panel().getByText('Title: This row › name', { exact: true })).toBeVisible();
+        await expect(panel().getByText('Title: This row › name', { exact: true }).filter({ visible: true })).toBeVisible();
     });
 
     test("a row and a column that show a field the dataset lacks are said; Edit the row selects the row, the column's switch turns it off, and Undo puts it back where it was", async ({ page }) => {
@@ -1263,7 +1263,7 @@ test.describe("The inspector's Data section", () => {
         await selectIn(page, editor.app.getByText('Price', { exact: true }));
 
         // Assert: the column is said, with its switch on and no title field
-        await expect(panel().getByText(`${dataset} has no field price`, { exact: true })).toBeVisible();
+        await expect(panel().getByText(`${dataset} has no field price`, { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(toggle('price')).toBeChecked();
         await expect(columnTitle('price')).toHaveCount(0);
         await expect(columnTitle('name')).toHaveValue('Name');
@@ -1272,22 +1272,22 @@ test.describe("The inspector's Data section", () => {
         await toggle('price').click();
 
         // Assert
-        await expect(editor.app.getByText('Price', { exact: true })).toHaveCount(0);
-        await expect(panel().getByText(`${dataset} has no field price`, { exact: true })).toHaveCount(0);
+        await expect(editor.app.getByText('Price', { exact: true }).filter({ visible: true })).toHaveCount(0);
+        await expect(panel().getByText(`${dataset} has no field price`, { exact: true }).filter({ visible: true })).toHaveCount(0);
         await expect.poll(async () => Object.keys((await settingsOf(page, prices))['columns'] as object)).toEqual(['name']);
 
         // Act: Undo
         await editor.stepHistory('undo');
 
         // Assert: the column is first again, as it was
-        await expect(editor.app.getByText('Price', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Price', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect.poll(async () => Object.keys((await settingsOf(page, prices))['columns'] as object)).toEqual(['price', 'name']);
 
         // Act: the list selected (its rows show nothing, so by the list itself)
         await selectIn(page, editor.app.locator('ui-list'));
 
         // Assert: the one-text row is said, and Each row shows offers the fields the menu has
-        await expect(panel().getByText(`This row shows fields ${dataset} does not have`, { exact: true })).toBeVisible();
+        await expect(panel().getByText(`This row shows fields ${dataset} does not have`, { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(choice('Each row shows').locator('option:checked')).toHaveText('price');
 
         // Act
@@ -1308,8 +1308,8 @@ test.describe("The inspector's Data section", () => {
         await toggle('origin').click();
 
         // Assert: both are written, and the title field keeps what was typed
-        await expect(editor.app.getByText('China', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('Drink', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('China', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('Drink', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(title).toHaveValue('Drink');
 
         // Act: typed, then the table selected again straight away
@@ -1317,7 +1317,7 @@ test.describe("The inspector's Data section", () => {
         await selectIn(page, editor.app.getByText('China', { exact: true }));
 
         // Assert
-        await expect(editor.app.getByText('Beverage', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('Beverage', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(title).toHaveValue('Beverage');
     });
 
@@ -1371,11 +1371,11 @@ test.describe("The inspector's Data section", () => {
         await choice('Field').selectOption({ label: `Count of ${dataset}` });
 
         // Assert: the line says what the text shows; the part is named and a rule sets its text, at start and on each change of the menu, which the app shows
-        await expect(panel().getByText(`Text: Count of ${dataset}`, { exact: true })).toBeVisible();
+        await expect(panel().getByText(`Text: Count of ${dataset}`, { exact: true }).filter({ visible: true })).toBeVisible();
         expect(await settingsOf(page, '$.screens.home.children.tally')).toEqual({ component: 'text', _text: 'Tally', '@id': 'tally' });
         const logic = (await (await page.request.get(`/edit/${editor.appId}/views/logic`)).json()) as { units: { group: string; name: string; value: unknown }[] };
         expect(logic.units.find((unit) => unit.name === 'tallyText')?.value).toEqual({ when: { path: '$.data.menu' }, onLoad: true, do: [{ command: 'set', target: '#tally._text', value: '{{ string(size($.data.menu)) }}' }] });
-        await expect(editor.app.getByText('2', { exact: true })).toBeVisible();
+        await expect(editor.app.getByText('2', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Act: Change, An expression…, typed and shown
         await panel().getByRole('button', { name: 'Change', exact: true }).click();
@@ -1410,12 +1410,12 @@ test.describe("The inspector's Data section", () => {
         await panel().getByRole('button', { name: 'Show this', exact: true }).click();
 
         // Assert: the same rule rewritten, read back as the expression, and the app shows its value
-        await expect(panel().getByText('Text: the expression size($.data.menu) * 10', { exact: true })).toBeVisible();
-        await expect(editor.app.getByText('20', { exact: true })).toBeVisible();
+        await expect(panel().getByText('Text: the expression size($.data.menu) * 10', { exact: true }).filter({ visible: true })).toBeVisible();
+        await expect(editor.app.getByText('20', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Act: Remove asks first, naming the rule; then Remove again removes it
         await panel().getByRole('button', { name: 'Remove', exact: true }).click();
-        await expect(panel().getByText('Delete the rule tallyText?', { exact: true })).toBeVisible();
+        await expect(panel().getByText('Delete the rule tallyText?', { exact: true }).filter({ visible: true })).toBeVisible();
         await expect(panel().getByRole('button', { name: 'Keep', exact: true })).toBeVisible();
         await panel().getByRole('button', { name: 'Remove', exact: true }).click();
 

@@ -13,7 +13,8 @@ test.describe('The admin pages', () => {
     });
 
     test('an admin reads feedback sent from the editor, marks it done, and gives a person agent use', async ({ context, home, page }, info) => {
-        // Arrange: erin is an admin, and sends a bug from an editor
+        // Arrange: bob has an account (People lists him); erin is an admin, and sends a bug from an editor
+        await signIn(context, 'bob');
         await signIn(context, 'erin');
         await verifyEmail('erin', 'admin@example.test');
         await home.goto();
@@ -24,7 +25,7 @@ test.describe('The admin pages', () => {
         await box.fill(text);
         await box.blur();
         await editor.button('Send feedback').click();
-        await expect(editor.editor.getByText('Thank you. It was sent.')).toBeVisible();
+        await expect(editor.editor.getByText('Thank you. It was sent.').filter({ visible: true })).toBeVisible();
 
         // Act: from Your apps to Admin
         await home.goto();
@@ -34,12 +35,12 @@ test.describe('The admin pages', () => {
         // Assert: the overview, then the feedback on its tab
         const admin = page.locator('#page-app');
         await expect(admin.getByRole('heading', { name: 'Magnetic admin' })).toBeVisible();
-        await expect(admin.getByText('Open feedback')).toBeVisible();
+        await expect(admin.getByText('Open feedback').filter({ visible: true })).toBeVisible();
         await admin.getByRole('tab', { name: 'Feedback' }).click();
         const item = admin.getByRole('listitem').filter({ hasText: text });
         await expect(item).toContainText('Bug');
         await item.getByRole('button', { name: 'Done' }).click();
-        await expect(admin.getByText('Marked done.')).toBeVisible();
+        await expect(admin.getByText('Marked done.').filter({ visible: true })).toBeVisible();
         await expect(admin.getByText(text)).toBeHidden();
         await admin.getByRole('radio', { name: 'All', exact: true }).click();
         await expect(admin.getByRole('listitem').filter({ hasText: text }).getByRole('button', { name: 'Reopen' })).toBeVisible();
@@ -50,6 +51,6 @@ test.describe('The admin pages', () => {
         await admin.getByRole('textbox', { name: 'Dollars' }).fill('3');
         await admin.getByRole('textbox', { name: 'Why' }).fill('Beta tester');
         await admin.getByRole('button', { name: 'Give', exact: true }).click();
-        await expect(admin.getByText('Gave bob $3.00 of agent use.')).toBeVisible();
+        await expect(admin.getByText('Gave bob $3.00 of agent use.').filter({ visible: true })).toBeVisible();
     });
 });

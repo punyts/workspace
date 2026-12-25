@@ -27,7 +27,7 @@ test.describe('Your apps, the profile and the apps', () => {
         const third = await browser.newContext({ baseURL: test.info().project.use.baseURL });
         const again = await third.newPage();
         expect((await again.goto(link as string))?.status()).toBe(404);
-        await expect(new SignInPage(again).app.getByText('This sign-in link has been used or has expired.', { exact: false })).toBeVisible();
+        await expect(new SignInPage(again).app.getByText('This sign-in link has been used or has expired.', { exact: false }).filter({ visible: true })).toBeVisible();
         await other.close();
         await third.close();
     });
@@ -77,8 +77,8 @@ test.describe('Your apps, the profile and the apps', () => {
         const home = new HomePage(page);
         await home.goto();
         await home.openTab('Usage');
-        await expect(home.app.getByText('You have used $0.00 of $5.00.')).toBeVisible();
-        await expect(home.app.getByText('Today: $0.00')).toBeVisible();
+        await expect(home.app.getByText('You have used $0.00 of $5.00.').filter({ visible: true })).toBeVisible();
+        await expect(home.app.getByText('Today: $0.00').filter({ visible: true })).toBeVisible();
         await expect(home.app.getByRole('progressbar', { name: 'Agent use' })).toBeVisible();
     });
 
@@ -145,7 +145,7 @@ test.describe('Your apps, the profile and the apps', () => {
 
         // Assert: an editor whose live app is itself an editor, with its own request box
         await page.waitForURL(/\/edit\/[0-9a-f-]+$/);
-        const live = page.locator('#editor .stateui-panel[role="region"][aria-label="The screens of the app"] ui-embedded-app[live]');
+        const live = page.locator('#page-app .stateui-panel[role="region"][aria-label="The screens of the app"] ui-embedded-app[live]');
         await expect(live.getByPlaceholder('What shall we build?')).toBeVisible({ timeout: 30_000 });
     });
 });

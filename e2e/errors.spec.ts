@@ -13,7 +13,7 @@ async function contextOf(browser: Browser, user?: string): Promise<BrowserContex
 async function useLink(editor: EditorPage): Promise<string> {
     await editor.button('Share').click();
     await editor.button('Make link').click();
-    await expect(editor.editor.getByText('Link made. Copy it and send it.')).toBeVisible();
+    await expect(editor.editor.getByText('Link made. Copy it and send it.').filter({ visible: true })).toBeVisible();
     const note = editor.editor.getByText(/\/s\/[A-Za-z0-9_-]+/).first();
     const url = /(https?:\/\/\S+\/s\/[A-Za-z0-9_-]+)/.exec((await note.textContent()) ?? '')?.[1];
     expect(url, 'the link in the Share panel').toBeDefined();
@@ -119,14 +119,14 @@ test.describe('Ways in, and ways refused', () => {
 
         // Assert
         await page.waitForURL(/\/signin\/sso\?email=/);
-        await expect(signInPage.app.getByText('If an account uses someone@nowhere.example, we sent it a link to sign in.', { exact: false })).toBeVisible();
+        await expect(signInPage.app.getByText('If an account uses someone@nowhere.example, we sent it a link to sign in.', { exact: false }).filter({ visible: true })).toBeVisible();
         await expect(signInPage.button('Sign in as bob')).toBeVisible();
     });
 
     test('a sign-in link that was never made says it has been used or has expired', async ({ page, signInPage }) => {
         const answer = await page.goto(`/signin/link/${'A'.repeat(43)}`);
         expect(answer?.status()).toBe(404);
-        await expect(signInPage.app.getByText('This sign-in link has been used or has expired. Make a new one on the device where you are signed in.')).toBeVisible();
+        await expect(signInPage.app.getByText('This sign-in link has been used or has expired. Make a new one on the device where you are signed in.').filter({ visible: true })).toBeVisible();
     });
 
     test('a share link that does not exist says so, and leads back to Your apps', async ({ context, home, page }) => {
@@ -139,8 +139,8 @@ test.describe('Ways in, and ways refused', () => {
         // Assert
         expect(answer?.status()).toBe(404);
         const linkPage = page.locator('#page-app');
-        await expect(linkPage.getByText('Link not found')).toBeVisible();
-        await expect(linkPage.getByText('This link does not work. Ask the person who sent it for a new one.')).toBeVisible();
+        await expect(linkPage.getByText('Link not found').filter({ visible: true })).toBeVisible();
+        await expect(linkPage.getByText('This link does not work. Ask the person who sent it for a new one.').filter({ visible: true })).toBeVisible();
         await linkPage.getByRole('button', { name: 'Your apps' }).click();
         await page.waitForURL((url) => url.pathname === '/');
         await expect(home.tab('Apps')).toBeVisible();
@@ -163,7 +163,7 @@ test.describe('Ways in, and ways refused', () => {
 
         // Assert: bob is in the app, not its editor
         await visitor.waitForURL(new RegExp(`/apps/${editor.appId}$`));
-        await expect(new AppPage(visitor).app.getByText('Through sign-in')).toBeVisible();
+        await expect(new AppPage(visitor).app.getByText('Through sign-in').filter({ visible: true })).toBeVisible();
         await stranger.close();
 
         // Act and Assert: alice's own link takes her to her editor
@@ -182,7 +182,7 @@ test.describe('Ways in, and ways refused', () => {
         const bob = await contextOf(browser, 'bob');
         const other = await bob.newPage();
         await other.goto(url);
-        await expect(new AppPage(other).app.getByText('Use only')).toBeVisible();
+        await expect(new AppPage(other).app.getByText('Use only').filter({ visible: true })).toBeVisible();
 
         // Act
         const opened = await other.goto(`/edit/${editor.appId}`);

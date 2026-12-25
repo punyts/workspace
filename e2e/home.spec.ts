@@ -12,7 +12,7 @@ test.describe('Your apps', () => {
         await home.openTab('Profile');
         for (const name of ['Sign out', 'Edit the editor', 'Reset the editor']) await expect(home.app.getByRole('button', { name })).toBeVisible();
         await home.openTab('Usage');
-        await expect(home.app.getByText(/You have used \$\d+\.\d\d/)).toBeVisible();
+        await expect(home.app.getByText(/You have used \$\d+\.\d\d/).filter({ visible: true })).toBeVisible();
     });
 
     test('keeps the tab last shown', async ({ home, page }) => {
@@ -31,7 +31,7 @@ test.describe('Your apps', () => {
     test('making an app opens its editor on a blank app, and its card is on Your apps', async ({ home, page }, info) => {
         const name = uniqueName(info, 'made');
         const editor = await home.makeApp(name);
-        await expect(editor.editor.getByText('This app is blank')).toBeVisible();
+        await expect(editor.editor.getByText('This app is blank').filter({ visible: true })).toBeVisible();
         const appId = editor.appId;
         await home.goto();
         await expect(home.card(name)).toBeVisible();

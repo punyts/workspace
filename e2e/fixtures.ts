@@ -8,16 +8,16 @@ import type { BrowserContext, FrameLocator, Locator, Page, TestInfo } from '@pla
  *   Requests): the seed app in `#page-app`; Your apps shows a missing name as a caption under the name field and a
  *   refusal in its error alert (`notice(text)`). A settings page says what a change did in a success alert
  *   (`ui-alert`, role status) and why it was refused in a danger alert (role alert);
- * - the editor: `#editor` (Magnetic's editor, an app of its own). Its canvas pages lie under its panels: the screens
+ * - the editor: `#page-app` (Magnetic's editor, the page app of /edit). Its canvas pages lie under its panels: the screens
  *   board (`BOARD`), where the person's app runs too (the live screen is `ui-embedded-app[live]`, the one app
  *   mounted; the other cards show their screens' names), and Statenet, Theme and Logic (`canvasPage`).
  * An app another person shared is the one page left in a frame from the runtime origin (`AppPage`).
  */
 
 /** One of the editor's canvas pages, by its title: the page's region inside its embeddedApp on the editor's stage */
-export const canvasPage = (page: Page, title: string): Locator => page.locator(`#editor .stateui-panel[role="region"][aria-label="${title}"]`);
+export const canvasPage = (page: Page, title: string): Locator => page.locator(`#page-app .stateui-panel[role="region"][aria-label="${title}"]`);
 /** The screens board: the editor's canvas page that holds a card for each screen of the app */
-export const BOARD = '#editor .stateui-panel[role="region"][aria-label="The screens of the app"]';
+export const BOARD = '#page-app .stateui-panel[role="region"][aria-label="The screens of the app"]';
 
 const CONTROL = `http://127.0.0.1:${Number(process.env['E2E_PORT'] ?? 4390) + 2}`;
 
@@ -37,6 +37,18 @@ export async function liveNode(page: Page, path: string): Promise<{ settings: Re
         const { children, ...settings } = found;
         return { settings, children: Object.keys(record(children) ?? {}) };
     }, path);
+}
+
+/**
+ * Answers the question a page asks before it removes something, its dialog by title: checks the question when one is
+ * given, then presses the button named in the dialog's footer (its close button may share the name)
+ */
+export async function answer(page: Page, title: string, button: string, question?: string): Promise<void> {
+    const dialog = page.getByRole('dialog', { name: title, exact: true }).filter({ visible: true });
+    await expect(dialog).toBeVisible();
+    if (question !== undefined) await expect(dialog.getByText(question, { exact: true })).toBeVisible();
+    await dialog.getByRole('button', { name: button, exact: true }).last().click();
+    await expect(dialog).toHaveCount(0);
 }
 
 /** A value of the editor's state, the page's app: its `$.data` of the editor's models */
@@ -294,7 +306,7 @@ export class EditorPage {
     /** The person's app on the board: the live screen's card, the app mounted in the page */
     readonly app: Locator;
     constructor(readonly page: Page) {
-        this.editor = page.locator('#editor');
+        this.editor = page.locator('#page-app');
         this.app = page.locator(`${BOARD} ui-embedded-app[live]`);
     }
     get appId(): string {
@@ -427,9 +439,9 @@ export class EditorPage {
         await this.button('Select a part of the app (S)').filter({ visible: true }).first().click();
         await expect.poll(async () => (await this.app.boundingBox())?.x ?? 0).toBeGreaterThanOrEqual(right - 1);
     }
-    /** The live app's own buttons: not the Select tool's hit areas over its parts, which are named by their paths */
+    /** The live app's own buttons: not the Select tool's hit areas over its parts, which are named by their paths, nor the handles of the layout's drawing over the part chosen */
     get appButtons(): Locator {
-        return this.app.getByRole('button', { name: /^(?!\$\.)/ });
+        return this.app.getByRole('button', { name: /^(?!\$\.)/ }).and(this.app.locator(':not(ui-drawing *)'));
     }
     /** The component of the part the inspector is on, read from the page; null with nothing selected, or when the page navigated as it was read (a poll asks again) */
     selectedComponent(): Promise<string | null> {
