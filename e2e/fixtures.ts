@@ -21,7 +21,6 @@ export const BOARD = '#editor .stateui-panel[role="region"][aria-label="The scre
 
 const CONTROL = `http://127.0.0.1:${Number(process.env['E2E_PORT'] ?? 4390) + 2}`;
 
-/** A name no other test, or the other project's run of this one, uses */
 /**
  * A node of the app in the document the editor page's live app shows (`stateuiHost.snapshot`): its own settings and its
  * children's keys; undefined while the document lacks it
@@ -51,6 +50,7 @@ export async function selectedInfo(page: Page): Promise<{ path: string; settings
     return typeof selected === 'string' && selected !== '' && info && info.path === selected ? (info as never) : null;
 }
 
+/** A name no other test, or the other project's run of this one, uses */
 export function uniqueName(info: TestInfo, stem: string): string {
     return `${stem}-${info.project.name}-${Date.now().toString(36)}`;
 }

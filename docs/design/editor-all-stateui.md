@@ -579,17 +579,21 @@ runs its tools:
      from the fact by a rule. The logic's working values (effect requests and answers, held writes, pending keys)
      move to a logic state branch beside `$.data`, which machines, rules and effects read and write and which no
      model or dataset describes (owner, 2026-12-24, choosing it over keeping them in `$.data` or on holder nodes).
-     StateUI gains the branch: its path, the logic's targets, validation and the instance's sync.
+     StateUI gains the branch: its path, the logic's targets and validation; it is never synced as data.
      As built: the branch is `$.work`, declared as `logic.work` (each working value by name, with the value it
      starts with; `ui_logic_write` sets one as `work.<name>`). The engine writes each at start where the state has
-     none; both sides of a Full-mode app hold them, and the host syncs `$.work` as it does `$.data`. The editor's
+     none; both sides of a Full-mode app hold them, each its own: the host never syncs `$.work`. The editor's
      sources still write every field as `e('field')`; `pageSpec` splits the page by the data it names
      (`EDITOR_DATA`: the app's id, name, workspace, board address, language and editor id, its notice and whether
      it is blank, the team's defaults, the themes app, the chat's models and the person's personas). A field a node
      shows whole becomes that node's own property, each node that showed it holding a copy: a link reaches only what
      a component writes, so the others follow the first by a rule, and the first follows them when the property is
      one the person changes. Any other field is a working value, `$.work.<namespace>.<field>`, and a node that
-     showed part of one is set from it by a rule. No notice and no personas are rules over the facts; `notBlank`
+     showed part of one is set from it by a rule. A field an embedded view binds (`inputs`, `outputs`) is always a
+     working value, since a binding reaches only a path: a node that showed it whole follows it, and it follows the
+     node when the property is one the person changes (`bindingsOf` takes `$.work` on the editor's side). The
+     split rewrites every string of the page (the app node, the screens, the logic) but never a key, and refuses an
+     `@id` that is also another node's id or key. No notice and no personas are rules over the facts; `notBlank`
      is gone. Of the 21 namespaces, five models remain, and `EDITOR_INPUTS` names only data. The embedded views'
      own `$.data` paths (Screens, Statenet, Theme, Components, Logic, Locale, the side) are 6s.
      Files: stateui-app `src/core/logic/{types,read,engine,side}.ts`, `blueprint/read.ts`, `errors/catalog.ts`
@@ -599,6 +603,16 @@ runs its tools:
      `scripts/system/editor/split.mjs`, `common.mjs` and `editor.mjs` (test `systemSeed.test.ts`);
      statenet-server `agentRoutes`, `inspectRoutes` and `statenet` tests; e2e `fixtures.ts` and
      `screens.spec.ts`.
+     The stage 6 review fixed: the split missing the app node and the bindings; browser effects without `runs`
+     going to the server, and a frame runtime getting the window's adapters (stateui-app `side.ts`,
+     `createRuntime.ts`, `requests.ts`); an embedded app writing its outputs before its inputs, which reset the
+     views' revision, and deletions and a new `outputs` not crossing (stateui-components `embedded-app`); a panel's
+     `measure` reading the light DOM (`panel`); a translation change refused part way leaving the page behind
+     (statenet `viewRoutes.ts`); the run page's zoom key firing once; a connection's typed secret kept in the
+     side's data. Left: the side's `act` still holds the secret it sent (clearing it would send the act again);
+     `pageBrowser`'s kept values are shared by every page app of the origin; about 600 unused `views.*`,
+     `inspect.*` and `shell.*` texts in statenet's `text.ts`; statenet-server's `editor.browser.test.ts` still
+     drives the removed shell and is rewritten in the full verification.
    - 6s **The other pages' settings**: the views on the editor's canvas (Screens, Statenet, Theme, Components,
      Logic, Locale, the side) and Magnetic's other pages (home, orgs, connections and the rest, about 1,000 fields)
      name their data and split as the editor does.
