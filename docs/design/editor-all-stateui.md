@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a to 6r built; the other Magnetic pages' settings (6s) designed.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6s built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -11,13 +11,13 @@ then "write it up and build it".
 
 ## Where it stands
 
-The editor page (`/edit/<id>`) loads StateUI's page bundle and host, then about 9,200 lines of hand-written script
-from the edge (`statenet/src/edge/http`): `shell.ts` (1,450 lines of script), `inspect.ts` (3,600), `views.ts`
-(2,600), `screens.ts` (870), `code.ts` (250), `browser/editorReads.ts` (170) and `settingsScript.ts`. The pages they
-drive are already StateUI (the editor, the side panel, the screens board, Statenet, Theme, Logic, Locale, all from
-Magnetic's seed), and none of them holds logic: the scripts read and write the pages' state through hearing tables
-and own maps (`raised.ts`, `pages/own.ts`), fetch the edge's routes, measure the live app with `host.inspect`, and
-draw the x-ray layers, the Boxes layer and the inspector's overlays as raw DOM over the board.
+When this was asked for, the editor page (`/edit/<id>`) loaded StateUI's page bundle and host, then about 9,200 lines
+of hand-written script from the edge (`shell.ts`, `inspect.ts`, `views.ts`, `screens.ts`, `code.ts`,
+`browser/editorReads.ts`), which read and wrote the pages' state, fetched the edge's routes and drew the x-ray layers,
+the Boxes layer and the inspector's overlays as raw DOM. That script is gone: the editor and the views on its canvas are
+Magnetic's seed pages, and what they do is their logic. The edge ships the page bundle, the host and the boot, and one
+script of its own: `settingsScript.ts` (`/assets/settings.js`, about 65 lines), the person's settings stream on the
+pages of a signed-in person (`person-settings.md`). Every Magnetic page keeps only data in `$.data` (6r, 6s).
 
 ## The rule
 
@@ -595,7 +595,7 @@ runs its tools:
      split rewrites every string of the page (the app node, the screens, the logic) but never a key, and refuses an
      `@id` that is also another node's id or key. No notice and no personas are rules over the facts; `notBlank`
      is gone. Of the 21 namespaces, five models remain, and `EDITOR_INPUTS` names only data. The embedded views'
-     own `$.data` paths (Screens, Statenet, Theme, Components, Logic, Locale, the side) are 6s.
+     own `$.data` paths (Screens, Statenet, Theme, Components, Logic, Locale, the side) are split in 6s.
      Files: stateui-app `src/core/logic/{types,read,engine,side}.ts`, `blueprint/read.ts`, `errors/catalog.ts`
      (`SUI-LOGIC-PATH`), `dom/mount/{mountApp,types}.ts` (tests `logic.test.ts`, `runs.test.ts`); statenet
      `src/stateui/application/use-cases/WriteLogic.ts`, `infrastructure/mcp/{logicTools,guide}.ts`,
@@ -629,6 +629,32 @@ runs its tools:
    - 6s **The other pages' settings**: the views on the editor's canvas (Screens, Statenet, Theme, Components,
      Logic, Locale, the side) and Magnetic's other pages (home, orgs, connections and the rest, about 1,000 fields)
      name their data and split as the editor does.
+     As built: a page's data is what the edge writes into it (`magnetic/scripts/system/pageData.mjs`): the fields of
+     its own record that statenet's page writers fill (`homeData`, `AdminApp`, `OrgApp`, `startEdge`'s run page, …)
+     and, whole, each namespace that is a list of records. `splitPage` (`editor/split.mjs`) applies `splitState` to a
+     built page (its home, screens, logic, sample and the state writes of its `views`), and `SYSTEM_PAGES` splits each
+     page that names its data. The canvas views name none: the fields the editor binds into them are working values
+     of their logic (`splitState`'s `bound`), and `editor/pages.mjs` keys the editor's `inputs` and `outputs` by where
+     each field went. A namespace the logic names whole (the side's `sideShow` writes `part`, `form` and the rest whole)
+     stays one working value, `$.work.<ns>`. Fifteen view models and their bindings are gone; of the other pages, 133 fields left `$.data`.
+     Settings the edge writes as facts (`no*`, `has*` flags, a page's `tab`) stay data for now; making them rules over
+     facts, as the editor's `FACT_LOGIC` does, is a later change. Which properties a component writes comes from the
+     catalog (`writtenOn`, `written`, `exposed`), and a node that shows part of a working value its component writes
+     sets it back by a `heard_` rule, so a panned viewport (`x`, `y`, `zoom`, now all `writtenOn: change`) reaches the
+     view the editor keeps. StateUI gains what the views need: an embedded app's bindings take `$.work` on either side
+     and follow both branches of the app inside (stateui-components `shared/embed/bindings.ts`,
+     `embedded-app.controller.ts`); a runtime's `write` and `change` messages take `$.work`, which a host never syncs
+     (stateui-app `runtime/validate.ts`); a write below a branch the app holds none of yet is written with its parents
+     (`core/state/setWithParents.ts`, used by `runtime/createRuntime.ts` and `dom/embed/answer.ts`); and the logic's
+     start fills each value an object of working values lacks (`core/logic/engine.ts`). A row's typed value stays in its
+     list's own items, which no rule hears, so the rules that act on it read the list there: the Locale grid
+     (`#localeRows.records`), the side's lists (`#sdRecord`, `#sdRecords`, `#sdFields`, `#sdUnitLines`), the Logic
+     board (`#lgLanes`, read back by `rules.moved` when a card's button moves it) and the Components view's try
+     settings (`#ctSettings`, by `rules.trialTyped`). The Locale view's rules read the typed translations there too, and a refused default language is set back from the
+     read in the same rule, since a rule runs once per chain. The core runtime package's gate is 281,000 bytes with
+     the theme presentations (`theme-presentation.md`). Tests: magnetic `test/systemSeed.test.ts`; statenet-server `ScreensPage.test.ts`,
+     `StatenetPage.test.ts`; stateui-app `setWithParents.test.ts`, `validate.test.ts`, `logic.test.ts`,
+     `answer.browser.test.ts`; stateui-components `bindings.test.ts`.
 
 ## Rules and Constraints
 
