@@ -46,16 +46,18 @@ The persona in use (`persona` in the model) is `@local`: each device keeps its o
   This is the same overlay as an instance's data over a definition's (stateui-app `layValues`). Persona names start
   with a letter (never integer-like) and are the person's own words; `default` is not reserved. At most 12.
 - **Switching persona is one change on the device**: `POST /settings/person` with `persona` sets the
-  `magnetic_persona` cookie, which the edge reads for every page. The device's other open pages hear it on a
-  `BroadcastChannel` and read the set in use again.
+  `magnetic_persona` cookie, which the edge reads for every page. The edge then ends every settings stream of the
+  person, and each open page opens its stream again with the cookie its browser has now, so the device's other pages
+  read the set in use again.
 
 ### How an app gets them
 - The edge reads `<person>/settings` when it serves a page and writes the set in use on it (`lang`, `data-mode`,
   `data-motion`); the host passes them as `load`'s `active.mode`, `active.motion` and `locale`. While the page is
-  open, `/assets/settings.js` hears `GET /settings/person/events` (the set in use on opening and after each change,
-  from any page or device of the person). A new mode or motion goes to the page's apps as `theme` messages, view-only
-  overlays that are never synced as the person's choice; a new language loads the page again, since the edge writes
-  its texts.
+  open, the page's own logic hears `GET /settings/person/events` (the set in use on opening and after each change,
+  from any page or device of the person; magnetic `scripts/system/settingsLogic.mjs`). A new mode or motion is set in
+  the page's app (`$.theme.active`) and asked of the live app beside it (the `live` effect's `settings`), a view-only
+  overlay that is never synced as the person's choice; a new language loads the page again, since the edge writes its
+  texts.
 - Layer order for these three values, lowest first: the app's definition (its default overlays and base language),
   the person's settings, then the person's instance of the app (a choice made inside that app). The org's defaults
   for an app (instance-layers-and-history.md) sit between the definition and the settings; nothing fills that layer
@@ -113,7 +115,7 @@ Your apps' Profile tab (`GET /`, the system seed's `magnetic-home`):
 ## Proposed, not yet decided
 - **The persona in use is a cookie.** `@local` is built as the `magnetic_persona` cookie (HttpOnly, 400 days), so the
   edge serves each page in the persona's set, language included, with no client state. The device's other open pages
-  hear a switch on a `BroadcastChannel`. A browser that clears its cookies starts on the base set again.
+  hear a switch when the edge ends their settings streams. A browser that clears its cookies starts on the base set again.
 - **The editor's Appearance sheet shows the look in use.** Built as recommended (2026-12-02): the shell writes the
   page's mode, motion and language into the `appearance` record (`lookMode`, `lookMotion`, `lookLanguage`) when the
   editor is ready and after each change of the settings, and the menus are bound to them, so they show "System" while
@@ -142,10 +144,9 @@ Your apps' Profile tab (`GET /`, the system seed's `magnetic-home`):
   `settingsProblem`, `changedSettings`), `src/edge/person/PersonSettingsNamespaces.ts` (`PersonSettingsNamespaces`,
   `PersonSettingsStore`, `SettingsRefused`), `src/node/StatenetNode.ts` (`ServerNamespaces`, `own`),
   `src/edge/server/startEdge.ts` (`lookOf`, `POST /settings/person`, `GET /settings/person/events`,
-  `/assets/settings.js`, settings left out of the statenet heads), `src/edge/http/settingsScript.ts`,
-  `src/edge/http/cookies.ts` (`PERSONA_COOKIE`), `src/edge/http/appPage.ts` and `shell.ts` (the settings script,
-  `data-motion`, the menus' changes), `src/stateui/browser/host.ts` (the live view's layering, `view` with `mode` and
-  `motion`), `src/edge/home/HomeApp.ts` (`persona`, `personas`, `noPersonas`), `src/edge/editor/EditorApp.ts` (the
+  the person's streams ended on a persona switch, settings left out of the statenet heads),
+  `src/edge/http/cookies.ts` (`PERSONA_COOKIE`), `src/edge/http/appPage.ts` (`data-motion`), `src/stateui/browser/host.ts` and `liveAsk.ts` (the live
+  view's layering, the `live` ask's `settings`); magnetic `scripts/system/settingsLogic.mjs` (each page's settings logic), `src/edge/home/HomeApp.ts` (`persona`, `personas`, `noPersonas`), `src/edge/editor/EditorApp.ts` (the
   `appearance` record). `src/edge/stores/preferences.ts` is deleted. Tests: `settings.test.ts`,
   `PersonSettingsNamespaces.test.ts`, `HomeApp.test.ts`.
 - statenet-pg: `src/edge/prefs/` is deleted.

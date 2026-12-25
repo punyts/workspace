@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a to 6s built.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6t built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -15,9 +15,9 @@ When this was asked for, the editor page (`/edit/<id>`) loaded StateUI's page bu
 of hand-written script from the edge (`shell.ts`, `inspect.ts`, `views.ts`, `screens.ts`, `code.ts`,
 `browser/editorReads.ts`), which read and wrote the pages' state, fetched the edge's routes and drew the x-ray layers,
 the Boxes layer and the inspector's overlays as raw DOM. That script is gone: the editor and the views on its canvas are
-Magnetic's seed pages, and what they do is their logic. The edge ships the page bundle, the host and the boot, and one
-script of its own: `settingsScript.ts` (`/assets/settings.js`, about 65 lines), the person's settings stream on the
-pages of a signed-in person (`person-settings.md`). Every Magnetic page keeps only data in `$.data` (6r, 6s).
+Magnetic's seed pages, and what they do is their logic. The edge ships the page bundle, the host and the boot, and no
+script of its own: the person's settings are each page's logic too (6t). Every Magnetic page keeps only data in
+`$.data` (6r, 6s).
 
 ## The rule
 
@@ -330,11 +330,11 @@ runs its tools:
      agent working opens the activity, a debounced rule closes it 4 seconds after unless kept open, and `hintShown`
      says whether the hint shows. The Appearance sheet's menus show the look the page reports in use (`lookApplied`,
      `personaApplied`); one chosen otherwise is a request effect of POST `/settings/person`, whose answer the page
-     applies (`lookGo`, settings.js's `written`) and whose refusal shows the look in use again. The page keeps
+     applies (`lookGo`) and whose refusal shows the look in use again (each page's own logic since 6t). The page keeps
      the board's zoom (`zoomGo`) and the look applied; the frame and layers kept, and the home and open buttons, became
      the logic's in 6f. The tool and layer buttons are drawn by node id, since 6e.
      As built: stateui-components `src/shared/views/editorFrame.ts` (test beside it) and `src/functions/embeddedApp.ts`;
-     statenet `src/edge/http/shell.ts`, `src/edge/http/settingsScript.ts`, `src/edge/editor/EditorApp.ts` and
+     statenet `src/edge/http/shell.ts`, `src/edge/editor/EditorApp.ts` and
      `src/edge/pages/ownMaps.ts`; magnetic `scripts/system/editor/editor.mjs` (the `choices` record, `FRAME_LOGIC`,
      `frW_<word>`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`.
    - 6e **The address and the keys**: where the person is kept in state and the address, Back and Forward, the editor's
@@ -558,8 +558,8 @@ runs its tools:
      document (the person's own, else Magnetic's with a notice) or Magnetic's `magnetic-run` page, with the app
      beside it (`live`: its id, namespace, run, stream paths, grant, 3D chunk, language and the zoom chords it hands
      on), the placed pages by name (`pages`) and the facts the server knows written by path (`EDITOR_INPUTS`). The
-     host raises `message.hostKey` to the page's app for a chord the live app took, and the page raises
-     `message.settings` when the person's settings change or a write of them is refused. The editor's logic takes
+     host raises `message.hostKey` to the page's app for a chord the live app took (the person's settings, raised
+     here as `message.settings` at first, are the page's own logic since 6t). The editor's logic takes
      what the shell did: Escape's steps, the zoom chords, the inspector's tool, the settings menus, drawing the
      editor again by navigating, and the editor's icons through StateUI's new `icons` browser effect. The running
      page shows its hint once per browser (`kept`) and zooms out to the editor. The own marks of the pages compile
@@ -655,6 +655,25 @@ runs its tools:
      the theme presentations (`theme-presentation.md`). Tests: magnetic `test/systemSeed.test.ts`; statenet-server `ScreensPage.test.ts`,
      `StatenetPage.test.ts`; stateui-app `setWithParents.test.ts`, `validate.test.ts`, `logic.test.ts`,
      `answer.browser.test.ts`; stateui-components `bindings.test.ts`.
+   - 6t **The settings script removed**: `settingsScript.ts` (`/assets/settings.js`) heard the person's settings
+     stream, set the page's mode and motion, loaded the page again for a new language, wrote a menu's choice and told
+     the other tabs of a persona switch on a `BroadcastChannel`; `app-page.js` passed it all on as
+     `message.settings`. Asked for on 2026-12-25: "Move settingsScript.ts into StateUI".
+     As built: each page of a signed-in person that runs an app (Your apps, the apps board, the running app and the
+     editor) has the settings as its own logic (`magnetic/scripts/system/settingsLogic.mjs`): a streaming read of
+     `/settings/person/events`, opened at start and again 3 seconds after it ends; the settings in use shown in
+     `$.theme.active` and the page's menus, and in the live app beside it through the `live` effect's new
+     `settings` ask (statenet `stateui/browser/liveAsk.ts`: a mode an app pinned still wins, and the page's
+     `data-mode` and `data-motion` follow); a new language loads the page again through the `address` effect's new
+     `reload`; a menu's choice other than the settings in use is a POST of `/settings/person`, and a refusal shows
+     the settings in use again. The edge ends every settings stream of the person when a page switches the persona,
+     so each page opens it again with its browser's cookie, which replaces the `BroadcastChannel`. StateUI's logic
+     may now watch and set `$.theme.active` and `$.locale`, the app's look and language, as a linked picker does,
+     never the theme's tokens (stateui-app `core/logic/read.ts`, `dom/mount/logic.ts`). The `live` ask's `settings` is
+     answered on a page with no live app too, so Your apps and the apps board keep the page's `data-mode`. `stateuiHost.view` and the page option
+     `settings` are gone. Tests: stateui-app `logic.test.ts`; statenet `pageScripts.test.ts`; statenet-server
+     `agentRoutes.test.ts` (the streams ended on a persona switch); e2e `personas.spec.ts`, `profile.spec.ts`,
+     `home.spec.ts`.
 
 ## Rules and Constraints
 
