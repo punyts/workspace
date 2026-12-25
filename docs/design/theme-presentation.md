@@ -59,7 +59,7 @@ one facet kind still holds, and a second test checks that the token-less kind is
 
 ### Which properties and values a theme may set
 A shape marks a property a theme may default with `"themed": true` (not `look`: mesh has a property of that name). Only an enum or boolean property that is not
-`runtime` may be marked. Every shared articulation property is a look property except `tone` and `category`, which say
+`runtime` may be marked. Every shared articulation property is a look property except `tone`, `category` and `textRole`, which say
 what a node means rather than how the app draws it. A look property may also list `nodeOnly` values, which a theme may
 never choose: `titlePosition: hidden` (every label gone is an accessibility failure), `iconPosition: only`, `width:
 fill`. A presentation that names an unmarked property, an unknown component, a value outside the property's `values`
@@ -90,9 +90,11 @@ A theme switch is per viewer and writes nothing into the app's nodes or a person
 A look value inside a library part (a composed component's tree, a pattern's tree, a bundle's preview) is the part
 author's suggestion, not the app's choice. When a pattern or composed component is expanded into an app, its look
 values become defaults of the expanded subtree, below the theme, not node values. A look value the app writes on the
-node after expansion is the app's. The library's `library:build` keeps its values as they are; the 711 `variant`s
-become suggestions with no edit. A part may mark a value it means as fixed by listing its path in `fixed`, beside `exposes`
-in its metadata (a danger button in a confirm dialog), which keeps it a node value.
+node after expansion is the app's. A part may mark a value it means as fixed by listing its path in `fixed`, beside
+`exposes` (in a composed file, an owner component and a pattern), which keeps it a node value. A button's `variant` says
+how much its action matters (solid for a dialog's main action, ghost for its cancel), so the library's `library:build`
+lists every `variant` of a `button`, `toggleButton` and `buttonGroup` in its parts' `fixed` (owner, 2026-12-24); the
+library's other look values become suggestions with no edit to its sources.
 
 ### Phones
 `field.css` draws `titlePosition: left` as two columns at every width, so a theme that sets `left` breaks a phone form.
