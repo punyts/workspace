@@ -119,12 +119,16 @@ look properties (the slides' `transition` and `background`, the document's `marg
 - `ui_screenshot` shows chosen values as drawn. `ui_tree` with `themed: true` puts each node's unset look properties on
   its line with their value and source (`[titlePosition="inner" theme]`), read under the instance's active theme.
 - `themes:build` gives each platform theme its own presentation (`universal.presentation.<platform>`): Material soft
-  fields with inner titles, tab icons on top and a toast at the bottom centre; Cupertino titles beside ghost fields,
+  fields with inner titles, tab icons on top and a toast at the bottom centre; Cupertino titles beside underlined fields,
   divided lists and a toast at the top; Fluent outline fields with titles on top and divided lists. Nine hand-made
   facets give the mix, each described by the kind of app it suits: `editorial`, `denseData`, `playful`,
   `nativeForm`, `compactForm`, `minimal`, `classic`, `roomy` and `stage`, in the Presentations pack
   (`stateui-mcp/scripts/themes/presentations.mjs`). A facet that puts titles beside fields puts them on top while the
-  app is narrow. None sets the shared `variant`: a button's variant says how much its action matters. Line tabs and
+  app is narrow. None sets the shared `variant`: a button's variant says how much its action matters. Open fields
+  (editorial, nativeForm, stage, Cupertino) are `underline`, a rule under the field; `ghost` draws no box at all and
+  suits only a field inside something that draws one (a chat bar, a toolbar). Elevation is set for a component (a
+  card), never shared: validation refuses a shared `elevation` (`SUI-THEME-PRESENTATION`), which would lift every
+  panel a layout uses and flatten menus, modals and popovers. Line tabs and
   `labelSide` wait for the renames below.
 - The agent's guide chooses a presentation facet in the theme step by the app's subject, as it chooses a palette's
   mood, and leaves look properties off nodes unless a node must differ from the rest of the app: step 2 points to the
@@ -205,7 +209,7 @@ showcase, demo, shape and system sources are rewritten and their seeds rebuilt.
 | `corners` (wider) | rounded, pill, square | every component in "Hand-drawn parts" above, and chart bars |
 | `density` (wider) | compact, comfortable, spacious | alert, button-group, disclosure, composer, stat, steps, search-box, menu, calendar, board, tour, action-bar, action-confirm |
 | `elevation` (wider) | flat, raised, overlay | action-bar, action-confirm, composer, media-player, tour |
-| `variant` (wider) | solid, soft, outline, ghost, link, and `underline` for fields | fields (`control.css` draws outline, soft, ghost; it gains `underline` and `filled`, and pin, file and multi-select draw through it), tooltip and info-tip (solid inverse, soft raised, outline), pagination, disclosure, steps, sources, panel, composer, code-block, code-editor, file-field, checkbox, toasts (toast-region passes it to its alerts) |
+| `variant` (wider) | solid, soft, outline, ghost, link, and `underline` for fields | fields (`control.css` draws outline, soft, underline and ghost; `filled` is not built; pin, file and multi-select draw through it), tooltip and info-tip (solid inverse, soft raised, outline), pagination, disclosure, steps, sources, panel, composer, code-block, code-editor, file-field, checkbox, toasts (toast-region passes it to its alerts) |
 | `requiredMark` | none, asterisk, optionalText | every field and form |
 | `helpPosition` | below, tip | every field |
 | `errorStyle` | text, both | every field, after the fix above |
@@ -304,6 +308,8 @@ a failure by colour alone. Alert's actions setting is `actionPosition: below|bes
 - A chosen look value is computed where it is shown and never written into the app's nodes or an instance.
 - A theme switch changes chosen values the same way at assembly and at run time.
 - The theme org's presentation facets are built only by `themes:build`.
+- `elevation` is never a shared default, in a theme or a node's presentation.
+- A tone's `base` is text on its `soft` (a soft chip, badge or alert): the theme org's neutral tones keep them apart.
 
 ## Decisions
 None yet.
@@ -329,3 +335,13 @@ None yet.
   (`.mjs` migrations; test `migrate.test.ts`); stateui-pg `migrations/0006_property_renames.mjs` (test
   `src/migrations/propertyRenames.test.ts`); statenet's `stateui` exports `partContent` and `partHash`; the sources in
   `stateui-mcp/scripts` and `magnetic/scripts/system` and every seed rebuilt; stateui-app's core gate at 281,000 bytes.
+- Tried on new apps (2026-12-25): one sign-up app built through stateui-mcp with the blue preset and no presentation,
+  then with classic, editorial, playful, denseData, nativeForm and roomy, captured at 1280 and 375 pixels. The
+  presentations make the apps clearly different. The trial found and fixed: ghost fields invisible in open forms (the
+  `underline` variant: `lists.ts`, `control.css`, the fields' `state.json`, multi-select and rich-text frames); a shared
+  elevation lifting layout panels into shadowed pills and reaching overlays (`NOT_SHARED` in `presentation.ts`, test
+  "should refuse a shared elevation, in a theme and in a node presentation, which a component setting gives instead");
+  pill corners on textareas (capped at the large radius); left titles centred on a group of options (`field.css`
+  `align-self: start`); and soft neutral chips whose text matched their fill in the shadcn, Fluent and Cupertino
+  presets (their neutral `base` in `stateui-mcp/scripts/themes/sources.mjs`). The presentations that changed are
+  released as 2.0.0.
