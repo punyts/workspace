@@ -309,7 +309,8 @@ a failure by colour alone. Alert's actions setting is `actionPosition: below|bes
 - A theme switch changes chosen values the same way at assembly and at run time.
 - The theme org's presentation facets are built only by `themes:build`.
 - `elevation` is never a shared default, in a theme or a node's presentation.
-- A tone's `base` is text on its `soft` (a soft chip, badge or alert): the theme org's neutral tones keep them apart.
+- Text drawn in a colour family takes its `text` (`--tone-text`), never its `base`: `text` reads at 4.5:1 on the family's
+  soft fill and the page, which the theme check warns about and `themes:build` refuses to break.
 
 ## Decisions
 None yet.
@@ -345,3 +346,13 @@ None yet.
   `align-self: start`); and soft neutral chips whose text matched their fill in the shadcn, Fluent and Cupertino
   presets (their neutral `base` in `stateui-mcp/scripts/themes/sources.mjs`). The presentations that changed are
   released as 2.0.0.
+- Text on soft tones (asked for 2026-12-25: "Fix the text contrast on soft tones"): 451 tone pairs of the theme org put
+  their base, as text, under 4.5:1 on their soft fill. Each colour family gains `text` (stateui-app
+  `tokens.default.json`, the light, dark and contrast modes, `tokens.descriptions.json`), drawn as `--tone-text` by
+  `sharedSheet.ts`; a theme that sets a family's base alone takes the base as its text (`mergeOverDefaults` in
+  `validate.ts`), and `checkContrast` warns on text against soft and the page. stateui-components draws tone-coloured
+  text from it (badge, chip, chip-list, link, text, stat, alert, button, toggle-button, button-group).
+  `stateui-mcp/scripts/themes/themeParts.mjs` computes each palette's `text` and throws on a failing pair. Tests:
+  `theme.test.ts` ("should take a tone's base as its text when a theme sets the base alone, and warn when that text
+  does not read on its soft fill or the page"), `dataColors.test.ts`, `overlays.test.ts`, the badge, button and
+  toggle-button browser tests, the text visual reference.
