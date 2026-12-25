@@ -114,10 +114,14 @@ look properties (the slides' `transition` and `background`, the document's `marg
   part's suggestion), and clearing the node's value returns it to that. The Theme page gets a presentation picker
   beside the other six.
 - `ui_screenshot` and `ui_tree` show chosen values, so an agent sees what the theme made of its screen.
-- `themes:build` gives each platform theme its own presentation: Material soft fields with inner titles and `line`
-  tabs; Cupertino titles at the side, `labelSide: start` and divided lists; Fluent outline fields with titles on top.
-  Hand-made facets give the mix, at least eight, each described by the kind of app it suits: `editorial`,
-  `denseData`, `playful`, `nativeForm`, and more.
+- `themes:build` gives each platform theme its own presentation (`universal.presentation.<platform>`): Material soft
+  fields with inner titles, tab icons on top and a toast at the bottom centre; Cupertino titles beside ghost fields,
+  divided lists and a toast at the top; Fluent outline fields with titles on top and divided lists. Nine hand-made
+  facets give the mix, each described by the kind of app it suits: `editorial`, `denseData`, `playful`,
+  `nativeForm`, `compactForm`, `minimal`, `classic`, `roomy` and `stage`, in the Presentations pack
+  (`stateui-mcp/scripts/themes/presentations.mjs`). A facet that puts titles beside fields puts them on top while the
+  app is narrow. None sets the shared `variant`: a button's variant says how much its action matters. Line tabs and
+  `labelSide` wait for the renames below.
 - The agent's guide chooses a presentation facet in the theme step by the app's subject, as it chooses a palette's
   mood, and leaves look properties off nodes unless a node must differ from the rest of the app.
 
@@ -202,7 +206,12 @@ pattern and composed parts, and the library and showcase seeds are rebuilt.
 | `iconStyle` | outline, filled | every component that draws `ui-icon`; icon's `filled` stays the node's own |
 
 ### Components' own settings
-Existing themed properties are marked (has); the rest need a component change.
+Existing properties are marked (has). They are `themed` where CSS draws them from the host attribute, the only place
+a chosen value reaches: a value a template reads is `nodeOnly` (button `iconPosition: only`, chart `legend: none`,
+slide `background: accent|inverse`). Still the node's: document `margins` and `fontSize` (the export to Word reads
+them from the node), and the (has) properties a template or controller reads (board `bare`, code-block and
+code-editor `lineNumbers`, figure and heading `numbered`, slide `numbered`, slide-deck `accent`, progress `shape`,
+connector `route`, tree-diagram `edgeStyle`) until they read the chosen value. The rest need a component change.
 
 | Component | Themed settings |
 |---|---|
