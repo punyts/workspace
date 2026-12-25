@@ -123,7 +123,9 @@ look properties (the slides' `transition` and `background`, the document's `marg
   app is narrow. None sets the shared `variant`: a button's variant says how much its action matters. Line tabs and
   `labelSide` wait for the renames below.
 - The agent's guide chooses a presentation facet in the theme step by the app's subject, as it chooses a palette's
-  mood, and leaves look properties off nodes unless a node must differ from the rest of the app.
+  mood, and leaves look properties off nodes unless a node must differ from the rest of the app: step 2 points to the
+  topic `presentation` (statenet `guide.ts`), which names the facets, the kind of app each suits and how to name one
+  on a theme; Magnetic's short path (magnetic-agent `instructions.ts`) adds it to its first step.
 
 ### Not done this way
 - Writing the defaults into the nodes at assembly or at a theme switch: a switch is per viewer and would write one
