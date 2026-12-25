@@ -58,7 +58,7 @@ out. Forced colours keep their own handling in the shared sheet.
 one facet kind still holds, and a second test checks that the token-less kind is the only one without groups.
 
 ### Which properties and values a theme may set
-A shape marks a property a theme may default with `"look": true`. Only an enum or boolean property that is not
+A shape marks a property a theme may default with `"themed": true` (not `look`: mesh has a property of that name). Only an enum or boolean property that is not
 `runtime` may be marked. Every shared articulation property is a look property except `tone` and `category`, which say
 what a node means rather than how the app draws it. A look property may also list `nodeOnly` values, which a theme may
 never choose: `titlePosition: hidden` (every label gone is an accessibility failure), `iconPosition: only`, `width:
@@ -91,8 +91,8 @@ A look value inside a library part (a composed component's tree, a pattern's tre
 author's suggestion, not the app's choice. When a pattern or composed component is expanded into an app, its look
 values become defaults of the expanded subtree, below the theme, not node values. A look value the app writes on the
 node after expansion is the app's. The library's `library:build` keeps its values as they are; the 711 `variant`s
-become suggestions with no edit. A part may mark a value it means as fixed with `"look": "fixed"` in its `exposes`
-metadata (a danger button in a confirm dialog), which keeps it a node value.
+become suggestions with no edit. A part may mark a value it means as fixed by listing its path in `fixed`, beside `exposes`
+in its metadata (a danger button in a confirm dialog), which keeps it a node value.
 
 ### Phones
 `field.css` draws `titlePosition: left` as two columns at every width, so a theme that sets `left` breaks a phone form.
@@ -103,24 +103,6 @@ A presentation's `narrow` defaults apply while the app is narrow; the narrow wid
 The facet covers every archetype. Its `components` reach the deck, document, diagram and game components by their
 look properties (the slides' `transition` and `background`, the document's `margins` and `font`, the connector's
 `route` and arrowheads); a presentation names only the components it cares about.
-
-### Names made one before the facet
-Defaults set once only work where components share names:
-- `titlePosition` becomes a shared articulation property (19 components have it), with `labelSide` folded in.
-- `appearance` on nav and tabs becomes a shared `indicator` (fill, line, pill, bar), which list, menu, tree, segmented
-  and the table's selected row gain. `appearance` on check and radio fields (plain, card) stays their own.
-- `padding`, `gap`, `indent` and `spacing` (sm, md, lg) are measured against `density`, and any that `density` already
-  says are removed.
-
-Hosted apps hold the old names, so these renames ship with a numbered migration that rewrites `labelSide` and
-`appearance` on nav and tabs in stored app, pattern and composed parts, and the library and showcase seeds are rebuilt.
-
-### Settings to add
-- Typography: `case` (none, upper, smallCaps) and `tracking` on each text role, tokens of the typography facet.
-- Fields: an underlined field look; `control.css` draws `outline`, `soft` and `ghost` only.
-- Heading: a `decoration` (plain, rule, bar, eyebrow).
-- Table: `rules` (rows, grid, none) and a header style (plain, sunken, accent).
-- Divider: dashed and dotted lines, and an inset.
 
 ### Tools, pages and the theme org
 - `ui_theme_write` with `facet: "presentation"` writes one; `set-facet` names it on a theme. `ui_theme_create` takes it
@@ -146,8 +128,146 @@ Hosted apps hold the old names, so these renames ship with a numbered migration 
 This widens the variety within a screen. It does not change which patterns and shells agents choose, which is the
 other half of apps looking alike.
 
+## Settings by component
+From a review of all 136 components (44 atoms, 48 molecules, 44 composites): their properties, and the choices their
+`.view.css` and `.view.html` hardcode. Graphics primitives (camera, circle, draw-image, draw-text, ellipse, label3d,
+light, line, mesh, model, path, polygon, polyline, rect, the draw and 3D groups and repeats) have no themed choices.
+None either: app, app-frame, deck-clock, deck-notes, drawing, embedded-app, lightbox, map, node-preview, page,
+property-inspector, record-grid, record-list and table-row (record-list's rows take their look from list, table and
+tree).
+
+### Fixes before the facet
+A theme default that a component ignores does nothing, so these come first:
+- **Hand-drawn parts ignore `corners`.** They read `--ui-control-radius`, `--ui-radius-*` or their own radius token,
+  not `--corner-radius`: number-field's step buttons, color-field's picker, multi-select's box, file-field's drop area,
+  pin cells, date-range's range ends, check and radio cards, combobox and tree-select popups, menu-item, menu,
+  command-palette, calendar, board, tour, window, accordion, tabs' pill, checkbox, switch, chip-list, progress, meter,
+  skeleton, qr-code, code-block, code-editor, tooltip and info-tip.
+- **Hand-drawn buttons** take no button `variant` or `corners`: calendar's navigation, carousel's arrows, tour's
+  actions, nav's menu button, window's controls, the modal's close. They become `ui-button`.
+- **multi-select-field ignores `variant` and `corners`**: its box draws its own border and radius
+  (`multi-select-field.view.css:13-15`), and `control.css`'s rules land on the inner input.
+- **The tree never draws its selected row**: it sets no `--sui-row-selected`, which list and table set.
+- **nav's horizontal `line` ignores `tone`**: `nav.view.css:197` uses `text-base` where the vertical rule uses `--tone`.
+- **Fields show errors three ways**: `control.css` has no `[aria-invalid]` rule, so select, combobox, tree-select,
+  date-range, multi-select and pin redden the box and text, textarea, number, date, time, date-time and color fields
+  only show the message.
+- **No field shows that it is required**: `field.css` has no rule and no label carries a marker.
+- **Field tokens are applied unevenly**: `field.label.color` and `field.font.color` reach text-field and select-field
+  only; they move into `field.css` and `control.css`.
+- **chip-list copies chip's styles** and has drifted (radius, weight, no `link`); it draws chips from chip's rules.
+- **The tip bubble is drawn five times** (tooltip, info-tip, and the icon-only tips of button and segmented), each
+  hardcoded inverse; one shared tip rule.
+
+### Names made one
+Defaults set once only reach components that share names:
+- `titlePosition` becomes a shared articulation property (19 components), and `labelSide` (check, switch) folds in.
+  check-field and switch-field gain it and `width`. description-list's `orientation` (where the term sits) becomes
+  `titlePosition`.
+- nav's and tabs' `appearance` becomes the shared `indicator` (below). check-field's `plain|card` and radio-field's
+  `list|card` become one `appearance: plain|card|buttons`, which switch-field gains.
+- `padding` (card, panel), `gap` (repeat), `indent` (tree), `spacing` (tree-diagram), `distance` (figure), `rowHeight`
+  (list, table, tree, record-list) and `cardHeight` (board) are measured against `density`; those `density` already
+  says are removed, the rest take `sm|md|lg|xl`.
+- `bordered` (panel, accordion, slide-view) becomes `variant: outline`; panel gains the shared `variant`.
+- `justify` (nav, tabs) and `align` (toolbar, slide) become one name.
+- `gridlines` (sheet, chart, calendar) and the proposed table `rules` become one: `rules: rows|columns|grid|none`.
+- spinner's `look` becomes `shape`, as on progress and skeleton.
+- segmented's `iconOnly` becomes `iconPosition: only`.
+- editable-text's `level` becomes `textRole`.
+- paint-field's `width` (canvas pixels) is renamed so `width` means the same on every field.
+- badge's and chip's `edge` (none, solid, dashed) gains `dotted` and is the line style of divider and of markdown's and
+  rich-text's rules.
+- link's `plain` becomes `underline: always|hover|none`.
+
+Hosted apps hold the old names, so the renames ship with a numbered migration that rewrites them in stored app,
+pattern and composed parts, and the library and showcase seeds are rebuilt.
+
+### Shared settings, new or wider
+| Setting | Values | Components |
+|---|---|---|
+| `indicator` | fill, soft, line, pill, bar | nav, tabs, segmented, toggle-button (pressed), chip (selected), menu-item, list, table, tree, command-palette, combobox, multi-select and tree-select options |
+| `corners` (wider) | rounded, pill, square | every component in "Hand-drawn parts" above, and chart bars |
+| `density` (wider) | compact, comfortable, spacious | alert, button-group, disclosure, composer, stat, steps, search-box, menu, calendar, board, tour, action-bar, action-confirm |
+| `elevation` (wider) | flat, raised, overlay | action-bar, action-confirm, composer, media-player, tour |
+| `variant` (wider) | solid, soft, outline, ghost, link, and `underline` for fields | fields (`control.css` draws outline, soft, ghost; it gains `underline` and `filled`, and pin, file and multi-select draw through it), tooltip and info-tip (solid inverse, soft raised, outline), pagination, disclosure, steps, sources, panel, composer, code-block, code-editor, file-field, checkbox, toasts (toast-region passes it to its alerts) |
+| `requiredMark` | none, asterisk, optionalText | every field and form |
+| `helpPosition` | below, tip | every field |
+| `errorStyle` | border, text, both | every field, after the fix above |
+| `actionOrder`, `actionAlign` | primaryLast, primaryFirst; end, start, stretch, between | action-confirm, modal footer, form actions, alert |
+| `controls` | below, overlay | carousel, media-player |
+| `markers` | numbers, dots, icons | stepper (has it), timeline, sources |
+| `iconStyle` | outline, filled | every component that draws `ui-icon`; icon's `filled` stays the node's own |
+
+### Components' own settings
+Existing themed properties are marked (has); the rest need a component change.
+
+| Component | Themed settings |
+|---|---|
+| accordion | `variant` (from `bordered`), `corners` |
+| alert | `layout: stacked\|inline` (actions under or beside the text), `variant` gains `accent` (a starting-edge stripe) |
+| avatar, avatar-group | `fallback: initials\|icon`; avatar-group `overlap: none\|sm\|md` |
+| badge, chip | `edge` (has); chip `iconPosition` (has), `countStyle: text\|badge` |
+| board | `columnStyle: filled\|plain\|outline`, `bare` (has) |
+| breadcrumb | `separator: chevron\|slash\|dot` |
+| button, toggle-button | `iconPosition` (has); the busy ring follows spinner's `shape` |
+| calendar | `eventStyle: soft\|solid\|outline\|bar`, `todayMarker: circle\|underline\|none`, `rules` |
+| card | `mediaInset: bleed\|inset`, `dividers` (boolean), `headerActions: inline\|below` |
+| carousel | `indicator: dots\|bars\|count\|none`, `controls` |
+| chart | `legend` (has), `curve: linear\|smooth\|step`, `rules`, `points` (boolean) |
+| check-field, radio-field, switch-field | `appearance` (above), `titlePosition` |
+| code-block, code-editor | `variant`, `lineNumbers` (has; defaults made one) |
+| composer | `suggestionsPosition: above\|below` |
+| connector | `route` (has), and arrowheads of the arrow family only (`end`); notation ends stay the node's |
+| description-list | `divided` (boolean), `termAlign: start\|end` |
+| disclosure | `iconPosition: start\|end` |
+| divider | line style (`edge`), `inset` (boolean), `labelAlign: start\|center\|end` |
+| document | `margins`, `font`, `fontSize` (has) |
+| figure | `numbered` (has) |
+| file-field | `appearance: dropzone\|button` |
+| heading | `numbered` (has), `decoration: plain\|rule\|bar\|eyebrow`, `numberStyle: plain\|muted\|accent` |
+| link | `underline` (from `plain`) |
+| list | `divided` (has), `dividerInset: full\|inset` |
+| markdown, rich-text | follow heading `decoration`, table `rules`, divider line style, link `underline`; `quoteStyle: bar\|indent\|plain` |
+| message-list | `messageStyle: flat\|bubble` |
+| meter, progress | `valuePosition: above\|end\|inside`; progress `shape` (has) |
+| modal | `footerAlign` (from `actionAlign`), `divided` (boolean) |
+| number-field | `stepperLayout: split\|end`, `textAlign` |
+| pagination | `stepLabels: text\|icon` |
+| pin-field | `groupBy` (a group length) |
+| popover | `arrow` (boolean) |
+| qr-code | `modules: square\|rounded\|dots` (a controller change) |
+| rating | `glyph: star\|heart\|circle`, `emptyStyle: outline\|muted` |
+| rich-text-field | `toolbarPosition: top\|bottom\|floating` |
+| skeleton | `animation: shimmer\|pulse\|none` |
+| slide | `background`, `dim`, `numbered` (has), `margins` |
+| slide-deck | `transition`, `accent` (has), `progress: line\|none` |
+| slider-field | `valuePosition: end\|top\|thumb` |
+| spinner | `shape` (from `look`) |
+| split-pane | `divider: line\|handle` |
+| stat | `labelPosition: top\|bottom`, `align: start\|center` |
+| stepper | `markers` (has), `labelPlacement: beside\|below` |
+| switch | `thumb: inset\|flush` (Cupertino against Material) |
+| table | `striped` (has), `rules`, `headerStyle: plain\|sunken\|accent` |
+| tabs | `iconPosition` (has) |
+| timeline | `timePosition: inline\|opposite`, `markers` |
+| toast-region | `position` (has) |
+| tree | `guides` (boolean) |
+| tree-diagram | `edgeStyle` (has) |
+| window | `controlsSide: start\|end` (Cupertino against Fluent), `titlebar: sunken\|plain\|accent` |
+
+Left to the node, though they look themable: text and select-field `textAlign`, icon `filled`, sparkline and chart
+`type`, scene3d `environment`, form `width`, button `width`, and `justify`/`align`. Any of them can be marked `themed` later.
+
+### Tokens to add
+For the typography facet: `case` (none, upper, smallCaps) and `tracking` on each text role, which text's `caps` maps
+onto, and an emphasis weight for the literal 600s (tabs, calendar, figure, breadcrumb, pagination, stepper). For the
+palette facet: one `overlay.scrim` for modal, command-palette, tour and lightbox. For the shape facet: the
+switch-thumb inset, the slider track, the progress ring stroke and the avatar-group ring.
+
+
 ## Rules and Constraints
-- A presentation sets only look properties, each within its `values` and never a `nodeOnly` value.
+- A presentation sets only themed properties, each within its `values` and never a `nodeOnly` value.
 - A value the app writes on a node always wins over an ancestor's, a library part's and the theme's.
 - `tone` and `category` are never theme defaults.
 - A chosen look value is computed where it is shown and never written into the app's nodes or an instance.
