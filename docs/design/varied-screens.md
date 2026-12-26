@@ -1,12 +1,12 @@
 # Varied screens: arrangements a pattern offers
 
-Status: built (2026-12-25).
+Status: built (2026-12-25; the rest 2026-12-26).
 
 Asked for on 2026-12-25, after the theme presentations were built:
 
 > We have a conundrum. When agents create apps, they are very cookie cutter.
 
-and then: "Draft the design for varied screens". `theme-presentation.md` makes apps that look alike within a screen
+and then: "Draft the design for varied screens", and on 2026-12-26: "Let's build the rest out before another e2e test". `theme-presentation.md` makes apps that look alike within a screen
 differ. It leaves open the other half: which screen each need becomes. This doc covers that half.
 
 ## The problem
@@ -37,9 +37,10 @@ named, and a pattern without arrangements works as before.
   Example: `{ "children.body.layout": { "type": "grid", "cols": 2 }, "children.body.children.first.placement":
   { "span": 2 } }`.
 - A write of `null` at a node's path leaves that node out. A param path inside it is skipped, and a slot inside it is
-  refused by the pattern check.
-- It never adds, renames or moves a node, so the slots keep their paths and steps 6 to 8 work the same whatever
-  arrangement was chosen.
+  left out of the slots the create returns. A pattern may hold a node that only some arrangements show, such as
+  sign-in's welcome.
+- It never adds, renames or moves a node, so the slots it shows keep their paths and steps 6 to 8 work the same
+  whatever arrangement was chosen.
 - It never sets a placement's `order`, `col` or `row`, nor a `region` layout. A keyboard reaches the children in key
   order, so a drawn order that differs would send focus jumping around the screen. This is the same reason
   `theme-presentation.md` left out `actionOrder`. Where a section must come first, the pattern's key order puts it
@@ -57,7 +58,7 @@ summaries and purposes.
 
 ### The library's arrangements
 
-Ten library screen patterns have two or three arrangements. Each changes what comes first and what gets the room, not
+Twelve library screen patterns have two or three arrangements. Each changes what comes first and what gets the room, not
 just the spacing.
 
 | Pattern | Arrangements |
@@ -73,8 +74,16 @@ just the spacing.
 | `magazine` | `lead-beside`, `lead-over` (the lead across the top, four stories a row) |
 | `homeTiles` | `three-a-row`, `two-a-row`, `four-a-row` |
 
-The sign-in, settings, card-grid and product patterns have no arrangements. Their differences need nodes their trees
-do not hold, such as a picture beside the sign-in form, or a grid's own columns rather than a layout.
+| `signInForm` | `centred-card` (the form alone), `split-with-welcome` (a large welcome on one half), `welcome-over` (the welcome over the form in one narrow column) |
+| `settings` | `side-sections` (a menu beside the sections), `one-page` (every section in one column, no menu and so no `menu` slot) |
+
+The card grids (`recordCards`, `productGrid`) take a `cards` choice instead: `fit` (as many as the width allows),
+`pairs` or `rows` (one card a row). How many cards a row holds is the grid's `columns` property, not a layout.
+
+Not built, because each needs a node moved to another parent, which an arrangement never does: a dashboard with its
+figures in a rail beside the chart (the figures would need a node of their own, moving the `figures` slot), a record
+detail with its key fields in a band over the rest, settings in tabs, and a header option that puts the title in the
+toolbar row.
 
 ### The screen's opening
 
@@ -110,15 +119,22 @@ so the panel can clear it. Presentations set it per component:
 - **Step 1 (plan)** decides, for each screen, what it puts first and what gets the most room, from the subject: one
   big figure, a dense strip, or a list beside a reader.
 - **Step 5** picks the arrangement of the pattern that fits the plan (each result lists them).
-- **Step 8** adds that two screens of one app on one pattern and arrangement should be meant to look alike.
+- **Step 8** names the warning below, to heed unless the screens are meant to look alike.
 
-`ui_validate` does not warn about repeated pairs: the guide asks, and the agent judges.
+### Screens laid out alike
+
+A screen's **signature** (`screenSignature`) is its resolved tree to three levels, each node reduced to its component
+and layout type, in key order, with keys, texts and every other value dropped. `ui_validate` warns
+(`SUI-LAYOUT-ALIKE`, at the later screen) when two screens of one app share a signature of six nodes or more. It is
+advice: Magnetic's org page shows home, admin and owner alike on purpose, so its system build lets this warning
+through and refuses every other.
 
 ### Measuring it
 
-There is no measure of sameness yet. A trial would build several briefs twice each and count the distinct screen
-signatures per kind before and after. A signature is the tree to depth three, reduced to each node's component and
-layout type. Not run yet.
+`stateui-mcp/scripts/measurement/signatures.mjs <phase>...` counts, per measured phase, the screens, their distinct
+signatures, the signatures more than one build shares, and the screens alike another of their app. On the phases
+already measured, which predate the screen patterns: baseline 22 distinct of 23 screens, after-guide 27 of 31,
+after-phone-width 29 of 29. No phase has been built since this work (`runBuild.mjs`).
 
 ## Not done this way
 
@@ -132,7 +148,7 @@ layout type. Not run yet.
 ## Rules and Constraints
 
 - An arrangement writes only `layout` and `placement` values, or `null` to leave a node out. It adds, renames and
-  moves no node, and every slot keeps its path.
+  moves no node, and every slot it shows keeps its path.
 - An arrangement draws children in key order: no placement `order`, `col` or `row`, and no `region` layout.
 - The first arrangement is the default. A pattern without `arrangements` works unchanged.
 - A `choice` param writes property values only through its options, and has no `paths`.
@@ -142,12 +158,15 @@ layout type. Not run yet.
 
 - The header choice and the section framing are part of this work, with the arrangements (owner, 2026-12-25: "Include
   all three").
+- `ui_validate` warns of screens laid out alike, besides the guide asking (owner, 2026-12-26: "build the rest out").
 
 ## As built
 
 - stateui-app: `core/blueprint/types.ts` (`PatternArrangement`, `arrangements`, the `choice` param type and its
   `options`), `core/convention/patterns.ts` (reading, `checkPattern` for each arrangement and option, `arrangedTree`,
-  `applyPattern`'s `arrangement`). Tests: `patterns.test.ts` ("pattern arrangements", "choice params").
+  `applyPattern`'s `arrangement`, the slots of a left-out node left out), `core/validate/alike.ts` (`screenSignature`,
+  `SUI-LAYOUT-ALIKE`), `runtime-bundle/build.ts` (the core gate at 284,500 bytes). Tests: `patterns.test.ts`
+  ("pattern arrangements", "choice params"), `validate/alike.test.ts`.
 - statenet: `application/partAppCheck.ts` (`TreeChoice.arrangement`), `use-cases/WritePattern.ts`,
   `ports/PatternCatalog.ts`, `infrastructure/StateUiPatternCatalog.ts` (arrangements in search and hits),
   `application/catalogTexts.ts`, `infrastructure/mcp/partAppTools.ts`, `patternTools.ts`, `catalogTools.ts`,
@@ -155,6 +174,7 @@ layout type. Not run yet.
 - stateui-components: panel's `sections` (`panel.state.json`, `panel.view.css`), `card.view.css`
   (`--section-border`). Test: `panel-toolbar.browser.test.ts`.
 - stateui-mcp: `scripts/library/screens/*.pattern.json` (arrangements, the `header` panel and choice),
-  `scripts/themes/presentations.mjs` (editorial, minimal, roomy). Tests: `patternCreate.test.ts` (every arrangement and
-  header option of every library pattern creates a valid screen; a named arrangement and option are laid out; an
+  `scripts/themes/presentations.mjs` (editorial, minimal, roomy), `scripts/measurement/signatures.mjs`. Tests:
+  `patternCreate.test.ts` (every arrangement and every choice option of every library pattern creates a valid screen; a named arrangement and option are laid out; an
   unknown arrangement is refused), `StateUiPatternCatalog.test.ts` ("arrangements").
+- magnetic: `scripts/buildSystemSeed.mjs` lets `SUI-LAYOUT-ALIKE` through. Test: `systemSeed.test.ts`.
