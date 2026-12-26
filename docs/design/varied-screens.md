@@ -1,12 +1,13 @@
 # Varied screens: arrangements a pattern offers
 
-Status: built (2026-12-25; the rest 2026-12-26).
+Status: built (2026-12-25; the rest and the regrouping arrangements 2026-12-26).
 
 Asked for on 2026-12-25, after the theme presentations were built:
 
 > We have a conundrum. When agents create apps, they are very cookie cutter.
 
-and then: "Draft the design for varied screens", and on 2026-12-26: "Let's build the rest out before another e2e test". `theme-presentation.md` makes apps that look alike within a screen
+and then: "Draft the design for varied screens", and on 2026-12-26: "Let's build the rest out before another e2e test",
+and then "Moving arrangements" for the four layouts that regroup a screen. `theme-presentation.md` makes apps that look alike within a screen
 differ. It leaves open the other half: which screen each need becomes. This doc covers that half.
 
 ## The problem
@@ -32,8 +33,8 @@ A pattern may hold `arrangements`: two or more named alternatives over the same 
 with `ui_screen_create`'s `arrangement` (and `ui_app_create`'s `home.arrangement`). The first is laid out when none is
 named, and a pattern without arrangements works as before.
 
-- An arrangement is `{ summary, purposes, writes }`. Each write replaces a node's `layout` or `placement` whole, at a
-  path in the tree: a grid's `cols`, a child's `span`, `basis`, `grow`, `maxWidth` or `height`, `collapseBelow`.
+- An arrangement is `{ summary, purposes, writes }`. Each write replaces a node's `layout` or `placement` whole, or
+  its `orientation` (a name: a menu's items in a column or a row), at a path in the tree: a grid's `cols`, a child's `span`, `basis`, `grow`, `maxWidth` or `height`, `collapseBelow`.
   Example: `{ "children.body.layout": { "type": "grid", "cols": 2 }, "children.body.children.first.placement":
   { "span": 2 } }`.
 - A write of `null` at a node's path leaves that node out. A param path inside it is skipped, and a slot inside it is
@@ -53,37 +54,47 @@ checks the tree under each arrangement: its nodes, slots and param paths.
 Search ranks a pattern by its own purposes and its arrangements' purposes. Each hit lists `arrangements` (name to
 summary), so the agent sees the alternatives even when its words matched only the pattern. It also names
 `arrangement`: the one whose matched purpose shares the most words with the need. "a dashboard led by one big number"
-finds `dashboard` with `hero-figure`. On a server with embeddings, a pattern's text includes its arrangements'
+finds `dashboard` with `hero-figure`. Of two phrases that share as many words, it names the one with fewer words
+the need lacks. On a server with embeddings, a pattern's text includes its arrangements'
 summaries and purposes.
 
 ### The library's arrangements
 
-Twelve library screen patterns have two or three arrangements. Each changes what comes first and what gets the room, not
+Fourteen library screen patterns have two to four arrangements. Each changes what comes first and what gets the room, not
 just the spacing.
 
 | Pattern | Arrangements |
 | --- | --- |
-| `dashboard` | `cards-over-chart` (three figures in a row over the chart), `hero-figure` (the first figure across the width, the others in a pair, then the chart), `figure-strip` (a tight strip of figures over a tall chart) |
+| `dashboard` | `cards-over-chart` (three figures in a row over the chart), `hero-figure` (the first figure across the width, the others in a pair, then the chart), `figure-strip` (a tight strip of figures over a tall chart), `figures-beside-chart` (the figures in a rail beside the chart) |
 | `recordTotals` | `figures-chart-table` (each across the width), `chart-beside-table` (the figures across the top, the chart and table side by side) |
 | `recordChart` | `chart-beside-table`, `chart-over-table`, `chart-only` (the table left out) |
-| `recordDetail` | `fields-with-related`, `stacked`, `even` (two equal columns) |
+| `recordDetail` | `fields-with-related`, `stacked`, `even` (two equal columns), `key-band` (a raised band of key fields over the rest) |
 | `masterDetail` | `list-beside` (a third), `list-narrow` (a quarter), `list-over` (the list over the details) |
 | `threePane` | `list-medium`, `list-narrow` (a wide reader), `list-wide` (a wide list) |
 | `stepByStep` | `centred-card`, `full-width` |
 | `feed` | `narrow` (42rem), `wide` (60rem), `full` |
 | `magazine` | `lead-beside`, `lead-over` (the lead across the top, four stories a row) |
 | `homeTiles` | `three-a-row`, `two-a-row`, `four-a-row` |
-
 | `signInForm` | `centred-card` (the form alone), `split-with-welcome` (a large welcome on one half), `welcome-over` (the welcome over the form in one narrow column) |
-| `settings` | `side-sections` (a menu beside the sections), `one-page` (every section in one column, no menu and so no `menu` slot) |
+| `settings` | `side-sections` (a menu beside the sections), `one-page` (every section in one column, no menu and so no `menu` slot), `tabs` (the menu as a row over the sections) |
+| `recordTable`, `recordCards` | `title-over-tools` (the heading over the search and buttons), `title-in-toolbar` (both in one row) |
 
 The card grids (`recordCards`, `productGrid`) take a `cards` choice instead: `fit` (as many as the width allows),
 `pairs` or `rows` (one card a row). How many cards a row holds is the grid's `columns` property, not a layout.
 
-Not built, because each needs a node moved to another parent, which an arrangement never does: a dashboard with its
-figures in a rail beside the chart (the figures would need a node of their own, moving the `figures` slot), a record
-detail with its key fields in a band over the rest, settings in tabs, and a header option that puts the title in the
-toolbar row.
+The last four regroup a screen: a rail of figures, a band of key fields, tabs, and a heading in the toolbar row. An
+arrangement still moves no node. Instead the pattern's tree holds the grouping node, and every arrangement lays it out:
+
+- `dashboard`'s figures sit in a `figures` panel (its slot is `children.body.children.figures.children`): a grid of
+  three, two under a wide first, a tight strip, or a column beside the chart.
+- `recordDetail` holds a `key` band (a raised panel with a four-column description list, param `key`: the record's
+  first four fields). Every arrangement but `key-band` leaves it out.
+- `settings`'s `tabs` sets the menu's orientation to `horizontal` and stacks the body, so the menu runs as a row over
+  the sections and each item still shows its section.
+- `recordTable` and `recordCards` put the heading and the toolbar in a `top` panel, a column or a row.
+
+`productGrid` already opens with the heading in its toolbar. Moving a node from one parent to another, with every slot
+and param path following it, is not built: each layout asked for fits a grouping node.
 
 ### The screen's opening
 
@@ -164,17 +175,18 @@ after-phone-width 29 of 29. No phase has been built since this work (`runBuild.m
 
 - stateui-app: `core/blueprint/types.ts` (`PatternArrangement`, `arrangements`, the `choice` param type and its
   `options`), `core/convention/patterns.ts` (reading, `checkPattern` for each arrangement and option, `arrangedTree`,
-  `applyPattern`'s `arrangement`, the slots of a left-out node left out), `core/validate/alike.ts` (`screenSignature`,
+  `applyPattern`'s `arrangement`, the slots of a left-out node left out, an `orientation` write), `core/validate/alike.ts` (`screenSignature`,
   `SUI-LAYOUT-ALIKE`), `runtime-bundle/build.ts` (the core gate at 284,500 bytes). Tests: `patterns.test.ts`
   ("pattern arrangements", "choice params"), `validate/alike.test.ts`.
 - statenet: `application/partAppCheck.ts` (`TreeChoice.arrangement`), `use-cases/WritePattern.ts`,
-  `ports/PatternCatalog.ts`, `infrastructure/StateUiPatternCatalog.ts` (arrangements in search and hits),
+  `ports/PatternCatalog.ts`, `infrastructure/StateUiPatternCatalog.ts` (arrangements in search and hits, the tie of two phrases),
   `application/catalogTexts.ts`, `infrastructure/mcp/partAppTools.ts`, `patternTools.ts`, `catalogTools.ts`,
   `guide.ts` (steps 1, 5 and 8), and the library and theme seeds.
 - stateui-components: panel's `sections` (`panel.state.json`, `panel.view.css`), `card.view.css`
   (`--section-border`). Test: `panel-toolbar.browser.test.ts`.
-- stateui-mcp: `scripts/library/screens/*.pattern.json` (arrangements, the `header` panel and choice),
+- stateui-mcp: `scripts/library/screens/*.pattern.json` (arrangements, the `header` panel and choice, the `figures`,
+  `key` and `top` grouping nodes),
   `scripts/themes/presentations.mjs` (editorial, minimal, roomy), `scripts/measurement/signatures.mjs`. Tests:
   `patternCreate.test.ts` (every arrangement and every choice option of every library pattern creates a valid screen; a named arrangement and option are laid out; an
-  unknown arrangement is refused), `StateUiPatternCatalog.test.ts` ("arrangements").
+  unknown arrangement is refused), `StateUiPatternCatalog.test.ts` ("arrangements": a need for a rail finds `figures-beside-chart`).
 - magnetic: `scripts/buildSystemSeed.mjs` lets `SUI-LAYOUT-ALIKE` through. Test: `systemSeed.test.ts`.
