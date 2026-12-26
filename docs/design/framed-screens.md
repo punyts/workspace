@@ -1,6 +1,6 @@
 # Framed screens: one shell around every screen
 
-Status: designed (2026-12-26), not built.
+Status: built (2026-12-26).
 
 Asked for on 2026-12-26, after the first trial with screen patterns:
 
@@ -28,14 +28,15 @@ screen in it.
 
 ### A frame is a composed component with a content path
 
-A composed component may name `content`: the path in its tree where a screen's content goes, such as
-`children.content.children`. A component with `content` is a **frame**. `ui_composed_write` takes `content`, and checks
-that it names a `children` map of a node in the tree. Its `menu` (optional) names the `nav` whose items reach the
-screens.
+A composed part may hold `frame: { content, menu? }`: the path in its tree of the children map a screen's content
+goes in, such as `children.content.children`, and the path of the children map of the nav whose items reach the
+screens. A component with `frame` is a **frame**. `ui_app_create` makes it, and `ui_composed_write` keeps it when it
+changes the tree.
 
-The five shells that wrap content declare which slot is the content, `"frame": "content"`, and which is the menu,
-`"frameMenu": "menu"`: `topNavigation`, `sideNavigation`, `bottomTabs`, `feed` and `marketing`. The other shells
-(`threePane`, `chatFirst`, `controlRoom` and the rest) lay out the whole screen and stay screen patterns.
+The five shells that wrap content name two of their slots as `frame: { content: "content", menu: "menu" }`:
+`topNavigation`, `sideNavigation`, `bottomTabs`, `feed` and `marketing`. A pattern search hit shows the `frame`, and
+`ui_pattern_write` takes one. The other shells (`threePane`, `chatFirst`, `controlRoom` and the rest) lay out the whole
+screen and stay screen patterns.
 
 ### `ui_app_create` makes the frame
 
@@ -43,26 +44,31 @@ The five shells that wrap content declare which slot is the content, `"frame": "
 with its params into the owner's composed component `<app>-frame` and fills the menu with one `menuItem` per screen of
 the plan (home and the `screens` placeholders, in order: key, `_label` from the title, `screen`). A placeholder with
 `menu: false` gets no item, for a checkout or a confirmation that is reached by a button. Home goes in the frame's
-content: `home` is a content pattern or a node tree as now, and its slot paths come back under the content path.
+content: `home` is a content pattern or a node tree as now, placed under the key `main` of the content, so its slot
+paths come back under `$.screens.home.children.content.children.main`. Every placeholder's root is the bare frame.
+A pattern without `frame` is refused with the names of those that have one.
 
 The result adds `frame: { name, slots }`, the shell's slots other than the content one (`menu`, `headerActions`,
-`footer`) as paths in the composed part, to change with `ui_composed_write`. The part, the app and home are written as
-one change, or nothing is.
+`footer`) as paths in the composed part, to change with `ui_composed_write`. The part, scoped to the app, and the app are checked together and written as one
+change, or nothing is.
 
 ### `ui_screen_create` puts a new screen in the frame
 
-When the app's start screen is framed (its root is a frame), a new screen is framed too: its pattern or root goes in
-the frame's content, and the slot paths it returns are under the content path. `frame: false` makes a screen without
+When the app's start screen is framed (its root is a frame), a new screen is framed too, and so is a placeholder
+whose root is the bare frame: its pattern or root goes in the frame's content under `main`, and the slot paths it
+returns are under it. A root that is itself the frame is kept as given. `frame: false` makes a screen without
 it, such as a sign-in or a full-bleed checkout; `frame: "<name>"` picks another frame of the owner's. A screen added
-with no placeholder gets no menu item; the result says so (`menu: "not listed"`) with the path to add one.
+with no placeholder gets no menu item: the result's `menu: { listed, component, path }` says whether the frame's
+menu lists the screen, and where in the frame's tree an item goes.
 
 This reads the app's document, not a memory of the session: a later session, or a person in the editor, gets the
 same behaviour.
 
 ### Variety and the signature
 
-Every framed screen shares the frame's first levels, so `screenSignature` reads a framed screen from its content
-(the node at the frame's content path), not from the frame. Otherwise every framed screen would read as alike and
+Every framed screen shares the frame's first levels, so `SUI-LAYOUT-ALIKE` reads a framed screen's signature from
+its content, not from the frame: `contentKeys` follows the root's overrides (children entries with no component) to
+the first node with one. It needs no frame metadata, which the assembled document does not carry. Otherwise every framed screen would read as alike and
 `SUI-LAYOUT-ALIKE` would warn on each. The frame's own variety comes from the shell and its arrangement, chosen once.
 
 ### The guide
@@ -75,8 +81,8 @@ Every framed screen shares the frame's first levels, so `screenSignature` reads 
 ### Measuring it
 
 The next trial runs the same nine builds. It should show more screens from a content pattern (9 of 29 now), framed
-apps with every screen in one frame, and no copied shells. `signatures.mjs` and `partsOf` read the composed parts too,
-so a framed screen's signature is read from its content.
+apps with every screen in one frame, and no copied shells. `signatures.mjs` reads a framed screen's signature from
+its content.
 
 ## Not done this way
 
@@ -90,7 +96,7 @@ so a framed screen's signature is read from its content.
 ## Rules and Constraints
 
 - A frame is an ordinary composed component; nothing at run time knows about frames.
-- A frame's `content` names a `children` map of a node in its tree. Its `menu` names a `nav`.
+- A frame's `content` and `menu` are paths of children maps in its tree; a pattern's `frame` names two of its slots.
 - A framed screen's root is the frame with the screen's nodes at the content path, merged as any composed use.
 - `ui_screen_create` frames a new screen only when the app's start screen is framed, and never when `frame` is `false`.
 - The shell's own slots stay in the composed part. A screen's slots are paths in the screen.
@@ -101,3 +107,15 @@ so a framed screen's signature is read from its content.
   "Go with both defaults").
 - `ui_screen_create` frames a new screen when the app's start screen is framed, unless `frame` is `false` (owner,
   2026-12-26: "Go with both defaults").
+
+## As built
+
+- stateui-app: `PatternFrame` and `ComposedFrame` (`src/core/blueprint/types.ts`); `readPattern` reads `frame`
+  (`src/core/convention/patterns.ts`); `contentKeys` and the framed signature in `validateAlikeScreens`
+  (`src/core/validate/alike.ts`). Tests: `patterns.test.ts`, `alike.test.ts`.
+- statenet: `src/stateui/application/screenFrames.ts` (the frame's name, root, menu items, and the pending part the
+  check reads); `CreatePartApp` (`CreateApp.ts`) and `CreateScreen` frame screens; `WritePattern` takes `frame` and
+  `WriteComposed` keeps it; the tools in `partAppTools.ts`, `appTools.ts`, `patternTools.ts`, `catalogTools.ts`; the
+  hit in `StateUiPatternCatalog.ts`; guide steps 4 and 5 in `guide.ts`; the library seed `seed/4`.
+- stateui-mcp: `frame` on the five shells in `scripts/library/screens/`; `scripts/measurement/signatures.mjs`. Tests:
+  `test/patternCreate.test.ts` ("framed screens").
