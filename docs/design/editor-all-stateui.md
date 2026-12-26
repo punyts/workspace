@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a to 6t built.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6u built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -637,8 +637,7 @@ runs its tools:
      of their logic (`splitState`'s `bound`), and `editor/pages.mjs` keys the editor's `inputs` and `outputs` by where
      each field went. A namespace the logic names whole (the side's `sideShow` writes `part`, `form` and the rest whole)
      stays one working value, `$.work.<ns>`. Fifteen view models and their bindings are gone; of the other pages, 133 fields left `$.data`.
-     Settings the edge writes as facts (`no*`, `has*` flags, a page's `tab`) stay data for now; making them rules over
-     facts, as the editor's `FACT_LOGIC` does, is a later change. Which properties a component writes comes from the
+     The `no*` and `has*` flags the edge wrote are rules over facts since 6u; a page's `tab` stays data. Which properties a component writes comes from the
      catalog (`writtenOn`, `written`, `exposed`), and a node that shows part of a working value its component writes
      sets it back by a `heard_` rule, so a panned viewport (`x`, `y`, `zoom`, now all `writtenOn: change`) reaches the
      view the editor keeps. StateUI gains what the views need: an embedded app's bindings take `$.work` on either side
@@ -674,6 +673,18 @@ runs its tools:
      `settings` are gone. Tests: stateui-app `logic.test.ts`; statenet `pageScripts.test.ts`; statenet-server
      `agentRoutes.test.ts` (the streams ended on a persona switch); e2e `personas.spec.ts`, `profile.spec.ts`,
      `home.spec.ts`.
+   - 6u **The flags as rules**: the edge wrote 35 `no*` and `has*` flags into the pages' data (whether a line, form or
+     list shows), settings of nodes rather than data. Asked for on 2026-12-25: "Move the no/has flags into rules".
+     As built: each page computes its flags from the facts of its data by rules that run at start and whenever a
+     fact changes (`magnetic/scripts/system/facts.mjs`: `factRules`, with `blank`, `none` and `some` for a text and a
+     list), and the split makes each flag the setting of the node it hides (`#id.hidden`). The org pages' title line,
+     notice and error show while each has text, so a refusal sets the error and clears the notice; the home page's
+     persona menu, billing's packs, a connection's secret and endpoints, Shared with us, a support view's data, and
+     the org page's forms, lists, SAML lines, invite link and SCIM token follow their facts. Where no fact was data,
+     the edge now writes the fact: the org page's `ssoAvailable`, `scimOn` and `scimMember` (statenet
+     `edge/orgs/OrgApp.ts`). Tests: magnetic `test/systemSeed.test.ts`; statenet `HomeApp.test.ts`; statenet-server
+     `orgSettings.test.ts`, `scim.test.ts`, `billing.test.ts`, `sharedData.test.ts`; e2e `orgs.spec.ts`,
+     `billing.spec.ts`, `connections.spec.ts`, `data.spec.ts`, `share.spec.ts`, `home.spec.ts`, `personas.spec.ts`.
 
 ## Rules and Constraints
 
