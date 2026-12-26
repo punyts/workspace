@@ -30,8 +30,9 @@ still came out the same. There were three reasons.
 ### Arrangements on a pattern
 
 A pattern may hold `arrangements`: two or more named alternatives over the same tree, in order. The agent picks one
-with `ui_screen_create`'s `arrangement` (and `ui_app_create`'s `home.arrangement`). The first is laid out when none is
-named, and a pattern without arrangements works as before.
+with `ui_screen_create`'s `arrangement` (and `ui_app_create`'s `home.arrangement`). When none is named, the create
+takes the arrangement the latest search matched for that pattern, else the first, and a pattern without arrangements
+works as before.
 
 - An arrangement is `{ summary, purposes, writes }`. Each write replaces a node's `layout` or `placement` whole, or
   its `orientation` (a name: a menu's items in a column or a row), at a path in the tree: a grid's `cols`, a child's `span`, `basis`, `grow`, `maxWidth` or `height`, `collapseBelow`.
@@ -57,6 +58,15 @@ summary), so the agent sees the alternatives even when its words matched only th
 finds `dashboard` with `hero-figure`. Of two phrases that share as many words, it names the one with fewer words
 the need lacks. On a server with embeddings, a pattern's text includes its arrangements'
 summaries and purposes.
+
+### A create follows the search
+
+A trial build showed agents leaving `arrangement` out: of 29 screens, 9 came from a pattern and 1 named an
+arrangement, so the search's matched arrangement was lost to the first. Each tool set keeps the arrangement its latest
+`ui_patterns_search` matched for each pattern found (`MatchedArrangements`); a hit that matched none forgets that
+pattern's. `ui_screen_create` and `ui_app_create`'s `home` take it when they name the pattern and no arrangement,
+and their result names it (`arrangement`), so the agent sees the layout it got. An arrangement named in the call
+always wins. The memory lives as long as the tool set: one stdio server, or one agent's tools at the edge.
 
 ### The library's arrangements
 
@@ -132,7 +142,7 @@ so the panel can clear it. Presentations set it per component:
 
 - **Step 1 (plan)** decides, for each screen, what it puts first and what gets the most room, from the subject: one
   big figure, a dense strip, or a list beside a reader.
-- **Step 5** picks the arrangement of the pattern that fits the plan (each result lists them).
+- **Step 5** says the screen is laid out as the arrangement the search matched, and `arrangement` picks another.
 - **Step 8** names the warning below, to heed unless the screens are meant to look alike.
 
 ### Screens laid out alike
@@ -148,7 +158,11 @@ through and refuses every other.
 `stateui-mcp/scripts/measurement/signatures.mjs <phase>...` counts, per measured phase, the screens, their distinct
 signatures, the signatures more than one build shares, and the screens alike another of their app. On the phases
 already measured, which predate the screen patterns: baseline 22 distinct of 23 screens, after-guide 27 of 31,
-after-phone-width 29 of 29. No phase has been built since this work (`runBuild.mjs`).
+after-phone-width 29 of 29. The first trial with the patterns (after-varied-screens, 2026-12-26: nine builds of
+`runBuild.mjs`, Opus 5.5) made 27 distinct of 29: 9 screens from a pattern, most of them home, 1 naming an
+arrangement. Its builds took 6.6 to 11.6 minutes with 6.6% of calls failing, against 10 to 17.5 minutes and 12.3% in
+after-phone-width. Two finance builds put `topNavigation` on home and built the dashboard by hand inside it: a shell
+pattern and a content pattern are each a whole screen, so an agent that wants a menu on every screen picks one.
 
 ## Not done this way
 
@@ -164,7 +178,8 @@ after-phone-width 29 of 29. No phase has been built since this work (`runBuild.m
 - An arrangement writes only `layout` and `placement` values, or `null` to leave a node out. It adds, renames and
   moves no node, and every slot it shows keeps its path.
 - An arrangement draws children in key order: no placement `order`, `col` or `row`, and no `region` layout.
-- The first arrangement is the default. A pattern without `arrangements` works unchanged.
+- A create without an arrangement takes the one the latest search of the tool set matched for the pattern, else the
+  first. An arrangement the call names wins. A pattern without `arrangements` works unchanged.
 - A `choice` param writes property values only through its options, and has no `paths`.
 - Search lists every arrangement of a pattern it finds. The agent's texts name no single arrangement as the default.
 
@@ -173,6 +188,8 @@ after-phone-width 29 of 29. No phase has been built since this work (`runBuild.m
 - The header choice and the section framing are part of this work, with the arrangements (owner, 2026-12-25: "Include
   all three").
 - `ui_validate` warns of screens laid out alike, besides the guide asking (owner, 2026-12-26: "build the rest out").
+- A create without an arrangement follows the search's match rather than the first (owner, 2026-12-26: "Yes, make it
+  follow").
 
 ## As built
 
@@ -185,12 +202,14 @@ after-phone-width 29 of 29. No phase has been built since this work (`runBuild.m
 - statenet: `application/partAppCheck.ts` (`TreeChoice.arrangement`), `use-cases/WritePattern.ts`,
   `ports/PatternCatalog.ts`, `infrastructure/StateUiPatternCatalog.ts` (arrangements in search and hits, the tie of two phrases),
   `application/catalogTexts.ts`, `infrastructure/mcp/partAppTools.ts`, `patternTools.ts`, `catalogTools.ts`,
+  `matchedArrangements.ts` (the search's match a create follows), `workspaceTools.ts`, `appTools.ts`,
   `guide.ts` (steps 1, 5 and 8), and the library and theme seeds.
 - stateui-components: panel's `sections` (`panel.state.json`, `panel.view.css`), `card.view.css`
   (`--section-border`). Test: `panel-toolbar.browser.test.ts`.
 - stateui-mcp: `scripts/library/screens/*.pattern.json` (arrangements, the `header` panel and choice, the `figures`,
   `key` and `top` grouping nodes),
-  `scripts/themes/presentations.mjs` (editorial, minimal, roomy), `scripts/measurement/signatures.mjs`. Tests:
+  `scripts/themes/presentations.mjs` (editorial, minimal, roomy), `scripts/measurement/signatures.mjs` and
+  `common.mjs` (`startBuildServer`, `partsOf`). Tests:
   `patternCreate.test.ts` (every arrangement and every choice option of every library pattern creates a valid screen; a named arrangement and option are laid out; an
-  unknown arrangement is refused), `StateUiPatternCatalog.test.ts` ("arrangements": a need for a rail finds `figures-beside-chart`).
+  unknown arrangement is refused; a create without one follows the latest search's match), `StateUiPatternCatalog.test.ts` ("arrangements": a need for a rail finds `figures-beside-chart`).
 - magnetic: `scripts/buildSystemSeed.mjs` lets `SUI-LAYOUT-ALIKE` through. Test: `systemSeed.test.ts`.
