@@ -356,3 +356,10 @@ None yet.
   `theme.test.ts` ("should take a tone's base as its text when a theme sets the base alone, and warn when that text
   does not read on its soft fill or the page"), `dataColors.test.ts`, `overlays.test.ts`, the badge, button and
   toggle-button browser tests, the text visual reference.
+- Tried again after the text change (2026-12-25), with toned badges, chips, buttons and an alert added: every tone's
+  text read on its soft fill (the blue preset's 4.61 to 6.92:1). It found and fixed a playful alert drawn as a stadium,
+  as `corners: pill` reached every tall box: the shared sheet's pill also sets `--corner-radius-box` to the large radius
+  (stateui-app `sharedSheet.ts`), which the alert, card, panel, modal, popover, menu, window, tour card, accordion, board
+  columns, calendar views, code block and editor, tooltip, info tip and file drop zone use first; and a link button
+  sitting above the buttons in its row, as it dropped the control height (`button.view.css`). Tests:
+  `sharedSheet.test.ts`, `alert.browser.test.ts`, `button.browser.test.ts`.
