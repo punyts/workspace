@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a to 6v built.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6w built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -637,7 +637,7 @@ runs its tools:
      of their logic (`splitState`'s `bound`), and `editor/pages.mjs` keys the editor's `inputs` and `outputs` by where
      each field went. A namespace the logic names whole (the side's `sideShow` writes `part`, `form` and the rest whole)
      stays one working value, `$.work.<ns>`. Fifteen view models and their bindings are gone; of the other pages, 133 fields left `$.data`.
-     The `no*` and `has*` flags the edge wrote are rules over facts since 6u, and a page's tab since 6v. Which properties a component writes comes from the
+     The `no*` and `has*` flags the edge wrote are rules over facts since 6u, a page's tab since 6v, and the last flags since 6w. Which properties a component writes comes from the
      catalog (`writtenOn`, `written`, `exposed`), and a node that shows part of a working value its component writes
      sets it back by a `heard_` rule, so a panned viewport (`x`, `y`, `zoom`, now all `writtenOn: change`) reaches the
      view the editor keeps. StateUI gains what the views need: an embedded app's bindings take `$.work` on either side
@@ -692,6 +692,13 @@ runs its tools:
      (`factRules`), so the tabs' `active` is the node's own setting. Your apps keeps a tab the person shows that is
      not `opensOn` and moves `opensOn` to it, which replaces `tabNow`. Tests: statenet `HomeApp.test.ts`;
      statenet-server `sitePages.test.ts`, `orgSettings.test.ts`, `admin.test.ts`; e2e `home.spec.ts`, `orgs.spec.ts`.
+   - 6w **The last flags as rules**: the org page's `notBuilder`, `scimIsOn` and `scimIsOff` and the data page's
+     `noRightsLine` (a text that was empty to hide its line). Asked for on 2026-12-25: "Move the remaining flags into
+     rules". As built: the edge writes the fact `builder`, and rules compute `notBuilder` from it and SCIM's switch from
+     whether the page has a token (`scimCounts` as served, `scimToken` once made), so making a token no longer sets the
+     flags; the no-rights line is always its text and hides while `$.data.rights` has records. `isOrg` (the workspace is
+     an org's) and the admin page's `statusNow` (the filter the server chose) are facts the logic reads, and stay.
+     Tests: statenet-server `orgSettings.test.ts`, `scim.test.ts`; e2e `orgs.spec.ts`, `data.spec.ts`.
 
 ## Rules and Constraints
 
