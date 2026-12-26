@@ -80,9 +80,20 @@ the first node with one. It needs no frame metadata, which the assembled documen
 
 ### Measuring it
 
-The next trial runs the same nine builds. It should show more screens from a content pattern (9 of 29 now), framed
-apps with every screen in one frame, and no copied shells. `signatures.mjs` reads a framed screen's signature from
-its content.
+`signatures.mjs` reads a framed screen's signature from its content. The after-framed-screens trial (2026-12-26:
+nine builds of `runBuild.mjs`, Opus 5.5, the same requests as after-varied-screens):
+
+- Every build passed `frame` to `ui_app_create`, and every one chose `universal.screen.topNavigation`. All 32 screens
+  of the nine apps sit in their app's frame; no build copied a shell or wrote a second menu.
+- 16 of 32 screens came from a content pattern (9 of 29 before), 4 naming an arrangement. Signatures: 32 distinct of
+  33 screens, none alike another of its app.
+- Builds took 7.2 to 9.9 minutes; 73 of 1,149 calls failed (6.4%, 6.6% before).
+- Five failed calls were frame edits: three store builds linked a cart count in the frame's header to the app's data
+  (`$.data.session...`), and `ui_composed_write` refused it with `SUI-LINK-MISSING`. A composed component is checked in
+  a probe app with nothing bound, even one scoped to a single app. store-2 and store-3 got past it by exposing the
+  count for screens to set; store-1 left the count out.
+- One shell for all nine is a new sameness: nothing in the briefs called for a side menu or bottom tabs, but every app
+  now opens with the same header and horizontal menu.
 
 ## Not done this way
 
