@@ -609,10 +609,12 @@ runs its tools:
      views' revision, and deletions and a new `outputs` not crossing (stateui-components `embedded-app`); a panel's
      `measure` reading the light DOM (`panel`); a translation change refused part way leaving the page behind
      (statenet `viewRoutes.ts`); the run page's zoom key firing once; a connection's typed secret kept in the
-     side's data. Left: the side's `act` still holds the secret it sent (clearing it would send the act again);
-     `pageBrowser`'s kept values are shared by every page app of the origin; about 600 unused `views.*`,
-     `inspect.*` and `shell.*` texts in statenet's `text.ts`; statenet-server's `editor.browser.test.ts` still
-     drives the removed shell; it was removed in the full verification (its cases are in the e2e specs).
+     side's data. Cleared after 6x (asked for on 2026-12-26: "Clear the leftovers"): the side lets go of its `act` once
+     a write is answered or refused (emptied, so `sideAct` asks for nothing more), so the secret it sent is held no
+     longer; `pageBrowser` keeps a page's values under the page's name (`AppPageOptions.page`, `data-page`), so
+     one page of the origin reads none another kept; the 164 texts of `text.ts` no source named (656 entries in four
+     languages) are gone. statenet-server's `editor.browser.test.ts` drove the removed shell; it was removed in the
+     full verification (its cases are in the e2e specs).
      The full verification fixed: every field raises `leave` when the focus leaves it (stateui-components
      `field.ts`), and the Locale view saves a translation then, in the language it was typed in, never one in a
      language being removed (`localeView.ts`, `locale.mjs`); a save refused as stale reads the app again and goes
