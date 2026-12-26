@@ -314,6 +314,9 @@ test.describe("The editor's views", () => {
         await expect(side.getByRole('alert')).toHaveCount(0);
         await side.getByRole('button', { name: 'Add the field' }).click();
         await expect(side.getByRole('alert')).toContainText('Give the field a name first.');
+        // It stays once Saved has gone, 1.5 s after the write
+        await page.waitForTimeout(2_000);
+        await expect(side.getByRole('alert')).toContainText('Give the field a name first.');
     });
 
     test('a card of the graph opens its editor beside it: the app leads to its screens, a theme to the Theme view and back', async ({ page }, info) => {

@@ -137,9 +137,9 @@ test.describe('The Locale view', () => {
 
         // Assert: saved, so German counts one more; read again, it is the app's
         await expect(localePage.getByText('16 of 19 translated').filter({ visible: true })).toBeVisible();
-        // Sent as the field was left, not after the 600ms pause in typing
+        // Sent as the field was left, not after the 600ms pause in typing (CI's runners took 414ms)
         expect(sent.length).toBeGreaterThan(0);
-        expect(sent[0]! - left).toBeLessThan(400);
+        expect(sent[0]! - left).toBeLessThan(550);
         await editor.goto(appId);
         await pickView(editor, page, 'Locale');
         await expect(canvasPage(page, 'Locale').getByRole('textbox', { name: 'add in German', exact: true })).toHaveValue('Bestellung hinzufügen');
