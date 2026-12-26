@@ -14,7 +14,8 @@ const external = process.env['E2E_SERVER'] === 'external';
 export default defineConfig({
     testDir: '.',
     testMatch: '**/*.spec.ts',
-    timeout: 60_000,
+    // GitHub's runners take about twice as long as a desktop: the long editor flows took 40–50 s here and ran out of 60 s there
+    timeout: process.env['CI'] ? 120_000 : 60_000,
     expect: { timeout: 10_000 },
     fullyParallel: false,
     workers: 1,
