@@ -281,12 +281,16 @@ test.describe('The Locale view', () => {
     });
 
     test('sends a translation refused for a conflict once more at the revision read again', async ({ page }) => {
-        // Arrange: the first translation write answers a conflict, as when the agent wrote the app first
+        // Arrange: the first translation write answers a conflict, as when the agent wrote the app first: a French text is
+        // written past the page, so the app's revision moves
         let refused = 0;
         const route = (url: URL): boolean => url.pathname.endsWith('/views/locale');
         await page.route(route, async (handled) => {
             if (handled.request().method() === 'POST' && refused === 0) {
                 refused++;
+                const at = ((await (await page.request.get(`/edit/${appId}/source`)).json()) as { revision: number }).revision;
+                const moved = await page.request.post(`/edit/${appId}/views/locale`, { data: { revision: at, language: 'fr', writes: [{ tree: 'home', op: 'set', path: 'root.children.add._title', value: 'Ajouter' }] } });
+                expect(moved.status(), await moved.text()).toBe(200);
                 await handled.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ message: 'The app changed since it was read.' }) });
                 return;
             }

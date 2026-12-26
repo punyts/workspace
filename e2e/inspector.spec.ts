@@ -1373,8 +1373,9 @@ test.describe("The inspector's Data section", () => {
         // Assert: the line says what the text shows; the part is named and a rule sets its text, at start and on each change of the menu, which the app shows
         await expect(panel().getByText(`Text: Count of ${dataset}`, { exact: true }).filter({ visible: true })).toBeVisible();
         expect(await settingsOf(page, '$.screens.home.children.tally')).toEqual({ component: 'text', _text: 'Tally', '@id': 'tally' });
-        const logic = (await (await page.request.get(`/edit/${editor.appId}/views/logic`)).json()) as { units: { group: string; name: string; value: unknown }[] };
-        expect(logic.units.find((unit) => unit.name === 'tallyText')?.value).toEqual({ when: { path: '$.data.menu' }, onLoad: true, do: [{ command: 'set', target: '#tally._text', value: '{{ string(size($.data.menu)) }}' }] });
+        // The app's rules as its source holds them: the page reads its logic from there
+        const rules = async (): Promise<Record<string, unknown>> => (((await (await page.request.get(`/edit/${editor.appId}/source`)).json()) as { body: { logic?: { rules?: Record<string, unknown> } } }).body.logic?.rules ?? {});
+        expect((await rules())['tallyText']).toEqual({ when: { path: '$.data.menu' }, onLoad: true, do: [{ command: 'set', target: '#tally._text', value: '{{ string(size($.data.menu)) }}' }] });
         await expect(editor.app.getByText('2', { exact: true }).filter({ visible: true })).toBeVisible();
 
         // Act: Change, An expression…, typed and shown
@@ -1403,7 +1404,7 @@ test.describe("The inspector's Data section", () => {
             await panel().getByRole('button', { name: 'Show this', exact: true }).click();
             await expect(panel().getByText(said, { exact: true }).first()).toBeVisible();
         }
-        expect(((await (await page.request.get(`/edit/${editor.appId}/views/logic`)).json()) as { units: { name: string; value: unknown }[] }).units.find((unit) => unit.name === 'tallyText')?.value).toEqual({ when: { path: '$.data.menu' }, onLoad: true, do: [{ command: 'set', target: '#tally._text', value: '{{ string(size($.data.menu)) }}' }] });
+        expect((await rules())['tallyText']).toEqual({ when: { path: '$.data.menu' }, onLoad: true, do: [{ command: 'set', target: '#tally._text', value: '{{ string(size($.data.menu)) }}' }] });
 
         // Act
         await expression.fill('size($.data.menu) * 10');
@@ -1421,8 +1422,7 @@ test.describe("The inspector's Data section", () => {
 
         // Assert: the text's own field is back, and the app has no rule of it
         await expect(panel().getByRole('textbox', { name: 'Text', exact: true })).toHaveValue('Tally');
-        const after = (await (await page.request.get(`/edit/${editor.appId}/views/logic`)).json()) as { units: { name: string }[] };
-        expect(after.units.map((unit) => unit.name)).not.toContain('tallyText');
+        expect(Object.keys(await rules())).not.toContain('tallyText');
         expect(await settingsOf(page, '$.screens.home.children.tally')).toEqual({ component: 'text', _text: 'Tally', '@id': 'tally' });
     });
 

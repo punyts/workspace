@@ -1,6 +1,6 @@
 # The editor as StateUI only
 
-Status: designed 2026-12-17; stages 1 to 5 and 6a to 6w built.
+Status: designed 2026-12-17; stages 1 to 5 and 6a to 6x built.
 
 Asked for on 2026-12-17, after the Boxes layer and the x-ray fixes were built as script in the edge:
 
@@ -699,6 +699,20 @@ runs its tools:
      flags; the no-rights line is always its text and hides while `$.data.rights` has records. `isOrg` (the workspace is
      an org's) and the admin page's `statusNow` (the filter the server chose) are facts the logic reads, and stay.
      Tests: statenet-server `orgSettings.test.ts`, `scim.test.ts`; e2e `orgs.spec.ts`, `data.spec.ts`.
+   - 6x **The views read the app's document in the page**: `GET views/locale`, `GET views/code` and the units of
+     `GET views/logic` read only the app's own document, which the page already holds. Asked for on 2026-12-26: "Audit
+     the view routes", then "Move them". As built: `GET /edit/<id>/source` carries `code`, the stored themes, modules
+     and models (with their bases) the app uses, each at its revision (stateui-app's `editorCodeFor`). The page reads
+     the Locale view (`localeInfo`), the Logic view's and side panel's units, handlers and screens (`logicInfo`), and
+     the Code pane's list and parts (`codeParts`, `codePart`) from the live document, the source and the editor
+     library, through the embedded app functions `localeRead`, `logicRead` and `codeAnswers`. `GET views/logic`
+     answers only what the server holds: the app's revision, the trace's failures, the connections and the functions; `GET views/locale`
+     and `GET views/code` are gone, their POSTs stay. The Code pane reads the source again after each write and in Code
+     mode with each live document, and a part read waits for a source at the revision a write answered (`min`). The
+     graph, part, theme, components, previews, blocks, kept and state reads stay routes: they read workspace, server or
+     library data. Tests: stateui-app `viewReads.test.ts`; stateui-components `views/viewReads.test.ts`,
+     `editorCode.test.ts`; statenet-server `viewRoutes.test.ts`, `blocksRoutes.test.ts`; e2e `inspector.spec.ts`,
+     `locale-view.spec.ts`, `logic-forms.spec.ts`, `views.spec.ts`, `editor.spec.ts`.
 
 ## Rules and Constraints
 
