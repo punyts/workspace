@@ -1,0 +1,103 @@
+# Framed screens: one shell around every screen
+
+Status: designed (2026-12-26), not built.
+
+Asked for on 2026-12-26, after the first trial with screen patterns:
+
+> Draft the navigation design
+
+## The problem
+
+In the after-varied-screens trial (`varied-screens.md`, "Measuring it"), 9 of 29 screens came from a pattern, most of
+them home. Two of the three finance builds put `universal.screen.topNavigation` on home and then built the dashboard by
+hand in its `content` slot, though `universal.screen.dashboard` was the first hit for the need. One booking build did the
+same. finance-2 copied `topNavigation` again for its second screen and filled the menu a second time.
+
+A shell (`stateui-layout-shells.md`) and a content pattern are each a whole screen, and a screen has one root. An
+agent that wants a menu on every screen must pick the shell, and then the content patterns are of no use to it. The
+guide says a header or menu shared by screens is best one composed component placed in each screen, but no build did
+that.
+
+Nothing at run time needs to change. A composed component's use merges over its tree by path, so
+`{ "component": "shop-frame", "children": { "content": { "children": { … } } } }` already draws the frame around
+whatever the screen puts in `content`. A `nav` marks the item whose `screen` is the current route by itself, so one
+frame serves every screen unchanged. What is missing is a tool path that builds the frame once and puts each new
+screen in it.
+
+## Design
+
+### A frame is a composed component with a content path
+
+A composed component may name `content`: the path in its tree where a screen's content goes, such as
+`children.content.children`. A component with `content` is a **frame**. `ui_composed_write` takes `content`, and checks
+that it names a `children` map of a node in the tree. Its `menu` (optional) names the `nav` whose items reach the
+screens.
+
+The five shells that wrap content declare which slot is the content, `"frame": "content"`, and which is the menu,
+`"frameMenu": "menu"`: `topNavigation`, `sideNavigation`, `bottomTabs`, `feed` and `marketing`. The other shells
+(`threePane`, `chatFirst`, `controlRoom` and the rest) lay out the whole screen and stay screen patterns.
+
+### `ui_app_create` makes the frame
+
+`ui_app_create` takes `frame: { pattern, params?, arrangement? }`, a shell that declares a frame. It copies the shell
+with its params into the owner's composed component `<app>-frame` and fills the menu with one `menuItem` per screen of
+the plan (home and the `screens` placeholders, in order: key, `_label` from the title, `screen`). A placeholder with
+`menu: false` gets no item, for a checkout or a confirmation that is reached by a button. Home goes in the frame's
+content: `home` is a content pattern or a node tree as now, and its slot paths come back under the content path.
+
+The result adds `frame: { name, slots }`, the shell's slots other than the content one (`menu`, `headerActions`,
+`footer`) as paths in the composed part, to change with `ui_composed_write`. The part, the app and home are written as
+one change, or nothing is.
+
+### `ui_screen_create` puts a new screen in the frame
+
+When the app's start screen is framed (its root is a frame), a new screen is framed too: its pattern or root goes in
+the frame's content, and the slot paths it returns are under the content path. `frame: false` makes a screen without
+it, such as a sign-in or a full-bleed checkout; `frame: "<name>"` picks another frame of the owner's. A screen added
+with no placeholder gets no menu item; the result says so (`menu: "not listed"`) with the path to add one.
+
+This reads the app's document, not a memory of the session: a later session, or a person in the editor, gets the
+same behaviour.
+
+### Variety and the signature
+
+Every framed screen shares the frame's first levels, so `screenSignature` reads a framed screen from its content
+(the node at the frame's content path), not from the frame. Otherwise every framed screen would read as alike and
+`SUI-LAYOUT-ALIKE` would warn on each. The frame's own variety comes from the shell and its arrangement, chosen once.
+
+### The guide
+
+- **Step 4 (app)** searches for the shell, then `ui_app_create` with `frame` for the shell and `home` for the home
+  screen's content pattern. A shell with no frame (`threePane`, `chatFirst`) is still `home` itself.
+- **Step 5 (screens)** needs no change for framed apps. It names `frame: false` for a screen outside the frame.
+- The sentence on a shared header as a composed component placed in each screen is replaced by the frame.
+
+### Measuring it
+
+The next trial runs the same nine builds. It should show more screens from a content pattern (9 of 29 now), framed
+apps with every screen in one frame, and no copied shells. `signatures.mjs` and `partsOf` read the composed parts too,
+so a framed screen's signature is read from its content.
+
+## Not done this way
+
+- **A `frame` argument naming a shell on each `ui_screen_create`.** Each screen would get its own copy of the shell,
+  and a menu change would be made once per screen. The agent would also have to pass it on every call, and the trial
+  showed agents leave arguments like `arrangement` out.
+- **A frame around the screens at run time** (the app node drawing a header and menu). An app is its screens, with no
+  shell: a frame stays a node in each screen, which every screen can leave out or change.
+- **Only a stronger guide sentence.** The guide already says to use a composed component, and no build did.
+
+## Rules and Constraints
+
+- A frame is an ordinary composed component; nothing at run time knows about frames.
+- A frame's `content` names a `children` map of a node in its tree. Its `menu` names a `nav`.
+- A framed screen's root is the frame with the screen's nodes at the content path, merged as any composed use.
+- `ui_screen_create` frames a new screen only when the app's start screen is framed, and never when `frame` is `false`.
+- The shell's own slots stay in the composed part. A screen's slots are paths in the screen.
+
+## Decisions
+
+- The menu starts with every screen of the plan, and a placeholder with `menu: false` is left out (owner, 2026-12-26:
+  "Go with both defaults").
+- `ui_screen_create` frames a new screen when the app's start screen is framed, unless `frame` is `false` (owner,
+  2026-12-26: "Go with both defaults").
