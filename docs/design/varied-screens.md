@@ -88,9 +88,12 @@ arrangement still moves no node. Instead the pattern's tree holds the grouping n
 - `dashboard`'s figures sit in a `figures` panel (its slot is `children.body.children.figures.children`): a grid of
   three, two under a wide first, a tight strip, or a column beside the chart.
 - `recordDetail` holds a `key` band (a raised panel with a four-column description list, param `key`: the record's
-  first four fields). Every arrangement but `key-band` leaves it out.
+  first four fields). Every arrangement but `key-band` leaves it out. Under the band, the description list starts
+  after the key fields: a `fields` param skips the fields an earlier `field` or `fields` param of the same dataset
+  shows in the arrangement, which also keeps a card from listing its title's field again.
 - `settings`'s `tabs` sets the menu's orientation to `horizontal` and stacks the body, so the menu runs as a row over
-  the sections and each item still shows its section.
+  the sections and each item still shows its section. The menu marks the first section current. Below the menu's
+  `collapseBelow` (md) the tabs become a menu button, as the side menu does.
 - `recordTable` and `recordCards` put the heading and the toolbar in a `top` panel, a column or a row.
 
 `productGrid` already opens with the heading in its toolbar. Moving a node from one parent to another, with every slot
@@ -175,7 +178,8 @@ after-phone-width 29 of 29. No phase has been built since this work (`runBuild.m
 
 - stateui-app: `core/blueprint/types.ts` (`PatternArrangement`, `arrangements`, the `choice` param type and its
   `options`), `core/convention/patterns.ts` (reading, `checkPattern` for each arrangement and option, `arrangedTree`,
-  `applyPattern`'s `arrangement`, the slots of a left-out node left out, an `orientation` write), `core/validate/alike.ts` (`screenSignature`,
+  `applyPattern`'s `arrangement`, the slots of a left-out node left out, an `orientation` write, field lists that skip
+  fields already shown), `core/validate/alike.ts` (`screenSignature`,
   `SUI-LAYOUT-ALIKE`), `runtime-bundle/build.ts` (the core gate at 284,500 bytes). Tests: `patterns.test.ts`
   ("pattern arrangements", "choice params"), `validate/alike.test.ts`.
 - statenet: `application/partAppCheck.ts` (`TreeChoice.arrangement`), `use-cases/WritePattern.ts`,
