@@ -35,7 +35,8 @@ takes the arrangement the latest search matched for that pattern, else the first
 works as before.
 
 - An arrangement is `{ summary, purposes, writes }`. Each write replaces a node's `layout` or `placement` whole, or
-  its `orientation` (a name: a menu's items in a column or a row), at a path in the tree: a grid's `cols`, a child's `span`, `basis`, `grow`, `maxWidth` or `height`, `collapseBelow`.
+  a menu's `orientation`, `collapseBelow` or `overflow` (names: its items in a column or a row, the width below which
+  it folds into a menu button, what a row does with items that do not fit), at a path in the tree: a grid's `cols`, a child's `span`, `basis`, `grow`, `maxWidth` or `height`, `collapseBelow`.
   Example: `{ "children.body.layout": { "type": "grid", "cols": 2 }, "children.body.children.first.placement":
   { "span": 2 } }`.
 - A write of `null` at a node's path leaves that node out. A param path inside it is skipped, and a slot inside it is
@@ -102,8 +103,9 @@ arrangement still moves no node. Instead the pattern's tree holds the grouping n
   after the key fields: a `fields` param skips the fields an earlier `field` or `fields` param of the same dataset
   shows in the arrangement, which also keeps a card from listing its title's field again.
 - `settings`'s `tabs` sets the menu's orientation to `horizontal` and stacks the body, so the menu runs as a row over
-  the sections and each item still shows its section. The menu marks the first section current. Below the menu's
-  `collapseBelow` (md) the tabs become a menu button, as the side menu does.
+  the sections and each item still shows its section. The menu marks the first section current. The arrangement also sets the menu's
+  `collapseBelow` to `none` and its `overflow` to `scroll`, so on a phone the tabs stay a row that scrolls sideways
+  instead of becoming a menu button.
 - `recordTable` and `recordCards` put the heading and the toolbar in a `top` panel, a column or a row.
 
 `productGrid` already opens with the heading in its toolbar. Moving a node from one parent to another, with every slot
@@ -195,7 +197,7 @@ pattern and a content pattern are each a whole screen, so an agent that wants a 
 
 - stateui-app: `core/blueprint/types.ts` (`PatternArrangement`, `arrangements`, the `choice` param type and its
   `options`), `core/convention/patterns.ts` (reading, `checkPattern` for each arrangement and option, `arrangedTree`,
-  `applyPattern`'s `arrangement`, the slots of a left-out node left out, an `orientation` write, field lists that skip
+  `applyPattern`'s `arrangement`, the slots of a left-out node left out, an `orientation`, `collapseBelow` or `overflow` write, field lists that skip
   fields already shown), `core/validate/alike.ts` (`screenSignature`,
   `SUI-LAYOUT-ALIKE`), `runtime-bundle/build.ts` (the core gate at 284,500 bytes). Tests: `patterns.test.ts`
   ("pattern arrangements", "choice params"), `validate/alike.test.ts`.

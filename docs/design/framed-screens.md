@@ -96,6 +96,22 @@ nine builds of `runBuild.mjs`, Opus 5.5, the same requests as after-varied-scree
 - One shell for all nine is a new sameness: nothing in the briefs called for a side menu or bottom tabs, but every app
   now opens with the same header and horizontal menu.
 
+After the trial, the shell follows the app's use and has arrangements of its own:
+
+- Step 1 of the guide picks the shell from how the app is used: a site visitors browse (a shop, a guesthouse) takes the
+  website shell with a call to action; a tool used at a desk a top menu, or a side menu for many sections; an app used
+  on a phone bottom tabs; entries read one under another a feed. Step 4 says the frame's arrangement and header
+  choice suit the subject.
+- `topNavigation` and `marketing` offer the arrangements `bar` (as before), `brand-led` (the brand, then the menu
+  growing to fill the row) and `centred` (brand and menu centred over each other), and a `header` choice: `plain` or
+  `band` (a raised strip with room around it).
+- The failed calls of both trials also gave four fixes: `ui_component_get` gives an owner component (a pattern's
+  `confirmDialog`, listed by search as `source: owner`, was unknown to it 13 times); a refused call lists its blocking
+  errors before its warnings; a validator's refused options say the shape each validator takes; and `ui_interact` says
+  why a control took no click or fill in 5 seconds (disabled, hidden, covered by another node) instead of the
+  browser's timeout. `ui_interact` and `ui_data_query` say that a test run saves a record to its copy of a shared
+  dataset, which store-1 took for a lost order.
+
 ## Not done this way
 
 - **A `frame` argument naming a shell on each `ui_screen_create`.** Each screen would get its own copy of the shell,
@@ -131,6 +147,7 @@ nine builds of `runBuild.mjs`, Opus 5.5, the same requests as after-varied-scree
   check reads); `CreatePartApp` (`CreateApp.ts`) and `CreateScreen` frame screens; `WritePattern` takes `frame` and
   `WriteComposed` keeps it; `WritePart` checks a component that belongs to an app with that app's `uses` (passed to
   `validatePart`, bound in the probe of `partChecks.ts`); the tools in `partAppTools.ts`, `appTools.ts`, `patternTools.ts`, `catalogTools.ts`; the
-  hit in `StateUiPatternCatalog.ts`; guide steps 4 and 5 in `guide.ts`; the library seed `seed/4`.
-- stateui-mcp: `frame` on the five shells in `scripts/library/screens/`; `scripts/measurement/signatures.mjs`. Tests:
+  hit in `StateUiPatternCatalog.ts`; guide steps 1, 4 and 5 in `guide.ts`; the library seed `seed/4`.
+- stateui-mcp: `frame` on the five shells in `scripts/library/screens/`, the arrangements and `header` choice of
+  `topNavigation` and `marketing`; `scripts/measurement/signatures.mjs`. Tests:
   `test/patternCreate.test.ts` ("framed screens", the frame linking its app's data included).
