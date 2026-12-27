@@ -1,0 +1,126 @@
+# Component looks: more dials for themes to turn
+
+Status: designed (2026-12-27).
+
+Asked for on 2026-12-27: "Have we finished with our goal? Do our apps have more variability now? Let's test. Do tabs
+have several variations/styles? Like, underlined, badge, etc.?" Then: "Let's do one more, thorough, pass on our
+components, including composites, to see if there are any other switches or dials we can use to create more
+variability." This doc covers the first tier of what that pass found and the style bugs it found; the second and third
+tiers are listed at the end for later.
+
+## The problem
+The theme presentation facet (`docs/design/theme-presentation.md`) lets a theme choose a component's look properties.
+It can only choose what a component offers, and most of the looks that make apps alike are fixed in CSS:
+- A button has one hover (`filter: brightness(0.92)`), no shadow and no capitals option.
+- A clickable card changes only its cursor; a card has no accent bar and no overlay layout.
+- A stat tile is bare text, with no surface, icon or accent.
+- Lists, tables and trees have no row hover, and all three mark a selected row with the same sunken fill.
+- A nav holds only menu items (no section headings) and has no surface, divider or shadow of its own.
+- A modal's border is fixed at none, its backdrop cannot blur, and its header and close button have one look.
+- tabs `indicator`, nav `indicator` and modal `side` exist but are not themed.
+
+The presentations also use little of what is themed. The 12 presentations set 82 settings, more than half of them the
+field `titlePosition` and `variant` that all 12 set. No presentation sets a button, card, alert, badge, panel or
+accordion `variant`. And agents choose by subject: in the after-shell-use trial all three store builds chose
+`minimal`, all three bookings `roomy`, and finance `classic` twice. More dials change nothing unless presentations set
+them differently and agents spread their choice.
+
+## Design
+Three parts, built together.
+
+### 1. New look properties (stateui-components)
+Every row is themed. A shared property (`variant`, `corners`, `elevation`, `size`, `density`) is themed by being
+shared; a component's own property is marked `"themed": true`. The first value is today's look and the default, so no
+app changes until a theme or node sets one. All are CSS only unless the row says otherwise.
+
+| Component | Property | Values |
+|---|---|---|
+| button, toggle-button | `elevation` (shared, new) | flat, raised |
+| button, toggle-button | `caps` | false, true |
+| button, toggle-button | `hover` | darken, lift, tint |
+| card | `hover` (only with `interactive`) | none, lift, outline, fill |
+| card | `accent` (with shared `tone`, new) | none, top, start |
+| card | `titleStyle` | heading, title, label |
+| card | `orientation` gains `overlay` (not themed: it depends on the content) | vertical, horizontal, overlay |
+| stat | `appearance` | plain, boxed, accentBar |
+| stat | shared `corners`, `elevation` (for boxed) | |
+| stat | `icon` (node only) and `iconPosition` | chipStart, chipTop; markup and controller |
+| stat | `deltaStyle` | text, badge |
+| alert | `accent` | none, start, top |
+| alert | `titleLayout` | stacked, inline |
+| table | `rowRules` | rows, grid, none; table and table-row |
+| table, list | shared `variant`, `corners` | table ghost, outline; list ghost, outline, soft (inset grouped) |
+| table, list, tree | `hover` | none, row; in record-list's rows |
+| table, list, tree | `selectedStyle` | fill, soft, bar |
+| table | `headerCase` | normal, upper |
+| list | `dividerInset` | full, inset |
+| tree | `guides` | none, lines |
+| nav | shared `variant` | ghost, soft (sunken sidebar), solid (inverse or accent sidebar) |
+| nav | shared `elevation` | flat, raised |
+| nav | `divided` | false, true |
+| nav | `heading` and `divider` children | state (`childComponents`), CSS and markup |
+| nav | `indicator` themed | fill, line, pill |
+| tabs | `indicator` themed, gains `enclosed` and `soft` | line, pill, enclosed, soft |
+| modal | `side` themed | center, end, start, bottom |
+| modal | `headerAlign` | start, center |
+| modal | `closeStyle` | plain, filled, outline |
+| modal | `footerStyle` | plain, sunken |
+| modal | shared `variant` | ghost, outline |
+| modal, command-palette | `backdrop` | dim, blur, none |
+
+The selected-row and hover looks for table, list and tree live once in `record-list.view.css`, as two custom
+properties the three components set from their own value. Modal's header, close button, footer and backdrop live in
+`src/shared/css/overlay.css`, which drawer and sheet looks share.
+
+### 2. Style bugs (fixed first)
+- Button, toggle-button, badge, chip, segmented, heading, markdown and rich-text read the text role's `case` and
+  `tracking` tokens, as text does, so a typography facet that sets capital labels reaches them. Button `caps: true`
+  then only sets the label role's case.
+- Checkbox, switch, segmented and info-tip use `--ui-focus-width` and `--ui-focus-offset` instead of a fixed `2px`.
+- Alert's shared `variant` is narrowed to solid, soft, outline and ghost: `underline` drew as soft and `link` as ghost.
+  `accent` above gives the bar look.
+- Links in markdown and rich text take the link's `--tone-text`, not `--ui-color-focus`.
+- A `codeblock.color` token beside `codeblock.fill`, so a theme can draw dark code blocks in a light app.
+
+### 3. Presentations that differ, chosen by mood
+`themes:build` (`stateui-mcp/scripts/themes/presentations.mjs`) gives each of the 12 presentations a value for every
+tier 1 property where the default does not fit it, so that no two presentations draw a button, card, stat, nav, tabs,
+table and modal the same. For example: playful raises and lifts buttons, accents cards on top and uses a solid nav;
+minimal keeps flat outline cards, rule-less tables and a line indicator; denseData uses grid tables, `selectedStyle:
+bar` and capital headers; cupertino uses inset grouped lists, bottom-sheet modals and a centred header; material
+raises buttons, uses `tabs.indicator: line` and filled close buttons; fluent uses `nav.indicator: line` and a sunken
+modal footer; editorial uses `card.titleStyle: title` and an `enclosed` tab look. The build checks that every pair of
+presentations differs in at least a set number of these properties.
+
+The guide's presentation topic (`statenet/src/stateui/infrastructure/mcp/guide.ts`, `PRESENTATION`) gives each
+presentation its mood in words (bold and friendly, quiet, dense, native, ...) beside its subjects, and tells the agent to
+choose by the mood the plan gave the theme, not only by the subject. Build step 2 says the same in its one line.
+
+### Measuring it
+One trial over the after-shell-use requests (store, booking, finance) and the shell-hints requests (habits, clinic,
+news), three builds each: count the distinct presentations per request and compare screenshots of builds of one
+request. Recorded here under "Measuring it" when run.
+
+## Later tiers
+- Controls and fields: switch `track` and `thumbMark` and `corners`; checkbox `corners` and `variant`; chip and
+  segmented `selectedMark`, segmented `variant`; field `focusStyle`; radio-field `appearance: buttons`, check and radio
+  `appearance` and `labelSide` themed; slider `thumbStyle` and `track`; pin-field `variant`; select options'
+  `selectedMark`; avatar `variant`, `ring`, `fallback`; pagination `variant` and `currentStyle`; breadcrumb `variant`;
+  tooltip and popover `appearance` and `arrow`; divider `lineStyle` and `weight`; badge `caps` and `iconPosition`; link
+  `iconPosition`.
+- Content and data: chart `grid`, `barCorners`, `curve`, `points`; sparkline `curve`, `marker`, `type` themed; calendar
+  `gridLines`, `headerStyle`, `outsideDays`; timeline `line`, `markerStyle`, `align`; stepper `connector` and `markers:
+  bars`; accordion `itemStyle`; disclosure `variant` and `toggleIcon`; carousel `indicator`; toolbar, menu and popover
+  `variant`; message-list `layout: bubbles`; progress `thickness` and `striped`; spinner and progress `shape` themed;
+  markdown `tableStyle` and `linkUnderline`.
+
+## Rules and Constraints
+- A new look property's first value is today's look and its default: adding it changes no app.
+- Every property here is a closed list; CSS uses theme tokens only.
+- `elevation` stays a component setting, never a shared theme default (theme-presentation.md).
+- A value the app writes on a node wins over the theme's.
+- `themes:build` is the only writer of the theme org's presentations.
+- Text in a colour family takes `--tone-text` (card and alert accents, solid nav).
+
+## Decisions
+None yet.
