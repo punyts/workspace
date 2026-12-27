@@ -127,6 +127,8 @@ After the trial, the shell follows the app's use and has arrangements of its own
 - A frame's `content` and `menu` are paths of children maps in its tree; a pattern's `frame` names two of its slots.
 - A framed screen's root is the frame with the screen's nodes at the content path, merged as any composed use.
 - `ui_screen_create` frames a new screen only when the app's start screen is framed, and never when `frame` is `false`.
+- A frame belongs to its app: deleting the app deletes it, and a write keeps children at its content and menu paths.
+- A placeholder is a screen whose root is a bare panel or a bare frame; only a placeholder is taken over by `ui_screen_create`.
 - The shell's own slots stay in the composed part. A screen's slots are paths in the screen.
 - A component that belongs to an app is checked with that app's bindings, so a frame may link the app's data. A
   component of no app is checked with nothing bound.
@@ -145,7 +147,7 @@ After the trial, the shell follows the app's use and has arrangements of its own
   (`src/core/validate/alike.ts`). Tests: `patterns.test.ts`, `alike.test.ts`.
 - statenet: `src/stateui/application/screenFrames.ts` (the frame's name, root, menu items, and the pending part the
   check reads); `CreatePartApp` (`CreateApp.ts`) and `CreateScreen` frame screens; `WritePattern` takes `frame` and
-  `WriteComposed` keeps it; `WritePart` checks a component that belongs to an app with that app's `uses` (passed to
+  `WriteComposed` keeps it and its paths; `DeletePart` deletes an app's components with it (`deleteRule`'s `goesWith`); `GetComponent` gives an owner component and its frame; `WritePart` checks a component that belongs to an app with that app's `uses` (passed to
   `validatePart`, bound in the probe of `partChecks.ts`); the tools in `partAppTools.ts`, `appTools.ts`, `patternTools.ts`, `catalogTools.ts`; the
   hit in `StateUiPatternCatalog.ts`; guide steps 1, 4 and 5 in `guide.ts`; the library seed `seed/4`.
 - stateui-mcp: `frame` on the five shells in `scripts/library/screens/`, the arrangements and `header` choice of
