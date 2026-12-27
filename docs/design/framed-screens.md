@@ -112,6 +112,22 @@ After the trial, the shell follows the app's use and has arrangements of its own
   browser's timeout. `ui_interact` and `ui_data_query` say that a test run saves a record to its copy of a shared
   dataset, which store-1 took for a lost order.
 
+The after-shell-use trial (2026-12-26: nine builds, the same requests, after the shell choice and the message fixes):
+
+- The shell follows the request: the six store and booking builds took `marketing`, the website shell; the three
+  finance builds took `topNavigation`. Eight named the `brand-led` arrangement and one `centred`; six chose the `band`
+  header. No build took bottom tabs or a side menu, which no brief asked for. Builds of one request still chose alike.
+- 20 of 33 screens came from a pattern (16 of 32 before), 4 naming an arrangement. Signatures: 31 distinct of 33,
+  none alike another of its app.
+- Builds took 6.6 to 13.6 minutes; 56 of 1,091 calls failed (5.1%, 6.4% before). The causes are spread out: four
+  `oneOf` options given as `{ values }`, four `ui_component_get` calls, three of them for the library name
+  `universal.composed.confirmDialog` that the booking pattern's slot text gave, three unknown `textRole` names (`muted`,
+  `lead`), two `colSpan`, two `_label` on a button. After the trial the booking and chat-first slot texts name the
+  component, `ui_component_get` takes a dotted name by its last segment, and `ui_model_write` shows a `validators`
+  example.
+- Two `ui_interact` clicks on a `recordGrid` card were reported as not shown; a card outside a grid takes the click,
+  so the cause is not known.
+
 ## Not done this way
 
 - **A `frame` argument naming a shell on each `ui_screen_create`.** Each screen would get its own copy of the shell,
