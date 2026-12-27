@@ -99,7 +99,27 @@ choose by the mood the plan gave the theme, not only by the subject. Build step 
 ### Measuring it
 One trial over the after-shell-use requests (store, booking, finance) and the shell-hints requests (habits, clinic,
 news), three builds each: count the distinct presentations per request and compare screenshots of builds of one
-request. Recorded here under "Measuring it" when run.
+request.
+
+Run on 2026-12-27 (`.measurements/looks`), before card looks existed. The presentation each build chose, and its
+minutes:
+
+| Request | Build 1 | Build 2 | Build 3 |
+|---|---|---|---|
+| store | minimal, 7.3 | roomy, 7.3 | roomy, 11.5 |
+| booking | roomy, 7.1 | roomy, 7.3 | roomy, 8.0 |
+| finance | classic, 8.2 | classic, 9.8 | classic, 7.2 |
+| habits | roomy, 14.3 | roomy, 10.4 | none, 10.5 |
+| clinic | denseData, 13.0 | denseData, 15.2 | denseData, 17.9 |
+| news | editorial, 6.8 | editorial, 5.2 | editorial, 7.0 |
+
+Every build but one chose a presentation, and the choice follows the subject: five of six requests drew the same one
+three times, so builds of one request look alike (clinic-2 is nearly clinic-1). The screen trees still differ: 73
+screens give 69 distinct signatures, two shared across builds, none alike within an app. habits-3 chose none because it
+made its theme from the cupertino preset, and a theme copied from a preset dropped the presentation the preset names;
+`CreateTheme` now links that facet into the copy (statenet, `WriteTheme.test.ts`). Every finance build drew classic's
+start rule on its cards, which led to card looks below. booking-3's card buttons sit at different heights across cards
+of different lengths.
 
 ## Card looks
 Asked for on 2026-12-27, after the looks trial showed every finance build drawing cards with a thick start rule: "Give
@@ -112,7 +132,8 @@ their own named `<presentation><Look>` (`universal.presentation.classicCapped`):
 frame. A part name may not start with another part's name and a dot, so the look is a suffix, not a segment. The card's
 title, hover and media stay the presentation's. The guide lists them and says to choose the look by what the cards hold:
 ruled or capped for categories and statuses, sectioned where cards carry actions, soft or bare for pictures and reading,
-outlined or raised for grids of records.
+outlined or raised for grids of records. A card look also sets panel `sections` to `card` (`plain` for bare): roomy and
+stage unbox the cards in a panel, which would draw every look as bare text.
 
 ## Later tiers
 - Controls and fields: switch `track` and `thumbMark` and `corners`; checkbox `corners` and `variant`; chip and
