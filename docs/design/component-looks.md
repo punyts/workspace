@@ -101,6 +101,19 @@ One trial over the after-shell-use requests (store, booking, finance) and the sh
 news), three builds each: count the distinct presentations per request and compare screenshots of builds of one
 request. Recorded here under "Measuring it" when run.
 
+## Card looks
+Asked for on 2026-12-27, after the looks trial showed every finance build drawing cards with a thick start rule: "Give
+each presentation a few card looks to pick from". Agents choose one presentation per subject and keep it, so one
+presentation must offer more than one card.
+
+Seven card looks each set a card's frame (`variant`, `elevation`, `accent`, `dividers`): outlined, raised,
+soft, ruled, capped, sectioned and bare. Each presentation offers two of them beside its own look, as presentations of
+their own named `<presentation><Look>` (`universal.presentation.classicCapped`): the same settings with that card
+frame. A part name may not start with another part's name and a dot, so the look is a suffix, not a segment. The card's
+title, hover and media stay the presentation's. The guide lists them and says to choose the look by what the cards hold:
+ruled or capped for categories and statuses, sectioned where cards carry actions, soft or bare for pictures and reading,
+outlined or raised for grids of records.
+
 ## Later tiers
 - Controls and fields: switch `track` and `thumbMark` and `corners`; checkbox `corners` and `variant`; chip and
   segmented `selectedMark`, segmented `variant`; field `focusStyle`; radio-field `appearance: buttons`, check and radio
@@ -120,6 +133,7 @@ request. Recorded here under "Measuring it" when run.
 - `elevation` stays a component setting, never a shared theme default (theme-presentation.md).
 - A value the app writes on a node wins over the theme's.
 - `themes:build` is the only writer of the theme org's presentations.
+- A presentation's card looks never repeat its own card frame (`cardLookPresentations` refuses one that does).
 - Text in a colour family takes `--tone-text` (card and alert accents, solid nav).
 
 ## Decisions
@@ -154,4 +168,7 @@ None yet.
     an inline-size container, so it takes no width from its content.
 - stateui-mcp: `LOOKS`, `MIN_LOOK_DIFFERENCES` (6) and `checkLooksDiffer` in `scripts/themes/presentations.mjs`, called
   by `themeParts`; the theme seed in `statenet/seed/5/theme` rebuilt.
-- statenet: the guide's presentation topic and build step 2 choose by mood.
+- stateui-mcp: `CARD_LOOKS`, `CARD_CHOICES` and `cardLookPresentations` in `scripts/themes/presentations.mjs`; the 24
+  card-look presentations are in the theme seed and in `universal.presentation.bundle`.
+- statenet: the guide's presentation topic and build step 2 choose by mood; the topic lists each presentation's card
+  looks and when each suits.
