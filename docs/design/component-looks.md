@@ -1,6 +1,6 @@
 # Component looks: more dials for themes to turn
 
-Status: designed (2026-12-27).
+Status: built (2026-12-27).
 
 Asked for on 2026-12-27: "Have we finished with our goal? Do our apps have more variability now? Let's test. Do tabs
 have several variations/styles? Like, underlined, badge, etc.?" Then: "Let's do one more, thorough, pass on our
@@ -39,7 +39,7 @@ app changes until a theme or node sets one. All are CSS only unless the row says
 | button, toggle-button | `caps` | false, true |
 | button, toggle-button | `hover` | darken, lift, tint |
 | card | `hover` (only with `interactive`) | none, lift, outline, fill |
-| card | `accent` (with shared `tone`, new) | none, top, start |
+| card | `accent` (with shared `tone`, new, no default) | none, top, start |
 | card | `titleStyle` | heading, title, label |
 | card | `orientation` gains `overlay` (not themed: it depends on the content) | vertical, horizontal, overlay |
 | stat | `appearance` | plain, boxed, accentBar |
@@ -58,10 +58,10 @@ app changes until a theme or node sets one. All are CSS only unless the row says
 | nav | shared `variant` | ghost, soft (sunken sidebar), solid (inverse or accent sidebar) |
 | nav | shared `elevation` | flat, raised |
 | nav | `divided` | false, true |
-| nav | `heading` and `divider` children | state (`childComponents`), CSS and markup |
+| nav | `text` (a section heading) and `divider` children | state (`childComponents`), CSS and controller |
 | nav | `indicator` themed | fill, line, pill |
 | tabs | `indicator` themed, gains `enclosed` and `soft` | line, pill, enclosed, soft |
-| modal | `side` themed | center, end, start, bottom |
+| modal | `side` themed; `start` and `end` node only | center, end, start, bottom |
 | modal | `headerAlign` | start, center |
 | modal | `closeStyle` | plain, filled, outline |
 | modal | `footerStyle` | plain, sunken |
@@ -124,3 +124,28 @@ request. Recorded here under "Measuring it" when run.
 
 ## Decisions
 None yet.
+
+## As built
+- stateui-components:
+  - button and toggle-button `elevation`, `caps`, `hover`; card `hover`, `accent`, `titleStyle`, shared `tone` and
+    `orientation: overlay`; stat `appearance`, `icon`, `iconPosition`, `deltaStyle`, shared `corners` and `elevation`
+    (its markup gains a content column beside the icon chip); alert `accent` and `titleLayout`, its `variant`
+    narrowed. Card's `tone` has no default and is reset at the card's sections, so it colours only the accent.
+  - table `rowRules`, `headerCase`, `hover`, `selectedStyle`, shared `variant` and `corners`; list `dividerInset`,
+    `hover`, `selectedStyle`, shared `variant` and `corners`; tree `guides`, `hover`, `selectedStyle`. The row looks are
+    drawn once in `record-list.view.css` from `--sui-row-hover`, `--sui-row-selected`, `--sui-row-bar`, `--sui-row-rule`
+    and `--sui-row-guides`; table-row reads `--table-row-rule` and `--table-cell-rule`.
+  - nav shared `variant` and `elevation`, `divided`, themed `indicator`, `text` and `divider` children (`navItemKeys`,
+    `src/shared/nav/items.ts`); tabs themed `indicator` with `enclosed` and `soft`; modal themed `side`, `headerAlign`,
+    `closeStyle`, `footerStyle`, `backdrop` and shared `variant` (`src/shared/css/overlay.css`); command-palette
+    `backdrop`. Blur is a fixed 4px: there is no blur token.
+  - The style bugs: the label role's case and tracking in button, toggle-button, badge, chip, segmented, heading,
+    markdown, rich-text, the card title and the stat label; the focus tokens in checkbox, switch, segmented and
+    info-tip; the `markdown.link` and `richtext.link` tokens; the `codeblock.color` token.
+  - New component tokens, as component CSS may not read accent colours: `recordlist.selected.soft` and `.bar`,
+    `tabs.soft.fill` and `.color`, `card.accent`, `stat.accent`, `stat.chip.fill` and `.color`.
+  - Tests: `test/catalog.test.ts` (every new property's values, default and themed flag) and
+    `src/shared/nav/items.test.ts`. No browser suite draws the new looks yet.
+- stateui-mcp: `LOOKS`, `MIN_LOOK_DIFFERENCES` (6) and `checkLooksDiffer` in `scripts/themes/presentations.mjs`, called
+  by `themeParts`; the theme seed in `statenet/seed/5/theme` rebuilt.
+- statenet: the guide's presentation topic and build step 2 choose by mood.
