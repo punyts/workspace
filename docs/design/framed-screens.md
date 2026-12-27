@@ -91,7 +91,8 @@ nine builds of `runBuild.mjs`, Opus 5.5, the same requests as after-varied-scree
 - Five failed calls were frame edits: three store builds linked a cart count in the frame's header to the app's data
   (`$.data.session...`), and `ui_composed_write` refused it with `SUI-LINK-MISSING`. A composed component is checked in
   a probe app with nothing bound, even one scoped to a single app. store-2 and store-3 got past it by exposing the
-  count for screens to set; store-1 left the count out.
+  count for screens to set; store-1 left the count out. Fixed after the trial: a component that belongs to an app is
+  checked with that app's bindings.
 - One shell for all nine is a new sameness: nothing in the briefs called for a side menu or bottom tabs, but every app
   now opens with the same header and horizontal menu.
 
@@ -111,6 +112,8 @@ nine builds of `runBuild.mjs`, Opus 5.5, the same requests as after-varied-scree
 - A framed screen's root is the frame with the screen's nodes at the content path, merged as any composed use.
 - `ui_screen_create` frames a new screen only when the app's start screen is framed, and never when `frame` is `false`.
 - The shell's own slots stay in the composed part. A screen's slots are paths in the screen.
+- A component that belongs to an app is checked with that app's bindings, so a frame may link the app's data. A
+  component of no app is checked with nothing bound.
 
 ## Decisions
 
@@ -126,7 +129,8 @@ nine builds of `runBuild.mjs`, Opus 5.5, the same requests as after-varied-scree
   (`src/core/validate/alike.ts`). Tests: `patterns.test.ts`, `alike.test.ts`.
 - statenet: `src/stateui/application/screenFrames.ts` (the frame's name, root, menu items, and the pending part the
   check reads); `CreatePartApp` (`CreateApp.ts`) and `CreateScreen` frame screens; `WritePattern` takes `frame` and
-  `WriteComposed` keeps it; the tools in `partAppTools.ts`, `appTools.ts`, `patternTools.ts`, `catalogTools.ts`; the
+  `WriteComposed` keeps it; `WritePart` checks a component that belongs to an app with that app's `uses` (passed to
+  `validatePart`, bound in the probe of `partChecks.ts`); the tools in `partAppTools.ts`, `appTools.ts`, `patternTools.ts`, `catalogTools.ts`; the
   hit in `StateUiPatternCatalog.ts`; guide steps 4 and 5 in `guide.ts`; the library seed `seed/4`.
 - stateui-mcp: `frame` on the five shells in `scripts/library/screens/`; `scripts/measurement/signatures.mjs`. Tests:
-  `test/patternCreate.test.ts` ("framed screens").
+  `test/patternCreate.test.ts` ("framed screens", the frame linking its app's data included).
