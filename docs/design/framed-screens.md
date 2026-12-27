@@ -128,6 +128,18 @@ The after-shell-use trial (2026-12-26: nine builds, the same requests, after the
 - Two `ui_interact` clicks on a `recordGrid` card were reported as not shown; a card outside a grid takes the click,
   so the cause is not known.
 
+The shell-hints trial (2026-12-27: six builds, two each of three requests whose use suits a shell: `habits` a phone
+app, `clinic` a desk tool with seven sections, `news` stories read in turn):
+
+- Each build took the shell its use asks for: both habits builds `bottomTabs`, both clinic builds `sideNavigation`,
+  both news builds `feed`. All six finished and passed `ui_validate`.
+- Signatures: 26 distinct of 29 screens, none shared between builds and none alike another of its app.
+- Builds took 7.2 to 22.4 minutes; 65 of 1,038 calls failed (6.3%). The most common were 10 `ui_interact` runs, 6 of
+  them a path with nothing rendered (a frame's menu item or a field addressed by a path that is not where it is
+  drawn), 8 `SUI-LOGIC-SHAPE` (a rule's `do` not a list) and 5 each `SUI-STATE-UNKNOWN` and `SUI-LINK-MISSING`.
+- Both builds of each request chose the same presentation (denseData, roomy, editorial). The trial ran before the
+  guide chose presentations by mood (docs/design/component-looks.md).
+
 ## Not done this way
 
 - **A `frame` argument naming a shell on each `ui_screen_create`.** Each screen would get its own copy of the shell,
