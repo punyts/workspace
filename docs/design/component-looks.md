@@ -87,7 +87,7 @@ properties the three components set from their own value. Modal's header, close 
 tier 1 property where the default does not fit it, so that no two presentations draw a button, card, stat, nav, tabs,
 table and modal the same. For example: playful raises and lifts buttons, accents cards on top and uses a solid nav;
 minimal keeps flat outline cards, rule-less tables and a line indicator; denseData uses grid tables, `selectedStyle:
-bar` and capital headers; cupertino uses inset grouped lists, bottom-sheet modals and a centred header; material
+bar` and capital headers; cupertino uses inset grouped lists, bottom-sheet modals on a phone and a centred header; material
 raises buttons, uses `tabs.indicator: line` and filled close buttons; fluent uses `nav.indicator: line` and a sunken
 modal footer; editorial uses `card.titleStyle: title` and an `enclosed` tab look. The build checks that every pair of
 presentations differs in at least a set number of these properties.
@@ -143,9 +143,15 @@ None yet.
     markdown, rich-text, the card title and the stat label; the focus tokens in checkbox, switch, segmented and
     info-tip; the `markdown.link` and `richtext.link` tokens; the `codeblock.color` token.
   - New component tokens, as component CSS may not read accent colours: `recordlist.selected.soft` and `.bar`,
-    `tabs.soft.fill` and `.color`, `card.accent`, `stat.accent`, `stat.chip.fill` and `.color`.
+    `tabs.soft.fill` and `.color`, `card.accent`, `card.overlay.color` and `.scrim` (the base text colour over the
+    surface colour, which contrast in every mode), `nav.solid.fill` and `.color` (the neutral pair), `stat.accent`,
+    `stat.chip.fill` and `.color`.
+  - An outline or soft list insets its rows (`--sui-row-pad`, read by record-list); a filled nav keeps its block padding
+    where it sits flush.
   - Tests: `test/catalog.test.ts` (every new property's values, default and themed flag) and
-    `src/shared/nav/items.test.ts`. No browser suite draws the new looks yet.
+    `src/shared/nav/items.test.ts`. No browser suite draws the new looks yet; screenshots of a page of them in each of the
+    12 presentations were checked by eye (2026-12-27). A card in a row needs `grow` or a width: a layout host is
+    an inline-size container, so it takes no width from its content.
 - stateui-mcp: `LOOKS`, `MIN_LOOK_DIFFERENCES` (6) and `checkLooksDiffer` in `scripts/themes/presentations.mjs`, called
   by `themeParts`; the theme seed in `statenet/seed/5/theme` rebuilt.
 - statenet: the guide's presentation topic and build step 2 choose by mood.
