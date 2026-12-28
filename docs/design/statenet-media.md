@@ -432,7 +432,7 @@ the uploads, reduce the DB size, and retool."
 
 Postgres stays the statenet's store: its namespaces, paths, revisions, history, parts, records, quotas, the catalogue
 and the embeddings agents search. Only the contents of byte values move: each is an object under
-`<workspace>/<owner>/<hash>`, and the path that holds `{ '@bytes': hash, size }` still names it. A content hash is
+`<workspace>/bytes/<owner>/<hash>` (the workspace's folder, [statenet-persistence.md](statenet-persistence.md)), and the path that holds `{ '@bytes': hash, size }` still names it. A content hash is
 immutable, so an object is written once and never changed.
 
 - **One store per deployment.** `PgByteStore` takes a `ByteObjects` (state-sync's port: write, ranged read, copy,
@@ -440,7 +440,7 @@ immutable, so an object is written once and never changed.
   contents are the object; without one they are `stream_chunk` rows, as before. A server never reads both: the bytes
   already in Postgres are moved once (`statenet-server bytes move`), not read from either place for good.
 - **Put order.** The contents stream, hashed and counted against the owner's limit, to a pending object
-  (`<workspace>/<owner>/pending-<ms>-<id>`), are copied to their hash's key, and only then is the row written; the
+  (`<workspace>/bytes/<owner>/pending-<ms>-<id>`), are copied to their hash's key, and only then is the row written; the
   pending object is always dropped. A put that fails or runs over the limit leaves no object behind.
 - **Removal.** `remove` deletes only the row, so a put of the same hash racing a removal never loses its object.
   `cleanUp(owner, before)` deletes pending objects older than `before` and objects with no row written before it.
