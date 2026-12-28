@@ -190,7 +190,7 @@ denseData. A plain request with no place to invent leans calm (four finance buil
 guides). Young builds chose ayu twice and established ones stone twice; one build per variant cannot show whether
 those repeat. The clinic builds took 12 to 20 minutes, the habits builds 16 to 20, the rest 6 to 11. Flaws seen: a
 slider's value repeated its last mark (fixed in stateui-components); the inn opened with no dates and no rooms (the
-guide now has a screen's inputs seeded); the news feed of news-2 is a 320 px column on a desktop; booking-1's buttons
+guide now has a screen's inputs seeded); booking-1's buttons
 put navy text on a mid blue.
 
 ## Second and third tiers
