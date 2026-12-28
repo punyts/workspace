@@ -25,12 +25,13 @@ export function camelStep(text) {
 
 /**
  * The pack a path is under, as a name step: `Polygon<Pack>` (`darkFantasy`, `generic`), `Simple<Pack>`,
- * `SidekickCharacters` (`sidekick`) or `PNB_<Biome>` (`natureBiomes`), else the given default
+ * `Interface<Pack>`, `SidekickCharacters` (`sidekick`) or `PNB_<Biome>` (`natureBiomes`), else the given default
  */
 export function packOf(path, fallback) {
     for (const step of path.split('/')) {
         if (/^Polygon[A-Z]/.test(step)) return camelStep(step.slice('Polygon'.length));
         if (/^Simple[A-Z]/.test(step)) return camelStep(step);
+        if (/^Interface[A-Z]/.test(step)) return camelStep(step);
         if (/^SidekickCharacters$/i.test(step)) return 'sidekick';
         if (/^PNB_/i.test(step)) return 'natureBiomes';
     }
@@ -85,7 +86,7 @@ export function factsOf(path) {
     const parts = base.split('_').filter(Boolean);
     const spoken = parts.flatMap((part) => part.replace(/([a-z])([A-Z0-9])/g, '$1 $2').toLowerCase().split(' ')).filter(Boolean);
     const words = [...new Set(spoken.flatMap((word) => (word.length > 3 && word.endsWith('s') ? [word, word.slice(0, -1)] : [word])))];
-    const root = steps.findIndex((step) => /^(?:Polygon|Simple|Sidekick|PNB_)/i.test(step) && step !== 'Synty');
+    const root = steps.findIndex((step) => /^(?:Polygon|Simple|Sidekick|Interface|PNB_)/i.test(step) && step !== 'Synty');
     const at = steps.findIndex((step) => step.toLowerCase() === 'prefabs' || step.toLowerCase() === 'prefab');
     const folders = (at < 0 ? steps.slice(root + 1, -1) : steps.slice(at + 1, -1)).map((step) => step.toLowerCase());
     return {
@@ -93,6 +94,7 @@ export function factsOf(path) {
         ext: ext === 'prefab' ? 'prefab' : ['png', 'tga', 'jpg', 'psd'].includes(ext) ? 'texture' : ext,
         prefix: (parts[0] ?? '').toLowerCase(),
         word2: (parts[1] ?? '').toLowerCase(),
+        line: (root < 0 ? '' : steps[root]).match(/^(?:polygon|simple|sidekick|interface|pnb)/i)?.[0].toLowerCase() ?? '',
         folder: folders.at(-1) ?? '',
         parent: folders.at(-2) ?? '',
         top: folders[0] ?? '',

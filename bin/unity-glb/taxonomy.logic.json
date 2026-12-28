@@ -21,6 +21,7 @@
             "helicopter",
             "mech",
             "item",
+            "items",
             "pickup",
             "card",
             "cards",
@@ -134,6 +135,10 @@
         },
         {
           "prefix": "item",
+          "kind": "objects.items"
+        },
+        {
+          "prefix": "items",
           "kind": "objects.items"
         },
         {
@@ -1395,6 +1400,10 @@
             "simpleforestanimal",
             "simplefarmanimals",
             "simplezombies",
+            "simplepeople",
+            "simplepeople2",
+            "simplepeople3",
+            "simpleicons",
             "sidekickcharacters",
             "*"
           ]
@@ -1490,6 +1499,26 @@
           "pack": "simplezombies",
           "kind": "",
           "packCode": "people.characters"
+        },
+        {
+          "pack": "simplepeople",
+          "kind": "",
+          "packCode": "people.characters"
+        },
+        {
+          "pack": "simplepeople2",
+          "kind": "",
+          "packCode": "people.characters"
+        },
+        {
+          "pack": "simplepeople3",
+          "kind": "",
+          "packCode": "people.characters"
+        },
+        {
+          "pack": "simpleicons",
+          "kind": "",
+          "packCode": "objects.icons"
         },
         {
           "pack": "sidekickcharacters",
@@ -1777,8 +1806,159 @@
         }
       ]
     },
+    "uiByPrefix": {
+      "inputs": {
+        "prefix": {
+          "path": "$.data.f.prefix",
+          "values": [
+            "hud",
+            "map",
+            "overlay",
+            "dial",
+            "button",
+            "toggle",
+            "slider",
+            "input",
+            "scrollbar",
+            "label",
+            "image",
+            "settings",
+            "controls",
+            "panel",
+            "popup",
+            "screen",
+            "credits",
+            "assetdemo",
+            "menu",
+            "navigation",
+            "bar",
+            "background",
+            "icon",
+            "crest",
+            "fx",
+            "*"
+          ]
+        }
+      },
+      "outputs": {
+        "uiCode": "$.data.o.uiCode"
+      },
+      "rows": [
+        {
+          "prefix": "hud",
+          "uiCode": "ui.hud"
+        },
+        {
+          "prefix": "map",
+          "uiCode": "ui.hud"
+        },
+        {
+          "prefix": "overlay",
+          "uiCode": "ui.hud"
+        },
+        {
+          "prefix": "dial",
+          "uiCode": "ui.hud"
+        },
+        {
+          "prefix": "button",
+          "uiCode": "ui.controls"
+        },
+        {
+          "prefix": "toggle",
+          "uiCode": "ui.controls"
+        },
+        {
+          "prefix": "slider",
+          "uiCode": "ui.controls"
+        },
+        {
+          "prefix": "input",
+          "uiCode": "ui.controls"
+        },
+        {
+          "prefix": "scrollbar",
+          "uiCode": "ui.controls"
+        },
+        {
+          "prefix": "label",
+          "uiCode": "ui.controls"
+        },
+        {
+          "prefix": "image",
+          "uiCode": "ui.controls"
+        },
+        {
+          "prefix": "settings",
+          "uiCode": "ui.controls"
+        },
+        {
+          "prefix": "controls",
+          "uiCode": "ui.controls"
+        },
+        {
+          "prefix": "panel",
+          "uiCode": "ui.panels"
+        },
+        {
+          "prefix": "popup",
+          "uiCode": "ui.panels"
+        },
+        {
+          "prefix": "screen",
+          "uiCode": "ui.screens"
+        },
+        {
+          "prefix": "credits",
+          "uiCode": "ui.screens"
+        },
+        {
+          "prefix": "assetdemo",
+          "uiCode": "ui.screens"
+        },
+        {
+          "prefix": "menu",
+          "uiCode": "ui.menus"
+        },
+        {
+          "prefix": "navigation",
+          "uiCode": "ui.menus"
+        },
+        {
+          "prefix": "bar",
+          "uiCode": "ui.menus"
+        },
+        {
+          "prefix": "background",
+          "uiCode": "ui.backgrounds"
+        },
+        {
+          "prefix": "icon",
+          "uiCode": "ui.icons"
+        },
+        {
+          "prefix": "crest",
+          "uiCode": "ui.icons"
+        },
+        {
+          "prefix": "fx",
+          "uiCode": "ui.effects"
+        },
+        {
+          "uiCode": "ui.components"
+        }
+      ]
+    },
     "code": {
       "inputs": {
+        "line": {
+          "path": "$.data.f.line",
+          "values": [
+            "interface",
+            "*"
+          ]
+        },
+        "uiCode": "$.data.o.uiCode",
         "kind": {
           "path": "$.data.o.kind",
           "values": [
@@ -1828,6 +2008,10 @@
       },
       "rows": [
         {
+          "line": "interface",
+          "code": "{{ $uiCode }}"
+        },
+        {
           "kind": "",
           "code": "{{ coalesce($folderCode, $packCode, $topCode, \"objects.props\") }}"
         },
@@ -1858,6 +2042,34 @@
     },
     "textureKind": {
       "inputs": {
+        "line": {
+          "path": "$.data.f.line",
+          "values": [
+            "interface",
+            "*"
+          ]
+        },
+        "sprite": {
+          "value": "{{ includes($.data.f.folders, 'sprites') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
+        "input": {
+          "value": "{{ includes($.data.f.folders, 'icons_input') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
+        "icon": {
+          "value": "{{ includes($.data.f.words, 'icon') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
         "decal": {
           "value": "{{ includes($.data.f.folders, 'decals') || includes($.data.f.folders, 'decal') || includes($.data.f.words, 'decal') }}",
           "values": [
@@ -1891,6 +2103,23 @@
         "textureCode": "$.data.o.textureCode"
       },
       "rows": [
+        {
+          "line": "interface",
+          "sprite": true,
+          "input": true,
+          "textureCode": "ui.icons.input"
+        },
+        {
+          "line": "interface",
+          "sprite": true,
+          "icon": true,
+          "textureCode": "ui.icons"
+        },
+        {
+          "line": "interface",
+          "sprite": true,
+          "textureCode": "ui.sprites"
+        },
         {
           "decal": true,
           "textureCode": "textures.decals"
