@@ -16,7 +16,7 @@ Three layers, each with one job:
 | Layer | Where | Holds |
 |---|---|---|
 | **Live** | the nodes' memory: edges, relays, the aggregate | the namespaces people are using, shared between nodes as they change |
-| **Record** | S3, one bucket | every namespace's state, its change log, its requests and history, and file contents; the truth |
+| **Record** | S3, one bucket | every namespace's state, its change log, its requests and history, released part bodies, owner numbers and keys, and file contents; the truth |
 | **Index** | Postgres | what agents and lookups search: parts and their bodies, the catalogue, embeddings, knowledge, lookups (an email to a person, a slug to an org), pending requests by person. Built from the record, and can be rebuilt from it |
 
 The aggregate stays the one writer of people's state. Its `EpochStorage` (state-sync's port: `load`, `save`,
@@ -80,13 +80,19 @@ What it costs:
   save) moves after it.
 - People's state on the hosted system moves once, during a short stop.
 
-## Open choices
-1. When a write is acknowledged: after its save is in S3 (safe, adds the S3 time), or once two nodes hold it in memory,
-   with S3 within a second (fast; a crash of both loses that second).
-2. Coordination (the directory of nodes, namespace leases and epochs, owner numbers, authority keys, write-token claims):
-   small and changing every few seconds. Stays in Postgres beside the index, or moves to S3 conditional writes.
-3. Released part bodies (`part_release`): written once and read by every workspace of the library. Record in S3 with a
-   searchable copy of the newest in the index, or index only.
+## Decisions
+- **A write is saved once two nodes hold it** (owner, 2026-12-28). The aggregate acknowledges a save when it and one
+  other node (a relay or a standby aggregate) hold it in memory; it reaches S3 within a second. If both crash in that
+  second, the second is lost.
+- **Released part bodies are record** (owner, 2026-12-28): every release body is kept in the publisher's folder,
+  `<workspaceId>/releases/<kind>/<part id>/<version>.json`, and the index keeps a searchable copy of each part's newest
+  release for agents.
+- **Coordination splits by how often it changes** (proposed; the owner asked why it would change every few seconds).
+  Owner numbers, authority keys and epochs change rarely and go to S3 (`statenet/owners/`, `statenet/keys/`, the
+  epoch in each head). Only liveness changes every few seconds: the directory's heartbeats and the 10-second namespace
+  leases, which exist so a dead node's namespaces are handed over. That moves into the mesh, in memory, where the nodes
+  are already connected; the head's epoch and `If-Match` keep a node that lost a namespace from writing it. Postgres
+  then holds only the index.
 
 ## Rules and Constraints
 - S3 is the record of every namespace and file; Postgres holds only what can be rebuilt from it.
