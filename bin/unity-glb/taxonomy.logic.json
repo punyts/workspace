@@ -1579,7 +1579,7 @@
           ]
         },
         "lighting": {
-          "value": "{{ includes($.data.f.words, 'lamp') || includes($.data.f.words, 'lights') || includes($.data.f.words, 'spotlight') || includes($.data.f.words, 'light') || includes($.data.f.words, 'flashlight') || includes($.data.f.words, 'lantern') || includes($.data.f.words, 'chandelier') || includes($.data.f.words, 'candle') || includes($.data.f.words, 'torch') || includes($.data.f.words, 'streetlight') }}",
+          "value": "{{ includes($.data.f.words, 'lamp') || includes($.data.f.words, 'lights') || includes($.data.f.words, 'spotlight') || includes($.data.f.words, 'skylight') || includes($.data.f.words, 'taillight') || includes($.data.f.words, 'headlight') || includes($.data.f.words, 'light') || includes($.data.f.words, 'flashlight') || includes($.data.f.words, 'lantern') || includes($.data.f.words, 'chandelier') || includes($.data.f.words, 'candle') || includes($.data.f.words, 'torch') || includes($.data.f.words, 'streetlight') }}",
           "values": [
             true,
             false
@@ -1655,215 +1655,55 @@
         }
       ]
     },
-    "fxByWord": {
+    "fxByWords": {
       "inputs": {
-        "word2": {
-          "path": "$.data.f.word2",
+        "fire": {
+          "value": "{{ includes($.data.f.words, 'fire') || includes($.data.f.words, 'candle') || includes($.data.f.words, 'flame') || includes($.data.f.words, 'torch') || includes($.data.f.words, 'lava') || includes($.data.f.words, 'ember') || includes($.data.f.words, 'firework') || includes($.data.f.words, 'campfire') || includes($.data.f.words, 'bonfire') || includes($.data.f.words, 'fireplace') || includes($.data.f.words, 'fireball') || includes($.data.f.words, 'cigarette') || includes($.data.f.words, 'brazier') || includes($.data.f.words, 'lantern') }}",
           "values": [
-            "artillery",
-            "artilleryshell",
-            "artillerystrike",
-            "ash",
-            "aurora",
-            "background",
-            "bats",
-            "beacon",
-            "bee",
-            "big",
-            "birds",
-            "blackhole",
-            "bleachers",
-            "blizzard",
-            "blood",
-            "bloodsplat",
-            "bloodsplatter",
-            "boatwater",
-            "bomb",
-            "bottle",
-            "bubble",
-            "bubbles",
-            "buglights",
-            "bullet",
-            "bumblebees",
-            "bunsen",
-            "butterflies",
-            "butterlies",
-            "camera",
-            "candle",
-            "candleflame",
-            "cannonshot",
-            "canon",
-            "cart",
-            "cartoony",
-            "checkpoint",
-            "chimney",
-            "cigarette",
-            "cockroaches",
-            "confetti",
-            "cranes",
-            "crowd",
-            "curse",
-            "dancer",
-            "dandelion",
-            "decal",
-            "direction",
-            "drill",
-            "dripping",
-            "dust",
-            "electric",
-            "electricity",
-            "embers",
-            "energypull",
-            "energypush",
-            "engine",
-            "exhaust",
-            "experiencegain",
-            "explosion",
-            "fairy",
-            "fallingdust",
-            "fan",
-            "fire",
-            "fireball",
-            "fireflies",
-            "fireworks",
-            "fish",
-            "flame",
-            "flamethrower",
-            "flashbang",
-            "flies",
-            "fog",
-            "food",
-            "footprints",
-            "footstep",
-            "fountain",
-            "frogs",
-            "ghost",
-            "glow",
-            "glowing",
-            "glowspot",
-            "godray",
-            "gold",
-            "goop",
-            "grandstand",
-            "grass",
-            "grenade",
-            "groundcrack",
-            "gun",
-            "gunshot",
-            "hawk",
-            "heal",
-            "healing",
-            "helicopter",
-            "hell",
-            "hexagon",
-            "hologram",
-            "honeybees",
-            "impact",
-            "incense",
-            "jet",
-            "jump",
-            "ladybugs",
-            "laser",
-            "lava",
-            "lazerbeam",
-            "leaves",
-            "lensflare",
-            "levelup",
-            "lightning",
-            "lightningstrike",
-            "lightray",
-            "lightraycube",
-            "lightrayround",
-            "locust",
-            "machinegun",
-            "magic",
-            "magicblast",
-            "magicbug",
-            "missile",
-            "money",
-            "mutant",
-            "nuke",
-            "orb",
-            "particle",
-            "petals",
-            "pickup",
-            "plane",
-            "poison",
-            "pollen",
-            "portal",
-            "powerbeam",
-            "powerdraw",
-            "radioactive",
-            "rain",
-            "rainbowglow",
-            "rainbowsparkle",
-            "raindrops",
-            "rats",
-            "ring",
-            "ringlight",
-            "ritual",
-            "road",
-            "roadflare",
-            "rockslide",
-            "runes",
-            "sand",
-            "scarab",
-            "shardice",
-            "shardmagic",
-            "shardrock",
-            "shardvine",
-            "shell",
-            "shield",
-            "shower",
-            "skeletonspawn",
-            "skid",
-            "slash",
-            "small",
-            "smelly",
-            "smoke",
-            "sniper",
-            "snow",
-            "sparkle",
-            "sparkles",
-            "sparks",
-            "sparksburst",
-            "spiral",
-            "spirit",
-            "spiritfire",
-            "sprayer",
-            "sprinkler",
-            "stars",
-            "starstunned",
-            "steam",
-            "stink",
-            "stompring",
-            "streamparticle",
-            "sulphur",
-            "sunbeam",
-            "sunbeams",
-            "sunray",
-            "sunshaft",
-            "swamp",
-            "swirl",
-            "sword",
-            "swordslash",
-            "swordstab",
-            "trail",
-            "trap",
-            "tumbletrash",
-            "tumbleweed",
-            "vehicle",
-            "vulture",
-            "war",
-            "water",
-            "waterdrip",
-            "waterfall",
-            "waterripple",
-            "wheat",
-            "wheel",
-            "wind",
-            "wisps",
-            "*"
+            true,
+            false
+          ]
+        },
+        "smoke": {
+          "value": "{{ includes($.data.f.words, 'smoke') || includes($.data.f.words, 'dust') || includes($.data.f.words, 'wheel') || includes($.data.f.words, 'fog') || includes($.data.f.words, 'steam') || includes($.data.f.words, 'cloud') || includes($.data.f.words, 'mist') || includes($.data.f.words, 'exhaust') || includes($.data.f.words, 'smelly') || includes($.data.f.words, 'goop') || includes($.data.f.words, 'ash') || includes($.data.f.words, 'sulphur') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
+        "weather": {
+          "value": "{{ includes($.data.f.words, 'rain') || includes($.data.f.words, 'snow') || includes($.data.f.words, 'wind') || includes($.data.f.words, 'leaf') || includes($.data.f.words, 'leaves') || includes($.data.f.words, 'leave') || includes($.data.f.words, 'petal') || includes($.data.f.words, 'aurora') || includes($.data.f.words, 'storm') || includes($.data.f.words, 'grass') || includes($.data.f.words, 'pollen') || includes($.data.f.words, 'wheat') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
+        "water": {
+          "value": "{{ includes($.data.f.words, 'water') || includes($.data.f.words, 'waterfall') || includes($.data.f.words, 'splash') || includes($.data.f.words, 'bubble') || includes($.data.f.words, 'ripple') || includes($.data.f.words, 'fountain') || includes($.data.f.words, 'sprinkler') || includes($.data.f.words, 'drip') || includes($.data.f.words, 'swamp') || includes($.data.f.words, 'fish') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
+        "impact": {
+          "value": "{{ includes($.data.f.words, 'gun') || includes($.data.f.words, 'gunshot') || includes($.data.f.words, 'shot') || includes($.data.f.words, 'impact') || includes($.data.f.words, 'explosion') || includes($.data.f.words, 'blood') || includes($.data.f.words, 'bullet') || includes($.data.f.words, 'grenade') || includes($.data.f.words, 'shell') || includes($.data.f.words, 'crash') || includes($.data.f.words, 'decal') || includes($.data.f.words, 'missile') || includes($.data.f.words, 'machinegun') || includes($.data.f.words, 'stomp') || includes($.data.f.words, 'hit') || includes($.data.f.words, 'debris') || includes($.data.f.words, 'shower') || includes($.data.f.words, 'slash') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
+        "magic": {
+          "value": "{{ includes($.data.f.words, 'magic') || includes($.data.f.words, 'sparkle') || includes($.data.f.words, 'spark') || includes($.data.f.words, 'spirit') || includes($.data.f.words, 'portal') || includes($.data.f.words, 'curse') || includes($.data.f.words, 'glow') || includes($.data.f.words, 'energy') || includes($.data.f.words, 'swirl') || includes($.data.f.words, 'aura') || includes($.data.f.words, 'teleport') || includes($.data.f.words, 'heal') || includes($.data.f.words, 'healing') || includes($.data.f.words, 'summon') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
+        "light": {
+          "value": "{{ includes($.data.f.words, 'laser') || includes($.data.f.words, 'light') || includes($.data.f.words, 'sun') || includes($.data.f.words, 'sunbeam') || includes($.data.f.words, 'sunshaft') || includes($.data.f.words, 'shaft') || includes($.data.f.words, 'beam') || includes($.data.f.words, 'ray') || includes($.data.f.words, 'godray') || includes($.data.f.words, 'strobe') || includes($.data.f.words, 'disco') || includes($.data.f.words, 'lightning') || includes($.data.f.words, 'flare') }}",
+          "values": [
+            true,
+            false
           ]
         }
       },
@@ -1872,816 +1712,32 @@
       },
       "rows": [
         {
-          "word2": "artillery",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "artilleryshell",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "artillerystrike",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "ash",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "aurora",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "background",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "bats",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "beacon",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "bee",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "big",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "birds",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "blackhole",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "bleachers",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "blizzard",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "blood",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "bloodsplat",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "bloodsplatter",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "boatwater",
-          "fxCode": "scenes.effects.water"
-        },
-        {
-          "word2": "bomb",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "bottle",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "bubble",
-          "fxCode": "scenes.effects.water"
-        },
-        {
-          "word2": "bubbles",
-          "fxCode": "scenes.effects.water"
-        },
-        {
-          "word2": "buglights",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "bullet",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "bumblebees",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "bunsen",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "butterflies",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "butterlies",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "camera",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "candle",
+          "fire": true,
           "fxCode": "scenes.effects.fire"
         },
         {
-          "word2": "candleflame",
-          "fxCode": "scenes.effects.fire"
+          "smoke": true,
+          "fxCode": "scenes.effects.smoke"
         },
         {
-          "word2": "cannonshot",
-          "fxCode": "scenes.effects.misc"
+          "weather": true,
+          "fxCode": "scenes.effects.weather"
         },
         {
-          "word2": "canon",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "cart",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "cartoony",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "checkpoint",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "chimney",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "cigarette",
-          "fxCode": "scenes.effects.fire"
-        },
-        {
-          "word2": "cockroaches",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "confetti",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "cranes",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "crowd",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "curse",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "dancer",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "dandelion",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "decal",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "direction",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "drill",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "dripping",
+          "water": true,
           "fxCode": "scenes.effects.water"
         },
         {
-          "word2": "dust",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "electric",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "electricity",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "embers",
-          "fxCode": "scenes.effects.fire"
-        },
-        {
-          "word2": "energypull",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "energypush",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "engine",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "exhaust",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "experiencegain",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "explosion",
+          "impact": true,
           "fxCode": "scenes.effects.impact"
         },
         {
-          "word2": "fairy",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "fallingdust",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "fan",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "fire",
-          "fxCode": "scenes.effects.fire"
-        },
-        {
-          "word2": "fireball",
-          "fxCode": "scenes.effects.fire"
-        },
-        {
-          "word2": "fireflies",
-          "fxCode": "scenes.effects.fire"
-        },
-        {
-          "word2": "fireworks",
-          "fxCode": "scenes.effects.fire"
-        },
-        {
-          "word2": "fish",
-          "fxCode": "scenes.effects.water"
-        },
-        {
-          "word2": "flame",
-          "fxCode": "scenes.effects.fire"
-        },
-        {
-          "word2": "flamethrower",
-          "fxCode": "scenes.effects.fire"
-        },
-        {
-          "word2": "flashbang",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "flies",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "fog",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "food",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "footprints",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "footstep",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "fountain",
-          "fxCode": "scenes.effects.water"
-        },
-        {
-          "word2": "frogs",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "ghost",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "glow",
+          "magic": true,
           "fxCode": "scenes.effects.magic"
         },
         {
-          "word2": "glowing",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "glowspot",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "godray",
+          "light": true,
           "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "gold",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "goop",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "grandstand",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "grass",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "grenade",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "groundcrack",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "gun",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "gunshot",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "hawk",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "heal",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "healing",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "helicopter",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "hell",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "hexagon",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "hologram",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "honeybees",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "impact",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "incense",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "jet",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "jump",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "ladybugs",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "laser",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "lava",
-          "fxCode": "scenes.effects.fire"
-        },
-        {
-          "word2": "lazerbeam",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "leaves",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "lensflare",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "levelup",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "lightning",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "lightningstrike",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "lightray",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "lightraycube",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "lightrayround",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "locust",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "machinegun",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "magic",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "magicblast",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "magicbug",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "missile",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "money",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "mutant",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "nuke",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "orb",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "particle",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "petals",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "pickup",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "plane",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "poison",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "pollen",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "portal",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "powerbeam",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "powerdraw",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "radioactive",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "rain",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "rainbowglow",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "rainbowsparkle",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "raindrops",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "rats",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "ring",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "ringlight",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "ritual",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "road",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "roadflare",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "rockslide",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "runes",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "sand",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "scarab",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "shardice",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "shardmagic",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "shardrock",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "shardvine",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "shell",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "shield",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "shower",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "skeletonspawn",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "skid",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "slash",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "small",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "smelly",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "smoke",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "sniper",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "snow",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "sparkle",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "sparkles",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "sparks",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "sparksburst",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "spiral",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "spirit",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "spiritfire",
-          "fxCode": "scenes.effects.fire"
-        },
-        {
-          "word2": "sprayer",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "sprinkler",
-          "fxCode": "scenes.effects.water"
-        },
-        {
-          "word2": "stars",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "starstunned",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "steam",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "stink",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "stompring",
-          "fxCode": "scenes.effects.impact"
-        },
-        {
-          "word2": "streamparticle",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "sulphur",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "sunbeam",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "sunbeams",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "sunray",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "sunshaft",
-          "fxCode": "scenes.effects.light"
-        },
-        {
-          "word2": "swamp",
-          "fxCode": "scenes.effects.water"
-        },
-        {
-          "word2": "swirl",
-          "fxCode": "scenes.effects.magic"
-        },
-        {
-          "word2": "sword",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "swordslash",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "swordstab",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "trail",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "trap",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "tumbletrash",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "tumbleweed",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "vehicle",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "vulture",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "war",
-          "fxCode": "scenes.effects.misc"
-        },
-        {
-          "word2": "water",
-          "fxCode": "scenes.effects.water"
-        },
-        {
-          "word2": "waterdrip",
-          "fxCode": "scenes.effects.water"
-        },
-        {
-          "word2": "waterfall",
-          "fxCode": "scenes.effects.water"
-        },
-        {
-          "word2": "waterripple",
-          "fxCode": "scenes.effects.water"
-        },
-        {
-          "word2": "wheat",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "wheel",
-          "fxCode": "scenes.effects.smoke"
-        },
-        {
-          "word2": "wind",
-          "fxCode": "scenes.effects.weather"
-        },
-        {
-          "word2": "wisps",
-          "fxCode": "scenes.effects.misc"
         },
         {
           "fxCode": "scenes.effects.misc"
@@ -2737,7 +1793,7 @@
       "rows": [
         {
           "kind": "",
-          "code": "{{ coalesce($packCode, $folderCode, $topCode, \"objects.props\") }}"
+          "code": "{{ coalesce($folderCode, $packCode, $topCode, \"objects.props\") }}"
         },
         {
           "kind": "places.environment",
@@ -2766,18 +1822,29 @@
     },
     "textureKind": {
       "inputs": {
-        "folder": {
-          "path": "$.data.f.folder",
+        "decal": {
+          "value": "{{ includes($.data.f.folders, 'decals') || includes($.data.f.folders, 'decal') || includes($.data.f.words, 'decal') }}",
           "values": [
-            "decals",
-            "alts",
-            "emissive",
-            "fx",
-            "*"
+            true,
+            false
           ]
         },
-        "emission": {
-          "value": "{{ includes($.data.f.words, 'em') || includes($.data.f.words, 'emission') || includes($.data.f.words, 'emissive') }}",
+        "emissive": {
+          "value": "{{ includes($.data.f.folders, 'emissive') || includes($.data.f.words, 'emissive') || includes($.data.f.words, 'emission') || includes($.data.f.words, 'em') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
+        "alt": {
+          "value": "{{ includes($.data.f.folders, 'alts') || includes($.data.f.folders, 'alt') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
+        "fx": {
+          "value": "{{ includes($.data.f.folders, 'fx') }}",
           "values": [
             true,
             false
@@ -2789,24 +1856,20 @@
       },
       "rows": [
         {
-          "folder": "decals",
+          "decal": true,
           "textureCode": "textures.decals"
         },
         {
-          "folder": "alts",
+          "emissive": true,
+          "textureCode": "textures.emissive"
+        },
+        {
+          "alt": true,
           "textureCode": "textures.alts"
         },
         {
-          "folder": "emissive",
-          "textureCode": "textures.emissive"
-        },
-        {
-          "folder": "fx",
+          "fx": true,
           "textureCode": "textures.fx"
-        },
-        {
-          "emission": true,
-          "textureCode": "textures.emissive"
         },
         {
           "textureCode": "textures.atlas"

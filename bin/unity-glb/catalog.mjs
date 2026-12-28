@@ -83,7 +83,8 @@ export function factsOf(path) {
     const ext = file.includes('.') ? file.split('.').pop().toLowerCase() : '';
     const base = file.replace(/\.[^.]+$/, '').replace(NAME_PREFIXES, '');
     const parts = base.split('_').filter(Boolean);
-    const words = parts.flatMap((part) => part.replace(/([a-z])([A-Z0-9])/g, '$1 $2').toLowerCase().split(' ')).filter(Boolean);
+    const spoken = parts.flatMap((part) => part.replace(/([a-z])([A-Z0-9])/g, '$1 $2').toLowerCase().split(' ')).filter(Boolean);
+    const words = [...new Set(spoken.flatMap((word) => (word.length > 3 && word.endsWith('s') ? [word, word.slice(0, -1)] : [word])))];
     const root = steps.findIndex((step) => /^(?:Polygon|Simple|Sidekick|PNB_)/i.test(step) && step !== 'Synty');
     const at = steps.findIndex((step) => step.toLowerCase() === 'prefabs' || step.toLowerCase() === 'prefab');
     const folders = (at < 0 ? steps.slice(root + 1, -1) : steps.slice(at + 1, -1)).map((step) => step.toLowerCase());
@@ -95,6 +96,7 @@ export function factsOf(path) {
         folder: folders.at(-1) ?? '',
         parent: folders.at(-2) ?? '',
         top: folders[0] ?? '',
+        folders,
         words
     };
 }
