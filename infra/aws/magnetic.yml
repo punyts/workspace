@@ -121,8 +121,8 @@ Resources:
       DBName: magnetic
       MasterUsername: magnetic
       ManageMasterUserPassword: true
-      AllocatedStorage: '20'
-      MaxAllocatedStorage: 100
+      AllocatedStorage: '100'
+      MaxAllocatedStorage: 200
       StorageType: gp3
       StorageEncrypted: true
       DBSubnetGroupName: !Ref DbSubnetGroup
