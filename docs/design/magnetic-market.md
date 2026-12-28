@@ -1,6 +1,6 @@
 # The Magnetic market, model assets and the Synty org
 
-Status: built locally (2026-12-27); the hosted load waits for a deploy.
+Status: built (2026-12-28); Dark Fantasy is loaded into the hosted `synty` org.
 
 Asked for on 2026-12-27, after the Unity converter ([unity-asset-import.md](unity-asset-import.md)): "Let's create an
 org for synty. We'll put all of the assets under that org. Only the geekshake org has access to this org right now. We
@@ -147,8 +147,10 @@ Per pack, the Unity edition is converted when Synty sells one, else the Source e
 - The upload is called asset upload (owner, 2026-12-27).
 - The market is its own repo, built with StateUI and code where it needs it (owner, 2026-12-27).
 - The Synty org is read by geekshake only until Synty takes it over (owner, 2026-12-27).
-- The owner owns the `synty` org for now; the hosted org is made on the site, then granted and loaded from this
-  desktop through the database tunnel (owner, 2026-12-27).
+- The owner owns the `synty` org for now; the hosted org is made on the site, then granted and loaded from the EC2
+  host (owner, 2026-12-27 and 2026-12-28: "Use the tunnel", then "If the grant is slow again, load it from the EC2
+  host"). The tunnel cannot write: hosted, only the aggregate writes people's state, and the app role is refused
+  `namespace_head`.
 
 ## As built
 - stateui-app: `model`, `texture` and `source` asset types and their checks (`src/core/assets/assetParts.ts`,
@@ -163,8 +165,13 @@ Per pack, the Unity edition is converted when Synty sells one, else the Source e
   `market/` (the `EdgeMarket` port and the library it lists), `startEdge`'s `market` and `installSeeds`.
 - statenet-server: `hostTasks.ts` (`org create|grant|revoke|bytes`, `assets load`), `withMagneticMarket`, byte
   collection counting released bodies. magnetic-market: the market's routes and pages (`github.com/punyts/magnetic-market`).
-- `infra/aws/hosted.mjs`: runs a statenet-server command against the hosted database through an SSM tunnel.
+- `infra/aws/hosted.mjs`: runs a statenet-server command against the hosted database through an SSM tunnel, as the
+  app role; it reads only. `infra/aws/host-task.mjs`: builds the image with a folder at `/data` (a converted pack),
+  pushes it under its own tag, runs commands on the host in a container of the server's service as the mesh node
+  `host-task`, then removes the image from the host and ECR. statenet-server's host tasks join the mesh.
 - Tests: statenet-server `src/server/assets.test.ts` (upload, read, the grant refused to others, the load),
   statenet `OrgLibrary.test.ts` and `LibraryReleases.test.ts`, stateui-app's asset and assemble tests,
-  stateui-3d's `glb.test.ts`, magnetic-market's tests. Dark Fantasy loaded into a local `synty` org: 4,712 assets
-  in four bundles.
+  stateui-3d's `glb.test.ts`, magnetic-market's tests. Dark Fantasy loaded into the hosted `synty` org from
+  the host on 2026-12-28: 4,712 assets in four bundles, granted to geekshake, 50 GiB.
+- Open: a reload keeps assets a new conversion no longer names (a bundle keeps what it names), so the 87 Dark Fantasy
+  collision meshes loaded as models stay until a load can remove them.

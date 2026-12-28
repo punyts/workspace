@@ -60,6 +60,8 @@ not needed.
   textures, sources, skipped).
 - POLYGON Dark Fantasy (Unity 2022.3 edition): 1,222 models (140.9 MB), 678 with colliders, 238 textures (153.8 MB),
   3,252 source files, 43 particle-effect prefabs skipped, 91 material slots left grey, in about 40 s.
+- A collision mesh (`Collision/` or `*_Collision.fbx`) no prefab uses is no model: it is kept as a source, and a
+  prefab's mesh collider still reads it (87 in Dark Fantasy, about 1,040 across the surveyed packs).
 - Not covered: particle systems, terrain, `.anim` clips outside FBX files, LODs beyond what a prefab shows, demo
   scenes as levels, and material variants. Unreal packages need the Unreal editor to export. No tests: the tool was
   checked against a whole pack.

@@ -100,6 +100,11 @@ for (const entry of prefabs) {
 // FBX files no prefab uses, each a model of its own
 if (whole) {
     for (const entry of files.filter((file) => /\.fbx$/i.test(file.path) && !converter.fbxCache.has(file.guid)).sort((a, b) => a.path.localeCompare(b.path))) {
+        // a collision mesh is no model: it is kept as a source, and a prefab's mesh collider still reads it
+        if (/(^|\/)Collision\/|_Collision\.fbx$/i.test(entry.path)) {
+            built.push({ entry, notes: ['a collision mesh: kept as a source'] });
+            continue;
+        }
         const notes = ['no prefab uses this FBX: its materials are those the package gives its FBX materials'];
         try {
             const item = converter.buildFbx(entry.guid, notes);
