@@ -135,25 +135,29 @@ what each marks well: ruled and capped categories and statuses, sectioned cards 
 and reading, outlined and raised grids of records. A card look also sets panel `sections` to `card` (`plain` for bare): roomy and
 stage unbox the cards in a panel, which would draw every look as bare text.
 
-## Choosing by mood, not subject
+## Choosing by character, not subject
 Asked for on 2026-12-27, after the second trial's three store builds all chose everforest and minimalSoft: "Find out
 why the presentation choice is fixed by subject", then "Let's make sure that we update the guide and descriptions to
-help out if appropriate."
+help out if appropriate", then "Could we get away from a mood generator, by changing the guide to provide more specific
+instructions?"
 
-The choice was fixed by subject in both trials: everforest for 8 of 9 store, booking and habits builds, green and
-classic for every finance build, denseData for every clinic build, editorial for every news build. The request names no
-mood, the plan step said to choose colours "that suit the subject", the presentation topic listed each presentation
-with the subjects it suits, and the card looks were given by what cards hold ("soft or bare for pictures"). So the agent
-looked the subject up, and one request always gave one look.
+The choice was fixed by subject in both trials: everforest for 8 of 9 store, booking and habits builds in the first,
+green and classic for every finance build, denseData for every clinic build, editorial for every news build. The
+request names no mood, the plan step said to choose colours "that suit the subject", the presentation topic listed each
+presentation with the subjects it suits, and the card looks were given by what cards hold ("soft or bare for pictures").
+So the agent looked the subject up, and one request always gave one look.
 
-The guide now has the plan give the app a mood: name two or three its subject could carry, choose one and say it in the
-plan, and prefer one other than the subject's first association (green for plants and money) unless the request or a
-brand names one. The palette, the presentation and its card look then follow the mood. The topic still names subjects
-each presentation often suits, saying most subjects suit several; any card look suits most cards. ui_theme_create's
-preset argument says to choose by mood, not the subject's usual colour.
+The builds already differ in what they invent: the three plant shops were Fern & Frond, Fern & Folly and Fernhouse, and
+booking-3's guesthouse was a Georgian townhouse above a harbour, which led it to stone, a brick accent and serif type.
+The guide now ties the look to that. The plan says the app's character in a line (who uses it, the place, its price, its
+age, how it speaks: from the request, the rest invented to fit, as the name is), and the look follows from it: the
+palette from the place and price, the type from the age and voice, the presentation from a list by character with
+places of any subject that have it (playful: a backpacker hostel, a kids' club; classic: a law firm, a family bank), and
+the card look. ui_theme_create's preset argument says to choose by character, not the subject's usual colour. A brand or
+look the request names wins.
 
-A guide cannot make one request give different looks on its own: the same model, request and guide make the same
-choice. It can only move the choice off the first association.
+No random choice: real requests differ in their details, and the look follows them. Identical requests vary only as far
+as what the agent invents varies.
 
 ## Second and third tiers
 Smaller dials, on controls, fields, overlays, charts and content. Each is reflected and themed, and its first value is
