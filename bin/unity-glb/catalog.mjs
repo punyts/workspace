@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { createLogicEngine } from '@punyts/stateui-app/core';
 
 /** Prefixes of Synty file names that say a kind or a family, not a thing (Synty's own misspellings included) */
-const NAME_PREFIXES = /^(?:SM|SK|SC|SD|PF)_(?:(?:Gen|Generic|Gerneric)_)?/i;
+const NAME_PREFIXES = /^(?:SM|SK|SC|SD|SF|SS|ST|SA|PF)_(?:(?:Gen|Generic|Gerneric)_)?/i;
 
 /** Kind words a title drops after the family prefix (`SM_Bld_Wall_01` to `Wall 01`) */
 const KIND_WORDS = /^(?:FX|Bld|Prop|Env|Chr|Wep|Veh|Item|Sign|Gen|Generic)_/i;
