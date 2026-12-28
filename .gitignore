@@ -21,6 +21,7 @@ stateui-folio/
 stateui-pg/
 magnetic/
 magnetic-agent/
+magnetic-market/
 statenet-server/
 # Build and test output saved locally
 *.log

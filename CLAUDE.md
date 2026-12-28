@@ -19,8 +19,8 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 - Commit in the repo that owns the file (`git -C <lib> …`). A change often spans several repos (a library, the
   edge, a design doc here) and needs a commit in each. `npm run status` shows every repo's branch, changes and unpushed
   commits.
-- Licenses (owner, 2026-12-11): the libraries and this workspace are Apache-2.0; statenet-server, magnetic and
-  magnetic-agent are FSL-1.1-ALv2 (magnetic-agent: owner, 2026-12-23). A new library repo gets Apache-2.0's `LICENSE` and `"license": "Apache-2.0"`.
+- Licenses (owner, 2026-12-11): the libraries and this workspace are Apache-2.0; statenet-server, magnetic,
+  magnetic-agent and magnetic-market are FSL-1.1-ALv2 (magnetic-agent: owner, 2026-12-23). A new library repo gets Apache-2.0's `LICENSE` and `"license": "Apache-2.0"`.
 - Commit straight to `develop` in every punyts repo: no feature branches or pull requests (owner, 2026-11-17). Pushing a
   library's `develop` is its release: the workspace's CI and the Docker image clone `develop` of each library fresh. Nothing
   is published to npm. Bump a `version` only when a consumer raises its range.
@@ -45,6 +45,7 @@ validation-seeking. Write docs and messages in plain declarative sentences, no h
 | stateui-pg | Postgres storage for the StateUI workspace services (parts, released bodies, embeddings, search), over statenet-pg | tests need Postgres; never depends on stateui-mcp, stateui-components or statenet-server |
 | magnetic | Magnetic as StateUI: its system seed (`seed/`, owner 1: pages, theme, settings) and its vectors, the build that makes the seed through the tools (`npm run system:build`), `brand/` (see `magnetic/CLAUDE.md`) | no server code and no build; its test checks the seed is the build of its sources |
 | magnetic-agent | Magnetic's agent: the turn loop over the Claude API, its system prompt, models, web tools and `MockAgentModel` (`./testing`), behind statenet's `EdgeAgent` port (`magneticAgent`) | depends on statenet, never the reverse; only statenet-server and `e2e/` use it; tests need no database |
+| magnetic-market | the Magnetic market behind statenet's `EdgeMarket` port (`magneticMarket`): the routes `/market`, `/market/<publisher>`, `/market/<publisher>/<pack>`, `POST /market/take`, and its pages as StateUI (`seed/`, `npm run market:build`, owner 1) | depends on statenet, never the reverse; only statenet-server uses it; its build reads Magnetic's theme and page helpers from `../magnetic` |
 | statenet-server | the statenet provider: the browser edge composed over Postgres (`pgEdgeBackend`, `startPgEdge`, the agent's browser, magnetic-agent as its agent), bin `statenet-server`, serving the product `--product` names; the route tests over HTTP (see `statenet-server/CLAUDE.md`) | tests need Postgres and serve `../magnetic` (clone it); `test:browser` is separate; only `e2e/`, the image and the scripts use it |
 
 StateUI vocabulary: an **app is its screens** (`$.screens.<name>`, no shell). A **node** is

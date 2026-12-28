@@ -4,11 +4,12 @@ const JSON_CHUNK = 0x4e4f534a;
 const BIN_CHUNK = 0x004e4942;
 
 /**
- * Writes a scene as a GLB with three's GLTFExporter, then embeds the textures each material names in
- * `extras.unity` (base, normal, emissive guids) as images in the binary chunk.
+ * Writes a scene as a GLB with three's GLTFExporter, then adds the textures each material names in `extras.unity`
+ * (base, normal, emissive guids). An image with `bytes` is embedded in the binary chunk; one with a `uri` is named
+ * only, for a texture kept once beside the models (a model asset's `textures`).
  * @param {import('three').Object3D} root
  * @param {import('three').AnimationClip[]} animations
- * @param {(guid: string) => { bytes: Buffer, mimeType: string } | undefined} imageOf
+ * @param {(guid: string) => ({ bytes: Buffer, mimeType: string } | { uri: string, mimeType: string }) | undefined} imageOf
  * @returns {Promise<Buffer>}
  */
 export async function writeGlb(root, animations, imageOf) {
@@ -27,19 +28,23 @@ export function embedTextures(glb, imageOf) {
         const image = imageOf(guid);
         let id;
         if (image !== undefined) {
-            json.bufferViews ??= [];
             json.images ??= [];
             json.textures ??= [];
             json.samplers ??= [{ magFilter: 9729, minFilter: 9987, wrapS: 10497, wrapT: 10497 }];
-            json.bufferViews.push({ buffer: 0, byteOffset: length, byteLength: image.bytes.length });
-            pieces.push(image.bytes);
-            length += image.bytes.length;
-            const padding = (4 - (length % 4)) % 4;
-            if (padding > 0) {
-                pieces.push(Buffer.alloc(padding));
-                length += padding;
+            if ('uri' in image) {
+                json.images.push({ uri: image.uri, mimeType: image.mimeType });
+            } else {
+                json.bufferViews ??= [];
+                json.bufferViews.push({ buffer: 0, byteOffset: length, byteLength: image.bytes.length });
+                pieces.push(image.bytes);
+                length += image.bytes.length;
+                const padding = (4 - (length % 4)) % 4;
+                if (padding > 0) {
+                    pieces.push(Buffer.alloc(padding));
+                    length += padding;
+                }
+                json.images.push({ bufferView: json.bufferViews.length - 1, mimeType: image.mimeType });
             }
-            json.images.push({ bufferView: json.bufferViews.length - 1, mimeType: image.mimeType });
             json.textures.push({ source: json.images.length - 1, sampler: 0 });
             id = json.textures.length - 1;
         }

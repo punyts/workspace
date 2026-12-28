@@ -5,7 +5,9 @@ Status: built (2026-12-27).
 Asked for on 2026-12-27: "We don't always have the source. Can we convert unity?", then "Build the converter". The
 first packs are Synty's (a SyntyPass, owner, 2026-12-27), downloaded as Source (FBX), Unity, Unreal and Godot editions.
 Later ask: "Let's create an org for synty. We'll put all of the assets under that org. Only the geekshake org has access
-to this org right now." Loading the converted files into that org is the next step and is not part of this tool.
+to this org right now." Then "Unity, else Source" per pack, "I don't want to lose resolution", and "I don't want to
+lose anything that might be valuable in the unity files." The output is loaded into the org by statenet-server's
+`assets load` ([magnetic-market.md](magnetic-market.md)).
 
 ## Design
 scene3d's `model` and `mesh` load GLB (binary glTF 2.0) of at most 10 MiB, with PNG or JPEG textures. A Unity package
@@ -39,21 +41,25 @@ not needed.
 
 ## Rules and Constraints
 - Plain Node, no Python or Blender (the workspace rule), and nothing is downloaded.
-- Each GLB must stand alone, because `model` reads one file. Textures are therefore copied into every GLB that uses
-  them, and a GLB over 10 MiB is flagged in the manifest.
+- A GLB names its textures by uri and the textures are files beside it (`--embed` puts them in the GLB instead), so
+  a shared atlas is stored once; the page hands a model its texture assets.
+- Nothing of the package is dropped: every file is also written as it is under `sources/`.
 - The packs are licensed for the owner's use. The output is kept out of git.
 
 ## As built
 - `bin/unity-glb/`: `cli.mjs` (the command, the manifest and the summary), `unityPackage.mjs` (the tar reader),
   `unityYaml.mjs` (documents, references, modifications, materials), `fbx.mjs` (loading, unit scale, UV flip),
-  `prefabs.mjs` (`PrefabConverter`: prefabs, instances, pivots, materials, the learned fallback), `materials.mjs`,
-  `glb.mjs` (export, then textures embedded in the binary chunk), `images.mjs` (TGA decoding, PNG encoding),
-  `three.mjs` (three in Node: no texture loading, a `FileReader` over `Blob`). Root script `assets:unity`.
-- POLYGON Dark Fantasy (Unity 2022.3 edition, 3,316 assets, 1,142 prefabs): 1,099 GLB files in about 35 s, all under
-  10 MiB (median 1.8 MB, total 2.2 GB, most of it the shared atlas copied into each file). 43 particle-effect prefabs
-  have no meshes and are skipped. Four window walls take a learned material for two slots. A sample was checked by
-  loading the files back with three's GLTFLoader (sizes in metres) and by rendering them: buildings, a wagon put
-  together from its parts, props, a tree, and characters in bind pose with their textures.
-- Not covered: particle systems, terrain, Unity-serialized meshes (`.asset`, such as ProBuilder), `.anim` clips outside
-  FBX files, LODs beyond what a prefab shows, and FBX files no prefab uses (123 in Dark Fantasy). Unreal packages need
-  the Unreal editor to export. No tests: the tool was checked against a whole pack.
+  `prefabs.mjs` (`PrefabConverter`: prefabs, instances, pivots, materials, colliders, FBX files no prefab uses, the
+  learned fallback), `colliders.mjs` (box, sphere, capsule and mesh colliders; a mesh collider's mesh from an FBX or a
+  `.asset` Mesh document, chosen by file id), `catalog.mjs` (titles, names, taxonomy codes and tags from paths and
+  names, Synty's prefixes, the pack's short name), `materials.mjs`, `glb.mjs`, `images.mjs` (TGA decoding, PNG
+  encoding), `three.mjs` (three in Node). Root script `assets:unity`.
+- Options: `--prefix` (default `synty`), `--pack`, `--title`, `--credit`, `--filter`, `--limit`, `--embed`,
+  `--no-animations`, `--no-sources`. Output: `models/**.glb`, `textures/` (every image, TGA as PNG), `sources/`
+  (every file as it is) and `manifest.json` (pack, textures, models with taxonomy, tags, bounds, clips, colliders and
+  textures, sources, skipped).
+- POLYGON Dark Fantasy (Unity 2022.3 edition): 1,222 models (140.9 MB), 678 with colliders, 238 textures (153.8 MB),
+  3,252 source files, 43 particle-effect prefabs skipped, 91 material slots left grey, in about 40 s.
+- Not covered: particle systems, terrain, `.anim` clips outside FBX files, LODs beyond what a prefab shows, demo
+  scenes as levels, and material variants. Unreal packages need the Unreal editor to export. No tests: the tool was
+  checked against a whole pack.

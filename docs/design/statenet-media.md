@@ -177,9 +177,8 @@ Photos are lossy blocks, inside the block value format, so every reader and writ
   decode); without one a `webp` block does not decode and lossy blocks are deflated. The browser's `streamCompressor`
   carries `webpCodec`: encode with `OffscreenCanvas.convertToBlob('image/webp')` (or `toBlob`), decode with
   `createImageBitmap` and `getImageData`. A decoded `rgb8` or `gray8` block is made opaque (and grey).
-- `decodePicture` makes JPEGs, and any picture larger than 2048, lossy blocks; PNG, GIF and WebP up to 2048 stay
-  lossless. `paintField` writes changed blocks back in the image's own codec (`encodeBlocks(..., lossy)`), and a
-  whole rewrite of a lossy image stays lossy.
+- `paintField` writes changed blocks back in the image's own codec (`encodeBlocks(..., lossy)`), and a whole rewrite
+  of a lossy image stays lossy. An uploaded picture is never decoded into blocks: its file is kept as sent.
 - A raster image is read by its five keys; any other key is metadata beside its blocks (`title`, `alt`, `source`),
   which `paintField` keeps when it writes the image whole.
 
@@ -482,8 +481,6 @@ These were built as recommended and accepted as built (owner, 2026-12-01: "Accep
   - SVG `data:` URLs stay allowed in `image.src`, `avatar.src`, `avatarGroup` and `mediaPlayer.poster` until step 6
     (Magnetic's pages use SVG data logos), also after stage 3 gave `image` and `avatar` a `vector` property; raster `data:` URLs are refused, by the shapes' patterns and again at
     runtime for a linked value.
-  - `decodePicture` takes PNG, JPEG, GIF and WebP by magic number, reads the size from the header before decoding, and
-    refuses files over 64 MiB.
   - `drawImage` takes a raster image in a new property `raster` (usually linked), beside `src`, which is only the
     reference of a png, jpeg, gif or webp file; a `data:` URL in `src` is refused. The SVG renderer shows a raster as a
     PNG `data:` URL it builds, the canvas renderer as an `ImageBitmap`; both decode through a `BlockCompressor` the

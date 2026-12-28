@@ -3,6 +3,7 @@ import { embeddableImage } from './images.mjs';
 import { unityMaterial } from './materials.mjs';
 import { SkeletonUtils, THREE } from './three.mjs';
 import { field, modifications, numbers, parseRef, refList, unityDocuments } from './unityYaml.mjs';
+import { COLLIDER_CLASSES, placedCollider, readCollider, readUnityMesh } from './colliders.mjs';
 
 const GAME_OBJECT = 1;
 const TRANSFORM = 4;
@@ -10,6 +11,7 @@ const MESH_RENDERER = 23;
 const MESH_FILTER = 33;
 const SKINNED_MESH_RENDERER = 137;
 const PREFAB_INSTANCE = 1001;
+const UNITY_MESH = /\.asset$/i;
 const MATERIAL_SLOT = /^m_Materials\.Array\.data\[(\d+)\]$/;
 
 /**
@@ -30,6 +32,7 @@ export class PrefabConverter {
         this.fbxCache = new Map();
         this.materialCache = new Map();
         this.imageCache = new Map();
+        this.hullCache = new Map();
         this.learned = new Map();
         this.loaderWarnings = new Map();
         this.grey = new THREE.MeshStandardMaterial({ name: 'Unresolved', color: 0x808080, roughness: 1 });
@@ -65,6 +68,53 @@ export class PrefabConverter {
         return material;
     }
 
+    /**
+     * An FBX no prefab uses, as Unity would place it alone: its meshes with every material slot open, so `finish`
+     * gives each the material the package's prefabs give that FBX material most often
+     */
+    buildFbx(guid, notes) {
+        const fbx = this.fbx(guid, notes);
+        if (fbx === undefined) return undefined;
+        const skinned = fbx.meshes.some((mesh) => mesh.isSkinnedMesh);
+        const root = skinned ? SkeletonUtils.clone(fbx.root) : fbx.root.clone();
+        root.name = this.entries.get(guid).path.split('/').pop().replace(/\.fbx$/i, '');
+        const slots = [];
+        root.traverse((object) => {
+            if (object.isMesh) this.#assign(object, [], slots);
+        });
+        return { root, slots, animations: skinned ? [...fbx.animations] : [] };
+    }
+
+    /**
+     * The colliders of a built prefab in glTF axes, relative to its root: each GameObject's colliders placed by its
+     * matrix. A convex mesh collider reads its Unity-serialized hull; a mesh collider on an FBX mesh names the mesh
+     */
+    colliders(root) {
+        root.updateMatrixWorld(true);
+        const toRoot = root.matrixWorld.clone().invert();
+        const placed = [];
+        root.traverse((object) => {
+            for (const collider of object.unityColliders ?? []) {
+                const matrix = toRoot.clone().multiply(object.matrixWorld);
+                const done = placedCollider(collider, matrix, (ref) => this.#colliderMesh(ref, collider.name));
+                if (done !== undefined) placed.push(done);
+            }
+        });
+        return placed;
+    }
+
+    /** The hull of a Unity-serialized mesh, or the name of an FBX mesh, that a mesh collider names */
+    #colliderMesh(ref, gameObjectName) {
+        const entry = ref?.guid === undefined ? undefined : this.entries.get(ref.guid);
+        if (entry?.asset === undefined) return undefined;
+        if (UNITY_MESH.test(entry.path)) {
+            const key = `${ref.guid}:${ref.fileId}`;
+            if (!this.hullCache.has(key)) this.hullCache.set(key, readUnityMesh(entry.asset.toString("utf8"), ref.fileId));
+            return this.hullCache.get(key);
+        }
+        return { name: gameObjectName };
+    }
+
     /** The embeddable image of a texture guid, converted once */
     image(guid) {
         if (this.imageCache.has(guid)) return this.imageCache.get(guid);
@@ -89,7 +139,13 @@ export class PrefabConverter {
         const filters = new Map();
         const renderers = new Map();
         const instances = new Map();
+        const colliders = [];
         for (const { classId, fileId, stripped, body } of documents) {
+            if (COLLIDER_CLASSES.has(classId) && !stripped) {
+                const collider = readCollider(classId, body);
+                if (collider !== undefined) colliders.push(collider);
+                continue;
+            }
             if (classId === GAME_OBJECT && !stripped) {
                 gameObjects.set(fileId, { name: field(body, 'm_Name') ?? '', active: field(body, 'm_IsActive') !== '0' });
             } else if (classId === TRANSFORM) {
@@ -173,6 +229,15 @@ export class PrefabConverter {
             }
             return true;
         };
+
+        // Colliders ride on their GameObject's object, placed at the end (`colliders`)
+        for (const collider of colliders) {
+            if (!activeInHierarchy(collider.gameObject)) continue;
+            const object = byGameObject.get(collider.gameObject);
+            if (object === undefined) continue;
+            collider.name = gameObjects.get(collider.gameObject)?.name;
+            (object.unityColliders ??= []).push(collider);
+        }
 
         // Meshes: a static mesh is placed by its GameObject; skinned meshes keep their FBX's bones, one copy per FBX
         const skinnedByFbx = new Map();

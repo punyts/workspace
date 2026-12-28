@@ -1,4 +1,4 @@
-# The browser edge's checks on GitHub: the typecheck and unit tests of stateui-pg, magnetic-agent (the agent) and statenet-server (the server) and magnetic (its system seed), and the
+# The browser edge's checks on GitHub: the typecheck and unit tests of stateui-pg, magnetic-agent (the agent), magnetic-market (the market) and statenet-server (the server) and magnetic (its system seed), and the
 # Playwright suite in e2e/ (docs/design/magnetic-m8.md, docs/design/statenet-seed.md stage 5c). The suite takes hours on
 # one worker, so it runs in shards, a job each with its own database, beside the unit tests. This repo is the
 # workspace; each library's develop is cloned beside it, as the production image builds them. Every repo is public, so
@@ -71,6 +71,7 @@ jobs:
               run: |
                   npm run typecheck -w @punyts/stateui-pg
                   npm run typecheck -w @punyts/magnetic-agent
+                  npm run typecheck -w @punyts/magnetic-market
                   npm run typecheck -w @punyts/statenet-server
                   npm run e2e:typecheck
 
@@ -78,6 +79,7 @@ jobs:
               run: |
                   npm test -w @punyts/stateui-pg
                   npm test -w @punyts/magnetic-agent
+                  npm test -w @punyts/magnetic-market
                   npm test -w @punyts/statenet-server
                   npm test --prefix magnetic
 
