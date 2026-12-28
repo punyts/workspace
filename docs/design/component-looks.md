@@ -5,8 +5,8 @@ Status: built (2026-12-27).
 Asked for on 2026-12-27: "Have we finished with our goal? Do our apps have more variability now? Let's test. Do tabs
 have several variations/styles? Like, underlined, badge, etc.?" Then: "Let's do one more, thorough, pass on our
 components, including composites, to see if there are any other switches or dials we can use to create more
-variability." This doc covers the first tier of what that pass found and the style bugs it found; the second and third
-tiers are listed at the end for later.
+variability." This doc covers the first tier of what that pass found and the style bugs it found. Then, on
+2026-12-27: "Let's do tier 2 and 3", the second and third tiers.
 
 ## The problem
 The theme presentation facet (`docs/design/theme-presentation.md`) lets a theme choose a component's look properties.
@@ -135,18 +135,32 @@ ruled or capped for categories and statuses, sectioned where cards carry actions
 outlined or raised for grids of records. A card look also sets panel `sections` to `card` (`plain` for bare): roomy and
 stage unbox the cards in a panel, which would draw every look as bare text.
 
-## Later tiers
-- Controls and fields: switch `track` and `thumbMark` and `corners`; checkbox `corners` and `variant`; chip and
-  segmented `selectedMark`, segmented `variant`; field `focusStyle`; radio-field `appearance: buttons`, check and radio
-  `appearance` and `labelSide` themed; slider `thumbStyle` and `track`; pin-field `variant`; select options'
-  `selectedMark`; avatar `variant`, `ring`, `fallback`; pagination `variant` and `currentStyle`; breadcrumb `variant`;
-  tooltip and popover `appearance` and `arrow`; divider `lineStyle` and `weight`; badge `caps` and `iconPosition`; link
-  `iconPosition`.
-- Content and data: chart `grid`, `barCorners`, `curve`, `points`; sparkline `curve`, `marker`, `type` themed; calendar
-  `gridLines`, `headerStyle`, `outsideDays`; timeline `line`, `markerStyle`, `align`; stepper `connector` and `markers:
-  bars`; accordion `itemStyle`; disclosure `variant` and `toggleIcon`; carousel `indicator`; toolbar, menu and popover
-  `variant`; message-list `layout: bubbles`; progress `thickness` and `striped`; spinner and progress `shape` themed;
-  markdown `tableStyle` and `linkUnderline`.
+## Second and third tiers
+Smaller dials, on controls, fields, overlays, charts and content. Each is reflected and themed, and its first value is
+the look before. The presentations set them in `MORE_LOOKS` (`scripts/themes/presentations.mjs`), beside `LOOKS`.
+
+| Area | Component: properties (default first) |
+|---|---|
+| Controls | switch `track` (filled, outline, soft), `thumbMark` (none, dot, check), `corners`; checkbox `corners`, `variant` (outline, soft); chip `selectedMark` (fill, check, outline); segmented `selectedMark` (raised, fill, underline), `variant` (soft, outline, ghost); select and selectField `selectedMark` (native, fill, check, bar) |
+| Fields | the 14 boxed fields' `focusStyle` (ring, glow, underline); radioField `appearance` (plain, card, buttons), `labelSide` (end, start), and both on checkField; sliderField `thumbStyle` (ring, filled, bar), `track` (medium, thick, thin); pinField `variant` (outline, soft, underline) |
+| Atoms | avatar `variant` (soft, solid, outline), `ring` (none, surface, tone), `fallback` (initials, silhouette); badge `caps`, `iconPosition`; link `icon`, `iconPosition`; divider `lineStyle` (solid, dashed, dotted), `weight` (thin, thick); progress `thickness` (regular, thin, thick), `striped`, `shape`; spinner `shape`; markdown `tableStyle` (grid, rows, striped, plain), `linkUnderline` (always, hover, none) |
+| Navigation, overlays | pagination `variant` (outline, ghost, soft), `currentStyle` (fill, soft, outline, underline); breadcrumb `variant` (ghost, soft, outline); tooltip `appearance` (inverse, surface), `arrow`; popover `variant` (ghost, outline), `appearance` (surface, inverse), `arrow`; menu `variant` (ghost, outline); toolbar `variant` (ghost, soft, outline) |
+| Charts, records | chart `grid` (auto, both, horizontal, none), `barCorners` (square, rounded, pill), `curve` (straight, smooth, step), `points` (shown, hidden); sparkline `type`, `curve`, `marker` (none, last, ends, extremes); calendar `gridLines` (all, rows, none), `headerStyle` (sunken, plain, accent), `outsideDays` (dimmed, shown, hidden); timeline `line` (solid, dashed, dotted, none), `markerStyle` (filled, outline, ring), `align` (start, end, alternate); stepper `connector` (line, dashed, thick, none), `markers` (numbers, dots, bars) |
+| Content | accordion `itemStyle` (plain, divided, separated); disclosure `variant` (ghost, outline, soft), `toggleIcon` (chevron, plusMinus, caret); carousel `indicator` (dots, bars, numbers, none) |
+
+A theme sets its choice on the host as an attribute, not in the node's state. So a template that drew a form by
+`if` on the property, and a controller that read it from the store, ignored the theme: chart, sparkline, disclosure,
+link, progress and spinner did until the screenshots showed it. They now draw every form and let the CSS pick one by the
+host attribute, or read `themedValue` and follow `watchThemed`.
+
+The screenshots also showed an `inner` title overlapping a radio group and a slider under material; an inner title now
+sits in the box only of a field that has one.
+
+No presentation sets disclosure's `variant`: inside an accordion every item took the fill, and the accordion's
+`itemStyle` already sets the items apart.
+
+Not built: message-list `layout: bubbles`. It needs each record marked as the user's own, which record-grid does not
+give, and `layout` is a reserved node key.
 
 ## Rules and Constraints
 - A new look property's first value is today's look and its default: adding it changes no app.
@@ -156,6 +170,9 @@ stage unbox the cards in a panel, which would draw every look as bare text.
 - `themes:build` is the only writer of the theme org's presentations.
 - A presentation's card looks never repeat its own card frame (`cardLookPresentations` refuses one that does).
 - Text in a colour family takes `--tone-text` (card and alert accents, solid nav).
+- A template never draws a themed property's form by `if` on `$.<property>`, and a controller never reads it from the
+  store alone: the theme's value is only on the host. Draw every form and pick by the host attribute in CSS, or read
+  `themedValue` and follow `watchThemed` (`src/shared/themed/themed.ts`).
 
 ## Decisions
 None yet.
@@ -191,5 +208,14 @@ None yet.
   by `themeParts`; the theme seed in `statenet/seed/5/theme` rebuilt.
 - stateui-mcp: `CARD_LOOKS`, `CARD_CHOICES` and `cardLookPresentations` in `scripts/themes/presentations.mjs`; the 24
   card-look presentations are in the theme seed and in `universal.presentation.bundle`.
+- stateui-components, second and third tiers: the properties in the table above, in each component's `state.json`
+  and CSS; `src/shared/css/field.css` (`focusStyle`, the inner title only with a `.control`); `src/shared/spark/spark.ts`
+  (curves and markers, for chart and sparkline); `themedValue` in the chart and sparkline controllers. Bundle gates
+  raised: stateui-components `test/bundleSize.test.ts` to 504,098 bytes, stateui-app `CORE_GZIP_LIMIT` to 291,500.
+  Tests: `test/catalog.test.ts` ("the second and third tiers of component looks"), `src/shared/spark/spark.test.ts`, the
+  browser suite of each component changed (a theme's value on the host in `disclosure` and `sparkline`); screenshots of a
+  page of them under none, material, playful, minimal, classic, stage and editorial were checked by eye (2026-12-27).
+- stateui-mcp: `MORE_LOOKS` and `focus()` in `scripts/themes/presentations.mjs`; the theme seed rebuilt.
+  `test/themePresets.test.ts` installs the theme org, as a preset links its presentation from it.
 - statenet: the guide's presentation topic and build step 2 choose by mood; the topic lists each presentation's card
   looks and when each suits.
