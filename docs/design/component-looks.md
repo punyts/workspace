@@ -217,8 +217,10 @@ sits in the box only of a field that has one.
 No presentation sets disclosure's `variant`: inside an accordion every item took the fill, and the accordion's
 `itemStyle` already sets the items apart.
 
-Not built: message-list `layout: bubbles`. It needs each record marked as the user's own, which record-grid does not
-give, and `layout` is a reserved node key.
+Chat bubbles are a new molecule, `message`, the message list's default row: an avatar beside its content,
+mirrored when the record's `own` is true, with a themed `appearance` (plain, bubbles). material, cupertino, playful and
+roomy draw bubbles. The guide tells the agent to mark the reader's own messages, and the library's chat view exposes
+`own`.
 
 ## Rules and Constraints
 - A new look property's first value is today's look and its default: adding it changes no app.
@@ -258,6 +260,8 @@ None yet.
     `stat.chip.fill` and `.color`.
   - An outline or soft list insets its rows (`--sui-row-pad`, read by record-list); a filled nav keeps its block padding
     where it sits flush.
+  - `message` (`components/molecules/message/`), the message list's default row; `test/molecules/message.browser.test.ts`.
+- magnetic: the editor's typing-label translations follow the new row (`scripts/system/editor/pages.mjs`).
   - Tests: `test/catalog.test.ts` (every new property's values, default and themed flag) and
     `src/shared/nav/items.test.ts`. No browser suite draws the new looks yet; screenshots of a page of them in each of the
     12 presentations were checked by eye (2026-12-27). A card in a row needs `grow` or a width: a layout host is
