@@ -2,7 +2,8 @@
 // own schema of the test database, so the suite's one-worker rule holds inside each lane. The work is a queue of
 // items, one spec file in one project each: every lane takes the next item when it finishes one, so the lanes end
 // close together. Items run longest first by the times of earlier runs (e2e-timings.json, not committed); an item
-// with no time yet goes first.
+// with no time yet goes first. The spec files in ALONE have timing-sensitive tests that fail beside other lanes' load:
+// they run after the rest, one at a time on the first lane, with the other lanes idle.
 //   node e2e/shards.mjs [playwright args…]   (npm run e2e from the workspace; the args choose the tests, as for
 //                                            `playwright test`). It works in this folder, where its output goes
 // E2E_SHARDS: how many lanes (default 4). E2E_PORT: the first lane's port (default 4390); lane n
@@ -55,8 +56,12 @@ const walk = (suite, file) => {
 };
 for (const suite of suites) walk(suite, suite.file);
 const timings = existsSync(TIMINGS) ? JSON.parse(readFileSync(TIMINGS, 'utf8')) : {};
-const queue = [...items.entries()].sort(([a], [b]) => (timings[b] ?? Infinity) - (timings[a] ?? Infinity));
-if (queue.length === 0) {
+/** The editor's spec files and the others whose waits fail when other lanes load the machine */
+const ALONE = new Set(['inspector.spec.ts', 'screens.spec.ts', 'views.spec.ts', 'editor.spec.ts', 'logic-forms.spec.ts', 'locale-view.spec.ts', 'build-by-hand.spec.ts', 'pages.spec.ts', 'share.spec.ts']);
+const sorted = [...items.entries()].sort(([a], [b]) => (timings[b] ?? Infinity) - (timings[a] ?? Infinity));
+const queue = sorted.filter(([, { file }]) => !ALONE.has(file));
+const alone = sorted.filter(([, { file }]) => ALONE.has(file));
+if (sorted.length === 0) {
     process.stdout.write('No tests match.\n');
     process.exit(1);
 }
@@ -89,44 +94,55 @@ process.on('SIGINT', () => {
 });
 
 const started = Date.now();
-const results = await Promise.all(
-    Array.from({ length: Math.min(lanes, queue.length) }, async (_, index) => {
+const opened = await Promise.all(
+    Array.from({ length: Math.max(1, Math.min(lanes, queue.length)) }, async (_, index) => {
         const n = index + 1;
         const port = firstPort + 10 * index;
         const logs = `e2e-logs/shard-${n}`;
         mkdirSync(logs, { recursive: true });
-        const out = createWriteStream(`${logs}/playwright.log`);
-        const lane = { n, ran: 0, totals: {}, failures: [], failed: false, ms: 0 };
-        let server;
+        const lane = { n, port, logs, out: createWriteStream(`${logs}/playwright.log`), ran: 0, totals: {}, failures: [], failed: false, ms: 0 };
         try {
-            server = await startServer(port, logs);
+            lane.server = await startServer(port, logs);
+            servers.push(lane.server);
         } catch (error) {
-            out.end(String(error));
-            return { ...lane, failed: true, failures: [String(error.message)] };
+            lane.out.write(String(error));
+            lane.failed = true;
+            lane.failures.push(String(error.message));
         }
-        servers.push(server);
-        const laneStart = Date.now();
-        for (let next = queue.shift(); next !== undefined; next = queue.shift()) {
-            const [key, { project, file }] = next;
-            const name = `${project}-${file.replace(/\.spec\.ts$/, '').replace(/[^\w-]+/g, '_')}`;
-            const list = `e2e-logs/${name}.list`;
-            writeFileSync(list, `[${project}] › ${file}\n`);
-            out.write(`\n== ${key}\n`);
-            const itemStart = Date.now();
-            const run = await playwright(['test', '--test-list', list, ...args], { E2E_PORT: String(port), E2E_LOGS: logs, E2E_SERVER: 'external', E2E_ITEM: name }, out);
-            timings[key] = Date.now() - itemStart;
-            lane.ran += 1;
-            // The list reporter's totals ("12 passed (3.1m)", "1 failed", …) and its failures ("1) [desktop] › …")
-            for (const match of run.text.matchAll(/^\s+(\d+) (passed|failed|flaky|skipped|did not run|interrupted)/gm)) lane.totals[match[2]] = (lane.totals[match[2]] ?? 0) + Number(match[1]);
-            for (const line of run.text.split('\n')) if (/^\s+\d+\) \[/.test(line) && !lane.failures.includes(line.trim())) lane.failures.push(line.trim());
-            if (run.code !== 0) lane.failed = true;
-        }
-        lane.ms = Date.now() - laneStart;
-        await server.stop();
-        await new Promise((resolve) => out.end(resolve));
         return lane;
     })
 );
+
+/** Runs the items of a queue on a lane, taking the next one as each finishes */
+async function drain(lane, items) {
+    if (!lane.server) return;
+    const laneStart = Date.now();
+    for (let next = items.shift(); next !== undefined; next = items.shift()) {
+        const [key, { project, file }] = next;
+        const name = `${project}-${file.replace(/\.spec\.ts$/, '').replace(/[^\w-]+/g, '_')}`;
+        const list = `e2e-logs/${name}.list`;
+        writeFileSync(list, `[${project}] › ${file}\n`);
+        lane.out.write(`\n== ${key}\n`);
+        const itemStart = Date.now();
+        const run = await playwright(['test', '--test-list', list, ...args], { E2E_PORT: String(lane.port), E2E_LOGS: lane.logs, E2E_SERVER: 'external', E2E_ITEM: name }, lane.out);
+        timings[key] = Date.now() - itemStart;
+        lane.ran += 1;
+        // The list reporter's totals ("12 passed (3.1m)", "1 failed", …) and its failures ("1) [desktop] › …")
+        for (const match of run.text.matchAll(/^\s+(\d+) (passed|failed|flaky|skipped|did not run|interrupted)/gm)) lane.totals[match[2]] = (lane.totals[match[2]] ?? 0) + Number(match[1]);
+        for (const line of run.text.split('\n')) if (/^\s+\d+\) \[/.test(line) && !lane.failures.includes(line.trim())) lane.failures.push(line.trim());
+        if (run.code !== 0) lane.failed = true;
+    }
+    lane.ms += Date.now() - laneStart;
+}
+
+await Promise.all(opened.map((lane) => drain(lane, queue)));
+const first = opened.find((lane) => lane.server);
+if (first) await drain(first, alone);
+for (const lane of opened) {
+    if (lane.server) await lane.server.stop();
+    await new Promise((resolve) => lane.out.end(resolve));
+}
+
 
 writeFileSync(TIMINGS, `${JSON.stringify(timings, null, 4)}\n`);
 // One report of every item, from the blob each run left in a folder of its own (a blob reporter empties its folder)
@@ -140,7 +156,7 @@ if (existsSync('e2e-blobs')) {
 }
 
 let failed = false;
-for (const lane of results) {
+for (const lane of opened) {
     const totals = Object.entries(lane.totals).map(([what, count]) => `${count} ${what}`).join(', ');
     process.stdout.write(`shard ${lane.n}/${lanes}: ${lane.ran} items in ${(lane.ms / 60000).toFixed(1)} min, ${totals || 'no totals'}\n`);
     for (const failure of lane.failures) process.stdout.write(`  ${failure}\n`);
