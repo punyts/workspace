@@ -3,143 +3,12 @@
  * packs keep their content under `Assets/Synty/Polygon<Pack>/Prefabs/<Folder>/<Name>.prefab`; a pack's package also
  * carries Synty's shared `PolygonGeneric`, which is named as its own pack so it is stored once.
  *
- * The taxonomy says what a thing is, never which pack it came from: the pack is the asset's bundle and a tag. The
- * file-name prefix decides the kind (`SM_Prop_`, `SM_Bld_`, `FX_`), then the folders under `Prefabs`, deepest first,
- * else `objects.props`.
+ * The taxonomy says what a thing is, never which pack it came from: the pack is the asset's bundle and a tag. It is not
+ * decided here. `taxonomy.logic.json` is a StateUI logic module of lookup tables (prefix, folder, name words, pack);
+ * this file only cuts a path into the facts the tables read (`factsOf`) and runs the module in the logic engine.
  */
-
-/** A file name's kind, after `SM_`/`SK_`/`SC_`/`SD_` and `Gen_`/`Generic_` are dropped, and the code it gives */
-const PREFIX_TAXONOMY = [
-    [/^(?:bld|building|buildings|highrise)(?:_|$)/i, 'places.buildings'],
-    [/^(?:env|environment)(?:_|$)/i, 'places.environment'],
-    [/^(?:prop|props)(?:_|$)/i, 'objects.props'],
-    [/^(?:wep|weapon)(?:_|$)/i, 'objects.weapons'],
-    [/^mech(?:_|$)/i, 'objects.vehicles.mechs'],
-    [/^(?:veh|vehicle|helicopter)(?:_|$)/i, 'objects.vehicles'],
-    [/^(?:item|pickup|card|cards)(?:_|$)/i, 'objects.items'],
-    [/^tool(?:_|$)/i, 'objects.props.tools'],
-    [/^sign(?:_|$)/i, 'objects.props.signs'],
-    [/^rune(?:_|$)/i, 'objects.props.runes'],
-    [/^trap(?:_|$)/i, 'objects.props.traps'],
-    [/^icon(?:_|$)/i, 'objects.icons'],
-    [/^primitive(?:_|$)/i, 'objects.primitives'],
-    [/^deadbody(?:_|$)/i, 'people.characters.remains'],
-    [/^gib(?:_|$)/i, 'objects.props.debris'],
-    [/^(?:chr|chrr|char|character|pawn)(?:_|$)/i, 'people.characters'],
-    [/^tree(?:_|$)/i, 'nature.plants.trees'],
-    [/^(?:plant|foliage)(?:_|$)/i, 'nature.plants'],
-    [/^rock(?:_|$)/i, 'nature.rocks'],
-    [/^(?:terrain|river|swamp)(?:_|$)/i, 'nature.terrain'],
-    [/^(?:skydome|skyline|simplesky)(?:_|$)/i, 'scenes.skies'],
-    [/^(?:fx|lightray)(?:_|$)/i, 'scenes.effects'],
-    [/^decal(?:_|$)/i, 'textures.decals']
-];
-
-/** Modular body parts, matched on the name: they win over the plain character prefix */
-const PART_NAME = /^(?:chr_)?(?:head|hips|torso|arm(?:upper|lower)(?:left|right)|leg(?:left|right)|hand|foot|faceplate)(?:_|[A-Z]|$)/i;
-
-/** Sidekick's modular parts: `SK_<SPECIES>_<BODYPART>_<NN>…` */
-const SIDEKICK_PART = /^SK_[A-Z]{4}_[A-Z]{4}_\d+/;
-
-/** Folder names under `Prefabs` (lower case) and the code they give */
-const FOLDER_TAXONOMY = {
-    base: 'places.buildings.modular',
-    base_buildings: 'places.buildings.modular',
-    parts: 'places.buildings.modular',
-    building: 'places.buildings',
-    buildings: 'places.buildings',
-    preset: 'places.buildings.presets',
-    presets: 'places.buildings.presets',
-    environment: 'places.environment',
-    environments: 'places.environment',
-    walls: 'places.interiors.walls',
-    floors: 'places.interiors.floors',
-    pillars: 'places.interiors.walls',
-    trees: 'nature.plants.trees',
-    plants: 'nature.plants',
-    foliage: 'nature.plants',
-    rocks: 'nature.rocks',
-    rock: 'nature.rocks',
-    terrain: 'nature.terrain',
-    dogs: 'nature.animals.dogs',
-    cats: 'nature.animals.cats',
-    characters: 'people.characters',
-    character: 'people.characters',
-    characters_presets: 'people.characters',
-    deadbodies: 'people.characters.remains',
-    attachments: 'people.attachments',
-    attach: 'people.attachments',
-    chr_attach: 'people.attachments',
-    characterattachments: 'people.attachments',
-    pilotattachments: 'people.attachments',
-    head_attachments: 'people.attachments.head',
-    hair: 'people.attachments.hair',
-    bags: 'people.attachments.bags',
-    characters_modularparts_static: 'people.parts',
-    props: 'objects.props',
-    prop: 'objects.props',
-    furniture: 'objects.props.furniture',
-    'kitchen props': 'objects.props.furniture',
-    'desk props': 'objects.props.furniture',
-    signs: 'objects.props.signs',
-    banners: 'objects.props.banners',
-    pottery: 'objects.props.pottery',
-    baskets: 'objects.props.containers',
-    greebles: 'objects.props.machinery',
-    debris: 'objects.props.debris',
-    playground: 'objects.props.toys',
-    masks: 'objects.props.masks',
-    tools: 'objects.props.tools',
-    runes: 'objects.props.runes',
-    trap: 'objects.props.traps',
-    weapons: 'objects.weapons',
-    weapon: 'objects.weapons',
-    guns: 'objects.weapons.guns',
-    melee: 'objects.weapons.melee',
-    modular: 'objects.weapons.modular',
-    vehicles: 'objects.vehicles',
-    vehicle: 'objects.vehicles',
-    veh_attachments: 'objects.vehicles.parts',
-    mechattachments: 'objects.vehicles.mechs',
-    items: 'objects.items',
-    item: 'objects.items',
-    cards: 'objects.items.cards',
-    icons: 'objects.icons',
-    primitives: 'objects.primitives',
-    fx: 'scenes.effects',
-    decals: 'textures.decals',
-    skies: 'scenes.skies'
-};
-
-/** Environment pieces that are nature, not the built world */
-const ENV_KEYWORDS = [
-    [/skydome|skyline|cloud/i, 'scenes.skies'],
-    [/rock|boulder|cliff|basalt|stone(?!_?wall)/i, 'nature.rocks'],
-    [/tree|bush|hedge|grass|flower|fern|foliage|vine|ivy|crop|shrub|reed|moss|leaves|lilypad|log(?:_|$)/i, 'nature.plants'],
-    [/terrain|ground|water|river|lake|mud|swamp|hill|mountain|shoreline|landslide/i, 'nature.terrain']
-];
-
-/** A prop's third step from a word of its name that starts or ends with one of these, when no folder gives one */
-const PROP_WORDS = [
-    ['banners', /^(?:flag|banner)s?$/],
-    ['furniture', /^(?:chair|table|desk|couch|sofa|bed|shelf|cabinet|stool|bench|wardrobe|drawer)|(?:chair|desk|shelf|stool|bench)$/],
-    ['lighting', /^(?:lamp|lantern|candle|chandelier|torch|light)|(?:lamp|light|candle)$/],
-    ['containers', /^(?:crate|barrel|box|chest|basket|sack|bag|bucket|jar|urn)s?$/],
-    ['food', /^(?:bottle|food|bread|apple|meat|cheese|cup|mug|plate|bowl|fish|pie)s?$/],
-    ['signs', /^signs?$|^signpost/],
-    ['debris', /^(?:rubble|debris|plank|pile)s?$/]
-];
-
-/** The kind of an effect: `FX_Fire_01` to `fire` */
-const FX_KINDS = [
-    [/fire|candle|flame|torch|lava|ember|spark/i, 'fire'],
-    [/smoke|dust|fog|steam|cloud|mist|exhaust/i, 'smoke'],
-    [/rain|snow|wind|leaves|petals|aurora|storm/i, 'weather'],
-    [/water|waterfall|splash|bubbles|ripple|fountain/i, 'water'],
-    [/gunshot|impact|explosion|blood|bullet|grenade|shell|crash/i, 'impact'],
-    [/magic|spirit|portal|curse|glow|energy/i, 'magic'],
-    [/laser|light|sun|beam|ray/i, 'light']
-];
+import { readFileSync } from 'node:fs';
+import { createLogicEngine } from '@punyts/stateui-app/core';
 
 /** Prefixes of Synty file names that say a kind or a family, not a thing (Synty's own misspellings included) */
 const NAME_PREFIXES = /^(?:SM|SK|SC|SD|PF)_(?:(?:Gen|Generic|Gerneric)_)?/i;
@@ -185,70 +54,6 @@ export function titleOf(fileName) {
         .replace(/^./, (first) => first.toUpperCase());
 }
 
-/** The taxonomy of a standalone texture, by its folder or name */
-export function textureTaxonomyOf(path) {
-    const lower = path.toLowerCase();
-    if (/\/decals?\//.test(lower) || /decal/.test(lower.split('/').pop())) return 'textures.decals';
-    if (/\/emissive\/|_emission|_emissive/.test(lower)) return 'textures.emissive';
-    if (/\/alts?\//.test(lower)) return 'textures.alts';
-    if (/\/fx\//.test(lower)) return 'textures.fx';
-    return 'textures.atlas';
-}
-
-/** The taxonomy of a prefab or FBX path: its name's prefix, then its folders deepest first, then `objects.props` */
-export function taxonomyOf(path) {
-    const steps = path.split('/');
-    const file = steps[steps.length - 1].replace(/\.[^.]+$/, '');
-    const name = file.replace(NAME_PREFIXES, '');
-    if (PART_NAME.test(name) || SIDEKICK_PART.test(file)) return 'people.parts';
-    const at = steps.findIndex((step) => step.toLowerCase() === 'prefabs' || step.toLowerCase() === 'models');
-    const folders = (at < 0 ? [] : steps.slice(at + 1, -1)).map((step) => step.toLowerCase());
-    for (const [pattern, code] of PREFIX_TAXONOMY) {
-        if (!pattern.test(name)) continue;
-        if (code === 'places.environment') return environmentOf(name, folders);
-        if (code === 'scenes.effects') return `scenes.effects.${kindOf(FX_KINDS, name) ?? 'misc'}`;
-        const deeper = refine(code, folders);
-        if (deeper !== undefined) return deeper;
-        if (code === 'objects.props') {
-            const words = name.replace(/^props?_/i, '').split(/_|(?<=[a-z])(?=[A-Z])/).map((word) => word.toLowerCase());
-            const kind = PROP_WORDS.find(([, pattern]) => words.some((word) => pattern.test(word)));
-            return kind === undefined ? code : `${code}.${kind[0]}`;
-        }
-        return code;
-    }
-    for (let index = folders.length - 1; index >= 0; index -= 1) {
-        const code = FOLDER_TAXONOMY[folders[index]];
-        if (code !== undefined) return code === 'places.environment' ? environmentOf(name, folders) : code;
-    }
-    return 'objects.props';
-}
-
-/** A deeper step from the folders under a kind: `Weapons/Guns` to `objects.weapons.guns` */
-function refine(code, folders) {
-    for (let index = folders.length - 1; index >= 0; index -= 1) {
-        const deeper = FOLDER_TAXONOMY[folders[index]];
-        if (deeper === undefined) continue;
-        if (deeper.startsWith(`${code}.`)) return deeper;
-        if (code === 'people.characters' && deeper.startsWith('people.')) return deeper;
-    }
-    return undefined;
-}
-
-/** Environment pieces: rocks, plants and terrain go to nature, interior shells to interiors, the rest stay places */
-function environmentOf(name, folders) {
-    const nature = ENV_KEYWORDS.find(([pattern]) => pattern.test(name));
-    if (nature !== undefined) return nature[1];
-    for (let index = folders.length - 1; index >= 0; index -= 1) {
-        const code = FOLDER_TAXONOMY[folders[index]];
-        if (code?.startsWith('places.interiors') || code?.startsWith('nature.')) return code;
-    }
-    return 'places.environment';
-}
-
-function kindOf(kinds, name) {
-    return kinds.find(([pattern]) => pattern.test(name))?.[1];
-}
-
 /** Search tags: the title's words, every step of the taxonomy below its root, and the pack's words, once each */
 export function tagsOf(title, taxonomy, pack) {
     const words = [...title.toLowerCase().split(/\s+/), ...taxonomy.split('.').slice(1), ...(pack === undefined ? [] : [packWords(pack)])];
@@ -265,4 +70,68 @@ export class Names {
         this.#taken.add(name);
         return name;
     }
+}
+
+/**
+ * The facts a path gives the taxonomy tables, and no taxonomy knowledge: `pack` (its Synty folder), `ext` (`prefab`,
+ * `texture` or the file's extension), the file name's `prefix` and second word, the deepest folder under `Prefabs`, its
+ * parent and the first, and the `words` of the name
+ */
+export function factsOf(path) {
+    const steps = path.split('/');
+    const file = steps[steps.length - 1];
+    const ext = file.includes('.') ? file.split('.').pop().toLowerCase() : '';
+    const base = file.replace(/\.[^.]+$/, '').replace(NAME_PREFIXES, '');
+    const parts = base.split('_').filter(Boolean);
+    const words = parts.flatMap((part) => part.replace(/([a-z])([A-Z0-9])/g, '$1 $2').toLowerCase().split(' ')).filter(Boolean);
+    const root = steps.findIndex((step) => /^(?:Polygon|Simple|Sidekick|PNB_)/i.test(step) && step !== 'Synty');
+    const at = steps.findIndex((step) => step.toLowerCase() === 'prefabs' || step.toLowerCase() === 'prefab');
+    const folders = (at < 0 ? steps.slice(root + 1, -1) : steps.slice(at + 1, -1)).map((step) => step.toLowerCase());
+    return {
+        pack: (root < 0 ? '' : steps[root]).toLowerCase(),
+        ext: ext === 'prefab' ? 'prefab' : ['png', 'tga', 'jpg', 'psd'].includes(ext) ? 'texture' : ext,
+        prefix: (parts[0] ?? '').toLowerCase(),
+        word2: (parts[1] ?? '').toLowerCase(),
+        folder: folders.at(-1) ?? '',
+        parent: folders.at(-2) ?? '',
+        top: folders[0] ?? '',
+        words
+    };
+}
+
+/** The logic engine over `taxonomy.logic.json`, in a memory of its own, made on first use */
+let classifier;
+
+function classify(path, output) {
+    if (classifier === undefined) {
+        const logic = JSON.parse(readFileSync(new URL('./taxonomy.logic.json', import.meta.url), 'utf8'));
+        const state = { data: { f: {}, o: {} } };
+        const get = (at) => at.slice(2).split('.').reduce((value, step) => value?.[step], state);
+        const apply = (write) => {
+            const steps = write.path.slice(2).split('.');
+            let at = state;
+            for (const step of steps.slice(0, -1)) at = at[step] ??= {};
+            at[steps[steps.length - 1]] = write.value;
+        };
+        const failures = [];
+        const engine = createLogicEngine(logic, { get, commit: (writes) => writes.forEach(apply), failed: (failure) => failures.push(failure), newKey: () => 'k' });
+        classifier = { state, apply, engine, failures };
+    }
+    const { state, apply, engine, failures } = classifier;
+    const value = factsOf(path);
+    const previous = state.data.f;
+    apply({ path: '$.data.f', value });
+    engine.changes([{ path: '$.data.f', value, previous }]);
+    if (failures.length > 0) throw new Error(`taxonomy.logic.json failed for ${path}: ${JSON.stringify(failures[0])}`);
+    return state.data.o[output];
+}
+
+/** The taxonomy of a prefab or FBX path, from the logic module */
+export function taxonomyOf(path) {
+    return classify(path, 'code');
+}
+
+/** The taxonomy of a standalone texture, from the logic module */
+export function textureTaxonomyOf(path) {
+    return classify(path, 'textureCode');
 }

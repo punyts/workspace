@@ -114,7 +114,10 @@ is its own pack, `generic`, stored once.
 
 The taxonomy says what a thing is, never which pack it came from: the pack is the asset's bundle and a tag, so
 `objects.props.furniture` lists chairs from every pack. A file's name prefix decides the kind, then its folders under
-`Prefabs` deepest first, else `objects.props` (`bin/unity-glb/catalog.mjs`):
+`Prefabs` deepest first, else `objects.props`. The rules are StateUI, not code (owner, 2026-12-28: "Only when absolutely
+necessary do we create hard IP"): `bin/unity-glb/taxonomy.logic.json` is a logic module of lookup tables over a path's facts
+(prefix, folder, parent folder, name words, pack), run by the logic engine; `catalog.mjs` only cuts a path into those facts
+(`factsOf`):
 
 | Root | Steps | From |
 |---|---|---|

@@ -51,8 +51,8 @@ not needed.
   `unityYaml.mjs` (documents, references, modifications, materials), `fbx.mjs` (loading, unit scale, UV flip),
   `prefabs.mjs` (`PrefabConverter`: prefabs, instances, pivots, materials, colliders, FBX files no prefab uses, the
   learned fallback), `colliders.mjs` (box, sphere, capsule and mesh colliders; a mesh collider's mesh from an FBX or a
-  `.asset` Mesh document, chosen by file id), `catalog.mjs` (titles, names, taxonomy codes and tags from paths and
-  names, Synty's prefixes, the pack's short name), `materials.mjs`, `glb.mjs`, `images.mjs` (TGA decoding, PNG
+  `.asset` Mesh document, chosen by file id), `catalog.mjs` (titles, names and tags from paths, the pack's short name, `factsOf`, and the
+  logic engine run over `taxonomy.logic.json`, the lookup tables that give a path its taxonomy code), `materials.mjs`, `glb.mjs`, `images.mjs` (TGA decoding, PNG
   encoding), `three.mjs` (three in Node). Root script `assets:unity`.
 - Options: `--prefix` (default `synty`), `--pack`, `--title`, `--credit`, `--filter`, `--limit`, `--embed`,
   `--no-animations`, `--no-sources`. Output: `models/**.glb`, `textures/` (every image, TGA as PNG), `sources/`
