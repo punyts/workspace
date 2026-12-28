@@ -137,6 +137,37 @@ Resources:
       DeletionProtection: true
 
   # --- The machine ---------------------------------------------------------------------------------------------------
+  # The contents of byte values (docs/design/statenet-media.md, "Byte contents in an object store"), each under
+  # <workspace>/<owner>/<hash>; Postgres keeps the paths that name them. Private, encrypted, versioned so a removal can
+  # be undone for 30 days
+  Bytes:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub magnetic-bytes-${AWS::AccountId}-${AWS::Region}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      VersioningConfiguration: { Status: Enabled }
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-old-versions
+            Status: Enabled
+            NoncurrentVersionExpiration: { NoncurrentDays: 30 }
+            AbortIncompleteMultipartUpload: { DaysAfterInitiation: 1 }
+          - Id: drop-delete-markers
+            Status: Enabled
+            ExpiredObjectDeleteMarker: true
+
   HostRole:
     Type: AWS::IAM::Role
     Properties:
@@ -175,6 +206,13 @@ Resources:
               - Effect: Allow
                 Action: [logs:CreateLogStream, logs:PutLogEvents]
                 Resource: !Sub ${LogGroup.Arn}:*
+              # The byte contents, in their bucket only
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt Bytes.Arn
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject, s3:AbortMultipartUpload]
+                Resource: !Sub ${Bytes.Arn}/*
               # Invites, emailed from the mail domain only
               - Effect: Allow
                 Action: [ses:SendEmail, ses:SendRawEmail]
@@ -311,3 +349,5 @@ Outputs:
     Value: !Ref AppDbPassword
   AggregateDbPasswordArn:
     Value: !Ref AggregateDbPassword
+  BytesBucket:
+    Value: !Ref Bytes

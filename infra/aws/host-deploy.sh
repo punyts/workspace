@@ -2,10 +2,10 @@
 # Runs on the Magnetic host as root, through Session Manager (infra/aws/deploy.mjs puts it in /opt/magnetic/docker with
 # the compose files). Fetches the secrets, writes the two env files, makes sure the database has its extensions and the
 # magnetic_app and magnetic_aggregate roles, then pulls the image and starts the stack.
-#   host-deploy.sh <image> <database host> <master secret> <app password secret> <aggregate password secret> <secret key secret> <admin emails>
+#   host-deploy.sh <image> <database host> <master secret> <app password secret> <aggregate password secret> <secret key secret> <admin emails> [<bytes bucket>]
 # No secret is printed: the env files are 0600 and the values never reach the command line of another process.
 set -euo pipefail
-IMAGE="$1" DB_HOST="$2" MASTER_SECRET="$3" APP_SECRET="$4" AGGREGATE_SECRET="$5" KEY_SECRET="$6" ADMIN_EMAILS="$7"
+IMAGE="$1" DB_HOST="$2" MASTER_SECRET="$3" APP_SECRET="$4" AGGREGATE_SECRET="$5" KEY_SECRET="$6" ADMIN_EMAILS="$7" BYTES_BUCKET="${8:-}"
 STACK_REGION=us-east-2
 PARAM_REGION=us-east-1
 export HOME=/root
@@ -80,6 +80,11 @@ EDGE_MAIL_SERVICE='Magnetic'
 # Each sign-in's provider and outcome (an email link sent, refused, limited or for no account), never the address
 PUNYTS_REPORT='statenet.edge.signin'
 EOF
+# File contents in S3 (docs/design/statenet-media.md, "Byte contents in an object store"); without the bucket they stay
+# in Postgres
+if [ -n "$BYTES_BUCKET" ]; then
+  printf "EDGE_BYTES_BUCKET='%s'\nEDGE_BYTES_REGION='%s'\n" "$BYTES_BUCKET" "$STACK_REGION" >> magnetic.env
+fi
 if [ -n "$STRIPE_KEY" ] && [ -n "$STRIPE_WEBHOOK" ]; then
   printf "EDGE_STRIPE_SECRET_KEY='%s'\nEDGE_STRIPE_WEBHOOK_SECRET='%s'\n" "$STRIPE_KEY" "$STRIPE_WEBHOOK" >> magnetic.env
   echo "   agent use can be bought (Stripe)"

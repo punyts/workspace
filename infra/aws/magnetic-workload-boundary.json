@@ -10,7 +10,7 @@
         "ssm:GetParameter", "ssm:GetParameters", "ssm:GetParametersByPath",
         "ssmmessages:*", "ec2messages:*", "ssm:UpdateInstanceInformation",
         "secretsmanager:GetSecretValue", "kms:Decrypt",
-        "s3:GetObject", "s3:PutObject", "s3:ListBucket",
+        "s3:GetObject", "s3:PutObject", "s3:ListBucket", "s3:DeleteObject", "s3:AbortMultipartUpload",
         "ec2:CreateSnapshot", "ec2:DescribeSnapshots", "ec2:DescribeVolumes", "ec2:CreateTags",
         "cloudwatch:PutMetricData",
         "ses:SendEmail", "ses:SendRawEmail"

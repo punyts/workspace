@@ -115,6 +115,8 @@ A reader never sees a tier:
   org) shares the stored bytes.
 - **Cold**: blob storage by hash, for bytes no one has read in a long time. Added when warm storage needs it, not
   before.
+- **Contents in an object store**: on a deployment with a bucket, the warm tier's contents are S3 objects by hash
+  and Postgres keeps only their rows ("Byte contents in an object store").
 
 ### The change log carries hashes, not bytes
 A segment, block or `init` value of more than 1 KiB is a **byte value**. The change log, history, undo, instance
@@ -421,6 +423,48 @@ reader holds part of a record.
   the path refuses the change, not at the owner's next save. Test: state-sync `src/authority/Bytes.test.ts` ("should
   store the bytes of a change server logic refuses at once…").
 
+## Byte contents in an object store (built, 2026-12-28)
+Asked for on 2026-12-28, after the Synty assets filled most of a 20 GB database: "Let's move the asset bytes to S3. We'll
+have to update our statenet to be able to read from either DB or S3. Though, now I wonder, should we put everything
+into S3. We need the catalog in the DB for the knowledge to get vectorized, so agents can search knowledge." Then:
+"Basically we are storing the data on the statenet, which uses namespaces and paths to point to data", and "Let's stop
+the uploads, reduce the DB size, and retool."
+
+Postgres stays the statenet's store: its namespaces, paths, revisions, history, parts, records, quotas, the catalogue
+and the embeddings agents search. Only the contents of byte values move: each is an object under
+`<workspace>/<owner>/<hash>`, and the path that holds `{ '@bytes': hash, size }` still names it. A content hash is
+immutable, so an object is written once and never changed.
+
+- **One store per deployment.** `PgByteStore` takes a `ByteObjects` (state-sync's port: write, ranged read, copy,
+  remove, list). With one, a value's `stream` row stays in Postgres (owner, hash, size, when stored and read) and its
+  contents are the object; without one they are `stream_chunk` rows, as before. A server never reads both: the bytes
+  already in Postgres are moved once (`statenet-server bytes move`), not read from either place for good.
+- **Put order.** The contents stream, hashed and counted against the owner's limit, to a pending object
+  (`<workspace>/<owner>/pending-<ms>-<id>`), are copied to their hash's key, and only then is the row written; the
+  pending object is always dropped. A put that fails or runs over the limit leaves no object behind.
+- **Removal.** `remove` deletes only the row, so a put of the same hash racing a removal never loses its object.
+  `cleanUp(owner, before)` deletes pending objects older than `before` and objects with no row written before it.
+- **Reads stay with the server.** The node checks grants and streams the object's range; no signed link reaches a
+  browser.
+- **Hosting.** The stack's bucket `magnetic-bytes-<account>-<region>` is private, encrypted, versioned (old versions
+  expire after 30 days) and aborts unfinished uploads after a day; the host's role reaches that bucket only.
+  `host-deploy.sh` sets `EDGE_BYTES_BUCKET` and `EDGE_BYTES_REGION` from the stack's `BytesBucket` output.
+
+### As built
+- `state-sync/src/authority/ByteObjects.ts`: the port and `memoryByteObjects`.
+- `statenet-pg/src/state/PgByteStore.ts`: contents in objects when given; `statenet-pg/src/state/moveStreams.ts`:
+  `moveStreamsToObjects`, copying every value still in `stream_chunk`, checked against its hash, and with `drop`
+  removing its rows. Tests: `statenet-pg/src/state/bytes.test.ts` ("the Postgres stream store over objects", "moving
+  streams to objects").
+- `statenet/src/media/S3ByteObjects.ts`: `createS3ByteObjects` over `@aws-sdk/client-s3` (8 MiB multipart parts).
+  Test: `statenet/src/media/S3ByteObjects.test.ts`.
+- statenet-server: `--bytes-bucket <bucket>[/<prefix>]` and `--bytes-region` (`EDGE_BYTES_BUCKET`,
+  `EDGE_BYTES_REGION`) in `src/options.ts`, `bucketObjects` in `src/backend.ts`, the store in
+  `src/storage/workspace/workspaceStorage.ts`, `bytes move [--drop]` in `src/cli.ts`. Test: `src/options.test.ts`.
+- `infra/aws/magnetic.yml` (`Bytes`, the host role's statements, the `BytesBucket` output),
+  `infra/aws/magnetic-workload-boundary.json` (`s3:DeleteObject`, `s3:AbortMultipartUpload`), `host-deploy.sh`,
+  `deploy.mjs`.
+
 ## Stages
 1. Raster images: the image model and block codec in stateui-app `/core` (DOM-free), row-ordered sends in statenet,
    `image`, `drawImage` and `paintField` on raster paths, browser and agent decoding; `data:` URLs removed.
@@ -544,6 +588,8 @@ These were built as recommended and accepted as built (owner, 2026-12-01: "Accep
   remux is refused.
 - Only the owner's node removes stored bytes, after the grace, when no state, history, logged change or pending request
   refers to them.
+- A byte value's object is written before its row and removed only by cleanUp once no row names it; a server uses one
+  store for contents, never Postgres and a bucket side by side.
 - Types are checked by magic number, never by the claimed type; HTML, XML and SVG markup are never served as documents.
 - stateui writes pixels with `putImageData` and never reads layout; the block codec and the media record helpers in
   stateui-app `/core` stay free of DOM and Node code.
