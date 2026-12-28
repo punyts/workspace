@@ -49,6 +49,7 @@
         "e2e:typecheck": "tsc -p e2e/tsconfig.json --noEmit",
         "db": "docker compose -f docker/db.compose.yml up -d",
         "ui:build": "node bin/workspace.mjs run build stateui stateui-app stateui-components statenet stateui-mcp stateui-pg magnetic-agent statenet-server && npm run build:runtime-bundle -w @punyts/stateui-app",
+        "assets:unity": "node bin/unity-glb/cli.mjs",
         "db:reset": "docker compose -f docker/db.compose.yml down -v && docker compose -f docker/db.compose.yml up -d"
     },
     "devDependencies": {
