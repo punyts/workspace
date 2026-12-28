@@ -130,10 +130,30 @@ Seven card looks each set a card's frame (`variant`, `elevation`, `accent`, `div
 soft, ruled, capped, sectioned and bare. Each presentation offers two of them beside its own look, as presentations of
 their own named `<presentation><Look>` (`universal.presentation.classicCapped`): the same settings with that card
 frame. A part name may not start with another part's name and a dot, so the look is a suffix, not a segment. The card's
-title, hover and media stay the presentation's. The guide lists them and says to choose the look by what the cards hold:
-ruled or capped for categories and statuses, sectioned where cards carry actions, soft or bare for pictures and reading,
-outlined or raised for grids of records. A card look also sets panel `sections` to `card` (`plain` for bare): roomy and
+title, hover and media stay the presentation's. The guide lists them and says any of the three suits most cards, with
+what each marks well: ruled and capped categories and statuses, sectioned cards with actions, soft and bare pictures
+and reading, outlined and raised grids of records. A card look also sets panel `sections` to `card` (`plain` for bare): roomy and
 stage unbox the cards in a panel, which would draw every look as bare text.
+
+## Choosing by mood, not subject
+Asked for on 2026-12-27, after the second trial's three store builds all chose everforest and minimalSoft: "Find out
+why the presentation choice is fixed by subject", then "Let's make sure that we update the guide and descriptions to
+help out if appropriate."
+
+The choice was fixed by subject in both trials: everforest for 8 of 9 store, booking and habits builds, green and
+classic for every finance build, denseData for every clinic build, editorial for every news build. The request names no
+mood, the plan step said to choose colours "that suit the subject", the presentation topic listed each presentation
+with the subjects it suits, and the card looks were given by what cards hold ("soft or bare for pictures"). So the agent
+looked the subject up, and one request always gave one look.
+
+The guide now has the plan give the app a mood: name two or three its subject could carry, choose one and say it in the
+plan, and prefer one other than the subject's first association (green for plants and money) unless the request or a
+brand names one. The palette, the presentation and its card look then follow the mood. The topic still names subjects
+each presentation often suits, saying most subjects suit several; any card look suits most cards. ui_theme_create's
+preset argument says to choose by mood, not the subject's usual colour.
+
+A guide cannot make one request give different looks on its own: the same model, request and guide make the same
+choice. It can only move the choice off the first association.
 
 ## Second and third tiers
 Smaller dials, on controls, fields, overlays, charts and content. Each is reflected and themed, and its first value is
