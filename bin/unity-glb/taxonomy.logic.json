@@ -1949,11 +1949,67 @@
         }
       ]
     },
-    "code": {
+    "sourceKind": {
       "inputs": {
+        "ext": {
+          "path": "$.data.f.ext",
+          "values": [
+            "fbx",
+            "*"
+          ]
+        },
+        "collider": {
+          "value": "{{ includes($.data.f.folders, 'collision') || includes($.data.f.folders, 'collisions') || includes($.data.f.words, 'collision') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
+        "clip": {
+          "value": "{{ includes($.data.f.folders, 'animations') || includes($.data.f.folders, 'animation') }}",
+          "values": [
+            true,
+            false
+          ]
+        },
         "line": {
           "path": "$.data.f.line",
           "values": [
+            "interface",
+            "*"
+          ]
+        }
+      },
+      "outputs": {
+        "source": "$.data.o.source"
+      },
+      "rows": [
+        {
+          "ext": "fbx",
+          "collider": true,
+          "source": "collider"
+        },
+        {
+          "ext": "fbx",
+          "clip": true,
+          "source": "clip"
+        },
+        {
+          "line": "interface",
+          "source": "interface"
+        },
+        {
+          "source": ""
+        }
+      ]
+    },
+    "code": {
+      "inputs": {
+        "source": {
+          "path": "$.data.o.source",
+          "values": [
+            "collider",
+            "clip",
             "interface",
             "*"
           ]
@@ -2008,7 +2064,15 @@
       },
       "rows": [
         {
-          "line": "interface",
+          "source": "collider",
+          "code": "objects.colliders"
+        },
+        {
+          "source": "clip",
+          "code": "scenes.animations"
+        },
+        {
+          "source": "interface",
           "code": "{{ $uiCode }}"
         },
         {

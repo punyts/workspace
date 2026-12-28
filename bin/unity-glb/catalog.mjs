@@ -86,7 +86,7 @@ export function factsOf(path) {
     const parts = base.split('_').filter(Boolean);
     const spoken = parts.flatMap((part) => part.replace(/([a-z])([A-Z0-9])/g, '$1 $2').toLowerCase().split(' ')).filter(Boolean);
     const words = [...new Set(spoken.flatMap((word) => (word.length > 3 && word.endsWith('s') ? [word, word.slice(0, -1)] : [word])))];
-    const root = steps.findIndex((step) => /^(?:Polygon|Simple|Sidekick|Interface|PNB_)/i.test(step) && step !== 'Synty');
+    const root = steps.findIndex((step) => /^(?:Polygon[A-Z]|Simple[A-Z]|SidekickCharacters$|Interface[A-Z]|Animation[A-Z]|PNB_)/.test(step));
     const at = steps.findIndex((step) => step.toLowerCase() === 'prefabs' || step.toLowerCase() === 'prefab');
     const folders = (at < 0 ? steps.slice(root + 1, -1) : steps.slice(at + 1, -1)).map((step) => step.toLowerCase());
     return {
