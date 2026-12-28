@@ -3,7 +3,7 @@
 // of the mesh inside the host's Docker network reaches. Builds the image from the workspace, with a folder of files at
 // /data when --data names one (a converted asset pack), pushes it to ECR under its own tag, and through Session Manager
 // runs each command in a container of the server's service, as its own node `host-task`, then removes the image. The
-// running servers are not touched.
+// running servers are not touched. Tasks run one at a time on the host: one started while another runs waits for it.
 //   node infra/aws/host-task.mjs [--data <dir>] --run "org grant synty geekshake" [--run "assets load --org synty /data"]
 // With the magnetic SSO profile signed in (aws sso login --profile magnetic). Plain Node, like the workspace scripts.
 import { execFileSync } from 'node:child_process';
@@ -46,7 +46,8 @@ const outputs = Object.fromEntries(aws('cloudformation', 'describe-stacks', '--s
 const repository = outputs.RepositoryUri;
 
 step('the image');
-const tag = `host-task-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}`;
+// to the second, with a random end, so tasks started together from several shells get images of their own
+const tag = `host-task-${new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '')}-${Math.random().toString(36).slice(2, 6)}`;
 const image = `${repository}:${tag}`;
 run('docker', ['build', '-f', 'docker/Dockerfile', '-t', `${image}-base`, '.'], { stdio: 'inherit' });
 if (data !== undefined) run('docker', ['build', '-t', image, '-f', '-', data], { input: `FROM ${image}-base\nCOPY . /data\n`, stdio: ['pipe', 'inherit', 'inherit'] });
@@ -69,6 +70,10 @@ const COMPOSE = 'docker compose -p magnetic --env-file deploy.env -f magnetic.co
 const commands = [
     'set -eu -o pipefail',
     'cd /opt/magnetic/docker',
+    // one task at a time on the host: a later one waits here, before its image is pulled, so the disk holds one image
+    // and the servers share memory with one task
+    'exec 9>/tmp/host-task.lock',
+    'echo "waiting for the host" >&2; flock 9',
     `aws ecr get-login-password --region ${REGION} | docker login --username AWS --password-stdin ${quote(repository.split('/')[0])} >/dev/null`,
     `docker pull --quiet ${quote(image)} >/dev/null`,
     'status=0',
