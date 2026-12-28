@@ -173,5 +173,6 @@ Per pack, the Unity edition is converted when Synty sells one, else the Source e
   statenet `OrgLibrary.test.ts` and `LibraryReleases.test.ts`, stateui-app's asset and assemble tests,
   stateui-3d's `glb.test.ts`, magnetic-market's tests. Dark Fantasy loaded into the hosted `synty` org from
   the host on 2026-12-28: 4,712 assets in four bundles, granted to geekshake, 50 GiB.
-- Open: a reload keeps assets a new conversion no longer names (a bundle keeps what it names), so the 87 Dark Fantasy
-  collision meshes loaded as models stay until a load can remove them.
+- `assets load --prune` removes the models and sources of the same package edition that its bundles name and a new
+  conversion lacks (statenet-server `hostTasks.ts`, `server/assets.test.ts`); Dark Fantasy was reloaded with it to
+  drop the 87 collision meshes first loaded as models.
