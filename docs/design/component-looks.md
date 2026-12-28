@@ -159,6 +159,40 @@ look the request names wins.
 No random choice: real requests differ in their details, and the look follows them. Identical requests vary only as far
 as what the agent invents varies.
 
+### The trials of the guide
+Two trials ran side by side on 2026-12-27/28 (`.measurements/looks2`, `.measurements/character`); each build used the
+guide built when it started. The second looks trial, three builds of each request, palette (or preset) and presentation:
+
+| Request | Guide | Build 1 | Build 2 | Build 3 |
+|---|---|---|---|---|
+| store | subject | everforest, minimalSoft | everforest, minimalSoft | everforest, minimalSoft |
+| booking | subject | everforest, roomyRaised | everforest, roomyRaised | stone and serif, roomyRaised |
+| finance | mood | rosePine, minimalSoft | kanagawa, minimalSoft | kanagawa, minimalSoft |
+| habits | mood | rosePine, roomy | gruvbox, roomyRaised | rosePine, roomy |
+| clinic | character | slate, denseDataOutlined | nord, denseDataOutlined | slate, denseDataSectioned |
+| news | character | stone, editorialSectioned | everforest, roomy | gruvbox and serif, editorialRuled |
+
+The mood guide moved every build off the subject's look, then gave one new look per request: told to prefer a mood
+other than the first, the agent took the same second one. The character trial, one build each of the plain requests
+and of variants that change only who the app is for (`test/measurement/requests.md` in stateui-mcp):
+
+| Request | Plain | Young and cheap | Established |
+|---|---|---|---|
+| store | orange, roomyRaised | ayu, playfulSoft | stone and serif, editorial |
+| booking | solarized, roomyRaised | ayu, playfulCapped | gruvbox and serif, editorialSectioned |
+| finance | nord, minimalSoft | catppuccin, playfulSoft | stone, humanist type, classicCapped |
+
+Nine builds drew nine looks with seven palettes, and each follows the business the agent invented (Leaf & Loam, a
+glasshouse; Hartwell & Daughters, since 1931; Stubborn Leaf, "plants that refuse to die"; The Lantern & Hare, a coaching
+inn since 1741; Andorinha, a hostel in Bairro Alto; the Whitfields' household ledger; Stretch, a student account). A
+request that states its character still gives one presentation: every clinic build is a busy back office and drew
+denseData. A plain request with no place to invent leans calm (four finance builds on minimalSoft across the two
+guides). Young builds chose ayu twice and established ones stone twice; one build per variant cannot show whether
+those repeat. The clinic builds took 12 to 20 minutes, the habits builds 16 to 20, the rest 6 to 11. Flaws seen: a
+slider's value repeated its last mark (fixed in stateui-components); the inn opened with no dates and no rooms (the
+guide now has a screen's inputs seeded); the news feed of news-2 is a 320 px column on a desktop; booking-1's buttons
+put navy text on a mid blue.
+
 ## Second and third tiers
 Smaller dials, on controls, fields, overlays, charts and content. Each is reflected and themed, and its first value is
 the look before. The presentations set them in `MORE_LOOKS` (`scripts/themes/presentations.mjs`), beside `LOOKS`.
