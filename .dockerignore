@@ -18,3 +18,10 @@ library-data
 /data
 # Measurement runs (trial transcripts and their servers' data) are gigabytes and never part of the image
 **/.measurements
+# Claude Code's folder (its worktrees are whole checkouts) and the end-to-end suite are not part of the image
+.claude
+e2e
+# stateui-mcp's local data: the workspaces and statenet a local MCP server keeps
+stateui-mcp/data
+stateui-mcp/statenet-data
+stateui-mcp/data-copilot

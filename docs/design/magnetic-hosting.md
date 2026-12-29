@@ -11,7 +11,7 @@ servers became nodes of the statenet (`statenet-relays.md`).
 | AWS account | `047947909044`, reached through the `magnetic` SSO profile with the `MagneticDeployer` permission set (`infra/aws/`) |
 | Network | Only the default VPC in `us-east-2`; nothing in `us-east-1` |
 | DNS | `ai-minion.com` is a Route 53 zone in the account. The apex and `www` are taken; `magnetic` and `run` are free |
-| Image | `docker/Dockerfile` builds Magnetic and the relay, with Chromium's headless shell for the agent (`magnetic-agent-browser.md`) |
+| Image | `docker/Dockerfile` builds Magnetic and the relay, with Chromium's headless shell for the agent (`magnetic-agent-browser.md`); the dependencies (installed from the lock and the workspaces' `package.json` alone) and the code are layers of their own, so a deploy that changes no dependency pushes only the code (2026-12-29) |
 | Topology | `docker/statenet.compose.yml`: Postgres, migrate, two servers, a relay certificate, a relay. Local ports only |
 | Origins | The runtime origin is built as `http://<Host>:<runtime port>` (`startMagnetic.ts` `runtimeOriginOf`, `HttpServer.ts` `runtimeRoute`), so it cannot be `https://run.ai-minion.com` yet |
 | Budgets | `EDGE_DAILY_BUDGET` per user per day, `EDGE_MONTHLY_BUDGET` for the server per month |
