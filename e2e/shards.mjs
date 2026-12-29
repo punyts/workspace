@@ -2,8 +2,9 @@
 // own schema of the test database, so the suite's one-worker rule holds inside each lane. The work is a queue of
 // items, one spec file in one project each: every lane takes the next item when it finishes one, so the lanes end
 // close together. Items run longest first by the times of earlier runs (e2e-timings.json, not committed); an item
-// with no time yet goes first. The spec files in ALONE have timing-sensitive tests that fail beside other lanes' load:
-// they run after the rest, one at a time on the first lane, with the other lanes idle.
+// with no time yet goes first. The lanes start their first items ALONE_STAGGER_MS apart, so four servers and browsers
+// do not load the first pages at once. The spec files in ALONE have timing-sensitive tests that fail beside other lanes'
+// load: they run after the rest on the first ALONE_LANES lanes, with the other lanes idle.
 //   node e2e/shards.mjs [playwright args…]   (npm run e2e from the workspace; the args choose the tests, as for
 //                                            `playwright test`). It works in this folder, where its output goes
 // E2E_SHARDS: how many lanes (default 4). E2E_PORT: the first lane's port (default 4390); lane n
@@ -57,7 +58,10 @@ const walk = (suite, file) => {
 for (const suite of suites) walk(suite, suite.file);
 const timings = existsSync(TIMINGS) ? JSON.parse(readFileSync(TIMINGS, 'utf8')) : {};
 /** The editor's spec files and the others whose waits fail when other lanes load the machine */
-const ALONE = new Set(['inspector.spec.ts', 'screens.spec.ts', 'views.spec.ts', 'editor.spec.ts', 'logic-forms.spec.ts', 'locale-view.spec.ts', 'build-by-hand.spec.ts', 'pages.spec.ts', 'share.spec.ts']);
+const ALONE = new Set(['inspector.spec.ts', 'inspector-events.spec.ts', 'inspector-actions.spec.ts', 'inspector-keys.spec.ts', 'inspector-data.spec.ts', 'screens.spec.ts', 'views.spec.ts', 'editor.spec.ts', 'logic-forms.spec.ts', 'locale-view.spec.ts', 'build-by-hand.spec.ts', 'pages.spec.ts', 'share.spec.ts']);
+/** How many lanes run the ALONE files side by side, and how far apart the lanes start */
+const ALONE_LANES = 4;
+const ALONE_STAGGER_MS = 15_000;
 const sorted = [...items.entries()].sort(([a], [b]) => (timings[b] ?? Infinity) - (timings[a] ?? Infinity));
 const queue = sorted.filter(([, { file }]) => !ALONE.has(file));
 const alone = sorted.filter(([, { file }]) => ALONE.has(file));
@@ -113,9 +117,10 @@ const opened = await Promise.all(
     })
 );
 
-/** Runs the items of a queue on a lane, taking the next one as each finishes */
-async function drain(lane, items) {
+/** Runs the items of a queue on a lane, taking the next one as each finishes; it starts after `delay` ms */
+async function drain(lane, items, delay = 0) {
     if (!lane.server) return;
+    if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
     const laneStart = Date.now();
     for (let next = items.shift(); next !== undefined; next = items.shift()) {
         const [key, { project, file }] = next;
@@ -135,9 +140,8 @@ async function drain(lane, items) {
     lane.ms += Date.now() - laneStart;
 }
 
-await Promise.all(opened.map((lane) => drain(lane, queue)));
-const first = opened.find((lane) => lane.server);
-if (first) await drain(first, alone);
+await Promise.all(opened.map((lane, index) => drain(lane, queue, index * ALONE_STAGGER_MS)));
+await Promise.all(opened.filter((lane) => lane.server).slice(0, ALONE_LANES).map((lane, index) => drain(lane, alone, index * ALONE_STAGGER_MS)));
 for (const lane of opened) {
     if (lane.server) await lane.server.stop();
     await new Promise((resolve) => lane.out.end(resolve));

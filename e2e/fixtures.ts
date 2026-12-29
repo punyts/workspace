@@ -318,8 +318,10 @@ export class EditorPage {
         await this.ready();
     }
     async ready(): Promise<void> {
-        await expect(this.request).toBeVisible();
-        await expect(this.page.locator('body')).not.toHaveAttribute('data-status', 'loading');
+        // The editor's first load waits on the server, which is slowest while the other lanes start: the load gets longer
+        // than an assertion's 10 s; what the editor does once loaded keeps the short wait
+        await expect(this.request).toBeVisible({ timeout: 30_000 });
+        await expect(this.page.locator('body')).not.toHaveAttribute('data-status', 'loading', { timeout: 30_000 });
     }
     /** Undo (Ctrl+Z) or Redo (Ctrl+Shift+Z) of the last document write, with no field holding the focus: the editor has no buttons for them */
     async stepHistory(which: 'undo' | 'redo'): Promise<void> {

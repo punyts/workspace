@@ -82,7 +82,7 @@ are the same.
 - The reused assembly: `src/stateui/infrastructure/sync/AuthorityInstanceStates.ts` (`watchParts`), started in
   `src/stateui/config/workspaceServices.ts`; `stateui-mcp/src/config/instanceStates.test.ts`.
 - Tests: statenet-server's `inspectRoutes.test.ts` and `viewRoutes.test.ts` compute the moved reads through
-  `reads.ts` over the document the views are sent; `e2e/inspector.spec.ts` and `e2e/screens.spec.ts` read nodes from
+  `reads.ts` over the document the views are sent; `e2e/inspector*.spec.ts` and `e2e/screens.spec.ts` read nodes from
   the live app's document and the screens from the editor's `boardList`.
 - Two bugs the faster editor made visible: stateui-app's `writeNode` kept a component's old runtime value over one the
   new node sets (a field's `error`; `src/dom/mount/mountApp.ts`, tested in stateui-components'

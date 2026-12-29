@@ -713,7 +713,7 @@ runs its tools:
      mode with each live document, and a part read waits for a source at the revision a write answered (`min`). The
      graph, part, theme, components, previews, blocks, kept and state reads stay routes: they read workspace, server or
      library data. Tests: stateui-app `viewReads.test.ts`; stateui-components `views/viewReads.test.ts`,
-     `editorCode.test.ts`; statenet-server `viewRoutes.test.ts`, `blocksRoutes.test.ts`; e2e `inspector.spec.ts`,
+     `editorCode.test.ts`; statenet-server `viewRoutes.test.ts`, `blocksRoutes.test.ts`; e2e `inspector*.spec.ts`,
      `locale-view.spec.ts`, `logic-forms.spec.ts`, `views.spec.ts`, `editor.spec.ts`.
 
 ## Rules and Constraints

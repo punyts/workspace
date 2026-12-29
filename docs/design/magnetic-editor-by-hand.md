@@ -74,7 +74,7 @@ Gaps closed on 2026-11-28 (magnetic CHANGELOG entries):
 - A taken theme name is refused before the revision moves, in the person's words (`POST views/theme` answers 400
   with `reason: 'themeTaken'`; `views.themeTaken`). Tests: `src/server/viewRoutes.test.ts` ("should refuse a new
   theme or a copy under a name a theme has, …"), `e2e/views.spec.ts`.
-- The inspector lets go of a part of a screen the app leaves. Test: `e2e/inspector.spec.ts`.
+- The inspector lets go of a part of a screen the app leaves. Test: `e2e/inspector*.spec.ts`.
 - The dataset panel calls a record by its model's first text field with a value, and by its generated key only when
   it has none (`recordLabel`, `src/side/recordLabel.ts`). Tests: `src/side/recordLabel.test.ts`,
   `e2e/build-by-hand.spec.ts`.

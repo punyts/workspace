@@ -909,7 +909,7 @@ e2e (`e2e/build-by-hand.spec.ts`), fixmes made real, and the edits to tests of t
   reopens the form with its choices.
 - "Locale: …" stays `test.fixme`.
 
-e2e, phone (`e2e/inspector.spec.ts`, the `phone` project, on an app made through the tools): a button is selected
+e2e, phone (`e2e/inspector*.spec.ts`, the `phone` project, on an app made through the tools): a button is selected
 and "When pressed" is visible in the sheet without scrolling; Go to a screen is added and works in Use mode; a text
 is linked to a part of the screen and Unlinked.
 
@@ -1118,7 +1118,7 @@ It differs from the design above in these ways:
 - Texts: the keys of this stage plus `inspect.nameInUse` and `inspect.nameTooMany`, in four languages.
 
 Tests: `src/inspector/editInfo.test.ts`, `src/inspector/viewInfo.test.ts`, `src/server/inspectRoutes.test.ts`,
-`src/server/viewRoutes.test.ts`, `e2e/inspector.spec.ts`.
+`src/server/viewRoutes.test.ts`, `e2e/inspector*.spec.ts`.
 
 Known limits of L1:
 - Copying a screen copies its `@id`s; the name check is on `POST /nodes` only.
@@ -1163,7 +1163,7 @@ It differs from the design above in these ways:
   empty string.
 
 Tests: `src/http/pressActions.test.ts`, `src/inspector/editInfo.test.ts`, `src/server/inspectRoutes.test.ts`,
-`e2e/inspector.spec.ts` (desktop and phone, section order, Redo, event words, refusals), `e2e/address.spec.ts`,
+`e2e/inspector*.spec.ts` (desktop and phone, section order, Redo, event words, refusals), `e2e/address.spec.ts`,
 `e2e/build-by-hand.spec.ts`; stateui-mcp `test/partTools.test.ts`.
 
 Known limits of L2:
@@ -1195,7 +1195,7 @@ It differs from the design above in these ways:
 
 Tests: `src/http/linkChoices.test.ts`, `src/http/linkSweep.test.ts` (every component, placed plainly and in a row,
 every drawn property linked to each target offered, validated with `validateDocument` and `libraryFromCatalog`),
-`src/inspector/editInfo.test.ts`, `src/server/inspectRoutes.test.ts`, `e2e/inspector.spec.ts` (desktop and phone),
+`src/inspector/editInfo.test.ts`, `src/server/inspectRoutes.test.ts`, `e2e/inspector*.spec.ts` (desktop and phone),
 `e2e/build-by-hand.spec.ts`; stateui-app `src/core/validate/validate.test.ts`; stateui-components
 `test/composites/list-selection.browser.test.ts` (a field linked to the chosen row is empty and drops typing with
 nothing chosen, and fills and writes the record in `single` mode); stateui-mcp `test/nodeTools.test.ts`.
@@ -1218,7 +1218,7 @@ It differs from the design above in these ways:
 
 Tests: `src/http/dataChoices.test.ts` (with a sweep that writes every row field and column of each list and table in
 the catalog and validates with no error or warning), `src/http/crumbs.test.ts`, `src/inspector/editInfo.test.ts`,
-`src/server/inspectRoutes.test.ts`, `e2e/inspector.spec.ts` (an app without data, a seeded data app: columns switched,
+`src/server/inspectRoutes.test.ts`, `e2e/inspector*.spec.ts` (an app without data, a seeded data app: columns switched,
 titled and turned off and back in place, a row made of parts with Edit the row), `e2e/build-by-hand.spec.ts`.
 
 **L5, the other sentences of When pressed** (magnetic `src/http/pressActions.ts`, `src/http/inspect.ts`,
@@ -1244,7 +1244,7 @@ It differs from the design above in these ways:
 
 Tests: `src/http/pressActions.test.ts`, `src/http/actionSweep.test.ts` (every component with events or commands,
 placed plainly and in a row, every action each event offers validated and read back as its own sentence; what the
-form leaves out would be refused or warned), `src/inspector/editInfo.test.ts`, `e2e/inspector.spec.ts` (desktop and
+form leaves out would be refused or warned), `src/inspector/editInfo.test.ts`, `e2e/inspector*.spec.ts` (desktop and
 phone); stateui-app `src/core/shape/shape.test.ts`, `src/build/catalog.test.ts`; stateui-components
 `test/catalog.test.ts`; state `src/Store.test.ts`.
 
@@ -1268,7 +1268,7 @@ It differs from the design above in these ways:
 
 Tests: `src/http/saveRecord.test.ts`, `src/inspector/editInfo.test.ts`, `src/inspector/viewInfo.test.ts`,
 `src/server/inspectRoutes.test.ts`, `src/server/viewRoutes.test.ts` (`units` writes and removes two rules as one
-step, five are refused), `e2e/build-by-hand.spec.ts`, `e2e/inspector.spec.ts` (Save a record at phone size);
+step, five are refused), `e2e/build-by-hand.spec.ts`, `e2e/inspector*.spec.ts` (Save a record at phone size);
 stateui-app `src/core/logic/saveRecord.test.ts`; stateui-mcp `src/infrastructure/sync/AppLogic.test.ts`.
 
 **L7, a computed value on a text** (magnetic `src/http/computedValue.ts`, `src/http/inspect.ts`, `src/http/text.ts`,
@@ -1292,13 +1292,13 @@ It differs from the design above in these ways:
 - The node keeps its literal `_text`, which shows again after Remove.
 
 Tests: `src/http/computedValue.test.ts` (with a sweep: every choice, for every component whose `_text` takes one,
-validates with no error or warning), `src/server/inspectRoutes.test.ts`, `e2e/inspector.spec.ts`,
+validates with no error or warning), `src/server/inspectRoutes.test.ts`, `e2e/inspector*.spec.ts`,
 `e2e/build-by-hand.spec.ts`; stateui-app `src/core/logic/computedText.test.ts`.
 
 **After L7, the Known limits closed** (2026-11-28; magnetic, stateui-app, stateui-components, stateui-mcp, stateui).
 - **Undo is many steps, with Redo** (magnetic `src/http/history.ts`, `src/http/inspect.ts`), as "Undo" describes.
   Undo of a link puts back the translations the link dropped (`linkBack`). Tests: `src/http/history.test.ts`
-  (with "linkBack"), `e2e/inspector.spec.ts` ("three Undos take three changes back, …", "Undo of a link puts back the
+  (with "linkBack"), `e2e/inspector*.spec.ts` ("three Undos take three changes back, …", "Undo of a link puts back the
   text's translations the link dropped"), `e2e/build-by-hand.spec.ts`.
 - **Removing a computed value drops the text its rule wrote into the running app.** `POST views/logic` reads the
   content properties each removed app rule holds (`heldContent`, `src/inspector/editInfo.ts`) and removes each from
@@ -1315,7 +1315,7 @@ validates with no error or warning), `src/server/inspectRoutes.test.ts`, `e2e/in
   (`inspect.expressionNoField`). An expression reads a node's state by reference (`#title.value`, stateui-app
   `Scope.resolve`), and `readLogic` refuses a reference that names no node (`SUI-LOGIC-PATH`). Tests:
   `src/http/computedValue.test.ts`, `src/server/inspectRoutes.test.ts` ("should refuse a logic unit that calls a
-  function expressions lack, …"), `e2e/inspector.spec.ts`; stateui-app `src/core/logic/logic.test.ts`,
+  function expressions lack, …"), `e2e/inspector*.spec.ts`; stateui-app `src/core/logic/logic.test.ts`,
   `src/core/logic/saveRecord.test.ts`.
 - **Save a record refuses an empty required field**, as "Save a record" describes (`guardedField`, `saveGuard`,
   `requiredMarks` in `src/http/saveRecord.ts`; `ScopeSave.required`; new text `inspect.saveGuard`). Tests:
@@ -1333,7 +1333,7 @@ validates with no error or warning), `src/server/inspectRoutes.test.ts`, `e2e/in
 - **The editor logs no console error on load or while a Set a value text is typed.** stateui-components gives an
   option a replaced map no longer holds its key and an empty label (`isEntry`, `src/shared/field/options.ts`); stateui
   drops a failed write-back of a field whose state is gone with it (`src/binding/bind.ts`). Tests:
-  `e2e/inspector.spec.ts` ("the editor logs no error to the console as it loads and while a Set a value text is typed
+  `e2e/inspector*.spec.ts` ("the editor logs no error to the console as it loads and while a Set a value text is typed
   and left"); stateui-components `test/molecules/select-field.browser.test.ts`; stateui `src/binding/bind.test.ts`.
 - **`commandNeeds` is enforced.** stateui-app's `validateOn` refuses a `value` command with neither `value` nor
   `from`, a `row` command not aimed at `$row` from inside a row template, and a payload command (`box`, `place`)
@@ -1342,9 +1342,9 @@ validates with no error or warning), `src/server/inspectRoutes.test.ts`, `e2e/in
   `src/core/on/needs.test.ts`, `src/core/shape/shape.test.ts`; stateui-components `test/catalog.test.ts`.
 - **The inspector keeps text typed in a field across a revision redraw**, by the field's `@id`, and draws it from the
   part once the field is left (`src/http/typedFields.ts`). Tests: `src/http/typedFields.test.ts`,
-  `e2e/inspector.spec.ts` ("text typed in a property survives a revision from another window, …").
+  `e2e/inspector*.spec.ts` ("text typed in a property survives a revision from another window, …").
 - **The inspector lets go of a part of a screen the app leaves**; a part of the app's tree stays selected
-  (`src/http/inspect.ts`). Test: `e2e/inspector.spec.ts` ("a part of the screen just left is let go of, …").
+  (`src/http/inspect.ts`). Test: `e2e/inspector*.spec.ts` ("a part of the screen just left is let go of, …").
 - **A copied screen's named parts get free names**, with the copy's links and `on` targets following
   (`copiedTree`, `src/inspector/editInfo.ts`); `POST /screens` add and copy refuse a name another node has
   (`SUI-NODE-ID-TWICE`). Tests: `src/inspector/editInfo.test.ts`, `src/server/inspectRoutes.test.ts` ("should give a
