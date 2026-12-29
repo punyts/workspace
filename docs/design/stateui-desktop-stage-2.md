@@ -65,7 +65,8 @@ and resized when it sits in an `adhoc` layout. Lumen's composed `appWindow` and 
 Built later (2026-11-22, asked for as the next unscheduled UI item):
 - Resizing from the left or top edge and every corner: the window moves so the opposite edge stays.
 - Snapping by dragging: a move dropped within 12 px of the layout box's left, right or top edge raises `snapLeft`,
-  `snapRight` or `maximize` instead of writing, only when that frame button shows, with an outline of where while the
+  `snapRight` or `maximize` instead of writing, when that frame button shows (with `manage` and maximize shown, both sides
+  snap without their buttons), with an outline of where while the
   pointer is there. A window with `manage` snaps itself as it does for the button; Lumen's windows have it off and Lumen answers the
   events. Tests:
   `src/shared/window/geometry.test.ts` and three more in `test/composites/window.browser.test.ts`; in Lumen a real
