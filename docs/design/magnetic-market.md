@@ -78,6 +78,10 @@ since painting edits blocks.
 The same use case serves the server's command, so a pack loads without a browser:
 `statenet-server assets load --org <slug> <dir>` reads a converter's output folder (`manifest.json`, the GLBs, the
 textures) and writes each texture, then each model, in batches, flushing the tier between batches so memory stays flat.
+A batch of 25 files is written in as few writes as fit 8 MiB of text (`writeFileAssets`), each one save of the parts
+(`UiPartRepository.writeAll`), and released in one more (`ReleasePart.executeAll`): one by one, each file cost two saves
+of the org's part index, a few MB in the record, about 3 s a file (2026-12-29). A batch the authority refuses (a full
+store) is written again one file at a time, so each file gets its own answer.
 
 ### Library grants and the org's storage
 - An org's library is read by the public owners' readers as now, and by the workspaces its grants name. A grant is an
