@@ -18,7 +18,8 @@ import { startMockOidcProvider } from '@punyts/statenet/edge/testing';
 import { magneticAgent } from '@punyts/magnetic-agent';
 import { MockAgentModel } from '@punyts/magnetic-agent/testing';
 import { startStatenetAggregate, StatenetAuthority } from '@punyts/statenet/node';
-import { aggregateStorage, PgAuthorityKeys, PgDirectory } from '@punyts/statenet-pg';
+import { grantKeys, PgAuthorityKeys, recordWriter } from '@punyts/statenet-pg';
+import { memoryObjectStore } from '@punyts/state-sync/authority';
 import { workspaceSaves } from '@punyts/stateui-pg';
 
 const port = Number(process.env.E2E_PORT ?? 4390);
@@ -39,13 +40,15 @@ const quiet = (message, fields) => {
 // The roles, the aggregate and the relay the hosted stack runs; the statenet's authority is made first, as the
 // aggregate's role may not
 const roles = await roleDatabases(test);
-const authority = new StatenetAuthority(new PgAuthorityKeys(test.db, new SecretBox(SECRET_KEY)));
+// The record the aggregate writes and the server reads (an S3 bucket hosted), in memory
+const record = memoryObjectStore();
+const authority = new StatenetAuthority(new PgAuthorityKeys(test.db, new SecretBox(SECRET_KEY), record));
 await authority.publicKey();
 const aggregate = await startStatenetAggregate({
     nodeId: 'aggregate-1',
-    authority: new StatenetAuthority(new PgAuthorityKeys(roles.aggregate, new SecretBox(SECRET_KEY))),
-    directory: new PgDirectory(roles.aggregate),
-    storage: aggregateStorage(roles.aggregate, workspaceSaves({ embedParts: false, embedRecords: false, announceAs: 'aggregate-1' })),
+    authority: new StatenetAuthority(new PgAuthorityKeys(roles.aggregate, new SecretBox(SECRET_KEY), record)),
+    storage: recordWriter(roles.aggregate, record, { node: 'aggregate-1', readModels: workspaceSaves({ embedParts: false, embedRecords: false, announceAs: 'aggregate-1' }) }).storage,
+    grantKeys: () => grantKeys(roles.aggregate),
     host: '127.0.0.1',
     port: 0,
     report: quiet
@@ -71,6 +74,7 @@ const magnetic = await startTestEdge({
     providers: [{ name: 'mock', label: 'Sign in with the mock provider', issuer: mock.issuer, clientId: mock.clientId, clientSecret: mock.clientSecret }],
     allowHttpProviders: true,
     secretKey: SECRET_KEY,
+    record,
     statenet: { meshPort: 0, group: 'e2e', relays: [relay.meshUrl] },
     mailer,
     // Connections may call the stand-in API on loopback, over http

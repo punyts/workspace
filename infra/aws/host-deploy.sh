@@ -80,11 +80,13 @@ EDGE_MAIL_SERVICE='Magnetic'
 # Each sign-in's provider and outcome (an email link sent, refused, limited or for no account), never the address
 PUNYTS_REPORT='statenet.edge.signin'
 EOF
-# File contents in S3 (docs/design/statenet-media.md, "Byte contents in an object store"); without the bucket they stay
-# in Postgres
-if [ -n "$BYTES_BUCKET" ]; then
-  printf "EDGE_BYTES_BUCKET='%s'\nEDGE_BYTES_REGION='%s'\n" "$BYTES_BUCKET" "$STACK_REGION" >> magnetic.env
+# The record in S3 (docs/design/statenet-persistence.md): people's state and file contents, a folder per workspace. The
+# servers and the aggregate share it; without it each would keep a folder of its own, so the deploy needs it
+if [ -z "$BYTES_BUCKET" ]; then
+  echo "The stack has no bytes bucket: the record needs it" >&2
+  exit 1
 fi
+printf "EDGE_RECORD_BUCKET='%s'\nEDGE_RECORD_REGION='%s'\n" "$BYTES_BUCKET" "$STACK_REGION" >> magnetic.env
 if [ -n "$STRIPE_KEY" ] && [ -n "$STRIPE_WEBHOOK" ]; then
   printf "EDGE_STRIPE_SECRET_KEY='%s'\nEDGE_STRIPE_WEBHOOK_SECRET='%s'\n" "$STRIPE_KEY" "$STRIPE_WEBHOOK" >> magnetic.env
   echo "   agent use can be bought (Stripe)"

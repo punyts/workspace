@@ -27,6 +27,10 @@ x-magnetic: &magnetic
     EDGE_MESH_HOST: 0.0.0.0
     EDGE_GROUP: magnetic
     EDGE_RELAYS: ws://relay-1:4310
+    # The record (docs/design/statenet-persistence.md), one folder every service shares; S3 when hosted
+    EDGE_RECORD_DIR: /record
+  volumes:
+    - record:/record
   depends_on:
     migrate:
       condition: service_completed_successfully
@@ -54,6 +58,10 @@ services:
     command: ['migrate', '--app-role', 'magnetic_app', '--aggregate-role', 'magnetic_aggregate']
     environment:
       EDGE_DATABASE_URL: postgres://magnetic:magnetic@db:5432/magnetic
+      # migrating moves state kept before the record into it
+      EDGE_RECORD_DIR: /record
+    volumes:
+      - record:/record
     depends_on:
       db:
         condition: service_healthy
@@ -85,8 +93,10 @@ services:
     environment:
       EDGE_DATABASE_URL: postgres://magnetic:magnetic@db:5432/magnetic
       EDGE_SECRET_KEY: ${EDGE_SECRET_KEY:-statenet-compose-secret-change-me}
+      EDGE_RECORD_DIR: /record
     volumes:
       - relay-certs:/certs
+      - record:/record
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -103,6 +113,9 @@ services:
       EDGE_NODE_ID: aggregate-1
       EDGE_MESH_PORT: '4310'
       EDGE_MESH_HOST: 0.0.0.0
+      EDGE_RECORD_DIR: /record
+    volumes:
+      - record:/record
     depends_on:
       relay-certificate:
         condition: service_completed_successfully
@@ -128,3 +141,4 @@ services:
 
 volumes:
   relay-certs:
+  record:

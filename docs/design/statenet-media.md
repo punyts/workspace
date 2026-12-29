@@ -435,7 +435,7 @@ and the embeddings agents search. Only the contents of byte values move: each is
 `<workspace>/bytes/<owner>/<hash>` (the workspace's folder, [statenet-persistence.md](statenet-persistence.md)), and the path that holds `{ '@bytes': hash, size }` still names it. A content hash is
 immutable, so an object is written once and never changed.
 
-- **One store per deployment.** `PgByteStore` takes a `ByteObjects` (state-sync's port: write, ranged read, copy,
+- **One store per deployment.** `PgByteStore` takes a `ObjectStore` (state-sync's port: write, ranged read, copy,
   remove, list). With one, a value's `stream` row stays in Postgres (owner, hash, size, when stored and read) and its
   contents are the object; without one they are `stream_chunk` rows, as before. A server never reads both: the bytes
   already in Postgres are moved once (`statenet-server bytes move`), not read from either place for good.
@@ -451,13 +451,13 @@ immutable, so an object is written once and never changed.
   `host-deploy.sh` sets `EDGE_BYTES_BUCKET` and `EDGE_BYTES_REGION` from the stack's `BytesBucket` output.
 
 ### As built
-- `state-sync/src/authority/ByteObjects.ts`: the port and `memoryByteObjects`.
+- `state-sync/src/authority/ObjectStore.ts`: the port and `memoryObjectStore`.
 - `statenet-pg/src/state/PgByteStore.ts`: contents in objects when given; `statenet-pg/src/state/moveStreams.ts`:
   `moveStreamsToObjects`, copying every value still in `stream_chunk`, checked against its hash, and with `drop`
   removing its rows. Tests: `statenet-pg/src/state/bytes.test.ts` ("the Postgres stream store over objects", "moving
   streams to objects").
-- `statenet/src/media/S3ByteObjects.ts`: `createS3ByteObjects` over `@aws-sdk/client-s3` (8 MiB multipart parts).
-  Test: `statenet/src/media/S3ByteObjects.test.ts`.
+- `statenet/src/media/S3ObjectStore.ts`: `createS3ObjectStore` over `@aws-sdk/client-s3` (8 MiB multipart parts).
+  Test: `statenet/src/media/S3ObjectStore.test.ts`.
 - statenet-server: `--bytes-bucket <bucket>[/<prefix>]` and `--bytes-region` (`EDGE_BYTES_BUCKET`,
   `EDGE_BYTES_REGION`) in `src/options.ts`, `bucketObjects` in `src/backend.ts`, the store in
   `src/storage/workspace/workspaceStorage.ts`, `bytes move [--drop]` in `src/cli.ts`. Test: `src/options.test.ts`.
