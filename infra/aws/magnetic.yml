@@ -61,6 +61,19 @@ Resources:
         PasswordLength: 48
         ExcludePunctuation: true
 
+  # The master user's name and password, kept by the stack rather than by RDS: a blue/green deployment, the way the
+  # database moves to a volume of another size, refuses an instance whose master password RDS manages
+  MasterDbPassword:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: magnetic/master-db-password
+      Description: The master user of the database, which migrates and makes the roles
+      GenerateSecretString:
+        SecretStringTemplate: '{"username":"magnetic"}'
+        GenerateStringKey: password
+        PasswordLength: 32
+        ExcludePunctuation: true
+
   AppDbPassword:
     Type: AWS::SecretsManager::Secret
     Properties:
@@ -120,8 +133,8 @@ Resources:
       DBInstanceClass: !Ref DbInstanceClass
       DBName: magnetic
       MasterUsername: magnetic
-      ManageMasterUserPassword: true
-      AllocatedStorage: '100'
+      MasterUserPassword: !Sub '{{resolve:secretsmanager:${MasterDbPassword}:SecretString:password}}'
+      AllocatedStorage: '20'
       MaxAllocatedStorage: 200
       StorageType: gp3
       StorageEncrypted: true
@@ -199,7 +212,7 @@ Resources:
                   - !Ref SecretKey
                   - !Ref AppDbPassword
                   - !Ref AggregateDbPassword
-                  - !GetAtt Database.MasterUserSecret.SecretArn
+                  - !Ref MasterDbPassword
               - Effect: Allow
                 Action: [ssm:GetParameter, ssm:GetParameters, ssm:GetParametersByPath]
                 Resource: !Sub arn:aws:ssm:${ParameterRegion}:${AWS::AccountId}:parameter/magnetic/*
@@ -342,7 +355,7 @@ Outputs:
   DatabaseEndpoint:
     Value: !GetAtt Database.Endpoint.Address
   DatabaseMasterSecretArn:
-    Value: !GetAtt Database.MasterUserSecret.SecretArn
+    Value: !Ref MasterDbPassword
   SecretKeyArn:
     Value: !Ref SecretKey
   AppDbPasswordArn:

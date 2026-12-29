@@ -153,10 +153,12 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
   profile (`aws cloudformation create-stack --stack-name magnetic --template-body file://infra/aws/magnetic.yml
   --capabilities CAPABILITY_NAMED_IAM`). It holds:
   - ECR `punyts/magnetic`, scanned on push, keeping the last 10 images.
-  - Secrets Manager `magnetic/secret-key` and `magnetic/app-db-password`, generated; RDS keeps the master password in
-    its own secret (`ManageMasterUserPassword`). The LinkedIn and Anthropic keys go in Parameter Store under
+  - Secrets Manager `magnetic/secret-key` and `magnetic/app-db-password`, generated, and `magnetic/master-db-password` with
+    the master user's name and password: the stack keeps it rather than RDS (`ManageMasterUserPassword`), because a
+    blue/green deployment refuses an instance whose master password RDS manages (owner, 2026-12-29). The LinkedIn and Anthropic keys go in Parameter Store under
     `/magnetic/` by hand.
-  - RDS `magnetic`: Postgres 16.15, db.t4g.micro, 20 GB gp3 growing to 100, encrypted, private, 7 days of backups
+  - RDS `magnetic`: Postgres 16.15, db.t4g.micro, 20 GB gp3 growing to 200 (raised to 100 GB for the asset loads, then moved back to 20 GB
+    by a blue/green deployment once the state was in S3, 2026-12-29), encrypted, private, 7 days of backups
     (08:00 UTC), deletion protection, and a final snapshot if the stack is deleted.
   - The machine: Ubuntu 24.04 (the image pinned, so a stack update never replaces it by itself), t3.medium, 30 GB
     encrypted, IMDSv2 only, a 2 GB swap file; Docker 29, Compose 2.40, the AWS CLI and psql 16 from its user data. No
