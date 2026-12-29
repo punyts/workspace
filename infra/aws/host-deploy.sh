@@ -12,6 +12,12 @@ export HOME=/root
 cd /opt/magnetic/docker
 umask 077
 
+# The lock host tasks take (infra/aws/host-task.mjs): a deploy waits for a running asset load, whose saves go through the
+# aggregate it restarts, and a load started during the deploy waits for it
+exec 9>/tmp/host-task.lock
+echo "== waiting for the host's tasks"
+flock 9
+
 secret() { aws secretsmanager get-secret-value --region "$STACK_REGION" --secret-id "$1" --query SecretString --output text; }
 param() { aws ssm get-parameter --region "$PARAM_REGION" --name "$1" --with-decryption --query Parameter.Value --output text; }
 uri() { jq -rn --arg v "$1" '$v|@uri'; }
