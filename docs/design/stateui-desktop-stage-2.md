@@ -11,6 +11,8 @@ and resized when it sits in an `adhoc` layout. Lumen's composed `appWindow` and 
   - `_title`, `icon`.
   - `controls`: which frame buttons show, chosen from `snapLeft`, `snapRight`, `minimize`, `maximize` and `close`.
     The default is minimize, maximize and close.
+  - `manage` (default `true`): the window answers its own stacking, maximize and snaps (below). Lumen, which has its
+    own window manager, sets it to `false`.
   - `movable` and `resizable` (both `true` by default).
   - `active` (reflected): the window is in front, so its title bar shows the accent.
   - `maximized` (reflected): the maximize button shows Restore, and the window cannot be moved or resized.
@@ -19,9 +21,13 @@ and resized when it sits in an `adhoc` layout. Lumen's composed `appWindow` and 
     `_snapRightLabel` and `_moveLabel`, with German text.
 - **Events.**
   - One per frame button: `snapLeft`, `snapRight`, `minimize`, `maximize`, `close`. Double-clicking the title bar
-    raises `maximize`. The window never hides or closes itself; the app decides what each event does.
-  - `activate`: a pointer down anywhere in the window, or focus moving into it from outside. The app brings the
-    window to the front.
+    raises `maximize`. The window never hides or closes itself. With `manage` it answers maximize first (it fills the
+    layout box, or puts back the box kept in the runtime `restore`) and the snaps (it fills a half); without it the app
+    decides what each event does.
+  - `activate`: a pointer down anywhere in the window, or focus moving into it from outside. With `manage` the window
+    first goes one `z` above the other windows of its parent and becomes the active one, as it does when `active` is
+    set to true or `hidden` to false (owner, 2026-12-29: "make dragging a window bring it to the front"); without it the
+    app brings the window to the front.
   - `move` and `resize`, with `{ x, y, width, height }` in pixels, raised after the new placement is written.
 - **Dragging writes the placement on release.**
   - **Move:** pressing on the title bar outside its buttons and moving at least 4 px starts a move.
@@ -60,7 +66,8 @@ Built later (2026-11-22, asked for as the next unscheduled UI item):
 - Resizing from the left or top edge and every corner: the window moves so the opposite edge stays.
 - Snapping by dragging: a move dropped within 12 px of the layout box's left, right or top edge raises `snapLeft`,
   `snapRight` or `maximize` instead of writing, only when that frame button shows, with an outline of where while the
-  pointer is there. The window still never snaps itself; Lumen answers the events as it answers the buttons. Tests:
+  pointer is there. A window with `manage` snaps itself as it does for the button; Lumen's windows have it off and Lumen answers the
+  events. Tests:
   `src/shared/window/geometry.test.ts` and three more in `test/composites/window.browser.test.ts`; in Lumen a real
   drag of the left edge resized Notes and a drop at the left edge snapped it.
 
