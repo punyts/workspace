@@ -69,7 +69,8 @@ const commands = [
     ...Object.entries(files).map(([name, path]) => `echo ${readFileSync(new URL(`../../${path}`, import.meta.url)).toString('base64')} | base64 -d > /opt/magnetic/docker/${name}`),
     `${RESET ? 'RESET_DATABASE=1 ' : ''}bash /opt/magnetic/docker/host-deploy.sh ${[image, outputs.DatabaseEndpoint, outputs.DatabaseMasterSecretArn, outputs.AppDbPasswordArn, outputs.AggregateDbPasswordArn, outputs.SecretKeyArn, ADMIN_EMAILS, ...(outputs.BytesBucket === undefined ? [] : [outputs.BytesBucket])].map(quote).join(' ')}`
 ];
-const sent = aws('ssm', 'send-command', '--instance-ids', outputs.InstanceId, '--document-name', 'AWS-RunShellScript', '--comment', `deploy ${tag}`, '--timeout-seconds', '600', '--parameters', JSON.stringify({ commands, executionTimeout: ['1800'] }));
+// The host step waits on migrate, which may move or reindex a lot of data first: up to four hours before Run Command stops it
+const sent = aws('ssm', 'send-command', '--instance-ids', outputs.InstanceId, '--document-name', 'AWS-RunShellScript', '--comment', `deploy ${tag}`, '--timeout-seconds', '600', '--parameters', JSON.stringify({ commands, executionTimeout: ['14400'] }));
 const commandId = sent.Command.CommandId;
 let invocation;
 for (;;) {
