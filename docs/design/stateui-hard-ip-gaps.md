@@ -1,6 +1,6 @@
 # StateUI hard IP gaps: outside services and back-end work
 
-Status: design, not built.
+Status: built (2026-12-29). The protocol bridges under G9 stay in business-blocks.md.
 
 Asked for on 2026-12-29: "we need to identify, generally, a set of hard IP that we can use for stateui. Things like a
 REST system that we can configure to do API calls to various different APIs. Let's see where we have gaps." Then:
@@ -10,7 +10,9 @@ Hard IP here means what [stateui-hard-ip.md](stateui-hard-ip.md) means: code bui
 document names and configures but never contains. This doc lists the pieces an app needs to talk to the outside world
 and do back-end work, what is built, and what is missing.
 
-## Where it stands
+## Where it stood
+
+Before this work (2026-12-29); As built below says what changed.
 
 | Area | Built | Where |
 |---|---|---|
@@ -180,3 +182,67 @@ Proposed:
 - An app reaches people of its workspace by party; outside addresses go only through a channel adapter.
 - Each piece is a function or a port the operator installs ([stateui-hard-ip.md](stateui-hard-ip.md)); apps name it
   and configure it, and never contain code.
+
+## As built
+
+Built on 2026-12-29 in several sessions, one per gap, then reviewed and fixed together.
+
+- **G1.** `$.runtime.me` (owner number, party, workspace, role) is set on mount and in the preview
+  (`statenet/src/stateui/domain/RuntimeMe.ts`). Parties link owner numbers to `common.identity.account` records
+  (`edge/records/stores/accounts/Parties.ts`). Stamped fields (`stamp: 'actor' | 'now'`) are set by the authority
+  (`stateui/infrastructure/sync/stamps.ts`). Dataset families in `uses.data` open a private dataset at run time, read
+  only by the readers a shared binding lists, and an `add` right adds records without changing others'. Tests:
+  stateui-app `blueprint.test.ts`, `model.test.ts`; statenet `AppAuthorities.test.ts`; statenet-server
+  `recordRights.test.ts`, `sharing.test.ts`.
+- **G2.** `at` and `every` triggers and an uncapped server `after` are durable jobs (`JobStore` port,
+  `JobRunner`, `AppWake` raising a named event in an app's server logic, starting its instance), kept in Postgres by
+  `PgJobStore` (migration `0007_logic_job.sql`). Cron is UTC only; an `after` on a host with durable jobs is capped at 366 days, and a client-lane one keeps the 24-hour in-memory cap. A
+  due run gets its due time; a finished one-off job is removed. Tests: stateui-app `jobs.test.ts`; statenet-pg
+  `PgJobStore.test.ts`; stateui-mcp's job runner tests over AppWake, a restart included.
+- **G3.** Hooks at `/hooks/<id>`: checked (P1), stored in `hook_delivery` (`0006_hook_delivery.sql`) and answered,
+  then claimed one at a time and mapped into a record or raised as an outside event at
+  `$.raised.app.event.'<name>'`. A request sent again is kept once; floods of unsigned requests are capped. Tests:
+  statenet `hooks.test.ts`; statenet-server `connections/hooks.test.ts`.
+- **G4.** Connections gained headers (named secrets shown by name only), `map`, the four pagination kinds, form and
+  text bodies, retry on 429 and 5xx with `Retry-After`, person-scoped connections and templates
+  (`statenet/src/edge/connections/`: `mapping.ts`, `httpEffect.ts`, `guard.ts`, `templates.ts`). The Connections
+  page shows them (magnetic). Tests: `mapping.test.ts`, `templates.test.ts`; statenet-server
+  `connections/connections.test.ts`.
+- **G5.** Notices, app badges, preferences and push subscriptions (`edge/notices/`, `0008_notice.sql`), the
+  `notice` and `badge` logic commands and the `push` browser effect, mail through the `Mailer` and Web Push with
+  VAPID (`webPush.ts`, only to known push services). Your apps shows notices and badges. Hosting needs
+  `EDGE_VAPID_PUBLIC_KEY`, `EDGE_VAPID_PRIVATE_KEY` and `EDGE_VAPID_SUBJECT` (`statenet-server vapid-keys` makes
+  them). Tests: stateui-app `notice.test.ts`; statenet `EdgeNotices.test.ts`, `webPush.test.ts`; statenet-pg
+  `PgNoticeStore.test.ts`; statenet-server `notices.test.ts`.
+- **G6.** Prompt parts (`PromptPart`, `readPrompt`, `answerSchema`), `ui_prompt_write`, and the `ask` and `pdf`
+  effects behind `EdgeModel`, with `ClaudeAskModel` and a Chromium printer in statenet-server. Tests: stateui-app
+  `prompt.test.ts`; statenet-server `imagePdf.test.ts`.
+- **G7.** The Stripe template record and `business.payment.onlinePayment` with its logic, whose state only moves
+  forward (pending, then paid or failed, then refunded). Tide & Timber is paid on delivery. Tests: statenet-server
+  `connections/payments.test.ts`.
+- **G8.** A dataset part turns its change log on, with a retention set on the Data page; entries in `data_change`
+  (`0009_data_change.sql`) credit the person, including for an agent's change, and record the log's start and stop.
+  Tests: statenet-pg `PgDataChangeLog.test.ts`; statenet-server `dataChanges.test.ts`.
+- **G9.** `query` groups with aggregates; recurrence functions expand RRULEs; Word files and workbooks are read into
+  document and sheet state in a worker thread with a heap limit and a timeout. Tests: stateui-app `query.test.ts`,
+  `recurrence.test.ts`.
+- **P1–P5.** Hook checks are data: `token` or `hmac` with `algorithm`, `encoding`, `signs`, `prefix`, `pairs`,
+  `timestampHeader`, `base` and `window` (`signature.ts`). Replies are a content type and a `{{ }}` text
+  (`reply.ts`). Media bodies go through the media store, served by `$.functions.host.mediaLink` at expiring URLs
+  (`mediaLinks.ts`). Feeds read an endpoint with a saved cursor under a lock per connection (`sync.ts`). The mail
+  functions `mailBuild`, `mailRead`, `base64urlEncode` and `base64urlDecode` are built-ins of every expression
+  (stateui-app `mail.test.ts`); they raised the core runtime package's gzip gate to 295,500 bytes.
+- **Templates.** Fourteen records of `universal.connection.templates` in owner 4 (`statenet/seed/4`), written by
+  stateui-mcp's `scripts/library/connectionTemplates.mjs`: github, openweather, mapbox-geocoding, gmail,
+  google-calendar, slack, postmark, typeform, stripe, jmap, twilio-sms, twilio-voice, deepgram and elevenlabs. Provider
+  credentials are entered per connection. The agent's tools are `connection_templates`, `connection_take`,
+  `connection_endpoint_write`, `connection_hook_write` and `connection_feed_run`. The channel ports, adapters and
+  the `channel` effect are removed (statenet-pg `0012_drop_channel_record.sql`). Tests: statenet-server
+  `connections/communication.test.ts`.
+- **Guide.** The logic topic is split into `logic`, `queries` and `schedules`, and a topic's cap is 8,000
+  characters (`statenet/src/stateui/infrastructure/mcp/guide.ts`).
+
+What the templates cannot say as data yet: HTTP Basic auth (a key with the prefix `Basic `, the person entering the
+base64 of the pair), a hook's own URL in an endpoint body, conditional markup in a reply, feeds over POST or with the
+cursor in the body (JMAP's inbox is a plain endpoint), a fetch per feed item (Gmail's messages are fetched in logic),
+and forward-only delivery states in a hook (they are library logic).

@@ -1,6 +1,7 @@
 # Communication
 
-Status: design, not built. It replaces the library's `common.communication` bundle (1.0.0).
+Status: the platform it rests on is built (2026-12-29); the models, the stream logic and the inbox app are built through
+the MCP next. It replaces the library's `common.communication` bundle (1.0.0).
 
 Asked for on 2026-12-29: "take any communication method, email, IM, text,
 eventually phone, and abstract it into a single stream of communication that
@@ -24,7 +25,7 @@ slack or team."
 - **Components:** `messageList` (sticky end, a "New messages" button, typing dots), `message`, `composer`, and the
   composed `universal.composed.chatView` in the library seed.
 - **Outside services:** the `Mailer` port (SES) sends only the platform's own mail. Connections and the
-  `$.functions.host.http` effect call outside REST APIs. Nothing receives webhooks except Stripe's billing route.
+  `$.functions.host.http` effect call outside REST APIs; their hooks receive webhooks (G3).
 
 ## Design
 
@@ -138,9 +139,8 @@ None of its own: the models, the stream logic and the templates are StateUI. The
 - A direct has at most one live call. It runs beside the main thread, and
   hanging up ends the call's thread only.
 - Rooms and groups may have many open threads.
-- Provider names and ids never appear outside an adapter, except
-  `delivery.providerId`.
-- A new channel adds an adapter, not a model or a screen.
+- Provider names and ids live only in connection templates and in `delivery.providerId`.
+- A new channel adds a connection template, not a model or a screen.
 - Message bodies and addresses are never logged.
 - Read positions stay in each person's own scope.
 
@@ -155,23 +155,23 @@ None of its own: the models, the stream logic and the templates are StateUI. The
   (owner, 2026-12-29).
 - The models live under `common.communication` (owner, 2026-12-29).
 - Chat is logic; "IM" is not a channel (owner, 2026-12-29).
-- Outside channels use generic ports and adapters (owner, 2026-12-29).
+- Outside channels are connection templates on generic primitives, not ports and adapters (owner, 2026-12-29:
+  "Yes, replace them").
 - Open channels are built first, before the statenet work (owner, 2026-12-29).
 
 ## MVP
 
 Chat between geekshake members: the models, the stream logic, a theme and the
-inbox. No ports or adapters.
+inbox. No outside channels.
 
 Open channels come first (owner, 2026-12-29). The order after that is proposed:
 
 1. **Open channels.** Rooms every geekshake member can read, with threads, unread counts, typing and presence,
    editing and deleting one's own messages, and the unread count in the shell. It needs G1 (who the person is). No
-   directs or private groups. Until stage 2 a sender's name can be faked, so only a trusted team uses it.
-2. **Honest senders.** The statenet change under Open.
-3. **Private conversations.** The statenet change under Open, then directs and
-   private groups.
-4. **Outside channels.** Inbound events (G3), then the ports and their first adapters: email, then texts, then calls.
+   directs or private groups.
+2. **Honest senders.** `sender` stamped and the `add` right (built).
+3. **Private conversations.** Directs and private groups as dataset families (built).
+4. **Outside channels.** Email, then texts, then calls, through their connection templates.
 
 ## Later ideas
 
@@ -196,18 +196,29 @@ Discussed on 2026-12-29 and not placed in a stage:
 
 ## Open
 
-- **Private conversations.** `read` covers a whole dataset
-  ([statenet-record-field-rights.md](statenet-record-field-rights.md)), so
-  everyone who can use the app can read every message in a shared dataset.
-  Proposed: a dataset per private conversation, readable by its members only.
-  An app names its datasets when it is built (`uses.data`), so it would need a way to open
-  one at run time.
-- **Honest senders.** The authority already gives whoever adds a message a `created` write right on it. The gap: adding
-  a record needs write on every field it carries, and under "Only what you allow" that is a `records.*.<field>` entry,
-  which also lets a person change other people's messages. Under "Wait for your approval" every message would wait for
-  approval. Proposed:
-  - a right to add records, apart from the right to change them, so members add messages and change only their own
-    through `created`;
-  - the authority stamps `sender` from `change.actor` when a message is added (G1's stamped fields), through a link from
-    an owner number to a party.
+- **Private conversations.** Built as dataset families (G1): an app's `uses.data` names a family, a private dataset
+  per conversation is opened at run time, and only the readers a shared binding lists read it.
+- **Honest senders.** Built (G1): an `add` right adds records without the right to change others', and `sender` is a
+  stamped field (`stamp: 'actor'`) the authority sets from `change.actor` through the person's party.
 - **Retention.** Whether a room keeps every message forever, or a workspace sets how long.
+
+## As built
+
+The pieces this design rests on, built on 2026-12-29 ([stateui-hard-ip-gaps.md](stateui-hard-ip-gaps.md#as-built)):
+
+- **Who the person is, honest senders, private conversations:** `$.runtime.me`, stamped fields, the `add` right and
+  dataset families (G1).
+- **Unread counts and notices:** app badges and notices in Your apps, mail and Web Push (G5).
+- **Providers:** the gmail, jmap, twilio-sms, twilio-voice, deepgram and elevenlabs connection templates in owner 4,
+  and the library module `common.communication.logic`: rules that send queued messages one at a time and record sent
+  or failed, fetch a mailbox feed's new messages one at a time (`common.communication.mailChange`), and turn received
+  mail and texts (`common.communication.textIn`) into messages (stateui-mcp `scripts/library/common.mjs`,
+  `scripts/library/connectionTemplates.mjs`; tests `test/communicationLogic.test.ts`, statenet-server
+  `src/connections/communication.test.ts`). The library's `message` gained `state` and `providerId`.
+- **Screen:** the composed `conversationRail` (an unread count per item) and `threadList`, and the `chatInbox` screen
+  pattern (stateui-mcp `scripts/library/composed/`, `scripts/library/screens/chatInbox.pattern.json`; test
+  `test/patternCreate.test.ts`); `avatar` has `presence`, `badge` `hideZero`, and `messageList` a typing line
+  (stateui-components).
+
+Not built yet: the new models (`conversation`, `member`, `delivery`, `readPosition`), `common.communication.stream`
+and the inbox app. They are StateUI, written through the MCP.
