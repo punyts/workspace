@@ -627,7 +627,7 @@ test.describe('An app built by hand', () => {
         await side().getByRole('button', { name: 'Close' }).click();
 
         // Act and Assert: it is moved to the browser, then deleted once confirmed
-        await lane('Server', 'scratch').getByRole('button', { name: 'Move to the browser', exact: true }).click();
+        await lane('Server', 'scratch').getByRole('button', { name: 'Move to the client', exact: true }).click();
         await expect(lane('Browser', 'scratch')).toBeVisible();
         await expect(lane('Server', 'scratch')).toHaveCount(0);
         await lane('Browser', 'scratch').getByRole('button', { name: 'Delete', exact: true }).click();

@@ -299,7 +299,7 @@ the browser.
 
 **Pressing a unit** opens its JSON in the side panel, with:
 - Save;
-- Move to the browser or Move to the server (writes `runs`). Move to the browser is disabled, with the reason, for a
+- Move to the client or Move to the server (writes `runs`). Move to the client is disabled, with the reason, for a
   unit that must stay on the server;
 - Delete (asks first).
 

@@ -1027,7 +1027,7 @@ Not settled by reading; each is settled by the test or spike named, at the start
    agent's may not be. Fallback: the validator refuses a trigger name that is not unique in the whole app.
 3. **A transient `pressed` change reaching the authority, and a server `set` or `navigate` reaching the page** (L6).
    Settled: stateui-mcp `AppLogic.test.ts` runs a server rule on `#name.pressed` that saves, clears the field and
-   navigates, and the clear reaches the view. The fallback (`runs: 'browser'`) is not needed.
+   navigates, and the clear reaches the view. The fallback (`runs: 'client'`) is not needed.
 4. **Null for an empty number source** (L6). Settled by the fallback: an expression cannot name a node, so
    `coalesce(#pages.value, null)` is refused (`SUI-LOGIC-EXPRESSION`). A number source is offered only for a required
    number field, written as `#pages.value`, and an optional number field is left out of the record.

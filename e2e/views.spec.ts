@@ -518,7 +518,7 @@ test.describe("The editor's views", () => {
         await expect(card('Server')).toBeVisible();
 
         // Act and Assert: its button moves it to the browser
-        await card('Server').getByRole('button', { name: 'Move to the browser', exact: true }).click();
+        await card('Server').getByRole('button', { name: 'Move to the client', exact: true }).click();
         await expect(card('Browser')).toBeVisible();
         await expect(card('Server')).toHaveCount(0);
 

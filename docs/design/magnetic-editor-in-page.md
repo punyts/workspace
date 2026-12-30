@@ -78,7 +78,7 @@ are the page's contract (`required`):
   Browser, as a `board` (`columnField: 'runs'`) of unit cards, each with its name as its title, its kind, what it does
   and its paths, and buttons to move it to the other lane and to delete it; and the screens' handlers in a `list`
   below. Its data is `$.data.logic`: `units` (`id`, `runs`, `order`, `kind`, `title`, `does`, `paths`, `chosen`,
-  `fixed`, `noServer`, `noBrowser`), `handlers`, `group`, `hasUnits`, `noHandlers`, `status`, `refusal` and `noBack`.
+  `fixed`, `noServer`, `noClient`), `handlers`, `group`, `hasUnits`, `noHandlers`, `status`, `refusal` and `noBack`.
   `LOGIC_HEARING` hears `unit.press` as `open` with the row's id, `toServer.press` and `toBrowser.press` as `move` with
   the row's id, `lanes.move` as `move` with the board's `{ key, from, to, index }` (a drag), `deleteUnit.press` as
   `delete` with the row's id, `create.press` with the group it kept from `group.change`, and `back.press`. A unit is

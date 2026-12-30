@@ -900,7 +900,7 @@ async function app() {
         const picks = ['inds', 'verts', 'biz', 'apps', 'models'].includes(section.name);
         const picked = `{{ $s.kind != 'none' && ${on.replaceAll('$h', '$s')} }}`;
         operations.push({ op: 'set', unit: `tables.light_${section.name}`, value: {
-            runs: 'browser',
+            runs: 'client',
             inputs: { h: CURRENT, ...(picks ? { s: CURRENT } : {}),
                 ref: at('ref'), inds: at('inds'), vert: at('vert'), comps: at('comps'), gate: at('gate'), hide: at('hide'), openStr: at('openStr'), appStr: at('appStr'), appRe: at('appRe') },
             outputs: { opacity: at('opacity'), stroke: at('stroke'), strokeWidth: at('strokeWidth'), ...(picks ? { picked: at('picked') } : {}) },
@@ -913,7 +913,7 @@ async function app() {
         } });
     }
     operations.push({ op: 'set', unit: 'tables.drawer', value: {
-        runs: 'browser',
+        runs: 'client',
         inputs: { s: CURRENT },
         outputs: { name: `${VIEW}.name`, info: `${VIEW}.info`, line3: `${VIEW}.line3`, kindLabel: `${VIEW}.kindLabel`, empty: '#emptyHint.hidden', selection: '#selection.hidden', inds: '#indsList.hidden', verts: '#vertsList.hidden', biz: '#bizList.hidden', apps: '#appsList.hidden', models: '#modelsList.hidden' },
         rows: [{

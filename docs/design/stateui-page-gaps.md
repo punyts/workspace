@@ -60,7 +60,7 @@ A machine or rule runs a node's command with the logic command `node-command`:
   resolved like any logic value.
 - It runs after the transition commits, through the dispatcher's `command`, the same dispatch the `on` handlers use,
   so a failure is the same `SUI-RUN` report.
-- A unit with a node command must say `"runs": "browser"`: absent is the server in a Full-mode app, where no node is
+- A unit with a node command must say `"runs": "client"`: absent is the server in a Full-mode app, where no node is
   shown (`SUI-LOGIC-RUNS`). It may be an `onLoad` command, so a board fits at start.
 
 ### Templated texts
@@ -114,7 +114,7 @@ Recorded, not built (large):
 - Owner locale texts (`ownerLocale.ts`) match texts by their words, one string each; plural forms are matched form by
   form, so an owner translation cannot add the forms its language has beyond the base text's.
 - A server-run (Full-mode) rule that writes a node's theme does not reach the page: the apps board's height rule
-  runs in the browser instead (`runs: 'browser'`).
+  runs in the browser instead (`runs: 'client'`).
 - A theme value cannot be templated (`{{ }}` in a theme is `SUI-THEME-VALUE`), so a size from data goes in by a
   `set` rule.
 - Layout reads in logic: the apps board centres the selected card on the box the server computes from the grid

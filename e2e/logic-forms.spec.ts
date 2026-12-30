@@ -152,7 +152,7 @@ test.describe('Logic as forms', () => {
 
         // Assert: on the server only
         await expect(card(page, 'Server', 'noZero')).toBeVisible();
-        await expect(card(page, 'Server', 'noZero').getByRole('button', { name: 'Move to the browser', exact: true })).toHaveCount(0);
+        await expect(card(page, 'Server', 'noZero').getByRole('button', { name: 'Move to the client', exact: true })).toHaveCount(0);
 
         // Act and Assert: a change to 0 is refused, and the count stays
         await setState(page, '$.data.form.main.count', '0');
