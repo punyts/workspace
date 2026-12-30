@@ -375,7 +375,7 @@ test.describe("The editor's views", () => {
         await press(component);
         await side.getByRole('button', { name: 'layoutTree' }).click();
         await expect(side.getByRole('heading', { name: 'layoutTree' })).toBeVisible();
-        await expect(side).toContainText('Compute · runs on server, browser');
+        await expect(side).toContainText('Compute · runs on server, client');
         await expect(side).toContainText('Part of the treeDiagram component');
     });
 
@@ -496,7 +496,7 @@ test.describe("The editor's views", () => {
         await expect(page.locator('#page-app ui-embedded-app[live]').getByText('Home words').filter({ visible: true })).toBeVisible();
     });
 
-    test('the Logic view makes a rule on the server, moves it to the browser and deletes it', async ({ page }) => {
+    test('the Logic view makes a rule on the server, moves it to the client and deletes it', async ({ page }) => {
         // Arrange
         await pickView(editor, page, 'Logic');
         const logic = viewPage(page);
@@ -517,16 +517,16 @@ test.describe("The editor's views", () => {
         // Assert: its card in the Server lane
         await expect(card('Server')).toBeVisible();
 
-        // Act and Assert: its button moves it to the browser
+        // Act and Assert: its button moves it to the client
         await card('Server').getByRole('button', { name: 'Move to the client', exact: true }).click();
-        await expect(card('Browser')).toBeVisible();
+        await expect(card('Client')).toBeVisible();
         await expect(card('Server')).toHaveCount(0);
 
         // Its delete asks first, once the side panel, which floats over the lanes, is closed
         await sidePanel(page).getByRole('button', { name: 'Close', exact: true }).click();
-        await card('Browser').getByRole('button', { name: 'Delete', exact: true }).click();
+        await card('Client').getByRole('button', { name: 'Delete', exact: true }).click();
         await answer(page, 'Delete', 'Delete');
-        await expect(card('Browser')).toHaveCount(0);
+        await expect(card('Client')).toHaveCount(0);
         await expect(logic.getByText('The app has no logic yet.').filter({ visible: true })).toBeVisible();
     });
 

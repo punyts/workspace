@@ -574,7 +574,7 @@ test.describe('An app built by hand', () => {
 
     // ---- Logic ----------------------------------------------------------------------------------------------------
 
-    test('Logic: a text shows the count of the records and another the sum of their pages, each following when one is added; another rule is moved to the browser and deleted', async () => {
+    test('Logic: a text shows the count of the records and another the sum of their pages, each following when one is added; another rule is moved to the client and deleted', async () => {
         // Act: a text under the list, its Text showing a computed value: the count of the dataset
         await pickView('Screens');
         await place('text', editor.app.locator('ui-list'));
@@ -626,13 +626,13 @@ test.describe('An app built by hand', () => {
         // The side panel lies over the lanes: closed, the Browser lane's buttons are reached
         await side().getByRole('button', { name: 'Close' }).click();
 
-        // Act and Assert: it is moved to the browser, then deleted once confirmed
+        // Act and Assert: it is moved to the client, then deleted once confirmed
         await lane('Server', 'scratch').getByRole('button', { name: 'Move to the client', exact: true }).click();
-        await expect(lane('Browser', 'scratch')).toBeVisible();
+        await expect(lane('Client', 'scratch')).toBeVisible();
         await expect(lane('Server', 'scratch')).toHaveCount(0);
-        await lane('Browser', 'scratch').getByRole('button', { name: 'Delete', exact: true }).click();
+        await lane('Client', 'scratch').getByRole('button', { name: 'Delete', exact: true }).click();
         await answer(page, 'Delete', 'Delete');
-        await expect(lane('Browser', 'scratch')).toHaveCount(0);
+        await expect(lane('Client', 'scratch')).toHaveCount(0);
         await expect(lane('Server', rule)).toBeVisible();
 
         // Act: a third record, added in Statenet
@@ -680,9 +680,9 @@ test.describe('An app built by hand', () => {
         await expect(choice('Add…').locator('option', { hasText: 'Save a record' })).toHaveCount(0);
 
         // Assert: the Logic view shows both rules, the first as what runs when the button is pressed. A press and the
-        // save's answer are heard in the person's browser: both run there, and the save itself on the server
+        // save's answer are heard where the person uses the app: both run in the client lane, and the save itself on the server
         await pickView('Logic');
-        const lane = (unit: string): Locator => logicPage().getByRole('group', { name: 'Browser', exact: true }).locator('ui-card').filter({ hasText: unit });
+        const lane = (unit: string): Locator => logicPage().getByRole('group', { name: 'Client', exact: true }).locator('ui-card').filter({ hasText: unit });
         await expect(lane('addBookPressed')).toContainText('Runs when addBook is pressed');
         await expect(lane('addBookSaved')).toBeVisible();
 

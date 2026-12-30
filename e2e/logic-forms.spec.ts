@@ -29,7 +29,7 @@ test.describe('Logic as forms', () => {
 
     const logicPage = (page: Page): Locator => canvasPage(page, 'Logic');
     const side = (page: Page): Locator => page.getByRole('region', { name: 'Details' });
-    const card = (page: Page, lane: 'Server' | 'Browser', unit: string): Locator => logicPage(page).getByRole('group', { name: lane, exact: true }).locator('ui-card').filter({ hasText: unit });
+    const card = (page: Page, lane: 'Server' | 'Client', unit: string): Locator => logicPage(page).getByRole('group', { name: lane, exact: true }).locator('ui-card').filter({ hasText: unit });
 
     async function pickLogic(page: Page): Promise<void> {
         await editor.editor.getByRole('radio', { name: 'Logic' }).click();
@@ -133,7 +133,7 @@ test.describe('Logic as forms', () => {
         await expect(side(page)).toContainText('The form does not show');
     });
 
-    test('F2: a guard made by form refuses a change, and its card has no browser lane', async ({ page }) => {
+    test('F2: a guard made by form refuses a change, and its card has no client lane', async ({ page }) => {
         // Arrange
         await pickLogic(page);
         expect(await setState(page, '$.data.form.main.count', '1')).toBe(200);
