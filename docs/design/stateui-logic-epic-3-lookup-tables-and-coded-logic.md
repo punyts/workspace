@@ -88,7 +88,7 @@ A table names its **inputs** (state values, each with a finite set of values), i
 
 **Per record.** An input path with a capture (`$.data.lines.{id}.qty`) makes the table run once for each record whose inputs changed. Its outputs then use the same capture (`$.data.lines.{id}.total`).
 
-**`lookup` in expressions.** `lookup('shipping', 'BE', 40)` reads a table's winning row as an object of its outputs, without writing anything. Its arguments follow the order of the inputs.
+**`lookup` in expressions.** `lookup('shipping', { country: 'BE', total: 40 })` reads the outputs of a table's cell as an object, without writing anything; inputs are named (`stateui-lookup-tables.md`).
 
 ### Rows from data
 `"rows": { "from": "$.data.shippingRates", "model": "shipping-rate" }` takes the rows from a data map, which is checked against a model whose fields are the table's inputs and outputs. The table's shape stays in the logic; only its contents move to data. This puts rates, permissions and limits in the hands of the app's users: a `table` component edits them, they sync like any data, and in Full mode they are kept on the server.

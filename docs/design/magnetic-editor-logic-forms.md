@@ -97,7 +97,7 @@ value the form does not hold. Then:
 
 The rule of fit is a round trip: `unitValue(unitForm(value))` equals `value`. Objects with fixed keys (a unit, a
 trigger, a command, an input) compare without key order; ordered maps (`inputs`, `outputs`, `rows`, a record's fields)
-compare with it, since `lookup('name', inputs…)` reads a table's inputs by position. A form never drops a key it does
+compare with it, since the order of a table's inputs lays out its cells (`stateui-lookup-tables.md`). A form never drops a key it does
 not show: a unit with a key the form has no line for does not fit.
 
 Nothing is written until Save. Save sends the whole unit (`unitValue`) as one `POST views/logic` with the page's
