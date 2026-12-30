@@ -4,7 +4,9 @@
 // /data when --data names one (a converted asset pack), pushes it to ECR under its own tag, and through Session Manager
 // runs each command in a container of the server's service, as its own node `host-task`, then removes the image. The
 // running servers are not touched. Tasks run one at a time on the host: one started while another runs waits for it.
-//   node infra/aws/host-task.mjs [--data <dir>] --run "org grant synty geekshake" [--run "assets load --org synty /data"]
+// --image <tag> runs the commands on an image already in ECR, such as the deployed one, instead of building the
+// workspace: a working tree with other unfinished work (a new migration the database lacks) then cannot reach the task.
+//   node infra/aws/host-task.mjs [--image <tag>] [--data <dir>] --run "org grant synty geekshake" [--run "assets load --org synty /data"]
 // With the magnetic SSO profile signed in (aws sso login --profile magnetic). Plain Node, like the workspace scripts.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -19,9 +21,11 @@ const env = { ...process.env, AWS_PROFILE: process.env.AWS_PROFILE ?? 'magnetic'
 
 const args = process.argv.slice(2);
 let data;
+let baseTag;
 const runs = [];
 for (let i = 0; i < args.length; i++) {
     if (args[i] === '--data') data = resolve(args[++i]);
+    else if (args[i] === '--image') baseTag = args[++i];
     else if (args[i] === '--run') runs.push(args[++i]);
     else {
         process.stderr.write(`unknown argument ${args[i]}\nusage: node infra/aws/host-task.mjs [--data <dir>] --run "<statenet-server args>" [--run ...]\n`);
@@ -49,23 +53,29 @@ step('the image');
 // to the second, with a random end, so tasks started together from several shells get images of their own
 const tag = `host-task-${new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '')}-${Math.random().toString(36).slice(2, 6)}`;
 const image = `${repository}:${tag}`;
-run('docker', ['build', '-f', 'docker/Dockerfile', '-t', `${image}-base`, '.'], { stdio: 'inherit' });
-if (data !== undefined) run('docker', ['build', '-t', image, '-f', '-', data], { input: `FROM ${image}-base\nCOPY . /data\n`, stdio: ['pipe', 'inherit', 'inherit'] });
-else run('docker', ['tag', `${image}-base`, image]);
 // The login gets a Docker config of its own, as in deploy.mjs: Windows' credential store refuses ECR's long token
 const dockerConfig = mkdtempSync(join(tmpdir(), 'magnetic-ecr-'));
 try {
     const password = run('aws', ['ecr', 'get-login-password']);
     const auth = Buffer.from(`AWS:${password}`).toString('base64');
     writeFileSync(join(dockerConfig, 'config.json'), JSON.stringify({ auths: { [repository.split('/')[0]]: { auth } } }), { mode: 0o600 });
-    run('docker', ['push', '--quiet', image], { stdio: 'inherit', env: { ...env, DOCKER_CONFIG: dockerConfig } });
+    const ecr = { ...env, DOCKER_CONFIG: dockerConfig };
+    if (baseTag === undefined) run('docker', ['build', '-f', 'docker/Dockerfile', '-t', `${image}-base`, '.'], { stdio: 'inherit' });
+    else {
+        run('docker', ['pull', '--quiet', `${repository}:${baseTag}`], { stdio: 'inherit', env: ecr });
+        run('docker', ['tag', `${repository}:${baseTag}`, `${image}-base`]);
+    }
+    if (data !== undefined) run('docker', ['build', '-t', image, '-f', '-', data], { input: `FROM ${image}-base\nCOPY . /data\n`, stdio: ['pipe', 'inherit', 'inherit'] });
+    else run('docker', ['tag', `${image}-base`, image]);
+    run('docker', ['push', '--quiet', image], { stdio: 'inherit', env: ecr });
 } finally {
     rmSync(dockerConfig, { recursive: true, force: true });
 }
 
 step('the host');
 // Each command in a container of magnetic-1's service (its env, the RDS certificate, its memory limit), on the
-// stack's network as the node host-task; only the command's own lines and errors are kept, so the output stays short
+// stack's network as the node host-task, with a heap of 1100 MB of the container's 1536 (Node's default is half,
+// which a pack of 10,000 files outgrew); only the command's own lines and errors are kept, so the output stays short
 const COMPOSE = 'docker compose -p magnetic --env-file deploy.env -f magnetic.compose.yml -f magnetic.aws.compose.yml';
 const commands = [
     'set -eu -o pipefail',
@@ -79,7 +89,7 @@ const commands = [
     'status=0',
     ...runs.map(
         (line) =>
-            `echo "== ${line.replace(/["$`\\]/g, '')}"; MAGNETIC_IMAGE=${quote(image)} ${COMPOSE} run --rm --no-deps --name host-task -e EDGE_NODE_ID=host-task -e EDGE_MESH_URL=ws://host-task:4310 magnetic-1 ${line
+            `echo "== ${line.replace(/["$`\\]/g, '')}"; MAGNETIC_IMAGE=${quote(image)} ${COMPOSE} run --rm --no-deps --name host-task -e EDGE_NODE_ID=host-task -e EDGE_MESH_URL=ws://host-task:4310 -e NODE_OPTIONS=--max-old-space-size=1100 magnetic-1 ${line
                 .split(/\s+/)
                 .map(quote)
                 .join(' ')} 2>&1 | grep -vE '"level":"info"|\\] info ' || status=1`
