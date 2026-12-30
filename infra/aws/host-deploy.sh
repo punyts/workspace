@@ -35,6 +35,9 @@ ANTHROPIC_KEY=$(param /magnetic/anthropic-api-key)
 # Buying agent use after the allowance (docs/design/magnetic-payments.md): on only once both parameters are there
 STRIPE_KEY=$(param /magnetic/stripe-secret-key 2>/dev/null || true)
 STRIPE_WEBHOOK=$(param /magnetic/stripe-webhook-secret 2>/dev/null || true)
+# Web Push of notices (docs/design/communication.md): on only once both keys are there (statenet-server vapid-keys)
+VAPID_PUBLIC=$(param /magnetic/vapid-public-key 2>/dev/null || true)
+VAPID_PRIVATE=$(param /magnetic/vapid-private-key 2>/dev/null || true)
 
 echo "== the RDS certificate authority"
 umask 022
@@ -96,6 +99,10 @@ printf "EDGE_RECORD_BUCKET='%s'\nEDGE_RECORD_REGION='%s'\n" "$BYTES_BUCKET" "$ST
 if [ -n "$STRIPE_KEY" ] && [ -n "$STRIPE_WEBHOOK" ]; then
   printf "EDGE_STRIPE_SECRET_KEY='%s'\nEDGE_STRIPE_WEBHOOK_SECRET='%s'\n" "$STRIPE_KEY" "$STRIPE_WEBHOOK" >> magnetic.env
   echo "   agent use can be bought (Stripe)"
+fi
+if [ -n "$VAPID_PUBLIC" ] && [ -n "$VAPID_PRIVATE" ]; then
+  printf "EDGE_VAPID_PUBLIC_KEY='%s'\nEDGE_VAPID_PRIVATE_KEY='%s'\nEDGE_VAPID_SUBJECT='mailto:magnetic@ai-minion.com'\n" "$VAPID_PUBLIC" "$VAPID_PRIVATE" >> magnetic.env
+  echo "   notices are pushed (Web Push)"
 fi
 
 echo "== the image"
