@@ -13,7 +13,7 @@ import { createTestDatabase } from '@punyts/statenet-pg/testing';
 import { generateKeyPair, startRelayNode } from '@punyts/statenet';
 import { ALL_MIGRATIONS } from '@punyts/statenet-server';
 import { editAccount, roleDatabases, startTestEdge, TEST_SYSTEM_SEED } from '@punyts/statenet-server/testing';
-import { memoryMailer, SecretBox, set, signatureOf, textKey } from '@punyts/statenet/edge';
+import { memoryMailer, SecretBox, set, stripeSignatureOf, textKey } from '@punyts/statenet/edge';
 import { startMockOidcProvider } from '@punyts/statenet/edge/testing';
 import { magneticAgent } from '@punyts/magnetic-agent';
 import { MockAgentModel } from '@punyts/magnetic-agent/testing';
@@ -326,7 +326,7 @@ async function changeEditor({ user, path, value }) {
  */
 async function stripeSends(type, object) {
     const body = JSON.stringify({ id: 'evt_' + Math.random().toString(36).slice(2), type, data: { object } });
-    const answer = await fetch(`${magnetic.origin}/billing/stripe`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Stripe-Signature': signatureOf(body, 'whsec_e2e') }, body });
+    const answer = await fetch(`${magnetic.origin}/billing/stripe`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Stripe-Signature': stripeSignatureOf(body, 'whsec_e2e') }, body });
     if (!answer.ok) throw new Error(`The webhook answered ${answer.status}: ${await answer.text()}`);
 }
 
