@@ -87,7 +87,7 @@ The `http` effect covers simple JSON APIs. Most real APIs need more.
   send spam.
 - Delivery by the person's preference: in the shell only, mail (a generic template through the `Mailer`), or Web Push
   (VAPID and a service worker).
-- Texts and outside addresses go through [communication.md](communication.md)'s `EdgeChannel`, not here.
+- Texts and outside addresses go through connection templates ([communication.md](communication.md)), not here.
 
 ### G6. A model call from an app
 
@@ -133,7 +133,7 @@ as well." Then: "Yes, replace them."
 
 A provider an app uses is configuration, never code: no such provider is named in statenet or statenet-server. Magnetic's own billing, sign-in and mail are the platform's and keep their code. Stripe, Gmail, JMAP,
 Twilio texts and calls, Deepgram and ElevenLabs are **connection templates**, records of the library dataset
-`universal.connection.templates` (owner 6) written through the MCP, with library logic modules for what an app does
+`universal.connection.templates` (owner 4, the library built by stateui-mcp's `library:build`) written through the MCP, with library logic modules for what an app does
 with them (a payment's states, a conversation's messages). The edge reads its templates from that dataset. The
 channel ports (`EdgeChannel`, `EdgeCall`, `EdgeTranscriber`, `EdgeSpeaker`), their adapters, the `channel` effect
 and the named verifiers are removed. What the templates need that G3 and G4 lacked are five generic primitives:

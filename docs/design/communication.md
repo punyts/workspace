@@ -184,10 +184,10 @@ Discussed on 2026-12-29 and not placed in a stage:
   images and voicemail with its transcript.
 - **Details panel.** A side panel that folds away, showing a conversation's
   members and where each can be reached.
-- **Other chat products.** Slack, Matrix or Discord as `EdgeChannel` adapters,
+- **Other chat products.** Slack, Matrix or Discord as connection templates,
   their messages arriving on the `chat` channel.
-- **Endpoint checks.** `EdgeChannel` confirms that an address belongs to the
-  party before messages go to it.
+- **Endpoint checks.** A code sent through the address's connection confirms
+  that the address belongs to the party before messages go to it.
 - **Other apps on the same stream.** A CRM or a help desk binds the same models
   and `common.communication.stream`.
 - **Mentions, reactions and search.** `@` a member to notify them; reactions as records; search through the `similar`

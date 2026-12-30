@@ -291,12 +291,9 @@ change. New choices made from now on go under a fresh "Proposed, not yet decided
   a file reference or a raster, not a URL) are added to the file store by `installStarters` only right after the seed
   installed, until media are state (statenet-media.md). A start cut short between the install and the files leaves
   them missing.
-- **Tide & Timber's payment is a mock.** Its checkout calls `payment.charge` with the amount, currency and order number
-  only (no email or name on the card). Every stateui-mcp server, Magnetic's included, registers the procedure
-  (`DEMO_PROCEDURES`, `src/config/demoProcedures.ts`): it answers a made-up reference for any amount above zero and
-  reads, keeps and logs nothing else. The machine's `paying` state goes back to `idle` with an error after 20 seconds
-  without an answer. An unknown call is still queued to the agent with its payload (`logic.call`), as the
-  `ui_events_read` contract says. Tide is built through the tools by `npm run demo:build -w @punyts/stateui-mcp`
+- **Tide & Timber is paid on delivery.** Its checkout saves the order as `placed`, with no card name or payment
+  reference, and takes no payment online. A store that takes payments uses the `stripe` connection template and the
+  library's `business.payment` module (`onlinePayment`, `onlinePaymentLogic`). Tide is built through the tools by `npm run demo:build -w @punyts/stateui-mcp`
   (`scripts/buildDemoSeed.mjs`, from `scripts/demo/tide/`), with starter ids and the showcase's fixed time.
 - **Left out of the demo seed.** Orchard and Workshop are sections of example's single-document Northwind app and do
   not convert to parts.
@@ -508,7 +505,7 @@ which the owner decided (Decisions).
 - statenet-pg: `PgEpochStorage.addresses(prefix)` and `snapshot`; `TransactionOptions.isolation`. Tests:
   `src/state/seed.test.ts`.
 - stateui-mcp: `src/config/seeds.ts` (`installStarters`, replacing `installShowcase`), `src/config/partsSeed.ts`,
-  `src/domain/starterId.ts`, `src/config/demoProcedures.ts`, `StatenetPartRepository.installSeed`;
+  `src/domain/starterId.ts`, `StatenetPartRepository.installSeed`;
   `scripts/buildShowcase.mjs` writes `stateui-components/seed`; `scripts/buildDemoSeed.mjs` and `scripts/demo/tide/` write
   Tide & Timber into `statenet/seed/2`; `showcase/starters` removed. Tests: `test/showcase.test.ts` (seeds up to
   date, `landscape.png`, starter ids, refused seeds reported, no read once installed, files only on install, the mock

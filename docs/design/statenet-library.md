@@ -527,8 +527,10 @@ Running an organization.
   →party`, `to →party`, `processorReference`, `status`); `paymentApplication` (relates `payment`→`invoice`;
   `amount`); `paymentMethod` (`party →`, `kind`, a processor's token; card and bank numbers never in state).
 - Reference: `paymentMethodType` (card, bankTransfer, cash, check, wallet).
-- Logic: machine pending → authorized → captured → settled / failed / refunded; the `payment.charge` effect (a mock, or
-  a processor in test mode).
+- Logic: machine pending → authorized → captured → settled / failed / refunded. `onlinePayment` (`amount`, `currency`,
+  `for`, `providerId`, `state`, `reported`) is a payment taken on the provider's own checkout page; `onlinePaymentLogic`
+  moves its state only forward (pending, then paid or failed, then refunded) from what the provider's hook reports. The
+  provider is a connection template, such as `stripe`; nothing in statenet charges a card.
 - Screens: payments list, apply-payment form, payout schedule.
 - Sources: Silverston.
 
@@ -967,7 +969,7 @@ the library. The subjects `common.identity`, `common.access`, `common.membership
 
 | Demo app | Draws on |
 |---|---|
-| Tide & Timber store (`tide-store`) | `business.product` (catalog grid, product page; rooms as `productCategory`), `business.order` (bag, checkout wizard, confirmation), `business.payment` (`payment.charge`), `common.identity` (account and its orders), `business.inventory` (the stock job), smallBusiness variants |
+| Tide & Timber store (`tide-store`) | `business.product` (catalog grid, product page; rooms as `productCategory`), `business.order` (bag, checkout wizard, confirmation), `common.identity` (account and its orders), `business.inventory` (the stock job), smallBusiness variants |
 | Tide & Timber admin (`tide-admin`) | `business.order` (orders by status), `business.product` and `business.inventory` (edit name, price, stock, room), a dashboard from `order` computes |
 | Northwind Ops | `business.order` (pending → paid → packed → shipped → delivered / cancelled), `business.customerRelationship` (customers and tiers), `business.product`, `business.shipment` (fulfilment, deliveries, map), `business.inventory` (warehouse floor plan), `business.support`, `common.document` (help), `universal.status` (archive), `common.identity.preference` (settings) |
 | Lumen desktop | `common.document` and `universal.hierarchy` (files and folders), `personal.journal` (notes), `common.media` (paint as pixel blocks, the viewer) |
