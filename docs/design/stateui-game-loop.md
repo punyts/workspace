@@ -51,7 +51,12 @@ rest, and which bodies met.
     axis is a sphere of its radius times its scale, and meets a box where its surface reaches the box's nearest point.
   - `onContact`: what the body does when it meets a solid or its `bounds`: `stop` (default; its velocity toward what
     it met becomes zero), `bounce` (that velocity turns), or `pass` (it keeps going through solids, and the contact is
-    still told; its `bounds` stop it as they stop any body).
+    still told; its `bounds` stop it as they stop any body). Every body goes through a solid that passes (a trigger:
+    treasure, a gate), and that contact is told too.
+  - `jump`: `{ key, speed }` (speed default 8): while the key is held, or was tapped since the last step, a body that
+    `falls` and stands on something (a solid's top, its bounds' `floor`) takes `speed` up.
+  - `duck`: `{ key, height }` (height default 0.5): while the key is held the box's height is that share, its bottom
+    kept; the body stands again when the key is up and no solid that does not pass is over it.
   - `faces`: true to turn about y toward the horizontal velocity it moves at, held keys included; the loop draws that
     turn each frame and writes `rotation` when it saves the body. A model faces +z unturned.
 - The tree the loop draws holds each body's velocity with its held keys, so a `model` plays its `moveAnimation` while
@@ -59,7 +64,13 @@ rest, and which bodies met.
   (`stateui-3d/src/clips.ts`). A key coming up draws the bodies once more.
 - Solids collide with the solids of the same parent (a `group3d`'s children with each other), in the parent's space.
 - The drag's `bounds` (`{ x, z, width, depth }`, the range of the position) holds a moving body too: reaching a side is
-  a contact with `with: "bounds"` and `side` one of `left`, `right`, `back`, `front`.
+  a contact with `with: "bounds"` and `side` one of `left`, `right`, `back`, `front`. `floor` is the lowest a 3D
+  body's bottom goes; a body on it stands, and meeting it raises no contact.
+- The game holds a model at the centre of its box: the reader adds the box centre's height above the model's origin
+  (`lift`) to its position, and writes and shows the standing position (the origin, a ducked body as if standing).
+- The tree the loop draws gives a body `stance`: `air` while it is off the ground after a jump or a fall, `duck`
+  while it ducks. A model plays `jumpAnimation` in the air and `duckAnimation` ducking (`duckMoveAnimation` while it
+  moves ducked). `stance` is never written to state.
 - A body with no `velocity`, no held `control` and no `falls` does not move: walls, floors and targets are `solid`
   bodies that stand still.
 - A body moves one axis at a time in sub-steps no longer than its smallest half size (at most 32), so a fast body
@@ -97,11 +108,12 @@ rest, and which bodies met.
 - A write to a body's `velocity` while it runs replaces its speed (a serve, a jump: `set` `velocity` to `[0, 6, 0]`
   on `key` Space). A write to its `position` moves it there. The loop keeps the value it last wrote or read for each
   body; a state value that differs from it is logic's, and the game takes it up. These are ordinary writes, so rules
-  and machines need nothing new.
+  and machines need nothing new. Logic that ends the game (`play.running` false) in the same run as such a write keeps
+  it: the loop reads the bodies once more before it writes where they stopped (a cage moved over the player stays).
 - Timed events (spawning, a countdown) stay with `after`, whose repeating transition is the slow tick.
 
 ### Keys
-- The keys a running game's `control` names are taken as `keys` are: the scene box is focusable, names them in
+- The keys a running game's `control`, `jump` and `duck` name are taken as `keys` are: the scene box is focusable, names them in
   `aria-keyshortcuts`, and stops them on the way down. They are held while down and let go on release or when focus
   leaves the scene. They raise `key` only when `keys` lists them too.
 - When the game starts with such keys, the scene box takes focus, unless focus is in a text field. While it runs, those
@@ -181,7 +193,12 @@ rest, and which bodies met.
   - `src/shared/scene3d/repeat.ts`: copies with a `body` (`bodyCopy`), their record targets, `stuck`,
     `Repeat3dFeeder.writesNowhere`; `velocity` and `body` in `INSTANCE_PROPERTIES`.
   - `stateui-game/src/loop.ts`: `SceneLoop`, with facing (`faced`, `drawAtRest`); `reader.ts`'s `BodyShape.facing`.
-  - `stateui-3d/src/clips.ts`: `moveAnimation` and the blend (`CLIP_BLEND_SECONDS`). Tests: `stateui-game/src/loop.test.ts`,
+  - `stateui-3d/src/clips.ts`: `moveAnimation`, the stance clips and the blend (`CLIP_BLEND_SECONDS`);
+    `scene3d.ts`'s `boundsOf` gives the object's origin (`at`), from which the controller's `measure` gives `lift`.
+  - `stateui-game/src/world.ts`: `jump`, `duck` (`pose`, `standing`, `stanceOf`), `floor`, solids that pass;
+    `loop.ts`: tapped keys, `bodyKeys`, `stance` in `shown()`, the read before a stop. Tests: `world.test.ts` (jump
+    from the floor, duck under a solid, passing solids), `loop.test.ts` (the duck key, a tapped jump, a move logic
+    makes as it ends the game), `reader.test.ts` (lift). Tests: `stateui-game/src/loop.test.ts`,
     `stateui-3d/src/clips.test.ts`.
   - `src/shared/shape/interaction3d.json`: `velocity`, `body`, the event `contact`; `src/shared/scene3d/tree.ts` lists
     them in `SHARED_PROPERTIES`.

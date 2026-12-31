@@ -35,7 +35,7 @@ not needed.
   on the chain moves there, and the FBX copy keeps only meshes, skin bones, colliders and their parents. The root's
   position is dropped, and its rotation and scale are kept.
 - **Clips.** With `--clips <Base Locomotion package>`, each skinned character gets Synty's in-place POLYGON `Idle`,
-  `Walk` and `Run` (masculine, or feminine when its path says so), retargeted from the package's skeleton: each shared
+  `Walk`, `Run`, `Jump`, `Crouch` and `CrouchWalk` (masculine, or feminine when its path says so), retargeted from the package's skeleton: each shared
   bone (by name) turns in the world as the source bone turns from the package's T-pose, laid on the character's bind
   T-pose, sampled at 30 fps; the hips move as the source hips do, scaled by the hips' heights.
 - **Materials.** A `.mat` gives its base, normal and emission maps and its colour, alpha clip, transparency, culling,

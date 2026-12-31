@@ -23,8 +23,8 @@ Usage: node bin/unity-glb/cli.mjs <package.unitypackage> <out-dir> [options]
   --limit <n>        at most n prefabs
   --embed            embed textures in each GLB instead of naming shared texture assets
   --no-animations    leave out the clips of skinned FBX files
-  --clips <package>  Synty's Base Locomotion package: each skinned character gets its POLYGON Idle, Walk and
-                     Run clips (in place), fitted to its bones by name
+  --clips <package>  Synty's Base Locomotion package: each skinned character gets its POLYGON Idle, Walk,
+                     Run, Jump, Crouch and CrouchWalk clips (in place), fitted to its bones by name
   --no-sources       do not copy the package's files as source assets
 
 Writes <out-dir>/models/**.glb (one per prefab and per FBX no prefab uses), textures/**.png|jpg (every image of the

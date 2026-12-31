@@ -10,7 +10,10 @@ import { readUnityPackage } from './unityPackage.mjs';
 const LOCOMOTION = [
     { name: 'Idle', path: /\/Polygon\/(Masculine|Feminine)\/Idle\/A_Idle_Standing_(Masc|Femn)\.fbx$/i },
     { name: 'Walk', path: /\/Polygon\/(Masculine|Feminine)\/Locomotion\/Walk\/A_Walk_F_(Masc|Femn)\.fbx$/i },
-    { name: 'Run', path: /\/Polygon\/(Masculine|Feminine)\/Locomotion\/Run\/A_Run_F_(Masc|Femn)\.fbx$/i }
+    { name: 'Run', path: /\/Polygon\/(Masculine|Feminine)\/Locomotion\/Run\/A_Run_F_(Masc|Femn)\.fbx$/i },
+    { name: 'Jump', path: /\/Polygon\/(Masculine|Feminine)\/InAir\/A_Jump_Walking_(Masc|Femn)\.fbx$/i },
+    { name: 'Crouch', path: /\/Polygon\/(Masculine|Feminine)\/Idle\/A_Idle_Crouching_(Masc|Femn)\.fbx$/i },
+    { name: 'CrouchWalk', path: /\/Polygon\/(Masculine|Feminine)\/Locomotion\/Shuffle\/A_Shuffle_Crouching_F_(Masc|Femn)\.fbx$/i }
 ];
 
 /** The package's T-pose of its own skeleton: the pose its clips are measured from */
