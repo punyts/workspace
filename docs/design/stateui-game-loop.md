@@ -110,6 +110,8 @@ rest, and which bodies met.
   body; a state value that differs from it is logic's, and the game takes it up. These are ordinary writes, so rules
   and machines need nothing new. Logic that ends the game (`play.running` false) in the same run as such a write keeps
   it: the loop reads the bodies once more before it writes where they stopped (a cage moved over the player stays).
+  Such a rule runs in the browser (`runs: "client"`): a server rule answers after the game has moved on, and the stop
+  then writes over its moves.
 - Timed events (spawning, a countdown) stay with `after`, whose repeating transition is the slow tick.
 
 ### Keys
