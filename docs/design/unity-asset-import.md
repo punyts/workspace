@@ -52,6 +52,8 @@ not needed.
 - A GLB names its textures by uri and the textures are files beside it (`--embed` puts them in the GLB instead), so
   a shared atlas is stored once; the page hands a model its texture assets.
 - Nothing of the package is dropped: every file is also written as it is under `sources/`.
+- Names are unique with case ignored, as the part store ignores it. A model of a shared pack (Synty's `generic`, in
+  most packages) names no package, in its summary or as its `source`, so every package converts it alike.
 - The packs are licensed for the owner's use. The output is kept out of git.
 
 ## As built

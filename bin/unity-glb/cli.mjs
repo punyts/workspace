@@ -168,11 +168,15 @@ for (const item of built) {
         totalBytes += glb.length;
         const title = titleOf(base);
         const taxonomy = taxonomyOf(entry.path);
+        // a model of a shared pack (Synty's generic characters) comes in many packages: it names none of them, so every
+        // package converts it alike and the load leaves the one already stored
+        const owner = packOf(entry.path, pack);
+        const shared = owner !== pack;
         models.push({
             name: nameOf(entry.path, camelStep(titleOf(base))),
             file,
             title,
-            summary: `${title}, from Synty's ${packTitle}`,
+            summary: shared ? `${title}, from Synty's shared ${packWords(owner)} assets` : `${title}, from Synty's ${packTitle}`,
             taxonomy,
             tags: tagsOf(title, taxonomy, packOf(entry.path, pack)),
             pack: packOf(entry.path, pack),
@@ -181,7 +185,7 @@ for (const item of built) {
             ...(size !== undefined && { bounds: size }),
             ...(clips.length > 0 && { clips: clips.map((clip) => clip.name) }),
             ...(colliders.length > 0 && { colliders }),
-            source,
+            ...(!shared && { source }),
             path: entry.path,
             bytes: glb.length,
             notes
