@@ -168,7 +168,8 @@ export class PrefabConverter {
                     mesh: classId === SKINNED_MESH_RENDERER ? parseRef(field(body, 'm_Mesh')) : undefined,
                     materials: refList(body, 'm_Materials')
                 });
-            } else if (classId === PREFAB_INSTANCE) {
+            } else if (classId === PREFAB_INSTANCE && field(body, 'm_IsPrefabParent') !== '1') {
+                // A legacy prefab (before Unity 2018.3) heads its own file with a class 1001 Prefab that names no source
                 instances.set(fileId, {
                     parent: parseRef(field(body, 'm_TransformParent'))?.fileId,
                     source: parseRef(field(body, 'm_SourcePrefab'))?.guid,
