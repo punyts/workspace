@@ -147,11 +147,11 @@ Nothing is released, so finishing fast beats verifying each step; problems get f
   (`npx npm@10 install --package-lock-only`) or keep the last lock that built plus the new entries.
 
 ## Design docs (`docs/design/`)
-- One doc per feature: `Status:`, "Asked for on <date>:" quoting the owner's words, a short design (a page, not a
-  full Risks and Stages treatment), `## Decisions` only for the owner's real choices, and `## As built` listing
-  files and tests, written once when the work is finished. Later asks are quoted where they change it; owner decisions are
-  cited inline ("(owner, 2026-11-06)"). Milestones: Magnetic M1–M8 (M8 stages N1–N6), hosting H1–H4, Postgres P1–P7,
-  statenet S1–S6.
+- One doc per feature, a spec of what is being built: `Status:`, the parts, interfaces, rules (`## Rules and
+  Constraints`) and build order, in tables and short lists, a page or less, then `## As built` listing files and
+  tests, written once when the work is finished. No quotes of the owner, no history of what was there before, no
+  narrative or reasoning (owner, 2026-12-30). Milestones: Magnetic M1–M8 (M8 stages N1–N6), hosting H1–H4, Postgres
+  P1–P7, statenet S1–S6.
 - Write docs as the code is now, and update them with the code. Remove what describes removed code instead of marking
   it superseded; git keeps the history.
 - Workspace commits for them read "Design and record <feature>; <what else changed>".
