@@ -7,7 +7,7 @@ export const HOME_REGION = 'us-east-2';
 export const WEST_REGION = 'us-west-2';
 export const HOME_STACK = 'magnetic';
 export const WEST_STACK = 'magnetic-west';
-export const env = { ...process.env, AWS_PROFILE: process.env.AWS_PROFILE ?? 'magnetic', AWS_REGION: HOME_REGION, MSYS_NO_PATHCONV: '1' };
+export const env = { ...process.env, AWS_PROFILE: process.env.AWS_PROFILE ?? 'magnetic', AWS_REGION: HOME_REGION, MSYS_NO_PATHCONV: '1', PYTHONUTF8: '1' };
 
 /** Runs a command and answers its output; its errors go to the console */
 export function run(command, args, options = {}) {

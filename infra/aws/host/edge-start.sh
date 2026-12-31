@@ -16,6 +16,10 @@ write_env
 
 INSTANCE_ID=$(imds instance-id)
 ADDRESS=$(imds local-ipv4)
+# The seeds are installed by the home region's edges, which the deploy refreshes first: an edge far from the database
+# would take most of an hour offering every seed release to it, one round trip each
+SEEDS=on
+[ "$REGION" = "$HOME_REGION" ] || SEEDS=off
 cat > /etc/magnetic/edge.env <<EOF
 EDGE_HOST=0.0.0.0
 EDGE_PORT=4300
@@ -27,6 +31,7 @@ EDGE_MESH_PORT=4310
 EDGE_MESH_HOST=0.0.0.0
 EDGE_MESH_URL=ws://$ADDRESS:4310
 EDGE_RELAYS=ws://127.0.0.1:4320
+EDGE_SEEDS=$SEEDS
 NODE_OPTIONS=--max-old-space-size=2560
 EOF
 # The relay beside the edge: on loopback, linked up to the core's relay

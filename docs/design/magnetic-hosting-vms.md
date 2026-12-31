@@ -43,6 +43,8 @@ host of [magnetic-hosting.md](magnetic-hosting.md).
 - The launch template's user data writes `/etc/magnetic/host.env`, downloads the release `/magnetic/release` names and
   runs `edge-start.sh`: host setup, Chromium's libraries, the env files, the relay certificate (`relay-<region>-<id>`,
   loopback), then the units. Node id `edge-<region>-<instance id>`, group `magnetic`.
+- Only us-east-2 edges install the seed owners' seeds at start; other regions' edges run with `EDGE_SEEDS=off` and
+  read what those installed. A deploy refreshes us-east-2 first.
 - An edge stop releases its leases; the deregistration delay (30 s) covers requests in flight.
 - Target tracking on 60% CPU between `EdgeCapacity` and `EdgeMaxSize`.
 
@@ -94,6 +96,7 @@ server-lane logic.
 - One aggregate: the core is its only machine, and two aggregates never run against one database (hence the cutover's
   downtime).
 - Every edge of both regions has the same `EDGE_SECRET_KEY` and the group `magnetic`.
+- Only edges in the database's region install seeds; a region is refreshed only after the one before it is healthy.
 - Secrets reach machines only through env files (0600 root) that systemd reads; never on a command line or in a log.
 - Stage 2: a user process is authority only for the owner its certificate names, has no network, secrets or database
   credentials, and stops only once its changes are persisted. One user is on one edge at a time.
