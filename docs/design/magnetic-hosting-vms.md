@@ -14,10 +14,14 @@ processes send state updates to the local relay and the local relay sends state 
 It also listens for state that the local client processes are listening to and will relay those to the client
 process."
 
+On 2026-12-30: "We need to put the edges behind autoscaling load balancers. One for each AZ. Right now the scale is
+just 1 vm for each."
+
 ## The shape
 ```
-             front door (ALB or DNS failover, below): magnetic.ai-minion.com, run.ai-minion.com
-                       |                                        |
+        ALB across us-east-2a and 2b (ACM certificate): magnetic.ai-minion.com, run.ai-minion.com
+           |  target group edges-2a                       |  target group edges-2b
+  Auto Scaling group edges-2a (1 for now)         Auto Scaling group edges-2b (1 for now)
   edge VM, us-east-2a                             edge VM, us-east-2b
    ├─ edge process    HTTP, sockets, sign-in,      the same
    │                  secrets, agent, effects
@@ -29,9 +33,10 @@ process."
                   core VM (RDS's AZ): relay + aggregate ── RDS Postgres
 ```
 
-- **Two edge VMs**, Ubuntu 24.04, one per AZ. A person with several devices is on one edge, as now. Each edge is
-  sized to carry every user alone, since the other edge takes its users when it goes (the instance leases already do
-  the handoff).
+- **An Auto Scaling group of edge VMs per AZ**, Ubuntu 24.04, one instance in each for now, behind one load
+  balancer (below). A person with several devices is on one edge, as now. While each group has one instance, each
+  edge is sized to carry every user alone, since the other edge takes its users when it goes (the instance leases
+  already do the handoff).
 - **One core VM** in RDS's AZ: a relay that both edge relays are linked under, and the aggregate, which writes to the
   database. The edge relays are its children, as relays under relays already work
   ([statenet-relay-chains.md](statenet-relay-chains.md)).
@@ -50,6 +55,27 @@ yet; the estimate is 50-100 MB (Node and the logic engine).
 
 Without Docker an edge keeps the OS, Node, Chromium, a few releases and logs; the 30 GB disk of today filled with
 images, which no longer apply.
+
+## The load balancer and the scaling groups
+- **One ALB, one scaling group per AZ.** An ALB cannot sit in one AZ (it needs subnets in two), so "a load balancer
+  for each AZ" is one ALB across both AZs with a target group per AZ, each fed by that AZ's Auto Scaling group. The
+  group per AZ keeps the placement explicit and lets each AZ scale and be replaced on its own.
+- **TLS ends at the ALB**, with an ACM certificate for both names; host rules send both origins to the edges. Caddy
+  and the Elastic IP go. The `A` records become aliases to the ALB. The idle timeout is raised above the sockets'
+  heartbeat interval, so a quiet socket is not cut.
+- **Reaching the user's edge.** A device that lands on any edge works: the edge tunnels the view to the edge that
+  holds the user, as views are tunnelled today. To save that hop, the user's edge sets a `magnetic_edge` cookie
+  naming its AZ, and an ALB rule on that cookie sends the request to that AZ's target group; without the cookie the
+  default action weights the two target groups evenly. Within a target group of more than one instance, target
+  stickiness keeps a device on one instance and the tunnel covers the rest.
+- **An edge instance is replaceable.** It boots from a launch template: user data installs the release named in a
+  parameter, gets its relay certificate (its endpoint is its private address), registers, and only then passes the
+  health check. Nothing on it outlives it except what the statenet holds.
+- **Leaving drains first.** A termination lifecycle hook holds an instance while the edge hands its users to other
+  edges (their processes stop once persisted and start on the new edge), then completes the hook. The target group's
+  deregistration delay covers the requests in flight.
+- **Scaling signal:** the edges' user count and the users' slice memory, published as CloudWatch metrics. CPU says
+  little here. Each group stays at one instance until the owner raises it.
 
 ## A process per user
 The edge starts a process for each user it serves. The process is that user's owner node: it holds the authority
@@ -110,13 +136,13 @@ owner node to the edge: the edge picks the edge for a user, claims their namespa
 certificate. The process gets its grants, owner keys and directory from its relay.
 
 ## What changes elsewhere
-- **The front door.** Caddy on one host no longer covers two VMs; see the open decisions.
 - **Sign-in state leaves memory.** A pending sign-in (`OidcSignIn.pending`) is kept by the server that began it, which
   is why the pages' origin is sticky. It moves to Postgres or a signed cookie, and the stickiness goes.
 - **Mesh ports cross the network.** The relays listen on private addresses over TLS with their certificates; the
   security groups open the mesh port between the three VMs only.
-- **The deploy.** `infra/aws/deploy.mjs` ships a release to three hosts: the core VM first, then one edge at a time,
-  each draining its users to the other.
+- **The deploy.** `infra/aws/deploy.mjs` builds the release, updates the core VM in place, then sets the release
+  parameter and starts an instance refresh of one scaling group at a time, launching the new instance before the old
+  one drains (maximum healthy 200%), so an AZ never goes to zero.
 
 ## What has to be built
 1. A Unix-socket transport for mesh links.
@@ -124,7 +150,10 @@ certificate. The process gets its grants, owner keys and directory from its rela
 3. An owner node with no database: claim by the edge, loads, grants and directory through the relay.
 4. The edge starting, waking and stopping user processes as systemd units, and the lifetime rules above.
 5. The effect channel from a user process to its edge.
-6. Sign-in state out of memory; the CloudFormation stack for three VMs and the front door; the deploy to three hosts.
+6. Sign-in state out of memory.
+7. The CloudFormation stack: the ALB, its target groups and listener rules, a launch template and a scaling group per
+   AZ, the core VM, the security groups; the edge's boot from a release parameter; the termination hook and draining;
+   the `magnetic_edge` cookie; the scaling metrics; the deploy by instance refresh.
 
 The relay tree, routing between relays, and persistence up the tree are built.
 
@@ -136,7 +165,9 @@ The relay tree, routing between relays, and persistence up the tree are built.
 - One user is on one edge at a time, all their devices included.
 - A user process stops only once every change it made is persisted.
 - The users' slice has a memory limit below the VM's, so users cannot starve the edge or its relay.
-- Each edge is sized to carry all users alone.
+- Each AZ's edges together carry all users alone.
+- An edge instance holds nothing the statenet or its release does not; any one can be replaced.
+- An edge leaves the load balancer only after its users are handed to other edges.
 
 ## Decisions
 - Two edge VMs in separate AZs, and a third VM for the relay and aggregate, each only as large as needed (owner,
@@ -144,13 +175,17 @@ The relay tree, routing between relays, and persistence up the tree are built.
 - Each edge runs a relay; the third VM is the relay the edge relays are under, with the aggregate (owner, 2026-12-29).
 - A sandboxed process per connected user, kept open while the user has logic driven by changes from the network
   (owner, 2026-12-29).
+- The edges are behind a load balancer, with an Auto Scaling group per AZ, one instance each for now (owner,
+  2026-12-30).
 
 ## Open
 - **What runs in the user process:** all server-lane logic of the user's instances (this design), or only custom
   code.
-- **The front door:** an ALB (about $18 a month; ACM certificates, health checks, WebSockets, cross-AZ failover), or
-  Route 53 health checks over two Elastic IPs with Caddy on each edge (cheaper; failover waits on DNS, and both hosts
-  need the certificate, through DNS-01 or shared storage).
+- **Relay certificates at boot.** A replaced edge needs its certificate without a person. Either the core VM issues
+  it on a request signed by the instance's role, or the edge reads the authority's key from Secrets Manager; the
+  first keeps the key off the edges.
+- **The core VM's recovery:** a scaling group of one in its AZ (replaced on failure, with a fixed private address
+  for the edge relays), or EC2 auto recovery on a plain instance.
 - **RDS Multi-AZ** (about $13 a month more). Without it, two AZs of edges still go down with the database's AZ.
 - **The core VM is a single point of failure.** While it is down nothing persists (changes wait in the owner
   processes), and a new user process cannot start, since its first load has no way up. A second aggregate is the
