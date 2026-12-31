@@ -104,7 +104,7 @@ state."), so the `ownWorkspaces` policy is gone too.
   in ten minutes per server); org apps the person edits or manages on Your apps, with the org's
   name in the note; `GET /edit/<id>/share` answers `org`, `POST /edit/<id>/share/org` sets org public; the pages
   workspace is the company org's.
-- `statenet/src/edge/mail/Mailer.ts`: `signInLink`. The editor's Share sheet has the org public switch (`orgOpen`,
+- `statenet/src/edge/hardip/mail/serverMail.ts`: `signInLink`. The editor's Share sheet has the org public switch (`orgOpen`,
   `src/editor/EditorApp.ts`, `src/http/shell.ts`).
 
 ## Tests

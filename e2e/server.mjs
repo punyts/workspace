@@ -13,7 +13,8 @@ import { createTestDatabase } from '@punyts/statenet-pg/testing';
 import { generateKeyPair, startRelayNode } from '@punyts/statenet';
 import { ALL_MIGRATIONS } from '@punyts/statenet-server';
 import { editAccount, roleDatabases, startTestEdge, TEST_SYSTEM_SEED } from '@punyts/statenet-server/testing';
-import { memoryMailer, SecretBox, set, stripeSignatureOf, textKey } from '@punyts/statenet/edge';
+import { SecretBox, ServerMail, set, stripeSignatureOf, textKey } from '@punyts/statenet/edge';
+import { memoryDelivery } from '@punyts/stateui-app/core';
 import { startMockOidcProvider } from '@punyts/statenet/edge/testing';
 import { magneticAgent } from '@punyts/magnetic-agent';
 import { MockAgentModel } from '@punyts/magnetic-agent/testing';
@@ -56,8 +57,20 @@ const aggregate = await startStatenetAggregate({
 const relayKeys = generateKeyPair();
 const relayCertificate = await authority.issue('relay-1', 'relay', relayKeys.publicKey);
 const relay = await startRelayNode({ nodeId: 'relay-1', keys: relayKeys, certificate: relayCertificate.certificate, authorityPublicKey: relayCertificate.authorityPublicKey, parents: [aggregate.url], host: '127.0.0.1', meshPort: 0 });
-// Invites are "emailed" into memory; GET /mail on the control port lists them
-const mailer = memoryMailer();
+/** The server's mail into a memory delivery, keeping the invites and feedback it was given for GET /mail and /feedback-mail on the control port */
+class RecordingMail extends ServerMail {
+    sent = [];
+    feedbackSent = [];
+    invite(mail) {
+        this.sent.push(mail);
+        return super.invite(mail);
+    }
+    feedback(mail) {
+        this.feedbackSent.push(mail);
+        return super.feedback(mail);
+    }
+}
+const mailer = new RecordingMail({ delivery: memoryDelivery(), from: 'noreply@magnetic.test', service: 'Magnetic' });
 // started as startPgEdge starts it, keeping its records for the controls below
 const magnetic = await startTestEdge({
     systemSeed: TEST_SYSTEM_SEED,

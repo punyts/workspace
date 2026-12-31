@@ -362,8 +362,8 @@ N6 is the largest: about as much work as N2 to N5 together.
   - `Orgs.pendingFor` lists a person's open, current invites to orgs they are not in.
   - `acceptInvite` and `decline` act by invite id, only for the person whose verified email the invite names.
   - A declined invite's link stops working.
-- **Email:** a `Mailer` port (`statenet/src/edge/mail/Mailer.ts`).
-  - `sesMailer` sends through SES v2 with the machine's credentials; `memoryMailer` is for tests.
+- **Email:** `ServerMail` over the mail primitive's `MailDelivery` (`statenet/src/edge/hardip/mail/serverMail.ts`).
+  - `sesDelivery` sends through SES v2 with the machine's credentials; `memoryDelivery` is for tests.
   - `EDGE_MAIL_FROM` turns it on.
   - A failed send is reported and the link shown, so the sandbox, or a missing permission, breaks nothing.
   - The SDK came in through the image's own npm 10, run in a container with `--package-lock-only` (362 lines added,

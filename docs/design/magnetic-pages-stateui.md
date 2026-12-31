@@ -92,7 +92,7 @@ host pages use. They are the frame StateUI runs in, not pages of their own.
 - The board's state on its nodes: stateui-mcp `screens.mjs` (`own:` on the canvas and the board, no `data`), statenet
   `ownMaps.ts` and `screens.ts` (every write through `ownWrites`); stateui-mcp `systemSeed.test.ts`, magnetic
   `ScreensPage.test.ts`.
-- The emails' languages: statenet `src/edge/mail/mailTexts.ts` and `Mailer.ts` (`language` on `InviteMail` and
+- The emails' languages: statenet `src/edge/hardip/mail/mailTexts.ts` and `serverMail.ts` (`language` on `InviteMail` and
   `SignInMail`, `role` the role's name), `orgRoutes.ts` (`mailInvite` takes the inviter's language) and `startEdge.ts`;
   magnetic `mail.test.ts`.
 

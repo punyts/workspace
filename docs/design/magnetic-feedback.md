@@ -26,7 +26,7 @@ feature requests."
 ## As built
 - `statenet-pg/src/edge/feedback/Feedback.ts`: the store; `feedback` in `magnetic/migrations/0001_baseline.sql`.
 - `magnetic/src/server/startMagnetic.ts`: `POST /edit/<app>/feedback`.
-- `statenet/src/edge/mail/Mailer.ts`: `feedback()` and `feedbackMessage()`.
+- `statenet/src/edge/hardip/mail/serverMail.ts`: `feedback()` and `feedbackMessage()`.
 - `magnetic/src/editor/EditorApp.ts`: the `bug` icon, the button in the top right corner and `feedbackSheet`;
   `src/http/shell.ts` sends it; `src/http/text.ts` has its words in four languages.
 - `magnetic/src/cli.ts`: `magnetic feedback`.

@@ -26,7 +26,7 @@ Before this work (2026-12-29); As built below says what changed.
 | Data | `query` (filter, sort, window), `save-data`, `delete-data`, `pull-data`, lookup tables, `sum`/`count`/`min`/`max` functions, search over embeddings (`similar`) | `stateui-app`, `stateui-pg` |
 | Files | Uploads to S3, CSV, Markdown and JSON import, Word and Excel export | `statenet/src/media/`, `stateui-folio` |
 | Identity and rights | LinkedIn, mail link, org OIDC and SAML, SCIM, org roles, rights down to a field of a record, approval requests | `statenet/src/edge/auth/`, `edge/scim/`, [statenet-record-field-rights.md](statenet-record-field-rights.md) |
-| Mail | `Mailer` port (SES): invites, sign-in links and feedback only | `statenet/src/edge/mail/Mailer.ts` |
+| Mail | `ServerMail` over `MailDelivery` (SES): invites, sign-in links, feedback and notices | `statenet/src/edge/hardip/mail/serverMail.ts` |
 | Inbound | Stripe's billing webhook only | `statenet/src/edge/server/billingRoutes.ts` |
 | History | `@history`, the undo history of document writes, the audit log of org and admin events | [instance-layers-and-history.md](instance-layers-and-history.md) |
 
@@ -99,7 +99,7 @@ An app can search by meaning but cannot ask a model to classify, extract, summar
 
 - A server effect `$.functions.host.ask`: a named prompt part, the input, and a model of the answer. The answer is
   JSON checked against that model before it is written.
-- Behind a port in statenet (`EdgeModel`), with its adapter in statenet-server, so statenet does not depend on
+- Behind a port in statenet (`EdgeModelProvider`), with its adapter in statenet-server, so statenet does not depend on
   magnetic-agent.
 - Charged to the owner's agent budget, with a per-app rate limit. Prompts and answers are never logged.
 
@@ -217,7 +217,7 @@ Built on 2026-12-29 in several sessions, one per gap, then reviewed and fixed to
   them). Tests: stateui-app `notice.test.ts`; statenet `EdgeNotices.test.ts`, `webPush.test.ts`; statenet-pg
   `PgNoticeStore.test.ts`; statenet-server `notices.test.ts`.
 - **G6.** Prompt parts (`PromptPart`, `readPrompt`, `answerSchema`), `ui_prompt_write`, and the `ask` and `pdf`
-  effects behind `EdgeModel`, with `ClaudeAskModel` and a Chromium printer in statenet-server. Tests: stateui-app
+  effects behind `EdgeModelProvider`, with `ClaudeAskModel` and a Chromium printer in statenet-server. Tests: stateui-app
   `prompt.test.ts`; statenet-server `imagePdf.test.ts`.
 - **G7.** The Stripe template record and `business.payment.onlinePayment` with its logic, whose state only moves
   forward (pending, then paid or failed, then refunded). Tide & Timber is paid on delivery. Tests: statenet-server
