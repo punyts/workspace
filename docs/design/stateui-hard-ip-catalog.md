@@ -1,6 +1,6 @@
 # StateUI hard IP catalog
 
-Status: design, not built.
+Status: built for the browser and the edge; device adapters not built.
 
 Hard IP is the closed set of primitives a node gives a StateUI program. Each primitive is a portable core plus a runtime
 adapter. Every node kind (browser, edge, device) supplies the adapters for the whole catalog, natively or as a relay to
@@ -17,7 +17,7 @@ the edge. Programs call a primitive by its path (`$.functions.host.<name>`) the 
 | `mail` | building, reading, address checks | `MailDelivery.send(message)` | delivery service | none (server lane) | relay |
 | `model` | prompt parts, answer schema | `ModelProvider.ask(prompt) → answer` | provider | none (server lane) | relay |
 | `render` | page, size, options | `Printer.pdf(page) → bytes` | Chromium | none (server lane) | relay |
-| `media` | expiring links, body limits, content types | `ObjectStore` | bucket or folder | none (server lane) | relay |
+| `media` | expiring links, body limits, content types | `MediaStore` | bucket or folder | none (server lane) | relay |
 
 An adapter that calls an HTTP service (the model provider, mail over an API, Web Push) is built on `http`. Everything
 else (connections, templates, notices, payments, billing, the agent) is built on the primitives. Pure computation
@@ -72,3 +72,31 @@ else (connections, templates, notices, payments, billing, the agent) is built on
 - `direct` per endpoint or per connection.
 - Browser `crypto` with a key the person holds, or always relayed.
 - Relaying `mail`, `model`, `render` and `media` needs the same binding to the app's client-lane logic first.
+
+## As built
+
+| Primitive | Core (stateui-app `src/core/hardip/`) | Browser (stateui-app `src/dom/hardip/`) | Edge (statenet `src/edge/hardip/`, unless named) |
+|---|---|---|---|
+| `http` | `http/`: `address.ts`, `request.ts`, `send.ts`, `answer.ts`, `mapping.ts`, `feed.ts`, `hook.ts`, `reply.ts`, `direct.ts`, `types.ts` (`HttpTransport`, `HttpListener`, `CallRefused`) | `http/browserHttp.ts`, `http/fetchTransport.ts`, `relay.ts` (`relayPrimitive`, `relayRequests`) | `http/transport.ts` (`pinnedTransport`), `http/fetch.ts` (`transportFetch`), `http/sdkHandler.ts` (`transportHandler` for SES and S3), `http/listener.ts`, `relay.ts` (`HardIpRelay`, `boundHttp`); statenet `src/edge/connections/direct.ts` |
+| `timer` | `timer/`: `clock.ts`, `due.ts`, `cron.ts`, `jobs.ts` (`TimerJob`, `JobStore`), `jobRunner.ts`, `memoryJobStore.ts`, `memoryTimers.ts` | `timer/browserClock.ts` | `timer/edgeClock.ts`, `timer/edgeJobs.ts`; statenet-pg `src/edge/jobs/PgJobStore.ts` |
+| `crypto` | `crypto/`: `crypto.ts` (`createCrypto`), `signatures.ts` (`requestPasses`), `vapid.ts`, `encoding.ts`, `hostFunctions.ts` | `crypto/webCrypto.ts` (`browserCrypto`), `hostFunctions.ts` | `crypto/index.ts` (`edgeCrypto`) |
+| `mail` | `mail/`: `message.ts`, `address.ts`, `delivery.ts` (`MailDelivery`) | none | `mail/serverMail.ts`, `mail/sesDelivery.ts`, `mail/mailTexts.ts` |
+| `model` | `model/`: `prompt.ts`, `provider.ts` (`ModelProvider`) | none | `model/askEffect.ts`; magnetic-agent's Claude client sends through `transportFetch` |
+| `render` | `render/`: `page.ts`, `printer.ts` (`Printer`) | none | `render/pdfEffect.ts`; statenet-server `src/print/chromiumPrinter.ts` |
+| `media` | `media/`: `links.ts`, `store.ts` (`MediaStore`) | none | `media/mediaLinks.ts` |
+
+The page hands the browser's primitives the app id and its workspace's direct endpoints in the load message's
+`hardIp` (statenet `src/stateui/browser/host.ts`, stateui-app `src/runtime/validate.ts`). Refusal codes are in
+stateui-app `src/core/errors/catalog.ts`.
+
+Tests:
+
+- Cores: `address.test.ts`, `mapping.test.ts`, `feed.test.ts`, `reply.test.ts`, `direct.test.ts`, `delivery.test.ts`,
+  `crypto.test.ts`, `jobRunner.test.ts`, `memoryTimers.test.ts`, `message.test.ts`, `prompt.test.ts`, `provider.test.ts`,
+  `page.test.ts`, `links.test.ts`, beside their files.
+- Browser: `browserHttp.test.ts`, `browserClock.test.ts`, `hostFunctions.test.ts`, `relay.test.ts`,
+  `src/dom/mount/logic.hardip.test.ts`, `src/runtime/validate.test.ts` (`hardIp`).
+- Edge: `relay.test.ts`, `sdkHandler.test.ts`, `edgeClock.test.ts`, `edgeCrypto.test.ts`, `askEffect.test.ts`,
+  `pdfEffect.test.ts`, `mediaLinks.test.ts`, `noticeMessage.test.ts`, statenet `src/edge/connections/httpEffect.test.ts`
+  (per-person relay buckets), `src/edge/billing/Stripe.test.ts`, `src/edge/auth/samlMetadata.test.ts`.
+- Over HTTP: statenet-server `src/hardipGuarantees.test.ts` (the scan) and `src/connections/appCalls.test.ts` (the relay binding).
