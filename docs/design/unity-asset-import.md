@@ -34,6 +34,10 @@ not needed.
   bone under a chain of namesakes from the bone the clips move; the skin is bound to the top of each chain, what hangs
   on the chain moves there, and the FBX copy keeps only meshes, skin bones, colliders and their parents. The root's
   position is dropped, and its rotation and scale are kept.
+- **Clips.** With `--clips <Base Locomotion package>`, each skinned character gets Synty's in-place POLYGON `Idle`,
+  `Walk` and `Run` (masculine, or feminine when its path says so), retargeted from the package's skeleton: each shared
+  bone (by name) turns in the world as the source bone turns from the package's T-pose, laid on the character's bind
+  T-pose, sampled at 30 fps; the hips move as the source hips do, scaled by the hips' heights.
 - **Materials.** A `.mat` gives its base, normal and emission maps and its colour, alpha clip, transparency, culling,
   smoothness and metalness. These are read from Synty's shader names, URP Lit, Standard and HDRP, in that order.
   Emission counts only when the material turns it on. Shader graphs and effects (wind, triplanar) do not carry over.
@@ -57,9 +61,9 @@ not needed.
   learned fallback), `colliders.mjs` (box, sphere, capsule and mesh colliders; a mesh collider's mesh from an FBX or a
   `.asset` Mesh document, chosen by file id), `catalog.mjs` (titles, names and tags from paths, the pack's short name, `factsOf`, and the
   logic engine run over `taxonomy.logic.json`, the lookup tables that give a path its taxonomy code), `materials.mjs`, `glb.mjs`, `images.mjs` (TGA decoding, PNG
-  encoding), `three.mjs` (three in Node). Root script `assets:unity`.
+  encoding), `clips.mjs` (`readLocomotion`, `fitClips`), `three.mjs` (three in Node). Root script `assets:unity`.
 - Options: `--prefix` (default `synty`), `--pack`, `--title`, `--credit`, `--filter`, `--limit`, `--embed`,
-  `--no-animations`, `--no-sources`. Output: `models/**.glb`, `textures/` (every image, TGA as PNG), `sources/`
+  `--no-animations`, `--clips`, `--no-sources`. Output: `models/**.glb`, `textures/` (every image, TGA as PNG), `sources/`
   (every file as it is) and `manifest.json` (pack, textures, models with taxonomy, tags, bounds, clips, colliders and
   textures, sources, skipped).
 - POLYGON Dark Fantasy (Unity 2022.3 edition): 1,222 models (140.9 MB), 678 with colliders, 238 textures (153.8 MB),

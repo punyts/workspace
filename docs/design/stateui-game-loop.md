@@ -49,6 +49,11 @@ rest, and which bodies met.
     axis is a sphere of its radius times its scale, and meets a box where its surface reaches the box's nearest point.
   - `onContact`: what the body does when it meets a solid or its `bounds`: `stop` (default; its velocity toward what
     it met becomes zero), `bounce` (that velocity turns), or `pass` (it keeps going, and the contact is still told).
+  - `faces`: true to turn about y toward the horizontal velocity it moves at, held keys included; the loop draws that
+    turn each frame and writes `rotation` when it saves the body. A model faces +z unturned.
+- The tree the loop draws holds each body's velocity with its held keys, so a `model` plays its `moveAnimation` while
+  its speed is above 0.05 in a running game and its `animation` at rest, blending 0.2 s between clips
+  (`stateui-3d/src/clips.ts`). A key coming up draws the bodies once more.
 - Solids collide with the solids of the same parent (a `group3d`'s children with each other), in the parent's space.
 - The drag's `bounds` (`{ x, z, width, depth }`, the range of the position) holds a moving body too: reaching a side is
   a contact with `with: "bounds"` and `side` one of `left`, `right`, `back`, `front`.
@@ -167,7 +172,9 @@ rest, and which bodies met.
     shapes), `readBody`, `readBounds`, `geometryHalf`, `turnedHalf`, `sphereRadius`, the limits and vocabularies.
   - `src/shared/scene3d/repeat.ts`: copies with a `body` (`bodyCopy`), their record targets, `stuck`,
     `Repeat3dFeeder.writesNowhere`; `velocity` and `body` in `INSTANCE_PROPERTIES`.
-  - `stateui-game/src/loop.ts`: `SceneLoop`.
+  - `stateui-game/src/loop.ts`: `SceneLoop`, with facing (`faced`, `drawAtRest`); `reader.ts`'s `BodyShape.facing`.
+  - `stateui-3d/src/clips.ts`: `moveAnimation` and the blend (`CLIP_BLEND_SECONDS`). Tests: `stateui-game/src/loop.test.ts`,
+    `stateui-3d/src/clips.test.ts`.
   - `src/shared/shape/interaction3d.json`: `velocity`, `body`, the event `contact`; `src/shared/scene3d/tree.ts` lists
     them in `SHARED_PROPERTIES`.
   - `components/composites/scene3d/scene3d.state.json`: `play`; `scene3d.controller.ts` runs the loop, takes the

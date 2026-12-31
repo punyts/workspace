@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { fitClips, readLocomotion } from './clips.mjs';
 import { camelStep, Names, packOf, packWords, tagsOf, taxonomyOf, textureTaxonomyOf, titleOf } from './catalog.mjs';
 import { writeGlb } from './glb.mjs';
 import { embeddableImage } from './images.mjs';
@@ -22,6 +23,8 @@ Usage: node bin/unity-glb/cli.mjs <package.unitypackage> <out-dir> [options]
   --limit <n>        at most n prefabs
   --embed            embed textures in each GLB instead of naming shared texture assets
   --no-animations    leave out the clips of skinned FBX files
+  --clips <package>  Synty's Base Locomotion package: each skinned character gets its POLYGON Idle, Walk and
+                     Run clips (in place), fitted to its bones by name
   --no-sources       do not copy the package's files as source assets
 
 Writes <out-dir>/models/**.glb (one per prefab and per FBX no prefab uses), textures/**.png|jpg (every image of the
@@ -39,6 +42,7 @@ const { values, positionals } = parseArgs({
         limit: { type: 'string' },
         embed: { type: 'boolean' },
         'no-animations': { type: 'boolean' },
+        clips: { type: 'string' },
         'no-sources': { type: 'boolean' },
         help: { type: 'boolean' }
     }
@@ -87,6 +91,7 @@ if (!values.embed) {
 }
 
 // Every prefab is built before any is written, so open material slots can take what the whole package teaches
+const locomotion = values.clips === undefined || values['no-animations'] ? undefined : readLocomotion(values.clips);
 const converter = new PrefabConverter(entries);
 const built = [];
 for (const entry of prefabs) {
@@ -150,6 +155,11 @@ for (const item of built) {
         const box = new THREE.Box3().setFromObject(item.root);
         const size = box.isEmpty() ? undefined : box.getSize(new THREE.Vector3()).toArray().map((value) => Math.round(value * 1000) / 1000);
         const clips = values['no-animations'] ? [] : [...new Set(item.animations)];
+        let skinned = false;
+        item.root.traverse((object) => {
+            if (object.isSkinnedMesh) skinned = true;
+        });
+        if (skinned && locomotion !== undefined) clips.push(...fitClips(item.root, entry.path, locomotion));
         const glb = await writeGlb(item.root, clips, imageOf);
         const file = `models/${under(entry.path).replace(/\.(prefab|fbx)$/i, '.glb')}`;
         mkdirSync(dirname(join(outDir, file)), { recursive: true });
