@@ -61,14 +61,14 @@ export function tagsOf(title, taxonomy, pack) {
     return [...new Set(words.filter((word) => /[a-z]/.test(word) && word.length > 1))];
 }
 
-/** Gives each wanted name once: a second wanted name gets a number */
+/** Gives each wanted name once, case ignored as the store ignores it: a second wanted name gets a number */
 export class Names {
     #taken = new Set();
 
     take(wanted) {
         let name = wanted;
-        for (let index = 2; this.#taken.has(name); index += 1) name = `${wanted}${index}`;
-        this.#taken.add(name);
+        for (let index = 2; this.#taken.has(name.toLowerCase()); index += 1) name = `${wanted}${index}`;
+        this.#taken.add(name.toLowerCase());
         return name;
     }
 }
