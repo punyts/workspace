@@ -34,7 +34,9 @@ rest, and which bodies met.
 - When `running` turns false, every body's `position` and `velocity` are written where they differ from state, so the
   state holds where the game stopped. A paused game is `running: false`; resuming starts from what state holds.
 - Reduced motion does not stop a game: motion is its content. `transition` and `animate` keep their reduced-motion
-  behaviour; a body's `transition` is not applied while the game moves it.
+  behaviour; a body's `transition` is not applied while the game moves it. A model's `moveAnimation` plays while the
+  game moves it, with reduced motion too: the player drives it. Its `animation` at rest keeps the reduced-motion
+  behaviour (the clip's first frame, still).
 
 ### Bodies
 - Every 3D node has `velocity` (units per second, default `[0, 0, 0]`) and `body`, both in the `interaction3d`
@@ -101,6 +103,11 @@ rest, and which bodies met.
 - The keys a running game's `control` names are taken as `keys` are: the scene box is focusable, names them in
   `aria-keyshortcuts`, and stops them on the way down. They are held while down and let go on release or when focus
   leaves the scene. They raise `key` only when `keys` lists them too.
+- When the game starts with such keys, the scene box takes focus, unless focus is in a text field. While it runs, those
+  keys pressed on the page itself, a button or a link (Enter and Space excepted there) are held for it too, so the keys
+  work after a press of a Start button; they are let go on release or when the window loses focus.
+- A moving body's `bounds` (`{ x, z, width, depth }`, the range of its position) keeps it in the play area: solids
+  of another parent, such as the walls of a `group3d`, do not stop it.
 
 ### Where it runs
 - The step is pure code in stateui-game (`src/world.ts`, `PlayWorld`): bodies, held keys and a time

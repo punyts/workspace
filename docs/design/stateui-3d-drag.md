@@ -12,7 +12,8 @@ or 3D dragging".
 The `interaction3d` partial, which every 3D node merges, gains:
 
 - `draggable`: `x`, `z` or `ground` (both). Only a node with `interactive: true` that is drawn is dragged, as in 2D.
-- `bounds`: `{ x, z, width, depth }` in the parent's space. The node's `position` is kept inside the rectangle.
+- `bounds`: `{ x, z, width, depth }` in the parent's space. The node's `position` is kept inside the rectangle, for a
+  drag and for a moving body in a running game (docs/design/stateui-game-loop.md).
 - `step` (default 1): what an arrow key moves the node by, ten times that with Shift.
 - `snap` (default false): a drag lands the position on a multiple of `step`, while it moves and on release.
 - The event `dragEnd` joins `press` and `hover`.
