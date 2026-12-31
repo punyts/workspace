@@ -135,12 +135,14 @@ device connection kind) stay there.
 Asked for on 2026-12-29: "Again, payments is a REST endpoint. The Stripe \"signature verifier\" I'm sure is a API call
 as well." Then: "Yes, replace them."
 
-A provider an app uses is configuration, never code: no such provider is named in statenet or statenet-server. Magnetic's own billing, sign-in and mail are the platform's and keep their code. Stripe, Gmail, JMAP,
-Twilio texts and calls, Deepgram and ElevenLabs are **connection templates**, records of the library dataset
-`universal.connection.templates` (owner 4, the library built by stateui-mcp's `library:build`) written through the MCP, with library logic modules for what an app does
-with them (a payment's states, a conversation's messages). The edge reads its templates from that dataset. The
-channel ports (`EdgeChannel`, `EdgeCall`, `EdgeTranscriber`, `EdgeSpeaker`), their adapters, the `channel` effect
-and the named verifiers are removed. What the templates need that G3 and G4 lacked are five generic primitives:
+A provider an app uses is configuration, never code: no such provider is named in statenet or statenet-server.
+Magnetic's own billing, sign-in and mail are the platform's and keep their code. Stripe, Gmail, JMAP, Twilio texts and
+calls, Deepgram and ElevenLabs are **connection templates**, records of the library dataset
+`universal.connection.templates` (owner 4, the library built by stateui-mcp's `library:build`) written through the MCP,
+with library logic modules for what an app does with them (a payment's states, a conversation's messages). The edge
+reads its templates from that dataset. The channel ports (`EdgeChannel`, `EdgeCall`, `EdgeTranscriber`, `EdgeSpeaker`),
+their adapters, the `channel` effect and the named verifiers are removed. What the templates need that G3 and G4 lacked
+are five generic primitives:
 
 - **P1. Signature schemes as data.** A hook's check names what is signed (the raw body, the URL with its sorted form
   parameters, a timestamp joined to the body), the hash (HMAC-SHA1, HMAC-SHA256), the encoding (hex, base64), the
@@ -196,20 +198,21 @@ Built on 2026-12-29 in several sessions, one per gap, then reviewed and fixed to
   only by the readers a shared binding lists, and an `add` right adds records without changing others'. Tests:
   stateui-app `blueprint.test.ts`, `model.test.ts`; statenet `AppAuthorities.test.ts`; statenet-server
   `recordRights.test.ts`, `sharing.test.ts`.
-- **G2.** `at` and `every` triggers and an uncapped server `after` are durable jobs (`JobStore` port,
-  `JobRunner`, `AppWake` raising a named event in an app's server logic, starting its instance), kept in Postgres by
-  `PgJobStore` (migration `0007_logic_job.sql`). Cron is UTC only; an `after` on a host with durable jobs is capped at 366 days, and a client-lane one keeps the 24-hour in-memory cap. A
-  due run gets its due time; a finished one-off job is removed. Tests: stateui-app `jobs.test.ts`; statenet-pg
-  `PgJobStore.test.ts`; stateui-mcp's job runner tests over AppWake, a restart included.
+- **G2.** `at` and `every` triggers and an uncapped server `after` are durable jobs (`JobStore` port, `JobRunner`,
+  `AppWake` raising a named event in an app's server logic, starting its instance), kept in Postgres by `PgJobStore`
+  (migration `0007_logic_job.sql`). Cron is UTC only; an `after` on a host with durable jobs is capped at 366 days, and
+  a client-lane one keeps the 24-hour in-memory cap. A due run gets its due time; a finished one-off job is removed.
+  Tests: stateui-app `jobs.test.ts`; statenet-pg `PgJobStore.test.ts`; stateui-mcp's job runner tests over AppWake, a
+  restart included.
 - **G3.** Hooks at `/hooks/<id>`: checked (P1), stored in `hook_delivery` (`0006_hook_delivery.sql`) and answered,
   then claimed one at a time and mapped into a record or raised as an outside event at
-  `$.raised.app.event.'<name>'`. A request sent again is kept once; floods of unsigned requests are capped. Tests:
-  statenet `hooks.test.ts`; statenet-server `connections/hooks.test.ts`.
-- **G4.** Connections gained headers (named secrets shown by name only), `map`, the four pagination kinds, form and
-  text bodies, retry on 429 and 5xx with `Retry-After`, person-scoped connections and templates
+  `$.raised.app.event.'<name>'`. A request sent again is kept once; floods of unsigned requests are capped. Test:
+  statenet-server `src/connections/hooks.test.ts`.
+- **G4.** Connections gained headers (named secrets shown by name only), `map`, the four pagination kinds, form and text
+  bodies, retry on 429 and 5xx with `Retry-After`, person-scoped connections and templates
   (`statenet/src/edge/connections/`: `httpEffect.ts`, `templates.ts`; the http core's `mapping.ts` in
-  `stateui-app/src/core/hardip/http/`; `pinnedTransport` in `statenet/src/edge/hardip/http/transport.ts`). The Connections
-  page shows them (magnetic). Tests: `mapping.test.ts`, `templates.test.ts`; statenet-server
+  `stateui-app/src/core/hardip/http/`; `pinnedTransport` in `statenet/src/edge/hardip/http/transport.ts`). The
+  Connections page shows them (magnetic). Tests: `mapping.test.ts`, `templates.test.ts`; statenet-server
   `connections/connections.test.ts`.
 - **G5.** Notices, app badges, preferences and push subscriptions (`edge/notices/`, `0008_notice.sql`), the
   `notice` and `badge` logic commands and the `push` browser effect, mail through `ServerMail` and Web Push with
@@ -217,8 +220,8 @@ Built on 2026-12-29 in several sessions, one per gap, then reviewed and fixed to
   `EDGE_VAPID_PUBLIC_KEY`, `EDGE_VAPID_PRIVATE_KEY` and `EDGE_VAPID_SUBJECT` (`statenet-server vapid-keys` makes
   them). Tests: stateui-app `notice.test.ts`; statenet `EdgeNotices.test.ts`, `webPush.test.ts`; statenet-pg
   `PgNoticeStore.test.ts`; statenet-server `notices.test.ts`.
-- **G6.** Prompt parts (`PromptPart`, `readPrompt`, `answerSchema`), `ui_prompt_write`, and the `ask` and `pdf`
-  effects behind `EdgeModelProvider`, with `ClaudeAskModel` and a Chromium printer in statenet-server. Tests: stateui-app
+- **G6.** Prompt parts (`PromptPart`, `readPrompt`, `answerSchema`), `ui_prompt_write`, and the `ask` and `pdf` effects
+  behind `EdgeModelProvider`, with `ClaudeAskModel` and a Chromium printer in statenet-server. Tests: stateui-app
   `prompt.test.ts`; statenet-server `imagePdf.test.ts`.
 - **G7.** The Stripe template record and `business.payment.onlinePayment` with its logic, whose state only moves
   forward (pending, then paid or failed, then refunded). Tide & Timber is paid on delivery. Tests: statenet-server

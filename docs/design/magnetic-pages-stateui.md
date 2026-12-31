@@ -53,7 +53,8 @@ host pages use. They are the frame StateUI runs in, not pages of their own.
 
 ## Rules and Constraints
 - No page of Magnetic is written as HTML in statenet; a new page is an app of the system seed.
-- A page's data holds no secret it does not show: a SCIM token or an invite link is shown once, on the answer that made it.
+- A page's data holds no secret it does not show: a SCIM token or an invite link is shown once, on the answer that made
+  it.
 - The routes keep every check: a page's request effect is a request like any other, from a person signed in.
 - Request effects send JSON of strings: a list (an org's models) goes as one comma-separated field.
 
@@ -84,15 +85,16 @@ host pages use. They are the frame StateUI runs in, not pages of their own.
   - A list's rows have one fixed height (`theme.recordlist.row`).
 - A page navigates only within its own origin.
 - The error page: stateui-mcp `scripts/system/error.mjs` (texts in `smallPagesTexts.mjs`), statenet
-  `src/edge/http/errorPage.ts`, the option `htmlError` of `startHttpServer` (`src/stateui/infrastructure/http/HttpServer.ts`,
-  the main origin only) and `startEdge.ts`; magnetic `sitePages.test.ts`.
+  `src/edge/http/errorPage.ts`, the option `htmlError` of `startHttpServer`
+  (`src/stateui/infrastructure/http/HttpServer.ts`, the main origin only) and `startEdge.ts`; magnetic
+  `sitePages.test.ts`.
 - The screen menu: stateui-mcp `scripts/system/editor/screens.mjs` (`menuDialog`, the hearing entries `menu*`), statenet
   `src/edge/screens/ScreensPage.ts`, `src/edge/pages/ownMaps.ts` (`magnetic-screens`) and `src/edge/http/screens.ts`
   (`openMenu`, `onMenu`); e2e `screens.spec.ts`.
 - The board's state on its nodes: stateui-mcp `screens.mjs` (`own:` on the canvas and the board, no `data`), statenet
   `ownMaps.ts` and `screens.ts` (every write through `ownWrites`); stateui-mcp `systemSeed.test.ts`, magnetic
   `ScreensPage.test.ts`.
-- The emails' languages: statenet `src/edge/hardip/mail/mailTexts.ts` and `serverMail.ts` (`language` on `InviteMail` and
-  `SignInMail`, `role` the role's name), `orgRoutes.ts` (`mailInvite` takes the inviter's language) and `startEdge.ts`;
-  magnetic `mail.test.ts`.
+- The emails' languages: statenet `src/edge/hardip/mail/mailTexts.ts` and `serverMail.ts` (`language` on `InviteMail`
+  and `SignInMail`, `role` the role's name), `orgRoutes.ts` (`mailInvite` takes the inviter's language) and
+  `startEdge.ts`; magnetic `mail.test.ts`.
 

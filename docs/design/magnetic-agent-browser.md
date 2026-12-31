@@ -6,8 +6,8 @@ Asked for on 2026-11-22, after the list of what is left ("The agent cannot see t
 do all of what you think we should do here."
 
 Before this, Magnetic's agent built apps with `ui_validate` as its only check: `ui_preview`, `ui_screenshot` and
-`ui_interact` were withheld, and the image had no Chromium. Two things kept them out (`magnetic/README.md`, "Not yet"): each workspace would start its own Chromium, and its headless page cannot sign in
-to reach the app.
+`ui_interact` were withheld, and the image had no Chromium. Two things kept them out (`magnetic/README.md`, "Not yet"):
+each workspace would start its own Chromium, and its headless page cannot sign in to reach the app.
 
 ## The design
 
@@ -46,10 +46,10 @@ no session.
 
 ### The tools come back
 
-`withheldTools(browser)` keeps `ui_call_answer` and `ui_effect_answer` (Magnetic answers calls and effects itself) and gives
-back `ui_preview`, `ui_screenshot` and `ui_interact`. The agent's instructions name the check as `ui_validate`, then
-`ui_screenshot`, then `ui_interact` for what the user will do. A `ui_screenshot` image goes to the model as an image
-block and counts against the turn's budget like any other input.
+`withheldTools(browser)` keeps `ui_call_answer` and `ui_effect_answer` (Magnetic answers calls and effects itself) and
+gives back `ui_preview`, `ui_screenshot` and `ui_interact`. The agent's instructions name the check as `ui_validate`,
+then `ui_screenshot`, then `ui_interact` for what the user will do. A `ui_screenshot` image goes to the model as an
+image block and counts against the turn's budget like any other input.
 
 When Chromium cannot start (not installed, or the sandbox refuses), the three tools answer `BrowserUnavailableError` and
 the agent falls back to `ui_validate`. Magnetic starts with `--agent-browser off` to withhold them as before.

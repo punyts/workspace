@@ -42,8 +42,8 @@ object `<workspaceId>/batch/<owner>/<id>.json`, then each namespace is put; a lo
 namespace rolls it forward. The batch object is written in every workspace folder the batch touches.
 
 The changes of each save are also written once beside it, `log/<epoch>-<from>-<to>.json`, for audit; the epoch in the
-key keeps a fenced writer from overwriting its successor's. A writer keeps the last 1,000 namespaces it read or wrote, so
-a save usually needs no read first; a reader keeps none.
+key keeps a fenced writer from overwriting its successor's. A writer keeps the last 1,000 namespaces it read or wrote,
+so a save usually needs no read first; a reader keeps none.
 
 Which folder an address is in is `statenet_namespace` (the index's address to workspace table); an address with none
 there has no record yet.
@@ -121,12 +121,12 @@ What it costs:
 - **Released part bodies are record** (owner, 2026-12-28): every release body is kept in the publisher's folder,
   `<workspaceId>/releases/<kind>/<part id>/<version>.json`, and the index keeps a searchable copy of each part's newest
   release for agents.
-- **Coordination splits by how often it changes** (the owner asked why it would change every few seconds, then "Build it that way").
-  Owner numbers, authority keys and epochs change rarely and go to S3 (`statenet/owners/`, `statenet/keys/`, the
-  epoch in each head). Only liveness changes every few seconds: the directory's heartbeats and the 10-second namespace
-  leases, which exist so a dead node's namespaces are handed over. That moves into the mesh, in memory, where the nodes
-  are already connected; the head's epoch and `If-Match` keep a node that lost a namespace from writing it. Postgres
-  then holds only the index. Built that way.
+- **Coordination splits by how often it changes** (the owner asked why it would change every few seconds, then "Build it
+  that way"). Owner numbers, authority keys and epochs change rarely and go to S3 (`statenet/owners/`, `statenet/keys/`,
+  the epoch in each head). Only liveness changes every few seconds: the directory's heartbeats and the 10-second
+  namespace leases, which exist so a dead node's namespaces are handed over. That moves into the mesh, in memory, where
+  the nodes are already connected; the head's epoch and `If-Match` keep a node that lost a namespace from writing it.
+  Postgres then holds only the index. Built that way.
 
 ## Rules and Constraints
 - S3 is the record of every namespace and file; Postgres holds only what can be rebuilt from it.
@@ -161,6 +161,7 @@ starts.
   `roles.test.ts`.
 - stateui-pg: `src/parts/PgReleasedBodies.ts`, `PgDatasetSettings` in `src/workspace/WorkspaceApps.ts`,
   `src/record/moveToRecord.ts`, `migrations/0007_releases_in_the_record.sql`; test `PgReleasedBodies.test.ts`.
-- statenet-server: `src/backend.ts`, `src/cli.ts` (`migrateAll`: the move around the migrations; the aggregate over the record), `src/options.ts`;
-  tests `src/server/statenet.test.ts`, `options.test.ts`, the route tests (`writeBehind: false`).
+- statenet-server: `src/backend.ts`, `src/cli.ts` (`migrateAll`: the move around the migrations; the aggregate over the
+  record), `src/options.ts`; tests `src/server/statenet.test.ts`, `options.test.ts`, the route tests (`writeBehind:
+  false`).
 - workspace: `e2e/server.mjs`, `infra/aws/host/common.sh` (`EDGE_RECORD_BUCKET`, `EDGE_RECORD_REGION`).

@@ -1,10 +1,10 @@
 # Media and images
 
-Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29); "Every byte is state" built (2026-12-08):
-R1 (byte values), R3 (media records) and R4 (live media) in one piece of work, R2 (photos as lossy blocks) by the
-images session; R5 (the cold tier), raster sizes at the edge and the release of refused bytes built (2026-12-09). "A record
-is the unit of media" built (2026-12-09). Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the
-files, images and media paragraph of [statenet-patterns.md](statenet-patterns.md) ("The first layer").
+Status: stages 1 (raster images) and 3 (vector images) built (2026-11-29); "Every byte is state" built (2026-12-08): R1
+(byte values), R3 (media records) and R4 (live media) in one piece of work, R2 (photos as lossy blocks) by the images
+session; R5 (the cold tier), raster sizes at the edge and the release of refused bytes built (2026-12-09). "A record is
+the unit of media" built (2026-12-09). Step 3 of [statenet-roadmap.md](statenet-roadmap.md). It works out the files,
+images and media paragraph of [statenet-patterns.md](statenet-patterns.md) ("The first layer").
 
 Asked for on 2026-11-29, when a `file` key was proposed for the first layer: "Do we need file? Isn't a file just data?"
 Then: "An image in byte arrays can be paged and diffed", and of chunked storage: "In many cases we aren't talking about
@@ -42,9 +42,9 @@ layout.
 each as one change at `pixels.r<row>.c<col>`. Undo is the block's earlier value. Two people painting different blocks
 never conflict.
 
-**Into and out of state.** A picked or dropped picture is decoded in the browser (`createImageBitmap`, then the pixels of
-an offscreen canvas) and sent as blocks; the agent edge decodes PNG and JPEG in Node. It is encoded only on the way out:
-a download or export is a PNG made in the browser.
+**Into and out of state.** A picked or dropped picture is decoded in the browser (`createImageBitmap`, then the pixels
+of an offscreen canvas) and sent as blocks; the agent edge decodes PNG and JPEG in Node. It is encoded only on the way
+out: a download or export is a PNG made in the browser.
 
 **Too large to be state.** There is no such image: a photo is lossy blocks (R2 below), up to 4096 pixels on the longer
 side. A picture kept as its encoded file (a PNG for a `drawImage`, a picture a model reads) is a media record of
@@ -212,11 +212,11 @@ stateui-components `stateui-2d/src/raster/sync.test.ts` (a lossy image's changed
   refused. Bytes never pass between owners by reference: a client sends bytes it holds as text, and an app move copies
   the bytes its state and logged changes refer to. A write that takes a record's segments past 100 MiB
   (`MAX_RECORD_BYTES`) is refused, an append included; bytes held for a refused write or upload are flushed at once.
-- **Tiers.** `ByteTier` (state-sync `./authority`) is the hot tier: bytes in memory, oldest read trimmed first past
-  256 MiB (`MAX_HOT_BYTES`), bytes not yet flushed never trimmed. Under it a `ByteStore` is the warm tier, by owner and
+- **Tiers.** `ByteTier` (state-sync `./authority`) is the hot tier: bytes in memory, oldest read trimmed first past 256
+  MiB (`MAX_HOT_BYTES`), bytes not yet flushed never trimmed. Under it a `ByteStore` is the warm tier, by owner and
   hash: `PgByteStore` (statenet-pg, the existing `stream` and `stream_chunk` tables, 1 MiB rows) or `FileByteStore`
-  (statenet, `<dir>/<owner>/<hash[0..2]>/<hash>`). The authority flushes the owner's pending bytes before each save, so a saved
-  reference always has its bytes. The authorities of a workspace (parts, datasets, instances) share one tier
+  (statenet, `<dir>/<owner>/<hash[0..2]>/<hash>`). The authority flushes the owner's pending bytes before each save, so
+  a saved reference always has its bytes. The authorities of a workspace (parts, datasets, instances) share one tier
   (`WorkspaceServices.bytes`); the Postgres store is per workspace (row-level security), so the tier is too.
 - **Loading.** On load the authority turns inline byte text in stored state into references: a seed installs its
   records as text, and they become references the first time an authority opens them.
@@ -260,9 +260,9 @@ Tests: state-sync `src/authority/Bytes.test.ts`, `src/Wire.test.ts`; statenet `s
   window of about four segments to Media Source Extensions (`ManagedMediaSource` where `MediaSource` is missing), and
   falls back to the `/paths` URL. `model` and `mesh` join a GLB's segments into one buffer. `ui_state_get` shows a
   picture's record joined.
-- **Seeds.** Byte values stay inline as text in a seed; `statenet seed export --bytes-dir` writes an owner's
-  references back as text. The showcase (`stateui-components/seed`) holds `landscape.png` and `box.glb` as records with their
-  bytes inline.
+- **Seeds.** Byte values stay inline as text in a seed; `statenet seed export --bytes-dir` writes an owner's references
+  back as text. The showcase (`stateui-components/seed`) holds `landscape.png` and `box.glb` as records with their bytes
+  inline.
 
 Files: stateui-app `src/core/media/` (`record.ts`, `parts.ts`, `detect.ts`, `mp4.ts`, `webm.ts`, `mp3.ts`, `order.ts`),
 `src/runtime/media.ts`, `src/runtime/mediaUrl.ts`; stateui-components `src/shared/field/files.ts`,
@@ -299,9 +299,10 @@ Each open to change.
 - The runtime's core package carries only the record helpers: the upload parsers stay on the node, and the live
   publisher (`@punyts/stateui-app/live`) goes with `scene3d` in the graphics package, so `core` stays under its gzip
   gate.
-- Not covered: relay reads in the statenet view fetch the whole record and cut the window out of it (the relay passes
-  no `Range`); bytes held for a client change that its guards or logic refuse stay pending until the next flush; a client copying a media record between owners must read its segments first, since an unread segment is still a reference; the generic
-  `Statenet` authority, person settings and meetings keep byte values inline (no tier).
+- Not covered: relay reads in the statenet view fetch the whole record and cut the window out of it (the relay passes no
+  `Range`); bytes held for a client change that its guards or logic refuse stay pending until the next flush; a client
+  copying a media record between owners must read its segments first, since an unread segment is still a reference; the
+  generic `Statenet` authority, person settings and meetings keep byte values inline (no tier).
 
 ## A record is the unit of media (built, 2026-12-09)
 
@@ -362,11 +363,11 @@ reader holds part of a record.
 
 ### Operations act at the root
 - **Read**: `GET /paths/<owner>/instance/<app>/<steps>` serves the whole record joined, with byte ranges.
-- **Copy**: `POST /paths/<target>` with JSON `{ "from": "/paths/<source>" }` copies a record on the server. It needs read
-  at the source (the session, or a grant `?g=` carried in `from`) and write at the target (the session's own instance,
-  not a view-only share). The server reads every byte from the source owner's tier, holds it for the target owner,
-  and writes the record whole, metadata included. Across owners this replaces the client reading every segment. A live
-  record is not copied until it ends.
+- **Copy**: `POST /paths/<target>` with JSON `{ "from": "/paths/<source>" }` copies a record on the server. It needs
+  read at the source (the session, or a grant `?g=` carried in `from`) and write at the target (the session's own
+  instance, not a view-only share). The server reads every byte from the source owner's tier, holds it for the target
+  owner, and writes the record whole, metadata included. Across owners this replaces the client reading every segment. A
+  live record is not copied until it ends.
 - **Writes inside a record** from a client:
   - set or delete a metadata key;
   - repaint a block under `pixels`;
@@ -424,16 +425,17 @@ reader holds part of a record.
   store the bytes of a change server logic refuses at once…").
 
 ## Byte contents in an object store (built, 2026-12-28)
-Asked for on 2026-12-28, after the Synty assets filled most of a 20 GB database: "Let's move the asset bytes to S3. We'll
-have to update our statenet to be able to read from either DB or S3. Though, now I wonder, should we put everything
-into S3. We need the catalog in the DB for the knowledge to get vectorized, so agents can search knowledge." Then:
-"Basically we are storing the data on the statenet, which uses namespaces and paths to point to data", and "Let's stop
-the uploads, reduce the DB size, and retool."
+Asked for on 2026-12-28, after the Synty assets filled most of a 20 GB database: "Let's move the asset bytes to S3.
+We'll have to update our statenet to be able to read from either DB or S3. Though, now I wonder, should we put
+everything into S3. We need the catalog in the DB for the knowledge to get vectorized, so agents can search knowledge."
+Then: "Basically we are storing the data on the statenet, which uses namespaces and paths to point to data", and "Let's
+stop the uploads, reduce the DB size, and retool."
 
 Postgres stays the statenet's store: its namespaces, paths, revisions, history, parts, records, quotas, the catalogue
 and the embeddings agents search. Only the contents of byte values move: each is an object under
-`<workspace>/bytes/<owner>/<hash>` (the workspace's folder, [statenet-persistence.md](statenet-persistence.md)), and the path that holds `{ '@bytes': hash, size }` still names it. A content hash is
-immutable, so an object is written once and never changed.
+`<workspace>/bytes/<owner>/<hash>` (the workspace's folder, [statenet-persistence.md](statenet-persistence.md)), and the
+path that holds `{ '@bytes': hash, size }` still names it. A content hash is immutable, so an object is written once and
+never changed.
 
 - **One store per deployment.** `PgByteStore` takes a `ObjectStore` (state-sync's port: write, ranged read, copy,
   remove, list). With one, a value's `stream` row stays in Postgres (owner, hash, size, when stored and read) and its
@@ -462,8 +464,8 @@ immutable, so an object is written once and never changed.
   `EDGE_BYTES_REGION`) in `src/options.ts`, `bucketObjects` in `src/backend.ts`, the store in
   `src/storage/workspace/workspaceStorage.ts`, `bytes move [--drop]` in `src/cli.ts`. Test: `src/options.test.ts`.
 - `infra/aws/magnetic.yml` (`Bytes`, the host role's statements, the `BytesBucket` output),
-  `infra/aws/magnetic-workload-boundary.json` (`s3:DeleteObject`, `s3:AbortMultipartUpload`), `infra/aws/host/common.sh`,
-  `deploy.mjs`.
+  `infra/aws/magnetic-workload-boundary.json` (`s3:DeleteObject`, `s3:AbortMultipartUpload`),
+  `infra/aws/host/common.sh`, `deploy.mjs`.
 
 ## Stages
 1. Raster images: the image model and block codec in stateui-app `/core` (DOM-free), row-ordered sends in statenet,
@@ -481,8 +483,8 @@ immutable, so an object is written once and never changed.
 - Limits: 100 MiB per stream and 1 GiB per owner (owner, 2026-12-01, accepting the recommendation).
 - Live media is on hold, including whether live bytes stream from the record's statenet path: "Put this on hold. I want
   to do some testing to see what we can get away with." (owner, 2026-12-01).
-- Where stream bytes live (the edge's stream store by owner and hash, beside raster images as state) is on hold: "let's put
-  this on hold, finish up everything else, and then do some research" (owner, 2026-12-01).
+- Where stream bytes live (the edge's stream store by owner and hash, beside raster images as state) is on hold: "let's
+  put this on hold, finish up everything else, and then do some research" (owner, 2026-12-01).
 - An image is its metadata plus its bytes in state (owner, 2026-12-08).
 - Audio, video and every other byte live in state: how they are stored does not matter, the statenet's speed and
   simplicity do; bytes are streamed from the statenet and live in it while they are being read (owner, 2026-12-08).
@@ -523,8 +525,8 @@ These were built as recommended and accepted as built (owner, 2026-12-01: "Accep
     is the error `internal`.
   - `width` and `height` of `paintField` are capped at 2048, the raster limit.
   - SVG `data:` URLs stay allowed in `image.src`, `avatar.src`, `avatarGroup` and `mediaPlayer.poster` until step 6
-    (Magnetic's pages use SVG data logos), also after stage 3 gave `image` and `avatar` a `vector` property; raster `data:` URLs are refused, by the shapes' patterns and again at
-    runtime for a linked value.
+    (Magnetic's pages use SVG data logos), also after stage 3 gave `image` and `avatar` a `vector` property; raster
+    `data:` URLs are refused, by the shapes' patterns and again at runtime for a linked value.
   - `drawImage` takes a raster image in a new property `raster` (usually linked), beside `src`, which is only the
     reference of a png, jpeg, gif or webp file; a `data:` URL in `src` is refused. The SVG renderer shows a raster as a
     PNG `data:` URL it builds, the canvas renderer as an `ImageBitmap`; both decode through a `BlockCompressor` the

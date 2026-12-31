@@ -1,10 +1,10 @@
 # Magnetic: how the agent is run, what to improve, and web access
 
 Status: web access W1 to W3 and improvements 1 to 4 built (magnetic, 2026-11-28); the live check per model passed on
-2026-11-28 with the versions as built. The host runs with `EDGE_AGENT_WEB=search` (`infra/aws/host/common.sh`;
-owner, 2026-11-28: "turn on web search on the host"); the default stays `off`. Decision 6
-is decided (refuse) and not built yet. W4, W5 and improvements 5 to 10 are not built. "How the agent works now" describes the code as it was on 2026-11-26, before these
-stages; "As built" lists what changed.
+2026-11-28 with the versions as built. The host runs with `EDGE_AGENT_WEB=search` (`infra/aws/host/common.sh`; owner,
+2026-11-28: "turn on web search on the host"); the default stays `off`. Decision 6 is decided (refuse) and not built
+yet. W4, W5 and improvements 5 to 10 are not built. "How the agent works now" describes the code as it was on
+2026-11-26, before these stages; "As built" lists what changed.
 
 Asked for on 2026-11-26:
 
@@ -372,10 +372,10 @@ calls and records web calls only from that filtered content.
 
 - Server: `--agent-web <off|fetch|search>` (env `EDGE_AGENT_WEB`), in `server/options.ts` with `HELP_TEXT`,
   `options.test.ts` and the README table. `fetch` offers `web_fetch` only; `search` offers both. A closed list.
-- Org: a policy `agentWeb`, one more entry of `SWITCHES` (`orgs/Policies.ts:32`), default on, shown on the org
-  settings page beside `connections` (the `magnetic-org` app of the system seed, `orgs/OrgApp.ts`, `server/orgSettingsRoutes.ts`) with its text in
-  `orgText.ts` and the three locales. It narrows the server's setting for the org's apps and is checked where
-  `modelsFor` is (`startMagnetic.ts:869`).
+- Org: a policy `agentWeb`, one more entry of `SWITCHES` (`orgs/Policies.ts:32`), default on, shown on the org settings
+  page beside `connections` (the `magnetic-org` app of the system seed, `orgs/OrgApp.ts`, `server/orgSettingsRoutes.ts`)
+  with its text in `orgText.ts` and the three locales. It narrows the server's setting for the org's apps and is checked
+  where `modelsFor` is (`startMagnetic.ts:869`).
 - Org sites (W3): a policy `agentWebDomains`, up to 50 distinct lower-case host names (`MAX_WEB_DOMAINS`, below the
   API's own limit), subdomains included, none meaning any site, passed as `allowed_domains`. A scheme, a path, an IP
   address, a local name or more than 50 names are refused on the form. Internationalised names are taken in their
@@ -513,10 +513,10 @@ passed when that file was run again. No browser spec drives a web turn: the e2e 
 `--agent-web`.
 
 **W1 to W3, web fetch, web search, domains per org** (`src/agent/webTools.ts`, `src/agent/AgentTurns.ts`,
-`src/agent/instructions.ts`, `statenet-pg/src/edge/agent/Budgets.ts`, `migrations/0001_baseline.sql`, `statenet-pg/src/edge/orgs/Policies.ts`,
-`src/edge/orgs/OrgApp.ts`, `src/http/orgText.ts`, `src/http/pages.ts`, `src/server/orgSettingsRoutes.ts`,
-`src/server/options.ts`, `src/server/startMagnetic.ts`, `src/cli.ts`, `src/testing/mockAgentModel.ts`, README,
-CHANGELOG).
+`src/agent/instructions.ts`, `statenet-pg/src/edge/agent/Budgets.ts`, `migrations/0001_baseline.sql`,
+`statenet-pg/src/edge/orgs/Policies.ts`, `src/edge/orgs/OrgApp.ts`, `src/http/orgText.ts`, `src/http/pages.ts`,
+`src/server/orgSettingsRoutes.ts`, `src/server/options.ts`, `src/server/startMagnetic.ts`, `src/cli.ts`,
+`src/testing/mockAgentModel.ts`, README, CHANGELOG).
 - `webTools.ts`: `AGENT_WEB_MODES`, `TurnWeb`, `WEB_TOOL_VERSIONS`, `webTools()`, and `hostOf`, `webErrorOf`,
   `describeWebResult`. `WEB_INSTRUCTIONS` join the system prompt only when web is on.
 - `--agent-web <off|fetch|search>` (`EDGE_AGENT_WEB`, default `off`) reaches `startMagnetic` as `agent.web`.
@@ -524,13 +524,13 @@ CHANGELOG).
   `agent_request.web_searches` column.
 - The policies `agentWeb` (in `SWITCHES`, default on) and `agentWebDomains`, on the org settings page in four
   languages; the settings text box takes the look of the other fields.
-- Tests: `src/server/options.test.ts` ("should give the agent no web tools by default, and take the web mode from a
-  flag over the environment"); `src/agent/webTools.test.ts`; `src/server/agentRoutes.test.ts`, "Agent turns with web
-  access" (web calls as tool lines, a failed error result, `pause_turn`, a result in the next answer, searches charged,
-  reports with the host only; Haiku's basic versions; an org with `agentWeb` off and with sites; web calls reaching
-  the tool-call limit; the container sent back with the same tools; `echoable` after a fallback block; a call with no
-  result closed as failed); `statenet-pg/src/edge/agent/Budgets.test.ts` (the search price); `src/server/orgSettings.test.ts` (the
-  switch, the sites, `xn--` names, failing closed); `src/http/pages.test.ts` (the text box);
+- Tests: `src/server/options.test.ts` ("should give the agent no web tools by default, and take the web mode from a flag
+  over the environment"); `src/agent/webTools.test.ts`; `src/server/agentRoutes.test.ts`, "Agent turns with web access"
+  (web calls as tool lines, a failed error result, `pause_turn`, a result in the next answer, searches charged, reports
+  with the host only; Haiku's basic versions; an org with `agentWeb` off and with sites; web calls reaching the
+  tool-call limit; the container sent back with the same tools; `echoable` after a fallback block; a call with no result
+  closed as failed); `statenet-pg/src/edge/agent/Budgets.test.ts` (the search price); `src/server/orgSettings.test.ts`
+  (the switch, the sites, `xn--` names, failing closed); `src/http/pages.test.ts` (the text box);
   `src/testing/mockAgentModel.test.ts` (the canned fetch, `url_not_allowed`).
 
 **Improvement 1, the server check** (`src/agent/AgentTurns.ts`: `changesApp`, `SERVER_CHECKS`, `CHECK_FAILED_NOTE`).
@@ -554,15 +554,15 @@ hidden until a turn reaches a limit and named in every language" in `src/editor/
 its last answer at the length limit when the request says keep going" in `src/testing/mockAgentModel.test.ts`; "a turn
 that reaches a limit offers Continue, which carries on with a fixed request" in `e2e/editor.spec.ts`.
 
-**Improvement 4, prices** (`statenet-pg/src/edge/agent/Budgets.ts`: `MODEL_PRICES`, `ModelPrice.longPrompt`, `UNLISTED_PRICE`,
-`ledgerTokens`; `src/agent/AgentModel.ts`: `withPartialAnswer`, `partialAnswerOf`, `partialModel`;
-`src/agent/AgentTurns.ts`: the partial charge, `spentOut`). Tests: in `statenet-pg/src/edge/agent/Budgets.test.ts`, "should keep each
-model's prices as the pricing page lists them", "should price a Haiku request whose prompt passes 100,000 tokens …",
-"should price a request with iterations as the sum of them …", "should price a model without a row at or above every
-listed model and tier, in each column" and "should keep in the ledger the tokens of every iteration of a request, as
-its dollars count them"; "the charge of each request" and "should check the budgets after charging a request whose
-tool input was not JSON, before asking again" in `src/agent/AgentTurns.test.ts`; "should price a stopped answer that a
-fallback model took over at the dearer of the two models" in `src/agent/AgentModel.test.ts`.
+**Improvement 4, prices** (`statenet-pg/src/edge/agent/Budgets.ts`: `MODEL_PRICES`, `ModelPrice.longPrompt`,
+`UNLISTED_PRICE`, `ledgerTokens`; `src/agent/AgentModel.ts`: `withPartialAnswer`, `partialAnswerOf`, `partialModel`;
+`src/agent/AgentTurns.ts`: the partial charge, `spentOut`). Tests: in `statenet-pg/src/edge/agent/Budgets.test.ts`,
+"should keep each model's prices as the pricing page lists them", "should price a Haiku request whose prompt passes
+100,000 tokens …", "should price a request with iterations as the sum of them …", "should price a model without a row at
+or above every listed model and tier, in each column" and "should keep in the ledger the tokens of every iteration of a
+request, as its dollars count them"; "the charge of each request" and "should check the budgets after charging a request
+whose tool input was not JSON, before asking again" in `src/agent/AgentTurns.test.ts`; "should price a stopped answer
+that a fallback model took over at the dearer of the two models" in `src/agent/AgentModel.test.ts`.
 
 **Decision 6, images after a web call** (`src/agent/imageHosts.ts`, `src/agent/AgentTurns.ts`,
 `src/agent/instructions.ts`, README, CHANGELOG). Commits 5a5ab08, be40865, e8708ae and 703c5ff, 2026-11-28.

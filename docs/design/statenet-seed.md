@@ -50,12 +50,13 @@ the catalog and part embeddings (agents' search) stay with stateui-mcp.
 - **A seed owner keeps the hash of its seed.** The batch that installs or updates a seed owner also writes
   `<owner>/seed/installed` (`{ hash }`, `SEED_HASH_PATH`, `seedHashOf`): the hash of the seed's paths, states and kept
   marks. An update whose seed has that hash compares only the seed's kept datasets, so a start loads a few namespaces
-  instead of every one of the seed (the library's 2,526 took about 25 s of each start). `seed` is not a key a seed holds,
-  so an export leaves the hash out; `PartNamespaces` hosts it as plain state beside the part index.
+  instead of every one of the seed (the library's 2,526 took about 25 s of each start). `seed` is not a key a seed
+  holds, so an export leaves the hash out; `PartNamespaces` hosts it as plain state beside the part index.
 - **A seed is exported, not hand-written.** `statenet seed export <owner> <dir>` writes an owner's state from a running
   statenet. A change to a seeded app is made in the statenet, by hand or by an agent through the agent edge, and
   exported.
-- **Seed owners** are numbers in the reserved range (below 1,000,000,000): system 1, demo 2, showcase 3, library 4, the theme org 5 (docs/design/shared-themes.md).
+- **Seed owners** are numbers in the reserved range (below 1,000,000,000): system 1, demo 2, showcase 3, library 4, the
+  theme org 5 (docs/design/shared-themes.md).
 - **A seed may keep a dataset.** A seed folder's `kept.json` lists datasets (`data/<name>`) the seed only fills: under
   `update` a kept dataset is written while it holds no records, and left as it is once it holds any. Only a dataset can
   be kept; an export keeps the folder's list. The system seed keeps `data/settings`.
@@ -276,12 +277,12 @@ change. New choices made from now on go under a fresh "Proposed, not yet decided
   and stateui-mcp's owner get both as one copy (`installStarters`), which keeps the earlier starters and adds Tide &
   Timber. An org's workspace gets none. Magnetic installs a person's starters under the database lock
   `starters:<workspaceId>`, so two servers opening one new workspace install once.
-- **Owner numbers.** 1 to 99 are kept for seeds (`SEED_OWNERS`: system 1, demo 2, showcase 3, library 4, themes 5); an edge keeps
-  its own owners from 100. Magnetic's `statenet_system_owner` holds demo 2 (`…0002`), showcase 3 (`…0003`), library 4
-  (`…0004`), the theme org 5 (`…0005`) and its pages at 100 (`PAGES_WORKSPACE_ID`); the owner sequence starts at 1,000,000,000
-  (`RESERVED_OWNERS`). Magnetic installs seeds 2, 3, 4 and 5 into their workspaces at start (when the starter is
-  `showcase`), under one database lock, through `installStarters` as seed owners (`seedOwner`, see "The library
-  seed"), so owner 3 gets the showcase's files.
+- **Owner numbers.** 1 to 99 are kept for seeds (`SEED_OWNERS`: system 1, demo 2, showcase 3, library 4, themes 5); an
+  edge keeps its own owners from 100. Magnetic's `statenet_system_owner` holds demo 2 (`…0002`), showcase 3 (`…0003`),
+  library 4 (`…0004`), the theme org 5 (`…0005`) and its pages at 100 (`PAGES_WORKSPACE_ID`); the owner sequence starts
+  at 1,000,000,000 (`RESERVED_OWNERS`). Magnetic installs seeds 2, 3, 4 and 5 into their workspaces at start (when the
+  starter is `showcase`), under one database lock, through `installStarters` as seed owners (`seedOwner`, see "The
+  library seed"), so owner 3 gets the showcase's files.
 - **Starter ids are stable.** Every seeded part has the id `starterId("<kind>/<name>")` (stateui-mcp
   `src/domain/starterId.ts`, a UUID in the version 5 layout), so a starter has the same id in every owner. Magnetic
   refuses a share link to one and refuses to move one to an org (409): kept at its id it would clash with the org's
@@ -293,8 +294,9 @@ change. New choices made from now on go under a fresh "Proposed, not yet decided
   them missing.
 - **Tide & Timber is paid on delivery.** Its checkout saves the order as `placed`, with no card name or payment
   reference, and takes no payment online. A store that takes payments uses the `stripe` connection template and the
-  library's `business.payment` module (`onlinePayment`, `onlinePaymentLogic`). Tide is built through the tools by `npm run demo:build -w @punyts/stateui-mcp`
-  (`scripts/buildDemoSeed.mjs`, from `scripts/demo/tide/`), with starter ids and the showcase's fixed time.
+  library's `business.payment` module (`onlinePayment`, `onlinePaymentLogic`). Tide is built through the tools by `npm
+  run demo:build -w @punyts/stateui-mcp` (`scripts/buildDemoSeed.mjs`, from `scripts/demo/tide/`), with starter ids and
+  the showcase's fixed time.
 - **Left out of the demo seed.** Orchard and Workshop are sections of example's single-document Northwind app and do
   not convert to parts.
 
@@ -386,32 +388,33 @@ the parts' releases, which consumers depend on by range, and make the export rep
   read model and the embeddings queue see it at once. Writes cost one save round trip each.
 - **The index is keyed by id.** `<owner>/system/parts` keeps one entry per part id (kind, name, revision); a name
   lookup reads the index, then the part's namespace.
-- **The read model in the save.** The `part` table and the change notices (`stateui_part_<schema>`) are kept by stateui-pg's
-  `workspaceSaves` hook in the aggregate's save transaction, not by the writer. A server can hear a notice of its own
-  write (the in-process aggregate is quiet; a standalone aggregate announces as its node id). The hosted aggregate
-  role now has `INSERT`, `UPDATE` and `DELETE` on `part`.
+- **The read model in the save.** The `part` table and the change notices (`stateui_part_<schema>`) are kept by
+  stateui-pg's `workspaceSaves` hook in the aggregate's save transaction, not by the writer. A server can hear a notice
+  of its own write (the in-process aggregate is quiet; a standalone aggregate announces as its node id). The hosted
+  aggregate role now has `INSERT`, `UPDATE` and `DELETE` on `part`.
 - **Magnetic always runs an owner node.** Without a mesh it runs a local node of its own (`local-<8 hex>`) with its
   ownership in the database (`PgOwnershipStore`), saving through the in-process aggregate; on stop it frees its leases
-  at once. Several such servers on one database ask each other through it (`pg_notify` on `statenet_claim_<schema>`, naming
-  the asking node): the holder saves the namespace, lets it go and writes the lease in the asker's name for 2 seconds
-  under the epoch it held, so only the asker takes it meanwhile; a node may take a record already in its name. A claim
-  waits a lease plus 5 seconds (15 seconds), asking again every 250 ms, and the listener connects again when its
+  at once. Several such servers on one database ask each other through it (`pg_notify` on `statenet_claim_<schema>`,
+  naming the asking node): the holder saves the namespace, lets it go and writes the lease in the asker's name for 2
+  seconds under the epoch it held, so only the asker takes it meanwhile; a node may take a record already in its name. A
+  claim waits a lease plus 5 seconds (15 seconds), asking again every 250 ms, and the listener connects again when its
   connection is lost (`statenet-pg/src/state/LocalClaims.ts`). A part still held after the wait is the tools'
-  `unavailable`. A namespace a device holds a token of is not let go. Part changes are announced and heard between
-  such servers as between mesh servers (`announceAs`, `listenToPartChanges`). With a mesh, a part another server
-  owns is refused as busy until writes are forwarded.
+  `unavailable`. A namespace a device holds a token of is not let go. Part changes are announced and heard between such
+  servers as between mesh servers (`announceAs`, `listenToPartChanges`). With a mesh, a part another server owns is
+  refused as busy until writes are forwarded.
 - **The write-token socket is on the main origin.** `/statenet/tokens` on Magnetic's own HTTP server, through
   stateui-mcp's `upgrades` hook, which runs before the HTTP server's own origin check; `--token-port` and
   `MAGNETIC_TOKEN_PORT` are gone.
 - **Instances are `<person>/instance/<appId>`,** so grant patterns that named `$.apps.<app>` name `$.instance.<app>`.
   Instances stay outside the parts' node in stateui-mcp's file mode (stored directly, as before).
 - **Stored media and preview errors stay in edge stores** (statenet-pg's `stream` and `stream_chunk`, and Magnetic's
-  `preview_error` table in its baseline migration, with the workspace row-level security, read by `magnetic/src/storage/workspace/`;
-  stateui-mcp's data folder in stdio mode). They are not state (docs/design/statenet-media.md).
+  `preview_error` table in its baseline migration, with the workspace row-level security, read by
+  `magnetic/src/storage/workspace/`; stateui-mcp's data folder in stdio mode). They are not state
+  (docs/design/statenet-media.md).
 - **Moving an app to an org resumes.** Everything is checked first; a pending move is written (`app_move`); the parts
-  are copied as one batch under one write token over `<org>/`; one transaction copies the app's streams and moves chats, links and audit
-  and marks the move done; the aggregate moves each instance's namespace after it; the app in the mover's own workspace is deleted last.
-  A move cut short is finished from its row when tried again.
+  are copied as one batch under one write token over `<org>/`; one transaction copies the app's streams and moves chats,
+  links and audit and marks the move done; the aggregate moves each instance's namespace after it; the app in the
+  mover's own workspace is deleted last. A move cut short is finished from its row when tried again.
 - **Writes fail loudly.** A part write whose save did not land, or a part another server holds past the wait, throws
   `PartsUnavailableError`, answered as `unavailable`. A rename and `createAll` check each namespace's revision once
   the token is held and give it back empty on a difference; a rename lands the target first and keeps `@version`. Only
@@ -499,18 +502,19 @@ which the owner decided (Decisions).
 - state-sync: `HeldToken.discard`. Tests: `src/Holding.test.ts`.
 - statenet: `src/seed.ts` (format, `SEED_KEYS`, `readSeed`, `writeSeed`, `seedOf`, `exportSeed`, `fileSeedSource` with
   its batch-journal snapshot, `installSeed`, `seedNamespaceProblem`, `SEED_OWNERS`), `src/seedCli.ts` and `src/cli.ts`
-  (`statenet seed export`, dispatched before the server's options), `seed/2/` (demo, 37 namespaces); the showcase's
-  seed is stateui-components' `seed/` (docs/design/library-seeds.md). Tests: `src/seed.test.ts` (the built CLI spawned, refused folders, empty export, key filtering,
-  `@version`, the batch wait, a discarded token).
+  (`statenet seed export`, dispatched before the server's options), `seed/2/` (demo, 37 namespaces); the showcase's seed
+  is stateui-components' `seed/` (docs/design/library-seeds.md). Tests: `src/seed.test.ts` (the built CLI spawned,
+  refused folders, empty export, key filtering, `@version`, the batch wait, a discarded token).
 - statenet-pg: `PgEpochStorage.addresses(prefix)` and `snapshot`; `TransactionOptions.isolation`. Tests:
   `src/state/seed.test.ts`.
 - stateui-mcp: `src/config/seeds.ts` (`installStarters`, replacing `installShowcase`), `src/config/partsSeed.ts`,
-  `src/domain/starterId.ts`, `StatenetPartRepository.installSeed`;
-  `scripts/buildShowcase.mjs` writes `stateui-components/seed`; `scripts/buildDemoSeed.mjs` and `scripts/demo/tide/` write
-  Tide & Timber into `statenet/seed/2`; `showcase/starters` removed. Tests: `test/showcase.test.ts` (seeds up to
-  date, `landscape.png`, starter ids, refused seeds reported, no read once installed, files only on install, the mock
-  payment); `test/browser.integration.test.ts` (paintField into raster state, run with the browser suites).
-- stateui-components: `test/seeds.test.ts` places every catalog component in the demo or showcase seed (example's check).
+  `src/domain/starterId.ts`, `StatenetPartRepository.installSeed`; `scripts/buildShowcase.mjs` writes
+  `stateui-components/seed`; `scripts/buildDemoSeed.mjs` and `scripts/demo/tide/` write Tide & Timber into
+  `statenet/seed/2`; `showcase/starters` removed. Tests: `test/showcase.test.ts` (seeds up to date, `landscape.png`,
+  starter ids, refused seeds reported, no read once installed, files only on install, the mock payment);
+  `test/browser.integration.test.ts` (paintField into raster state, run with the browser suites).
+- stateui-components: `test/seeds.test.ts` places every catalog component in the demo or showcase seed (example's
+  check).
 - magnetic: seed owners and pages at 100 in `migrations/0001_baseline.sql`, `DEMO_WORKSPACE_ID`,
   `SHOWCASE_WORKSPACE_ID` and `isMadeAppId` in `src/inspector/constants.ts`, seed install at start and
   `installStarters` under `starters:<workspaceId>` in `startMagnetic.ts`, the starter refusal in
@@ -565,12 +569,12 @@ which the owner decided (Decisions).
   `shownWhile` rule in `pages.mjs`. Tests: `test/systemSeed.test.ts` (every text translated but admin's; sign-in and
   the link page use only `core`'s components).
 - magnetic: `src/home/HomeApp.ts` and `src/admin/AdminApp.ts` (each page's data, by state path);
-  `src/server/adminRoutes.ts` serves the four admin tabs from the seed, answers request effects with `{ next }` or
-  `{ message }`, and lists the seeded pages beside the spec pages; `src/http/adminPage.ts` removed.
-  `src/pages/SeedPages.ts` serves each seeded page, or an admin's published edit of it, `?page=default` the seed's,
-  and makes drafts, publishes and resets. Tests: `src/server/sitePages.test.ts` (an admin edits sign-in in a draft, publishes it, sees the seed at
-  `?page=default`, resets it; a page never opened is refused with a reason), `src/server/admin.test.ts`,
-  `src/server/beta.test.ts`, `src/server/reporting.test.ts`.
+  `src/server/adminRoutes.ts` serves the four admin tabs from the seed, answers request effects with `{ next }` or `{
+  message }`, and lists the seeded pages beside the spec pages; `src/http/adminPage.ts` removed.
+  `src/pages/SeedPages.ts` serves each seeded page, or an admin's published edit of it, `?page=default` the seed's, and
+  makes drafts, publishes and resets. Tests: `src/server/sitePages.test.ts` (an admin edits sign-in in a draft,
+  publishes it, sees the seed at `?page=default`, resets it; a page never opened is refused with a reason),
+  `src/server/admin.test.ts`, `src/server/beta.test.ts`, `src/server/reporting.test.ts`.
 - Remaining in this stage: the Your apps boards (`/orgs`), the editor shell and views, the screens board, the
   inspector. `PageApps.ts` and `PageSpec.ts` stay for them.
 
@@ -602,8 +606,8 @@ which the owner decided (Decisions).
 
 ### Stage 5a, the edge's protocols and stores (2026-12-02)
 - statenet: `src/edge/` (`accounts/identity.ts`, `auth/OidcSignIn.ts`, `auth/samlMetadata.ts`, `auth/secrets.ts`,
-  `billing/Stripe.ts`, `hardip/http/transport.ts`, `hardip/mail/serverMail.ts`, `http/cookies.ts`,
-  `http/localTls.ts`, `http/reporting.ts`, `scim/filter.ts`, `scim/patch.ts`, `scim/schemas.ts`, `index.ts`), `src/edge/testing/`
+  `billing/Stripe.ts`, `hardip/http/transport.ts`, `hardip/mail/serverMail.ts`, `http/cookies.ts`, `http/localTls.ts`,
+  `http/reporting.ts`, `scim/filter.ts`, `scim/patch.ts`, `scim/schemas.ts`, `index.ts`), `src/edge/testing/`
   (`mockOidcProvider.ts`, `mockSamlProvider.ts`); `package.json` exports `./edge` and `./edge/testing`.
 - statenet-pg: `src/edge/` (accounts, admin, agent, auth/SamlSignIn, beta, billing/Credits, connections, feedback,
   grants/OwnerKeys, orgs, permissions, prefs, sharing, storage, `testing.ts` with `edgeTestDatabase`, `index.ts`),
@@ -641,15 +645,15 @@ which the owner decided (Decisions).
   `installStarters`; the component library for `createWorkspaceServices`; the `stateui-mcp.*` categories.
 
 ### Stage 5c, the routes, the agent service and the entry point (2026-12-02)
-- statenet: `src/edge/server/` (`startEdge.ts`, `backend.ts` with `EdgeBackend` and `AgentBrowsers`, the route
-  files), `src/edge/stores/` (the store interfaces), `src/edge/agent/` (the agent's port, sessions and
-  routes; the model, turns and web tools are magnetic-agent's since `magnetic-agent-repo.md`), `src/edge/http/` (pages, shell, texts, the token socket's pieces), `src/edge/pages/`
-  (`SeedPages`, `PersonPages`, contracts), the editor, inspector, locale, logic, screens, side, theme, apps, admin,
-  home, orgs (`AppAccess`, `Instances`, `Lifecycle`), requests, sharing, grants, workspaces and `statenet` pages,
-  `src/edge/testing/` (`homeOf`); `src/stateui/` gains the use cases and tools without a browser
-  (`createWorkspaceTools`, `createAgentTools`, `createBrowserTools`, the guide and instructions), the HTTP server, the
-  seeds, `installStarters`, `copyAppParts` and `testing/library.ts`; `scripts/build-host.mjs` builds the host page's
-  script; the categories `statenet.edge.*`, `statenet.preview`, `.index`, `.releases`, `.storage`.
+- statenet: `src/edge/server/` (`startEdge.ts`, `backend.ts` with `EdgeBackend` and `AgentBrowsers`, the route files),
+  `src/edge/stores/` (the store interfaces), `src/edge/agent/` (the agent's port, sessions and routes; the model, turns
+  and web tools are magnetic-agent's since `magnetic-agent-repo.md`), `src/edge/http/` (pages, shell, texts, the token
+  socket's pieces), `src/edge/pages/` (`SeedPages`, `PersonPages`, contracts), the editor, inspector, locale, logic,
+  screens, side, theme, apps, admin, home, orgs (`AppAccess`, `Instances`, `Lifecycle`), requests, sharing, grants,
+  workspaces and `statenet` pages, `src/edge/testing/` (`homeOf`); `src/stateui/` gains the use cases and tools without
+  a browser (`createWorkspaceTools`, `createAgentTools`, `createBrowserTools`, the guide and instructions), the HTTP
+  server, the seeds, `installStarters`, `copyAppParts` and `testing/library.ts`; `scripts/build-host.mjs` builds the
+  host page's script; the categories `statenet.edge.*`, `statenet.preview`, `.index`, `.releases`, `.storage`.
 - statenet-pg: `src/edge/` implements the store interfaces and takes Magnetic's queries and tables (`AppMoves`,
   `EdgeDirectory`, `Lifecycle`, `PublishedPages`, `StateHeads`, `Orgs`, `Permissions`, ...); the categories
   `statenet-pg.budget` and `statenet-pg.storage`.
@@ -673,11 +677,11 @@ which the owner decided (Decisions).
   (`EDGE_DATABASE_URL`, `EDGE_SECRET_KEY`, `EDGE_PUBLIC_ORIGIN`, `EDGE_MAIL_FROM`, `EDGE_EMBEDDING`, and the rest:
   `stateui-pg --help` lists them); `EDGE_MAIL_SERVICE` is new (the service's name in the emails, needed with
   `EDGE_MAIL_FROM`; `infra/aws/host/common.sh` sets `Magnetic`). The compose and deploy names (`MAGNETIC_IMAGE`,
-  `MAGNETIC_ENV_FILE`, `MAGNETIC_HOST_NAME`, `MAGNETIC_RUNTIME_HOST_NAME`, the compose file's
-  `MAGNETIC_*_DATABASE_URL`, `MAGNETIC_HTTP_PORT`, `MAGNETIC_HTTPS_PORT`, `MAGNETIC_PUBLIC_PORT_SUFFIX`) are
-  unchanged; the e2e suite's `MAGNETIC_E2E_*` are `E2E_*`. SSM parameters and Secrets Manager names did not change:
-  `infra/aws/host/common.sh` reads them and writes the new names into the env file. The cookies changed, so everyone signs in
-  again after the deploy.
+  `MAGNETIC_ENV_FILE`, `MAGNETIC_HOST_NAME`, `MAGNETIC_RUNTIME_HOST_NAME`, the compose file's `MAGNETIC_*_DATABASE_URL`,
+  `MAGNETIC_HTTP_PORT`, `MAGNETIC_HTTPS_PORT`, `MAGNETIC_PUBLIC_PORT_SUFFIX`) are unchanged; the e2e suite's
+  `MAGNETIC_E2E_*` are `E2E_*`. SSM parameters and Secrets Manager names did not change: `infra/aws/host/common.sh`
+  reads them and writes the new names into the env file. The cookies changed, so everyone signs in again after the
+  deploy.
 - Tests: statenet `src/edge/**/*.test.ts` (the agent, pages, http helpers, inspector, locale, workspaces, the mock
   model; moved from Magnetic), `src/stateui/**` (moved from stateui-mcp: `copyAppParts`, the use cases, the guide,
   `dragTarget`); magnetic `src/**/*.test.ts` (Magnetic's route tests over HTTP, the CLI's options with the
@@ -702,8 +706,8 @@ which the owner decided (Decisions).
 - stateui-mcp: `scripts/system/settings.mjs`, `buildSystemSeed.mjs` (the model, the dataset, kept), `admin.mjs` (the
   Settings tab), `home.mjs` (`tabNow`, `tabKept`, the rule `tab` and the request effect to `/home/tab`).
 - stateui-pg: the options `EDGE_OPERATOR`, `EDGE_CONTACT_EMAIL`, `EDGE_TOP_UPS`/`--top-ups` and
-  `EDGE_ALLOWANCE_USERS`/`--allowance-users` removed. Workspace: `infra/aws/host/common.sh` and `deploy.mjs` drop them; `e2e/server.mjs` saves the
-  operator, the contact and the amounts as settings.
+  `EDGE_ALLOWANCE_USERS`/`--allowance-users` removed. Workspace: `infra/aws/host/common.sh` and `deploy.mjs` drop them;
+  `e2e/server.mjs` saves the operator, the contact and the amounts as settings.
 - Tests: statenet `src/seed.test.ts` (a kept dataset filled only while empty; `kept.json` read, written and refused
   for a part that is not a dataset), `src/edge/settings/Settings.test.ts`, `src/edge/home/HomeApp.test.ts`; stateui-pg
   `server/admin.test.ts` (the Settings tab saves, refuses, and the privacy page and sign-in title follow),

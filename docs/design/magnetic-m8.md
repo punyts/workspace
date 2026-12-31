@@ -331,8 +331,8 @@ N6 is the largest: about as much work as N2 to N5 together.
 - **A turned frame** (owner, 2026-11-18: "a way to switch back and forth from landscape to portrait"): a button beside
   the frame size swaps the frame's width and height, for every size. It is kept per app with the view
   (`magnetic.view.<appId>`'s `turned`).
-  - Both go through `ui_app_configure`'s `screens`, added to stateui-mcp for this: every screen once, `{ name, title? }`,
-    in the new order. The app document is the order of `$.screens`.
+  - Both go through `ui_app_configure`'s `screens`, added to stateui-mcp for this: every screen once, `{ name, title?
+    }`, in the new order. The app document is the order of `$.screens`.
   - The panel's list is keyed by screen name, and a write merges into the records there, where a key keeps its place;
     the shell clears a list whose ids changed before writing it, so a move or a rename shows in the panel in order.
 - **The panel** shares the library's slot. `P` toggles it. Adding a screen gives it a blank column root through the
@@ -406,7 +406,8 @@ N6 is the largest: about as much work as N2 to N5 together.
   - A `view` link runs no effect, because its viewer cannot write the state that starts one.
   - A `use` link runs effects on the owner's connections, and the Share panel says so.
 - **The guard against reaching inside:**
-  - `checkUrl` refuses non-https, credentials in the URL, IP literals in blocked ranges and `localhost`/`.local`/`.internal`.
+  - `checkUrl` refuses non-https, credentials in the URL, IP literals in blocked ranges and
+    `localhost`/`.local`/`.internal`.
   - The request's own `lookup` checks every address the name resolves to as the socket connects, so a name cannot
     pass a check and then resolve elsewhere (DNS rebinding).
   - Blocked: `node:net` `BlockList` with this machine, private networks, link-local, CGNAT, documentation, benchmarking,
@@ -462,12 +463,12 @@ What was built:
 - **Drops into empty sections** (`inspect.ts` `dropAt`): a node is a drop target when it has a layout, has children or
   its component lays out children (the catalog's `layout` flag, now on each library entry and on stateui-mcp's
   `CatalogFileComponent`). The app node is never a target: its children are the screens.
-- **Layouts in the library**: the Layout category starts with `row layout`, `column layout`, `grid layout` (two
-  columns) and `adhoc layout`, each dropped as an empty bordered panel with that layout. A dropped layout takes all of
-  its container (owner, 2026-11-23: "A layout should take 100% of it's container"): `grow` 1 in a row or a column, `x`
-  and `y` 0 with `width` and `height` 100% in an adhoc layout, and a grid's cell stretches it already. Several layouts
-  in one row or column share its space. A component still lands at its own size. A region is not offered: its children each need a
-  region, so nothing can be dropped into one. The card's texts are in all four languages (`library.layoutName`,
+- **Layouts in the library**: the Layout category starts with `row layout`, `column layout`, `grid layout` (two columns)
+  and `adhoc layout`, each dropped as an empty bordered panel with that layout. A dropped layout takes all of its
+  container (owner, 2026-11-23: "A layout should take 100% of it's container"): `grow` 1 in a row or a column, `x` and
+  `y` 0 with `width` and `height` 100% in an adhoc layout, and a grid's cell stretches it already. Several layouts in
+  one row or column share its space. A component still lands at its own size. A region is not offered: its children each
+  need a region, so nothing can be dropped into one. The card's texts are in all four languages (`library.layoutName`,
   `library.layout.*`).
 - **A screen's layout is configured as any node's**: the screen root is a panel with a layout, so selecting it (from
   the breadcrumb) shows its Layout section. Nothing new was needed once the screen fills the frame.
@@ -476,9 +477,10 @@ What was built:
 - **stateui-app: an app on the page fills the viewport** (owner, 2026-11-23: "Ideally, there will be one app in a
   browser, and that should take up the full viewport. If there are multiple apps, then they should go side by side").
   `mountApp` marks its host `sui-app` and the document adopts one sheet (`fillPage`): with an app on the body or on an
-  element right below it, the body loses its margin and becomes a grid of one row of at least the viewport's height
-  and an equal column per element; a host the page gives a size keeps it. The selectors are in `:where()`, so a page with its own body layout, such as
-  Magnetic's, keeps it. An app deeper in the page, such as the editor's canvas, is sized by its page.
+  element right below it, the body loses its margin and becomes a grid of one row of at least the viewport's height and
+  an equal column per element; a host the page gives a size keeps it. The selectors are in `:where()`, so a page with
+  its own body layout, such as Magnetic's, keeps it. An app deeper in the page, such as the editor's canvas, is sized by
+  its page.
 - **The editor's panels open over the app** (owner, 2026-11-23: "When the inspector is opened the screen scrunches
   down, the editor overlays should not be in the same flow"). The Desktop frame and the fit zoom follow the stage area,
   the canvas less the rail, the top corners and the chat bar (`canvas.stageArea` in `src/http/shell.ts`); the inspector
@@ -492,17 +494,18 @@ What was built:
   5px past its right edge. The frame's corners are square (owner, 2026-11-23: "The rounded corner will cover up the
   corners of the app"), so the app's corners and the selection outline drawn at them stay in sight.
 
-Tests: `src/editor/StarterScreen.test.ts`; stateui-app `src/dom/mount/pageFill.browser.test.ts`; stateui-components `test/composites/panel-toolbar.browser.test.ts` ("should
-fill the height a column gives it with grow, so its own growing child fills it in turn"),
-`test/composites/board.browser.test.ts` ("should make a card as wide as its column, keeping no room for a scrollbar the
-list never shows"); `src/server/editor.browser.test.ts` ("should keep the Desktop frame and the zoom when the inspector
-opens over the canvas"). Checked by hand in the
-editor: a new app's header, body and footer measure 26, 731 and 26px of an 800px frame; the hint closes; an accordion
-dragged onto the body lands in it; a row layout dropped into the header spans it, and an avatar dropped into that row
-lands in it; the screen root's Layout section shows its column.
+Tests: `src/editor/StarterScreen.test.ts`; stateui-app `src/dom/mount/pageFill.browser.test.ts`; stateui-components
+`test/composites/panel-toolbar.browser.test.ts` ("should fill the height a column gives it with grow, so its own growing
+child fills it in turn"), `test/composites/board.browser.test.ts` ("should make a card as wide as its column, keeping no
+room for a scrollbar the list never shows"); `src/server/editor.browser.test.ts` ("should keep the Desktop frame and the
+zoom when the inspector opens over the canvas"). Checked by hand in the editor: a new app's header, body and footer
+measure 26, 731 and 26px of an 800px frame; the hint closes; an accordion dragged onto the body lands in it; a row
+layout dropped into the header spans it, and an avatar dropped into that row lands in it; the screen root's Layout
+section shows its column.
 
 ## Not in M8
 - Reading another owner's state from an app's logic (statenet datasets by grant). Since built after M8:
   [magnetic-shared-data.md](magnetic-shared-data.md).
 - Paying for more agent use after the $5. Since built after M8: [magnetic-payments.md](magnetic-payments.md).
-- Running the Playwright suite in a hosted CI. Since built after M8: the CI workflow runs it in ten shards, a job each, with a 120 s test timeout there.
+- Running the Playwright suite in a hosted CI. Since built after M8: the CI workflow runs it in ten shards, a job each,
+  with a 120 s test timeout there.

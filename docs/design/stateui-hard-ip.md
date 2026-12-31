@@ -1,6 +1,7 @@
 # StateUI: hard IP, code that ships with the libraries
 
-Status: built 2026-11-19, except Statenet on `treeDiagram` (its own design) and stateui-functions (when a function needs it).
+Status: built 2026-11-19, except Statenet on `treeDiagram` (its own design) and stateui-functions (when a function needs
+it).
 
 Asked for on 2026-11-19, after asking whether Statenet's diagram could be a StateUI component with its layout as logic:
 "The idea is that we can create anything with the stateui, including something as complex as magnetic. We need to
@@ -138,11 +139,12 @@ cores and runtime adapters: `stateui-hard-ip-catalog.md`.
 ### The first function: `$.components.treeDiagram.functions.layoutTree`
 - Input: the nodes (`id`, `parent`, `width`, `height`), the cross links (`from`, `to`), and options (gaps, and whether
   the root's branches are shared between two sides). Output: each node's `x`, `y` and side, and each edge's path.
-- It is the arithmetic Statenet's own layout did, made pure; Statenet now draws through `treeDiagram` (`magnetic-statenet-diagram.md`).
+- It is the arithmetic Statenet's own layout did, made pure; Statenet now draws through `treeDiagram`
+  (`magnetic-statenet-diagram.md`).
 - The `treeDiagram` component in stateui-components calls it itself, in one pass: it measures the cards the consumer's
-  template draws, lays them out and places them, with theme tokens, and emits `select` and `open` with a node's id and box. Component controllers
-  may read layout (`board` and `chart` do). An app that wants positions in its own state runs the same function as a
-  compute.
+  template draws, lays them out and places them, with theme tokens, and emits `select` and `open` with a node's id and
+  box. Component controllers may read layout (`board` and `chart` do). An app that wants positions in its own state runs
+  the same function as a compute.
 - Moving Statenet onto it is its own design, `magnetic-statenet-diagram.md`.
 
 ### Size
@@ -206,11 +208,12 @@ Built 2026-11-19, steps 1 to 6 of the build order except Statenet on `treeDiagra
   `functions`, the guide topic `functions` (`mcp/guide.ts`), and `copyAppParts`' `missingFunctions`. Tests:
   `StateUiAppValidator.test.ts`, `guide.test.ts`, `copyAppParts.test.ts`, `AppLogic.test.ts`, `AppEffects.test.ts`,
   `test/logicTools.test.ts`.
-- **stateui-components.** `layoutTree` (`stateui-2d/src/diagram/layoutTree.ts`), `COMPONENT_FUNCTIONS` (`src/functions.ts`,
-  export `./functions`, GUID `816de370-aafe-42db-868d-bb94a9b146f1`), the component `treeDiagram`
-  (`components/composites/tree-diagram/`), and the size gate (`test/bundleSize.test.ts`, measured at 223,110 bytes gzipped and since raised to 250,454 as components joined, 5%
-  allowed). The example places `treeDiagram` in its Catalog section and stateui-mcp's showcase in its graphics screen.
-  Tests: `layoutTree.test.ts`, `functions.test.ts`, `tree-diagram.browser.test.ts`.
+- **stateui-components.** `layoutTree` (`stateui-2d/src/diagram/layoutTree.ts`), `COMPONENT_FUNCTIONS`
+  (`src/functions.ts`, export `./functions`, GUID `816de370-aafe-42db-868d-bb94a9b146f1`), the component `treeDiagram`
+  (`components/composites/tree-diagram/`), and the size gate (`test/bundleSize.test.ts`, measured at 223,110 bytes
+  gzipped and since raised to 250,454 as components joined, 5% allowed). The example places `treeDiagram` in its Catalog
+  section and stateui-mcp's showcase in its graphics screen. Tests: `layoutTree.test.ts`, `functions.test.ts`,
+  `tree-diagram.browser.test.ts`.
 - **Magnetic.** `httpCatalog` (`src/connections/httpEffect.ts`) puts the HTTP effect at `$.functions.host.http`;
   Statenet's `$.functions` branch, library components with their functions under `$.components`, and `run` edges
   (`src/inspector/viewInfo.ts`, `src/http/views.ts`, `src/server/viewRoutes.ts`). Tests: `viewInfo.test.ts`,

@@ -1,8 +1,8 @@
 # Roadmap: the statenet refactor
 
 Status: done (2026-12-02). Steps 1 to 8 and items 9 to 13 are built, reviewed and verified (the last progress entry);
-later work is designed in its own docs (statenet-media.md, packs.md, scene-org.md, collections.md). Step 3's stage 4 (live
-media) was built on 2026-12-08 as R4 of statenet-media.md.
+later work is designed in its own docs (statenet-media.md, packs.md, scene-org.md, collections.md). Step 3's stage 4
+(live media) was built on 2026-12-08 as R4 of statenet-media.md.
 
 Asked for on 2026-11-29: "What are the steps to get us through all the way to the end of the refactor, including making
 magnetic a pure stateui app and the other things we discussed?", then "Write it into the docs as a roadmap and setup so
@@ -130,11 +130,11 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   paths, which need no part storage.
 - 2026-11-29: W3 and step 2's fix round done, not committed (state-sync 315 tests, statenet 113, statenet-pg 22,
   stateui-pg 21, stateui-mcp 1,218 of 1,220, Magnetic 1,144; typecheck clean). A failed save throws
-  `PartsUnavailableError` (`unavailable`) rather than reporting success; rename and `createAll` land under one write token,
-  the target first; the part index is derived, retried, rebuilt and guarded; Magnetic's servers hand namespaces to each
-  other without a mesh (`localClaims`); moving an app to an org resumes from `app_move`. stateui-mcp's two showcase tests
-  fail on the library lane's unfinished image work (`image` `src` shape, `paintField` text) and pass once the
-  showcase is rebuilt after it. Deferred, under "Proposed, not yet decided": the DeletePart race and failing writes
+  `PartsUnavailableError` (`unavailable`) rather than reporting success; rename and `createAll` land under one write
+  token, the target first; the part index is derived, retried, rebuilt and guarded; Magnetic's servers hand namespaces
+  to each other without a mesh (`localClaims`); moving an app to an org resumes from `app_move`. stateui-mcp's two
+  showcase tests fail on the library lane's unfinished image work (`image` `src` shape, `paintField` text) and pass once
+  the showcase is rebuilt after it. Deferred, under "Proposed, not yet decided": the DeletePart race and failing writes
   loudly (statenet-seed.md), the acting person or agent of a token (statenet-write-token.md), `PART_LOG_LENGTH` and
   durable version bodies (statenet-library.md). No test covers a resumed org move or a rename racing a write yet.
 - 2026-11-29: step 2 finished, not committed. The Statenet view is drawn over the owner's namespaces: addresses,
@@ -150,17 +150,19 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   `npm run library:build`).
 - 2026-11-29: step 5 (seeds and the demo owner) built, not committed (statenet 126 tests, statenet-pg 23, stateui-mcp
   1,221 of 1,222, stateui-components 1,918, Magnetic 1,148; typecheck clean). `statenet seed export` and `installSeed`;
-  `statenet/seed/2` holds Tide & Timber, Northwind Ops and the Lumen desktop, the showcase (now `stateui-components/seed`), both installed as
-  copies in a new owner (`installStarters`). Magnetic numbers people and orgs from 1,000,000,000 and installs the seed
-  owners at start; the local database was reset. `shop/` is deleted and example left the workspace. Orchard and
-  Workshop are left out (sections of example's single-document app). stateui-mcp's paintField browser integration test fails; it is left for the
-  final verification. Choices are under "Proposed, not yet decided" in statenet-seed.md.
+  `statenet/seed/2` holds Tide & Timber, Northwind Ops and the Lumen desktop, the showcase (now
+  `stateui-components/seed`), both installed as copies in a new owner (`installStarters`). Magnetic numbers people and
+  orgs from 1,000,000,000 and installs the seed owners at start; the local database was reset. `shop/` is deleted and
+  example left the workspace. Orchard and Workshop are left out (sections of example's single-document app).
+  stateui-mcp's paintField browser integration test fails; it is left for the final verification. Choices are under
+  "Proposed, not yet decided" in statenet-seed.md.
 - 2026-11-30: step 5 reviewed and fixed, not committed (state-sync 316 tests, statenet 133, statenet-pg 24, stateui-mcp
   1,231, stateui-components 1,929, Magnetic 1,150; typecheck clean). `statenet seed export` works from the CLI and
   refuses empty owners, unsafe folders and non-part keys; exports read one snapshot. Seeds are checked before install
-  (starter ids, part rules) and a bad one is reported while the owner opens without it. Tide is rebuilt through the tools (`npm run demo:build`). Magnetic's pages are owner
-  100, starters are not moved to orgs, and the local database was reset. The image no longer takes `.env`. The
-  paintField browser test was rewritten to the raster contract and runs with the browser suites at the end.
+  (starter ids, part rules) and a bad one is reported while the owner opens without it. Tide is rebuilt through the
+  tools (`npm run demo:build`). Magnetic's pages are owner 100, starters are not moved to orgs, and the local database
+  was reset. The image no longer takes `.env`. The paintField browser test was rewritten to the raster contract and runs
+  with the browser suites at the end.
 - 2026-11-30: the library seed built, not committed (statenet 134 tests, statenet-pg 24, stateui-mcp 1,237 of 1,238,
   Magnetic 1,150; typecheck clean). The universal and common bundles are `statenet/seed/4` (311 parts released at
   1.0.0), built from `stateui-mcp/scripts/library/` by `npm run library:build` and installed at owner 4 only by
@@ -174,14 +176,14 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   at each start: what differs is replaced in one batch (recorded in statenet-seed.md). statenet's install checks
   releases through a `checkRelease` stateui-mcp passes in. The part index rebuilds as one change. The failing
   stateui-mcp test is still the stale showcase seed.
-- 2026-11-30: step 3's stage 2 (stored streams) built and not reviewed, not committed (statenet 176 tests,
-  statenet-pg 28, stateui-app 2,420, stateui-components 1,954, stateui-mcp 1,161 of 1,163, Magnetic 1,149; typecheck
-  clean; browser suites not run). Uploads and reads go by record path (`/paths/<owner>/instance/<app>[.test]/<steps>`,
-  `/streams/<steps>` over the relay) into the owner's `StreamStore` (files in stateui-mcp, `PgStreamStore` in
-  Magnetic); the collection keeps `<owner>/system/streams`. The app file stores, routes, tables and `ui_file_read` are
-  removed; text uploads are state. The showcase files are stream records in the showcase seed. The local database was reset.
-  The failing stateui-mcp tests are the library seed (another lane's sources) and `datasetHub`'s "Saved only once",
-  which passes alone. A component change needs `build:runtime-bundle` of stateui-app, or the frame runs the old code.
+- 2026-11-30: step 3's stage 2 (stored streams) built and not reviewed, not committed (statenet 176 tests, statenet-pg
+  28, stateui-app 2,420, stateui-components 1,954, stateui-mcp 1,161 of 1,163, Magnetic 1,149; typecheck clean; browser
+  suites not run). Uploads and reads go by record path (`/paths/<owner>/instance/<app>[.test]/<steps>`,
+  `/streams/<steps>` over the relay) into the owner's `StreamStore` (files in stateui-mcp, `PgStreamStore` in Magnetic);
+  the collection keeps `<owner>/system/streams`. The app file stores, routes, tables and `ui_file_read` are removed;
+  text uploads are state. The showcase files are stream records in the showcase seed. The local database was reset. The
+  failing stateui-mcp tests are the library seed (another lane's sources) and `datasetHub`'s "Saved only once", which
+  passes alone. A component change needs `build:runtime-bundle` of stateui-app, or the frame runs the old code.
 - 2026-11-30: step 3's stage 2 reviewed and fixed, not committed (statenet 181 tests, statenet-pg 31, stateui-components
   1,954, stateui-mcp 1,169 of 1,171, Magnetic 1,151; typecheck clean; browser suites not run). Magnetic's app page and
   editor carry `/paths`; uploads go through the instance's logic and data gate, append in one step and admit their
@@ -246,11 +248,11 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   the Your apps boards, the editor shell, the screens board and the inspector is next; the gaps that are left are in
   stateui-page-gaps.md.
 - 2026-12-01: item 11's consumers in Magnetic and stateui-pg wired, not reviewed, committed and pushed (Magnetic 1,132
-  of 1,145: the 10 editor inspector browser tests, skipped in the last run, fail on the overlay, and appRole and startMagnetic's seed test time out
-  in the full run and pass alone; stateui-pg 22; typecheck clean). An agent signed in as a person has an id kept across
-  refreshes and opens the token socket with its bearer token, so its changes name it as their actor; the part read
-  model keeps `part.updated_by`. Both baselines changed: reset the databases. stateui-mcp's part writes and step
-  devices are still open (statenet-write-token.md, "As built: the actor").
+  of 1,145: the 10 editor inspector browser tests, skipped in the last run, fail on the overlay, and appRole and
+  startMagnetic's seed test time out in the full run and pass alone; stateui-pg 22; typecheck clean). An agent signed in
+  as a person has an id kept across refreshes and opens the token socket with its bearer token, so its changes name it
+  as their actor; the part read model keeps `part.updated_by`. Both baselines changed: reset the databases.
+  stateui-mcp's part writes and step devices are still open (statenet-write-token.md, "As built: the actor").
 - 2026-12-01: step 6 built, reviewed once and committed: every Magnetic page is an app of the system seed. The apps
   boards (`/orgs…`) are `magnetic-apps` with no script (key bindings, `node-command`, the server's data); the editor
   and its six views are seed apps served by `SeedPages`, each with a contract an admin's edit must keep, and each
@@ -277,15 +279,16 @@ From the owner's answers to the open proposals (each recorded in its design doc'
   statenet-library.md. The stateui-pg baseline changed: reset the databases. Tests: stateui-mcp 1,188, stateui-pg 23,
   Magnetic's storage tests and the seed-owner start test; typecheck clean. Not run: the full Magnetic suite, browser
   suites and e2e.
-- 2026-12-02: step 7 designed (statenet-seed.md, "The browser edge (stage 5)") and its first part, 5a, built: the
-  edge's protocols (OIDC and SAML sign-in, secrets, cookies, SCIM, mail, Stripe, the outside-call guard, local TLS)
-  are `@punyts/statenet/edge`; Magnetic's Postgres stores and their tables are `@punyts/statenet-pg/edge` and
+- 2026-12-02: step 7 designed (statenet-seed.md, "The browser edge (stage 5)") and its first part, 5a, built: the edge's
+  protocols (OIDC and SAML sign-in, secrets, cookies, SCIM, mail, Stripe, the outside-call guard, local TLS) are
+  `@punyts/statenet/edge`; Magnetic's Postgres stores and their tables are `@punyts/statenet-pg/edge` and
   `STATENET_EDGE_MIGRATIONS`; `localClaims` is statenet-pg's. The development database moved to the workspace
-  (`docker/db.compose.yml`, `npm run db`, `npm run db:reset`). The schema split: reset the databases; the hosted one must be reset before the next deploy (owner's call), or `migrate` fails on the edge set's first table. Left: 5b (the
-  node services into statenet, which then depends on stateui-app) and 5c (routes, pages serving, the agent service
-  over the agent edge, the entry point in statenet-pg, Docker, deploy and e2e to the workspace). Magnetic stays in the
-  workspace as the composition host and leaves after 5c's final verification passes. Proposals under "Proposed, not
-  yet decided" in statenet-seed.md.
+  (`docker/db.compose.yml`, `npm run db`, `npm run db:reset`). The schema split: reset the databases; the hosted one
+  must be reset before the next deploy (owner's call), or `migrate` fails on the edge set's first table. Left: 5b (the
+  node services into statenet, which then depends on stateui-app) and 5c (routes, pages serving, the agent service over
+  the agent edge, the entry point in statenet-pg, Docker, deploy and e2e to the workspace). Magnetic stays in the
+  workspace as the composition host and leaves after 5c's final verification passes. Proposals under "Proposed, not yet
+  decided" in statenet-seed.md.
 - 2026-12-02: step 7's 5b built, reviewed once and fixed: the node services are statenet's. `@punyts/statenet/node`
   holds the server's node, the aggregate, the certificate authority, owner numbers, `StateWriter` and the write
   tokens' socket (from Magnetic), over store interfaces that statenet-pg implements (`PgDirectory`,
@@ -476,8 +479,8 @@ From the owner's answers to the open proposals (each recorded in its design doc'
     `value.value` (EditorApp `EDITOR_HEARING`, stateui-mcp `editor.mjs`); mounts.spec and personas.spec then passed.
   - Fresh database: `magnetic migrate` with the app and aggregate roles on a new database with `vector` and `ltree`
     applied statenet-pg 0001, the edge's 0001 and stateui-pg 0001 to 0003 and granted the roles.
-  - Deploy scripts: every env name `infra/aws/host/common.sh` and the compose files write is one the server reads; the SSM
-    parameters and secrets are unchanged; `--reset-database` drops and recreates the database, and the server's
+  - Deploy scripts: every env name `infra/aws/host/common.sh` and the compose files write is one the server reads; the
+    SSM parameters and secrets are unchanged; `--reset-database` drops and recreates the database, and the server's
     migrate recreates the schema.
   - Docker image (`docker/Dockerfile`, built locally, not pushed): built, 3.81 GB. Its `migrate` applied the same
     migrations to a fresh database. Nothing new to set in SSM or Secrets Manager.

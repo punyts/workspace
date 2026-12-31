@@ -24,8 +24,9 @@ slack or team."
   one person's own views, since each person has their own instance.
 - **Components:** `messageList` (sticky end, a "New messages" button, typing dots), `message`, `composer`, and the
   composed `universal.composed.chatView` in the library seed.
-- **Outside services:** `ServerMail` (`statenet/src/edge/hardip/mail/`, over the mail primitive's `MailDelivery`, SES) sends only the platform's own mail. Connections and the
-  `$.functions.host.http` effect call outside REST APIs; their hooks receive webhooks (G3).
+- **Outside services:** `ServerMail` (`statenet/src/edge/hardip/mail/`, over the mail primitive's `MailDelivery`, SES)
+  sends only the platform's own mail. Connections and the `$.functions.host.http` effect call outside REST APIs; their
+  hooks receive webhooks (G3).
 
 ## Design
 

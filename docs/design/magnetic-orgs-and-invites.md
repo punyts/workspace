@@ -1,8 +1,8 @@
 # Magnetic: the company org and invites
 
-Status: built (local); the hosted database is reset with the next deploy. Asked for on 2026-11-23: "Let's have our ai-minion org which is for our internal company. Let's have
-a beta test org that we'll use for our beta test. Everyone that uses the beta test url and log in will be added to the
-beta test org." Then:
+Status: built (local); the hosted database is reset with the next deploy. Asked for on 2026-11-23: "Let's have our
+ai-minion org which is for our internal company. Let's have a beta test org that we'll use for our beta test. Everyone
+that uses the beta test url and log in will be added to the beta test org." Then:
 
 > The beta test will stop inviting users when the org reaches 100 users. Those users will have $5 of AI usage plus
 > unlimited manual editing. The beta org will have a budget of $500. The ai-minion org should be an additional $50.
@@ -93,19 +93,19 @@ state."), so the `ownWorkspaces` policy is gone too.
 ## As built
 - `magnetic/migrations/0001_baseline.sql`: `org.created_by` and `org_invite.created_by` may be null (made or
   invited by the server).
-- `statenet-pg/src/edge/orgs/ServerOrgs.ts`: `ensureServerOrgs` (before the pages are made) and `inviteServerAdmins` (once
-  the server's address is known), both under the advisory lock `server-orgs`. `MAGNETIC` in `Orgs.ts` and
+- `statenet-pg/src/edge/orgs/ServerOrgs.ts`: `ensureServerOrgs` (before the pages are made) and `inviteServerAdmins`
+  (once the server's address is known), both under the advisory lock `server-orgs`. `MAGNETIC` in `Orgs.ts` and
   `Policies.ts` is the server as actor; `Orgs.bySlug`, `Orgs.unasked`, `Orgs.invitation`.
 - `statenet-server/src/options.ts` and `src/cli.ts`: `--internal-org`, `--internal-budget`.
-- `magnetic/src/server/inviteRoutes.ts` and `inviteData` in `src/edge/orgs/OrgApp.ts` (the `magnetic-invite` app): `/invites/<token>`, signed
-  in or not. `Accounts.signInByEmail` and `Accounts.byVerifiedEmail`; `Accounts.signIn` links a provider's first
-  sign-in with a verified email to the account that has it verified.
+- `magnetic/src/server/inviteRoutes.ts` and `inviteData` in `src/edge/orgs/OrgApp.ts` (the `magnetic-invite` app):
+  `/invites/<token>`, signed in or not. `Accounts.signInByEmail` and `Accounts.byVerifiedEmail`; `Accounts.signIn` links
+  a provider's first sign-in with a verified email to the account that has it verified.
 - `magnetic/src/server/startMagnetic.ts`: the email-link branch of `/signin/sso` (`mailSignInLink`, three per address
   in ten minutes per server); org apps the person edits or manages on Your apps, with the org's
   name in the note; `GET /edit/<id>/share` answers `org`, `POST /edit/<id>/share/org` sets org public; the pages
   workspace is the company org's.
-- `statenet/src/edge/hardip/mail/serverMail.ts`: `signInLink`. The editor's Share sheet has the org public switch (`orgOpen`,
-  `src/editor/EditorApp.ts`, `src/http/shell.ts`).
+- `statenet/src/edge/hardip/mail/serverMail.ts`: `signInLink`. The editor's Share sheet has the org public switch
+  (`orgOpen`, `src/editor/EditorApp.ts`, `src/http/shell.ts`).
 
 ## Tests
 - `src/mail/mail.test.ts`: the sign-in link (same answer for every address, at most three, signs in once); the

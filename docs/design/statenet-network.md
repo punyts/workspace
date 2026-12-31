@@ -1,11 +1,12 @@
 # Statenet on the network: nodes at the edge, relays, aggregates
 
-Status: S7, S8 and S9 built in statenet, and S11a, S11b and S11 in Magnetic, 2026-11-19, S10, S10b and S12, 2026-11-20, and S13, 2026-11-22
-(see "As built"): Magnetic's servers save people's state through a relay to a separate aggregate, as a role that only
-reads the state tables, a Magnetic is reached from other computers on its local network over HTTPS, and a standalone
-stateui-mcp signs in there as the person and runs its tools in their workspace, and an org signs in
-with SAML, and the aggregate lists the relays linked to it, so relays route between groups. S11 is not deployed yet: the stack
-update (a new secret) and the deploy are the owner's. The checks of S10 and S10b from another computer are the owner's.
+Status: S7, S8 and S9 built in statenet, and S11a, S11b and S11 in Magnetic, 2026-11-19, S10, S10b and S12, 2026-11-20,
+and S13, 2026-11-22 (see "As built"): Magnetic's servers save people's state through a relay to a separate aggregate, as
+a role that only reads the state tables, a Magnetic is reached from other computers on its local network over HTTPS, and
+a standalone stateui-mcp signs in there as the person and runs its tools in their workspace, and an org signs in with
+SAML, and the aggregate lists the relays linked to it, so relays route between groups. S11 is not deployed yet: the
+stack update (a new secret) and the deploy are the owner's. The checks of S10 and S10b from another computer are the
+owner's.
 
 Asked for on 2026-11-19: "I want to bring the network stuff back, that's a big part of the statenet. We just need to
 make sure relays, nodes and aggregates auth with each other. Nodes should have a persistent connection with relays.
@@ -94,8 +95,9 @@ browser ──session──▶ node ══link══▶ relay ══link══�
 - A node opens its link to a relay when it starts, and a relay its link to an aggregate, before either serves
   anything. `createMeshUpstream` already keeps a link: pings, a timeout, a reconnect to the next parent, every
   subscription made again from its revision, and writes sent again and applied once by id. Nodes use the same client.
-- A node with no link keeps serving its browsers from memory and holds its changes as pending: nothing is durable,
-  so nothing says Saved, until the link is back. Past a limit of held changes it refuses writes rather than grow, and the browser says why.
+- A node with no link keeps serving its browsers from memory and holds its changes as pending: nothing is durable, so
+  nothing says Saved, until the link is back. Past a limit of held changes it refuses writes rather than grow, and the
+  browser says why.
 - A relay with no link up answers reads from its cache and refuses writes.
 
 ### Authentication between relays, nodes and aggregates (owner, 2026-11-19: keep today's certificates)
@@ -151,11 +153,11 @@ browser ──session──▶ node ══link══▶ relay ══link══�
   - The node treats its socket as that person's session: the same access checks, the same owner on what it makes,
     the same audit trail, with the session marked as an agent's. It can change what the person can and nothing else.
   - Signing the person out, or removing them from an org, ends the agent's access with theirs.
-- **Writing state without the tools.** A change to an app's data is already a plain write at a path
-  (`ui_state_set` is that and little more), and the person's session is all it needs. The tools stay for what a bare write does
-  not give: the app's parts (screens, components, logic, models) are checked whole before they are written, usage
-  and renames are followed, and the agent gets the catalog and the guide. So: data may be written directly, as
-  the person; parts go through the tools.
+- **Writing state without the tools.** A change to an app's data is already a plain write at a path (`ui_state_set` is
+  that and little more), and the person's session is all it needs. The tools stay for what a bare write does not give:
+  the app's parts (screens, components, logic, models) are checked whole before they are written, usage and renames are
+  followed, and the agent gets the catalog and the guide. So: data may be written directly, as the person; parts go
+  through the tools.
 
 ### Sign-in with SAML (owner, 2026-11-19)
 - An org may set a SAML 2.0 identity provider beside or instead of its OpenID Connect one: the metadata URL or XML,
@@ -299,11 +301,11 @@ browser ──▶ magnetic-2 ─┴══▶ relay-1 ══▶ aggregate-1 ─�
   (`statenet_namespace`, `statenet_node`, `owner_key`). It signs its own certificate with the statenet's authority,
   as a server does, renews the certificates of the relays linked to it, and gives them the directory (the nodes and
   the grant keys) read from the database.
-- **The servers link up to a relay** (`--relays`, `EDGE_RELAYS`) under a group (`--group`, `EDGE_GROUP`,
-  default the host's name; the stack sets one name for both servers). The group is in each server's certificate and
-  its `statenet_node` row (`group_name`). Every load, save and removal of a person's state goes up the server's link, through the
-  relay, to the aggregate. A server with no relays keeps the aggregate in its own process, as in S11a: one server
-  locally, the tests.
+- **The servers link up to a relay** (`--relays`, `EDGE_RELAYS`) under a group (`--group`, `EDGE_GROUP`, default the
+  host's name; the stack sets one name for both servers). The group is in each server's certificate and its
+  `statenet_node` row (`group_name`). Every load, save and removal of a person's state goes up the server's link,
+  through the relay, to the aggregate. A server with no relays keeps the aggregate in its own process, as in S11a: one
+  server locally, the tests.
 - **The aggregate finds an address's workspace in `statenet_namespace`**, read at each load, save and removal, never
   kept. A server records the workspace there before it sends anything for an address.
 - **The servers hold only `SELECT` on the state tables.** `magnetic migrate --app-role magnetic_app
@@ -317,7 +319,8 @@ browser ──▶ magnetic-2 ─┴══▶ relay-1 ══▶ aggregate-1 ─�
   on its client port gets live state by subscribing at the node that owns it, and an aggregate serves no
   subscriptions. It goes once a relay routes a browser's subscription down to the owning node.
 - The hosted stack gains `aggregate-1`; `relay-1` dials it; the servers dial `relay-1`. The role's password is a new
-  secret in the stack (`infra/aws/magnetic.yml`), and `infra/aws/host/common.sh` makes the role as it makes `magnetic_app`.
+  secret in the stack (`infra/aws/magnetic.yml`), and `infra/aws/host/common.sh` makes the role as it makes
+  `magnetic_app`.
 
 ## Stages
 | Stage | Delivers | Depends on |
@@ -359,8 +362,8 @@ browser ──▶ magnetic-2 ─┴══▶ relay-1 ══▶ aggregate-1 ─�
 ## As built
 
 ### S7: link rules, sealed links and certificate renewal (19 November 2026)
-- **statenet** `src/mesh/`, mesh protocol 2, 3 since relays under relays, 4 since requests, 5 since CBOR frames (a node of an older protocol is refused, so servers and relays are upgraded
-  together):
+- **statenet** `src/mesh/`, mesh protocol 2, 3 since relays under relays, 4 since requests, 5 since CBOR frames (a node
+  of an older protocol is refused, so servers and relays are upgraded together):
   - `mayLink(dialler, server)` (`certificates.ts`) is the table of who links to whom. The server end refuses a
     hello whose certificate's role may not link to its own, or names another role than the hello; the dialling end
     refuses a parent of a role it does not link to.
@@ -379,10 +382,10 @@ browser ──▶ magnetic-2 ─┴══▶ relay-1 ══▶ aggregate-1 ─�
     next certificate over its file.
   - `certificate` may be a function on the server, the upstream and the owner mesh, for a node that signs its own.
   - Tests: `src/mesh/network.test.ts` (16), over real sockets but for the seal's own.
-- **statenet** `src/node/StatenetNode.ts` (Magnetic's until stage 5b of statenet-seed.md): a server links another only while the directory lists it with the key
-  it shows (`requireListed: ['owner']`, with `reread`); certificates last seven days; a server signs its own again at
-  half of that; `StatenetAuthority.renew` answers `certify`, for a server only while it is listed. Checked by
-  `src/server/statenet.test.ts`, unchanged.
+- **statenet** `src/node/StatenetNode.ts` (Magnetic's until stage 5b of statenet-seed.md): a server links another only
+  while the directory lists it with the key it shows (`requireListed: ['owner']`, with `reread`); certificates last
+  seven days; a server signs its own again at half of that; `StatenetAuthority.renew` answers `certify`, for a server
+  only while it is listed. Checked by `src/server/statenet.test.ts`, unchanged.
 - Deviations:
   - **A server may bind any address:** every link is sealed, so the rule "no binding off loopback without
     encryption" has nothing left to refuse.
@@ -400,12 +403,12 @@ browser ──▶ magnetic-2 ─┴══▶ relay-1 ══▶ aggregate-1 ─�
   - `createAggregate(storage)` is the writer. Its storage port is state-sync's `EpochStorage`, so Postgres is
     stateui-pg's `PgEpochStorage` as it is, and files are the new `createFileEpochStorage`
     (`src/FileEpochStorage.ts`: a namespace's file and, beside it, the newest epoch it was saved under).
-  - The saves of a namespace run one at a time. Those that arrive while one runs are folded into the newest, and
-    every node waiting on an earlier revision is answered when it lands. A save at or below what landed under its
-    epoch writes nothing (a resend): by revision, then by serial, which counts the saves that take no revision
-    (`$.server` writes, requests; [statenet-requests.md](statenet-requests.md)). A save under an older epoch is answered `fenced`, by the aggregate's own count
-    or by the storage's fence, and a waiting save of the old owner is fenced when the new owner's takes its place.
-    `mayPersist` lets an aggregate with the directory refuse a node that does not order the address.
+  - The saves of a namespace run one at a time. Those that arrive while one runs are folded into the newest, and every
+    node waiting on an earlier revision is answered when it lands. A save at or below what landed under its epoch writes
+    nothing (a resend): by revision, then by serial, which counts the saves that take no revision (`$.server` writes,
+    requests; [statenet-requests.md](statenet-requests.md)). A save under an older epoch is answered `fenced`, by the
+    aggregate's own count or by the storage's fence, and a waiting save of the old owner is fenced when the new owner's
+    takes its place. `mayPersist` lets an aggregate with the directory refuse a node that does not order the address.
   - `createAggregateStorage(link)` is a node's storage: a save is done when the aggregate answers `saved`, which is
     when the authority calls the change durable; `fenced` throws `FencedError`, so the node stops ordering. The
     link is an aggregate in the same process, or a node's link up the mesh.
@@ -573,18 +576,18 @@ person's state of the app), `<owner>/data/<dataset>` is `$.data.<dataset>`. The 
 The owner in an address, a grant's issuer and subject, and the owner beside a signing key are owner numbers. A
 person's own workspace and an org's workspace go by the person's and the org's number; an org as a subject is
 `org:<number>`. Magnetic's own tables and pages keep ids; the server turns one into the other where they meet.
-- **statenet** `src/node/OwnerNumbers.ts` (Magnetic's until stage 5b): the `OwnerNames` of `@punyts/statenet/stateui` over an
-  `OwnerStore` (`PgOwnerStore` over `statenet_owner` in statenet-pg). `load` reads
-  every owner at start; `ensure` (ids) and `learn` (a number) read what is missing, and the server calls them where
-  an owner first comes up: a session's person, a workspace opened, a namespace taken over by its address. `of` and
-  `idOf` answer from what is known: an id never looked up is an error, never passed off as its own name, so nothing
-  is addressed half by id and half by number; an id looked up that is no owner's goes by itself. `nameOf`,
-  `idOfName`, `address` and `addressById` convert grants' names and addresses either way.
-- **Magnetic** `StateGrants` issues, checks, lists and revokes by numbers and gives its callers ids back; key
-  rotation, the grant routes, the support list (`src/orgs/Instances.ts`), retention (`statenet-pg/src/edge/orgs/Policies.ts`), an
-  org's read revoked when a member leaves (`statenet-pg/src/edge/orgs/Orgs.ts`), the person's apps list and the statenet node use the
-  numbers. `startMagnetic` hands one `OwnerNumbers` to all of them, to stateui-mcp's `createServices` and to
-  stateui-pg's storage, and `RunningMagnetic.owners` exposes it.
+- **statenet** `src/node/OwnerNumbers.ts` (Magnetic's until stage 5b): the `OwnerNames` of `@punyts/statenet/stateui`
+  over an `OwnerStore` (`PgOwnerStore` over `statenet_owner` in statenet-pg). `load` reads every owner at start;
+  `ensure` (ids) and `learn` (a number) read what is missing, and the server calls them where an owner first comes up: a
+  session's person, a workspace opened, a namespace taken over by its address. `of` and `idOf` answer from what is
+  known: an id never looked up is an error, never passed off as its own name, so nothing is addressed half by id and
+  half by number; an id looked up that is no owner's goes by itself. `nameOf`, `idOfName`, `address` and `addressById`
+  convert grants' names and addresses either way.
+- **Magnetic** `StateGrants` issues, checks, lists and revokes by numbers and gives its callers ids back; key rotation,
+  the grant routes, the support list (`src/orgs/Instances.ts`), retention (`statenet-pg/src/edge/orgs/Policies.ts`), an
+  org's read revoked when a member leaves (`statenet-pg/src/edge/orgs/Orgs.ts`), the person's apps list and the statenet
+  node use the numbers. `startMagnetic` hands one `OwnerNumbers` to all of them, to stateui-mcp's `createServices` and
+  to stateui-pg's storage, and `RunningMagnetic.owners` exposes it.
 - Checked: stateui-mcp 1086, stateui-pg 57, statenet 65, Magnetic 284 unit tests.
 - Not yet done:
   - Settled by state-definitions-and-instances.md: the definition is at `$.components.<app>` and every use, the
@@ -602,10 +605,10 @@ person's own workspace and an org's workspace go by the person's and the org's n
 - **statenet and statenet-pg** (Magnetic's until stage 5b of statenet-seed.md):
   - statenet-pg `src/state/nodeStores.ts`: `PgNamespaceWorkspaces` records an address's workspace in
     `statenet_namespace` when it has none (`record`) and moves it (`place`); `aggregateStorage` is the aggregate's
-    storage, reading the workspace there at each load, save and removal and refusing an address with none;
-    statenet's `StateWriter` (`src/node/StateWriter.ts`) is how a server changes state: `forWorkspace` (an instance's loads, saves and removals, recorded
-    first), `remove` (at the head's epoch) and `move` (load, remove, place in the new workspace, save at the same
-    epoch).
+    storage, reading the workspace there at each load, save and removal and refusing an address with none; statenet's
+    `StateWriter` (`src/node/StateWriter.ts`) is how a server changes state: `forWorkspace` (an instance's loads, saves
+    and removals, recorded first), `remove` (at the head's epoch) and `move` (load, remove, place in the new workspace,
+    save at the same epoch).
   - statenet `src/node/aggregate.ts`: `startStatenetAggregate` signs its own `aggregate` certificate with
     `StatenetAuthority` (again after three and a half days), runs `startAggregateNode` over the storage it is given
     (`aggregateStorage`), renews relays' certificates, and gives the relays the directory (`NodeDirectory.view`,
@@ -646,9 +649,9 @@ person's own workspace and an org's workspace go by the person's and the org's n
   `node:https`, the pages and sockets on the main port and the runtime frame on the runtime port, both origins named
   `https://<Host>:<port>` for its requests. `isNetworkRequest` (the socket is TLS) and `networkOrigin` are exported.
 - **Magnetic**:
-  - `statenet/src/edge/http/localTls.ts`: `makeCertificateAuthority`, `issueServerCertificate` (X.509 v3 written as DER, ECDSA
-    P-256 with SHA-256; the authority 10 years, a server certificate 397 days with its names as subject alternative
-    names and `serverAuth`), `localTls(dir, machine, names)` and `localSecretKey(dataDir)`.
+  - `statenet/src/edge/http/localTls.ts`: `makeCertificateAuthority`, `issueServerCertificate` (X.509 v3 written as DER,
+    ECDSA P-256 with SHA-256; the authority 10 years, a server certificate 397 days with its names as subject
+    alternative names and `serverAuth`), `localTls(dir, machine, names)` and `localSecretKey(dataDir)`.
   - Options `--network-host`, `--tls-cert`, `--tls-key` (`EDGE_NETWORK_HOST`, `EDGE_TLS_CERT`,
     `EDGE_TLS_KEY`). A wildcard or loopback address is refused, and so is `--public-origin` with it. `cli.ts`
     makes the certificate for the address, the machine's name and `<name>.local`, and uses `localSecretKey` in every
@@ -657,9 +660,9 @@ person's own workspace and an org's workspace go by the person's and the org's n
   - `startMagnetic` takes `network`; `fromNetwork(request)` drives the sign-in page (no providers, development users or
     work email, the notice how to sign in), the 403 at `/signin/dev`, Secure cookies and the runtime origin's scheme.
     `RunningMagnetic.networkOrigin`.
-  - `statenet-pg/src/edge/accounts/DeviceLinks.ts` and `device_link` in `migrations/0001_baseline.sql`; routes `GET /settings/device`
-    (the link page), `GET /signin/link/<token>` (the sign-in page with one "Continue as" button) and `POST
-    /signin/link`. Your apps has the `device` link beside Data. Texts in English, German, French and Spanish.
+  - `statenet-pg/src/edge/accounts/DeviceLinks.ts` and `device_link` in `migrations/0001_baseline.sql`; routes `GET
+    /settings/device` (the link page), `GET /signin/link/<token>` (the sign-in page with one "Continue as" button) and
+    `POST /signin/link`. Your apps has the `device` link beside Data. Texts in English, German, French and Spanish.
 - Checked: `localTls.test.ts` (the chain, the names, a real TLS handshake trusting only the authority, a certificate
   kept or made again, the secret key), `deviceLinks.test.ts` (once, ten minutes, only the hash), `network.test.ts` (the
   pages and runtime frame over HTTPS at a second address, no development sign-in there, a link made on loopback that
@@ -680,14 +683,15 @@ person's own workspace and an org's workspace go by the person's and the org's n
 - **Magnetic**:
   - `migrations/0001_baseline.sql`: `agent_code` (an ask, then its code, ten minutes) and `agent_token` (access and
     refresh hashes), both referencing the person and the approving `session` row, deleted with it.
-  - `statenet-pg/src/edge/accounts/AgentTokens.ts`: `ask`, `allow` (once, from the same session), `exchange` (the code taken once, the
-    redirect and the challenge checked), `refresh` (taken once, a new pair), `find`; `isLoopbackRedirect`, `isAgentAsk`.
-  - `src/agent/agentRoutes.ts`: `GET /agent/authorize`, `GET /agent/allow/<id>`, `POST /agent/token`,
-    `GET /agent/tools` and `POST /agent/call` (Bearer; 401 with `WWW-Authenticate` when refused). The calls run in the
-    workspace the agent sends (`workspace`, checked against `places`: the person's own unless an org of theirs keeps
-    apps in the org, and each org where they are a builder or above), else the default, with `toolsOf(services)`
-    less `WITHHELD_TOOLS` and `buildServerInstructions`; `ui_workspace` lists and chooses (2026-12-03). Each call is reported with the person, the tool and whether it
-    succeeded, nothing of its arguments.
+  - `statenet-pg/src/edge/accounts/AgentTokens.ts`: `ask`, `allow` (once, from the same session), `exchange` (the code
+    taken once, the redirect and the challenge checked), `refresh` (taken once, a new pair), `find`;
+    `isLoopbackRedirect`, `isAgentAsk`.
+  - `src/agent/agentRoutes.ts`: `GET /agent/authorize`, `GET /agent/allow/<id>`, `POST /agent/token`, `GET /agent/tools`
+    and `POST /agent/call` (Bearer; 401 with `WWW-Authenticate` when refused). The calls run in the workspace the agent
+    sends (`workspace`, checked against `places`: the person's own unless an org of theirs keeps apps in the org, and
+    each org where they are a builder or above), else the default, with `toolsOf(services)` less `WITHHELD_TOOLS` and
+    `buildServerInstructions`; `ui_workspace` lists and chooses (2026-12-03). Each call is reported with the person, the
+    tool and whether it succeeded, nothing of its arguments.
   - `startMagnetic`: the sign-in page takes one button (`SignInButton`, a post or a navigation), used by the device link
     and the agent's ask. Texts `signin.agentAs`, `signin.agentText`, `signin.agentUsed` in four languages.
 - **stateui-mcp**:
@@ -726,20 +730,21 @@ person's own workspace and an org's workspace go by the person's and the org's n
     certificates, the email attribute, `enabled`, `fetched_at`, `fetch_error`), `saml_request` (one sign-in: the
     browser's key hash, `next`, ten minutes, then the subject and profile once answered) and `saml_assertion` (hashes
     of assertions taken, until they expire).
-  - `statenet/src/edge/auth/samlMetadata.ts`: `parseIdpMetadata` (an `EntityDescriptor` or the first identity provider of an
-    `EntitiesDescriptor`; the HTTP-Redirect sign-in URL; signing certificates; a document type declaration refused),
-    `fetchIdpMetadata` (https, or http on loopback; ten seconds; 1 MB, counted as it streams).
-  - `statenet-pg/src/edge/auth/SamlSignIn.ts`: `start`, `answer`, `finish`, and the cache node-saml keeps requests and assertions in,
-    over those tables. `samlProfileOf` reads the email from the named attribute, the usual ones, or an email NameID.
+  - `statenet/src/edge/auth/samlMetadata.ts`: `parseIdpMetadata` (an `EntityDescriptor` or the first identity provider
+    of an `EntitiesDescriptor`; the HTTP-Redirect sign-in URL; signing certificates; a document type declaration
+    refused), `fetchIdpMetadata` (https, or http on loopback; ten seconds; 1 MB, counted as it streams).
+  - `statenet-pg/src/edge/auth/SamlSignIn.ts`: `start`, `answer`, `finish`, and the cache node-saml keeps requests and
+    assertions in, over those tables. `samlProfileOf` reads the email from the named attribute, the usual ones, or an
+    email NameID.
   - `statenet-pg/src/edge/orgs/Saml.ts`: `OrgSaml` (`get` for admins, `set` for owners, `provider`, `refreshDue`);
     `samlIdentityProvider`. `statenet-pg/src/edge/orgs/Sso.ts` switches SAML off when OpenID Connect is switched on.
   - Routes: `GET|POST /orgs/<id>/saml`, the settings page's SAML section (action `saml`), `POST /auth/saml/<orgId>`
     and `GET /auth/saml/<orgId>/finish`; `/signin/sso` tries the org's SAML provider first. `completeSignIn` is the
     rules, the account, the beta, the audit and the session, shared with OpenID Connect. Metadata a day old is read
     again by an hourly sweep. Texts `orgs.saml*`, `metadata*`, `emailAttribute` in four languages.
-  - `statenet/src/edge/testing/mockSamlProvider.ts`: a provider on loopback with metadata, a sign-in URL that reads the request,
-    and answers signed with an RSA key whose certificate `issueSigningCertificate` (`localTls.ts`) makes; it can
-    answer unsigned, expired, for another audience, signed with another key or from another issuer.
+  - `statenet/src/edge/testing/mockSamlProvider.ts`: a provider on loopback with metadata, a sign-in URL that reads the
+    request, and answers signed with an RSA key whose certificate `issueSigningCertificate` (`localTls.ts`) makes; it
+    can answer unsigned, expired, for another audience, signed with another key or from another issuer.
 - **stateui-mcp**: `startHttpServer`'s `crossOriginPost(path)`, so the provider's post from its own site reaches the
   route.
 - Checked: `samlMetadata.test.ts` and `saml.test.ts` (owner-only settings and refused metadata; a person signs in and

@@ -48,6 +48,9 @@ else (connections, templates, notices, payments, billing, the agent) is built on
 - The edge is the default; the browser calls directly only where an endpoint says `direct`.
 - Secrets stay on the edge.
 - Never log headers, bodies, prompts or secrets.
+- A refused call (`CallRefused`) carries a catalog code (`SUI-HTTP-*`, `SUI-MAIL-*`, `SUI-ASK-*`, `SUI-RENDER-*`,
+  `SUI-MEDIA-FILE`, `SUI-HISTORY-*`, `SUI-RUN-RATE`) and a message of names, paths and limits, never values. The
+  answer status stays apart, in `status`, for the route or the effect's `error` to show.
 
 ## Build order
 

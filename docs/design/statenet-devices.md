@@ -43,8 +43,8 @@ either acting as a client or a server").
 
 ### As a client
 
-The lane once named `runs: 'browser'` is now `runs: 'client'` (owner, 2026-12-29: "maybe we don't call it browser lane, maybe
-client lane?"): it is logic that runs where a person or device uses the app, of which a browser is one case. The
+The lane once named `runs: 'browser'` is now `runs: 'client'` (owner, 2026-12-29: "maybe we don't call it browser lane,
+maybe client lane?"): it is logic that runs where a person or device uses the app, of which a browser is one case. The
 `browser` effect kind keeps its name, since its effects need a browser.
 
 A client device runs the app's client-lane logic in its own instance, as a browser does, with no DOM: the

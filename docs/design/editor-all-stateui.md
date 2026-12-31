@@ -111,21 +111,20 @@ runs its tools:
 4. **The inspector**: selection, hover and placing over the live app as overlays; the properties as the property
    inspector component; the actions, links, Save a record and data sections as compositions over computes.
    `inspect.ts` is removed. It moves in four parts, each taking its share out of `inspect.ts`:
-   - 4a **Selection**: the Select tool's layer over the live app is the board's composition. While the tool is Select
-     or Place, the live card measures every node of its screen and its overlay holds a drawing that covers the app
-     (the app gets no presses): one transparent rect per box, which raises `press` (select) and `hover`, and the
-     outlines and tags of the selected and hovered nodes, with the hovered container's gaps and grid cells. Those
-     come from `embeddedApp`'s `marks` (records naming node paths, with fields of their own) and what it exposes
-     for them: `marked`, each mark with its node's box, and `markedLayout`, the gaps and cells of the marks that ask
-     for `layout`. The Move tool is the board viewport's `hand`. The shield, the frame loop that followed the card
-     and the overlay's DOM leave `inspect.ts`; placing moved to the board in 4d.
-     As built: `marks`, `marked` and `markedLayout` on `embeddedApp` (stateui-components
-     `src/shared/embed/marks.ts`, tests in `marks.test.ts`); the board's `inspect` drawing in the live card's overlay
-     (magnetic `scripts/system/editor/screens.mjs`), clear so the app shows through, with tags and lines sized by the
-     board's zoom; the rows' `noInspect` and `marks`, `markSelected`, `pickHover` and the Move tool's `hand` in
-     statenet `src/edge/http/screens.ts`, its `pick` presses and hovers in `src/edge/screens/ScreensPage.ts`; the
-     selection told to the board by `inspect.ts` (`markOnBoard`). The drawing stays under the Move tool, so the selection
-     stays outlined while the board pans.
+   - 4a **Selection**: the Select tool's layer over the live app is the board's composition. While the tool is Select or
+     Place, the live card measures every node of its screen and its overlay holds a drawing that covers the app (the app
+     gets no presses): one transparent rect per box, which raises `press` (select) and `hover`, and the outlines and
+     tags of the selected and hovered nodes, with the hovered container's gaps and grid cells. Those come from
+     `embeddedApp`'s `marks` (records naming node paths, with fields of their own) and what it exposes for them:
+     `marked`, each mark with its node's box, and `markedLayout`, the gaps and cells of the marks that ask for `layout`.
+     The Move tool is the board viewport's `hand`. The shield, the frame loop that followed the card and the overlay's
+     DOM leave `inspect.ts`; placing moved to the board in 4d. As built: `marks`, `marked` and `markedLayout` on
+     `embeddedApp` (stateui-components `src/shared/embed/marks.ts`, tests in `marks.test.ts`); the board's `inspect`
+     drawing in the live card's overlay (magnetic `scripts/system/editor/screens.mjs`), clear so the app shows through,
+     with tags and lines sized by the board's zoom; the rows' `noInspect` and `marks`, `markSelected`, `pickHover` and
+     the Move tool's `hand` in statenet `src/edge/http/screens.ts`, its `pick` presses and hovers in
+     `src/edge/screens/ScreensPage.ts`; the selection told to the board by `inspect.ts` (`markOnBoard`). The drawing
+     stays under the Move tool, so the selection stays outlined while the board pans.
    - 4b **Properties**: `propertyInspector` (stateui-components, forms) draws a node's properties from its
      component's property shapes, in the groups text, settings, options, look and motion, each a disclosure, and each
      property by its shape: a switch, a choice of its `values`, a number, a text (or a text or a number), plural forms
@@ -159,33 +158,31 @@ runs its tools:
      as it sends its own (its Undo step, refusals, the part drawn before the server answers) and empties the intent; a
      problem is said in the status line. A section's state is its own record under
      `$.data.inspect`, so nothing is drawn by script and nothing is attached to the component's state from outside.
-   - 4d **Placing and Undo**: placing a library card, moving a part, the Undo stack in state, the keys.
-     Placing: while a component card or a part is being placed, the live card's `embeddedApp` is given `drop`
-     (`{ kind: 'part' | 'records', move?, unit }`) and works out from its measured nodes `dropZones` (transparent
-     rects tiling each container that takes children, inner after outer: bands between a row's or a column's children,
-     the halves of a grid's cells, the whole area of an adhoc layout, one zone for an empty container),
-     `dropSections` (the containers' outlines and tags) and, for the zone `dropAt` names, `dropTarget` and
-     `dropLine`. The board draws them in the inspect drawing and hears a zone's `hover` (`dropAt`), `press` and
-     `drop`; the script only makes the node write. A drawing shape raises `drop` when a pointer let go over it was
-     pressed somewhere else, and a card being dragged lets go of the pointer and follows it on the window, so a card
-     dragged from the Blocks modal lands on the zone under it. Moving a part is the inspector's Move button: the part
-     is then placed like a card. Placing a theme, logic, a screen or a dataset with no records part shown keeps the
-     script's zone layer until stage 6.
-     Undo: the write effects keep the history (stateui-app's `LogicRevision` `history` and `step`): a request's
-     `undo` field (`{ what, back }`, each write back an effect and its request) is not sent and makes the write a
-     step of `$.data.writes.history` (`{ undo, redo, replayed }`, at most 20 steps). Writing `undo` or `redo` at
-     `history.run` replays the step's writes; the inspector has no Undo and Redo buttons (owner, 2026-12-19: "Let's
-     remove the undo/redo buttons here"), only the keys. A refused write, a write without a step or another revision empties both
-     stacks. Setting writes, translations, logic units, placing (the page names the new node, so the step removes it)
-     and moving (the step moves the part back before its old next sibling, with its old placement) are steps. The
-     keys stay in the page script until stage 6, because the focus moves between the editor's app and the board's:
-     Ctrl+Z and Ctrl+Shift+Z write `history.run` through `shell.stepHistory`; Delete, Backspace, Alt+Arrow and
-     Escape are unchanged.
-     As built: stateui-app `src/core/logic/effects.ts`, `types.ts` and `read.ts` (tests in `request.test.ts`);
-     stateui-2d `src/drawing/svgRenderer.ts` and `canvasRenderer.ts` (`drop`); stateui-components
-     `src/shared/embed/drops.ts` (tests in `drops.test.ts`), `embedded-app` and the card's drag; magnetic `scripts/system/editor/screens.mjs` and `editor.mjs`; statenet
-     `src/edge/http/inspect.ts` (`commitDrop`, `freeKey`, `moveBack`, `historyChanged`), `history.ts`
-     (`effectWrite`, `undoOf`; tests in `history.test.ts`), `screens.ts`, `views.ts` and `shell.ts`
+   - 4d **Placing and Undo**: placing a library card, moving a part, the Undo stack in state, the keys. Placing: while a
+     component card or a part is being placed, the live card's `embeddedApp` is given `drop` (`{ kind: 'part' |
+     'records', move?, unit }`) and works out from its measured nodes `dropZones` (transparent rects tiling each
+     container that takes children, inner after outer: bands between a row's or a column's children, the halves of a
+     grid's cells, the whole area of an adhoc layout, one zone for an empty container), `dropSections` (the containers'
+     outlines and tags) and, for the zone `dropAt` names, `dropTarget` and `dropLine`. The board draws them in the
+     inspect drawing and hears a zone's `hover` (`dropAt`), `press` and `drop`; the script only makes the node write. A
+     drawing shape raises `drop` when a pointer let go over it was pressed somewhere else, and a card being dragged lets
+     go of the pointer and follows it on the window, so a card dragged from the Blocks modal lands on the zone under it.
+     Moving a part is the inspector's Move button: the part is then placed like a card. Placing a theme, logic, a screen
+     or a dataset with no records part shown keeps the script's zone layer until stage 6. Undo: the write effects keep
+     the history (stateui-app's `LogicRevision` `history` and `step`): a request's `undo` field (`{ what, back }`, each
+     write back an effect and its request) is not sent and makes the write a step of `$.data.writes.history` (`{ undo,
+     redo, replayed }`, at most 20 steps). Writing `undo` or `redo` at `history.run` replays the step's writes; the
+     inspector has no Undo and Redo buttons (owner, 2026-12-19: "Let's remove the undo/redo buttons here"), only the
+     keys. A refused write, a write without a step or another revision empties both stacks. Setting writes,
+     translations, logic units, placing (the page names the new node, so the step removes it) and moving (the step moves
+     the part back before its old next sibling, with its old placement) are steps. The keys stay in the page script
+     until stage 6, because the focus moves between the editor's app and the board's: Ctrl+Z and Ctrl+Shift+Z write
+     `history.run` through `shell.stepHistory`; Delete, Backspace, Alt+Arrow and Escape are unchanged. As built:
+     stateui-app `src/core/logic/effects.ts`, `types.ts` and `read.ts` (tests in `request.test.ts`); stateui-2d
+     `src/drawing/svgRenderer.ts` and `canvasRenderer.ts` (`drop`); stateui-components `src/shared/embed/drops.ts`
+     (tests in `drops.test.ts`), `embedded-app` and the card's drag; magnetic `scripts/system/editor/screens.mjs` and
+     `editor.mjs`; statenet `src/edge/http/inspect.ts` (`commitDrop`, `freeKey`, `moveBack`, `historyChanged`),
+     `history.ts` (`effectWrite`, `undoOf`; tests in `history.test.ts`), `screens.ts`, `views.ts` and `shell.ts`
      (`stepHistory`). The inspector's own layer, shield, overlay and the loop that followed the card are gone.
 5. **The views**: Statenet, Theme, Logic, Locale and the side panel read and write through their pages' own effects.
    `views.ts` is removed.
@@ -213,25 +210,24 @@ runs its tools:
      magnetic `scripts/system/editor/theme.mjs`, `editor.mjs` (the Themes panel, the Code pane's Preview) and
      `screens.mjs`. The theme org's duplicate shape, spacing and elevation facets were merged (stateui-mcp
      `scripts/themes`).
-   - 5b **Locale** (owner, 2026-12-23: "Yes, do Locale"). The Locale page reads the app's texts and translations
-     (`GET /edit/<id>/views/locale`) and draws them from the person's choices through computes of
-     stateui-components' `localeView`, `localeAct`, `localeChange`, `localeSave` and `localeSaid`; its words are
-     hidden texts of the page, so the page's locale translates them. A translation typed is saved 600 ms after typing
-     pauses, as every row that differs from the app's in one change at the revision the page holds; the route writes
-     it tree by tree, each write at the revision the last answered, so translations of a screen and the app node go
-     together. A save refused for a conflict goes again once the revision moves on. Add, Remove (confirmed in a dialog
-     for a language the app holds), the default language and Remove them are the page's rules and its change effect.
-     The editor hands the page the app, the revision, the view shown, the way back and the language the board shows
-     the app in, and keeps the revision, the language translated into (which the agent is told), the languages held
-     unsaved (which the inspector's Translations offer) and what the page asks: Show on the board and Open the run
-     page, which the shell's views block acts on. A re-read while the person types can drop the keystrokes after the save went out,
-     a refused translation stays in its field, and Saved stays until the next save.
-     As built: stateui-components `src/shared/views/localeView.ts` (tests in `localeView.test.ts`) and
-     `src/functions/embeddedApp.ts`; statenet `src/edge/server/viewRoutes.ts` (`changeLocale`),
-     `src/edge/locale/LocalePage.ts`, `localeRefusal.ts` (tests in `localeRefusal.test.ts`; `localeFields.ts` is
-     gone), `src/edge/pages/ownMaps.ts`, `src/edge/http/views.ts` and `src/edge/editor/EditorApp.ts`; magnetic
-     `scripts/system/editor/locale.mjs` (`LOCALE_LOGIC`), `editor.mjs` (`LOCALE_BOUND`) and `texts.mjs`;
-     statenet-server `src/server/viewRoutes.test.ts` (two trees in one save).
+   - 5b **Locale** (owner, 2026-12-23: "Yes, do Locale"). The Locale page reads the app's texts and translations (`GET
+     /edit/<id>/views/locale`) and draws them from the person's choices through computes of stateui-components'
+     `localeView`, `localeAct`, `localeChange`, `localeSave` and `localeSaid`; its words are hidden texts of the page,
+     so the page's locale translates them. A translation typed is saved 600 ms after typing pauses, as every row that
+     differs from the app's in one change at the revision the page holds; the route writes it tree by tree, each write
+     at the revision the last answered, so translations of a screen and the app node go together. A save refused for a
+     conflict goes again once the revision moves on. Add, Remove (confirmed in a dialog for a language the app holds),
+     the default language and Remove them are the page's rules and its change effect. The editor hands the page the app,
+     the revision, the view shown, the way back and the language the board shows the app in, and keeps the revision, the
+     language translated into (which the agent is told), the languages held unsaved (which the inspector's Translations
+     offer) and what the page asks: Show on the board and Open the run page, which the shell's views block acts on. A
+     re-read while the person types can drop the keystrokes after the save went out, a refused translation stays in its
+     field, and Saved stays until the next save. As built: stateui-components `src/shared/views/localeView.ts` (tests in
+     `localeView.test.ts`) and `src/functions/embeddedApp.ts`; statenet `src/edge/server/viewRoutes.ts`
+     (`changeLocale`), `src/edge/locale/LocalePage.ts`, `localeRefusal.ts` (tests in `localeRefusal.test.ts`;
+     `localeFields.ts` is gone), `src/edge/pages/ownMaps.ts`, `src/edge/http/views.ts` and
+     `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/locale.mjs` (`LOCALE_LOGIC`), `editor.mjs`
+     (`LOCALE_BOUND`) and `texts.mjs`; statenet-server `src/server/viewRoutes.test.ts` (two trees in one save).
    - 5c **Logic** (owner, 2026-12-23: "Yes, do Logic"). The Logic page reads the app's units and the screens' handlers
      (`GET /edit/<id>/views/logic`) and draws a card per unit in its lane through stateui-components' `logicView`. A
      card moved to the other lane by its button (`$row.runs`) or dragged on the board, and a unit deleted once a dialog
@@ -304,25 +300,24 @@ runs its tools:
      sheets' functions draw what they answered (`shareRows`, `branchRows`, `mountRows`, `askRows`). A button presses
      through its `on` handler, which snapshots what the sheets hold; `sheetAct` makes the request of the route, the
      question a revoke asks first (a dialog), where the editor goes, or a line, and `sheetSaid` says the line once it is
-     answered. The sheets' opening and closing became the editor's logic in 6e; and carries out what only
-     a window does (`shellGo`: copy a link, open a page in a new tab, leave for the team defaults, ask the agent) until
-     6f gave StateUI the window (copy, open, leave).
-     As built: stateui-components `src/shared/views/editorSheets.ts` (test beside it) and `src/functions/embeddedApp.ts`;
-     statenet `src/edge/http/shell.ts` (`teamDefaults` in the editor's data, `shellGo`) and `src/edge/pages/ownMaps.ts`;
-     magnetic `scripts/system/editor/editor.mjs` (the `sheets` record, `SHEETS_LOGIC`, `shConfirm`, `shW_<word>`) and
-     `texts.mjs`; magnetic `test/systemSeed.test.ts`.
-   - 6c **The chat**: the messages, the agent's events, the agent use, the models, what the next request is about,
-     Send, Stop and Continue. The agent's events are a streaming read since 6l. `chatFold` folds them into the conversation and `chatShown` draws it. A request typed,
-     Continue, an idea of the blank app or a row's ask is `chatSent`; a rule keeps it with what the editor holds then,
-     and `chatSend` makes the request of POST `/turns`, whose refusal the chat bar says. Stop and the agent use are
-     request effects; the chips of what the next request is about are `chatFocus`. An `on` handler's value may now be
-     the event's payload (`'$event'`), which the textarea's `send` and the chip list's `remove` hand over. The page keeps
-     the app read again after a turn; the model kept in this browser became the logic's in 6f.
-     As built: stateui-app `src/dom/on/commands.ts` (`$event`, test beside it) and `src/core/logicVocabulary.ts` (the
-     logic's vocabulary, which the runtime's `core` may hold); stateui-components `src/shared/views/editorChat.ts` (test
-     beside it) and `src/functions/embeddedApp.ts`; statenet `src/edge/http/shell.ts` and
-     `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs` (the `talk` record, `CHAT_LOGIC`,
-     `chW_<word>`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`.
+     answered. The sheets' opening and closing became the editor's logic in 6e; and carries out what only a window does
+     (`shellGo`: copy a link, open a page in a new tab, leave for the team defaults, ask the agent) until 6f gave
+     StateUI the window (copy, open, leave). As built: stateui-components `src/shared/views/editorSheets.ts` (test
+     beside it) and `src/functions/embeddedApp.ts`; statenet `src/edge/http/shell.ts` (`teamDefaults` in the editor's
+     data, `shellGo`) and `src/edge/pages/ownMaps.ts`; magnetic `scripts/system/editor/editor.mjs` (the `sheets` record,
+     `SHEETS_LOGIC`, `shConfirm`, `shW_<word>`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`.
+   - 6c **The chat**: the messages, the agent's events, the agent use, the models, what the next request is about, Send,
+     Stop and Continue. The agent's events are a streaming read since 6l. `chatFold` folds them into the conversation
+     and `chatShown` draws it. A request typed, Continue, an idea of the blank app or a row's ask is `chatSent`; a rule
+     keeps it with what the editor holds then, and `chatSend` makes the request of POST `/turns`, whose refusal the chat
+     bar says. Stop and the agent use are request effects; the chips of what the next request is about are `chatFocus`.
+     An `on` handler's value may now be the event's payload (`'$event'`), which the textarea's `send` and the chip
+     list's `remove` hand over. The page keeps the app read again after a turn; the model kept in this browser became
+     the logic's in 6f. As built: stateui-app `src/dom/on/commands.ts` (`$event`, test beside it) and
+     `src/core/logicVocabulary.ts` (the logic's vocabulary, which the runtime's `core` may hold); stateui-components
+     `src/shared/views/editorChat.ts` (test beside it) and `src/functions/embeddedApp.ts`; statenet
+     `src/edge/http/shell.ts` and `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/editor.mjs` (the
+     `talk` record, `CHAT_LOGIC`, `chW_<word>`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`.
    - 6d **The frame and the choices**: the device and size, the turn, the zoom and fit, the Appearance sheet, the blank
      app's hint, the tools and the layers' buttons. `frameShown` settles the frame on a size its device has; the turn,
      the tools (`toolNow`, placing shown as Select) and the one layer on are fields their buttons set, which rules draw.
@@ -338,17 +333,17 @@ runs its tools:
      `src/edge/pages/ownMaps.ts`; magnetic `scripts/system/editor/editor.mjs` (the `choices` record, `FRAME_LOGIC`,
      `frW_<word>`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`.
    - 6e **The address and the keys**: where the person is kept in state and the address, Back and Forward, the editor's
-     keys, and zooming between the editor, the running app and the board. A sheet's button asks for it (`sheetAsk`):
-     one sheet at a time, pressed again it closes; the Blocks modal's button, its close and a view other than Screens
-     set `libraryOpen`, which a rule draws on the modal and its buttons by node id. `openShown` names what is open as
-     the address does (`openNow`); the page keeps that in the address and history, and hands Back, Forward and a link's
+     keys, and zooming between the editor, the running app and the board. A sheet's button asks for it (`sheetAsk`): one
+     sheet at a time, pressed again it closes; the Blocks modal's button, its close and a view other than Screens set
+     `libraryOpen`, which a rule draws on the modal and its buttons by node id. `openShown` names what is open as the
+     address does (`openNow`); the page keeps that in the address and history, and hands Back, Forward and a link's
      `?open=` to the logic (`openAsked`), which opens what it names and keeps the inspector. A key the page hears
-     (`keyHeard`) picks a tool, zooms, opens a side panel or the Blocks modal; Escape closes the Blocks modal, else comes
-     back to the page (`escapeAt`), which lets go of placing and the selection, then closes the chat. Kept in the page:
-     the address's screen and board view (screens.js, 6h), the history itself, and zooming between the editor, the
-     running app and the board, since the running app's page loads no editor.
-     As built: stateui-components `src/shared/views/editorPlace.ts` (test beside it) and `src/functions/embeddedApp.ts`;
-     statenet `src/edge/http/shell.ts`, `src/edge/editor/EditorApp.ts` and `src/edge/pages/ownMaps.ts`; magnetic
+     (`keyHeard`) picks a tool, zooms, opens a side panel or the Blocks modal; Escape closes the Blocks modal, else
+     comes back to the page (`escapeAt`), which lets go of placing and the selection, then closes the chat. Kept in the
+     page: the address's screen and board view (screens.js, 6h), the history itself, and zooming between the editor, the
+     running app and the board, since the running app's page loads no editor. As built: stateui-components
+     `src/shared/views/editorPlace.ts` (test beside it) and `src/functions/embeddedApp.ts`; statenet
+     `src/edge/http/shell.ts`, `src/edge/editor/EditorApp.ts` and `src/edge/pages/ownMaps.ts`; magnetic
      `scripts/system/editor/editor.mjs` (the `place` record, `PLACE_LOGIC`); magnetic `test/systemSeed.test.ts`.
    - 6f **The window**: what only a window does, as StateUI any app may use. A logic effect may ask the window
      (`browser`): `clipboard` writes a text to the clipboard, `kept` keeps a value by key in this browser or reads it
@@ -392,14 +387,14 @@ runs its tools:
      the list it changes; a refused write puts back what it changed. The editor binds the page (`BOARD_BOUND`): the
      Screens panel's presses are asks of the board (`boardAsk`), its settings are kept in this browser (`board` in
      `KEPT`), and the live card's Preview and Code are the editor's `codeMode`. Until 6q, `screens.js` only reads the
-     screens from the live view's document, the frame and areas and the address into the editor's fields, moves the address, the zoom control and the live app as the board asks, relays the inspector's
-     presses on the live card, and keeps `magneticScreens` (the live app and the cards' elements) for the inspector.
-     As built: stateui-components `src/shared/views/boardView.ts` (test beside it), `editorPlace.ts` and
-     `src/functions/embeddedApp.ts`; statenet `src/edge/http/screens.ts` (the board's script cut to the glue above),
-     `text.ts`, `src/edge/screens/ScreensPage.ts` (no hearing), `src/edge/pages/ownMaps.ts` and
-     `src/edge/editor/EditorApp.ts`; magnetic `scripts/system/editor/screens.mjs` (`BOARD_LOGIC`), `editor.mjs`
-     (`BOARD_BOUND`, `BOARD_PANEL_LOGIC`) and `texts.mjs`; magnetic `test/systemSeed.test.ts`; statenet-server
-     `src/screens/ScreensPage.test.ts`.
+     screens from the live view's document, the frame and areas and the address into the editor's fields, moves the
+     address, the zoom control and the live app as the board asks, relays the inspector's presses on the live card, and
+     keeps `magneticScreens` (the live app and the cards' elements) for the inspector. As built: stateui-components
+     `src/shared/views/boardView.ts` (test beside it), `editorPlace.ts` and `src/functions/embeddedApp.ts`; statenet
+     `src/edge/http/screens.ts` (the board's script cut to the glue above), `text.ts`, `src/edge/screens/ScreensPage.ts`
+     (no hearing), `src/edge/pages/ownMaps.ts` and `src/edge/editor/EditorApp.ts`; magnetic
+     `scripts/system/editor/screens.mjs` (`BOARD_LOGIC`), `editor.mjs` (`BOARD_BOUND`, `BOARD_PANEL_LOGIC`) and
+     `texts.mjs`; magnetic `test/systemSeed.test.ts`; statenet-server `src/screens/ScreensPage.test.ts`.
    - 6i **The selection**: what the inspector selects and what it shows of it. The editor's logic
      (`INSPECT_READ_LOGIC`) reads the part asked for (`inspectPath`) in the browser: `inspectRead` takes the live app's
      assembled document and part revision (`inspectLive`, which the page hands over with each document the live view
@@ -514,19 +509,19 @@ runs its tools:
      Statenet inset and the view switch as the editor's logic. A panel gains `measure`: it keeps its own size and each
      shown child's box by its key in `boxes`, a runtime property logic reads as `#<id>.boxes`. The editor's stage
      measures (`#stage`), and `canvasShown` gives from its boxes and the view what the board and Statenet are handed
-     (`boardArea`, `boardInset`, `statenetInset`, the side panel's box included), the frame the board draws, the
-     zoom shown (the board's, Statenet's or the Components view's), each view's page shown alone (`#<pane>.hidden`),
-     the chat's chips, the way back to Statenet, and the window's room (narrow, short, no model menu), which replaces
-     the media queries. The flags that showed nodes through the own maps are rules on the nodes' ids now
-     (`SHOWN_BY`), and the panes' flags are gone. The zoom asked (`zoomGo`) carries the view, and each canvas page
-     runs it on its own `#canvas`; Fit on the board is its own ask. The view is kept per app in this browser like the
-     frame; changing it closes the side and takes the Use tool. Back in Theme, Logic and Locale is the page's output
-     `goBack`, so their hearing tables are empty. Where the side panel asks to go (`sideGo`) and the Locale view's
-     Open the run page are rules. The Components view is bound like the others (`COMPONENTS_BOUND`) and reads again
-     when shown or when the app moves on. The page script keeps for 6p the app scope the side's unit forms get, the
-     board's language, and drawing the editor again after Statenet or the Components view write (all three are 6p's).
-     As built: stateui-components `components/composites/panel/` (`measure`, `boxes`), `src/shared/views/editorCanvas.ts`
-     (test `editorCanvas.test.ts`), `editorPlace.ts` (the view kept) and `src/functions/embeddedApp.ts`; stateui-app
+     (`boardArea`, `boardInset`, `statenetInset`, the side panel's box included), the frame the board draws, the zoom
+     shown (the board's, Statenet's or the Components view's), each view's page shown alone (`#<pane>.hidden`), the
+     chat's chips, the way back to Statenet, and the window's room (narrow, short, no model menu), which replaces the
+     media queries. The flags that showed nodes through the own maps are rules on the nodes' ids now (`SHOWN_BY`), and
+     the panes' flags are gone. The zoom asked (`zoomGo`) carries the view, and each canvas page runs it on its own
+     `#canvas`; Fit on the board is its own ask. The view is kept per app in this browser like the frame; changing it
+     closes the side and takes the Use tool. Back in Theme, Logic and Locale is the page's output `goBack`, so their
+     hearing tables are empty. Where the side panel asks to go (`sideGo`) and the Locale view's Open the run page are
+     rules. The Components view is bound like the others (`COMPONENTS_BOUND`) and reads again when shown or when the app
+     moves on. The page script keeps for 6p the app scope the side's unit forms get, the board's language, and drawing
+     the editor again after Statenet or the Components view write (all three are 6p's). As built: stateui-components
+     `components/composites/panel/` (`measure`, `boxes`), `src/shared/views/editorCanvas.ts` (test
+     `editorCanvas.test.ts`), `editorPlace.ts` (the view kept) and `src/functions/embeddedApp.ts`; stateui-app
      `runtime-bundle/build.ts` (the core gate, 270,500 bytes); statenet `src/edge/http/shell.ts`, `screens.ts`,
      `src/edge/pages/ownMaps.ts`, `src/edge/editor/EditorApp.ts` and the Theme, Logic and Locale pages' hearing;
      magnetic `scripts/system/editor/editor.mjs` (`CANVAS_LOGIC`, `SHOWN_BY`, `COMPONENTS_BOUND`), `common.mjs`
@@ -628,53 +623,53 @@ runs its tools:
      write at a `@transient` path (a button's `pressed`), which another window made or the authority held at connect,
      so a page loaded again saves nothing twice (stateui-app `dom/mount/logic.ts`). The e2e specs read the page app
      (`#page-app`, visible matches) and the side's `Saved` line.
-   - 6s **The other pages' settings**: the views on the editor's canvas (Screens, Statenet, Theme, Components,
-     Logic, Locale, the side) and Magnetic's other pages (home, orgs, connections and the rest, about 1,000 fields)
-     name their data and split as the editor does.
-     As built: a page's data is what the edge writes into it (`magnetic/scripts/system/pageData.mjs`): the fields of
-     its own record that statenet's page writers fill (`homeData`, `AdminApp`, `OrgApp`, `startEdge`'s run page, …)
-     and, whole, each namespace that is a list of records. `splitPage` (`editor/split.mjs`) applies `splitState` to a
-     built page (its home, screens, logic, sample and the state writes of its `views`), and `SYSTEM_PAGES` splits each
-     page that names its data. The canvas views name none: the fields the editor binds into them are working values
-     of their logic (`splitState`'s `bound`), and `editor/pages.mjs` keys the editor's `inputs` and `outputs` by where
-     each field went. A namespace the logic names whole (the side's `sideShow` writes `part`, `form` and the rest whole)
-     stays one working value, `$.work.<ns>`. Fifteen view models and their bindings are gone; of the other pages, 133 fields left `$.data`.
-     The `no*` and `has*` flags the edge wrote are rules over facts since 6u, a page's tab since 6v, and the last flags since 6w. Which properties a component writes comes from the
-     catalog (`writtenOn`, `written`, `exposed`), and a node that shows part of a working value its component writes
-     sets it back by a `heard_` rule, so a panned viewport (`x`, `y`, `zoom`, now all `writtenOn: change`) reaches the
-     view the editor keeps. StateUI gains what the views need: an embedded app's bindings take `$.work` on either side
-     and follow both branches of the app inside (stateui-components `shared/embed/bindings.ts`,
-     `embedded-app.controller.ts`); a runtime's `write` and `change` messages take `$.work`, which a host never syncs
-     (stateui-app `runtime/validate.ts`); a write below a branch the app holds none of yet is written with its parents
-     (`core/state/setWithParents.ts`, used by `runtime/createRuntime.ts` and `dom/embed/answer.ts`); and the logic's
-     start fills each value an object of working values lacks (`core/logic/engine.ts`). A row's typed value stays in its
-     list's own items, which no rule hears, so the rules that act on it read the list there: the Locale grid
-     (`#localeRows.records`), the side's lists (`#sdRecord`, `#sdRecords`, `#sdFields`, `#sdUnitLines`), the Logic
-     board (`#lgLanes`, read back by `rules.moved` when a card's button moves it) and the Components view's try
-     settings (`#ctSettings`, by `rules.trialTyped`). The Locale view's rules read the typed translations there too, and a refused default language is set back from the
-     read in the same rule, since a rule runs once per chain. The core runtime package's gate is 281,000 bytes with
-     the theme presentations (`theme-presentation.md`). Tests: magnetic `test/systemSeed.test.ts`; statenet-server `ScreensPage.test.ts`,
-     `StatenetPage.test.ts`; stateui-app `setWithParents.test.ts`, `validate.test.ts`, `logic.test.ts`,
-     `answer.browser.test.ts`; stateui-components `bindings.test.ts`.
-   - 6t **The settings script removed**: `settingsScript.ts` (`/assets/settings.js`) heard the person's settings
-     stream, set the page's mode and motion, loaded the page again for a new language, wrote a menu's choice and told
-     the other tabs of a persona switch on a `BroadcastChannel`; `app-page.js` passed it all on as
-     `message.settings`. Asked for on 2026-12-25: "Move settingsScript.ts into StateUI".
-     As built: each page of a signed-in person that runs an app (Your apps, the apps board, the running app and the
-     editor) has the settings as its own logic (`magnetic/scripts/system/settingsLogic.mjs`): a streaming read of
-     `/settings/person/events`, opened at start and again 3 seconds after it ends; the settings in use shown in
-     `$.theme.active` and the page's menus, and in the live app beside it through the `live` effect's new
-     `settings` ask (statenet `stateui/browser/liveAsk.ts`: a mode an app pinned still wins, and the page's
-     `data-mode` and `data-motion` follow); a new language loads the page again through the `address` effect's new
-     `reload`; a menu's choice other than the settings in use is a POST of `/settings/person`, and a refusal shows
-     the settings in use again. The edge ends every settings stream of the person when a page switches the persona,
-     so each page opens it again with its browser's cookie, which replaces the `BroadcastChannel`. StateUI's logic
-     may now watch and set `$.theme.active` and `$.locale`, the app's look and language, as a linked picker does,
-     never the theme's tokens (stateui-app `core/logic/read.ts`, `dom/mount/logic.ts`). The `live` ask's `settings` is
-     answered on a page with no live app too, so Your apps and the apps board keep the page's `data-mode`. `stateuiHost.view` and the page option
-     `settings` are gone. Tests: stateui-app `logic.test.ts`; statenet `pageScripts.test.ts`; statenet-server
-     `agentRoutes.test.ts` (the streams ended on a persona switch); e2e `personas.spec.ts`, `profile.spec.ts`,
-     `home.spec.ts`.
+   - 6s **The other pages' settings**: the views on the editor's canvas (Screens, Statenet, Theme, Components, Logic,
+     Locale, the side) and Magnetic's other pages (home, orgs, connections and the rest, about 1,000 fields) name their
+     data and split as the editor does. As built: a page's data is what the edge writes into it
+     (`magnetic/scripts/system/pageData.mjs`): the fields of its own record that statenet's page writers fill
+     (`homeData`, `AdminApp`, `OrgApp`, `startEdge`'s run page, …) and, whole, each namespace that is a list of records.
+     `splitPage` (`editor/split.mjs`) applies `splitState` to a built page (its home, screens, logic, sample and the
+     state writes of its `views`), and `SYSTEM_PAGES` splits each page that names its data. The canvas views name none:
+     the fields the editor binds into them are working values of their logic (`splitState`'s `bound`), and
+     `editor/pages.mjs` keys the editor's `inputs` and `outputs` by where each field went. A namespace the logic names
+     whole (the side's `sideShow` writes `part`, `form` and the rest whole) stays one working value, `$.work.<ns>`.
+     Fifteen view models and their bindings are gone; of the other pages, 133 fields left `$.data`. The `no*` and `has*`
+     flags the edge wrote are rules over facts since 6u, a page's tab since 6v, and the last flags since 6w. Which
+     properties a component writes comes from the catalog (`writtenOn`, `written`, `exposed`), and a node that shows
+     part of a working value its component writes sets it back by a `heard_` rule, so a panned viewport (`x`, `y`,
+     `zoom`, now all `writtenOn: change`) reaches the view the editor keeps. StateUI gains what the views need: an
+     embedded app's bindings take `$.work` on either side and follow both branches of the app inside (stateui-components
+     `shared/embed/bindings.ts`, `embedded-app.controller.ts`); a runtime's `write` and `change` messages take `$.work`,
+     which a host never syncs (stateui-app `runtime/validate.ts`); a write below a branch the app holds none of yet is
+     written with its parents (`core/state/setWithParents.ts`, used by `runtime/createRuntime.ts` and
+     `dom/embed/answer.ts`); and the logic's start fills each value an object of working values lacks
+     (`core/logic/engine.ts`). A row's typed value stays in its list's own items, which no rule hears, so the rules that
+     act on it read the list there: the Locale grid (`#localeRows.records`), the side's lists (`#sdRecord`,
+     `#sdRecords`, `#sdFields`, `#sdUnitLines`), the Logic board (`#lgLanes`, read back by `rules.moved` when a card's
+     button moves it) and the Components view's try settings (`#ctSettings`, by `rules.trialTyped`). The Locale view's
+     rules read the typed translations there too, and a refused default language is set back from the read in the same
+     rule, since a rule runs once per chain. The core runtime package's gate is 281,000 bytes with the theme
+     presentations (`theme-presentation.md`). Tests: magnetic `test/systemSeed.test.ts`; statenet-server
+     `ScreensPage.test.ts`, `StatenetPage.test.ts`; stateui-app `setWithParents.test.ts`, `validate.test.ts`,
+     `logic.test.ts`, `answer.browser.test.ts`; stateui-components `bindings.test.ts`.
+   - 6t **The settings script removed**: `settingsScript.ts` (`/assets/settings.js`) heard the person's settings stream,
+     set the page's mode and motion, loaded the page again for a new language, wrote a menu's choice and told the other
+     tabs of a persona switch on a `BroadcastChannel`; `app-page.js` passed it all on as `message.settings`. Asked for
+     on 2026-12-25: "Move settingsScript.ts into StateUI". As built: each page of a signed-in person that runs an app
+     (Your apps, the apps board, the running app and the editor) has the settings as its own logic
+     (`magnetic/scripts/system/settingsLogic.mjs`): a streaming read of `/settings/person/events`, opened at start and
+     again 3 seconds after it ends; the settings in use shown in `$.theme.active` and the page's menus, and in the live
+     app beside it through the `live` effect's new `settings` ask (statenet `stateui/browser/liveAsk.ts`: a mode an app
+     pinned still wins, and the page's `data-mode` and `data-motion` follow); a new language loads the page again
+     through the `address` effect's new `reload`; a menu's choice other than the settings in use is a POST of
+     `/settings/person`, and a refusal shows the settings in use again. The edge ends every settings stream of the
+     person when a page switches the persona, so each page opens it again with its browser's cookie, which replaces the
+     `BroadcastChannel`. StateUI's logic may now watch and set `$.theme.active` and `$.locale`, the app's look and
+     language, as a linked picker does, never the theme's tokens (stateui-app `core/logic/read.ts`,
+     `dom/mount/logic.ts`). The `live` ask's `settings` is answered on a page with no live app too, so Your apps and the
+     apps board keep the page's `data-mode`. `stateuiHost.view` and the page option `settings` are gone. Tests:
+     stateui-app `logic.test.ts`; statenet `pageScripts.test.ts`; statenet-server `agentRoutes.test.ts` (the streams
+     ended on a persona switch); e2e `personas.spec.ts`, `profile.spec.ts`, `home.spec.ts`.
    - 6u **The flags as rules**: the edge wrote 35 `no*` and `has*` flags into the pages' data (whether a line, form or
      list shows), settings of nodes rather than data. Asked for on 2026-12-25: "Move the no/has flags into rules".
      As built: each page computes its flags from the facts of its data by rules that run at start and whenever a
@@ -701,14 +696,14 @@ runs its tools:
      flags; the no-rights line is always its text and hides while `$.data.rights` has records. `isOrg` (the workspace is
      an org's) and the admin page's `statusNow` (the filter the server chose) are facts the logic reads, and stay.
      Tests: statenet-server `orgSettings.test.ts`, `scim.test.ts`; e2e `orgs.spec.ts`, `data.spec.ts`.
-   - 6x **The views read the app's document in the page**: `GET views/locale`, `GET views/code` and the units of
-     `GET views/logic` read only the app's own document, which the page already holds. Asked for on 2026-12-26: "Audit
-     the view routes", then "Move them". As built: `GET /edit/<id>/source` carries `code`, the stored themes, modules
-     and models (with their bases) the app uses, each at its revision (stateui-app's `editorCodeFor`). The page reads
-     the Locale view (`localeInfo`), the Logic view's and side panel's units, handlers and screens (`logicInfo`), and
-     the Code pane's list and parts (`codeParts`, `codePart`) from the live document, the source and the editor
-     library, through the embedded app functions `localeRead`, `logicRead` and `codeAnswers`. `GET views/logic`
-     answers only what the server holds: the app's revision, the trace's failures, the connections and the functions; `GET views/locale`
+   - 6x **The views read the app's document in the page**: `GET views/locale`, `GET views/code` and the units of `GET
+     views/logic` read only the app's own document, which the page already holds. Asked for on 2026-12-26: "Audit the
+     view routes", then "Move them". As built: `GET /edit/<id>/source` carries `code`, the stored themes, modules and
+     models (with their bases) the app uses, each at its revision (stateui-app's `editorCodeFor`). The page reads the
+     Locale view (`localeInfo`), the Logic view's and side panel's units, handlers and screens (`logicInfo`), and the
+     Code pane's list and parts (`codeParts`, `codePart`) from the live document, the source and the editor library,
+     through the embedded app functions `localeRead`, `logicRead` and `codeAnswers`. `GET views/logic` answers only what
+     the server holds: the app's revision, the trace's failures, the connections and the functions; `GET views/locale`
      and `GET views/code` are gone, their POSTs stay. The Code pane reads the source again after each write and in Code
      mode with each live document, and a part read waits for a source at the revision a write answered (`min`). The
      graph, part, theme, components, previews, blocks, kept and state reads stay routes: they read workspace, server or

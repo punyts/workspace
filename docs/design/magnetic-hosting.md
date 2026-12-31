@@ -51,26 +51,26 @@ Why this shape:
   nothing needs `us-east-1`.
 - **About $60 a month:** t3.medium $30, RDS $13 plus 20 GB $2.30, Elastic IP $3.60, the 30 GB volume $2.40, Route 53
   $5.50, the rest pennies. The host was a t3.medium until 2026-11-22, when it used 917 MB of its 3.8 GB with the
-  servers, relay and Caddy running, and was moved to a t3.small (owner, 2026-11-22: "Switch the host to t3.small").
-  It went back to a t3.medium on 2026-12-05 (owner: "Let's bump the memory for the VM"), after a server installing
-  the library seed was killed for memory on the 1.9 GB host. On 2026-12-20 both servers were killed at 1.5 GB
-  installing the seeds on a reset database. The host was an r7i.large (16 GB) for that day (owner: "Yes, r7i.large"),
-  until the cause was found: the local embedding model, embedding the seeds of owners that ship no vectors, grew
-  ONNX Runtime's native memory to several GB, while the seed install alone peaks at 769 MB. With the embedder's arena
-  off (stateui-pg) it went back to a t3.medium (owner: "Shrink the host back to t3.medium now"). Every seed now ships its vectors
-  (`statenet-server seed-embeddings`), so a server on an empty database embeds no seed at start. The first reset deploy with them was
-  still killed three times: the knowledge load and the embedding worker ran during the seed install, and a run of 32
-  full-length texts through the model needed over 1.5 GB on Linux. The model now takes long texts 8 at a time, that work
-  starts after the install, and one server loads the knowledge: two servers in 1.5 GB containers on an empty database
-  peaked at 1.13 GB and 474 MB.
+  servers, relay and Caddy running, and was moved to a t3.small (owner, 2026-11-22: "Switch the host to t3.small"). It
+  went back to a t3.medium on 2026-12-05 (owner: "Let's bump the memory for the VM"), after a server installing the
+  library seed was killed for memory on the 1.9 GB host. On 2026-12-20 both servers were killed at 1.5 GB installing the
+  seeds on a reset database. The host was an r7i.large (16 GB) for that day (owner: "Yes, r7i.large"), until the cause
+  was found: the local embedding model, embedding the seeds of owners that ship no vectors, grew ONNX Runtime's native
+  memory to several GB, while the seed install alone peaks at 769 MB. With the embedder's arena off (stateui-pg) it went
+  back to a t3.medium (owner: "Shrink the host back to t3.medium now"). Every seed now ships its vectors
+  (`statenet-server seed-embeddings`), so a server on an empty database embeds no seed at start. The first reset deploy
+  with them was still killed three times: the knowledge load and the embedding worker ran during the seed install, and a
+  run of 32 full-length texts through the model needed over 1.5 GB on Linux. The model now takes long texts 8 at a time,
+  that work starts after the install, and one server loads the knowledge: two servers in 1.5 GB containers on an empty
+  database peaked at 1.13 GB and 474 MB.
 
 ## Code changes (H1)
 1. **Public origins.** `EDGE_RUNTIME_ORIGIN` (`--runtime-origin`) beside `EDGE_PUBLIC_ORIGIN`. When both are
    set, the pages put the runtime origin in the frame URL and the host page's policy, and the runtime page's policy
    names the public origin, instead of building `http://<Host>:<port>`. Unset, it behaves as today.
 2. **Allowed hosts.** With public origins set, a request whose `Host` is neither origin's host (nor loopback, for a
-   health check on the machine) gets 403 (`forbidden_host`), so a server bound to `0.0.0.0` answers only to its own names. Caddy keeps
-   `Host` as sent.
+   health check on the machine) gets 403 (`forbidden_host`), so a server bound to `0.0.0.0` answers only to its own
+   names. Caddy keeps `Host` as sent.
 3. **Behind a proxy.** Cookies are already `Secure` when the public origin is HTTPS. The servers do not read
    `X-Forwarded-*` for anything else; the check is that redirects and the OIDC callback use the public origin.
 4. **The application role.** `magnetic migrate` creates `magnetic_app` (no superuser, no `BYPASSRLS`) and grants it the
@@ -157,13 +157,13 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
   profile (`aws cloudformation create-stack --stack-name magnetic --template-body file://infra/aws/magnetic.yml
   --capabilities CAPABILITY_NAMED_IAM`). It holds:
   - ECR `punyts/magnetic`, scanned on push, keeping the last 10 images.
-  - Secrets Manager `magnetic/secret-key` and `magnetic/app-db-password`, generated, and `magnetic/master-db-password` with
-    the master user's name and password: the stack keeps it rather than RDS (`ManageMasterUserPassword`), because a
-    blue/green deployment refuses an instance whose master password RDS manages (owner, 2026-12-29). The LinkedIn and Anthropic keys go in Parameter Store under
-    `/magnetic/` by hand.
-  - RDS `magnetic`: Postgres 16.15, db.t4g.micro, 20 GB gp3 growing to 200 (raised to 100 GB for the asset loads, then moved back to 20 GB
-    by a blue/green deployment once the state was in S3, 2026-12-29), encrypted, private, 7 days of backups
-    (08:00 UTC), deletion protection, and a final snapshot if the stack is deleted.
+  - Secrets Manager `magnetic/secret-key` and `magnetic/app-db-password`, generated, and `magnetic/master-db-password`
+    with the master user's name and password: the stack keeps it rather than RDS (`ManageMasterUserPassword`), because a
+    blue/green deployment refuses an instance whose master password RDS manages (owner, 2026-12-29). The LinkedIn and
+    Anthropic keys go in Parameter Store under `/magnetic/` by hand.
+  - RDS `magnetic`: Postgres 16.15, db.t4g.micro, 20 GB gp3 growing to 200 (raised to 100 GB for the asset loads, then
+    moved back to 20 GB by a blue/green deployment once the state was in S3, 2026-12-29), encrypted, private, 7 days of
+    backups (08:00 UTC), deletion protection, and a final snapshot if the stack is deleted.
   - The machine: Ubuntu 24.04 (the image pinned, so a stack update never replaces it by itself), t3.medium, 30 GB
     encrypted, IMDSv2 only, a 2 GB swap file; Docker 29, Compose 2.40, the AWS CLI and psql 16 from its user data. No
     SSH: Session Manager only. Its role `/magnetic/magnetic-host` is under `magnetic-workload-boundary`.
@@ -200,12 +200,12 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
     Dockerfile now installs it (4.3.2, `--no-save`, so the workspace keeps it optional); the model is fetched on
     first use into the `models` volume. Checked in the local stack: `migrate` makes the index of
     `Xenova/all-MiniLM-L6-v2`, the servers embed with it, and each uses about 300 MB. The image is 2.05 GB.
-  - **Two servers starting at once raced** to make Magnetic's own apps on the first request: one `/signin` failed
-    with a revision conflict. They are now made under a Postgres advisory lock (`statenet-pg/src/edge/storage/exclusive.ts`):
+  - **Two servers starting at once raced** to make Magnetic's own apps on the first request: one `/signin` failed with a
+    revision conflict. They are now made under a Postgres advisory lock (`statenet-pg/src/edge/storage/exclusive.ts`):
     one key for the system workspace (the page apps and the default editor, which share the theme) and one per person
-    (their editor and home app). A server checks without the lock, and only when the app looks missing or old takes
-    it, reads the parts again past its own index, and makes the app if it is still needed. `startupRace.test.ts`
-    gets 500s without the lock; after the deploy, six simultaneous first requests all answered 200.
+    (their editor and home app). A server checks without the lock, and only when the app looks missing or old takes it,
+    reads the parts again past its own index, and makes the app if it is still needed. `startupRace.test.ts` gets 500s
+    without the lock; after the deploy, six simultaneous first requests all answered 200.
 - **Signing in with LinkedIn took four fixes**, each found by making the log say what LinkedIn said:
   1. The redirect URL had to be added to the LinkedIn app's Auth tab, and the app needed the "Sign In with LinkedIn
      using OpenID Connect" product.
