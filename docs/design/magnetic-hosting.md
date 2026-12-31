@@ -89,7 +89,7 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
 
 - Security groups: the instance takes 80 and 443 from anywhere and nothing else; the database takes 5432 from the
   instance only.
-- The instance role `/magnetic/magnetic-host`, under `magnetic-workload-boundary`: pull from ECR, read
+- The instance role `/magnetic/magnetic-host`, under `magnetic-workload-boundary`: read
   `/magnetic/*` parameters, Session Manager, logs.
 - Parameters you put in by hand (I never see them), in Parameter Store in `us-east-1`:
   `/magnetic/linkedin-client-id`, `/magnetic/linkedin-client-secret`, `/magnetic/anthropic-api-key`, and optionally

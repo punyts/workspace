@@ -5,7 +5,6 @@
       "Sid": "WhatMagneticServersMayDo",
       "Effect": "Allow",
       "Action": [
-        "ecr:GetAuthorizationToken", "ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer", "ecr:BatchCheckLayerAvailability",
         "logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents",
         "ssm:GetParameter", "ssm:GetParameters", "ssm:GetParametersByPath",
         "ssmmessages:*", "ec2messages:*", "ssm:UpdateInstanceInformation",

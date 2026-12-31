@@ -6,7 +6,6 @@
       "Effect": "Allow",
       "Action": [
         "ec2:*",
-        "ecr:*",
         "ecs:*",
         "elasticloadbalancing:*",
         "autoscaling:*",
