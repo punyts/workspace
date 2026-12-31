@@ -37,7 +37,7 @@ Before this work (2026-12-29); As built below says what changed.
 App logic cannot read who is using it. Nothing links an owner number to a party, so an app cannot mark "my" records,
 fill a "created by" field honestly or show a person's role.
 
-- The host sets `$.runtime.me` on mount: owner number, party, workspace, role. `$.runtime` never syncs, so it is the
+- The host sets `$.runtime.me` on mount: owner number, party, name, workspace, role. `$.runtime` never syncs, so it is the
   person's own.
 - A workspace keeps one `common.identity.account` record per member, linking the owner number to a party. It is made
   when a person joins (invite or SCIM).
@@ -191,7 +191,7 @@ Proposed:
 
 Built on 2026-12-29 in several sessions, one per gap, then reviewed and fixed together.
 
-- **G1.** `$.runtime.me` (owner number, party, workspace, role) is set on mount and in the preview
+- **G1.** `$.runtime.me` (owner number, party, the name the account shows, workspace, role) is set on mount and in the preview
   (`statenet/src/stateui/domain/RuntimeMe.ts`). Parties link owner numbers to `common.identity.account` records
   (`edge/records/stores/accounts/Parties.ts`). Stamped fields (`stamp: 'actor' | 'now'`) are set by the authority
   (`stateui/infrastructure/sync/stamps.ts`). Dataset families in `uses.data` open a private dataset at run time, read
