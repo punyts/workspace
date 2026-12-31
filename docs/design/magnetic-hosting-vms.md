@@ -1,7 +1,7 @@
 # Magnetic hosting: two regions, edge relays, a sandboxed process per user
 
-Status: stage 1 (the machines) built, not yet deployed; stage 2 (a process per user) designed. Replaces the single
-host of [magnetic-hosting.md](magnetic-hosting.md).
+Status: stage 1 (the machines) built and live since 2026-12-31; stage 2 (a process per user) designed. What the
+servers and the account need to be hosted is [magnetic-hosting.md](magnetic-hosting.md).
 
 ## Topology
 ```

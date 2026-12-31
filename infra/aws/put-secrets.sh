@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Puts the keys Magnetic needs into Parameter Store as SecureStrings (docs/design/magnetic-hosting.md, H3).
+# Puts the keys Magnetic needs into Parameter Store as SecureStrings (docs/design/magnetic-hosting.md).
 # They go to us-east-1, where infra/aws/host/common.sh reads them (PARAM_REGION); the stack itself is in us-east-2.
 # It asks for each value without showing it, so the values never reach the screen, a file or the shell history.
 #   bash infra/aws/put-secrets.sh

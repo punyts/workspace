@@ -218,7 +218,7 @@ Built, with each figure checked against the pricing page on 2026-11-28.
 
 ### 5. One turn per app across both servers
 
-- **Now:** the host runs two servers behind Caddy (`magnetic-hosting.md`, "two servers"). `running` and `busy` are
+- **Now:** edges in two regions run behind load balancers (`magnetic-hosting-vms.md`). `running` and `busy` are
   per process, so two members of an org on different servers can run turns on one app at once. The class comment
   (`AgentTurns.ts:170`) says this cannot happen. Revisions stop lost writes, so the effect is refused writes and
   wasted calls, not a damaged app. A listener on the other server also sees nothing of the turn.

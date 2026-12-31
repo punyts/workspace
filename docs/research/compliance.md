@@ -10,8 +10,8 @@ Magnetic needs before it may host each regulated category. It is research for pr
 A claim marked *(unverified)* comes from memory or a secondary source and was not checked against the official text
 for this note; dates are as of 2026-12-12.
 
-The platform today ([magnetic-hosting.md](../design/magnetic-hosting.md)): one EC2 host and RDS Postgres 16 in
-`us-east-2`, storage encrypted, TLS at Caddy, 7 days of backups, CloudWatch logs for 30 days; sensitive fields live in
+The platform today ([magnetic-hosting.md](../design/magnetic-hosting.md)): edges in two regions behind load balancers, a core
+machine and RDS Postgres 16 in `us-east-2` ([magnetic-hosting-vms.md](../design/magnetic-hosting-vms.md)), storage encrypted, TLS at the load balancers, 7 days of backups, CloudWatch logs for 30 days; sensitive fields live in
 `$.server` on the authority, encrypted and never logged ([statenet-library.md](../design/statenet-library.md));
 payments go through Stripe Checkout, so Magnetic never sees a card
 ([magnetic-payments.md](../design/magnetic-payments.md));
