@@ -1,4 +1,4 @@
-# Magnetic on three VMs: edges with relays, a core relay and aggregate, a sandboxed process per user
+# Magnetic in two regions: edges with relays, a core relay and aggregate, a sandboxed process per user
 
 Status: design, not built. Replaces the single host of [magnetic-hosting.md](magnetic-hosting.md) once built.
 
@@ -15,31 +15,34 @@ It also listens for state that the local client processes are listening to and w
 process."
 
 On 2026-12-30: "We need to put the edges behind autoscaling load balancers. One for each AZ. Right now the scale is
-just 1 vm for each."
+just 1 vm for each." Then: "Oh, I was saying AZ and I meant region. We need two regions, each with a LB and edge
+server."
 
 ## The shape
 ```
-        ALB across us-east-2a and 2b (ACM certificate): magnetic.ai-minion.com, run.ai-minion.com
-           |  target group edges-2a                       |  target group edges-2b
-  Auto Scaling group edges-2a (1 for now)         Auto Scaling group edges-2b (1 for now)
-  edge VM, us-east-2a                             edge VM, us-east-2b
-   ├─ edge process    HTTP, sockets, sign-in,      the same
-   │                  secrets, agent, effects
-   ├─ user processes  one per signed-in user,
-   │                  owner node for that user
-   │        │ unix sockets
-   └─ local relay ───────────────┐      ┌─────────────── local relay
-                                 v      v
-                  core VM (RDS's AZ): relay + aggregate ── RDS Postgres
+                 Route 53, latency records with health checks: magnetic.ai-minion.com, run.ai-minion.com
+                          |                                                   |
+  us-east-2 (home region: the database)                  us-west-2                               
+   ALB (ACM certificate)                                  ALB (ACM certificate)
+   Auto Scaling group over 2a/2b/2c, 1 for now            Auto Scaling group over its AZs, 1 for now
+   edge VM                                                edge VM
+    ├─ edge process    HTTP, sockets, sign-in,             the same
+    │                  secrets, agent, effects
+    ├─ user processes  one per signed-in user,
+    │                  owner node for that user
+    │        │ unix sockets
+    └─ local relay ───────────┐            ┌─────────── local relay   (inter-region link)
+                              v            v
+             core VM (RDS's AZ): relay + aggregate ── RDS Postgres
 ```
 
-- **An Auto Scaling group of edge VMs per AZ**, Ubuntu 24.04, one instance in each for now, behind one load
-  balancer (below). A person with several devices is on one edge, as now. While each group has one instance, each
-  edge is sized to carry every user alone, since the other edge takes its users when it goes (the instance leases
-  already do the handoff).
-- **One core VM** in RDS's AZ: a relay that both edge relays are linked under, and the aggregate, which writes to the
-  database. The edge relays are its children, as relays under relays already work
-  ([statenet-relay-chains.md](statenet-relay-chains.md)).
+- **Two regions, each with a load balancer and an Auto Scaling group of edges**, Ubuntu 24.04, one instance each for
+  now. The group spans its region's AZs, so a lost AZ relaunches the edge in another. A person with several devices
+  is on one edge, as now. While each region has one edge, each edge is sized to carry every user alone, since the
+  other takes its users when it goes (the instance leases already do the handoff).
+- **The home region, us-east-2,** keeps RDS and the **core VM** in RDS's AZ: a relay that both edge relays are linked
+  under, and the aggregate, which writes to the database. The edge relays are its children, as relays under relays
+  already work ([statenet-relay-chains.md](statenet-relay-chains.md)).
 - **No Docker on the VMs.** A release is a folder (`/opt/magnetic/releases/<tag>`, taken from the image the deploy
   already builds, or a tarball in S3) and a `current` symlink; every process is a systemd unit over it.
 
@@ -50,24 +53,40 @@ yet; the estimate is 50-100 MB (Node and the logic engine).
 
 | VM | Start at | Disk | Why |
 |---|---|---|---|
-| edge, x2 | t3.medium (4 GB) | 16 GB gp3 | the edge, its relay, Chromium for the agent, and the user processes; shrink once a user process is measured |
+| edge, one per region | t3.medium (4 GB) | 16 GB gp3 | the edge, its relay, Chromium for the agent, and the user processes; shrink once a user process is measured |
 | core | t3.small (2 GB) | 10 GB gp3 | relay and aggregate, about 230 MB together |
 
 Without Docker an edge keeps the OS, Node, Chromium, a few releases and logs; the 30 GB disk of today filled with
 images, which no longer apply.
 
-## The load balancer and the scaling groups
-- **One ALB, one scaling group per AZ.** An ALB cannot sit in one AZ (it needs subnets in two), so "a load balancer
-  for each AZ" is one ALB across both AZs with a target group per AZ, each fed by that AZ's Auto Scaling group. The
-  group per AZ keeps the placement explicit and lets each AZ scale and be replaced on its own.
-- **TLS ends at the ALB**, with an ACM certificate for both names; host rules send both origins to the edges. Caddy
-  and the Elastic IP go. The `A` records become aliases to the ALB. The idle timeout is raised above the sockets'
-  heartbeat interval, so a quiet socket is not cut.
-- **Reaching the user's edge.** A device that lands on any edge works: the edge tunnels the view to the edge that
-  holds the user, as views are tunnelled today. To save that hop, the user's edge sets a `magnetic_edge` cookie
-  naming its AZ, and an ALB rule on that cookie sends the request to that AZ's target group; without the cookie the
-  default action weights the two target groups evenly. Within a target group of more than one instance, target
-  stickiness keeps a device on one instance and the tunnel covers the rest.
+## The regions
+- **Route 53 latency records** for both names point at the two ALBs, each with a health check, so a device reaches
+  the nearer healthy region, and a region that fails its check is taken out of the answers. The `A` records become
+  these alias records; Caddy and the Elastic IP go.
+- **Each region's ALB** ends TLS with an ACM certificate of its own region for both names; host rules send both
+  origins to its edges. The idle timeout is raised above the sockets' heartbeat interval, so a quiet socket is not
+  cut.
+- **A user's edge** is the one their first device reached. A device that later lands in the other region works: that
+  edge tunnels the view to the user's edge, as views are tunnelled today, at the cost of one inter-region round trip
+  per change. DNS cannot steer one person's requests to one region, so to save that hop the page names the user's
+  region in its socket URL (a regional host name, `us-east-2.magnetic.ai-minion.com`), opened with a short-lived
+  socket ticket from the page, so the session cookie stays on its one host. The host check accepts the regional
+  names.
+- **The network between the regions.** Every default VPC is `172.31.0.0/16`, so the two cannot be peered. The second
+  region gets a VPC of its own with a range that does not overlap (`10.20.0.0/16`), peered with us-east-2's VPC. The
+  edge relays and the edge process reach the core VM and RDS over the peering; nothing of the database or the mesh
+  is public. Inter-region traffic costs about $0.02 a GB.
+- **The far edge and the database.** The us-west-2 edge process reaches Postgres across regions, so each of
+  its queries costs that round trip (about 50-70 ms from Oregon to Ohio). User processes are not affected:
+  their live state is in the process, near the user, and reaches the aggregate through the relays. Sign-in, pages
+  and other edge reads in the second region are slower. Measured before deciding more (Open).
+- **Secrets and releases.** The second region's edge reads Secrets Manager in us-east-2 and Parameter Store in
+  us-east-1, as the host does today. The release comes from S3 or ECR replicated to its region.
+- **The home region holds the database**, so losing us-east-2 stops Magnetic, whatever the second region does. The
+  second region covers the loss of its edge, an AZ, or the load balancer, and brings the pages and sockets nearer the
+  people who use them.
+
+## The scaling groups
 - **An edge instance is replaceable.** It boots from a launch template: user data installs the release named in a
   parameter, gets its relay certificate (its endpoint is its private address), registers, and only then passes the
   health check. Nothing on it outlives it except what the statenet holds.
@@ -75,7 +94,8 @@ images, which no longer apply.
   edges (their processes stop once persisted and start on the new edge), then completes the hook. The target group's
   deregistration delay covers the requests in flight.
 - **Scaling signal:** the edges' user count and the users' slice memory, published as CloudWatch metrics. CPU says
-  little here. Each group stays at one instance until the owner raises it.
+  little here. Each group stays at one instance until the owner raises it. With more than one instance in a region,
+  target stickiness keeps a device on one instance and the tunnel covers the rest.
 
 ## A process per user
 The edge starts a process for each user it serves. The process is that user's owner node: it holds the authority
@@ -126,7 +146,7 @@ what keeps one broken process from taking another user's paths through the mesh.
 - **The local relay merges listeners**: many local processes listening to one address become one subscription
   upstream, with a cache, and arriving changes fan out to the processes that listen.
 - **A write to another owner's path** is routed by the directory to that owner's process. A relay dials the target
-  relay's endpoint directly, so edge 1 reaches edge 2 without passing through the core VM.
+  relay's endpoint directly, so one region's edge reaches the other's without passing through the core VM.
 - **The local relay runs as its own unit**, so restarting the edge process drops neither the subscriptions nor the
   processes' links.
 
@@ -139,10 +159,10 @@ certificate. The process gets its grants, owner keys and directory from its rela
 - **Sign-in state leaves memory.** A pending sign-in (`OidcSignIn.pending`) is kept by the server that began it, which
   is why the pages' origin is sticky. It moves to Postgres or a signed cookie, and the stickiness goes.
 - **Mesh ports cross the network.** The relays listen on private addresses over TLS with their certificates; the
-  security groups open the mesh port between the three VMs only.
+  security groups open the mesh port to the edges and the core VM only, over the peering between the regions.
 - **The deploy.** `infra/aws/deploy.mjs` builds the release, updates the core VM in place, then sets the release
   parameter and starts an instance refresh of one scaling group at a time, launching the new instance before the old
-  one drains (maximum healthy 200%), so an AZ never goes to zero.
+  one drains (maximum healthy 200%), so a region never goes to zero.
 
 ## What has to be built
 1. A Unix-socket transport for mesh links.
@@ -151,9 +171,11 @@ certificate. The process gets its grants, owner keys and directory from its rela
 4. The edge starting, waking and stopping user processes as systemd units, and the lifetime rules above.
 5. The effect channel from a user process to its edge.
 6. Sign-in state out of memory.
-7. The CloudFormation stack: the ALB, its target groups and listener rules, a launch template and a scaling group per
-   AZ, the core VM, the security groups; the edge's boot from a release parameter; the termination hook and draining;
-   the `magnetic_edge` cookie; the scaling metrics; the deploy by instance refresh.
+7. Regional socket host names and the socket ticket.
+8. The infrastructure: a stack per region (its ALB, target group, launch template and scaling group, security
+   groups, ACM certificate), the second region's VPC and the peering, the core VM, the Route 53 latency records and
+   health checks; the edge's boot from a release parameter; the termination hook and draining; the scaling metrics;
+   the deploy by instance refresh.
 
 The relay tree, routing between relays, and persistence up the tree are built.
 
@@ -165,18 +187,18 @@ The relay tree, routing between relays, and persistence up the tree are built.
 - One user is on one edge at a time, all their devices included.
 - A user process stops only once every change it made is persisted.
 - The users' slice has a memory limit below the VM's, so users cannot starve the edge or its relay.
-- Each AZ's edges together carry all users alone.
+- Each region's edges together carry all users alone.
 - An edge instance holds nothing the statenet or its release does not; any one can be replaced.
 - An edge leaves the load balancer only after its users are handed to other edges.
 
 ## Decisions
-- Two edge VMs in separate AZs, and a third VM for the relay and aggregate, each only as large as needed (owner,
-  2026-12-29).
+- Two edge VMs, and a third VM for the relay and aggregate, each only as large as needed (owner, 2026-12-29).
 - Each edge runs a relay; the third VM is the relay the edge relays are under, with the aggregate (owner, 2026-12-29).
 - A sandboxed process per connected user, kept open while the user has logic driven by changes from the network
   (owner, 2026-12-29).
-- The edges are behind a load balancer, with an Auto Scaling group per AZ, one instance each for now (owner,
-  2026-12-30).
+- Two regions, each with a load balancer and an Auto Scaling group of edges, one instance each for now (owner,
+  2026-12-30: "I was saying AZ and I meant region"): us-east-2, the home region with the database, and us-west-2
+  (owner, 2026-12-30: "Use us-west-2").
 
 ## Open
 - **What runs in the user process:** all server-lane logic of the user's instances (this design), or only custom
@@ -186,7 +208,11 @@ The relay tree, routing between relays, and persistence up the tree are built.
   first keeps the key off the edges.
 - **The core VM's recovery:** a scaling group of one in its AZ (replaced on failure, with a fixed private address
   for the edge relays), or EC2 auto recovery on a plain instance.
-- **RDS Multi-AZ** (about $13 a month more). Without it, two AZs of edges still go down with the database's AZ.
+- **The far edge's database reads.** Measure the second region's pages and sign-in over the inter-region round
+  trip. If too slow: a cross-region read replica for the edge's reads, or Aurora Global Database (a larger cost).
+- **RDS Multi-AZ** (about $13 a month more). Without it, an AZ outage in us-east-2 stops Magnetic in both regions.
+- **Regional socket hosts or the tunnel only.** The tunnel works alone; the regional host saves a round trip per
+  change for a device that landed in the other region.
 - **The core VM is a single point of failure.** While it is down nothing persists (changes wait in the owner
   processes), and a new user process cannot start, since its first load has no way up. A second aggregate is the
   later answer.
