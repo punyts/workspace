@@ -57,6 +57,9 @@ rest, and which bodies met.
     `falls` and stands on something (a solid's top, its bounds' `floor`) takes `speed` up.
   - `duck`: `{ key, height }` (height default 0.5): while the key is held the box's height is that share, its bottom
     kept; the body stands again when the key is up and no solid that does not pass is over it.
+  - `chase`: `{ target, speed }` (speed default 2): each step the body's level velocity (x and z; x and y in a flat
+    world) points at the body of the same parent keyed `target`, at `speed`; it stops when it is on the target and
+    slides along solids in its way. A chasing body never rests while its target is there.
   - `faces`: true to turn about y toward the horizontal velocity it moves at, held keys included; the loop draws that
     turn each frame and writes `rotation` when it saves the body. A model faces +z unturned.
 - The tree the loop draws holds each body's velocity with its held keys, so a `model` plays its `moveAnimation` while
@@ -198,8 +201,8 @@ rest, and which bodies met.
   - `stateui-3d/src/clips.ts`: `moveAnimation`, the stance clips and the blend (`CLIP_BLEND_SECONDS`);
     `scene3d.ts`'s `boundsOf` gives the object's origin (`at`), from which the controller's `measure` gives `offset`.
   - `stateui-game/src/world.ts`: `jump`, `duck` (`pose`, `standing`, `stanceOf`), `floor`, solids that pass;
-    `loop.ts`: tapped keys, `bodyKeys`, `stance` in `shown()`, the read before a stop. Tests: `world.test.ts` (jump
-    from the floor, duck under a solid, passing solids), `loop.test.ts` (the duck key, a tapped jump, a move logic
+    `chase` (`chaseWay`); `loop.ts`: tapped keys, `bodyKeys`, `stance` in `shown()`, the read before a stop. Tests: `world.test.ts` (jump
+    from the floor, duck under a solid, passing solids, a chase), `loop.test.ts` (the duck key, a tapped jump, a move logic
     makes as it ends the game), `reader.test.ts` (offset). Tests: `stateui-game/src/loop.test.ts`,
     `stateui-3d/src/clips.test.ts`.
   - `src/shared/shape/interaction3d.json`: `velocity`, `body`, the event `contact`; `src/shared/scene3d/tree.ts` lists
