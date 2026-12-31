@@ -86,7 +86,7 @@ test.describe('Connections', () => {
     test('an address that is not allowed, or a bad name, is refused with the reason', async ({ page }) => {
         await page.goto('/settings/connections');
         await fillAndMake(page, nameOf('ok'), 'ftp://files.example.com');
-        await expect(refusal(page)).toHaveText('Only https addresses can be called.');
+        await expect(refusal(page)).toHaveText('The address cannot be called: only https addresses are called');
     });
 
     test('an OAuth connection is connected through the provider, then called with its token', async ({ page }) => {
