@@ -180,3 +180,6 @@ Per pack, the Unity edition is converted when Synty sells one, else the Source e
 - `assets load --prune` removes the models and sources of the same package edition that its bundles name and a new
   conversion lacks (statenet-server `hostTasks.ts`, `server/assets.test.ts`); Dark Fantasy was reloaded with it to
   drop the 87 collision meshes first loaded as models.
+- A load stamps its package edition as each model's and source's `source`, except on an asset of a shared pack
+  (Synty's `generic`) already stored: it keeps the edition that first wrote it, so another package carrying it
+  leaves it unchanged.
