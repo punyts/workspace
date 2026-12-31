@@ -20,16 +20,18 @@ prefab is what a Unity user places: a mesh with its materials chosen, or several
 together. It is plain Node over three's `FBXLoader` and `GLTFExporter`, which are already in the workspace. Blender is
 not needed.
 
-- **Meshes.** An FBX is loaded the way Unity imports it: in metres (the file's `UnitScaleFactor`), with UV V flipped to
-  glTF's top-left origin, and with vertex colours dropped. Unity moves each node's rotation pivot into the GameObject
-  and re-centres the mesh on it, so a mesh that a prefab GameObject places is re-centred the same way. An FBX that is
-  instanced as a whole is offset by its top node's pivoted transform. Unity mirrors X on import, so a Unity position
-  (x, y, z) is (-x, y, z) in glTF and a rotation (x, y, z, w) is (x, -y, -z, w).
+- **Meshes.** An FBX is loaded the way Unity imports it: in metres, scaled by its `.meta`'s Scale Factor (`globalScale`)
+  times its `UnitScaleFactor` when Convert Units (`useFileScale`) is on, with UV V flipped to glTF's top-left origin,
+  and with vertex colours dropped. Unity moves each node's rotation pivot into the GameObject and re-centres the mesh on
+  it, so a mesh that a prefab GameObject places is re-centred the same way. An FBX that is instanced as a whole is
+  offset by its top node's pivoted transform. Unity mirrors X on import, so a Unity position (x, y, z) is (-x, y, z) in
+  glTF and a rotation (x, y, z, w) is (x, -y, -z, w).
 - **Prefabs.** A prefab is either its own GameObjects (Transform, MeshFilter, MeshRenderer, SkinnedMeshRenderer) or a
-  PrefabInstance of an FBX or of another prefab, with overrides. Inactive GameObjects, including those under an
-  inactive parent, are left out. Each character prefab holds every character of `Characters.fbx` and switches all
-  but one off. A skinned mesh keeps its FBX's bones and its clips. The root's position is dropped, and its rotation
-  and scale are kept.
+  PrefabInstance of an FBX or of another prefab, with overrides. Inactive GameObjects, including those under an inactive
+  parent, are left out. Each character prefab holds every character of `Characters.fbx` and switches all but one off. A
+  skinned mesh keeps its FBX's bones and its clips; the prefab's own GameObjects of the same bones are dropped, and what
+  hangs on them moves onto the FBX's bone, so the clips' tracks name one skeleton. The root's position is dropped, and
+  its rotation and scale are kept.
 - **Materials.** A `.mat` gives its base, normal and emission maps and its colour, alpha clip, transparency, culling,
   smoothness and metalness. These are read from Synty's shader names, URP Lit, Standard and HDRP, in that order.
   Emission counts only when the material turns it on. Shader graphs and effects (wind, triplanar) do not carry over.

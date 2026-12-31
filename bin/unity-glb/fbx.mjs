@@ -1,13 +1,14 @@
 import { FBXLoader, THREE } from './three.mjs';
 
 /**
- * An FBX file loaded as Unity imports it: in metres (the file's unit scale applied at the root, as Unity's "Convert
- * Units" does), texture V flipped to glTF's top-left origin, vertex colours dropped (Unity's shaders for these packs do
- * not draw them, and glTF viewers would). The loader's warnings are counted, not printed.
+ * An FBX file loaded as Unity imports it: in metres, scaled at the root as its importer settings say (`importScale`),
+ * texture V flipped to glTF's top-left origin, vertex colours dropped (Unity's shaders for these packs do not draw them,
+ * and glTF viewers would). The loader's warnings are counted, not printed.
  * @param {Buffer} bytes
+ * @param {string} [meta] the FBX's `.meta`: Unity's import settings
  * @returns {{ root: THREE.Group, scale: number, meshes: THREE.Mesh[], animations: THREE.AnimationClip[], warnings: Map<string, number> }}
  */
-export function loadFbx(bytes) {
+export function loadFbx(bytes, meta) {
     const warnings = new Map();
     const warn = console.warn;
     console.warn = (...parts) => {
@@ -35,11 +36,27 @@ export function loadFbx(bytes) {
             for (let index = 0; index < uv.count; index += 1) uv.setY(index, 1 - uv.getY(index));
         }
     });
-    const scale = unitScale(bytes) / 100;
+    const scale = importScale(meta, unitScale(bytes));
     const root = new THREE.Group();
     root.scale.setScalar(scale);
     root.add(group);
     return { root, scale, meshes, animations: group.animations ?? [], warnings };
+}
+
+/**
+ * The scale Unity's model importer gives an FBX: its Scale Factor (`globalScale`, 1 when not given) times, when
+ * "Convert Units" is on (`useFileScale`, the default), the file's unit in metres (UnitScaleFactor is centimetres per unit)
+ * @param {string | undefined} meta
+ * @param {number} fileUnit
+ */
+export function importScale(meta, fileUnit) {
+    const setting = (name) => {
+        const match = new RegExp(`^\\s*${name}: *([-\\d.eE+]+) *$`, 'm').exec(meta ?? '');
+        return match === null ? undefined : Number(match[1]);
+    };
+    const factor = setting('globalScale');
+    const convert = setting('useFileScale') !== 0;
+    return (factor !== undefined && Number.isFinite(factor) && factor > 0 ? factor : 1) * (convert ? fileUnit / 100 : 1);
 }
 
 /** The file's UnitScaleFactor (centimetres per unit), from a binary or an ASCII FBX; 1 when it is not given */

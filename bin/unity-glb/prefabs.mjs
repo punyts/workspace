@@ -45,7 +45,7 @@ export class PrefabConverter {
         let loaded;
         if (entry?.asset !== undefined && /\.fbx$/i.test(entry.path)) {
             try {
-                loaded = loadFbx(entry.asset);
+                loaded = loadFbx(entry.asset, entry.meta);
                 for (const mesh of loaded.meshes) mesh.userData.fbxMaterials = [].concat(mesh.material).map((material) => material.name);
                 for (const [message, count] of loaded.warnings) this.loaderWarnings.set(message, (this.loaderWarnings.get(message) ?? 0) + count);
             } catch (error) {
@@ -265,6 +265,7 @@ export class PrefabConverter {
             this.#assign(placed, renderer.materials, slots);
             (byGameObject.get(gameObjectId) ?? root).add(placed);
         }
+        const copies = [];
         for (const [fbxGuid, wanted] of skinnedByFbx) {
             const fbx = this.fbx(fbxGuid, notes);
             const copy = SkeletonUtils.clone(fbx.root);
@@ -276,8 +277,10 @@ export class PrefabConverter {
             });
             for (const object of drop) object.removeFromParent();
             root.add(copy);
+            copies.push(copy);
             animations.push(...fbx.animations);
         }
+        if (copies.length > 0) mergeBones(root, copies);
         return { root, slots, animations };
     }
 
@@ -377,6 +380,47 @@ export class PrefabConverter {
         }
         return { guessed, grey };
     }
+}
+
+/**
+ * A skinned prefab keeps its FBX's bones as its own GameObjects, and the FBX copy the mesh is skinned to brings the
+ * same bones again: two trees with the same names, the prefab's in metres and the copy's in the FBX's units. The clip's
+ * tracks name bones, so the exported clip moved whichever tree came first, and the skin never moved. The prefab's
+ * bones are dropped; what hangs on one (a weapon in a hand, a collider) moves onto the copy's bone of the same name,
+ * keeping where it is, so the clip carries it
+ */
+export function mergeBones(root, copies) {
+    const bones = new Map();
+    for (const copy of copies) {
+        copy.traverse((object) => {
+            if (!object.isSkinnedMesh) return;
+            for (const bone of object.skeleton.bones) if (!bones.has(bone.name)) bones.set(bone.name, bone);
+        });
+    }
+    if (bones.size === 0) return;
+    root.updateMatrixWorld(true);
+    const mirrors = new Map();
+    const visit = (object) => {
+        for (const child of object.children) {
+            if (copies.includes(child)) continue;
+            const bone = child.isMesh ? undefined : bones.get(child.name);
+            if (bone !== undefined) mirrors.set(child, bone);
+            visit(child);
+        }
+    };
+    visit(root);
+    for (const [mirror, bone] of mirrors) {
+        if (mirror.unityColliders !== undefined) {
+            const holder = new THREE.Object3D();
+            holder.name = `${mirror.name} colliders`;
+            holder.matrixWorld.copy(mirror.matrixWorld);
+            holder.matrixWorld.decompose(holder.position, holder.quaternion, holder.scale);
+            holder.unityColliders = mirror.unityColliders;
+            bone.attach(holder);
+        }
+        for (const child of [...mirror.children]) if (!mirrors.has(child)) bone.attach(child);
+    }
+    for (const mirror of mirrors.keys()) mirror.removeFromParent();
 }
 
 /** Sets an object from a Unity local position, rotation and scale, mirrored into glTF's right-handed space */
