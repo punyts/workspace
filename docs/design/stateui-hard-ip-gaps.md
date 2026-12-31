@@ -1,6 +1,8 @@
 # StateUI hard IP gaps: outside services and back-end work
 
-Status: built (2026-12-29). The protocol bridges under G9 stay in business-blocks.md.
+Status: built (2026-12-29). The protocol bridges under G9 stay in business-blocks.md. Most of what
+was built here is built on primitives, not primitives itself: `stateui-hard-ip-catalog.md` fixes the primitives (`http`,
+`timer`, `crypto` and the rest) as portable cores with runtime adapters, and lists what moves.
 
 Asked for on 2026-12-29: "we need to identify, generally, a set of hard IP that we can use for stateui. Things like a
 REST system that we can configure to do API calls to various different APIs. Let's see where we have gaps." Then:

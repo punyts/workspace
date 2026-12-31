@@ -37,6 +37,9 @@ function an app document names rather than code in Magnetic's page.
 
 "Function" is the word in code, paths and docs. "Hard IP" is the label Statenet puts on their cards.
 
+The few functions that are a node's capabilities, such as `http` and `timer`, are a closed catalog with portable
+cores and runtime adapters: `stateui-hard-ip-catalog.md`.
+
 ## The design
 
 ### What a function is

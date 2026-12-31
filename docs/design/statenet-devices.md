@@ -89,6 +89,9 @@ Validation can mark a logic module as fitting the subset. The tables are built f
 or hardware backend could read later. What StateUI calls hard IP becomes soft IP in FPGA terms, synthesized into the
 fabric; the chip's own hard IP (PCIe, Ethernet, DSP blocks) is the plumbing around it.
 
+A device node implements the hard IP catalog (`stateui-hard-ip-catalog.md`): each primitive with an adapter of its own
+where it has the hardware, and as a relay to the edge where it does not.
+
 ### An SoC FPGA
 
 The practical FPGA device pairs ARM cores with the fabric (Zynq, Versal or Agilex class):
