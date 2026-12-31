@@ -30,8 +30,10 @@ not needed.
   PrefabInstance of an FBX or of another prefab, with overrides. Inactive GameObjects, including those under an inactive
   parent, are left out. Each character prefab holds every character of `Characters.fbx` and switches all but one off. A
   skinned mesh keeps its FBX's bones and its clips; the prefab's own GameObjects of the same bones are dropped, and what
-  hangs on them moves onto the FBX's bone, so the clips' tracks name one skeleton. The root's position is dropped, and
-  its rotation and scale are kept.
+  hangs on them moves onto the FBX's bone, so the clips' tracks name one skeleton. Synty's character FBX hangs each skin
+  bone under a chain of namesakes from the bone the clips move; the skin is bound to the top of each chain, what hangs
+  on the chain moves there, and the FBX copy keeps only meshes, skin bones, colliders and their parents. The root's
+  position is dropped, and its rotation and scale are kept.
 - **Materials.** A `.mat` gives its base, normal and emission maps and its colour, alpha clip, transparency, culling,
   smoothness and metalness. These are read from Synty's shader names, URP Lit, Standard and HDRP, in that order.
   Emission counts only when the material turns it on. Shader graphs and effects (wind, triplanar) do not carry over.

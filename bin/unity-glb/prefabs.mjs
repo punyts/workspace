@@ -82,6 +82,7 @@ export class PrefabConverter {
         root.traverse((object) => {
             if (object.isMesh) this.#assign(object, [], slots);
         });
+        if (skinned) pruneBones(root);
         return { root, slots, animations: skinned ? [...fbx.animations] : [] };
     }
 
@@ -280,7 +281,10 @@ export class PrefabConverter {
             copies.push(copy);
             animations.push(...fbx.animations);
         }
-        if (copies.length > 0) mergeBones(root, copies);
+        if (copies.length > 0) {
+            mergeBones(root, copies);
+            for (const copy of copies) pruneBones(copy);
+        }
         return { root, slots, animations };
     }
 
@@ -389,6 +393,42 @@ export class PrefabConverter {
  * bones are dropped; what hangs on one (a weapon in a hand, a collider) moves onto the copy's bone of the same name,
  * keeping where it is, so the clip carries it
  */
+/**
+ * Drops what of an FBX copy draws and carries nothing: a node that is no mesh, no bone of a skin, holds no colliders
+ * and has nothing kept below it. Synty's character FBX hangs each bone of a skin under a chain of namesakes from the
+ * bone the clips move; a skin bone where the top of its chain is, is bound to that top instead, what hangs on the
+ * chain (hair, a hat) moves onto the top, and the chain goes
+ */
+export function pruneBones(copy) {
+    copy.updateMatrixWorld(true);
+    const chains = new Map();
+    copy.traverse((object) => {
+        if (!object.isSkinnedMesh) return;
+        const bones = object.skeleton.bones.map((bone) => {
+            let top = bone;
+            for (let up = bone.parent; up !== null && up.name === bone.name; up = up.parent) top = up;
+            if (top === bone || !top.matrixWorld.elements.every((value, index) => Math.abs(value - bone.matrixWorld.elements[index]) < 1e-5)) return bone;
+            for (let link = bone; link !== top; link = link.parent) chains.set(link, top);
+            return top;
+        });
+        if (bones.some((bone, index) => bone !== object.skeleton.bones[index])) object.bind(new THREE.Skeleton(bones, object.skeleton.boneInverses), object.bindMatrix);
+    });
+    for (const [link, top] of chains) for (const child of [...link.children]) if (!chains.has(child)) top.attach(child);
+    const joints = new Set();
+    copy.traverse((object) => {
+        if (object.isSkinnedMesh) for (const bone of object.skeleton.bones) joints.add(bone);
+    });
+    const keep = (object) => {
+        let kept = object.isMesh === true || joints.has(object) || object.unityColliders !== undefined;
+        for (const child of [...object.children]) {
+            if (keep(child)) kept = true;
+            else object.remove(child);
+        }
+        return kept;
+    };
+    keep(copy);
+}
+
 export function mergeBones(root, copies) {
     const bones = new Map();
     for (const copy of copies) {
