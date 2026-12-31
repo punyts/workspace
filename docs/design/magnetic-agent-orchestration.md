@@ -443,8 +443,9 @@ the path or query, the search words, or any of the result. The person's own chat
 - **W3, domains per org.** `agentWebDomains` on the org settings page. Small. Asked for on 2026-11-28: "Build W3
   too." Built with W1 and W2.
 - **W4, only if W1 proves too weak on pages that need scripts: a fetcher of our own.** A client tool `web_read` built
-  on `connections/guard.ts` (`checkUrl`, `:67`; the lookup that checks every resolved address as the connection is
-  made, `:100`). It needs what `guardedCall` does not do: redirects followed by hand, at most five, each hop checked
+  on the http core (`stateui-app/src/core/hardip/http/`: `checkUrl`) and `pinnedTransport`
+  (`statenet/src/edge/hardip/http/transport.ts`: the lookup that checks every resolved address as the connection is
+  made). It needs what `pinnedTransport` does not do: redirects followed by hand, at most five, each hop checked
   again; `GET` only, no cookies and no credentials; https only; 10 seconds and 1 MB; `text/html`, `text/plain`,
   `text/markdown` and `application/json` only; HTML reduced to text by a parser added as a dependency; and our own
   rule that the URL appeared in the request or in an earlier result of the turn. Medium, and it is the stage where

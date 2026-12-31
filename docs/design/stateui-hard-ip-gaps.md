@@ -89,7 +89,7 @@ The `http` effect covers simple JSON APIs. Most real APIs need more.
 - A stored **notice** per person (app, title, link, read), shown as a count in Magnetic's shell.
 - A `notice` command in logic addresses members of the workspace by party, never free addresses, so an app cannot
   send spam.
-- Delivery by the person's preference: in the shell only, mail (a generic template through the `Mailer`), or Web Push
+- Delivery by the person's preference: in the shell only, mail (a generic template through `ServerMail`), or Web Push
   (VAPID and a service worker).
 - Texts and outside addresses go through connection templates ([communication.md](communication.md)), not here.
 
@@ -207,11 +207,12 @@ Built on 2026-12-29 in several sessions, one per gap, then reviewed and fixed to
   statenet `hooks.test.ts`; statenet-server `connections/hooks.test.ts`.
 - **G4.** Connections gained headers (named secrets shown by name only), `map`, the four pagination kinds, form and
   text bodies, retry on 429 and 5xx with `Retry-After`, person-scoped connections and templates
-  (`statenet/src/edge/connections/`: `mapping.ts`, `httpEffect.ts`, `guard.ts`, `templates.ts`). The Connections
+  (`statenet/src/edge/connections/`: `httpEffect.ts`, `templates.ts`; the http core's `mapping.ts` in
+  `stateui-app/src/core/hardip/http/`; `pinnedTransport` in `statenet/src/edge/hardip/http/transport.ts`). The Connections
   page shows them (magnetic). Tests: `mapping.test.ts`, `templates.test.ts`; statenet-server
   `connections/connections.test.ts`.
 - **G5.** Notices, app badges, preferences and push subscriptions (`edge/notices/`, `0008_notice.sql`), the
-  `notice` and `badge` logic commands and the `push` browser effect, mail through the `Mailer` and Web Push with
+  `notice` and `badge` logic commands and the `push` browser effect, mail through `ServerMail` and Web Push with
   VAPID (`webPush.ts`, only to known push services). Your apps shows notices and badges. Hosting needs
   `EDGE_VAPID_PUBLIC_KEY`, `EDGE_VAPID_PRIVATE_KEY` and `EDGE_VAPID_SUBJECT` (`statenet-server vapid-keys` makes
   them). Tests: stateui-app `notice.test.ts`; statenet `EdgeNotices.test.ts`, `webPush.test.ts`; statenet-pg

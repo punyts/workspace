@@ -468,7 +468,7 @@ runs its tools:
    - 6l **The agent's events**: a request effect may be a streaming read (`stream: true`, a `GET` with a `value`):
      the route answers `text/event-stream`, and each JSON object heard joins the list at `value`, numbered (`seq`,
      rising over the effect's later calls) and timed (`at`), the last 100 kept. The status is `loading` while the
-     stream is open and `ready` once the route ends it. The page's request adapter (`fetchRequests`) asks for the
+     stream is open and `ready` once the route ends it. The page's request adapter (`relayRequests`) asks for the
      stream and reads it (`readEvents`). The editor's logic opens `agentEvents` on `/edit/<id>/events` with the app,
      says it is disconnected when the stream ends or fails and opens it again 3 seconds after, and lets go of what it
      said once an event comes. `chatFold` folds the list as it did the page's inbox, the time of a message from `at`

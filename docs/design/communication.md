@@ -24,7 +24,7 @@ slack or team."
   one person's own views, since each person has their own instance.
 - **Components:** `messageList` (sticky end, a "New messages" button, typing dots), `message`, `composer`, and the
   composed `universal.composed.chatView` in the library seed.
-- **Outside services:** the `Mailer` port (SES) sends only the platform's own mail. Connections and the
+- **Outside services:** `ServerMail` (`statenet/src/edge/hardip/mail/`, over the mail primitive's `MailDelivery`, SES) sends only the platform's own mail. Connections and the
   `$.functions.host.http` effect call outside REST APIs; their hooks receive webhooks (G3).
 
 ## Design
@@ -117,7 +117,7 @@ code.
 | Speech to text | Deepgram | an endpoint posting the recording's bytes (P3) |
 | Text to speech | ElevenLabs | an endpoint returning audio, stored and served at an expiring URL (P3) |
 
-The `Mailer` stays the platform's own mail (invites, sign-in); it is not the email channel.
+`ServerMail` stays the platform's own mail (invites, sign-in); it is not the email channel.
 
 ### Screen
 

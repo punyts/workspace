@@ -363,7 +363,7 @@ the parts' releases, which consumers depend on by range, and make the export rep
 - **Request effects run in the browser only.** A request effect calls the browser edge as the person (the page's
   cookies), so `runs: "server"` is refused, and the logic of a Full-mode app on the server never calls a route. The
   route is a path of the page's origin only, and a filled `{name}` step of `.` or `..` is refused; the adapter is
-  passed in by the page (`fetchRequests`: no redirects, the answer capped in bytes). An app mounted inside another
+  passed in by the page (`relayRequests`: no redirects, the answer capped in bytes). An app mounted inside another
   (`embedded`) gets no adapter unless its host passes one, so it never calls as the viewer. A request effect names no
   `$.server` path, with or without `runs`. A runtime in a
   frame has a different origin and gets no adapter: accepted, a `request`/`answer` message pair so its host makes the
@@ -602,8 +602,8 @@ which the owner decided (Decisions).
 
 ### Stage 5a, the edge's protocols and stores (2026-12-02)
 - statenet: `src/edge/` (`accounts/identity.ts`, `auth/OidcSignIn.ts`, `auth/samlMetadata.ts`, `auth/secrets.ts`,
-  `billing/Stripe.ts`, `connections/guard.ts`, `http/cookies.ts`, `http/localTls.ts`, `http/reporting.ts`,
-  `mail/Mailer.ts`, `scim/filter.ts`, `scim/patch.ts`, `scim/schemas.ts`, `index.ts`), `src/edge/testing/`
+  `billing/Stripe.ts`, `hardip/http/transport.ts`, `hardip/mail/serverMail.ts`, `http/cookies.ts`,
+  `http/localTls.ts`, `http/reporting.ts`, `scim/filter.ts`, `scim/patch.ts`, `scim/schemas.ts`, `index.ts`), `src/edge/testing/`
   (`mockOidcProvider.ts`, `mockSamlProvider.ts`); `package.json` exports `./edge` and `./edge/testing`.
 - statenet-pg: `src/edge/` (accounts, admin, agent, auth/SamlSignIn, beta, billing/Credits, connections, feedback,
   grants/OwnerKeys, orgs, permissions, prefs, sharing, storage, `testing.ts` with `edgeTestDatabase`, `index.ts`),
