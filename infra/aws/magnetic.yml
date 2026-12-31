@@ -304,7 +304,7 @@ Resources:
                   - !Sub arn:aws:ssm:${ParameterRegion}:${AWS::AccountId}:parameter/magnetic/*
                   - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/magnetic/*
               - Effect: Allow
-                Action: [logs:CreateLogStream, logs:PutLogEvents, logs:DescribeLogStreams]
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
                 Resource: !Sub ${LogGroup.Arn}:*
               # The byte contents, the releases and the tasks' files, in their bucket only
               - Effect: Allow

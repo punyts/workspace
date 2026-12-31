@@ -14,10 +14,10 @@ the edge. Programs call a primitive by its path (`$.functions.host.<name>`) the 
 | `http` serve | hook checks (`token`, `hmac`), replies, resent requests kept once, flood cap | `HttpListener` | `/hooks/<id>` | none | native or none |
 | `timer` | `at`, `every` (cron, UTC), `after`, due times, caps | `Clock`, `JobStore` | durable, Postgres | in memory; durable timers on the edge | native |
 | `crypto` | hash, HMAC, sign, verify, encodings, VAPID JWT | `Crypto` (WebCrypto) | WebCrypto | WebCrypto, never with a named secret | native or relay |
-| `mail` | building, reading, address checks | `MailDelivery.send(message)` | delivery service | relay | relay |
-| `model` | prompt parts, answer schema | `ModelProvider.ask(prompt) → answer` | provider | relay | relay |
-| `render` | page, size, options | `Printer.pdf(page) → bytes` | Chromium | relay | relay |
-| `media` | expiring links, body limits, content types | `ObjectStore` | bucket or folder | relay | relay |
+| `mail` | building, reading, address checks | `MailDelivery.send(message)` | delivery service | none (server lane) | relay |
+| `model` | prompt parts, answer schema | `ModelProvider.ask(prompt) → answer` | provider | none (server lane) | relay |
+| `render` | page, size, options | `Printer.pdf(page) → bytes` | Chromium | none (server lane) | relay |
+| `media` | expiring links, body limits, content types | `ObjectStore` | bucket or folder | none (server lane) | relay |
 
 An adapter that calls an HTTP service (the model provider, mail over an API, Web Push) is built on `http`. Everything
 else (connections, templates, notices, payments, billing, the agent) is built on the primitives. Pure computation
@@ -25,9 +25,11 @@ else (connections, templates, notices, payments, billing, the agent) is built on
 
 ## Relay and direct
 
-- The browser relays by default: its adapter sends `{ primitive, request }` to one edge route, which runs the edge's
-  primitive and returns the same answer shape.
-- A relayed call has the same rights, rate limits, secrets and logging as an edge call.
+- The browser relays `http` by default: its adapter sends `{ primitive, request }` to the app's relay route
+  (`POST /apps/<app>/hardip`), which runs the edge's primitive and returns the same answer shape. A refusal comes back as
+  `{ code, message, status? }` and lands in the client-lane effect's `error` as a server-lane refusal does.
+- A relayed call has the same rights, secrets and logging as an edge call. It counts in a rate-limit bucket of its own,
+  per app and person, apart from the app's server logic's.
 - `direct: true` on a connection endpoint lets the browser call it with `fetch`. It is off by default, and refused on an
   endpoint that uses a named secret.
 
@@ -42,11 +44,17 @@ else (connections, templates, notices, payments, billing, the agent) is built on
 ## Rules and Constraints
 
 - The catalog is closed. Adding a primitive adds it to every node kind in the same commits.
-- Every call out of a node goes through its primitive. Outside the adapters, library code never calls `fetch`,
-  `node:http`, `node:https` or a provider SDK; a test scans for it.
+- Every call out of a node goes through its primitive. Outside the transports, library code never names `fetch` or
+  `XMLHttpRequest`, opens a `WebSocket`, or makes a client of `node:http`, `node:https`, `node:net`, `node:tls` or a
+  provider SDK, but for the exceptions the scan lists with a reason (a page or sync client to its own server); a test
+  scans for it.
 - Cores import no DOM or Node modules. Adapters hold no policy.
 - The edge is the default; the browser calls directly only where an endpoint says `direct`.
 - Secrets stay on the edge.
+- The relay carries only `http`, bound to the connection and endpoint pairs the app's client-lane logic names: `http`
+  effects with `runs: "client"` whose request the document writes. Any other pair is refused (`SUI-HTTP-UNBOUND`);
+  the params stay the caller's. A request effect never calls a relay route.
+- A streamed answer that sends nothing for `STREAM_IDLE_MS` (a minute) fails with `SUI-HTTP-TIMEOUT`.
 - Never log headers, bodies, prompts or secrets.
 - A refused call (`CallRefused`) carries a catalog code (`SUI-HTTP-*`, `SUI-MAIL-*`, `SUI-ASK-*`, `SUI-RENDER-*`,
   `SUI-MEDIA-FILE`, `SUI-HISTORY-*`, `SUI-RUN-RATE`) and a message of names, paths and limits, never values. The
@@ -63,3 +71,4 @@ else (connections, templates, notices, payments, billing, the agent) is built on
 
 - `direct` per endpoint or per connection.
 - Browser `crypto` with a key the person holds, or always relayed.
+- Relaying `mail`, `model`, `render` and `media` needs the same binding to the app's client-lane logic first.
