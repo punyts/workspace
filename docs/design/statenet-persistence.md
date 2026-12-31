@@ -163,4 +163,4 @@ starts.
   `src/record/moveToRecord.ts`, `migrations/0007_releases_in_the_record.sql`; test `PgReleasedBodies.test.ts`.
 - statenet-server: `src/backend.ts`, `src/cli.ts` (`migrateAll`: the move around the migrations; the aggregate over the record), `src/options.ts`;
   tests `src/server/statenet.test.ts`, `options.test.ts`, the route tests (`writeBehind: false`).
-- workspace: `e2e/server.mjs`, `infra/aws/host-deploy.sh` (`EDGE_RECORD_BUCKET`, `EDGE_RECORD_REGION`).
+- workspace: `e2e/server.mjs`, `infra/aws/host/common.sh` (`EDGE_RECORD_BUCKET`, `EDGE_RECORD_REGION`).

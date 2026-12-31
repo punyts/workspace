@@ -1,0 +1,33 @@
+# The edge: pages on 4300, the runtime origin on 4301 (both behind the region's load balancer), the mesh on 4310
+# (the other edges, over the VPC peering). It saves people's state through the relay beside it
+[Unit]
+Description=Magnetic edge
+Wants=network-online.target magnetic-relay.service
+After=network-online.target magnetic-relay.service
+
+[Service]
+User=magnetic
+Group=magnetic
+WorkingDirectory=/var/lib/magnetic
+EnvironmentFile=/etc/magnetic/magnetic.env
+EnvironmentFile=/etc/magnetic/app.env
+EnvironmentFile=/etc/magnetic/edge.env
+ExecStart=/opt/magnetic/current/bin/node /opt/magnetic/current/punyts/statenet-server/dist/cli.js serve
+Restart=always
+RestartSec=3
+# An edge stop releases its leases; the load balancer's deregistration delay covers requests in flight
+TimeoutStopSec=30
+MemoryMax=3200M
+StandardOutput=append:/var/log/magnetic/edge.log
+StandardError=append:/var/log/magnetic/edge.log
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/magnetic /var/log/magnetic
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

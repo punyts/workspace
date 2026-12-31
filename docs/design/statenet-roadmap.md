@@ -476,7 +476,7 @@ From the owner's answers to the open proposals (each recorded in its design doc'
     `value.value` (EditorApp `EDITOR_HEARING`, stateui-mcp `editor.mjs`); mounts.spec and personas.spec then passed.
   - Fresh database: `magnetic migrate` with the app and aggregate roles on a new database with `vector` and `ltree`
     applied statenet-pg 0001, the edge's 0001 and stateui-pg 0001 to 0003 and granted the roles.
-  - Deploy scripts: every env name `host-deploy.sh` and the compose files write is one the server reads; the SSM
+  - Deploy scripts: every env name `infra/aws/host/common.sh` and the compose files write is one the server reads; the SSM
     parameters and secrets are unchanged; `--reset-database` drops and recreates the database, and the server's
     migrate recreates the schema.
   - Docker image (`docker/Dockerfile`, built locally, not pushed): built, 3.81 GB. Its `migrate` applied the same

@@ -1,0 +1,16 @@
+{
+  "agent": { "region": "us-east-2", "run_as_user": "root" },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          { "file_path": "/var/log/magnetic/edge.log", "log_group_name": "/magnetic", "log_stream_name": "{instance_id}/edge" },
+          { "file_path": "/var/log/magnetic/relay.log", "log_group_name": "/magnetic", "log_stream_name": "{instance_id}/relay" },
+          { "file_path": "/var/log/magnetic/aggregate.log", "log_group_name": "/magnetic", "log_stream_name": "{instance_id}/aggregate" },
+          { "file_path": "/var/log/magnetic/deploy.log", "log_group_name": "/magnetic", "log_stream_name": "{instance_id}/deploy" },
+          { "file_path": "/var/log/magnetic/task.log", "log_group_name": "/magnetic", "log_stream_name": "{instance_id}/task" }
+        ]
+      }
+    }
+  }
+}

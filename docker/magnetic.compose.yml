@@ -1,11 +1,11 @@
-# Magnetic as hosted (docs/design/magnetic-hosting.md): Caddy in front of two Magnetic servers, at two public origins
+# Magnetic's hosted shape on one machine (docs/design/magnetic-hosting-vms.md runs it on AWS): Caddy in front of two Magnetic servers, at two public origins
 # over HTTPS. The database is outside the stack (RDS when hosted). The servers save people's state through a relay to
 # the aggregate, the one process that writes it (docs/design/statenet-network.md, S11):
 #
 #   magnetic-1, magnetic-2 (group "magnetic") ══▶ relay-1 ══▶ aggregate-1 ──▶ Postgres as magnetic_aggregate
 #
 # Settings come from an env file (MAGNETIC_ENV_FILE, default docker/magnetic.env): the two host names, the database
-# URLs and the secrets. On the host the deploy writes it from Parameter Store. To try it here, with Postgres in the
+# URLs and the secrets. To try it here, with Postgres in the
 # stack and Caddy's own certificates for magnetic.localhost and run.localhost:
 #
 #   docker compose -f docker/magnetic.compose.yml --env-file docker/magnetic.local.env --profile local up --build

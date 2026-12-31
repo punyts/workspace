@@ -317,7 +317,7 @@ browser ──▶ magnetic-2 ─┴══▶ relay-1 ══▶ aggregate-1 ─�
   on its client port gets live state by subscribing at the node that owns it, and an aggregate serves no
   subscriptions. It goes once a relay routes a browser's subscription down to the owning node.
 - The hosted stack gains `aggregate-1`; `relay-1` dials it; the servers dial `relay-1`. The role's password is a new
-  secret in the stack (`infra/aws/magnetic.yml`), and `host-deploy.sh` makes the role as it makes `magnetic_app`.
+  secret in the stack (`infra/aws/magnetic.yml`), and `infra/aws/host/common.sh` makes the role as it makes `magnetic_app`.
 
 ## Stages
 | Stage | Delivers | Depends on |
@@ -627,8 +627,8 @@ person's own workspace and an org's workspace go by the person's and the org's n
   aggregate`, as `magnetic_aggregate`); `relay-1` dials it, and the servers dial `relay-1` with
   `EDGE_GROUP=magnetic`; `migrate` grants both roles. `docker/initdb-local/roles.sql` makes
   `magnetic_aggregate`. `infra/aws/magnetic.yml` adds the secret `magnetic/aggregate-db-password` (output
-  `AggregateDbPasswordArn`, readable by the host); `host-deploy.sh` takes it as its fifth argument, makes or updates
-  the role and writes `MAGNETIC_AGGREGATE_DATABASE_URL`; `deploy.mjs` passes it.
+  `AggregateDbPasswordArn`, readable by the machines); `infra/aws/host/core-deploy.sh` makes or updates the role and
+  writes the aggregate's database URL.
 - Checked: stateui-pg 60 and Magnetic 287 unit tests, `statenet.test.ts` (7) and the e2e suite (159 passed, 17 skipped)
   with the servers holding only `SELECT` on the state tables; the three compose stacks pass `docker compose config`.
 - Deviations:

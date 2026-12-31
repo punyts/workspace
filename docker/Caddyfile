@@ -1,9 +1,8 @@
 # TLS and routing for docker/magnetic.compose.yml. Caddy gets the certificates itself: from Let's Encrypt for public
 # names, and from its own local authority for *.localhost.
-# The pages, the API and the sockets. Sticky by cookie: a sign-in with a provider is kept by the server that began it
+# The pages, the API and the sockets. Either server finishes a sign-in: it is sealed in its cookie
 {$MAGNETIC_HOST_NAME} {
 	reverse_proxy magnetic-1:4300 magnetic-2:4300 {
-		lb_policy cookie magnetic_server
 		lb_try_duration 5s
 		fail_duration 30s
 	}

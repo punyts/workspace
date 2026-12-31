@@ -1,16 +1,40 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >-
-  Magnetic for the LinkedIn test (docs/design/magnetic-hosting.md, H2): one machine running docker/magnetic.compose.yml,
-  RDS Postgres with backups, the secrets, the image registry, and the two host names.
+  Magnetic's home region (docs/design/magnetic-hosting-vms.md): the edges behind a load balancer in an Auto Scaling
+  group, the core machine (the aggregate and the core relay), RDS Postgres, the secrets, the bytes bucket, mail, and the
+  latency records of the two host names. us-west-2 is the stack magnetic-west (magnetic-west.yml).
 
 Parameters:
+  Phase:
+    Type: String
+    AllowedValues: [legacy, cutover, live]
+    Default: legacy
+    Description: >-
+      legacy keeps the single Docker host serving beside the new machines; cutover removes it and its records; live
+      adds the latency records (infra/aws/stacks.mjs). A plain record and latency records of one name cannot coexist,
+      so cutover comes between the two
   VpcId:
     Type: AWS::EC2::VPC::Id
     Default: vpc-8ee199e6
+  VpcCidr:
+    Type: String
+    Default: 172.31.0.0/16
+  WestVpcCidr:
+    Type: String
+    Description: The VPC of magnetic-west, peered with this one
+    Default: 10.20.0.0/16
   SubnetIds:
     Type: List<AWS::EC2::Subnet::Id>
-    Description: Public subnets of the VPC in at least two zones; the machine goes in the first
+    Description: Public subnets of the VPC in at least two zones; the core goes in the first
     Default: subnet-f41f6b9c,subnet-49cf6233,subnet-0363734e
+  RouteTableId:
+    Type: String
+    Description: The route table of the subnets, which gets the route to the west VPC once the peering is accepted
+    Default: ''
+  PeeringConnectionId:
+    Type: String
+    Description: The peering connection magnetic-west asked for, once accepted (infra/aws/stacks.mjs peer)
+    Default: ''
   HostedZoneId:
     Type: AWS::Route53::HostedZone::Id
     Default: Z06059441TMLYYMTKMNZQ
@@ -24,11 +48,32 @@ Parameters:
     Type: String
     Default: ai-minion.com
     Description: The domain invites are emailed from (magnetic@<domain>), verified in SES with DKIM records in the zone
+  AdminEmails:
+    Type: String
+    Description: The admins, invited as owners of the company and beta orgs when an edge starts
+    Default: rodger@geekshake.com
   ImageId:
     Type: AWS::EC2::Image::Id
-    Description: Ubuntu 24.04, pinned so an update of the stack never replaces the machine by itself
+    Description: Ubuntu 24.04 for the core and the legacy host, pinned so an update of the stack never replaces them
     Default: ami-096d6538c463eb1db
-  InstanceType:
+  EdgeImageId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Description: Ubuntu 24.04 for the edges, which an instance refresh makes new
+    Default: /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+  EdgeInstanceType:
+    Type: String
+    Default: t3.medium
+  EdgeCapacity:
+    Type: Number
+    Description: The fewest edges; 0 until the first deploy has put a release in /magnetic/release
+    Default: 0
+  EdgeMaxSize:
+    Type: Number
+    Default: 2
+  CoreInstanceType:
+    Type: String
+    Default: t3.small
+  LegacyInstanceType:
     Type: String
     Default: t3.medium
   DbInstanceClass:
@@ -39,18 +84,12 @@ Parameters:
     Description: The region whose Parameter Store holds /magnetic/* (the LinkedIn and Anthropic keys)
     Default: us-east-1
 
-Resources:
-  # --- The image registry ---------------------------------------------------------------------------------------
-  Repository:
-    Type: AWS::ECR::Repository
-    Properties:
-      RepositoryName: punyts/magnetic
-      ImageScanningConfiguration:
-        ScanOnPush: true
-      LifecyclePolicy:
-        LifecyclePolicyText: >-
-          {"rules":[{"rulePriority":1,"description":"Keep the last 10 images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}
+Conditions:
+  IsLegacy: !Equals [!Ref Phase, legacy]
+  IsLive: !Equals [!Ref Phase, live]
+  HasPeering: !And [!Not [!Equals [!Ref PeeringConnectionId, '']], !Not [!Equals [!Ref RouteTableId, '']]]
 
+Resources:
   # --- Secrets the stack makes; the LinkedIn and Anthropic ones are put in Parameter Store by hand under /magnetic/ --
   SecretKey:
     Type: AWS::SecretsManager::Secret
@@ -93,8 +132,37 @@ Resources:
         ExcludePunctuation: true
 
   # --- Network ---------------------------------------------------------------------------------------------------
+  LoadBalancerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Magnetic load balancer - HTTP and HTTPS from anywhere
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0 }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0 }
+
+  EdgeSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Magnetic edges - pages and runtime from the load balancer, the mesh from both VPCs
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 4300, ToPort: 4301, SourceSecurityGroupId: !Ref LoadBalancerSecurityGroup }
+        - { IpProtocol: tcp, FromPort: 4310, ToPort: 4310, CidrIp: !Ref VpcCidr }
+        - { IpProtocol: tcp, FromPort: 4310, ToPort: 4310, CidrIp: !Ref WestVpcCidr }
+
+  CoreSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Magnetic core - the core relay from both VPCs; reached for administration through Session Manager
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 4320, ToPort: 4320, CidrIp: !Ref VpcCidr }
+        - { IpProtocol: tcp, FromPort: 4320, ToPort: 4320, CidrIp: !Ref WestVpcCidr }
+
   HostSecurityGroup:
     Type: AWS::EC2::SecurityGroup
+    Condition: IsLegacy
     Properties:
       GroupDescription: Magnetic host - HTTP and HTTPS only; reached for administration through Session Manager
       VpcId: !Ref VpcId
@@ -110,10 +178,21 @@ Resources:
       GroupDescription: Magnetic database - Postgres from the host only
       VpcId: !Ref VpcId
       SecurityGroupIngress:
-        - IpProtocol: tcp
-          FromPort: 5432
-          ToPort: 5432
-          SourceSecurityGroupId: !Ref HostSecurityGroup
+        - { IpProtocol: tcp, FromPort: 5432, ToPort: 5432, SourceSecurityGroupId: !Ref EdgeSecurityGroup }
+        - { IpProtocol: tcp, FromPort: 5432, ToPort: 5432, SourceSecurityGroupId: !Ref CoreSecurityGroup }
+        - { IpProtocol: tcp, FromPort: 5432, ToPort: 5432, CidrIp: !Ref WestVpcCidr }
+        - !If
+          - IsLegacy
+          - { IpProtocol: tcp, FromPort: 5432, ToPort: 5432, SourceSecurityGroupId: !Ref HostSecurityGroup }
+          - !Ref AWS::NoValue
+
+  WestRoute:
+    Type: AWS::EC2::Route
+    Condition: HasPeering
+    Properties:
+      RouteTableId: !Ref RouteTableId
+      DestinationCidrBlock: !Ref WestVpcCidr
+      VpcPeeringConnectionId: !Ref PeeringConnectionId
 
   # --- Database ----------------------------------------------------------------------------------------------------
   DbSubnetGroup:
@@ -149,10 +228,10 @@ Resources:
       CopyTagsToSnapshot: true
       DeletionProtection: true
 
-  # --- The machine ---------------------------------------------------------------------------------------------------
+  # --- Storage, roles and logs -----------------------------------------------------------------------------------------
   # The contents of byte values (docs/design/statenet-media.md, "Byte contents in an object store"), each under
   # <workspace>/<owner>/<hash>; Postgres keeps the paths that name them. Private, encrypted, versioned so a removal can
-  # be undone for 30 days
+  # be undone for 30 days. The releases the machines start from are under releases/, and a host task's files under tasks/
   Bytes:
     Type: AWS::S3::Bucket
     DeletionPolicy: Retain
@@ -180,7 +259,12 @@ Resources:
           - Id: drop-delete-markers
             Status: Enabled
             ExpiredObjectDeleteMarker: true
+          - Id: expire-old-releases
+            Status: Enabled
+            Prefix: releases/
+            NoncurrentVersionExpiration: { NoncurrentDays: 1 }
 
+  # The role of every Magnetic machine, the edges of both regions and the core (an instance profile is global)
   HostRole:
     Type: AWS::IAM::Role
     Properties:
@@ -200,12 +284,12 @@ Resources:
           PolicyDocument:
             Version: '2012-10-17'
             Statement:
-              - Effect: Allow
-                Action: ecr:GetAuthorizationToken
-                Resource: '*'
-              - Effect: Allow
-                Action: [ecr:BatchGetImage, ecr:GetDownloadUrlForLayer, ecr:BatchCheckLayerAvailability]
-                Resource: !GetAtt Repository.Arn
+              - !If
+                - IsLegacy
+                - Effect: Allow
+                  Action: [ecr:GetAuthorizationToken, ecr:BatchGetImage, ecr:GetDownloadUrlForLayer, ecr:BatchCheckLayerAvailability]
+                  Resource: '*'
+                - !Ref AWS::NoValue
               - Effect: Allow
                 Action: secretsmanager:GetSecretValue
                 Resource:
@@ -213,13 +297,16 @@ Resources:
                   - !Ref AppDbPassword
                   - !Ref AggregateDbPassword
                   - !Ref MasterDbPassword
+              # The keys by hand in ParameterRegion, and the release to start from (/magnetic/release) in this region
               - Effect: Allow
                 Action: [ssm:GetParameter, ssm:GetParameters, ssm:GetParametersByPath]
-                Resource: !Sub arn:aws:ssm:${ParameterRegion}:${AWS::AccountId}:parameter/magnetic/*
+                Resource:
+                  - !Sub arn:aws:ssm:${ParameterRegion}:${AWS::AccountId}:parameter/magnetic/*
+                  - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/magnetic/*
               - Effect: Allow
-                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Action: [logs:CreateLogStream, logs:PutLogEvents, logs:DescribeLogStreams]
                 Resource: !Sub ${LogGroup.Arn}:*
-              # The byte contents, in their bucket only
+              # The byte contents, the releases and the tasks' files, in their bucket only
               - Effect: Allow
                 Action: s3:ListBucket
                 Resource: !GetAtt Bytes.Arn
@@ -244,11 +331,275 @@ Resources:
       LogGroupName: /magnetic
       RetentionInDays: 30
 
-  Host:
+  # --- The core: the aggregate and the core relay, at a private address that stays ---------------------------------------
+  # Made ready here; infra/aws/deploy.mjs puts a release on it and starts it (infra/aws/host/core-deploy.sh). EC2
+  # recovers it on a failed host by default, keeping its address
+  Core:
     Type: AWS::EC2::Instance
     Properties:
       ImageId: !Ref ImageId
-      InstanceType: !Ref InstanceType
+      InstanceType: !Ref CoreInstanceType
+      IamInstanceProfile: !Ref HostProfile
+      SubnetId: !Select [0, !Ref SubnetIds]
+      SecurityGroupIds: [!Ref CoreSecurityGroup]
+      DisableApiTermination: true
+      MetadataOptions:
+        HttpTokens: required
+        HttpPutResponseHopLimit: 1
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs:
+            VolumeSize: 12
+            VolumeType: gp3
+            Encrypted: true
+      Tags:
+        - { Key: Name, Value: magnetic-core }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euxo pipefail
+          mkdir -p /etc/magnetic /opt/magnetic/releases
+          cat > /etc/magnetic/host.env <<'EOF'
+          ROLE=core
+          REGION=${AWS::Region}
+          HOME_REGION=${AWS::Region}
+          PARAM_REGION=${ParameterRegion}
+          BUCKET=${Bytes}
+          DB_HOST=${Database.Endpoint.Address}
+          SECRET_KEY_ARN=${SecretKey}
+          APP_SECRET_ARN=${AppDbPassword}
+          AGGREGATE_SECRET_ARN=${AggregateDbPassword}
+          MASTER_SECRET_ARN=${MasterDbPassword}
+          HOST_NAME=${HostName}
+          RUNTIME_HOST_NAME=${RuntimeHostName}
+          MAIL_DOMAIN=${MailDomain}
+          ADMIN_EMAILS=${AdminEmails}
+          EOF
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y jq postgresql-client-16
+          snap install aws-cli --classic
+          touch /opt/magnetic/.provisioned
+
+  # --- The edges: a load balancer over an Auto Scaling group ----------------------------------------------------------
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref HostName
+      SubjectAlternativeNames: [!Ref RuntimeHostName]
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - { DomainName: !Ref HostName, HostedZoneId: !Ref HostedZoneId }
+        - { DomainName: !Ref RuntimeHostName, HostedZoneId: !Ref HostedZoneId }
+
+  LoadBalancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: magnetic
+      Type: application
+      Scheme: internet-facing
+      Subnets: !Ref SubnetIds
+      SecurityGroups: [!Ref LoadBalancerSecurityGroup]
+      LoadBalancerAttributes:
+        - { Key: idle_timeout.timeout_seconds, Value: '300' }
+        - { Key: routing.http.drop_invalid_header_fields.enabled, Value: 'true' }
+
+  PagesTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId: !Ref VpcId
+      Protocol: HTTP
+      Port: 4300
+      TargetType: instance
+      HealthCheckPath: /healthz
+      HealthCheckIntervalSeconds: 15
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher: { HttpCode: '200' }
+      TargetGroupAttributes:
+        - { Key: deregistration_delay.timeout_seconds, Value: '30' }
+
+  RuntimeTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId: !Ref VpcId
+      Protocol: HTTP
+      Port: 4301
+      TargetType: instance
+      HealthCheckPath: /healthz
+      HealthCheckIntervalSeconds: 15
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher: { HttpCode: '200' }
+      TargetGroupAttributes:
+        - { Key: deregistration_delay.timeout_seconds, Value: '30' }
+
+  HttpsListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref LoadBalancer
+      Protocol: HTTPS
+      Port: 443
+      SslPolicy: ELBSecurityPolicy-TLS13-1-2-2021-06
+      Certificates: [{ CertificateArn: !Ref Certificate }]
+      DefaultActions:
+        - { Type: forward, TargetGroupArn: !Ref PagesTargetGroup }
+
+  RuntimeRule:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      ListenerArn: !Ref HttpsListener
+      Priority: 10
+      Conditions:
+        - { Field: host-header, HostHeaderConfig: { Values: [!Ref RuntimeHostName] } }
+      Actions:
+        - { Type: forward, TargetGroupArn: !Ref RuntimeTargetGroup }
+
+  HttpListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref LoadBalancer
+      Protocol: HTTP
+      Port: 80
+      DefaultActions:
+        - Type: redirect
+          RedirectConfig: { Protocol: HTTPS, Port: '443', StatusCode: HTTP_301 }
+
+  # An edge starts from the release /magnetic/release names (infra/aws/host/edge-start.sh); a deploy replaces the
+  # edges with an instance refresh
+  EdgeLaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateName: magnetic-edge
+      LaunchTemplateData:
+        ImageId: !Ref EdgeImageId
+        InstanceType: !Ref EdgeInstanceType
+        IamInstanceProfile: { Arn: !GetAtt HostProfile.Arn }
+        MetadataOptions:
+          HttpTokens: required
+          HttpPutResponseHopLimit: 1
+        NetworkInterfaces:
+          - DeviceIndex: 0
+            AssociatePublicIpAddress: true
+            Groups: [!Ref EdgeSecurityGroup]
+        BlockDeviceMappings:
+          - DeviceName: /dev/sda1
+            Ebs:
+              VolumeSize: 16
+              VolumeType: gp3
+              Encrypted: true
+        TagSpecifications:
+          - ResourceType: instance
+            Tags:
+              - { Key: Name, Value: magnetic-edge }
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            set -euxo pipefail
+            mkdir -p /etc/magnetic /opt/magnetic/releases
+            cat > /etc/magnetic/host.env <<'EOF'
+            ROLE=edge
+            REGION=${AWS::Region}
+            HOME_REGION=${AWS::Region}
+            PARAM_REGION=${ParameterRegion}
+            BUCKET=${Bytes}
+            DB_HOST=${Database.Endpoint.Address}
+            SECRET_KEY_ARN=${SecretKey}
+            APP_SECRET_ARN=${AppDbPassword}
+            AGGREGATE_SECRET_ARN=${AggregateDbPassword}
+            MASTER_SECRET_ARN=${MasterDbPassword}
+            HOST_NAME=${HostName}
+            RUNTIME_HOST_NAME=${RuntimeHostName}
+            MAIL_DOMAIN=${MailDomain}
+            ADMIN_EMAILS=${AdminEmails}
+            CORE_ADDRESS=${Core.PrivateIp}
+            EOF
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y jq
+            snap install aws-cli --classic
+            . /etc/magnetic/host.env
+            TAG=$(aws ssm get-parameter --region "$HOME_REGION" --name /magnetic/release --query Parameter.Value --output text)
+            mkdir -p "/opt/magnetic/releases/$TAG"
+            aws s3 cp --quiet --region "$HOME_REGION" "s3://$BUCKET/releases/$TAG.tgz" - | tar -xz -C "/opt/magnetic/releases/$TAG"
+            bash "/opt/magnetic/releases/$TAG/punyts/infra/aws/host/edge-start.sh" "$TAG"
+
+  EdgeGroup:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    Properties:
+      AutoScalingGroupName: magnetic-edge
+      LaunchTemplate:
+        LaunchTemplateId: !Ref EdgeLaunchTemplate
+        Version: !GetAtt EdgeLaunchTemplate.LatestVersionNumber
+      MinSize: !Ref EdgeCapacity
+      MaxSize: !Ref EdgeMaxSize
+      VPCZoneIdentifier: !Ref SubnetIds
+      TargetGroupARNs: [!Ref PagesTargetGroup, !Ref RuntimeTargetGroup]
+      HealthCheckType: ELB
+      HealthCheckGracePeriod: 900
+      DefaultInstanceWarmup: 300
+      Tags:
+        - { Key: Name, Value: magnetic-edge, PropagateAtLaunch: true }
+
+  EdgeScaling:
+    Type: AWS::AutoScaling::ScalingPolicy
+    Properties:
+      AutoScalingGroupName: !Ref EdgeGroup
+      PolicyType: TargetTrackingScaling
+      TargetTrackingConfiguration:
+        PredefinedMetricSpecification: { PredefinedMetricType: ASGAverageCPUUtilization }
+        TargetValue: 60
+
+  # --- The two host names: latency records over both regions' load balancers ------------------------------------------
+  HostLatencyRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: IsLive
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref HostName
+      Type: A
+      SetIdentifier: !Ref AWS::Region
+      Region: !Ref AWS::Region
+      AliasTarget:
+        DNSName: !GetAtt LoadBalancer.DNSName
+        HostedZoneId: !GetAtt LoadBalancer.CanonicalHostedZoneID
+        EvaluateTargetHealth: true
+
+  RuntimeLatencyRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: IsLive
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref RuntimeHostName
+      Type: A
+      SetIdentifier: !Ref AWS::Region
+      Region: !Ref AWS::Region
+      AliasTarget:
+        DNSName: !GetAtt LoadBalancer.DNSName
+        HostedZoneId: !GetAtt LoadBalancer.CanonicalHostedZoneID
+        EvaluateTargetHealth: true
+
+  # --- The single Docker host, until the cutover ------------------------------------------------------------------------
+  # Kept by the stack when the phase leaves legacy: a repository with images cannot be deleted by it; delete it by hand
+  Repository:
+    Type: AWS::ECR::Repository
+    Condition: IsLegacy
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      RepositoryName: punyts/magnetic
+      ImageScanningConfiguration:
+        ScanOnPush: true
+      LifecyclePolicy:
+        LifecyclePolicyText: >-
+          {"rules":[{"rulePriority":1,"description":"Keep the last 10 images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}
+
+  Host:
+    Type: AWS::EC2::Instance
+    Condition: IsLegacy
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: !Ref LegacyInstanceType
       IamInstanceProfile: !Ref HostProfile
       SubnetId: !Select [0, !Ref SubnetIds]
       SecurityGroupIds: [!Ref HostSecurityGroup]
@@ -281,15 +632,16 @@ Resources:
 
   HostAddress:
     Type: AWS::EC2::EIP
+    Condition: IsLegacy
     Properties:
       Domain: vpc
       InstanceId: !Ref Host
       Tags:
         - { Key: Name, Value: magnetic }
 
-  # --- The two host names (the zone's apex and www are left alone) ---------------------------------------------------
   HostRecord:
     Type: AWS::Route53::RecordSet
+    Condition: IsLegacy
     Properties:
       HostedZoneId: !Ref HostedZoneId
       Name: !Ref HostName
@@ -299,6 +651,7 @@ Resources:
 
   RuntimeHostRecord:
     Type: AWS::Route53::RecordSet
+    Condition: IsLegacy
     Properties:
       HostedZoneId: !Ref HostedZoneId
       Name: !Ref RuntimeHostName
@@ -346,12 +699,16 @@ Resources:
 Outputs:
   MailFrom:
     Value: !Sub magnetic@${MailDomain}
-  InstanceId:
-    Value: !Ref Host
-  PublicIp:
-    Value: !Ref HostAddress
-  RepositoryUri:
-    Value: !GetAtt Repository.RepositoryUri
+  VpcId:
+    Value: !Ref VpcId
+  CoreInstanceId:
+    Value: !Ref Core
+  CoreAddress:
+    Value: !GetAtt Core.PrivateIp
+  EdgeGroupName:
+    Value: !Ref EdgeGroup
+  LoadBalancerDns:
+    Value: !GetAtt LoadBalancer.DNSName
   DatabaseEndpoint:
     Value: !GetAtt Database.Endpoint.Address
   DatabaseMasterSecretArn:
@@ -364,3 +721,8 @@ Outputs:
     Value: !Ref AggregateDbPassword
   BytesBucket:
     Value: !Ref Bytes
+  HostProfileArn:
+    Value: !GetAtt HostProfile.Arn
+  LegacyInstanceId:
+    Condition: IsLegacy
+    Value: !Ref Host

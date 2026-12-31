@@ -1,0 +1,29 @@
+# Signs the relay's certificate with the statenet's authority (made in the database by the first node that needs it)
+# and writes its key, certificate and the authority's public key to /var/lib/magnetic/certs
+[Unit]
+Description=Magnetic relay certificate
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+User=magnetic
+Group=magnetic
+WorkingDirectory=/var/lib/magnetic
+EnvironmentFile=/etc/magnetic/magnetic.env
+EnvironmentFile=/etc/magnetic/app.env
+EnvironmentFile=/etc/magnetic/relay.env
+ExecStart=/opt/magnetic/current/bin/node /opt/magnetic/current/punyts/statenet-server/dist/cli.js relay-certificate --node-id ${STATENET_NODE_ID} --group magnetic --region ${STATENET_REGION} --mesh-url ${RELAY_URL} --out /var/lib/magnetic/certs
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:/var/log/magnetic/relay.log
+StandardError=append:/var/log/magnetic/relay.log
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/magnetic /var/log/magnetic
+
+[Install]
+WantedBy=multi-user.target

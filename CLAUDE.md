@@ -157,14 +157,16 @@ Nothing is released, so finishing fast beats verifying each step; problems get f
 - Workspace commits for them read "Design and record <feature>; <what else changed>".
 
 ## Hosting and deploys
-- Magnetic (statenet-server with `EDGE_PRODUCT` set to magnetic) runs on AWS (`infra/aws/magnetic.yml`, stack in us-east-2): one EC2 host with Docker Compose and Caddy
-  (`docker/`), RDS Postgres. The secret key and database passwords are in Secrets Manager (us-east-2); LinkedIn,
-  Anthropic, Stripe and admin-email parameters are in SSM Parameter Store in **us-east-1** (`/magnetic/*`). Design:
-  `docs/design/magnetic-hosting.md`.
+- Magnetic (statenet-server with `EDGE_PRODUCT` set to magnetic) runs on AWS in two regions: the stack `magnetic`
+  (`infra/aws/magnetic.yml`, us-east-2: RDS Postgres, the core machine with the aggregate and core relay, an ALB over
+  an Auto Scaling group of edges) and `magnetic-west` (`infra/aws/magnetic-west.yml`, us-west-2, VPC-peered). Ubuntu
+  machines, no Docker; every process is a systemd unit over a release (`infra/aws/host/`). The secret key and database
+  passwords are in Secrets Manager (us-east-2); LinkedIn, Anthropic, Stripe and VAPID parameters are in SSM Parameter
+  Store in **us-east-1** (`/magnetic/*`); `/magnetic/release` (us-east-2) names the release edges start from.
+  Design: `docs/design/magnetic-hosting-vms.md`.
 - `node infra/aws/deploy.mjs` (after `aws sso login --profile magnetic`) builds the image from the working tree, so
-  uncommitted changes ship; the tag ends in `-dirty` when any repo the image builds has changes.
-  `infra/aws/host-deploy.sh` runs on the host: it writes the env (the agent's
-  budgets included), prunes old images (the disk filled once), pulls and restarts.
+  uncommitted changes ship (the tag ends in `-dirty`), takes the release out of it to the bytes bucket, migrates on the
+  core and replaces the edges with an instance refresh per region. `infra/aws/stacks.mjs` makes and updates the stacks.
 - Deploys, SSO sign-in, SSM values, Stripe, IAM changes and LinkedIn redirect URIs are the owner's: ask first.
 
 ## Commits

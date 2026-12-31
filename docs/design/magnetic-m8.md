@@ -374,7 +374,7 @@ N6 is the largest: about as much work as N2 to N5 together.
   - The host role may `ses:SendEmail` from that identity only.
   - The workload boundary allows `ses:SendEmail` and `ses:SendRawEmail`, and the deployer gets `ses:*` in its two
     regions. Both are guardrails the deployer cannot change, so they are applied by hand in the account (below).
-  - `host-deploy.sh` sets `EDGE_MAIL_FROM=magnetic@ai-minion.com`.
+  - `infra/aws/host/common.sh` sets `EDGE_MAIL_FROM=magnetic@ai-minion.com`.
 - **Applied on 2026-11-16:**
   - The boundary and the deployer policy were updated by hand. The deployer's `iam:CreateServiceLinkedRole` is now
     limited to the roles of RDS, ECS, load balancing, auto scaling and Backup (the IAM editor flagged it on `*`).

@@ -44,5 +44,5 @@ the top: Overview, Feedback, People, Your apps.
 - `statenet-pg/src/edge/admin/Admin.ts`: `AdminList` (who is an admin) and `Admin` (the numbers, people, feedback, gifts).
 - `magnetic/src/server/adminRoutes.ts`: the routes; `magnetic/src/http/adminPage.ts`: the pages.
 - `magnetic/migrations/0001_baseline.sql`: feedback's status, the `gift` kind, the note and who gave it.
-- `EDGE_ADMIN_EMAILS` in `magnetic/src/server/options.ts`; `infra/aws/host-deploy.sh` sets it.
+- `EDGE_ADMIN_EMAILS` in `magnetic/src/server/options.ts`; `infra/aws/host/common.sh` sets it.
 - Tests: `src/server/admin.test.ts`, `e2e/admin.spec.ts`.

@@ -61,7 +61,8 @@ the root `overrides` pin (`playwright install --with-deps --only-shell chromium`
 runs as root, and Playwright starts Chromium without its sandbox by default (`chromiumSandbox: false`). That is
 acceptable because the browser loads only this server's own pages over loopback and the runtime origin, and the runtime
 frame is sandboxed itself. The layer adds about 920 MB to the image (the headless shell, fonts and libraries), so an
-image is about 3 GB on the host's 29 GB disk; `host-deploy.sh` already prunes old images before it pulls.
+image is about 3 GB. A hosted edge runs the release taken out of the image, which carries the headless shell in
+`ms-playwright`; `infra/aws/host/edge-start.sh` installs its system libraries.
 
 ## Rules and Constraints
 

@@ -86,7 +86,7 @@ state."), so the `ownWorkspaces` policy is gone too.
 
 ## Settings
 - `EDGE_INTERNAL_ORG` / `--internal-org` (`geekshake`), `EDGE_INTERNAL_BUDGET` / `--internal-budget` (`50`),
-  `EDGE_MONTHLY_BUDGET` (`550`), in `infra/aws/host-deploy.sh`.
+  `EDGE_MONTHLY_BUDGET` (`550`), in `infra/aws/host/common.sh`.
 - `EDGE_ADMIN_EMAILS` comes from `ADMIN_EMAILS` in `infra/aws/deploy.mjs`: `rodger@geekshake.com` (owner, 2026-12-06).
 - Sending needs `EDGE_MAIL_FROM` (SES, out of the sandbox to reach any address).
 

@@ -448,7 +448,7 @@ immutable, so an object is written once and never changed.
   browser.
 - **Hosting.** The stack's bucket `magnetic-bytes-<account>-<region>` is private, encrypted, versioned (old versions
   expire after 30 days) and aborts unfinished uploads after a day; the host's role reaches that bucket only.
-  `host-deploy.sh` sets `EDGE_BYTES_BUCKET` and `EDGE_BYTES_REGION` from the stack's `BytesBucket` output.
+  `infra/aws/host/common.sh` sets `EDGE_BYTES_BUCKET` and `EDGE_BYTES_REGION` from the stack's `BytesBucket` output.
 
 ### As built
 - `state-sync/src/authority/ObjectStore.ts`: the port and `memoryObjectStore`.
@@ -462,7 +462,7 @@ immutable, so an object is written once and never changed.
   `EDGE_BYTES_REGION`) in `src/options.ts`, `bucketObjects` in `src/backend.ts`, the store in
   `src/storage/workspace/workspaceStorage.ts`, `bytes move [--drop]` in `src/cli.ts`. Test: `src/options.test.ts`.
 - `infra/aws/magnetic.yml` (`Bytes`, the host role's statements, the `BytesBucket` output),
-  `infra/aws/magnetic-workload-boundary.json` (`s3:DeleteObject`, `s3:AbortMultipartUpload`), `host-deploy.sh`,
+  `infra/aws/magnetic-workload-boundary.json` (`s3:DeleteObject`, `s3:AbortMultipartUpload`), `infra/aws/host/common.sh`,
   `deploy.mjs`.
 
 ## Stages

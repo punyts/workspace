@@ -1,126 +1,117 @@
 # Magnetic hosting: two regions, edge relays, a sandboxed process per user
 
-Status: design, not built. Replaces the single host of [magnetic-hosting.md](magnetic-hosting.md).
+Status: stage 1 (the machines) built, not yet deployed; stage 2 (a process per user) designed. Replaces the single
+host of [magnetic-hosting.md](magnetic-hosting.md).
 
 ## Topology
 ```
-                 Route 53 latency records + health checks: magnetic.ai-minion.com, run.ai-minion.com
+                 Route 53 latency records (target health): magnetic.ai-minion.com, run.ai-minion.com
                           |                                          |
   us-east-2 (home: the database)                     us-west-2
    ALB, ACM certificate                              ALB, ACM certificate
-   Auto Scaling group over its AZs, 1 instance       Auto Scaling group over its AZs, 1 instance
-   edge VM                                           edge VM
-    ├─ edge process                                   the same
-    ├─ user processes (one per user)
-    │        │ unix sockets
-    └─ local relay ───────────┐            ┌───────── local relay   (VPC peering)
-                              v            v
-             core VM (RDS's AZ): relay + aggregate ── RDS Postgres
+   Auto Scaling group, 1 edge                        Auto Scaling group, 1 edge
+   edge machine                                      the same
+    ├─ edge process (pages 4300, runtime 4301, mesh 4310)
+    ├─ user processes (stage 2)
+    └─ local relay (loopback 4320) ──┐       ┌────── local relay      (VPC peering)
+                                     v       v
+             core machine: core relay (4320) + aggregate (loopback 4310) ── RDS Postgres
 ```
 
 | Machine | Where | Size | Disk | Runs |
 |---|---|---|---|---|
-| edge | one per region, in an Auto Scaling group over the region's AZs | t3.medium | 16 GB gp3 | edge process, local relay, user processes, Chromium |
-| core | us-east-2, RDS's AZ | t3.small | 10 GB gp3 | relay, aggregate |
+| edge | an Auto Scaling group per region (`magnetic-edge`) | t3.medium | 16 GB gp3 | edge process, local relay, Chromium; user processes in stage 2 |
+| core | us-east-2, the first subnet; EC2 recovery keeps its address | t3.small | 12 GB gp3 | core relay, aggregate, migrate, host tasks |
 
-- Ubuntu 24.04, no Docker. A release is `/opt/magnetic/releases/<tag>` with a `current` symlink; every process is a
-  systemd unit over it.
-- Edge size is provisional until a user process is measured. Each region's edges must carry all users alone.
+- Ubuntu 24.04, no Docker. A release is `/opt/magnetic/releases/<tag>` (`punyts/`, `ms-playwright/`, `bin/node`)
+  with `/opt/magnetic/current` pointing at it; every process is a systemd unit over it, as the user `magnetic`.
+- Logs go to `/var/log/magnetic/*.log` (logrotate) and the CloudWatch agent sends them to `/magnetic` in us-east-2.
+- Each region's edges carry all users alone.
 
 ## Regions and routing
-- Route 53 latency alias records point both names at the two ALBs; a region failing its health check drops out.
-  Caddy and the Elastic IP are removed.
-- Each ALB ends TLS with an ACM certificate in its region for both names; idle timeout above the socket heartbeat.
-- A user's edge is the one their first device reached. A device that lands in the other region is tunnelled to the
-  user's edge. The page names the user's region in its socket URL (`us-east-2.magnetic.ai-minion.com`), opened with
-  a short-lived socket ticket; the host check accepts the regional names.
-- us-west-2 gets its own VPC (`10.20.0.0/16`), peered with us-east-2's default VPC (`172.31.0.0/16`). The mesh and
-  RDS are reached over the peering only.
-- The us-west-2 edge reads Secrets Manager in us-east-2 and Parameter Store in us-east-1; its release comes from S3
-  or replicated ECR.
+- Route 53 latency alias records send both names to the two ALBs; a region with no healthy target drops out.
+- Each ALB ends TLS with an ACM certificate for both names; port 80 redirects; `run.*` goes to the runtime target group
+  (4301), everything else to pages (4300). Health check `GET /healthz`, which the edge answers whatever the Host.
+  Idle timeout 300 s, no stickiness: a sign-in in flight is sealed in its cookie with `EDGE_SECRET_KEY`.
+- A device that reaches the region without the user's instances is tunnelled to the owner node over the mesh.
+- us-west-2 has its own VPC (`10.20.0.0/16`), peered with us-east-2's default VPC (`172.31.0.0/16`). Edges link to
+  each other on 4310, local relays to the core relay on 4320, and Postgres on 5432, over the peering only.
+- Every machine reads Secrets Manager and `/magnetic/release` in us-east-2, Parameter Store `/magnetic/*` in us-east-1,
+  and releases from the bytes bucket in us-east-2. One role, `magnetic-host`, for all of them.
 
-## Edge instances
-- Boot from a launch template: install the release named in a parameter, obtain the relay certificate (endpoint: the
-  private address), register, then pass the health check.
-- Termination lifecycle hook: hand users to another edge, wait for their processes to persist and stop, complete the
-  hook. Deregistration delay covers requests in flight.
-- Scaling metrics in CloudWatch: users per edge and the users' slice memory. Groups stay at one instance for now.
+## Edge machines
+- The launch template's user data writes `/etc/magnetic/host.env`, downloads the release `/magnetic/release` names and
+  runs `edge-start.sh`: host setup, Chromium's libraries, the env files, the relay certificate (`relay-<region>-<id>`,
+  loopback), then the units. Node id `edge-<region>-<instance id>`, group `magnetic`.
+- An edge stop releases its leases; the deregistration delay (30 s) covers requests in flight.
+- Target tracking on 60% CPU between `EdgeCapacity` and `EdgeMaxSize`.
 
-## User processes
-Each user served by an edge gets a process: the owner node for that user's paths, running their instances and
-server-lane logic.
-
-**Unit** `magnetic-user@<userId>.service` in `magnetic-users.slice`:
-- `MemoryMax`, `CPUQuota`, `TasksMax`, `IOWeight`; the slice has a `MemoryMax` below the VM's.
-- `DynamicUser=yes`, `ProtectSystem=strict`, `ProtectHome=yes`, `PrivateTmp=yes`, `PrivateDevices=yes`,
-  `NoNewPrivileges=yes`, `SystemCallFilter=@system-service`, `RestrictAddressFamilies=AF_UNIX`, `PrivateNetwork=yes`.
-- Release read-only; a size-capped `TemporaryFileSystem` for scratch.
-- Reaches two sockets under `/run/magnetic/`: its local relay and its edge.
-- A polkit rule lets the edge's account start and stop `magnetic-user@*.service` only.
-
-**Edge services.** Connections, secrets, `ask`, `pdf`, mail, Stripe, the agent, durable jobs and timers stay in the
-edge process. The user process requests them over its edge socket; the edge returns results only. Browsers connect
-to the edge process, which forwards their changes.
-
-**Identity.** The edge issues each process a short-lived node certificate naming the one owner it may be authority
-for. The local relay refuses claims and authority writes for any other owner.
-
-**Lifetime.**
-- Start: the user's first device connects, or the edge wakes it.
-- Stay: a device is connected, or the user has frequently firing network-driven logic (subscriptions to other
-  owners' paths, shared values).
-- Wake: rare network events and timers. The edge or local relay holds the listener, starts the process, and the
-  process stops after an idle timeout.
-- Stop: only after the aggregate reports all its changes `persisted`.
-
-## Relays
-- User process → local relay over a Unix socket (mesh protocol). Changes and loads go up to the core relay and the
-  aggregate; `durable` and `persisted` come back.
-- The local relay merges listeners into one upstream subscription per address, caches, and fans changes out.
-- Writes to another owner's path route by the directory to that owner's process; relays dial each other directly
-  across regions.
-- The local relay is its own unit, independent of edge process restarts.
-
-## Database access
-Only edge processes and the aggregate connect to Postgres. The edge claims a user's namespaces (`namespace_owner`,
-epoch) and then starts the process; the process gets grants, owner keys and the directory from its relay.
+## Core machine
+- `core-deploy.sh`, run by the deploy: env files, extensions and roles, migrate as the owner (a transient unit), the
+  release switch, the core relay's certificate, then the aggregate and the core relay restart.
+- `task.sh` runs host tasks on the current release as node `host-task-<name>` in group `host-task`, through the core
+  relay, with `--data` files at `/data`; tasks and deploys take one lock.
 
 ## Deploy
-`infra/aws/deploy.mjs`: build the release, update the core VM in place, set the release parameter, then run an
-instance refresh per region, one at a time, launching before terminating (maximum healthy 200%).
+`infra/aws/deploy.mjs`: build the image, take the release out of it to `s3://<bytes>/releases/<tag>.tgz`, deploy the
+core, set `/magnetic/release`, then an instance refresh per region, home first (minimum healthy 100%, maximum 200%).
+The bucket keeps the last 10 releases. `--reset-database` drops the database before migrating.
 
-## Work
-1. Unix-socket transport for mesh links.
-2. Per-process certificates scoped to one owner, enforced by the local relay.
-3. Owner node without a database: claim by the edge; loads, grants and directory through the relay.
-4. Edge starts, wakes and stops user processes as systemd units, with the lifetime rules.
-5. Effect channel from user process to edge.
-6. Pending sign-in state (`OidcSignIn.pending`) in Postgres or a signed cookie; remove ALB/Caddy stickiness.
-7. Regional socket host names and socket tickets.
-8. Infrastructure: a stack per region (ALB, target group, ACM certificate, launch template, Auto Scaling group,
-   security groups), the us-west-2 VPC and peering, the core VM, Route 53 latency records and health checks, edge
-   boot from a release parameter, termination hook and draining, scaling metrics, deploy by instance refresh.
+## Cutover (`infra/aws/stacks.mjs`, the owner's)
+1. IAM: the deployer policy allows us-west-2 (`magnetic-deployer-policy.json`).
+2. `stacks.mjs home --phase legacy`: the core, ALB, certificate and an empty edge group beside the Docker host.
+3. `stacks.mjs west --phase legacy`: the west VPC, peering request, ALB, empty edge group.
+4. `stacks.mjs peer`: accept the peering, route both ranges.
+5. `stacks.mjs home --phase cutover`: the Docker host, its address, records and ECR permissions go (downtime starts).
+6. `deploy.mjs`, then `stacks.mjs home --capacity 1` and `stacks.mjs west --capacity 1`.
+7. `stacks.mjs home --phase live` and `stacks.mjs west --phase live`: the latency records (downtime ends).
+The ECR repository is kept by the stack; delete it by hand.
 
-Already built: the relay tree, routing between relays, persistence up the tree.
+## Stage 2: user processes
+Each user served by an edge gets a process: the owner node for that user's paths, running their instances and
+server-lane logic.
+- **Unit** `magnetic-user@<userId>.service` in `magnetic-users.slice`: `MemoryMax`, `CPUQuota`, `TasksMax`; the slice
+  below the machine's memory. `DynamicUser`, `ProtectSystem=strict`, `PrivateTmp`, `PrivateDevices`,
+  `NoNewPrivileges`, `SystemCallFilter=@system-service`, `RestrictAddressFamilies=AF_UNIX`, `PrivateNetwork`; release
+  read-only; reaches `/run/magnetic/` sockets of its local relay and its edge only. A polkit rule lets the edge start
+  and stop `magnetic-user@*` only.
+- **Edge services**: connections, secrets, `ask`, `pdf`, mail, Stripe, the agent, jobs and timers stay in the edge;
+  the process asks for them over its edge socket. Browsers connect to the edge, which forwards their changes.
+- **Identity**: a short-lived node certificate naming the one owner the process may be authority for; the local relay
+  refuses claims and authority writes for any other.
+- **Lifetime**: starts on the user's first device or a wake; stays while a device is connected or frequent
+  network-driven logic runs; the edge or local relay holds listeners for rare events and timers and wakes it; stops
+  after an idle timeout and only once the aggregate reports its changes `persisted`.
+- **Work**: Unix-socket mesh transport; owner-scoped certificates enforced by the local relay; owner node without a
+  database (claims by the edge, loads, grants and directory through the relay); process start, wake and stop by the
+  edge; the effect channel; a termination lifecycle hook that hands users off; scaling on users per edge.
 
 ## Rules and Constraints
-- A user process is authority only for the owner its certificate names.
-- A user process has no network, secrets or database credentials; it reaches only its local relay and its edge.
-- Only edge processes and the aggregate connect to Postgres.
-- One user is on one edge at a time, all devices included.
-- A user process stops only once its changes are persisted.
-- The users' slice memory limit is below the VM's.
-- Each region's edges carry all users alone.
-- An edge instance holds nothing beyond its release and the statenet; any instance can be replaced.
-- An edge leaves the load balancer only after its users are handed off.
+- An edge holds nothing beyond its release and the statenet; any edge can be replaced. A deploy replaces edges and
+  never changes one in place.
+- Only edge processes, the aggregate, migrate and host tasks connect to Postgres; the aggregate alone as
+  `magnetic_aggregate`.
+- One aggregate: the core is its only machine, and two aggregates never run against one database (hence the cutover's
+  downtime).
+- Every edge of both regions has the same `EDGE_SECRET_KEY` and the group `magnetic`.
+- Secrets reach machines only through env files (0600 root) that systemd reads; never on a command line or in a log.
+- Stage 2: a user process is authority only for the owner its certificate names, has no network, secrets or database
+  credentials, and stops only once its changes are persisted. One user is on one edge at a time.
 
 ## Open
-- Scope of the user process: all server-lane logic, or custom code only.
-- Relay certificates at boot: issued by the core VM on a role-signed request, or the authority key from Secrets
-  Manager.
-- Core VM recovery: Auto Scaling group of one with a fixed private address, or EC2 auto recovery.
-- Core VM is a single point of failure for persistence and process starts; a second aggregate later.
 - us-west-2 edge latency to Postgres: measure; if too slow, a cross-region read replica or Aurora Global Database.
-- RDS Multi-AZ.
+- The core is a single point of failure for persistence; a second aggregate later. RDS Multi-AZ.
+- Host tasks with large heaps on the core's 2 GB.
 - arm64 (t4g): needs a multi-arch build and Chromium for arm.
 - User process memory, to fix the edge size.
+
+## As built (stage 1)
+- statenet: `HEALTH_PATH` (`/healthz`) in `stateui/infrastructure/http/HttpServer.ts`, answered before the host check;
+  `OidcSignIn` seals a sign-in in flight into its cookie (`secretKey`) and finds an org's provider again by its tag
+  (`custom`). Tests: `edge/auth/OidcSignIn.test.ts`; statenet-server `server/publicOrigins.test.ts` (health check),
+  `server/providerSignIn.test.ts`.
+- `infra/aws/magnetic.yml` (home, phases), `infra/aws/magnetic-west.yml`, `infra/aws/stacks.mjs`, `infra/aws/lib.mjs`,
+  `infra/aws/deploy.mjs`, `infra/aws/host-task.mjs`, `infra/aws/hosted.mjs` (through the core).
+- `infra/aws/host/`: `common.sh`, `edge-start.sh`, `core-deploy.sh`, `task.sh`, `systemd/*.service` (edge, relay,
+  relay certificate, aggregate), `cloudwatch-agent.json`, `logrotate.conf`.
+- Removed: `infra/aws/host-deploy.sh`, `docker/magnetic.aws.compose.yml`; Caddy's sticky cookie in `docker/Caddyfile`.

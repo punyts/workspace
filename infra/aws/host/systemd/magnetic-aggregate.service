@@ -1,0 +1,30 @@
+# The one writer of people's state, as magnetic_aggregate, on the core. Its mesh is loopback: the core's relay is its
+# only link
+[Unit]
+Description=Magnetic aggregate
+Wants=network-online.target
+After=network-online.target magnetic-relay-certificate.service
+
+[Service]
+User=magnetic
+Group=magnetic
+WorkingDirectory=/var/lib/magnetic
+EnvironmentFile=/etc/magnetic/magnetic.env
+EnvironmentFile=/etc/magnetic/aggregate.env
+ExecStart=/opt/magnetic/current/bin/node /opt/magnetic/current/punyts/statenet-server/dist/cli.js aggregate
+Restart=always
+RestartSec=3
+MemoryMax=900M
+StandardOutput=append:/var/log/magnetic/aggregate.log
+StandardError=append:/var/log/magnetic/aggregate.log
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/magnetic /var/log/magnetic
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

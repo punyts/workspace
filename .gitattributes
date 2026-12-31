@@ -2,3 +2,4 @@
 # bash on the host refuses a script with CRLF ("set: pipefail\r: invalid option name").
 *.sh        text eol=lf
 docker/**   text eol=lf
+infra/aws/host/** text eol=lf

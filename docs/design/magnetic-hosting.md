@@ -1,5 +1,9 @@
 # Magnetic hosting (M7)
 
+Status: built. The machines, the stacks and the deploy are now [magnetic-hosting-vms.md](magnetic-hosting-vms.md): two
+regions of edges behind load balancers and a core machine, without Docker or Caddy. What follows of the single Docker
+host describes the setup that design replaces.
+
 Magnetic on AWS under `ai-minion.com`, for the LinkedIn test: two public origins over HTTPS, the statenet stack of
 two servers and a relay, Postgres with backups, sign-in with LinkedIn, and a hard limit on AI spend. This is M7 of
 `magnetic-v1.md`, updated for what was built since: storage moved to Postgres (`magnetic-postgres.md`) and the
@@ -173,27 +177,9 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
   Parameter Store names (`/aws/service/...`) need `MSYS_NO_PATHCONV=1`.
 
 ### H3: the deploy (15 November 2026)
-- **`node infra/aws/deploy.mjs`** builds the image, tags it `<commit>[-dirty]-<UTC minute>`, pushes it to ECR, and
-  through Session Manager writes the compose files and `infra/aws/host-deploy.sh` to `/opt/magnetic/docker` and runs
-  it. The host script fetches the secrets, downloads the RDS certificate authority, makes the `vector` and `ltree`
-  extensions and the `magnetic_app` role (its password from `magnetic/app-db-password`, set again on every deploy),
-  writes two 0600 env files, pulls, and runs `docker compose -p magnetic up -d`.
-  - `node infra/aws/deploy.mjs --reset-database` is a fresh start (owner, 2026-11-26: "deploy it, fresh start, so
-    database as well"): the host stops the stack, drops the `magnetic` database and makes it again before the
-    extensions and the migration. Everything in it is lost; the roles and their passwords stay. While Magnetic has no
-    users, this is how a change to the baseline migration reaches the host.
-  - `deploy.env` is for compose only: the image, the host names and both database URLs. The owner's URL reaches
-    `migrate` alone; the servers get `magnetic_app`'s.
-  - `magnetic.env` is the containers': the secret key, LinkedIn, Anthropic, the agent's budgets (no daily limit, $550 a month
-    for org turns, $50 for the company org), the admin emails (or else the
-    privacy contact), Stripe when both its parameters are there, who runs the service, and `NODE_EXTRA_CA_CERTS`, so the database connections verify RDS
-    (`sslmode=verify-full`).
-  - `docker/magnetic.aws.compose.yml` mounts the authority and sends every container's log to CloudWatch `/magnetic`.
-  - It gives every container a memory limit with no swap beyond it (owner, 2026-12-05: "add memory limits to the
-    containers"): each server 1.5 GB (owner, 2026-12-10: "increase the memory", after the servers were killed at 1 GB
-    installing every seed owner on an empty database), the aggregate and migrate 512 MB, the relay and relay-certificate
-    256 MB, Caddy 128 MB; 4.1 GB in all once migrate has exited, on the t3.medium's 3.8 GB, as the servers rarely use their limits at once. A
-    container over its limit is killed and restarted alone.
+- **`node infra/aws/deploy.mjs`** deploys a release to the core and the edges (magnetic-hosting-vms.md, "Deploy");
+  `--reset-database` drops the `magnetic` database and makes it again before the migration: everything in it is lost,
+  the roles and their passwords stay.
 - **`/privacy`**: with the operator and the privacy contact set (Admin, Settings), Magnetic says what it keeps, why, who
   else sees it, how long, and how to have it deleted, without a sign-in. LinkedIn's app links to it.
 - **Where the secrets are.** The secret key, `magnetic_app`'s password and RDS's master password are in Secrets
@@ -241,12 +227,6 @@ stack. The `MagneticDeployer` permission set needs `cloudformation:*` in the two
   - RDS ships its transaction log every few minutes, so the latest restorable point trails by up to about 5
     minutes: a restore can lose that much.
   - To switch to a restored copy: point `DB_HOST` in a deploy at its endpoint (or rename the instances) and deploy.
-
-### Running it
-- **The host's disk filled** (16 November 2026) with the images of earlier deploys: each is about 2 GB and the disk
-  is 29 GB, so a deploy could no longer pull. `host-deploy.sh` now runs `docker image prune --all --force` before it
-  pulls, dropping every image no container uses; the running stack's stays, and every image is still in ECR to go
-  back to.
 
 ## Decisions (15 November 2026)
 1. **This shape:** one EC2 machine with Compose, Caddy and RDS, about $50 a month, over ECS Fargate with an ALB

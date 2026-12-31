@@ -666,17 +666,17 @@ which the owner decided (Decisions).
 - workspace: `e2e/` (the suite, `fixtures.ts`, `server.mjs`, `shards.mjs`, `playwright.config.ts`, its own
   `tsconfig.json` and `package.json`); `.github/workflows/ci.yml`; `docker/Dockerfile` (entry
   `stateui-pg/dist/serve/cli.js`, magnetic not built), the compose files, `magnetic.local.env`,
-  `check.mjs` and `session.mjs`; `infra/aws/host-deploy.sh` and `deploy.mjs`; root scripts `edge`, `edge:migrate`,
+  `check.mjs` and `session.mjs`; `infra/aws/host/common.sh` and `deploy.mjs`; root scripts `edge`, `edge:migrate`,
   `edge:build`, `edge:dev`, `edge:live`, `e2e`, `e2e:typecheck` (the `magnetic:*`
   scripts gone); `.claude/launch.json`.
 - Environment names changed (the owner sets the hosted values): every server option `MAGNETIC_<X>` is `EDGE_<X>`
   (`EDGE_DATABASE_URL`, `EDGE_SECRET_KEY`, `EDGE_PUBLIC_ORIGIN`, `EDGE_MAIL_FROM`, `EDGE_EMBEDDING`, and the rest:
   `stateui-pg --help` lists them); `EDGE_MAIL_SERVICE` is new (the service's name in the emails, needed with
-  `EDGE_MAIL_FROM`; `host-deploy.sh` sets `Magnetic`). The compose and deploy names (`MAGNETIC_IMAGE`,
+  `EDGE_MAIL_FROM`; `infra/aws/host/common.sh` sets `Magnetic`). The compose and deploy names (`MAGNETIC_IMAGE`,
   `MAGNETIC_ENV_FILE`, `MAGNETIC_HOST_NAME`, `MAGNETIC_RUNTIME_HOST_NAME`, the compose file's
   `MAGNETIC_*_DATABASE_URL`, `MAGNETIC_HTTP_PORT`, `MAGNETIC_HTTPS_PORT`, `MAGNETIC_PUBLIC_PORT_SUFFIX`) are
   unchanged; the e2e suite's `MAGNETIC_E2E_*` are `E2E_*`. SSM parameters and Secrets Manager names did not change:
-  `host-deploy.sh` reads them and writes the new names into the env file. The cookies changed, so everyone signs in
+  `infra/aws/host/common.sh` reads them and writes the new names into the env file. The cookies changed, so everyone signs in
   again after the deploy.
 - Tests: statenet `src/edge/**/*.test.ts` (the agent, pages, http helpers, inspector, locale, workspaces, the mock
   model; moved from Magnetic), `src/stateui/**` (moved from stateui-mcp: `copyAppParts`, the use cases, the guide,
@@ -702,7 +702,7 @@ which the owner decided (Decisions).
 - stateui-mcp: `scripts/system/settings.mjs`, `buildSystemSeed.mjs` (the model, the dataset, kept), `admin.mjs` (the
   Settings tab), `home.mjs` (`tabNow`, `tabKept`, the rule `tab` and the request effect to `/home/tab`).
 - stateui-pg: the options `EDGE_OPERATOR`, `EDGE_CONTACT_EMAIL`, `EDGE_TOP_UPS`/`--top-ups` and
-  `EDGE_ALLOWANCE_USERS`/`--allowance-users` removed. Workspace: `host-deploy.sh` and `deploy.mjs` drop them; `e2e/server.mjs` saves the
+  `EDGE_ALLOWANCE_USERS`/`--allowance-users` removed. Workspace: `infra/aws/host/common.sh` and `deploy.mjs` drop them; `e2e/server.mjs` saves the
   operator, the contact and the amounts as settings.
 - Tests: statenet `src/seed.test.ts` (a kept dataset filled only while empty; `kept.json` read, written and refused
   for a part that is not a dataset), `src/edge/settings/Settings.test.ts`, `src/edge/home/HomeApp.test.ts`; stateui-pg

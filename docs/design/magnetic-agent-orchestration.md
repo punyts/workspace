@@ -1,7 +1,7 @@
 # Magnetic: how the agent is run, what to improve, and web access
 
 Status: web access W1 to W3 and improvements 1 to 4 built (magnetic, 2026-11-28); the live check per model passed on
-2026-11-28 with the versions as built. The host runs with `EDGE_AGENT_WEB=search` (`infra/aws/host-deploy.sh`;
+2026-11-28 with the versions as built. The host runs with `EDGE_AGENT_WEB=search` (`infra/aws/host/common.sh`;
 owner, 2026-11-28: "turn on web search on the host"); the default stays `off`. Decision 6
 is decided (refuse) and not built yet. W4, W5 and improvements 5 to 10 are not built. "How the agent works now" describes the code as it was on 2026-11-26, before these
 stages; "As built" lists what changed.

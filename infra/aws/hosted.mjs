@@ -1,5 +1,5 @@
 // Runs a statenet-server command from this machine against the hosted database (docs/design/magnetic-market.md, "The
-// Synty org"): a Session Manager tunnel through the host to RDS, the app role's password from Secrets Manager, and the
+// Synty org"): a Session Manager tunnel through the core machine to RDS, the app role's password from Secrets Manager, and the
 // local build of statenet-server, so large loads need neither the host's disk nor a new image.
 //   node infra/aws/hosted.mjs check            (the tunnel and role work)
 //   node infra/aws/hosted.mjs org create synty --name Synty
@@ -24,10 +24,11 @@ if (args.length === 0) {
 
 const aws = (...words) => JSON.parse(execFileSync('aws', [...words, '--output', 'json'], { env, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'], maxBuffer: 16 * 1024 * 1024 }) || 'null');
 const outputs = Object.fromEntries(aws('cloudformation', 'describe-stacks', '--stack-name', STACK).Stacks[0].Outputs.map((output) => [output.OutputKey, output.OutputValue]));
+const through = outputs.CoreInstanceId;
 const password = execFileSync('aws', ['secretsmanager', 'get-secret-value', '--secret-id', outputs.AppDbPasswordArn, '--query', 'SecretString', '--output', 'text'], { env, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'] }).trim();
 
-console.error(`== tunnel to ${outputs.DatabaseEndpoint} through ${outputs.InstanceId} on 127.0.0.1:${LOCAL_PORT}`);
-const tunnel = spawn('aws', ['ssm', 'start-session', '--target', outputs.InstanceId, '--document-name', 'AWS-StartPortForwardingSessionToRemoteHost', '--parameters', JSON.stringify({ host: [outputs.DatabaseEndpoint], portNumber: ['5432'], localPortNumber: [String(LOCAL_PORT)] })], { env, stdio: ['ignore', 'ignore', 'inherit'] });
+console.error(`== tunnel to ${outputs.DatabaseEndpoint} through ${through} on 127.0.0.1:${LOCAL_PORT}`);
+const tunnel = spawn('aws', ['ssm', 'start-session', '--target', through, '--document-name', 'AWS-StartPortForwardingSessionToRemoteHost', '--parameters', JSON.stringify({ host: [outputs.DatabaseEndpoint], portNumber: ['5432'], localPortNumber: [String(LOCAL_PORT)] })], { env, stdio: ['ignore', 'ignore', 'inherit'] });
 const closeTunnel = () => {
     if (tunnel.exitCode === null) tunnel.kill();
 };
@@ -54,7 +55,7 @@ async function tunnelOpen() {
 try {
     await tunnelOpen();
     // TLS to RDS without a host name check: the name is 127.0.0.1 here, and Session Manager already carries the
-    // connection encrypted and authenticated to the host
+    // connection encrypted and authenticated to the core
     const databaseUrl = `postgres://magnetic_app:${encodeURIComponent(password)}@127.0.0.1:${LOCAL_PORT}/magnetic?sslmode=require&uselibpqcompat=true`;
     if (args[0] === 'check') {
         // `check`: the tunnel and the role work; prints the server's version and the database's size

@@ -1,0 +1,28 @@
+# A statenet relay: beside each edge (loopback, its parent the core's relay) and on the core (its parent the aggregate)
+[Unit]
+Description=Magnetic relay
+Requires=magnetic-relay-certificate.service
+After=magnetic-relay-certificate.service network-online.target
+
+[Service]
+User=magnetic
+Group=magnetic
+WorkingDirectory=/var/lib/magnetic
+EnvironmentFile=/etc/magnetic/relay.env
+ExecStart=/opt/magnetic/current/bin/node /opt/magnetic/current/punyts/statenet/dist/relayCli.js
+Restart=always
+RestartSec=3
+MemoryMax=384M
+StandardOutput=append:/var/log/magnetic/relay.log
+StandardError=append:/var/log/magnetic/relay.log
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/magnetic /var/log/magnetic
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

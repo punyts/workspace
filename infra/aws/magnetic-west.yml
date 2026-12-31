@@ -1,0 +1,386 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Magnetic's second region, us-west-2 (docs/design/magnetic-hosting-vms.md): a VPC peered with the home VPC in us-east-2,
+  a load balancer over an Auto Scaling group of edges, and this region's latency records of the two host names. The
+  database, the core, the secrets and the bytes bucket are the home stack's (magnetic.yml); infra/aws/stacks.mjs passes
+  their names in.
+
+Parameters:
+  Phase:
+    Type: String
+    AllowedValues: [legacy, cutover, live]
+    Default: legacy
+    Description: As the home stack's; this stack adds its latency records only when live
+  HomeRegion:
+    Type: String
+    Default: us-east-2
+  HomeVpcId:
+    Type: String
+  HomeVpcCidr:
+    Type: String
+    Default: 172.31.0.0/16
+  VpcCidr:
+    Type: String
+    Default: 10.20.0.0/16
+  PeeringReady:
+    Type: String
+    AllowedValues: ['false', 'true']
+    Default: 'false'
+    Description: true once the home region accepted the peering connection; then the route to the home VPC is made
+  CoreAddress:
+    Type: String
+    Description: The core's private address in the home VPC (the home stack's CoreAddress)
+  DatabaseEndpoint:
+    Type: String
+  SecretKeyArn:
+    Type: String
+  AppDbPasswordArn:
+    Type: String
+  AggregateDbPasswordArn:
+    Type: String
+  DatabaseMasterSecretArn:
+    Type: String
+  BytesBucket:
+    Type: String
+  HostProfileArn:
+    Type: String
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+    Default: Z06059441TMLYYMTKMNZQ
+  HostName:
+    Type: String
+    Default: magnetic.ai-minion.com
+  RuntimeHostName:
+    Type: String
+    Default: run.ai-minion.com
+  MailDomain:
+    Type: String
+    Default: ai-minion.com
+  AdminEmails:
+    Type: String
+    Default: rodger@geekshake.com
+  EdgeImageId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+  EdgeInstanceType:
+    Type: String
+    Default: t3.medium
+  EdgeCapacity:
+    Type: Number
+    Default: 0
+  EdgeMaxSize:
+    Type: Number
+    Default: 2
+  ParameterRegion:
+    Type: String
+    Default: us-east-1
+
+Conditions:
+  IsLive: !Equals [!Ref Phase, live]
+  IsPeered: !Equals [!Ref PeeringReady, 'true']
+
+Resources:
+  # --- Network: two public subnets (a load balancer needs two zones), peered with the home VPC ------------------------
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Ref VpcCidr
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - { Key: Name, Value: magnetic-west }
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+
+  GatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref InternetGateway
+
+  SubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: !Select [0, !Cidr [!Ref VpcCidr, 4, 12]]
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: true
+      Tags:
+        - { Key: Name, Value: magnetic-west-a }
+
+  SubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: !Select [1, !Cidr [!Ref VpcCidr, 4, 12]]
+      AvailabilityZone: !Select [1, !GetAZs '']
+      MapPublicIpOnLaunch: true
+      Tags:
+        - { Key: Name, Value: magnetic-west-b }
+
+  RouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+
+  InternetRoute:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayAttachment
+    Properties:
+      RouteTableId: !Ref RouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  SubnetARoutes:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref SubnetA
+      RouteTableId: !Ref RouteTable
+
+  SubnetBRoutes:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref SubnetB
+      RouteTableId: !Ref RouteTable
+
+  # Accepted in the home region (infra/aws/stacks.mjs peer), which then routes this VPC's range to it
+  Peering:
+    Type: AWS::EC2::VPCPeeringConnection
+    Properties:
+      VpcId: !Ref Vpc
+      PeerVpcId: !Ref HomeVpcId
+      PeerRegion: !Ref HomeRegion
+      Tags:
+        - { Key: Name, Value: magnetic-west-home }
+
+  HomeRoute:
+    Type: AWS::EC2::Route
+    Condition: IsPeered
+    Properties:
+      RouteTableId: !Ref RouteTable
+      DestinationCidrBlock: !Ref HomeVpcCidr
+      VpcPeeringConnectionId: !Ref Peering
+
+  LoadBalancerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Magnetic load balancer - HTTP and HTTPS from anywhere
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0 }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0 }
+
+  EdgeSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Magnetic edges - pages and runtime from the load balancer, the mesh from both VPCs
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 4300, ToPort: 4301, SourceSecurityGroupId: !Ref LoadBalancerSecurityGroup }
+        - { IpProtocol: tcp, FromPort: 4310, ToPort: 4310, CidrIp: !Ref VpcCidr }
+        - { IpProtocol: tcp, FromPort: 4310, ToPort: 4310, CidrIp: !Ref HomeVpcCidr }
+
+  # --- The edges: a load balancer over an Auto Scaling group ----------------------------------------------------------
+  # Validated by the CNAMEs the home stack's certificate put in the zone: ACM asks the same names in every region
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref HostName
+      SubjectAlternativeNames: [!Ref RuntimeHostName]
+      ValidationMethod: DNS
+
+  LoadBalancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: magnetic
+      Type: application
+      Scheme: internet-facing
+      Subnets: [!Ref SubnetA, !Ref SubnetB]
+      SecurityGroups: [!Ref LoadBalancerSecurityGroup]
+      LoadBalancerAttributes:
+        - { Key: idle_timeout.timeout_seconds, Value: '300' }
+        - { Key: routing.http.drop_invalid_header_fields.enabled, Value: 'true' }
+
+  PagesTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId: !Ref Vpc
+      Protocol: HTTP
+      Port: 4300
+      TargetType: instance
+      HealthCheckPath: /healthz
+      HealthCheckIntervalSeconds: 15
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher: { HttpCode: '200' }
+      TargetGroupAttributes:
+        - { Key: deregistration_delay.timeout_seconds, Value: '30' }
+
+  RuntimeTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId: !Ref Vpc
+      Protocol: HTTP
+      Port: 4301
+      TargetType: instance
+      HealthCheckPath: /healthz
+      HealthCheckIntervalSeconds: 15
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher: { HttpCode: '200' }
+      TargetGroupAttributes:
+        - { Key: deregistration_delay.timeout_seconds, Value: '30' }
+
+  HttpsListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref LoadBalancer
+      Protocol: HTTPS
+      Port: 443
+      SslPolicy: ELBSecurityPolicy-TLS13-1-2-2021-06
+      Certificates: [{ CertificateArn: !Ref Certificate }]
+      DefaultActions:
+        - { Type: forward, TargetGroupArn: !Ref PagesTargetGroup }
+
+  RuntimeRule:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      ListenerArn: !Ref HttpsListener
+      Priority: 10
+      Conditions:
+        - { Field: host-header, HostHeaderConfig: { Values: [!Ref RuntimeHostName] } }
+      Actions:
+        - { Type: forward, TargetGroupArn: !Ref RuntimeTargetGroup }
+
+  HttpListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref LoadBalancer
+      Protocol: HTTP
+      Port: 80
+      DefaultActions:
+        - Type: redirect
+          RedirectConfig: { Protocol: HTTPS, Port: '443', StatusCode: HTTP_301 }
+
+  EdgeLaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateName: magnetic-edge
+      LaunchTemplateData:
+        ImageId: !Ref EdgeImageId
+        InstanceType: !Ref EdgeInstanceType
+        IamInstanceProfile: { Arn: !Ref HostProfileArn }
+        MetadataOptions:
+          HttpTokens: required
+          HttpPutResponseHopLimit: 1
+        NetworkInterfaces:
+          - DeviceIndex: 0
+            AssociatePublicIpAddress: true
+            Groups: [!Ref EdgeSecurityGroup]
+        BlockDeviceMappings:
+          - DeviceName: /dev/sda1
+            Ebs:
+              VolumeSize: 16
+              VolumeType: gp3
+              Encrypted: true
+        TagSpecifications:
+          - ResourceType: instance
+            Tags:
+              - { Key: Name, Value: magnetic-edge }
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            set -euxo pipefail
+            mkdir -p /etc/magnetic /opt/magnetic/releases
+            cat > /etc/magnetic/host.env <<'EOF'
+            ROLE=edge
+            REGION=${AWS::Region}
+            HOME_REGION=${HomeRegion}
+            PARAM_REGION=${ParameterRegion}
+            BUCKET=${BytesBucket}
+            DB_HOST=${DatabaseEndpoint}
+            SECRET_KEY_ARN=${SecretKeyArn}
+            APP_SECRET_ARN=${AppDbPasswordArn}
+            AGGREGATE_SECRET_ARN=${AggregateDbPasswordArn}
+            MASTER_SECRET_ARN=${DatabaseMasterSecretArn}
+            HOST_NAME=${HostName}
+            RUNTIME_HOST_NAME=${RuntimeHostName}
+            MAIL_DOMAIN=${MailDomain}
+            ADMIN_EMAILS=${AdminEmails}
+            CORE_ADDRESS=${CoreAddress}
+            EOF
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y jq
+            snap install aws-cli --classic
+            . /etc/magnetic/host.env
+            TAG=$(aws ssm get-parameter --region "$HOME_REGION" --name /magnetic/release --query Parameter.Value --output text)
+            mkdir -p "/opt/magnetic/releases/$TAG"
+            aws s3 cp --quiet --region "$HOME_REGION" "s3://$BUCKET/releases/$TAG.tgz" - | tar -xz -C "/opt/magnetic/releases/$TAG"
+            bash "/opt/magnetic/releases/$TAG/punyts/infra/aws/host/edge-start.sh" "$TAG"
+
+  EdgeGroup:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    Properties:
+      AutoScalingGroupName: magnetic-edge
+      LaunchTemplate:
+        LaunchTemplateId: !Ref EdgeLaunchTemplate
+        Version: !GetAtt EdgeLaunchTemplate.LatestVersionNumber
+      MinSize: !Ref EdgeCapacity
+      MaxSize: !Ref EdgeMaxSize
+      VPCZoneIdentifier: [!Ref SubnetA, !Ref SubnetB]
+      TargetGroupARNs: [!Ref PagesTargetGroup, !Ref RuntimeTargetGroup]
+      HealthCheckType: ELB
+      HealthCheckGracePeriod: 900
+      DefaultInstanceWarmup: 300
+      Tags:
+        - { Key: Name, Value: magnetic-edge, PropagateAtLaunch: true }
+
+  EdgeScaling:
+    Type: AWS::AutoScaling::ScalingPolicy
+    Properties:
+      AutoScalingGroupName: !Ref EdgeGroup
+      PolicyType: TargetTrackingScaling
+      TargetTrackingConfiguration:
+        PredefinedMetricSpecification: { PredefinedMetricType: ASGAverageCPUUtilization }
+        TargetValue: 60
+
+  # --- This region's latency records of the two host names --------------------------------------------------------------
+  HostLatencyRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: IsLive
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref HostName
+      Type: A
+      SetIdentifier: !Ref AWS::Region
+      Region: !Ref AWS::Region
+      AliasTarget:
+        DNSName: !GetAtt LoadBalancer.DNSName
+        HostedZoneId: !GetAtt LoadBalancer.CanonicalHostedZoneID
+        EvaluateTargetHealth: true
+
+  RuntimeLatencyRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: IsLive
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref RuntimeHostName
+      Type: A
+      SetIdentifier: !Ref AWS::Region
+      Region: !Ref AWS::Region
+      AliasTarget:
+        DNSName: !GetAtt LoadBalancer.DNSName
+        HostedZoneId: !GetAtt LoadBalancer.CanonicalHostedZoneID
+        EvaluateTargetHealth: true
+
+Outputs:
+  VpcId:
+    Value: !Ref Vpc
+  PeeringConnectionId:
+    Value: !Ref Peering
+  EdgeGroupName:
+    Value: !Ref EdgeGroup
+  LoadBalancerDns:
+    Value: !GetAtt LoadBalancer.DNSName
