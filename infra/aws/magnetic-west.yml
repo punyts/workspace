@@ -6,11 +6,6 @@ Description: >-
   their names in.
 
 Parameters:
-  Phase:
-    Type: String
-    AllowedValues: [legacy, cutover, live]
-    Default: legacy
-    Description: As the home stack's; this stack adds its latency records only when live
   HomeRegion:
     Type: String
     Default: us-east-2
@@ -76,7 +71,6 @@ Parameters:
     Default: us-east-1
 
 Conditions:
-  IsLive: !Equals [!Ref Phase, live]
   IsPeered: !Equals [!Ref PeeringReady, 'true']
 
 Resources:
@@ -349,7 +343,6 @@ Resources:
   # --- This region's latency records of the two host names --------------------------------------------------------------
   HostLatencyRecord:
     Type: AWS::Route53::RecordSet
-    Condition: IsLive
     Properties:
       HostedZoneId: !Ref HostedZoneId
       Name: !Ref HostName
@@ -363,7 +356,6 @@ Resources:
 
   RuntimeLatencyRecord:
     Type: AWS::Route53::RecordSet
-    Condition: IsLive
     Properties:
       HostedZoneId: !Ref HostedZoneId
       Name: !Ref RuntimeHostName

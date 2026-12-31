@@ -1,8 +1,8 @@
-// Makes and updates Magnetic's two stacks (docs/design/magnetic-hosting-vms.md, "Cutover"): magnetic (magnetic.yml)
+// Makes and updates Magnetic's two stacks (docs/design/magnetic-hosting-vms.md, "Stacks"): magnetic (magnetic.yml)
 // in us-east-2 and magnetic-west (magnetic-west.yml) in us-west-2. Each step is the owner's to run, with the magnetic
 // SSO profile signed in; a parameter a step does not name keeps its value.
-//   node infra/aws/stacks.mjs home [--phase legacy|cutover|live] [--capacity <n>]
-//   node infra/aws/stacks.mjs west [--phase legacy|cutover|live] [--capacity <n>]   (the home stack's names passed in)
+//   node infra/aws/stacks.mjs home [--capacity <n>]
+//   node infra/aws/stacks.mjs west [--capacity <n>]   (the home stack's names passed in)
 //   node infra/aws/stacks.mjs peer      (accepts the peering in us-east-2 and routes both VPCs to each other)
 // Plain Node, like the workspace scripts.
 import { aws, HOME_REGION, HOME_STACK, outputsOf, run, step, WEST_REGION, WEST_STACK } from './lib.mjs';
@@ -10,16 +10,11 @@ import { aws, HOME_REGION, HOME_STACK, outputsOf, run, step, WEST_REGION, WEST_S
 const [command, ...rest] = process.argv.slice(2);
 const options = {};
 for (let i = 0; i < rest.length; i++) {
-    if (rest[i] === '--phase') options.phase = rest[++i];
-    else if (rest[i] === '--capacity') options.capacity = rest[++i];
+    if (rest[i] === '--capacity') options.capacity = rest[++i];
     else {
         process.stderr.write(`unknown argument ${rest[i]}\n`);
         process.exit(2);
     }
-}
-if (options.phase !== undefined && !['legacy', 'cutover', 'live'].includes(options.phase)) {
-    process.stderr.write('--phase is legacy, cutover or live\n');
-    process.exit(2);
 }
 
 /** Makes or updates a stack from its template; parameters left out keep their values */
@@ -38,15 +33,14 @@ function homeRouteTable(vpcId) {
 }
 
 if (command === 'home') {
-    deploy(HOME_REGION, HOME_STACK, 'magnetic.yml', { Phase: options.phase, EdgeCapacity: options.capacity });
+    deploy(HOME_REGION, HOME_STACK, 'magnetic.yml', { EdgeCapacity: options.capacity });
 } else if (command === 'west') {
     const home = outputsOf(HOME_REGION, HOME_STACK);
     if (home?.CoreAddress === undefined) {
-        process.stderr.write('The home stack has no core yet: node infra/aws/stacks.mjs home --phase legacy\n');
+        process.stderr.write('The home stack has no core yet: node infra/aws/stacks.mjs home\n');
         process.exit(1);
     }
     deploy(WEST_REGION, WEST_STACK, 'magnetic-west.yml', {
-        Phase: options.phase,
         EdgeCapacity: options.capacity,
         HomeVpcId: home.VpcId,
         CoreAddress: home.CoreAddress,
@@ -76,6 +70,6 @@ if (command === 'home') {
     deploy(HOME_REGION, HOME_STACK, 'magnetic.yml', { PeeringConnectionId: id, RouteTableId: homeRouteTable(home.VpcId) });
     deploy(WEST_REGION, WEST_STACK, 'magnetic-west.yml', { PeeringReady: 'true' });
 } else {
-    process.stderr.write('usage: node infra/aws/stacks.mjs home|west|peer [--phase legacy|cutover|live] [--capacity <n>]\n');
+    process.stderr.write('usage: node infra/aws/stacks.mjs home|west|peer [--capacity <n>]\n');
     process.exit(2);
 }

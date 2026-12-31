@@ -5,14 +5,6 @@ Description: >-
   latency records of the two host names. us-west-2 is the stack magnetic-west (magnetic-west.yml).
 
 Parameters:
-  Phase:
-    Type: String
-    AllowedValues: [legacy, cutover, live]
-    Default: legacy
-    Description: >-
-      legacy keeps the single Docker host serving beside the new machines; cutover removes it and its records; live
-      adds the latency records (infra/aws/stacks.mjs). A plain record and latency records of one name cannot coexist,
-      so cutover comes between the two
   VpcId:
     Type: AWS::EC2::VPC::Id
     Default: vpc-8ee199e6
@@ -54,7 +46,7 @@ Parameters:
     Default: rodger@geekshake.com
   ImageId:
     Type: AWS::EC2::Image::Id
-    Description: Ubuntu 24.04 for the core and the legacy host, pinned so an update of the stack never replaces them
+    Description: Ubuntu 24.04 for the core, pinned so an update of the stack never replaces them
     Default: ami-096d6538c463eb1db
   EdgeImageId:
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
@@ -73,9 +65,6 @@ Parameters:
   CoreInstanceType:
     Type: String
     Default: t3.small
-  LegacyInstanceType:
-    Type: String
-    Default: t3.medium
   DbInstanceClass:
     Type: String
     Default: db.t4g.micro
@@ -85,8 +74,6 @@ Parameters:
     Default: us-east-1
 
 Conditions:
-  IsLegacy: !Equals [!Ref Phase, legacy]
-  IsLive: !Equals [!Ref Phase, live]
   HasPeering: !And [!Not [!Equals [!Ref PeeringConnectionId, '']], !Not [!Equals [!Ref RouteTableId, '']]]
 
 Resources:
@@ -160,18 +147,6 @@ Resources:
         - { IpProtocol: tcp, FromPort: 4320, ToPort: 4320, CidrIp: !Ref VpcCidr }
         - { IpProtocol: tcp, FromPort: 4320, ToPort: 4320, CidrIp: !Ref WestVpcCidr }
 
-  HostSecurityGroup:
-    Type: AWS::EC2::SecurityGroup
-    Condition: IsLegacy
-    Properties:
-      GroupDescription: Magnetic host - HTTP and HTTPS only; reached for administration through Session Manager
-      VpcId: !Ref VpcId
-      SecurityGroupIngress:
-        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0 }
-        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0 }
-        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIpv6: '::/0' }
-        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIpv6: '::/0' }
-
   DbSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
@@ -181,10 +156,6 @@ Resources:
         - { IpProtocol: tcp, FromPort: 5432, ToPort: 5432, SourceSecurityGroupId: !Ref EdgeSecurityGroup }
         - { IpProtocol: tcp, FromPort: 5432, ToPort: 5432, SourceSecurityGroupId: !Ref CoreSecurityGroup }
         - { IpProtocol: tcp, FromPort: 5432, ToPort: 5432, CidrIp: !Ref WestVpcCidr }
-        - !If
-          - IsLegacy
-          - { IpProtocol: tcp, FromPort: 5432, ToPort: 5432, SourceSecurityGroupId: !Ref HostSecurityGroup }
-          - !Ref AWS::NoValue
 
   WestRoute:
     Type: AWS::EC2::Route
@@ -284,12 +255,6 @@ Resources:
           PolicyDocument:
             Version: '2012-10-17'
             Statement:
-              - !If
-                - IsLegacy
-                - Effect: Allow
-                  Action: [ecr:GetAuthorizationToken, ecr:BatchGetImage, ecr:GetDownloadUrlForLayer, ecr:BatchCheckLayerAvailability]
-                  Resource: '*'
-                - !Ref AWS::NoValue
               - Effect: Allow
                 Action: secretsmanager:GetSecretValue
                 Resource:
@@ -553,7 +518,6 @@ Resources:
   # --- The two host names: latency records over both regions' load balancers ------------------------------------------
   HostLatencyRecord:
     Type: AWS::Route53::RecordSet
-    Condition: IsLive
     Properties:
       HostedZoneId: !Ref HostedZoneId
       Name: !Ref HostName
@@ -567,7 +531,6 @@ Resources:
 
   RuntimeLatencyRecord:
     Type: AWS::Route53::RecordSet
-    Condition: IsLive
     Properties:
       HostedZoneId: !Ref HostedZoneId
       Name: !Ref RuntimeHostName
@@ -579,85 +542,6 @@ Resources:
         HostedZoneId: !GetAtt LoadBalancer.CanonicalHostedZoneID
         EvaluateTargetHealth: true
 
-  # --- The single Docker host, until the cutover ------------------------------------------------------------------------
-  # Kept by the stack when the phase leaves legacy: a repository with images cannot be deleted by it; delete it by hand
-  Repository:
-    Type: AWS::ECR::Repository
-    Condition: IsLegacy
-    DeletionPolicy: Retain
-    UpdateReplacePolicy: Retain
-    Properties:
-      RepositoryName: punyts/magnetic
-      ImageScanningConfiguration:
-        ScanOnPush: true
-      LifecyclePolicy:
-        LifecyclePolicyText: >-
-          {"rules":[{"rulePriority":1,"description":"Keep the last 10 images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}
-
-  Host:
-    Type: AWS::EC2::Instance
-    Condition: IsLegacy
-    Properties:
-      ImageId: !Ref ImageId
-      InstanceType: !Ref LegacyInstanceType
-      IamInstanceProfile: !Ref HostProfile
-      SubnetId: !Select [0, !Ref SubnetIds]
-      SecurityGroupIds: [!Ref HostSecurityGroup]
-      MetadataOptions:
-        HttpTokens: required
-        HttpPutResponseHopLimit: 2
-      BlockDeviceMappings:
-        - DeviceName: /dev/sda1
-          Ebs:
-            VolumeSize: 30
-            VolumeType: gp3
-            Encrypted: true
-      Tags:
-        - { Key: Name, Value: magnetic }
-      UserData:
-        Fn::Base64: |
-          #!/bin/bash
-          # Docker with Compose, the AWS CLI and psql; the deploy (H3) brings the stack
-          set -euxo pipefail
-          export DEBIAN_FRONTEND=noninteractive
-          apt-get update
-          apt-get install -y docker.io docker-compose-v2 postgresql-client-16 jq
-          systemctl enable --now docker
-          snap install aws-cli --classic
-          # Room for the embedding model and two Node servers on 4 GB
-          fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
-          echo '/swapfile none swap sw 0 0' >> /etc/fstab
-          mkdir -p /opt/magnetic
-          touch /opt/magnetic/.provisioned
-
-  HostAddress:
-    Type: AWS::EC2::EIP
-    Condition: IsLegacy
-    Properties:
-      Domain: vpc
-      InstanceId: !Ref Host
-      Tags:
-        - { Key: Name, Value: magnetic }
-
-  HostRecord:
-    Type: AWS::Route53::RecordSet
-    Condition: IsLegacy
-    Properties:
-      HostedZoneId: !Ref HostedZoneId
-      Name: !Ref HostName
-      Type: A
-      TTL: '300'
-      ResourceRecords: [!Ref HostAddress]
-
-  RuntimeHostRecord:
-    Type: AWS::Route53::RecordSet
-    Condition: IsLegacy
-    Properties:
-      HostedZoneId: !Ref HostedZoneId
-      Name: !Ref RuntimeHostName
-      Type: A
-      TTL: '300'
-      ResourceRecords: [!Ref HostAddress]
 
   # --- Email: the domain as an SES identity, signed with Easy DKIM (its three CNAMEs in the zone) -----------------------
   # Until the account leaves the SES sandbox (a request in the SES console), mail goes only to verified addresses; an
@@ -723,6 +607,3 @@ Outputs:
     Value: !Ref Bytes
   HostProfileArn:
     Value: !GetAtt HostProfile.Arn
-  LegacyInstanceId:
-    Condition: IsLegacy
-    Value: !Ref Host

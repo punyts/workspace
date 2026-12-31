@@ -19,12 +19,7 @@ const RESET = process.argv.includes('--reset-database');
 step('the stacks');
 const home = outputsOf(HOME_REGION, HOME_STACK);
 if (home?.CoreInstanceId === undefined) {
-    process.stderr.write('The home stack has no core yet: node infra/aws/stacks.mjs home --phase legacy\n');
-    process.exit(1);
-}
-if (home.LegacyInstanceId !== undefined) {
-    // Its aggregate still writes the database, and two aggregates must never run against one
-    process.stderr.write('The Docker host still runs: node infra/aws/stacks.mjs home --phase cutover first\n');
+    process.stderr.write('The home stack has no core yet: node infra/aws/stacks.mjs home\n');
     process.exit(1);
 }
 const west = outputsOf(WEST_REGION, WEST_STACK);

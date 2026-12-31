@@ -59,15 +59,13 @@ host of [magnetic-hosting.md](magnetic-hosting.md).
 core, set `/magnetic/release`, then an instance refresh per region, home first (minimum healthy 100%, maximum 200%).
 The bucket keeps the last 10 releases. `--reset-database` drops the database before migrating.
 
-## Cutover (`infra/aws/stacks.mjs`, the owner's)
+## Stacks (`infra/aws/stacks.mjs`, the owner's)
 1. IAM: the deployer policy allows us-west-2 (`magnetic-deployer-policy.json`).
-2. `stacks.mjs home --phase legacy`: the core, ALB, certificate and an empty edge group beside the Docker host.
-3. `stacks.mjs west --phase legacy`: the west VPC, peering request, ALB, empty edge group.
+2. `stacks.mjs home`: the core, RDS, ALB, certificate, latency records and an empty edge group.
+3. `stacks.mjs west`: the west VPC, peering request, ALB, latency records and an empty edge group.
 4. `stacks.mjs peer`: accept the peering, route both ranges.
-5. `stacks.mjs home --phase cutover`: the Docker host, its address, records and ECR permissions go (downtime starts).
-6. `deploy.mjs`, then `stacks.mjs home --capacity 1` and `stacks.mjs west --capacity 1`.
-7. `stacks.mjs home --phase live` and `stacks.mjs west --phase live`: the latency records (downtime ends).
-The ECR repository is kept by the stack; delete it by hand.
+5. `deploy.mjs`, then `stacks.mjs home --capacity 1` and `stacks.mjs west --capacity 1`.
+A latency record of a region without a healthy edge fails over to the other region.
 
 ## Stage 2: user processes
 Each user served by an edge gets a process: the owner node for that user's paths, running their instances and
@@ -93,8 +91,7 @@ server-lane logic.
   never changes one in place.
 - Only edge processes, the aggregate, migrate and host tasks connect to Postgres; the aggregate alone as
   `magnetic_aggregate`.
-- One aggregate: the core is its only machine, and two aggregates never run against one database (hence the cutover's
-  downtime).
+- One aggregate: the core is its only machine, and two aggregates never run against one database.
 - Every edge of both regions has the same `EDGE_SECRET_KEY` and the group `magnetic`.
 - Only edges in the database's region install seeds; a region is refreshed only after the one before it is healthy.
 - Secrets reach machines only through env files (0600 root) that systemd reads; never on a command line or in a log.
@@ -113,7 +110,7 @@ server-lane logic.
   `OidcSignIn` seals a sign-in in flight into its cookie (`secretKey`) and finds an org's provider again by its tag
   (`custom`). Tests: `edge/auth/OidcSignIn.test.ts`; statenet-server `server/publicOrigins.test.ts` (health check),
   `server/providerSignIn.test.ts`.
-- `infra/aws/magnetic.yml` (home, phases), `infra/aws/magnetic-west.yml`, `infra/aws/stacks.mjs`, `infra/aws/lib.mjs`,
+- `infra/aws/magnetic.yml` (home), `infra/aws/magnetic-west.yml`, `infra/aws/stacks.mjs`, `infra/aws/lib.mjs`,
   `infra/aws/deploy.mjs`, `infra/aws/host-task.mjs`, `infra/aws/hosted.mjs` (through the core).
 - `infra/aws/host/`: `common.sh`, `edge-start.sh`, `core-deploy.sh`, `task.sh`, `systemd/*.service` (edge, relay,
   relay certificate, aggregate), `cloudwatch-agent.json`, `logrotate.conf`.
