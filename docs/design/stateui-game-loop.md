@@ -66,8 +66,8 @@ rest, and which bodies met.
 - The drag's `bounds` (`{ x, z, width, depth }`, the range of the position) holds a moving body too: reaching a side is
   a contact with `with: "bounds"` and `side` one of `left`, `right`, `back`, `front`. `floor` is the lowest a 3D
   body's bottom goes; a body on it stands, and meeting it raises no contact.
-- The game holds a model at the centre of its box: the reader adds the box centre's height above the model's origin
-  (`lift`) to its position, and writes and shows the standing position (the origin, a ducked body as if standing).
+- The game holds a model at the centre of its box: the reader adds where the box's centre sits from the model's origin
+  (`offset`, on every axis: a beam's origin may be at one end) to its position, and writes and shows the standing position (the origin, a ducked body as if standing).
 - The tree the loop draws gives a body `stance`: `air` while it is off the ground after a jump or a fall, `duck`
   while it ducks. A model plays `jumpAnimation` in the air and `duckAnimation` ducking (`duckMoveAnimation` while it
   moves ducked). `stance` is never written to state.
@@ -196,11 +196,11 @@ rest, and which bodies met.
     `Repeat3dFeeder.writesNowhere`; `velocity` and `body` in `INSTANCE_PROPERTIES`.
   - `stateui-game/src/loop.ts`: `SceneLoop`, with facing (`faced`, `drawAtRest`); `reader.ts`'s `BodyShape.facing`.
   - `stateui-3d/src/clips.ts`: `moveAnimation`, the stance clips and the blend (`CLIP_BLEND_SECONDS`);
-    `scene3d.ts`'s `boundsOf` gives the object's origin (`at`), from which the controller's `measure` gives `lift`.
+    `scene3d.ts`'s `boundsOf` gives the object's origin (`at`), from which the controller's `measure` gives `offset`.
   - `stateui-game/src/world.ts`: `jump`, `duck` (`pose`, `standing`, `stanceOf`), `floor`, solids that pass;
     `loop.ts`: tapped keys, `bodyKeys`, `stance` in `shown()`, the read before a stop. Tests: `world.test.ts` (jump
     from the floor, duck under a solid, passing solids), `loop.test.ts` (the duck key, a tapped jump, a move logic
-    makes as it ends the game), `reader.test.ts` (lift). Tests: `stateui-game/src/loop.test.ts`,
+    makes as it ends the game), `reader.test.ts` (offset). Tests: `stateui-game/src/loop.test.ts`,
     `stateui-3d/src/clips.test.ts`.
   - `src/shared/shape/interaction3d.json`: `velocity`, `body`, the event `contact`; `src/shared/scene3d/tree.ts` lists
     them in `SHARED_PROPERTIES`.
