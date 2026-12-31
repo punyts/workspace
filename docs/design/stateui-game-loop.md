@@ -50,7 +50,8 @@ rest, and which bodies met.
     rotation (degrees); a group's or model's as the scene draws it (`boundsOf`). A sphere mesh scaled the same on every
     axis is a sphere of its radius times its scale, and meets a box where its surface reaches the box's nearest point.
   - `onContact`: what the body does when it meets a solid or its `bounds`: `stop` (default; its velocity toward what
-    it met becomes zero), `bounce` (that velocity turns), or `pass` (it keeps going, and the contact is still told).
+    it met becomes zero), `bounce` (that velocity turns), or `pass` (it keeps going through solids, and the contact is
+    still told; its `bounds` stop it as they stop any body).
   - `faces`: true to turn about y toward the horizontal velocity it moves at, held keys included; the loop draws that
     turn each frame and writes `rotation` when it saves the body. A model faces +z unturned.
 - The tree the loop draws holds each body's velocity with its held keys, so a `model` plays its `moveAnimation` while
